@@ -1,0 +1,88 @@
+﻿using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+using LP.WSC.DataAccess;
+using System.Web.Script.Serialization;
+
+namespace LP.WSC.Core.NotificationIntegration
+{
+    public class NotificationWrapper
+    {
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
+
+        public bool  UpdateCustomerPreferences( NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                log.Request = new JavaScriptSerializer().Serialize(objUpdateCustomerPreferencesRequest);
+                log.datetime = DateTime.Now;
+                log.AIPName = objUpdateCustomerPreferencesRequest.OperationType;
+                try
+                {
+                    using (var client = new HttpClient())
+                    {
+                        client.BaseAddress = new Uri(NotificationURL);
+                        client.DefaultRequestHeaders.Accept.Clear();
+                        client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        var response = client.PostAsJsonAsync<NotificationContract.UpdateCustomerPreferencesRequest>("api/NotificationMGMT/UpdateCustomerPreferences", objUpdateCustomerPreferencesRequest);
+
+                        var response2 = response.GetAwaiter().GetResult();
+                        if (response2.IsSuccessStatusCode)
+                        {
+                            var result = response2.Content.ReadAsStringAsync();
+                            result.Wait();
+                            NotificationContract.UpdateCustomerPreferencesResponse Result = JsonConvert.DeserializeObject<NotificationContract.UpdateCustomerPreferencesResponse>(result.Result);
+                            log.Response = new JavaScriptSerializer().Serialize(Result);
+                            if (Result.Code == "0")
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                return true;
+                            }
+                            else
+                            {
+                                db.CustomerPreferencesLogs.Add(log);
+                                db.SaveChanges();
+                                LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateCustomerPreferencesRequest", "ErrorCode: " + Result.Code + " message: " + Result.Message, result);
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            db.CustomerPreferencesLogs.Add(log);
+                            db.SaveChanges();
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Notification-UpdateCustomerPreferencesRequest", "ErrorCode: " + response2.IsSuccessStatusCode + " message: " + response2.StatusCode);
+                            return false;
+                        }
+
+                    }
+                }
+                catch (HttpRequestException e)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(e.ToString());
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    log.Exception = new JavaScriptSerializer().Serialize(ex.ToString());
+                    return false;
+                }
+        
+            }
+            
+
+        }
+    }
+
+
+
+}

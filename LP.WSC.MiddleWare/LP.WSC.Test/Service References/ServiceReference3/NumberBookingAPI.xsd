@@ -1,0 +1,123 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://localhost/SCAPI/NumberBookingAPI.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+  <xs:element name="GetAvailableNumbersByVanityLevel">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="VanityLevel" type="q1:VanityLevel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAvailableNumbersByVanityLevelResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetAvailableNumbersByVanityLevelResult" nillable="true" type="q2:AvailableNumbersResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="searchAvailableNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="searchNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="searchAvailableNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="searchAvailableNumberResult" nillable="true" type="q3:SearchNumbersResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getFeelingLuckyNumber">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getFeelingLuckyNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="getFeelingLuckyNumberResult" nillable="true" type="q4:AvailableNumbersResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="initialReservation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="vanityLevel" type="q5:VanityLevel" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="initialReservationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="initialReservationResult" nillable="true" type="q6:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="extendReservation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="salutation" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="name" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="nationality" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="existingMSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="address" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="city" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="lang" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="extendReservationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="extendReservationResult" nillable="true" type="q7:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="commitReservation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="commitReservationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="commitReservationResult" nillable="true" type="q8:stringResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="cancelReservation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="cancelReservationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="cancelReservationResult" nillable="true" type="q9:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getLookUps">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="getLookUpsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="getLookUpsResult" nillable="true" type="q10:LookUpResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

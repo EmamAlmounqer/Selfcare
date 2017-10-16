@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="712baac9-6a76-4fa4-9e2e-3b330b28bee2" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/UnFreeze/v1/UnFreezeAccount.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="UnFreezeAccount.disco" MetadataType="Disco" ID="e59fa336-8a3c-4081-8426-02a0cbcd089b" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UnFreeze/v1/UnFreezeAccount.svc?disco" />
+    <MetadataFile FileName="SCUnFreezeAccount.wsdl" MetadataType="Wsdl" ID="7d270b98-c471-4d57-baeb-e19ee1c651c7" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UnFreeze/v1/UnFreezeAccount.svc?wsdl" />
+    <MetadataFile FileName="UnFreezeAccount.xsd" MetadataType="Schema" ID="118a1fec-448c-43e9-af3d-5a14eedea135" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UnFreeze/v1/UnFreezeAccount.svc?xsd=xsd3" />
+    <MetadataFile FileName="UnFreezeAccount1.xsd" MetadataType="Schema" ID="faf3c74e-6f5a-4dc5-aea7-bfceec68465c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UnFreeze/v1/UnFreezeAccount.svc?xsd=xsd1" />
+    <MetadataFile FileName="UnFreezeAccount2.xsd" MetadataType="Schema" ID="9668d0de-a645-499c-8951-acbc4e29b9e5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UnFreeze/v1/UnFreezeAccount.svc?xsd=xsd0" />
+    <MetadataFile FileName="UnFreezeAccount3.xsd" MetadataType="Schema" ID="794da93f-5f86-4643-8965-ea4fb92c87d7" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/UnFreeze/v1/UnFreezeAccount.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

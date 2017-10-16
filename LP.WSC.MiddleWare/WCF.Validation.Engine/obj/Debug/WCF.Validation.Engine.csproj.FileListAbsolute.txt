@@ -1,0 +1,5 @@
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb

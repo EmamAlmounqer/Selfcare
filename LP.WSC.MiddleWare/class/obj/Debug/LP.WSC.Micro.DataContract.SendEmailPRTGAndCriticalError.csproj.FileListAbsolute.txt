@@ -1,0 +1,5 @@
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll.config
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb

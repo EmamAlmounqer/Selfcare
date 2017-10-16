@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
+  <xs:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
+  <xs:element name="GetPlanPrice">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="planServiceIDs" nillable="true" type="q1:ArrayOfint" />
+        <xs:element minOccurs="0" name="discountRangeId" nillable="true" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPlanPriceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetPlanPriceResult" nillable="true" type="q2:ResultCode" />
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="planPrice" nillable="true" type="q3:PlanPrice" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEventPaymentDetails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="eventID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetEventPaymentDetailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetEventPaymentDetailsResult" nillable="true" type="q4:ResultCode" />
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="eventPaymentDetails" nillable="true" type="q5:EventPaymentDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

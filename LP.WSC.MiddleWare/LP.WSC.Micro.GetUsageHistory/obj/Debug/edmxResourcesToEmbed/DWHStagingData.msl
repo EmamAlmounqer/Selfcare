@@ -1,0 +1,279 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DWHStagingDataModelStoreContainer" CdmEntityContainer="DWHStagingDataEntities">
+    <FunctionImportMapping FunctionImportName="GetDataUsage" FunctionName="DWHStagingDataModel.Store.GetDataUsage">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetDataUsage_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="serviceid" ColumnName="serviceid" />
+          <ScalarProperty Name="duration" ColumnName="duration" />
+          <ScalarProperty Name="usedquota" ColumnName="usedquota" />
+          <ScalarProperty Name="quotaunit" ColumnName="quotaunit" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="sgsnaddress" ColumnName="sgsnaddress" />
+          <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+          <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+          <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+          <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+          <ScalarProperty Name="additionalinfo2" ColumnName="additionalinfo2" />
+          <ScalarProperty Name="additionalinfo3" ColumnName="additionalinfo3" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetInternationalCalls" FunctionName="DWHStagingDataModel.Store.GetInternationalCalls">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetInternationalCalls_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="bno" ColumnName="bno" />
+          <ScalarProperty Name="cno" ColumnName="cno" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="duration" ColumnName="duration" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+          <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+          <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+          <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+          <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetInternationalSMS" FunctionName="DWHStagingDataModel.Store.GetInternationalSMS">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetInternationalSMS_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="bno" ColumnName="bno" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetLocalCalls" FunctionName="DWHStagingDataModel.Store.GetLocalCalls">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetLocalCalls_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="bno" ColumnName="bno" />
+          <ScalarProperty Name="cno" ColumnName="cno" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="duration" ColumnName="duration" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+          <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+          <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+          <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+          <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetNationalSMS" FunctionName="DWHStagingDataModel.Store.GetNationalSMS">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetNationalSMS_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="bno" ColumnName="bno" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetRoamInCalls" FunctionName="DWHStagingDataModel.Store.GetRoamInCalls">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamInCalls_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="bno" ColumnName="bno" />
+          <ScalarProperty Name="cno" ColumnName="cno" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="duration" ColumnName="duration" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+          <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+          <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+          <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+          <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetRoamingDataUsage" FunctionName="DWHStagingDataModel.Store.GetRoamingDataUsage">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamingDataUsage_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="serviceid" ColumnName="serviceid" />
+          <ScalarProperty Name="duration" ColumnName="duration" />
+          <ScalarProperty Name="usedquota" ColumnName="usedquota" />
+          <ScalarProperty Name="quotaunit" ColumnName="quotaunit" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="sgsnaddress" ColumnName="sgsnaddress" />
+          <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+          <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+          <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+          <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+          <ScalarProperty Name="additionalinfo2" ColumnName="additionalinfo2" />
+          <ScalarProperty Name="additionalinfo3" ColumnName="additionalinfo3" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetRoamingSMS" FunctionName="DWHStagingDataModel.Store.GetRoamingSMS">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamingSMS_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="bno" ColumnName="bno" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+    <FunctionImportMapping FunctionImportName="GetRoamOutCalls" FunctionName="DWHStagingDataModel.Store.GetRoamOutCalls">
+      <ResultMapping>
+        <ComplexTypeMapping TypeName="DWHStagingDataModel.GetRoamOutCalls_Result">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="calltype" ColumnName="calltype" />
+          <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+          <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+          <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+          <ScalarProperty Name="ano" ColumnName="ano" />
+          <ScalarProperty Name="bno" ColumnName="bno" />
+          <ScalarProperty Name="cno" ColumnName="cno" />
+          <ScalarProperty Name="imsi" ColumnName="imsi" />
+          <ScalarProperty Name="duration" ColumnName="duration" />
+          <ScalarProperty Name="amount" ColumnName="amount" />
+          <ScalarProperty Name="currency" ColumnName="currency" />
+          <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+          <ScalarProperty Name="term_zone" ColumnName="term_zone" />
+          <ScalarProperty Name="tariff" ColumnName="tariff" />
+          <ScalarProperty Name="disconnectreason" ColumnName="disconnectreason" />
+          <ScalarProperty Name="location" ColumnName="location" />
+          <ScalarProperty Name="mobilecountrycode" ColumnName="mobilecountrycode" />
+          <ScalarProperty Name="mobilenetworkcode" ColumnName="mobilenetworkcode" />
+          <ScalarProperty Name="locationareacode" ColumnName="locationareacode" />
+          <ScalarProperty Name="cellidentity" ColumnName="cellidentity" />
+          <ScalarProperty Name="other_party_service_provider_id" ColumnName="other_party_service_provider_id" />
+          <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+          <ScalarProperty Name="ff_flag" ColumnName="ff_flag" />
+          <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+          <ScalarProperty Name="usedcountervaluesamount" ColumnName="usedcountervaluesamount" />
+          <ScalarProperty Name="CallZone" ColumnName="CallZone" />
+        </ComplexTypeMapping>
+      </ResultMapping>
+    </FunctionImportMapping>
+  </EntityContainerMapping>
+</Mapping>

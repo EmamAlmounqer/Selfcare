@@ -1,0 +1,642 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Runtime.Serialization;
+using LP.WSC.Core.General;
+using LP.WSC.Core.Utilites;
+
+
+namespace LP.WSC.Micro.DataContact.ExternalApis
+{
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
+    [Serializable]
+    [DataContract]
+    public class RegisterResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CustomerId { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetEmailByMsisdinResponse : ReturnResponse
+    {
+        [DataMember]
+        public string email { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UpdateEmailRequestResponse : ReturnResponse
+    {
+
+    }
+    [Serializable]
+    [DataContract]
+    public class GetSavedRequestMNPResponse : ReturnResponse
+    {
+
+        [DataMember]
+        public string externalNumber { set; get; }
+        [DataMember]
+        public string SignatureId { set; get; }
+        [DataMember]
+        public string CreationDate { set; get; }
+        [DataMember]
+        public string CustomerID { set; get; }
+        [DataMember]
+        public string BookedNumber { set; get; }
+        [DataMember]
+        public OperatorType Opreator { set; get; }
+        [DataMember]
+        public MNPStatus Status { set; get; }
+
+
+    }
+    [Serializable]
+    [DataContract]
+    public class DetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public string DeviceID { set; get; }
+        [DataMember]
+        public string MSISDN { set; get; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CustomerDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public string CustomerID { set; get; }
+        [DataMember]
+        public int? IDType { set; get; }
+        [DataMember]
+        public DateTime? RegistrationDate { set; get; }
+        [DataMember]
+        public string CardNo { set; get; }
+        [DataMember]
+        public int CardId { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public int FlowStatus { set; get; }
+        [DataMember]
+        public string DeviceId { set; get; }
+
+
+    }
+    [Serializable]
+    [DataContract]
+    public class BookedNumber
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType StatusID { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumberResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumber> ListResult { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Plan
+    {
+        [DataMember]
+        public string Ids { set; get; }
+        [DataMember]
+        public bool? IsDiscounted { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Bundle
+    {
+        [DataMember]
+        public string Ids { set; get; }
+        [DataMember]
+        public bool? IsDiscounted { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Promotion
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public int Value { set; get; }
+    }
+
+    public enum PromotionType
+    {
+        [EnumMember]
+        DiscountEquation = 1,
+        [EnumMember]
+        FreePlan = 2,
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SavedPlanResponse : ReturnResponse
+    {
+        [DataMember]
+        public Plan Plan { set; get; }
+        [DataMember]
+        public Bundle Bundle { set; get; }
+        [DataMember]
+        public int CreditID { set; get; }
+        [DataMember]
+        public string CardNumber { set; get; }
+        [DataMember]
+        public bool? IsProductB { set; get; }
+        [DataMember]
+        public Promotion Promotion { set; get; }
+        [DataMember]
+        public string NumberToChange { set; get; }
+        [DataMember]
+        public int ?PaymentTransactionId { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum ParamID
+    {
+        [EnumMember]
+        DeviceID = 1,
+        [EnumMember]
+        MSISDN = 2
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CheckOperation : ReturnResponse
+    {
+        [DataMember]
+        public int Opreation { set; get; }
+        [DataMember]
+        public string OpreationDescription { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RandomNumberResponse : ReturnResponse
+    {
+        [DataMember]
+        public string RandomNumber { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public enum StatusCode
+    {
+        [EnumMember]
+        Undefined = -1,
+        [EnumMember]
+        Valid = 0,
+        [EnumMember]
+        Invalid = 1,
+        [EnumMember]
+        RegisteredInWSC = 2,
+        [EnumMember]
+        NotRegisteredInWSC = 3,
+        [EnumMember]
+        ValidVirginUser = 4,
+        [EnumMember]
+        InvalidVirginUser = 5,
+        [EnumMember]
+        VirginAccountActive = 6,
+        [EnumMember]
+        VirginAccountNotActive = 7,
+        [EnumMember]
+        Blocked = 8,
+        [EnumMember]
+        Unblocked = 9,
+        [EnumMember]
+        LoggedIn = 10,
+        [EnumMember]
+        LoggedOut = 11,
+        [EnumMember]
+        Success = 12,
+        [EnumMember]
+        Failure = 13,
+        [EnumMember]
+        RegisteredInWSC_Uncompleted = 14,
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbers
+    {
+        [DataMember]
+        public string phoneNumber { set; get; }
+        [DataMember]
+        public string vanityLevel { set; get; }
+        [DataMember]
+        public string price { set; get; }
+        [DataMember]
+        public string[] ExpectedSubscriptionType { set; get; }
+        [DataMember]
+        public string DeliveryFees { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class FlowStatusesResponse : ReturnResponse
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public flages NumberReserved { set; get; }
+        [DataMember]
+        public flages EmailVerified { set; get; }
+        [DataMember]
+        public flages PlanSelected { set; get; }
+        [DataMember]
+        public flages PasswordSet { set; get; }
+        [DataMember]
+        public flages CreditCardRegistered { set; get; }
+        [DataMember]
+        public flages CustomerValidated { set; get; }
+        [DataMember]
+        public flages SIMActivated { set; get; }
+
+        public FlowStatusesResponse()
+        {
+            NumberReserved = flages.False;
+            EmailVerified = flages.False;
+            PlanSelected = flages.False;
+            PasswordSet = flages.False;
+            CreditCardRegistered = flages.False;
+            CustomerValidated = flages.False;
+            SIMActivated = flages.False;
+        }
+    }
+
+
+    [Flags]
+    public enum flages
+    {
+        True = 1,
+        False = 0,
+    }
+
+
+    public class APIResponse
+    {
+        public string result { get; set; }
+        public string reason { get; set; }
+        public bool role { get; set; }
+        public bool free { get; set; }
+        public string email { get; set; }
+        public bool success { get; set; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class NotifiDLGenerator
+    {
+        [DataMember]
+        public string DeepLinkingName { set; get; }
+        [DataMember]
+        public List<DeepLinkingParam> Params { set; get; }
+        public NotifiDLGenerator()
+        {
+            Params = new List<DeepLinkingParam>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DeepLinkingParam
+    {
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string Value { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class NotifiDLGeneratorRequest
+    {
+        [DataMember]
+        public List<NotifiDLGenerator> Request { set; get; }
+        public NotifiDLGeneratorRequest()
+        {
+            Request = new List<NotifiDLGenerator>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class NotifiDLGeneratorResult
+    {
+        [DataMember]
+        public string DeepLinkingName { set; get; }
+        [DataMember]
+        public string DeepLinkingURL { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class NotifiDLGeneratorResponse : ReturnResponse
+    {
+        public NotifiDLGeneratorResponse()
+        {
+            DeepLinking = new List<NotifiDLGeneratorResult>();
+        }
+        [DataMember]
+        public List<NotifiDLGeneratorResult> DeepLinking { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class GetActiveCreditCardIDsByMSISDNsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<CreditCardIDAndMSISDN> CreditCardIDs { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class CreditCardIDAndMSISDN
+    {
+        [DataMember]
+        public int CreditCardID { set; get; }
+        [DataMember]
+        public string MSISDN { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetMSISDNsByCreditCardIDsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<CreditCardIDAndMSISDN> CreditCardIDs { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class DeepLinkingGeneratorByIdResponse : ReturnResponse
+    {
+        [DataMember]
+        public string URL { set; get; }
+    }
+
+
+
+    public enum CourierType
+    {
+        Carry = 1,
+        Careem = 2
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetDeiveryInfoResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetDeiveryInfo> GetDeiveryInfo { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetDeiveryInfo
+    {
+        [DataMember]
+        public string CustomerName { set; get; }
+        [DataMember]
+        public string CustomerMobileNumber { set; get; }
+        [DataMember]
+        public string NavigationInstruction { set; get; }
+        [DataMember]
+        public string CustomerLongitude { set; get; }
+        [DataMember]
+        public string CustomerLatitude { set; get; }
+        [DataMember]
+        public string CourierId { set; get; }
+        [DataMember]
+        public string DriverArrivingETA { set; get; }
+        [DataMember]
+        public string DriverName { set; get; }
+        [DataMember]
+        public string DriverURL { set; get; }
+        [DataMember]
+        public string PlateNumber { set; get; }
+        [DataMember]
+        public string RequestDatetime { set; get; }
+        [DataMember]
+        public string DeriverAssignTime { set; get; }
+        [DataMember]
+        public string DriverComingTime { set; get; }
+        [DataMember]
+        public string DriverHereTime { set; get; }
+        [DataMember]
+        public string CustomerCancellationTime { set; get; }
+        [DataMember]
+        public string CustomerCancellationReason { set; get; }
+        [DataMember]
+        public string DeliveryRequestType { set; get; }
+        [DataMember]
+        public string CourierPartner { set; get; }
+        [DataMember]
+        public string TripEndDate { set; get; }
+        [DataMember]
+        public string DriverCancellationTime { set; get; }
+        [DataMember]
+        public string DriverCancellationReason { set; get; }
+        [DataMember]
+        public string CurrentDriverETA { set; get; }
+        [DataMember]
+        public string DriverLongitude { set; get; }
+        [DataMember]
+        public string DriverLatitude { set; get; }
+        [DataMember]
+        public string CurrentDeliveryStatus { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetOngoingDeliveryResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<OngoingDelivery> OngoingDeliverys { set; get; }
+        public GetOngoingDeliveryResponse()
+        {
+            OngoingDeliverys = new List<OngoingDelivery>();
+        }
+    }
+    [Serializable]
+    [DataContract]
+    public class OngoingDelivery
+    {
+        [DataMember]
+        public string CourierOrderID { set; get; }
+        [DataMember]
+        public string Operation { set; get; }
+        [DataMember]
+        public string BookedNumber { set; get; }
+        [DataMember]
+        public OngoingDriverDetails DriverInfo { set; get; }
+        [DataMember]
+        public OngoingCustomerDetails CustomerInfo { set; get; }
+        [DataMember]
+        public int MinutesSinceRequested { get; set; }
+
+
+        public OngoingDelivery()
+        {
+            DriverInfo = new OngoingDriverDetails();
+            CustomerInfo = new OngoingCustomerDetails();
+        }
+    }
+    [Serializable]
+    [DataContract]
+    public class OngoingDriverDetails
+    {
+        [DataMember]
+        public Location CurrentLocation { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string PhoneNumber { set; get; }
+        [DataMember]
+        public string VehiclePlateNumber { set; get; }
+        [DataMember]
+        public string VehicleMake { set; get; }
+        [DataMember]
+        public string VehicleModel { set; get; }
+        [DataMember]
+        public string VehicleColor { set; get; }
+        [DataMember]
+        public int ETA { set; get; }
+
+        public OngoingDriverDetails()
+        {
+            CurrentLocation = new Location();
+        }
+    }
+    [Serializable]
+    [DataContract]
+    public class OngoingCustomerDetails
+    {
+        [DataMember]
+        public Location RequestLocation { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string PhoneNumber { set; get; }
+        [DataMember]
+        public string NavigationInstructions { set; get; }
+        [DataMember]
+        public string CustomerID { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+        
+        public OngoingCustomerDetails()
+        {
+            RequestLocation = new Location();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Location
+    {
+        [DataMember]
+        public string Latitude { get; set; }
+        [DataMember]
+        public string Longtiude { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class UpdateIDRequest
+    {
+        [DataMember]
+        public eReviewType Action{ set; get; }
+        [DataMember]
+        public DateTime ActionDate { set; get; }
+        [DataMember]
+        public string refernceCode { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UsageHistoryResponse: ReturnResponse
+    {
+        [DataMember]
+        public List<UsageHistory> UsageHistory { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UsageHistory
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    public class SizeType
+    {
+        public string Type { set; get; }
+        public double Size { set; get; }
+    }
+    public class History
+    {
+        public List<LP.WSC.DataAccess.GetLocalCalls_Result> LocalCalls { get; set; }
+        public List<LP.WSC.DataAccess.GetInternationalCalls_Result> InitCalls { get; set; }
+        public List<LP.WSC.DataAccess.GetRoamInCalls_Result> RoamInCalls { get; set; }
+        public List<LP.WSC.DataAccess.GetRoamOutCalls_Result> RoamOutCalls { get; set; }
+        public List<LP.WSC.DataAccess.GetNationalSMS_Result> LocalSMSs { get; set; }
+        public List<LP.WSC.DataAccess.GetInternationalSMS_Result> InitSMSs { get; set; }
+        public List<LP.WSC.DataAccess.GetRoamingSMS_Result> RoamSMSs { get; set; }
+        public List<LP.WSC.DataAccess.GetDataUsage_Result> Data { get; set; }
+        public List<LP.WSC.DataAccess.GetRoamingDataUsage_Result> RoamData { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class CustomerAge : ReturnResponse
+    {
+        [DataMember]
+        public int Age { get; set; }
+
+    }
+}

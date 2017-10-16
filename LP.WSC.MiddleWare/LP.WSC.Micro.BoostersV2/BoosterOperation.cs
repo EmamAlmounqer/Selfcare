@@ -1,0 +1,273 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.Boosters;
+using VMSA.Common.ErrorHandling;
+
+namespace LP.WSC.Micro.BoostersV2
+{
+    public class BoosterOperation : OperationBase
+    {
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
+        private Booster boosterObj = new Booster();
+
+        public GetBoostersResponse GetBoosters(string MSISDN, string serviceType)
+        {
+            GetBoostersResponse Response = new GetBoostersResponse();
+            string Email = string.Empty;
+            int code;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {            
+                Response.Plans = boosterObj.GetBoosters(MSISDN, serviceType,out code);
+                if (code == 0)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+        }
+
+        public GetRecommendedBoosterResponse GetRecommendedBooster(string MSISDN, string serviceTypes)
+        {
+            GetRecommendedBoosterResponse Response = new GetRecommendedBoosterResponse();
+
+            string Email = string.Empty;
+            int code;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+
+                Response.Plan = boosterObj.GetRecommendedBooster(MSISDN, Convert.ToInt32(ClientContext.Instance["RegID"]), serviceTypes,out code);
+                if (code == 0)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+                else if (code == -2)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceType].Result;
+                    return Response;
+                }
+                else if (code == -3)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+        }
+
+        public SubscribeBoosterResponse SubscribeBooster(string MSISDN, string planID)
+        {
+            SubscribeBoosterResponse Response = new SubscribeBoosterResponse();
+            string Email = string.Empty;
+            int code;
+            PlanServices.ResultCode  resultCode = new PlanServices.ResultCode();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
+                 Response.PaymentMethod = boosterObj.SubscribeBooster(MSISDN, planID, RegID, Email, out resultCode, out code);
+                if (resultCode.ErrorCode == "000")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                }
+                else if (resultCode.ErrorCode == "004")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InCorrectServiceIDs].Result;
+
+                }
+                else if (resultCode.ErrorCode == "008")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanStatusIncorrect].Result;
+                }
+                else if (resultCode.ErrorCode == "009")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanNotPaid].Result;
+
+                }
+                else if (resultCode.ErrorCode == "017")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PaymentError].Result;
+
+                }
+                else if (resultCode.ErrorCode == "001")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoSubscription].Result;
+
+                }
+                else if (resultCode.ErrorCode == "016")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PlanAlreadyStopped].Result;
+
+                }
+                else if (resultCode.ErrorCode == "014")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CustomerPlanHasActivePlan].Result;
+
+                }
+                else if (resultCode.ErrorCode == "015")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+
+                }
+                else if (resultCode.ErrorCode == "002")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
+
+                }
+                else if (resultCode.ErrorCode == "018")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveSubscriptions].Result;
+
+                }
+                else if (resultCode.ErrorCode == "019")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+
+                }
+                else if (resultCode.ErrorCode == "020")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+
+                }
+                else if (resultCode.ErrorCode == "061")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
+
+                }
+                else if (resultCode.ErrorCode == "062")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+
+                }
+                else if (code == -7)
+                    Response.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                else if (code == -8)
+                    Response.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                //else if (resultCode.ErrorCode == "1000")
+                //{
+                //    result.Response = (new ValidationMsg())[ResponseCode.Sequencecontainsnoelements].Result;
+                //}
+                else if (code == 5)
+                {
+                    // result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                    Response.Response.ErrorMessage = "Saved credit card not found.";
+                    Response.Response.Code = -7099;
+                    Response.Response.IsSuccess = true;
+                    Response.Response.SuccessMessage = "";
+                }
+                else if (code == -6)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;// 
+                }
+                else if (code == -2)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceType].Result;
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    //result.Response.ErrorMessage = resultCode.Message;
+                }
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+            return Response;
+
+        }
+
+        public ServiceTypesLowBalanceLevelsResponse ServiceTypesLowBalanceLevels(string MSISDN)
+        {
+            ServiceTypesLowBalanceLevelsResponse Response = new ServiceTypesLowBalanceLevelsResponse();
+            string Email = string.Empty;
+            int code;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Response.ServiceTypesLowBalanceLevels = boosterObj.ServiceTypesLowBalanceLevels(MSISDN, Convert.ToInt32(ClientContext.Instance["RegId"]), out code);
+                if (code == 0)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+                else if(code == -2)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceType].Result;
+                    return Response;
+                }
+                else if (code == -3)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+        }
+
+        public GetUpSellingBoosterResponse GetUpSellingBooster(string MSISDN)
+        {
+            GetUpSellingBoosterResponse Response = new GetUpSellingBoosterResponse();
+            string Email = string.Empty;
+            int code;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Response.UpSellingBooster = boosterObj.GetUpSellingBooster(MSISDN, out code);
+                if (code == 0)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return Response;
+                }
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+    }
+}

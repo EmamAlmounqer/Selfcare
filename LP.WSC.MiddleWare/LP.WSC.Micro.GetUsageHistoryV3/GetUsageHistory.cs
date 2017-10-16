@@ -1,0 +1,124 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using LP.WSC.Micro.DataContract.GetUsageHistory;
+using LP.WSC.DataAccess;
+using LP.WSC.NobillCommunicator;
+using System.Data;
+using System.Data.SqlClient;
+
+namespace LP.WSC.Micro.GetUsageHistoryV3
+{
+    public class GetUsageHistory
+    {
+
+        private static string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+
+        public History GetAccountHistoryByType(UserAccountHistoryRequest request)
+        {
+            UserAccountHistoryResponse resopnse = new UserAccountHistoryResponse();
+            request.MSISDN = request.MSISDN.StartsWith(COUNTRY_CODE) ? request.MSISDN : COUNTRY_CODE + request.MSISDN;
+            List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionData(request).ToList();
+            finalData = finalData.OrderByDescending(x => x.dateTimeOrdering).ToList();
+            resopnse.userAccountHistories = finalData;
+            History DataHistory = new History();
+            DataHistory.Data = new List<GetDataUsage_Result>();
+            DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
+            DataHistory.InitSMSs = new List<GetInternationalSMS_Result>();
+            DataHistory.LocalCalls = new List<GetLocalCalls_Result>();
+            DataHistory.LocalSMSs = new List<GetNationalSMS_Result>();
+            DataHistory.RoamData = new List<GetRoamingDataUsage_Result>();
+            DataHistory.RoamInCalls = new List<GetRoamInCalls_Result>();
+            DataHistory.RoamOutCalls = new List<GetRoamOutCalls_Result>();
+            DataHistory.RoamSMSs = new List<GetRoamingSMS_Result>();
+
+            foreach (NobilAccountHistory.UserAccountHistory item in finalData)
+            {
+                if (item.eventTypeField == eEventType.call.ToString())
+                {
+                    DataHistory.LocalCalls.Add(new GetLocalCalls_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId });
+                }
+                else if (item.eventTypeField == eEventType.InternationalCall.ToString())
+                {
+                    DataHistory.InitCalls.Add(new GetInternationalCalls_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId });
+                }
+                else if (item.eventTypeField == eEventType.RoamingCall_In.ToString())
+                {
+                    DataHistory.RoamInCalls.Add(new GetRoamInCalls_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId });
+                }
+                else if (item.eventTypeField == eEventType.RoamingCall_Out.ToString())
+                {
+                    DataHistory.RoamOutCalls.Add(new GetRoamOutCalls_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId });
+                }
+                else if (item.eventTypeField == eEventType.sms.ToString())
+                {
+                    DataHistory.LocalSMSs.Add(new GetNationalSMS_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId });
+                }
+                else if (item.eventTypeField == eEventType.InternationalSMS.ToString())
+                {
+                    DataHistory.InitSMSs.Add(new GetInternationalSMS_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId });
+                }
+                else if (item.eventTypeField == eEventType.RoamingSMS.ToString())
+                {
+                    DataHistory.RoamSMSs.Add(new GetRoamingSMS_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId });
+                }
+                else if (item.eventTypeField == eEventType.data.ToString())
+                {
+                    DataHistory.Data.Add(new GetDataUsage_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), usedquota = Convert.ToInt32(item.dataVolumeField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId,serviceid=item.ServiceID });
+                }
+                else if (item.eventTypeField == eEventType.data.ToString())
+                {
+                    DataHistory.RoamData.Add(new GetRoamingDataUsage_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), usedquota = Convert.ToInt32(item.dataVolumeField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, serviceid = item.ServiceID });
+                }
+            }
+            return DataHistory;
+        }
+
+        /// <summary>
+        /// Get data from data warehouse
+        /// </summary>
+        /// <param name="request">object specify the data needed from data warehouse</param>
+        /// <returns></returns>
+        public History GetDWHData(UserAccountHistoryRequest request)
+        {
+            History DataHistory = new History();
+            DataHistory.Data = new List<GetDataUsage_Result>();
+            DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
+            DataHistory.InitSMSs = new List<GetInternationalSMS_Result>();
+            DataHistory.LocalCalls = new List<GetLocalCalls_Result>();
+            DataHistory.LocalSMSs = new List<GetNationalSMS_Result>();
+            DataHistory.RoamData = new List<GetRoamingDataUsage_Result>();
+            DataHistory.RoamInCalls = new List<GetRoamInCalls_Result>();
+            DataHistory.RoamOutCalls = new List<GetRoamOutCalls_Result>();
+            DataHistory.RoamSMSs = new List<GetRoamingSMS_Result>();
+
+            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+            var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } });
+
+            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
+
+            return DataHistory;
+        }
+
+    }
+    public class History
+    {
+        public List<GetLocalCalls_Result> LocalCalls { get; set; }
+        public List<GetInternationalCalls_Result> InitCalls { get; set; }
+        public List<GetRoamInCalls_Result> RoamInCalls { get; set; }
+        public List<GetRoamOutCalls_Result> RoamOutCalls { get; set; }
+        public List<GetNationalSMS_Result> LocalSMSs { get; set; }
+        public List<GetInternationalSMS_Result> InitSMSs { get; set; }
+        public List<GetRoamingSMS_Result> RoamSMSs { get; set; }
+        public List<GetDataUsage_Result> Data { get; set; }
+        public List<GetRoamingDataUsage_Result> RoamData { get; set; }
+
+    }
+}

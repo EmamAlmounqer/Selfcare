@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="8cad6c99-305f-4bcf-b9bd-7cfea47375cc" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PricingServices5.xsd" MetadataType="Schema" ID="87d9062e-1008-4c2d-a446-f53a4eb89b09" SourceId="1" SourceUrl="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd4" />
+    <MetadataFile FileName="PricingServices1.wsdl" MetadataType="Wsdl" ID="77cee4e1-62d2-4fd7-953d-037a1d2aff8f" SourceId="1" SourceUrl="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?wsdl" />
+    <MetadataFile FileName="PricingServices1.disco" MetadataType="Disco" ID="ac4dfd3f-9d65-409c-a8c2-3317666abe27" SourceId="1" SourceUrl="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?disco" />
+    <MetadataFile FileName="PricingServices51.xsd" MetadataType="Schema" ID="2a5eecb7-d533-46f5-abfc-4ddd14bdd959" SourceId="1" SourceUrl="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd1" />
+    <MetadataFile FileName="PricingServices52.xsd" MetadataType="Schema" ID="9e04491b-034c-4ebe-92c8-79c96f4e2aef" SourceId="1" SourceUrl="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd0" />
+    <MetadataFile FileName="PricingServices53.xsd" MetadataType="Schema" ID="e0942bba-af22-4481-9c8f-e4fefed389d0" SourceId="1" SourceUrl="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd3" />
+    <MetadataFile FileName="PricingServices54.xsd" MetadataType="Schema" ID="1f4a5572-6aab-4a73-ab22-0c095f6fe1ca" SourceId="1" SourceUrl="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

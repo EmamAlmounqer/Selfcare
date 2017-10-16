@@ -1,0 +1,60 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.General;
+using System.Runtime.Serialization;
+
+namespace LP.WSC.Micro.DataContract.AutoRechargeDetails
+{
+    [Serializable]
+    [DataContract]
+    public class GetAutoRechargeDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public decimal? RechargeAmount { set; get; }
+         [DataMember]
+        public decimal? MinimumRechargeBalance { set; get; }
+         [DataMember]
+        public bool AutoRechargeStatus { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class SetAutoRechargeDetailsResponse : ReturnResponse
+    {
+    }
+    [Serializable]
+    [DataContract]
+    public class ConfirmRechargeResponse : ReturnResponse
+    {
+    }
+
+    public enum RechargServiceStatus
+    {
+        Initial = 1,
+        Waitingpaymentconfirmation = 2,
+        Confirmcharged = 3,
+        Failed = 4,
+        PaidNotCharged = 5,
+    }
+
+    public enum RechargService
+    {
+
+        Amount_From_Card = 1,
+        Automatic_Recharge_From_Card = 2,
+        PlanAmount_Recharge_From_Card = 3,
+        Amount_Of_Discount = 4
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AutomaticRechargeFromCardResponse: ReturnResponse
+    {
+
+    }
+
+}

@@ -1,0 +1,155 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="DeliveryServiceModelStoreContainer" CdmEntityContainer="DeliveryServiceEntities">
+    <EntitySetMapping Name="DeliveryServiceTransactionLog">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.DeliveryServiceTransactionLog">
+        <MappingFragment StoreEntitySet="DeliveryServiceTransactionLog">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="Request" ColumnName="Request" />
+          <ScalarProperty Name="Response" ColumnName="Response" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Countries">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.Countries">
+        <MappingFragment StoreEntitySet="Countries">
+          <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+          <ScalarProperty Name="ISO_3" ColumnName="ISO-3" />
+          <ScalarProperty Name="ISO_2" ColumnName="ISO-2" />
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CustomerPreferencesLogs">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.CustomerPreferencesLogs">
+        <MappingFragment StoreEntitySet="CustomerPreferencesLogs">
+          <ScalarProperty Name="datetime" ColumnName="datetime" />
+          <ScalarProperty Name="AIPName" ColumnName="AIPName" />
+          <ScalarProperty Name="Exception" ColumnName="Exception" />
+          <ScalarProperty Name="Response" ColumnName="Response" />
+          <ScalarProperty Name="Request" ColumnName="Request" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryRequestTracking">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.DeliveryRequestTracking">
+        <MappingFragment StoreEntitySet="DeliveryRequestTracking">
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="ETA" ColumnName="ETA" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="DeliveryRequestID" ColumnName="DeliveryRequestID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryTrackingStatus">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.DeliveryTrackingStatus">
+        <MappingFragment StoreEntitySet="DeliveryTrackingStatus">
+          <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="TripEndedDate" ColumnName="TripEndedDate" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="ETA" ColumnName="ETA" />
+          <ScalarProperty Name="LastUpdateDate" ColumnName="LastUpdateDate" />
+          <ScalarProperty Name="IsTripEnded" ColumnName="IsTripEnded" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CourierBookingID" ColumnName="CourierBookingID" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Courier">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.Courier">
+        <MappingFragment StoreEntitySet="Courier">
+          <ScalarProperty Name="NumberOfRetries" ColumnName="NumberOfRetries" />
+          <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+          <ScalarProperty Name="WorkingEndTime" ColumnName="WorkingEndTime" />
+          <ScalarProperty Name="WorkingStartTime" ColumnName="WorkingStartTime" />
+          <ScalarProperty Name="Prioirty" ColumnName="Prioirty" />
+          <ScalarProperty Name="ArabicName" ColumnName="ArabicName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CourierWorkingTime">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.CourierWorkingTime">
+        <MappingFragment StoreEntitySet="CourierWorkingTime">
+          <ScalarProperty Name="WorkingEndTime" ColumnName="WorkingEndTime" />
+          <ScalarProperty Name="WorkingStartTime" ColumnName="WorkingStartTime" />
+          <ScalarProperty Name="CourierId" ColumnName="CourierId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Province">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.Province">
+        <MappingFragment StoreEntitySet="Province">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="CourierProvince" TypeName="DeliveryServiceModel.CourierProvince" StoreEntitySet="CourierProvince">
+      <EndProperty Name="Province">
+        <ScalarProperty Name="Id" ColumnName="ProvinceID" />
+      </EndProperty>
+      <EndProperty Name="Courier">
+        <ScalarProperty Name="ID" ColumnName="CourierID" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <EntitySetMapping Name="DeliveryRequest">
+      <EntityTypeMapping TypeName="DeliveryServiceModel.DeliveryRequest">
+        <MappingFragment StoreEntitySet="DeliveryRequest">
+          <ScalarProperty Name="DummyDriverOrderId" ColumnName="DummyDriverOrderId" />
+          <ScalarProperty Name="DummyDriverName" ColumnName="DummyDriverName" />
+          <ScalarProperty Name="Exception" ColumnName="Exception" />
+          <ScalarProperty Name="DriverCancellationID" ColumnName="DriverCancellationID" />
+          <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+          <ScalarProperty Name="DeliveryClosingReason" ColumnName="DeliveryClosingReason" />
+          <ScalarProperty Name="DriverCancelationReason" ColumnName="DriverCancelationReason" />
+          <ScalarProperty Name="DriverCancelationTime" ColumnName="DriverCancelationTime" />
+          <ScalarProperty Name="ClosedDateTime" ColumnName="ClosedDateTime" />
+          <ScalarProperty Name="TripEndedDateTime" ColumnName="TripEndedDateTime" />
+          <ScalarProperty Name="DriverArrivingETA" ColumnName="DriverArrivingETA" />
+          <ScalarProperty Name="DriverHereDateTime" ColumnName="DriverHereDateTime" />
+          <ScalarProperty Name="DriverComingDateTime" ColumnName="DriverComingDateTime" />
+          <ScalarProperty Name="DriverAssignDateTime" ColumnName="DriverAssignDateTime" />
+          <ScalarProperty Name="DeliveryStatusId" ColumnName="DeliveryStatusId" />
+          <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
+          <ScalarProperty Name="CourierID" ColumnName="CourierID" />
+          <ScalarProperty Name="OperationType" ColumnName="OperationType" />
+          <ScalarProperty Name="RequestDateTime" ColumnName="RequestDateTime" />
+          <ScalarProperty Name="CustomerCancelationReason" ColumnName="CustomerCancelationReason" />
+          <ScalarProperty Name="CustomerCancelationTime" ColumnName="CustomerCancelationTime" />
+          <ScalarProperty Name="VehicleColor" ColumnName="VehicleColor" />
+          <ScalarProperty Name="VehicleMake" ColumnName="VehicleMake" />
+          <ScalarProperty Name="VehicleModel" ColumnName="VehicleModel" />
+          <ScalarProperty Name="VehiclePlateNumber" ColumnName="VehiclePlateNumber" />
+          <ScalarProperty Name="DriverImageURL" ColumnName="DriverImageURL" />
+          <ScalarProperty Name="DriverPhoneNumber" ColumnName="DriverPhoneNumber" />
+          <ScalarProperty Name="DriverName" ColumnName="DriverName" />
+          <ScalarProperty Name="CareemBookingID" ColumnName="CareemBookingID" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+          <ScalarProperty Name="NavigationInstructions" ColumnName="NavigationInstructions" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="NumberBookingID" ColumnName="NumberBookingID" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

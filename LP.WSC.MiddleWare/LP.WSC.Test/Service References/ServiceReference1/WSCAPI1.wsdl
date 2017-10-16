@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.leading-point.com/WSCWebAPI" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://www.leading-point.com/WSCWebAPI/Imports">
+      <xsd:import schemaLocation="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd2" namespace="http://www.leading-point.com/WSCWebAPI" />
+      <xsd:import schemaLocation="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd0" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd1" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+      <xsd:import schemaLocation="http://localhost/VMKSAWCFHost/WSCAPI.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/Message" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IWCFWSCAPI_Connect_InputMessage">
+    <wsdl:part name="parameters" element="tns:Connect" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Connect_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConnectResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_help_InputMessage">
+    <wsdl:part name="parameters" element="tns:help" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_help_OutputMessage">
+    <wsdl:part name="parameters" element="tns:helpResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Disconnect_InputMessage">
+    <wsdl:part name="parameters" element="tns:Disconnect" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Disconnect_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DisconnectResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Login_InputMessage">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Login_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateMSISDN_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateMSISDN" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateMSISDN_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateMSISDNResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_SendRegPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:SendRegPin" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_SendRegPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SendRegPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateRegPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateRegPin" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateRegPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateRegPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType1_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType1" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType1_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType1Response" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ReSendRegPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReSendRegPin" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ReSendRegPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReSendRegPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType2_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType2" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType2Response" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_VerifyEmailAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyEmailAddress" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_VerifyEmailAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyEmailAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfileRegistration_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileRegistration" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfileRegistration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_PasswordRecovery_InputMessage">
+    <wsdl:part name="parameters" element="tns:PasswordRecovery" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_PasswordRecovery_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PasswordRecoveryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilePromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilePromotion" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilePromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilePromotionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetUserProfileData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserProfileData" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetUserProfileData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserProfileDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetAccountHistoryByType_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountHistoryByType" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetAccountHistoryByType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountHistoryByTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetAccumulativeAccountHistoryByType_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccumulativeAccountHistoryByType" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetAccumulativeAccountHistoryByType_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccumulativeAccountHistoryByTypeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetAccountHistoryStream_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountHistoryStream" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetAccountHistoryStream_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAccountHistoryStreamResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWCFWSCAPI">
+    <wsdl:operation name="StartNewSession">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/Connect" message="tns:IWCFWSCAPI_Connect_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ConnectResponse" message="tns:IWCFWSCAPI_Connect_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="help">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/help" message="tns:IWCFWSCAPI_help_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/helpResponse" message="tns:IWCFWSCAPI_help_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Disconnect">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/Disconnect" message="tns:IWCFWSCAPI_Disconnect_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/DisconnectResponse" message="tns:IWCFWSCAPI_Disconnect_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/Login" message="tns:IWCFWSCAPI_Login_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/LoginResponse" message="tns:IWCFWSCAPI_Login_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateMSISDN">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateMSISDN" message="tns:IWCFWSCAPI_ValidateMSISDN_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateMSISDNResponse" message="tns:IWCFWSCAPI_ValidateMSISDN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SendRegPin">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/SendRegPin" message="tns:IWCFWSCAPI_SendRegPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/SendRegPinResponse" message="tns:IWCFWSCAPI_SendRegPin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateRegPin">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateRegPin" message="tns:IWCFWSCAPI_ValidateRegPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateRegPinResponse" message="tns:IWCFWSCAPI_ValidateRegPin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterNewUserAccountType1">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType1" message="tns:IWCFWSCAPI_RegisterNewUserAccountType1_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType1Response" message="tns:IWCFWSCAPI_RegisterNewUserAccountType1_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReSendRegPin">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ReSendRegPin" message="tns:IWCFWSCAPI_ReSendRegPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ReSendRegPinResponse" message="tns:IWCFWSCAPI_ReSendRegPin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterNewUserAccountType2">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType2" message="tns:IWCFWSCAPI_RegisterNewUserAccountType2_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType2Response" message="tns:IWCFWSCAPI_RegisterNewUserAccountType2_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyEmailAddress">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/VerifyEmailAddress" message="tns:IWCFWSCAPI_VerifyEmailAddress_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/VerifyEmailAddressResponse" message="tns:IWCFWSCAPI_VerifyEmailAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfileRegistration">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileRegistration" message="tns:IWCFWSCAPI_UpdateUserProfileRegistration_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileRegistrationResponse" message="tns:IWCFWSCAPI_UpdateUserProfileRegistration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PasswordRecovery">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/PasswordRecovery" message="tns:IWCFWSCAPI_PasswordRecovery_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/PasswordRecoveryResponse" message="tns:IWCFWSCAPI_PasswordRecovery_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfilePromotion">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePromotion" message="tns:IWCFWSCAPI_UpdateUserProfilePromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePromotionResponse" message="tns:IWCFWSCAPI_UpdateUserProfilePromotion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserProfileData">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserProfileData" message="tns:IWCFWSCAPI_GetUserProfileData_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserProfileDataResponse" message="tns:IWCFWSCAPI_GetUserProfileData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountHistoryByType">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetAccountHistoryByType" message="tns:IWCFWSCAPI_GetAccountHistoryByType_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetAccountHistoryByTypeResponse" message="tns:IWCFWSCAPI_GetAccountHistoryByType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccumulativeAccountHistoryByType">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetAccumulativeAccountHistoryByType" message="tns:IWCFWSCAPI_GetAccumulativeAccountHistoryByType_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetAccumulativeAccountHistoryByTypeResponse" message="tns:IWCFWSCAPI_GetAccumulativeAccountHistoryByType_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAccountHistoryStream">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetAccountHistoryStream" message="tns:IWCFWSCAPI_GetAccountHistoryStream_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetAccountHistoryStreamResponse" message="tns:IWCFWSCAPI_GetAccountHistoryStream_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

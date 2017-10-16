@@ -1,0 +1,58 @@
+﻿using CallDeliveryAPIs.CarryDataContracts;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace CallDeliveryAPIs
+{
+  public class _Province
+    {
+        private string key_Province = System.Configuration.ConfigurationManager.AppSettings["key_Province"];
+        private string URL_Province = System.Configuration.ConfigurationManager.AppSettings["URL_Province"];
+
+        public int GetProvinceID(string lat, string lng)
+        {
+            using (DeliveryServiceEntities db = new DeliveryServiceEntities())
+            {
+                ProvinceObject oProvinceObject = new ProvinceObject();
+                var url =URL_Province+"latlng="+lat+","+lng+"&"+"key="+key_Province;
+                Task<string> response = Task.Run(async () =>
+                {
+                    string msg = await GetRequest(url);
+                    return msg;
+                });
+                oProvinceObject = JsonConvert.DeserializeObject<ProvinceObject>(response.Result);
+                if (oProvinceObject.status.ToUpper() == "OK")
+                {
+                    string shortname = string.Empty;
+                    foreach (var item in oProvinceObject.results)
+                    {
+                        var address_components = item.address_components.FirstOrDefault(z => z.types.Contains("administrative_area_level_1"));
+                        if (address_components != null)
+                            shortname = address_components.short_name;
+                        break;
+                    }
+                    var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == shortname.ToLower());
+                    if (Province_id != null)
+                    {
+                        return Province_id.Id;
+                    }
+                }
+                return -1;
+            }
+        }
+
+
+        private async Task<string> GetRequest(string URL)
+        {
+            Uri geturi = new Uri(URL);
+            System.Net.Http.HttpClient client = new System.Net.Http.HttpClient();
+            System.Net.Http.HttpResponseMessage responseGet = await client.GetAsync(geturi);
+            string response = await responseGet.Content.ReadAsStringAsync();
+            return response;
+        }
+    }
+}

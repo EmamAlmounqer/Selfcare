@@ -1,0 +1,331 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DWHStagingDataModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <ComplexType Name="GetNumberChangeHistory_Result">
+    <Property Name="msisdn" Type="String" MaxLength="15" FixedLength="false" Unicode="false" />
+  </ComplexType>
+  <EntityContainer Name="DWHStagingDataEntities" annotation:LazyLoadingEnabled="true">
+    <FunctionImport Name="GetNumberChangeHistory" IsComposable="true" ReturnType="Collection(DWHStagingDataModel.GetNumberChangeHistory_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="BlockSubscriber" ReturnType="Collection(String)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+    </FunctionImport>
+    <FunctionImport Name="GetDataUsage" ReturnType="Collection(DWHStagingDataModel.GetDataUsage_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetInternationalCalls" ReturnType="Collection(DWHStagingDataModel.GetInternationalCalls_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetInternationalSMS" ReturnType="Collection(DWHStagingDataModel.GetInternationalSMS_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetLocalCalls" ReturnType="Collection(DWHStagingDataModel.GetLocalCalls_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetLocalCallsNumberChange" ReturnType="Collection(DWHStagingDataModel.GetLocalCallsNumberChange_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetNationalSMS" ReturnType="Collection(DWHStagingDataModel.GetNationalSMS_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetRoamInCalls" ReturnType="Collection(DWHStagingDataModel.GetRoamInCalls_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetRoamingDataUsage" ReturnType="Collection(DWHStagingDataModel.GetRoamingDataUsage_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetRoamingSMS" ReturnType="Collection(DWHStagingDataModel.GetRoamingSMS_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+    <FunctionImport Name="GetRoamOutCalls" ReturnType="Collection(DWHStagingDataModel.GetRoamOutCalls_Result)">
+      <Parameter Name="msisdn" Mode="In" Type="String" />
+      <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+      <Parameter Name="toDate" Mode="In" Type="DateTime" />
+    </FunctionImport>
+  </EntityContainer>
+  <ComplexType Name="GetDataUsage_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="serviceid" Nullable="true" />
+    <Property Type="Int32" Name="duration" Nullable="true" />
+    <Property Type="Int64" Name="usedquota" Nullable="true" />
+    <Property Type="Int32" Name="quotaunit" Nullable="true" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="sgsnaddress" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="mobilecountrycode" Nullable="true" />
+    <Property Type="Int32" Name="mobilenetworkcode" Nullable="true" />
+    <Property Type="Int32" Name="locationareacode" Nullable="true" />
+    <Property Type="Int32" Name="cellidentity" Nullable="true" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="additional_info" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="additionalinfo2" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="additionalinfo3" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetInternationalCalls_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="cno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="duration" Nullable="true" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="disconnectreason" Nullable="true" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="mobilecountrycode" Nullable="true" />
+    <Property Type="Int32" Name="mobilenetworkcode" Nullable="true" />
+    <Property Type="Int32" Name="locationareacode" Nullable="true" />
+    <Property Type="Int32" Name="cellidentity" Nullable="true" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetInternationalSMS_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetLocalCalls_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="cno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="duration" Nullable="true" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="disconnectreason" Nullable="true" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="mobilecountrycode" Nullable="true" />
+    <Property Type="Int32" Name="mobilenetworkcode" Nullable="true" />
+    <Property Type="Int32" Name="locationareacode" Nullable="true" />
+    <Property Type="Int32" Name="cellidentity" Nullable="true" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetLocalCallsNumberChange_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="cno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="duration" Nullable="true" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="disconnectreason" Nullable="true" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="mobilecountrycode" Nullable="true" />
+    <Property Type="Int32" Name="mobilenetworkcode" Nullable="true" />
+    <Property Type="Int32" Name="locationareacode" Nullable="true" />
+    <Property Type="Int32" Name="cellidentity" Nullable="true" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetNationalSMS_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetRoamInCalls_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="cno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="duration" Nullable="true" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="disconnectreason" Nullable="true" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="mobilecountrycode" Nullable="true" />
+    <Property Type="Int32" Name="mobilenetworkcode" Nullable="true" />
+    <Property Type="Int32" Name="locationareacode" Nullable="true" />
+    <Property Type="Int32" Name="cellidentity" Nullable="true" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetRoamingDataUsage_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="serviceid" Nullable="true" />
+    <Property Type="Int32" Name="duration" Nullable="true" />
+    <Property Type="Int64" Name="usedquota" Nullable="true" />
+    <Property Type="Int32" Name="quotaunit" Nullable="true" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="sgsnaddress" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="mobilecountrycode" Nullable="true" />
+    <Property Type="Int32" Name="mobilenetworkcode" Nullable="true" />
+    <Property Type="Int32" Name="locationareacode" Nullable="true" />
+    <Property Type="Int32" Name="cellidentity" Nullable="true" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="additional_info" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="additionalinfo2" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="additionalinfo3" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetRoamingSMS_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+  <ComplexType Name="GetRoamOutCalls_Result">
+    <Property Type="Int32" Name="ID" Nullable="false" />
+    <Property Type="Int32" Name="calltype" Nullable="true" />
+    <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+    <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+    <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="bno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="cno" Nullable="true" MaxLength="20" />
+    <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+    <Property Type="Int32" Name="duration" Nullable="true" />
+    <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+    <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+    <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="term_zone" Nullable="true" MaxLength="50" />
+    <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="disconnectreason" Nullable="true" />
+    <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+    <Property Type="Int32" Name="mobilecountrycode" Nullable="true" />
+    <Property Type="Int32" Name="mobilenetworkcode" Nullable="true" />
+    <Property Type="Int32" Name="locationareacode" Nullable="true" />
+    <Property Type="Int32" Name="cellidentity" Nullable="true" />
+    <Property Type="String" Name="other_party_service_provider_id" Nullable="true" MaxLength="200" />
+    <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+    <Property Type="Boolean" Name="ff_flag" Nullable="true" />
+    <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+    <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
+    <Property Type="Int32" Name="CallZone" Nullable="true" />
+  </ComplexType>
+</Schema>

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="c4691b47-a8a8-48f0-930d-cc371f82b77d" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PaymentAPIs4.xsd" MetadataType="Schema" ID="b4eb8ed1-a16f-4c5b-8938-b74eacc279d1" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" />
+    <MetadataFile FileName="PaymentAPIs41.xsd" MetadataType="Schema" ID="094eda52-2988-4552-a8ca-4ecba716c660" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" />
+    <MetadataFile FileName="PaymentAPIs42.xsd" MetadataType="Schema" ID="1e7580d4-4008-4494-8950-8d21c21618bd" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" />
+    <MetadataFile FileName="PaymentAPIs1.wsdl" MetadataType="Wsdl" ID="fd4876bd-9381-43a3-888e-e3b6bd176a06" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?wsdl" />
+    <MetadataFile FileName="PaymentAPIs43.xsd" MetadataType="Schema" ID="454486d5-6348-48f3-b387-68aafe07e10c" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

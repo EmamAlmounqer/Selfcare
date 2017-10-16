@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+  <xs:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:element name="GetSavedCardById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CreditID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSavedCardByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetSavedCardByIdResult" nillable="true" type="q1:CreditCardRegistrationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ConfirmPaymentByOrderID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ConfirmPaymentByOrderIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ConfirmPaymentByOrderIDResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByCreditCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="alias" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="com" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="paymentTransActionId" type="xs:int" />
+        <xs:element minOccurs="0" name="ECI" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="subscribername" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="device" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertelno" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertown" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="UserIP" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CardNo" nillable="true" type="xs:string" />
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q2:ArrayOfPaymentItem" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByCreditCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="PayByCreditCardResult" nillable="true" type="q3:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByCreditCardOnLine">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cardid" type="xs:int" />
+        <xs:element minOccurs="0" name="cvc" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="com" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="paymentTransActionId" type="xs:int" />
+        <xs:element minOccurs="0" name="subscribername" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="device" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertelno" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertown" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="UserIP" nillable="true" type="xs:string" />
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q4:ArrayOfPaymentItem" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByCreditCardOnLineResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="PayByCreditCardOnLineResult" nillable="true" type="q5:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByCreditCardOffline">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="creditId" type="xs:int" />
+        <xs:element minOccurs="0" name="com" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="paymentTransActionId" type="xs:int" />
+        <xs:element minOccurs="0" name="subscribername" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="device" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertelno" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertown" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="UserIP" nillable="true" type="xs:string" />
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q6:ArrayOfPaymentItem" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByCreditCardOfflineResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="PayByCreditCardOfflineResult" nillable="true" type="q7:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RegisterCreditCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ALIAS" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CARDNO" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RegisterCreditCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="RegisterCreditCardResult" nillable="true" type="q8:RegisterCreditCardResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSavedCardByAlias">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="Alias" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSavedCardByAliasResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetSavedCardByAliasResult" nillable="true" type="q9:CreditCardRegistrationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSavedCardByPaymentTransactionId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="PaymentTransactionId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSavedCardByPaymentTransactionIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetSavedCardByPaymentTransactionIdResult" nillable="true" type="q10:CreditCardRegistrationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RegisterCreditCardWithVerification">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="invalidCreditCardID" type="xs:int" />
+        <xs:element minOccurs="0" name="ALIAS" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CARDNO" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="emailAddresss" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="userIp" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="serviceName_MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RegisterCreditCardWithVerificationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="RegisterCreditCardWithVerificationResult" nillable="true" type="q11:RegisterCreditCardWithVerificationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UnRegisterOldCreditCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="invalidCreditCardId" type="xs:int" />
+        <xs:element minOccurs="0" name="newCreditCardId" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UnRegisterOldCreditCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="UnRegisterOldCreditCardResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelVoucherReservation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="reservationCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelVoucherReservationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CancelVoucherReservationResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReserveVoucher">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="voucherPIN" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReserveVoucherResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ReserveVoucherResult" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVoucher">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="voucherPIN" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVoucherResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetVoucherResult" nillable="true" type="q12:VoucherInfo" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByVoucher">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="voucherPIN" type="xs:long" />
+        <xs:element minOccurs="0" name="reservationCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q13:ArrayOfPaymentItem" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByVoucherResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="PayByVoucherResult" nillable="true" type="q14:VoucherClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAndDeleteExpiredCreditCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="creditCard" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAndDeleteExpiredCreditCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CheckAndDeleteExpiredCreditCardResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcessPaymentResponseFromExternalParty">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="payID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcessPaymentResponseFromExternalPartyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ProcessPaymentResponseFromExternalPartyResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcessPaymentResponseFromExternalPartySync">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="payID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcessPaymentResponseFromExternalPartySyncResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="ProcessPaymentResponseFromExternalPartySyncResult" nillable="true" type="q15:CreditCardRegistrationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RefundByCreditCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="paymenttransctionid" type="xs:int" />
+        <xs:element minOccurs="0" name="isRefund" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RefundByCreditCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="RefundByCreditCardResult" nillable="true" type="q16:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionById">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="paymenttransctionid" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionByIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetPaymentTransactionByIdResult" nillable="true" type="q17:PaymentTransactionsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelVoucherPayment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="orderID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="voucherPIN" type="xs:long" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelVoucherPaymentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CancelVoucherPaymentResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByPal">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cardID" type="xs:int" />
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q18:ArrayOfPaymentItem" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="PayByPalResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="PayByPalResult" nillable="true" type="q19:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompletePayByPalPayment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="paymentTransactionID" type="xs:int" />
+        <xs:element minOccurs="0" name="payerID" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompletePayByPalPaymentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="CompletePayByPalPaymentResult" nillable="true" type="q20:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCardLimit">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cardID" type="xs:int" />
+        <xs:element minOccurs="0" name="limit" type="xs:decimal" />
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="limitPeriod" type="q21:eSetLimitPeriod" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCardLimitResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="UpdateCardLimitResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardLimit">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cardID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardLimitResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetCardLimitResult" nillable="true" type="q22:CardLimit" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReplaceCreditCard">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="oldCreditCardID" type="xs:int" />
+        <xs:element minOccurs="0" name="newCreditCardID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReplaceCreditCardResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ReplaceCreditCardResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="creditCardIDs" nillable="true" type="q23:ArrayOfint" />
+        <xs:element minOccurs="0" name="fromDateTime" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="toDateTime" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetPaymentTransactionsResult" nillable="true" type="q24:ArrayOfPaymentTransaction" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardIDByCardProperties">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="firstSixDigts" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="lasFourDigits" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="expiry" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardIDByCardPropertiesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetCardIDByCardPropertiesResult" nillable="true" type="q25:ArrayOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionsAllStatuses">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="creditCardIDs" nillable="true" type="q26:ArrayOfint" />
+        <xs:element minOccurs="0" name="fromDateTime" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="toDateTime" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionsAllStatusesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetPaymentTransactionsAllStatusesResult" nillable="true" type="q27:ArrayOfPaymentTransaction" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllPaymentTransactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="fromDateTime" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="toDateTime" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetAllPaymentTransactionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetAllPaymentTransactionsResult" nillable="true" type="q28:ArrayOfPaymentTransaction" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcessPaymentResponseFromDirectFeedback">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="payID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="card_number" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="expiry_date" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="card_type" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="alias" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="response_code" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="response_message" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="command" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ProcessPaymentResponseFromDirectFeedbackResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ProcessPaymentResponseFromDirectFeedbackResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransaction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="paymentTransactionID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetPaymentTransactionResult" nillable="true" type="q29:PaymentTransaction" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPending3DSecurePaymentTransaction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cardID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPending3DSecurePaymentTransactionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetPending3DSecurePaymentTransactionResult" nillable="true" type="q30:PaymentTransaction" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RegisterCreditCardWithPayment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ALIAS" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertelno" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ownertown" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="cvc" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="emailAddresss" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="userIp" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="serviceName_MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q31:ArrayOfPaymentItem" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RegisterCreditCardWithPaymentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="RegisterCreditCardWithPaymentResult" nillable="true" type="q32:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RefundPayment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="paymentTransActionId" type="xs:int" />
+        <xs:element minOccurs="0" name="amount" type="xs:decimal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RefundPaymentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="RefundPaymentResult" nillable="true" type="q33:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardBlockingByPin">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="cardPin" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardBlockingByPinResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetCardBlockingByPinResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardBlockingByID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="id" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCardBlockingByIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="GetCardBlockingByIDResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

@@ -1,0 +1,638 @@
+﻿@{
+    ViewBag.Title = "Settings ,";
+}
+
+<link href="~/Content/Bootstrap/bootstrap.min.css" rel="stylesheet" />
+
+<div id="loading" style="display: none">
+    <img id="loading-image" src="~/Images/loading.gif" class="img-responsive center-block" alt="Loading..." />
+</div>
+
+@section featured {
+    <section class="featured">
+        <div class="content-wrapper" style="color:white">
+            <hgroup class="title">  
+                <h4>@ViewBag.Title</h4>
+                <h4>@ViewBag.Message</h4>
+            </hgroup>
+            <div class="container-fluid">
+    <div class="row">
+        <div id="flip_panel_QueueSettings" class="col-md-12 col-sm-12 col-xs-12  flip_panel">
+            <div style="float:left"><img width="30px" height="30px" src="~/Images/Queue_.png" /> Queue Settings</div>
+             <div style="float:right"><img src="~/Images/dots.png"  width="30px" height="30px" /></div>
+        </div>
+        <div id="flip_panel_QueueSettings_container" class="col-md-12 col-sm-12 col-xs-12 flip_panel_container" style="display:block">
+            <br />
+            <form class="form-horizontal" id="SocialshareProperties" >
+                <div class="form-group">
+                    <div class=" col-md-2 col-sm-3 col-xs-5 ">
+                        <label for="LBLSocialShare" class="control-label">Social-share</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-7" style="color:black">
+                  <select id="DDLSocialshare" style="height:33px">
+                    </select>
+                    </div>
+                  <div class="col-md-3 col-sm-3 col-xs-5">
+                        <input type="search" id="TXTSocialshareValue" class="form-control" placeholder="" disabled="disabled">
+                    </div>
+                     <div class="col-md-4 col-sm-3 col-xs-7 " id="DivUpdateSocialshare" >
+                     <button type="button" id="BTNUpdateSocialshare" class="btn btn-primary col-md-4  col-xs-12" disabled="disabled">Update</button>
+                         </div>
+                </div>
+                * To increase or decrease bump-up value for social share.
+            </form>
+            <hr />
+             <br />
+            <form class="form-horizontal" id="BumpUpProperties">
+                <div class="form-group">
+                    <div class=" col-md-2 col-sm-3 col-xs-4 ">
+                        <label for="LBLSocialShare" class="control-label">Enable-Queue</label>
+                    </div>
+
+                    <div class="col-sm-2 col-xs-3" style="color: black">
+                        <select id="Enable-Queue" style="height: 33px">
+                            <option value="true">True</option>
+                            <option value="false">False</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-4 col-sm-3 col-xs-5 " id="DivBTNBumpUp">
+                        <button type="button" id="EnableQueuing" class="btn btn-primary col-md-4  col-xs-12">Update</button>
+                    </div>
+                </div>
+                * To enable or disable the queue mechanism.
+            </form>
+            <hr />
+             <br />
+            <form class="form-horizontal" id="BumpUpProperties" >
+                <div class="form-group">
+                    <div class=" col-md-3 col-sm-3 col-xs-6 ">
+                        <label for="LBLSocialShare" class="control-label">Queue-Start from</label>
+                    </div>
+                  <div class="col-md-4 col-sm-3 col-xs-6">
+                        <input type="search" id="TXTQueue-Start" class="form-control"  required>
+                    </div>
+                     <div class="col-md-4 col-sm-3 col-xs-12 " id="DivBTNBumpUp" >
+                     <button type="button" id="Queue-Start" class="btn btn-primary col-md-4  col-xs-12">Update</button>
+                         </div>
+                </div>
+                * To add or modify the virtual users in queue,the Minimum value is (0).
+            </form>
+            <hr />
+             <br />
+            <form class="form-horizontal" id="BumpUpProperties" >
+                <div class="form-group">
+                    <div class=" col-md-3 col-sm-3 col-xs-6 ">
+                        <label for="LBLSocialShare" class="control-label">CountOfTopPosition</label>
+                    </div>
+                  <div class="col-md-4 col-sm-3 col-xs-6">
+                        <input type="search" id="TXTCount" class="form-control" >
+                    </div>
+                     <div class="col-md-4 col-sm-3 col-xs-12 " id="DivBTNBumpUp" >
+                     <button type="button" id="CountOf" class="btn btn-primary col-md-4  col-xs-12">Update</button>
+                         </div>
+                </div>
+                * To add or modify the number of windows (Bandwidth) of the queue,the Minimum value is (1).
+            </form>
+            <hr />
+        </div>
+    </div>
+
+<br />
+
+
+         <div class="row">
+        <div id="flip_panel_StarterPlan" class="col-md-12 col-sm-12 col-xs-12  flip_panel">
+            <div style="float:left"><img width="30px" height="30px" src="~/Images/StrarterPlan_.png" /> Starter Plan Settings</div>
+             <div style="float:right"><img src="~/Images/dots.png"  width="30px" height="30px" /></div>
+        </div>
+        <div id="flip_panel_StarterPlan_container" class="col-md-12 col-sm-12 col-xs-12 flip_panel_container" style="display:block">
+           <br />
+                        <table id="TBLStarterPlans" class="table table-bordered " style="display: none;cursor:pointer;font-size:11px">
+                            <tbody>
+                                <tr>
+                                    <th style="display:none">ID</th>
+                                    <th>Plan</th>
+                                    <th>Type</th>
+                                    <th>Value</th>
+                                    <th>Validity</th>
+                                    <th>Unit</th>
+                                    <th>Price</th>
+                                </tr>
+                            </tbody>
+                        </table>
+              <br />
+            <hr />
+            <br />
+                <form class="form-horizontal" id="FRMPlanName_PlanType" >
+                <div class="form-group">
+                    <div class=" col-md-2 col-sm-3 col-xs-4 ">
+                        <label for="LBLPlanName" class="control-label">Name</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-8" style="color:black">
+                        <input type="search" id="TXTPlanName" class="form-control" placeholder="">
+                    </div>
+
+
+                      <div class=" col-md-2 col-sm-3 col-xs-4 ">
+                        <label for="LBLPlanName" class="control-label">Type</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-8" style="color:black">
+                     <select id="DDLPlanType" style="height:33px;width:100%">
+                         <option value="DATA">Data</option>
+                         <option value="VOICE-INT">International minutes</option>
+                         <option  value="VOICE-LCL">Local minutes</option>
+                         <option value="SMS-INT">International SMS</option>
+                         <option value="SMS-LCL">Local SMS</option>
+                    </select>               
+                    </div>
+
+
+                </div>
+            </form>
+
+                            <form class="form-horizontal" id="FRMValue_Unit" >
+                <div class="form-group">
+                  
+
+                      <div class=" col-md-2 col-sm-3 col-xs-4 ">
+                        <label for="LBLValue" class="control-label">Value</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-8" style="color:black">
+                   <input type="search" id="TXTValue" class="form-control" placeholder="">
+                    </div>
+
+
+                          <div class=" col-md-2 col-sm-3 col-xs-4 ">
+                        <label for="LBLValue" class="control-label">Unit</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-8" style="color:black">
+                     <select id="DDLUnit" style="height:33px;width:100%">
+                          <option value="NA">NA</option>
+                         <option value="GB">GB</option>
+                         <option value="MB">MB</option>
+                         <option  value="Min">Min</option>
+                         <option  value="SMS">SMS</option> 
+                    </select>              
+                    </div>
+
+                </div>
+            </form>
+
+
+                  <form class="form-horizontal" id="FRMPrice_Validity" >
+                <div class="form-group">
+
+                       <div class=" col-md-2 col-sm-3 col-xs-4 ">
+                        <label for="LBLValue" class="control-label">Price</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-8" style="color:black">
+                 <input type="text" id="TXTPrice" class="form-control" placeholder="">  
+                    </div>
+
+                   <div class=" col-md-2 col-sm-3 col-xs-4 ">
+                        <label for="LBLValue" class="control-label">Validity</label>
+                    </div>
+                    <div class="col-md-3 col-sm-3 col-xs-8" style="color:black">
+                  <select id="DDLValidity" style="height:33px;width:100%">
+                        <option value="N/A">N/A</option>
+                         <option value="Month">Month</option>
+                         <option value="Week">Week</option>
+                         <option  value="Day">Day</option>
+                        
+                    </select>                               
+                    </div>
+                </div>
+            </form>
+
+                              <form class="form-horizontal" id="FRMUpdatePlanSettings" >
+                <div class="form-group">                
+                       <div class="col-md-8 col-sm-7 col-xs-12 col-md-offset-4 col-sm-offset-5 " style="color: black">
+                                    <button type="button" id="BTNUpdatePlanSettings" class="btn btn-primary col-sm-5 col-xs-12" disabled="disabled">Update Plan Settings </button>
+                                </div>
+                </div>
+ 
+            </form>
+             
+
+        </div>
+    </div>
+</div>
+        </div>
+    </section>
+}
+
+
+<script src="~/Scripts/jquery-1.12.4.min.js"></script>
+<script src="~/Scripts/Bootstrap/bootstrap.min.js"></script>
+
+<script type="text/javascript">
+    //#region QueueSettings
+    $(document).ready(function () {
+        GetSocialshareType();
+        GetQueueSettings();
+
+        $("#flip_panel_QueueSettings").click(function () {
+            $("#flip_panel_QueueSettings_container").slideToggle("fast");
+
+        });
+        $("#flip_panel_StarterPlan").click(function () {
+            $("#flip_panel_StarterPlan_container").slideToggle("fast");
+        });
+
+        $("#TXTSocialshareValue").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+
+
+        $("#TXTQueue-Start").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+
+
+        $("#TXTCount").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+
+        $("#TXTPrice").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+
+        $("#TXTValue").keydown(function (e) {
+            // Allow: backspace, delete, tab, escape, enter and .
+            if ($.inArray(e.keyCode, [46, 8, 9, 27, 13]) !== -1 ||
+                // Allow: Ctrl+A, Command+A
+                (e.keyCode == 65 && (e.ctrlKey === true || e.metaKey === true)) ||
+                // Allow: home, end, left, right, down, up
+                (e.keyCode >= 35 && e.keyCode <= 40)) {
+                // let it happen, don't do anything
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+    });
+    function GetSocialshareType() {
+        $.ajax({
+            url: '/AdministrationTool/Home/GetSocialshareType',
+            type: 'GET',
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                fillSocialshareType(response);
+            },
+            beforeSend: function () {
+                $('#loading').show();
+            },
+            complete: function () {
+                $('#loading').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            cache: false
+        });
+    }
+
+    function fillSocialshareType(response) {
+        ddl = $('#DDLSocialshare');
+        ddl.empty();
+        ddl.append('<option value=' + -99 + '>' + 'Please Select..' + '</option>');
+        for (var i = 0; i < response.length; i++) {
+            ddl.append('<option value=' + response[i].ID + '>' + response[i].Name + '</option>');
+        }
+    }
+
+
+    function fillSettings(response) {
+
+        $("#Enable-Queue").val(response.IsEnableQueuing.toLowerCase());
+        $("#TXTCount").val(response.CountOfHave.toLowerCase());
+        $("#TXTQueue-Start").val(response.QueueStartFrom);
+        
+    }
+    
+
+
+    function GetQueueSettings() {
+        $.ajax({
+            url: '/AdministrationTool/Home/GetQueueSettings',
+            type: 'GET',
+            data: {  },
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                fillSettings(response);
+            },
+            beforeSend: function () {
+                $('#loading').show();
+            },
+            complete: function () {
+                $('#loading').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            cache: false
+        });
+    }
+
+    function UpdateSettings( changevalue, typeofsettings) {
+        $.ajax({
+            url: '/AdministrationTool/Home/UpdateSettings',
+            type: 'POST',
+            data: "{changevalue:'" + changevalue + "', typeofsettings:'" + parseInt(typeofsettings) + "'}",
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function () {
+                GetSocialshareType();
+            },
+            beforeSend: function () {
+                $('#loading').show();
+            },
+            complete: function () {
+                $('#loading').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            cache: false
+        });
+    }
+
+
+    $("#BTNUpdateSocialshare").click(function () {
+        var changevalue = $("#TXTSocialshareValue");
+        var typeofsettings = $('#DDLSocialshare option:selected ').val();
+        if (confirm('Update Social share value,Are you sure?')) {
+            if (changevalue != '') {
+                UpdateSettings(changevalue.val(), typeofsettings);
+                changevalue.val('');
+                $("#TXTSocialshareValue").prop("disabled", true);
+                $("#BTNUpdateSocialshare").prop("disabled", true);
+
+            } else {
+                alert("Please Select Social Type");
+            }
+        }
+    });
+
+    $("#EnableQueuing").click(function () {
+        var changevalue = $('#Enable-Queue option:selected ').val();
+        var typeofsettings = 6;
+        if (confirm('Update enabling queue status,Are you sure?')) {
+            UpdateSettings(changevalue, typeofsettings);
+        }
+    });
+
+    $("#Queue-Start").click(function () {
+        var changevalue = $('#TXTQueue-Start').val();
+        var typeofsettings = 3;
+        var reg = new RegExp('^[0-9]{1,10}$');
+        if (confirm('Update the count of virtual users in queue,Are you sure?')) {
+            if (changevalue == '') {
+                alert("Please Add value");
+            } else if (reg.test(changevalue)) {
+                UpdateSettings(changevalue, typeofsettings);
+            } else {
+                alert("number-only-Just");
+            }
+        }
+    });
+
+    $("#CountOf").click(function () {
+        var changevalue = $('#TXTCount').val();
+        var typeofsettings = 4;
+        if (confirm('Update the bandwidth of the queue,Are you sure?')) {
+
+            if (changevalue == '' ) {
+                alert("Please Add value ");
+            } else if (parseInt(changevalue) < 1) {
+                alert("the Minimum value is (1).");
+            } else {
+                UpdateSettings(changevalue, typeofsettings);
+            }
+        }
+    });
+
+    function fillval(ID) {
+        $("#TXTSocialshareValue").val(ID);
+    }
+
+    function getsocialval(ID) {
+        $.ajax({
+            url: '/AdministrationTool/Home/getsocialval',
+            type: 'GET',
+            data: {ID: parseInt(ID) },
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function (ID) {
+                fillval(ID);
+            },
+            beforeSend: function () {
+                $('#loading').show();
+            },
+            complete: function () {
+                $('#loading').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            cache: false
+        });
+    }
+
+    $("#DDLSocialshare").change(function () {
+
+        var str = $('#DDLSocialshare').val()
+        if (str != -99) {
+            $("#TXTSocialshareValue").prop("disabled", false);
+            $("#BTNUpdateSocialshare").prop("disabled", false);
+            getsocialval(str);
+        }
+        else {
+            $("#TXTSocialshareValue").prop("disabled", true);
+            $("#BTNUpdateSocialshare").prop("disabled", true);
+            $("#TXTSocialshareValue").val('');
+        }
+         
+
+        
+    });
+    //#endregion QueueSettings
+
+    $(document).ready(function () {
+
+        GetStarterPlansAjax();
+
+    });
+
+        $('#TBLStarterPlans').on('click', 'tbody tr:not(:first-child)', function (event) {
+            $(this).addClass('highlight').siblings().removeClass('highlight');
+        var row = $(this).find('td:first').text();
+        GetStarterPlanByID(row);
+        $("#BTNUpdatePlanSettings").prop("disabled", false);
+
+       
+
+    });
+
+    function GetStarterPlansAjax() {
+        $.ajax({
+            url: '/AdministrationTool/Home/GetStarterPlan',
+            type: 'GET',
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                fillPlans(response);
+            },
+            beforeSend: function () {
+                $('#loading').show();
+            },
+            complete: function () {
+                $('#loading').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            cache: false
+        })
+    }
+
+    function fillPlansByID(response) {
+        $("#TXTPlanName").val(response.PlanName);
+        $("#TXTValue").val(response.Value);
+        $("#TXTPrice").val(response.Price);
+        $("#DDLUnit").val(response.Unit);
+        $("#DDLPlanType").val(response.PlanType);
+        $("#DDLValidity").val(response.Validity);
+        
+
+    }
+    function GetStarterPlanByID(ID) {
+        $.ajax({
+            url: '/AdministrationTool/Home/GetStarterPlanByID',
+            type: 'GET',
+            dataType: 'json',
+            data: { ID: parseInt(ID) },
+            contentType: 'application/json; charset=utf-8',
+            success: function (response) {
+                fillPlansByID(response);
+                storeData('ID', ID);
+            },
+            beforeSend: function () {
+                $('#loading').show();
+            },
+            complete: function () {
+                $('#loading').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            cache: false
+        })
+    }
+
+    function UpdatePlanSettings(ID,  PlanName, Value,  PlanType,  Unit,  Validity,  Price) {
+        $.ajax({
+            url: '/AdministrationTool/Home/UpdateStarterPlan',
+            type: 'POST',
+            data: "{ID:'" + ID + "', PlanName:'" + PlanName + "', Value:'" + Value + "', PlanType:'" + PlanType + "', Unit:'" + Unit + "', Validity:'" + Validity + "', Price:'" + Price + "'}",
+            dataType: 'json',
+            contentType: 'application/json; charset=utf-8',
+            success: function () {
+                GetStarterPlansAjax();
+            },
+            beforeSend: function () {
+                $('#loading').show();
+            },
+            complete: function () {
+                $('#loading').hide();
+            },
+            error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            cache: false
+        });
+    }
+
+    function storeData(key, value) {
+        $("body").data(key, value);
+    }
+
+    $("#BTNUpdatePlanSettings").click(function () {
+        ID = parseInt($("body").data('ID'));
+        PlanName= $("#TXTPlanName").val();
+        Value=$("#TXTValue").val();
+        Price=$("#TXTPrice").val();
+        Unit=$("#DDLUnit").val();
+        PlanType=$("#DDLPlanType").val();
+        Validity = $("#DDLValidity").val();
+
+        UpdatePlanSettings(ID, PlanName, Value, PlanType, Unit, Validity, Price);
+    });
+    function fillPlans(response) {
+        var TBLStarterPlans = $('#TBLStarterPlans')
+        TBLStarterPlans.find('tr:gt(0)').remove()
+        if (response.length > 0) {
+            TBLStarterPlans.css('display', '');
+        }
+        else {
+            TBLuser.css('display', 'none');
+        }
+        for (var i = 0; i < response.length; i++) {
+            TBLStarterPlans.find('tbody')
+           .append(
+           '<tr>' +
+           '<td style="display:none">' + response[i].ID + '</td>' +
+           '<td>' + response[i].PlanName + '</td>' +
+            '<td>' + response[i].PlanType + '</td>' +
+           '<td>' + response[i].Value + '</td>' +
+           '<td>' + response[i].Validity + '</td>' +
+           '<td>' + response[i].Unit + '</td>' +
+            '<td>' + response[i].Price + ' AED' + '</td>'                
+           )
+        }
+    }
+
+  
+
+    
+
+</script>

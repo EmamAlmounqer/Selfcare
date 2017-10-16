@@ -1,0 +1,84 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.General;
+using System.Runtime.Serialization;
+
+
+namespace LP.WSC.Micro.DataContract.RegisterDevice
+{
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+        //[DataMember]
+        //public bool result { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UserDevice : ReturnResponse
+    {
+        [DataMember]
+        public string DeviceID { set; get; }
+        [DataMember]
+        public string Token { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string ChannelID { set; get; }
+        [DataMember]
+        public List<Channel> ChannelPermissions { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Channel 
+    {
+        [DataMember]
+        public int ChannelID { set; get; }
+        [DataMember]
+        public string ChannelName { set; get; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public enum ParamID
+    {
+        [EnumMember]
+        DeviceID = 1,
+        [EnumMember]
+        Token = 2,
+        [EnumMember]
+        Email = 3,
+        [EnumMember]
+        MSISDN = 4
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum TypeIDs
+    {
+        [EnumMember]
+        Push = 1,
+        [EnumMember]
+        Inbox = 2,
+        [EnumMember]
+        Email = 3,
+        [EnumMember]
+        SMS = 4,
+
+    }
+
+
+
+
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="465f17d0-7033-4ba9-86c4-5be90ccd0739" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ExtendedService.xsd" MetadataType="Schema" ID="2fb75dee-f625-456f-9da6-11691ee56759" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?xsd=xsd4" />
+    <MetadataFile FileName="ExtendedService.disco" MetadataType="Disco" ID="b3af3cac-4056-4604-8b44-14b7f051ba93" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?disco" />
+    <MetadataFile FileName="ExtendedService1.xsd" MetadataType="Schema" ID="f62224d3-8b9f-4731-a49f-0220fdde5886" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?xsd=xsd5" />
+    <MetadataFile FileName="ExtendedService.wsdl" MetadataType="Wsdl" ID="2d53c1e6-8b29-4567-b499-d26ac574d2dd" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?wsdl" />
+    <MetadataFile FileName="ExtendedService2.xsd" MetadataType="Schema" ID="da479dff-fe36-46d0-aeec-f4579a760ff8" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?xsd=xsd0" />
+    <MetadataFile FileName="ExtendedService3.xsd" MetadataType="Schema" ID="c2e59e0f-623a-4f24-bacd-fbdb8b778051" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?xsd=xsd3" />
+    <MetadataFile FileName="ExtendedService4.xsd" MetadataType="Schema" ID="933484a4-5500-4dfe-98ed-dbada43c3554" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?xsd=xsd2" />
+    <MetadataFile FileName="ExtendedService5.xsd" MetadataType="Schema" ID="4998a751-1331-40b3-afe4-1c268bb7039b" SourceId="1" SourceUrl="http://10.4.1.24/LP.OMS.ManualWorkflow.WCFHostExtended/ExtendedService.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

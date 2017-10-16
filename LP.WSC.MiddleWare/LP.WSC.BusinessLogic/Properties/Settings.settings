@@ -1,0 +1,48 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="LP.WSC.BusinessLogic.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="LP_WSC_BusinessLogic_EmailProxy_EmailSenderService" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.35/EmailProxy/EmailSenderService.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_MigratePostToPreWS_MigratePostToPreWS" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MigratePostToPreWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_MigratePreToPostWS_MigratePreToPostWS" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MigratePreToPostWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_ExchangePricePlanWS_ExchangePricePlanWS" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/ExchangePricePlanWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_UpdateEmailWS_UpdateEmailWS" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/UpdateEmailWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_osamaTestOne_MigratePreToPostWS" Type="System.String" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MigratePreToPostWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_VMNobillAPIs_NobillCalls" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.48/FRiENDiAPIs_WSC/NobillCalls.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_DownloadBillInvoice_DownloadBillInvoiceWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/DownloadBillInvoiceWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_EskaPaymentService_PaymentsWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/PaymentsWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_PaymentHistory_PaymentHistoryWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/PaymentHistoryWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_GetBillingPaymentDetails_BillingPaymentDetailsWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/BillingPaymentDetailsWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_AddTicketWS_AddTicketWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/AddTicketWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_PricePlanValidations_MSISDNSwapValidationsWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/MSISDNSwapValidationsWS.asmx</Value>
+    </Setting>
+    <Setting Name="LP_WSC_BusinessLogic_YouSaveWS_YouSaveWS" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.4.1.77/Services/VMKSAServices/WebSelfCare/YouSaveWS.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

@@ -1,0 +1,1717 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="CreditManagementService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+      <xs:import namespace="http://schemas.microsoft.com/Message" />
+      <xs:element name="RegisterCreditCard">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="ALIAS" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="CARDNO" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegisterCreditCardResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="RegisterCreditCardResult" nillable="true" type="q1:RegisterCreditCardRespinse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ChangeCreditCardInfo">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="ID" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="ALIAS" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="CARDNO" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ChangeCreditCardInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ChangeCreditCardInfoResult" nillable="true" type="q2:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetCreditCardInfo">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetCreditCardInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetCreditCardInfoResult" nillable="true" type="q3:CreditCardResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnSubscribeRecurrent">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnSubscribeRecurrentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UnSubscribeRecurrentResult" nillable="true" type="q4:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SubscribeRecurrent">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="dayOfMonth" type="xs:int" />
+            <xs:element minOccurs="0" name="denominationID" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="cardid" type="xs:int" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SubscribeRecurrentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="SubscribeRecurrentResult" nillable="true" type="q5:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnsubscribeThreshold">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnsubscribeThresholdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UnsubscribeThresholdResult" nillable="true" type="q6:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SubscribeThreshold">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="threSholdAmount" type="xs:int" />
+            <xs:element minOccurs="0" name="denominationID" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="cardid" type="xs:int" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SubscribeThresholdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="SubscribeThresholdResult" nillable="true" type="q7:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CreditTransfer">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="SourcePin" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="DestinationPhoneNumber" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="AmountToTransfer" type="xs:decimal" />
+            <xs:element minOccurs="0" name="DestinationIdNumber" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CreditTransferResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="CreditTransferResult" nillable="true" type="q8:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OneTimeRechargeByCard">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="alias" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="denominationID" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="OneTimeRechargeByCardResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="OneTimeRechargeByCardResult" nillable="true" type="q9:OneTimeRechargeResults" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PayPostPaidBillByCard">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="alias" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="amount" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PayPostPaidBillByCardResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="PayPostPaidBillByCardResult" nillable="true" type="q10:PayPostPaidBillResults" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="InternationalAirtimeTransfe">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="DesitnationMSISDN" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="destAmount" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="localValue" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="destCurrency" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="InternationalAirtimeTransfeResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="InternationalAirtimeTransfeResult" nillable="true" type="q11:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetMSISDNDenomnationInfo">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="DesitnationMSISDN" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetMSISDNDenomnationInfoResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetMSISDNDenomnationInfoResult" nillable="true" type="q12:MsisdnDenomnationInfoResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPrePaidAccountBalance">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetPrePaidAccountBalanceResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetPrePaidAccountBalanceResult" nillable="true" type="q13:AccountBalance" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="getReFillDenomination">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="getReFillDenominationResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="getReFillDenominationResult" nillable="true" type="q14:DenominationRespons" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetCreditTransferDenominations">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetCreditTransferDenominationsResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetCreditTransferDenominationsResult" nillable="true" type="q15:DenominationRespons_creditmng" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmOneTimeRecharge">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmOneTimeRechargeResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ConfirmOneTimeRechargeResult" nillable="true" type="q16:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmPayPostPaidBill">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmPayPostPaidBillResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ConfirmPayPostPaidBillResult" nillable="true" type="q17:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RechargeByVoucher">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="voucherCode" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="DestinationIdNumber" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RechargeByVoucherResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="RechargeByVoucherResult" nillable="true" type="q18:VoucherRefillDataResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SubscribeBilling">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="dayOfMonth" type="xs:int" />
+            <xs:element minOccurs="0" name="amount" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="cardid" type="xs:int" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SubscribeBillingResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="SubscribeBillingResult" nillable="true" type="q19:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnSubscribeBilling">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnSubscribeBillingResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UnSubscribeBillingResult" nillable="true" type="q20:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CheckSubscribeThreshold">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CheckSubscribeThresholdResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="CheckSubscribeThresholdResult" nillable="true" type="q21:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CheckSubscribeRecurrent">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CheckSubscribeRecurrentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="CheckSubscribeRecurrentResult" nillable="true" type="q22:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CheckSubscribebillRecurrent">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="CheckSubscribebillRecurrentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="CheckSubscribebillRecurrentResult" nillable="true" type="q23:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RechargOnThresholdAmountLow">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RechargOnThresholdAmountLowResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="RechargOnThresholdAmountLowResult" nillable="true" type="q24:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="YouSave">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="YouSaveResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="YouSaveResult" nillable="true" type="q25:CRM_USSD_YouSaveResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="IncreaseCreditLimitByCard">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="alias" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="IncreaseCreditLimitByCardResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="IncreaseCreditLimitByCardResult" nillable="true" type="q26:IncreaseCreditLimitResults" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmIncreaseCreditLimitByCard">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmIncreaseCreditLimitByCardResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ConfirmIncreaseCreditLimitByCardResult" nillable="true" type="q27:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DecreaseCreditLimit">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="Amount" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DecreaseCreditLimitResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="DecreaseCreditLimitResult" nillable="true" type="q28:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetBillingPaymentDetail">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetBillingPaymentDetailResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetBillingPaymentDetailResult" nillable="true" type="q29:BillingPaymentDetailResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ChangeVirginPin">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="pin" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ChangeVirginPinResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ChangeVirginPinResult" nillable="true" type="q30:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DownloadBillInvoice">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="InvoiceNumber" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="DownloadBillInvoiceResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q31="http://schemas.microsoft.com/Message" name="DownloadBillInvoiceResult" type="q31:StreamBody" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PostpaidBillHistory">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="Lang" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="NumberOfRecords" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PostpaidBillHistoryResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="PostpaidBillHistoryResult" nillable="true" type="q32:PostpaidBillHisoryResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnRegisterCreditCard">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UnRegisterCreditCardResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UnRegisterCreditCardResult" nillable="true" type="q33:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmPayfortPayment">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="orderId" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="status" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConfirmPayfortPaymentResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ConfirmPayfortPaymentResult" nillable="true" type="q34:booleanResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="anyType" nillable="true" type="xs:anyType" />
+      <xs:element name="anyURI" nillable="true" type="xs:anyURI" />
+      <xs:element name="base64Binary" nillable="true" type="xs:base64Binary" />
+      <xs:element name="boolean" nillable="true" type="xs:boolean" />
+      <xs:element name="byte" nillable="true" type="xs:byte" />
+      <xs:element name="dateTime" nillable="true" type="xs:dateTime" />
+      <xs:element name="decimal" nillable="true" type="xs:decimal" />
+      <xs:element name="double" nillable="true" type="xs:double" />
+      <xs:element name="float" nillable="true" type="xs:float" />
+      <xs:element name="int" nillable="true" type="xs:int" />
+      <xs:element name="long" nillable="true" type="xs:long" />
+      <xs:element name="QName" nillable="true" type="xs:QName" />
+      <xs:element name="short" nillable="true" type="xs:short" />
+      <xs:element name="string" nillable="true" type="xs:string" />
+      <xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte" />
+      <xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt" />
+      <xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong" />
+      <xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort" />
+      <xs:element name="char" nillable="true" type="tns:char" />
+      <xs:simpleType name="char">
+        <xs:restriction base="xs:int" />
+      </xs:simpleType>
+      <xs:element name="duration" nillable="true" type="tns:duration" />
+      <xs:simpleType name="duration">
+        <xs:restriction base="xs:duration">
+          <xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?" />
+          <xs:minInclusive value="-P10675199DT2H48M5.4775808S" />
+          <xs:maxInclusive value="P10675199DT2H48M5.4775807S" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="guid" nillable="true" type="tns:guid" />
+      <xs:simpleType name="guid">
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:attribute name="FactoryType" type="xs:QName" />
+      <xs:attribute name="Id" type="xs:ID" />
+      <xs:attribute name="Ref" type="xs:IDREF" />
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xs:complexType name="RegisterCreditCardRespinse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="ID" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="RegisterCreditCardRespinse" nillable="true" type="tns:RegisterCreditCardRespinse" />
+      <xs:complexType name="ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Response" nillable="true" type="tns:ResponseResult" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ReturnResponse" nillable="true" type="tns:ReturnResponse" />
+      <xs:complexType name="ResponseResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Code" type="xs:int" />
+          <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+          <xs:element minOccurs="0" name="SuccessMessage" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ResponseResult" nillable="true" type="tns:ResponseResult" />
+      <xs:complexType name="booleanResult">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="result" type="xs:boolean" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="booleanResult" nillable="true" type="tns:booleanResult" />
+      <xs:complexType name="CreditCardResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="result" nillable="true" type="tns:ArrayOfCreditCardInfoResp" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CreditCardResponse" nillable="true" type="tns:CreditCardResponse" />
+      <xs:complexType name="ArrayOfCreditCardInfoResp">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="CreditCardInfoResp" nillable="true" type="tns:CreditCardInfoResp" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfCreditCardInfoResp" nillable="true" type="tns:ArrayOfCreditCardInfoResp" />
+      <xs:complexType name="CreditCardInfoResp">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ALIAS" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CARDNO" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CardType" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="HolderName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="ID" type="xs:int" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="CreditCardInfoResp" nillable="true" type="tns:CreditCardInfoResp" />
+      <xs:complexType name="OneTimeRechargeResults">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="HTML_ANSWER" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="OrderID" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="OneTimeRechargeResults" nillable="true" type="tns:OneTimeRechargeResults" />
+      <xs:complexType name="PayPostPaidBillResults">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="HTML_ANSWER" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="OrderID" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PayPostPaidBillResults" nillable="true" type="tns:PayPostPaidBillResults" />
+      <xs:complexType name="MsisdnDenomnationInfoResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="result" nillable="true" type="tns:ArrayOfMsisdnDenomnationInfo" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="MsisdnDenomnationInfoResponse" nillable="true" type="tns:MsisdnDenomnationInfoResponse" />
+      <xs:complexType name="ArrayOfMsisdnDenomnationInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="MsisdnDenomnationInfo" nillable="true" type="tns:MsisdnDenomnationInfo" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfMsisdnDenomnationInfo" nillable="true" type="tns:ArrayOfMsisdnDenomnationInfo" />
+      <xs:complexType name="MsisdnDenomnationInfo">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="DestAmount" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DestCurrency" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="LocalAmount" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="MsisdnDenomnationInfo" nillable="true" type="tns:MsisdnDenomnationInfo" />
+      <xs:complexType name="AccountBalance">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="Balance" type="xs:decimal" />
+              <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="AccountBalance" nillable="true" type="tns:AccountBalance" />
+      <xs:complexType name="DenominationRespons">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="result" nillable="true" type="tns:ArrayOfDenomination" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="DenominationRespons" nillable="true" type="tns:DenominationRespons" />
+      <xs:complexType name="ArrayOfDenomination">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Denomination" nillable="true" type="tns:Denomination" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfDenomination" nillable="true" type="tns:ArrayOfDenomination" />
+      <xs:complexType name="Denomination">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Id" type="xs:int" />
+          <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Denomination" nillable="true" type="tns:Denomination" />
+      <xs:complexType name="DenominationRespons_creditmng">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="result" nillable="true" type="q1:ArrayOfdecimal" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="DenominationRespons_creditmng" nillable="true" type="tns:DenominationRespons_creditmng" />
+      <xs:complexType name="VoucherRefillDataResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="result" nillable="true" type="tns:VoucherRefillData" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="VoucherRefillDataResponse" nillable="true" type="tns:VoucherRefillDataResponse" />
+      <xs:complexType name="VoucherRefillData">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="balance" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="balanceCurrency" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="refillAmount" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="VoucherRefillData" nillable="true" type="tns:VoucherRefillData" />
+      <xs:complexType name="CRM_USSD_YouSaveResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="ResultValue" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="CRM_USSD_YouSaveResponse" nillable="true" type="tns:CRM_USSD_YouSaveResponse" />
+      <xs:complexType name="IncreaseCreditLimitResults">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="HTML_ANSWER" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="OrderID" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="IncreaseCreditLimitResults" nillable="true" type="tns:IncreaseCreditLimitResults" />
+      <xs:complexType name="BillingPaymentDetailResult">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="Results" nillable="true" type="tns:BillingPaymentDetail" />
+              <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="BillingPaymentDetailResult" nillable="true" type="tns:BillingPaymentDetailResult" />
+      <xs:complexType name="BillingPaymentDetail">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Date" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DueAmount" type="xs:double" />
+          <xs:element minOccurs="0" name="DueDate" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="InvoiceNo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="OOBUA" type="xs:double" />
+          <xs:element minOccurs="0" name="Package" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="SavedAmount" type="xs:double" />
+          <xs:element minOccurs="0" name="SelectedTier" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="TotalDueAmount" type="xs:double" />
+          <xs:element minOccurs="0" name="YourTier" nillable="true" type="tns:ArrayOfTierDetail" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="BillingPaymentDetail" nillable="true" type="tns:BillingPaymentDetail" />
+      <xs:complexType name="ArrayOfTierDetail">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="TierDetail" nillable="true" type="tns:TierDetail" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfTierDetail" nillable="true" type="tns:ArrayOfTierDetail" />
+      <xs:complexType name="TierDetail">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Data" type="xs:double" />
+          <xs:element minOccurs="0" name="OffnetMinutes" type="xs:double" />
+          <xs:element minOccurs="0" name="OffnetSMS" type="xs:double" />
+          <xs:element minOccurs="0" name="OnnetMinutes" type="xs:double" />
+          <xs:element minOccurs="0" name="OnnetSMS" type="xs:double" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="TierDetail" nillable="true" type="tns:TierDetail" />
+      <xs:complexType name="PostpaidBillHisoryResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="InvoicesList" nillable="true" type="tns:ArrayOfBill" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="PostpaidBillHisoryResponse" nillable="true" type="tns:PostpaidBillHisoryResponse" />
+      <xs:complexType name="ArrayOfBill">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="Bill" nillable="true" type="tns:Bill" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfBill" nillable="true" type="tns:ArrayOfBill" />
+      <xs:complexType name="Bill">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="BillAmount" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BillDate" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="BillDueDate" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="InvoiceNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Month" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="Bill" nillable="true" type="tns:Bill" />
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:complexType name="ValidationFault">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ValidationFault" nillable="true" type="tns:ValidationFault" />
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/Arrays" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:complexType name="ArrayOfdecimal">
+        <xs:sequence>
+          <xs:element minOccurs="0" maxOccurs="unbounded" name="decimal" type="xs:decimal" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ArrayOfdecimal" nillable="true" type="tns:ArrayOfdecimal" />
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.microsoft.com/Message" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/Message" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:simpleType name="StreamBody">
+        <xs:restriction base="xs:base64Binary" />
+      </xs:simpleType>
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="ICreditManagementService_RegisterCreditCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCreditCard" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RegisterCreditCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCreditCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RegisterCreditCard_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q1="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q1:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ChangeCreditCardInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeCreditCardInfo" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ChangeCreditCardInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeCreditCardInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ChangeCreditCardInfo_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q2="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q2:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetCreditCardInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditCardInfo" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetCreditCardInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditCardInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetCreditCardInfo_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q3="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q3:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnSubscribeRecurrent_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnSubscribeRecurrent" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnSubscribeRecurrent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnSubscribeRecurrentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnSubscribeRecurrent_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q4="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q4:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeRecurrent_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeRecurrent" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeRecurrent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeRecurrentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeRecurrent_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q5="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q5:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnsubscribeThreshold_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnsubscribeThreshold" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnsubscribeThreshold_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnsubscribeThresholdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnsubscribeThreshold_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q6="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q6:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeThreshold_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeThreshold" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeThreshold_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeThresholdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeThreshold_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q7="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q7:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CreditTransfer_InputMessage">
+    <wsdl:part name="parameters" element="tns:CreditTransfer" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CreditTransfer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CreditTransferResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CreditTransfer_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q8="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q8:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_OneTimeRechargeByCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:OneTimeRechargeByCard" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_OneTimeRechargeByCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:OneTimeRechargeByCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_OneTimeRechargeByCard_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q9="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q9:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_PayPostPaidBillByCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayPostPaidBillByCard" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_PayPostPaidBillByCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayPostPaidBillByCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_PayPostPaidBillByCard_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q10="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q10:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_InternationalAirtimeTransfe_InputMessage">
+    <wsdl:part name="parameters" element="tns:InternationalAirtimeTransfe" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_InternationalAirtimeTransfe_OutputMessage">
+    <wsdl:part name="parameters" element="tns:InternationalAirtimeTransfeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_InternationalAirtimeTransfe_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q11="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q11:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetMSISDNDenomnationInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSISDNDenomnationInfo" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetMSISDNDenomnationInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetMSISDNDenomnationInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetMSISDNDenomnationInfo_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q12="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q12:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetPrePaidAccountBalance_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrePaidAccountBalance" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetPrePaidAccountBalance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPrePaidAccountBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetPrePaidAccountBalance_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q13="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q13:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_getReFillDenomination_InputMessage">
+    <wsdl:part name="parameters" element="tns:getReFillDenomination" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_getReFillDenomination_OutputMessage">
+    <wsdl:part name="parameters" element="tns:getReFillDenominationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_getReFillDenomination_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q14="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q14:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetCreditTransferDenominations_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditTransferDenominations" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetCreditTransferDenominations_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditTransferDenominationsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetCreditTransferDenominations_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q15="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q15:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmOneTimeRecharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmOneTimeRecharge" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmOneTimeRecharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmOneTimeRechargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmOneTimeRecharge_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q16="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q16:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmPayPostPaidBill_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmPayPostPaidBill" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmPayPostPaidBill_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmPayPostPaidBillResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmPayPostPaidBill_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q17:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RechargeByVoucher_InputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeByVoucher" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RechargeByVoucher_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RechargeByVoucherResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RechargeByVoucher_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q18:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeBilling_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeBilling" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeBilling_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeBillingResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_SubscribeBilling_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q19:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnSubscribeBilling_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnSubscribeBilling" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnSubscribeBilling_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnSubscribeBillingResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnSubscribeBilling_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q20:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribeThreshold_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSubscribeThreshold" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribeThreshold_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSubscribeThresholdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribeThreshold_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q21="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q21:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribeRecurrent_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSubscribeRecurrent" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribeRecurrent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSubscribeRecurrentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribeRecurrent_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q22="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q22:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribebillRecurrent_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSubscribebillRecurrent" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribebillRecurrent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckSubscribebillRecurrentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_CheckSubscribebillRecurrent_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q23="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q23:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RechargOnThresholdAmountLow_InputMessage">
+    <wsdl:part name="parameters" element="tns:RechargOnThresholdAmountLow" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RechargOnThresholdAmountLow_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RechargOnThresholdAmountLowResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_RechargOnThresholdAmountLow_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q24="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q24:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_YouSave_InputMessage">
+    <wsdl:part name="parameters" element="tns:YouSave" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_YouSave_OutputMessage">
+    <wsdl:part name="parameters" element="tns:YouSaveResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_YouSave_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q25="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q25:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_IncreaseCreditLimitByCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:IncreaseCreditLimitByCard" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_IncreaseCreditLimitByCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IncreaseCreditLimitByCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_IncreaseCreditLimitByCard_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q26="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q26:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmIncreaseCreditLimitByCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmIncreaseCreditLimitByCard" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmIncreaseCreditLimitByCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmIncreaseCreditLimitByCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmIncreaseCreditLimitByCard_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q27="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q27:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_DecreaseCreditLimit_InputMessage">
+    <wsdl:part name="parameters" element="tns:DecreaseCreditLimit" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_DecreaseCreditLimit_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DecreaseCreditLimitResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_DecreaseCreditLimit_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q28="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q28:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetBillingPaymentDetail_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingPaymentDetail" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetBillingPaymentDetail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBillingPaymentDetailResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_GetBillingPaymentDetail_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q29="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q29:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ChangeVirginPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeVirginPin" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ChangeVirginPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangeVirginPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ChangeVirginPin_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q30="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q30:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_DownloadBillInvoice_InputMessage">
+    <wsdl:part name="parameters" element="tns:DownloadBillInvoice" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_DownloadBillInvoice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DownloadBillInvoiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_DownloadBillInvoice_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q31="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q31:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_PostpaidBillHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:PostpaidBillHistory" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_PostpaidBillHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PostpaidBillHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_PostpaidBillHistory_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q32="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q32:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnRegisterCreditCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnRegisterCreditCard" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnRegisterCreditCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnRegisterCreditCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_UnRegisterCreditCard_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q33="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q33:ValidationFault" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmPayfortPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmPayfortPayment" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmPayfortPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmPayfortPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="ICreditManagementService_ConfirmPayfortPayment_ValidationFaultFault_FaultMessage">
+    <wsdl:part xmlns:q34="http://schemas.datacontract.org/2004/07/WCF.Validation.Engine" name="detail" element="q34:ValidationFault" />
+  </wsdl:message>
+  <wsdl:portType name="ICreditManagementService">
+    <wsdl:operation name="RegisterCreditCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/RegisterCreditCard" message="tns:ICreditManagementService_RegisterCreditCard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/RegisterCreditCardResponse" message="tns:ICreditManagementService_RegisterCreditCard_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/RegisterCreditCardValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_RegisterCreditCard_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCreditCardInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/ChangeCreditCardInfo" message="tns:ICreditManagementService_ChangeCreditCardInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/ChangeCreditCardInfoResponse" message="tns:ICreditManagementService_ChangeCreditCardInfo_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/ChangeCreditCardInfoValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_ChangeCreditCardInfo_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCreditCardInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/GetCreditCardInfo" message="tns:ICreditManagementService_GetCreditCardInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/GetCreditCardInfoResponse" message="tns:ICreditManagementService_GetCreditCardInfo_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/GetCreditCardInfoValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_GetCreditCardInfo_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnSubscribeRecurrent">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/UnSubscribeRecurrent" message="tns:ICreditManagementService_UnSubscribeRecurrent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/UnSubscribeRecurrentResponse" message="tns:ICreditManagementService_UnSubscribeRecurrent_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/UnSubscribeRecurrentValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_UnSubscribeRecurrent_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeRecurrent">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeRecurrent" message="tns:ICreditManagementService_SubscribeRecurrent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeRecurrentResponse" message="tns:ICreditManagementService_SubscribeRecurrent_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeRecurrentValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_SubscribeRecurrent_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnsubscribeThreshold">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/UnsubscribeThreshold" message="tns:ICreditManagementService_UnsubscribeThreshold_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/UnsubscribeThresholdResponse" message="tns:ICreditManagementService_UnsubscribeThreshold_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/UnsubscribeThresholdValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_UnsubscribeThreshold_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeThreshold">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeThreshold" message="tns:ICreditManagementService_SubscribeThreshold_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeThresholdResponse" message="tns:ICreditManagementService_SubscribeThreshold_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeThresholdValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_SubscribeThreshold_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CreditTransfer">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/CreditTransfer" message="tns:ICreditManagementService_CreditTransfer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/CreditTransferResponse" message="tns:ICreditManagementService_CreditTransfer_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/CreditTransferValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_CreditTransfer_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="OneTimeRechargeByCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/OneTimeRechargeByCard" message="tns:ICreditManagementService_OneTimeRechargeByCard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/OneTimeRechargeByCardResponse" message="tns:ICreditManagementService_OneTimeRechargeByCard_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/OneTimeRechargeByCardValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_OneTimeRechargeByCard_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PayPostPaidBillByCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/PayPostPaidBillByCard" message="tns:ICreditManagementService_PayPostPaidBillByCard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/PayPostPaidBillByCardResponse" message="tns:ICreditManagementService_PayPostPaidBillByCard_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/PayPostPaidBillByCardValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_PayPostPaidBillByCard_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="InternationalAirtimeTransfe">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/InternationalAirtimeTransfe" message="tns:ICreditManagementService_InternationalAirtimeTransfe_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/InternationalAirtimeTransfeResponse" message="tns:ICreditManagementService_InternationalAirtimeTransfe_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/InternationalAirtimeTransfeValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_InternationalAirtimeTransfe_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetMSISDNDenomnationInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/GetMSISDNDenomnationInfo" message="tns:ICreditManagementService_GetMSISDNDenomnationInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/GetMSISDNDenomnationInfoResponse" message="tns:ICreditManagementService_GetMSISDNDenomnationInfo_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/GetMSISDNDenomnationInfoValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_GetMSISDNDenomnationInfo_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPrePaidAccountBalance">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/GetPrePaidAccountBalance" message="tns:ICreditManagementService_GetPrePaidAccountBalance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/GetPrePaidAccountBalanceResponse" message="tns:ICreditManagementService_GetPrePaidAccountBalance_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/GetPrePaidAccountBalanceValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_GetPrePaidAccountBalance_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="getReFillDenomination">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/getReFillDenomination" message="tns:ICreditManagementService_getReFillDenomination_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/getReFillDenominationResponse" message="tns:ICreditManagementService_getReFillDenomination_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/getReFillDenominationValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_getReFillDenomination_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCreditTransferDenominations">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/GetCreditTransferDenominations" message="tns:ICreditManagementService_GetCreditTransferDenominations_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/GetCreditTransferDenominationsResponse" message="tns:ICreditManagementService_GetCreditTransferDenominations_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/GetCreditTransferDenominationsValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_GetCreditTransferDenominations_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmOneTimeRecharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmOneTimeRecharge" message="tns:ICreditManagementService_ConfirmOneTimeRecharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmOneTimeRechargeResponse" message="tns:ICreditManagementService_ConfirmOneTimeRecharge_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmOneTimeRechargeValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_ConfirmOneTimeRecharge_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPayPostPaidBill">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmPayPostPaidBill" message="tns:ICreditManagementService_ConfirmPayPostPaidBill_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmPayPostPaidBillResponse" message="tns:ICreditManagementService_ConfirmPayPostPaidBill_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmPayPostPaidBillValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_ConfirmPayPostPaidBill_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RechargeByVoucher">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/RechargeByVoucher" message="tns:ICreditManagementService_RechargeByVoucher_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/RechargeByVoucherResponse" message="tns:ICreditManagementService_RechargeByVoucher_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/RechargeByVoucherValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_RechargeByVoucher_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeBilling">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeBilling" message="tns:ICreditManagementService_SubscribeBilling_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeBillingResponse" message="tns:ICreditManagementService_SubscribeBilling_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/SubscribeBillingValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_SubscribeBilling_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnSubscribeBilling">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/UnSubscribeBilling" message="tns:ICreditManagementService_UnSubscribeBilling_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/UnSubscribeBillingResponse" message="tns:ICreditManagementService_UnSubscribeBilling_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/UnSubscribeBillingValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_UnSubscribeBilling_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubscribeThreshold">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribeThreshold" message="tns:ICreditManagementService_CheckSubscribeThreshold_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribeThresholdResponse" message="tns:ICreditManagementService_CheckSubscribeThreshold_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribeThresholdValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_CheckSubscribeThreshold_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubscribeRecurrent">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribeRecurrent" message="tns:ICreditManagementService_CheckSubscribeRecurrent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribeRecurrentResponse" message="tns:ICreditManagementService_CheckSubscribeRecurrent_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribeRecurrentValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_CheckSubscribeRecurrent_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubscribebillRecurrent">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribebillRecurrent" message="tns:ICreditManagementService_CheckSubscribebillRecurrent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribebillRecurrentResponse" message="tns:ICreditManagementService_CheckSubscribebillRecurrent_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/CheckSubscribebillRecurrentValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_CheckSubscribebillRecurrent_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RechargOnThresholdAmountLow">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/RechargOnThresholdAmountLow" message="tns:ICreditManagementService_RechargOnThresholdAmountLow_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/RechargOnThresholdAmountLowResponse" message="tns:ICreditManagementService_RechargOnThresholdAmountLow_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/RechargOnThresholdAmountLowValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_RechargOnThresholdAmountLow_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="YouSave">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/YouSave" message="tns:ICreditManagementService_YouSave_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/YouSaveResponse" message="tns:ICreditManagementService_YouSave_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/YouSaveValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_YouSave_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseCreditLimitByCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/IncreaseCreditLimitByCard" message="tns:ICreditManagementService_IncreaseCreditLimitByCard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/IncreaseCreditLimitByCardResponse" message="tns:ICreditManagementService_IncreaseCreditLimitByCard_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/IncreaseCreditLimitByCardValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_IncreaseCreditLimitByCard_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmIncreaseCreditLimitByCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmIncreaseCreditLimitByCard" message="tns:ICreditManagementService_ConfirmIncreaseCreditLimitByCard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmIncreaseCreditLimitByCardResponse" message="tns:ICreditManagementService_ConfirmIncreaseCreditLimitByCard_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmIncreaseCreditLimitByCardValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_ConfirmIncreaseCreditLimitByCard_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseCreditLimit">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/DecreaseCreditLimit" message="tns:ICreditManagementService_DecreaseCreditLimit_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/DecreaseCreditLimitResponse" message="tns:ICreditManagementService_DecreaseCreditLimit_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/DecreaseCreditLimitValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_DecreaseCreditLimit_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBillingPaymentDetail">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/GetBillingPaymentDetail" message="tns:ICreditManagementService_GetBillingPaymentDetail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/GetBillingPaymentDetailResponse" message="tns:ICreditManagementService_GetBillingPaymentDetail_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/GetBillingPaymentDetailValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_GetBillingPaymentDetail_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangeVirginPin">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/ChangeVirginPin" message="tns:ICreditManagementService_ChangeVirginPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/ChangeVirginPinResponse" message="tns:ICreditManagementService_ChangeVirginPin_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/ChangeVirginPinValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_ChangeVirginPin_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DownloadBillInvoice">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/DownloadBillInvoice" message="tns:ICreditManagementService_DownloadBillInvoice_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/DownloadBillInvoiceResponse" message="tns:ICreditManagementService_DownloadBillInvoice_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/DownloadBillInvoiceValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_DownloadBillInvoice_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PostpaidBillHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/PostpaidBillHistory" message="tns:ICreditManagementService_PostpaidBillHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/PostpaidBillHistoryResponse" message="tns:ICreditManagementService_PostpaidBillHistory_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/PostpaidBillHistoryValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_PostpaidBillHistory_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnRegisterCreditCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/UnRegisterCreditCard" message="tns:ICreditManagementService_UnRegisterCreditCard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/UnRegisterCreditCardResponse" message="tns:ICreditManagementService_UnRegisterCreditCard_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/UnRegisterCreditCardValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_UnRegisterCreditCard_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPayfortPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmPayfortPayment" message="tns:ICreditManagementService_ConfirmPayfortPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmPayfortPaymentResponse" message="tns:ICreditManagementService_ConfirmPayfortPayment_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/ICreditManagementService/ConfirmPayfortPaymentValidationFaultFault" name="ValidationFaultFault" message="tns:ICreditManagementService_ConfirmPayfortPayment_ValidationFaultFault_FaultMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_ICreditManagementService" type="tns:ICreditManagementService">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="RegisterCreditCard">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/RegisterCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeCreditCardInfo">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/ChangeCreditCardInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCreditCardInfo">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/GetCreditCardInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UnSubscribeRecurrent">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/UnSubscribeRecurrent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeRecurrent">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/SubscribeRecurrent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UnsubscribeThreshold">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/UnsubscribeThreshold" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeThreshold">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/SubscribeThreshold" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CreditTransfer">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/CreditTransfer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="OneTimeRechargeByCard">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/OneTimeRechargeByCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="PayPostPaidBillByCard">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/PayPostPaidBillByCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="InternationalAirtimeTransfe">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/InternationalAirtimeTransfe" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetMSISDNDenomnationInfo">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/GetMSISDNDenomnationInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPrePaidAccountBalance">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/GetPrePaidAccountBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="getReFillDenomination">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/getReFillDenomination" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetCreditTransferDenominations">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/GetCreditTransferDenominations" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmOneTimeRecharge">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/ConfirmOneTimeRecharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPayPostPaidBill">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/ConfirmPayPostPaidBill" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RechargeByVoucher">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/RechargeByVoucher" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeBilling">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/SubscribeBilling" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UnSubscribeBilling">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/UnSubscribeBilling" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubscribeThreshold">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/CheckSubscribeThreshold" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubscribeRecurrent">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/CheckSubscribeRecurrent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckSubscribebillRecurrent">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/CheckSubscribebillRecurrent" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RechargOnThresholdAmountLow">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/RechargOnThresholdAmountLow" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="YouSave">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/YouSave" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IncreaseCreditLimitByCard">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/IncreaseCreditLimitByCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmIncreaseCreditLimitByCard">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/ConfirmIncreaseCreditLimitByCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DecreaseCreditLimit">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/DecreaseCreditLimit" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetBillingPaymentDetail">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/GetBillingPaymentDetail" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ChangeVirginPin">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/ChangeVirginPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="DownloadBillInvoice">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/DownloadBillInvoice" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="PostpaidBillHistory">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/PostpaidBillHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="UnRegisterCreditCard">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/UnRegisterCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmPayfortPayment">
+      <soap:operation soapAction="http://tempuri.org/ICreditManagementService/ConfirmPayfortPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ValidationFaultFault">
+        <soap:fault use="literal" name="ValidationFaultFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="CreditManagementService">
+    <wsdl:port name="BasicHttpBinding_ICreditManagementService" binding="tns:BasicHttpBinding_ICreditManagementService">
+      <soap:address location="http://wsc-app.friendisaudi.internal/WSCAPI/CreditManagementService.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

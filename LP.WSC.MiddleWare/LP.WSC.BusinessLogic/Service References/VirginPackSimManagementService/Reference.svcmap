@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="df40e3df-aacc-4b2c-8b2b-ca2512252d66" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.125.9.100/ActivationSystemSTC.Services/VirginPackSimManagementService.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="VirginPackSimManagementService.disco" MetadataType="Disco" ID="b37efd9c-73e8-4f2f-8dcf-95a803e4bd8e" SourceId="1" SourceUrl="http://10.125.9.100/ActivationSystemSTC.Services/VirginPackSimManagementService.svc?disco" />
+    <MetadataFile FileName="VirginPackSimManagementService.xsd" MetadataType="Schema" ID="0124bbe8-2695-4da4-8fdf-db76a7d120c6" SourceId="1" SourceUrl="http://10.125.9.100/ActivationSystemSTC.Services/VirginPackSimManagementService.svc?xsd=xsd2" />
+    <MetadataFile FileName="VirginPackSimManagementService.wsdl" MetadataType="Wsdl" ID="942517cb-7831-4489-943a-0810b5fe0b85" SourceId="1" SourceUrl="http://10.125.9.100/ActivationSystemSTC.Services/VirginPackSimManagementService.svc?wsdl" />
+    <MetadataFile FileName="VirginPackSimManagementService1.xsd" MetadataType="Schema" ID="9528699a-93f7-4d54-8d98-43b01e6dd92c" SourceId="1" SourceUrl="http://10.125.9.100/ActivationSystemSTC.Services/VirginPackSimManagementService.svc?xsd=xsd0" />
+    <MetadataFile FileName="VirginPackSimManagementService2.xsd" MetadataType="Schema" ID="212d903a-db0b-4403-a3f8-9caa4278c77c" SourceId="1" SourceUrl="http://10.125.9.100/ActivationSystemSTC.Services/VirginPackSimManagementService.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

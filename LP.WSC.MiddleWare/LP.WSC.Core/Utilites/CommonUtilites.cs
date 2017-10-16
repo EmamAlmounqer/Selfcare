@@ -1,0 +1,2165 @@
+﻿using Mandrill;
+using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Configuration;
+using System.Globalization;
+using System.Linq;
+using System.Net.Mail;
+using System.Text;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using LP.Core.Utilities.Logging;
+using System.IO;
+using LP.WSC.DataAccess;
+using System.Runtime.Serialization;
+using LP.WSC.Core.General;
+using System.Data.Entity;
+
+using LP.WSC.DataContracts;
+using System.ServiceModel;
+using SocialMediaProxy;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.CRMIntegration;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using LP.WSC.Core.NotificationContract;
+using LP.WSC.Core.NotificationIntegration;
+using LP.WSC.Core.Integration;
+using System.Linq.Expressions;
+using System.Web.Script.Serialization;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+
+namespace LP.WSC.Core.Utilites
+{
+    public class CommonUtilites
+    {
+        private static string SMTP_USERNAME = string.Empty;
+        private static string SMTP_PASSWORD = string.Empty;
+        private static string SENDER_EMAIL =  string.Empty;
+        private static string WSC_SMTP_HOST = string.Empty;
+        private static string WSC_SMTP_PORT = string.Empty;
+        private static string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
+        private static string Blacklisted = ConfigurationManager.AppSettings["Blacklisted"]??"osama@mailinator.com";
+        private static string Suspicious = ConfigurationManager.AppSettings["Suspicious"]??"habash@mailinator.com";
+        private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
+
+        private static int PASSWORD_MIN_LENGTH = Convert.ToInt32(ConfigurationManager.AppSettings["PASSWORD_MIN_LENGTH"]);
+        private static int PASSWORD_MAX_LENGTH = Convert.ToInt32(ConfigurationManager.AppSettings["PASSWORD_MAX_LENGTH"]);
+        private static int SuspensionDateAddDays = Convert.ToInt32(ConfigurationManager.AppSettings["SuspensionDate"] ?? "30");
+        private static int IDRenewDateAddDays = Convert.ToInt32(ConfigurationManager.AppSettings["SuspensionDate"] ?? "90");
+        private static bool AccountSuspendedFlag = Convert.ToBoolean(ConfigurationManager.AppSettings["AccountSuspendedFlag"]);
+        
+        #region =============== Members ================
+
+        // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
+        //   private string htmlpathAr = ConfigurationManager.AppSettings.Get(@"htmlpathAr");
+        private string TamplatepathServer = ConfigurationManager.AppSettings.Get(@"NumberTamplatePathEmailPath");
+        // private string TamplatepathLocal = ConfigurationManager.AppSettings.Get(@"TamplatepathLocal");
+        // private string ImagePath = ConfigurationManager.AppSettings.Get(@"ImagesPath");
+        // private string WSC_SMTP_HOST = ConfigurationManager.AppSettings.Get("WSC_SMTP_HOST");
+        // private string WSC_SMTP_PORT = ConfigurationManager.AppSettings.Get("WSC_SMTP_PORT");
+        // private string NUMBER_BOOKING_SMTP_USERNAME = ConfigurationManager.AppSettings.Get("NUMBER_BOOKING_SMTP_USERNAME");
+        // private string NUMBER_BOOKING_SMTP_PASSWORD = ConfigurationManager.AppSettings.Get("NUMBER_BOOKING_SMTP_PASSWORD");
+        // private string SENDER_EMAIL = ConfigurationManager.AppSettings.Get("EMAIL_SENDER_Address");
+        private string SubjectArabic = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_AR");
+        private string SubjectEnglish = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_EN");
+
+        #endregion =============== Members ================
+
+
+        public static string GeneratePin()
+        {
+            Random generator = new Random();
+            String r = generator.Next(0, 1000000).ToString("D6");
+            return r;
+        }
+        public static bool sendEmail(string mailBody, string Subject, string MailTo)//HTML EMAIL
+        {
+            MailMessage mail = new MailMessage();
+            MailAddress from = new MailAddress(SENDER_EMAIL, "Virgin X");
+            MailAddressCollection mailto = new MailAddressCollection();
+            SmtpClient objSmtpClient = new SmtpClient
+            {
+                Port = Convert.ToInt32(WSC_SMTP_PORT),
+                Host = WSC_SMTP_HOST,
+                Credentials = new System.Net.NetworkCredential(SMTP_USERNAME, SMTP_PASSWORD)
+            };
+            mailto.Add(new MailAddress(MailTo));
+            mail.From = from;
+            foreach (MailAddress item in mailto)
+            {
+                mail.To.Add(item);
+            }
+            mail.IsBodyHtml = true;
+            mail.Body = mailBody;
+            mail.Subject = Subject;//"Congratulation";
+            try
+            {
+                try
+                {
+                    if (isWhiteListedEmail(MailTo))
+                        objSmtpClient.Send(mail);
+                }
+                catch { }
+                //  MessageBox.Show("The Email is Send successfully.");
+                return true;
+            }
+            catch (Exception)
+            {
+                LP.Core.Utilities.Logging.LPLogger.Information("Exception in sendEmail,Email=" + MailTo);
+                return false;
+            }
+        }
+
+        public static bool sendEmailText(string mailBody, string Subject, string MailTo)//Normal EMAIL
+        {
+            MailMessage mail = new MailMessage();
+            MailAddress from = new MailAddress(SENDER_EMAIL, "Virgin Mobile");
+            MailAddressCollection mailto = new MailAddressCollection();
+            SmtpClient objSmtpClient = new SmtpClient
+            {
+                Port = Convert.ToInt32(WSC_SMTP_PORT),
+                Host = WSC_SMTP_HOST,
+                Credentials = new System.Net.NetworkCredential(SMTP_USERNAME, SMTP_PASSWORD)
+            };
+            mailto.Add(new MailAddress(MailTo));
+            mail.From = from;
+            foreach (MailAddress item in mailto)
+            {
+                mail.To.Add(item);
+            }
+            mail.IsBodyHtml = false;
+            mail.Body = mailBody;
+            mail.Subject = Subject;//"Congratulation";
+            try
+            {
+                try
+                {
+                    if (isWhiteListedEmail(MailTo))
+                        objSmtpClient.Send(mail);
+                }
+                catch { }
+                //  MessageBox.Show("The Email is Send successfully.");
+                return true;
+            }
+            catch (Exception )
+            {
+                LP.Core.Utilities.Logging.LPLogger.Information("Exception in sendEmailText,Email=" + MailTo);
+                return false;
+            }
+        }
+
+
+        public static bool CheckIsBlocked(int regId, BusinessProcess businessProcessID, out int blockDurationInMin)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                MonitoredProcessBlocking monitoredProcessBlocking = db.MonitoredProcessBlocking.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.MonitoredProcess.IsActive && p.MonitoredProcess.BusinessProcessID == (int)businessProcessID);
+                if (monitoredProcessBlocking == null)
+                {
+                    blockDurationInMin = 0;
+                    return false;
+                }
+
+                blockDurationInMin = monitoredProcessBlocking.ExpiryDate.Subtract(DateTime.Now).Minutes;
+                blockDurationInMin = blockDurationInMin + 1;
+                return true;
+            }
+        }
+
+
+
+        public static async Task SaveBlocked(int regId, BusinessProcess businessProcessID)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    MonitoredProcessBlocking monitoredProcessBlockingCheck = await db.MonitoredProcessBlocking.OrderByDescending(p => p.ID).FirstOrDefaultAsync(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.MonitoredProcess.IsActive && p.MonitoredProcess.BusinessProcessID == (int)businessProcessID);
+                    if (monitoredProcessBlockingCheck == null)
+                    {
+                        MonitoredProcess monitoredProcess = await db.MonitoredProcess.FirstOrDefaultAsync(p => p.BusinessProcessID == (int)businessProcessID && p.IsActive);
+                        if (monitoredProcess != null)
+                        {
+                            bool isSequenceActions = monitoredProcess.CheckSequenceActions;
+                            int MaxActionOccurrences = 0;
+                            DateTime checkDateTime = DateTime.Now.AddMinutes(monitoredProcess.MonitorDurationMinutes * -1);
+                            List<ScUsersAccessInfo> usersAccessInfo = null;
+                            if (businessProcessID == BusinessProcess.Login)
+                            {
+                                usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
+                                && p.RegID == regId && (p.CountableForBlocking.HasValue ? p.CountableForBlocking.Value : false)).ToListAsync();
+
+                            }
+                            if (businessProcessID == BusinessProcess.SendResetPasswordEmail)
+                            {
+                                usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
+                                && p.RegID == regId).ToListAsync();
+                                // MaxActionOccurrences = usersAccessInfo.Count;
+                            }
+                            if (businessProcessID == BusinessProcess.ValidateAndReservePromoCode)
+                            {
+                                usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
+                                && p.RegID == regId).ToListAsync();
+                                // MaxActionOccurrences = usersAccessInfo.Count;
+                            }
+
+                            if (isSequenceActions)
+                                MaxActionOccurrences = GetCountOfSequenceActions(usersAccessInfo, (int)monitoredProcess.MonitoringTypeID);
+                            else
+                                MaxActionOccurrences = usersAccessInfo.Count;
+
+                            if (MaxActionOccurrences >= monitoredProcess.MaxActionOccurrences)
+                            {
+                                MonitoredProcessBlocking monitoredProcessBlocking = new MonitoredProcessBlocking
+                                {
+                                    CreationDate = DateTime.Now,
+                                    ExpiryDate = DateTime.Now.AddMinutes(monitoredProcess.BlockDurationMinutes),
+                                    MonitoredProcessID = monitoredProcess.ID,
+                                    RegID = regId
+                                };
+                                db.MonitoredProcessBlocking.Add(monitoredProcessBlocking);
+                                await db.SaveChangesAsync();
+                            }
+                        }
+                    }
+                }
+                catch (Exception)
+                {
+                    LP.Core.Utilities.Logging.LPLogger.Information("Exception in SaveBlocked");
+                }
+            }
+        }
+
+        private static int GetCountOfSequenceActions(List<ScUsersAccessInfo> usersAccessInfo, int monitoringType)
+        {
+            int numberOfSequenceActions = 0;
+            if (monitoringType == (int)MonitoringType.FailedAndSuccess)
+            {
+                numberOfSequenceActions = usersAccessInfo.Count;
+                return numberOfSequenceActions;
+            }
+            bool IsSuccess = false;
+            if (monitoringType == (int)MonitoringType.Success)
+                IsSuccess = true;
+            else if (monitoringType == (int)MonitoringType.Failed)
+                IsSuccess = false;
+            foreach (ScUsersAccessInfo item in usersAccessInfo.OrderBy(p => p.DateTime))
+            {
+                if (item.IsSuccess == IsSuccess)
+                {
+                    numberOfSequenceActions = numberOfSequenceActions + 1;
+                }
+                else
+                {
+                    numberOfSequenceActions = 0;
+                }
+            }
+            return numberOfSequenceActions;
+        }
+
+        public static bool isWhiteListedEmail(string toEmail)
+        {
+            bool isEmail = Regex.IsMatch(toEmail, @"\A(?:[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*@(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]*[a-z0-9])?)\Z", RegexOptions.IgnoreCase);
+            if (toEmail.ToLower().Contains("virginmobilemea.com") || toEmail.ToLower().Contains("startappz.com") || toEmail.ToLower().Contains("virginmobile.ae") || toEmail.ToLower().Contains("leading-point.com") || (isEmail && toEmail.ToLower().StartsWith("vm.") && toEmail.ToLower().Contains("sharklasers.com")))
+                return true;
+            using (var db = new WSCEntities())
+            {
+                var email = db.WhiteListEmails.FirstOrDefault(e => e.Email.ToLower()==toEmail);
+
+                if (email != null)
+                    return true;
+            }
+
+            return false;
+        }
+
+        public static string AddCountryCodeToMSISDN(string MSISDN)
+        {
+            if (!string.IsNullOrEmpty(MSISDN))
+            {
+                while (MSISDN.StartsWith("0"))
+                    MSISDN = MSISDN.Remove(0, 1);
+                if (!MSISDN.StartsWith(System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"]))
+                {
+                    MSISDN = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"] + MSISDN;
+                }
+            }
+            return MSISDN;
+        }
+
+        #region ======== Send Confirmation Email =======
+
+        public void SendConfirmationEmail(string MSISDN, bool IsSubscribed, string CardType, string CARDNO)
+        {
+            #region ============== declare variable =============
+
+            string Name = String.Empty;
+            string ID = String.Empty;
+            string NumberBookingCode = String.Empty;
+            string Date = string.Empty;
+            string NMSISDN = String.Empty;
+            string MailTo = String.Empty;
+            string lang = String.Empty;
+            string Subject = SubjectEnglish;
+            string Price = String.Empty;
+            int VanityId = 0;
+            string expiryPeriod = "";
+
+            #endregion ============== declare variable =============
+
+            #region ======== Get data And fill in variable ======
+
+            VanityLevels vanitylevels = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(n => n.BookedNumber == MSISDN && n.ReservationStatus == (int)ReservationType.commit);
+                if (bookedNumbers == null) throw new Exception("there is no bookedNumbers with msisdn = +" + MSISDN);
+
+                Name = bookedNumbers.Name;
+                ID = bookedNumbers.IDNumber;
+                NumberBookingCode = bookedNumbers.NumberBookingCode;
+                Date = bookedNumbers.CommitReservationTime.HasValue ? bookedNumbers.CommitReservationTime.Value.ToString("dd.MM.yyyy") : string.Empty;
+                Price = bookedNumbers.VanityLevels.Price.ToString();
+                NMSISDN = MSISDN;
+                MailTo = bookedNumbers.Email;
+                lang = bookedNumbers.Language.ToLower();
+                VanityId = (int)bookedNumbers.VanityLevelId;
+                vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == bookedNumbers.VanityLevelId);
+                expiryPeriod = Intervalfun(vanitylevels.CommitPeriod);
+
+            }
+
+            #endregion ======== Get data And fill in variable ======
+
+            #region ================= Send Email ================
+
+            #region Set Sender Email Info
+            string mailBody = string.Empty;
+            MailMessage mail = new MailMessage();
+            SmtpClient objSmtpClient = new SmtpClient
+            {
+                Port = Convert.ToInt32(WSC_SMTP_PORT),
+                Host = WSC_SMTP_HOST,
+                Credentials = new System.Net.NetworkCredential(SMTP_USERNAME, SMTP_PASSWORD)
+            };
+            #endregion
+
+            #region replacement if English template
+            string TamplatePath = TamplatepathServer;
+            if (lang == "en")
+            {
+                Subject = SubjectEnglish;
+                //switch (VanityId)
+                switch (vanitylevels.VanityID)
+                {
+                    case (int)VanityLevel.Free:
+                        if (IsSubscribed)
+                        {
+                            TamplatePath += "NumberBookingEnFree";
+                        }
+                        else
+                        {
+                            TamplatePath += "NumberBookingEnPayment";
+
+                        }
+                        break;
+
+
+                }
+            }
+            else if (lang == "ar")
+            {
+                Subject = SubjectArabic;
+                //switch (VanityId)
+                switch (vanitylevels.VanityID)
+                {
+
+                    case (int)VanityLevel.Free:
+                        if (IsSubscribed)
+                        {
+                            TamplatePath += "NumberBookingArFree";
+                        }
+                        else
+                        {
+                            TamplatePath += "NumberBookingArPayment";
+                        }
+                        break;
+
+
+                }
+            }
+
+            #endregion replacement if English template
+
+            #region Replacement if Arabic Template
+
+
+            using (StreamReader reader = File.OpenText(TamplatePath + ".html"))// Path to your
+            {                                                         // HTML file
+                mail.IsBodyHtml = true;
+
+                mailBody = reader.ReadToEnd();  // Load the content from your file...
+            }
+            #endregion Replacement if Arabic Template
+
+            NMSISDN = "0" + NMSISDN.Substring(3);
+            string[] myArray = new string[NMSISDN.Length];
+            for (int i = 0; i < NMSISDN.Length; i++)
+            {
+                myArray[i] = NMSISDN[i].ToString();
+            }
+
+            #region replace Numbers
+
+            mailBody = mailBody.Replace("[FirstDigit]", myArray[0]).Replace("[SecondDigit]", myArray[1]).Replace("[ThirdDigit]", myArray[2]).Replace("[FourthDigit]", myArray[3]).
+            Replace("[FivethDigit]", myArray[4]).
+            Replace("[SixthDigit]", myArray[5]).
+            Replace("[SeventhDigit]", myArray[6]).
+            Replace("[EighthDigit]", myArray[7]).
+            Replace("[NinthDigit]", myArray[8]).
+            Replace("[TenthDigit]", myArray[9]).
+            Replace("[BookingRef]", NumberBookingCode).
+            Replace("[Date]", Date).
+            Replace("[CardType]", CardType).
+            Replace("[CARDNO]", CARDNO).
+            Replace("[BookingFee]", Price);
+
+            #endregion replace Numbers
+
+
+            AlternateView htmlView = AlternateView.CreateAlternateViewFromString(mailBody, null, "text/html");
+            MailAddress from = new MailAddress(SENDER_EMAIL, "Virgin X");
+            MailAddressCollection mailto = new MailAddressCollection();
+            mailto.Add(new MailAddress(MailTo));
+            mail.From = from;
+            foreach (MailAddress item in mailto)
+            {
+                mail.To.Add(item);
+            }
+            mail.Body = mailBody;
+            mail.Subject = Subject;//"Congratulation";
+            try
+            {
+                try
+                {
+                    if (isWhiteListedEmail(MailTo))
+                        objSmtpClient.Send(mail);
+                }
+                catch { }
+            }
+            catch (Exception ex)
+            {
+                LPLogger.Information("6-Email To: " + mailto + Environment.NewLine + ex);
+            }
+
+            #endregion ================= Send Email ================
+        }
+
+        #endregion ======== Send Confirmation Email =======
+
+        #region ========= Resend Booking Codes Email ============
+
+        public void ResendBookingCodesEmail(string MSISDN)
+        {
+            #region ============== declare variable =============
+
+            string Name = String.Empty;
+            string ID = String.Empty;
+            string NumberBookingCode = String.Empty;
+            string NMSISDN = String.Empty;
+            string MailTo = String.Empty;
+            string lang = String.Empty;
+            string Subject = SubjectEnglish;
+            string ExpiryPeriod = string.Empty;
+
+
+
+
+            #endregion ============== declare variable =============
+
+            #region ======== Get data And fill in variable ======
+
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(n => n.BookedNumber == MSISDN && n.ReservationStatus == (int)ReservationType.commit);
+                if (bookedNumbers == null) throw new Exception("there is no bookedNumbers with msisdn = +" + MSISDN);
+                Name = bookedNumbers.Name;
+                ID = bookedNumbers.IDNumber;
+                NumberBookingCode = bookedNumbers.NumberBookingCode;
+                NMSISDN = MSISDN;
+                MailTo = bookedNumbers.Email;
+                lang = bookedNumbers.Language.ToLower();
+                var expiryDays = Math.Round(bookedNumbers.BookingExpiryDate.Value.Subtract(DateTime.Now).TotalDays);
+                ExpiryPeriod = expiryDays < 0 ? "0" : expiryDays.ToString();
+            }
+
+            #endregion ======== Get data And fill in variable ======
+
+            #region ================= Send Email ================
+
+            #region Set Sender Email Info
+            string mailBody = string.Empty;
+            MailMessage mail = new MailMessage();
+            SmtpClient objSmtpClient = new SmtpClient
+            {
+                Port = Convert.ToInt32(WSC_SMTP_PORT),
+                Host = WSC_SMTP_HOST,
+                Credentials = new System.Net.NetworkCredential(SMTP_USERNAME, SMTP_PASSWORD)
+            };
+            #endregion
+
+            #region replacement if English template
+            string TamplatePath = TamplatepathServer;
+            if (lang.ToLower() == "ar")
+            {
+                Subject = SubjectEnglish;
+                TamplatePath += "ArResendBookingCodes";
+            }
+            else
+            {
+                Subject = SubjectArabic;
+                TamplatePath += "EnResendBookingCodes";
+            }
+
+            #endregion replacement if English template
+
+            #region Replacement if Arabic Template
+
+
+            using (StreamReader reader = File.OpenText(TamplatePath + ".html"))// Path to your
+            {                                                         // HTML file
+                mail.IsBodyHtml = true;
+
+                mailBody = reader.ReadToEnd();  // Load the content from your file...
+            }
+            #endregion Replacement if Arabic Template
+
+            NMSISDN = "0" + NMSISDN.Substring(3);
+
+
+            #region replace Numbers
+
+            mailBody = mailBody
+                .Replace("[Name]", Name)
+                .Replace("[VMNumber]", NMSISDN)
+                .Replace("[ActivationCode]", NumberBookingCode)
+                .Replace("[Days]", ExpiryPeriod);
+
+            #endregion replace Numbers
+
+
+            AlternateView htmlView = AlternateView.CreateAlternateViewFromString(mailBody, null, "text/html");
+            MailAddress from = new MailAddress(SENDER_EMAIL, "Virgin Mobile");
+            MailAddressCollection mailto = new MailAddressCollection();
+            mailto.Add(new MailAddress(MailTo));
+            mail.From = from;
+            foreach (MailAddress item in mailto)
+            {
+                mail.To.Add(item);
+            }
+            mail.Body = mailBody;
+            mail.Subject = Subject;//"Congratulation";
+            try
+            {
+                try
+                {
+                    if (isWhiteListedEmail(MailTo))
+                        objSmtpClient.Send(mail);
+                }
+                catch { }
+            }
+            catch (Exception ex)
+            {
+                LPLogger.Information("6-Email To: " + mailto + Environment.NewLine + ex);
+            }
+
+            #endregion ================= Send Email ================
+        }
+
+        #endregion ========= Resend Booking Codes Email ============
+
+        #region ==============Interval Function ================
+        public  static string Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+            string ExpiryPeriod = (MonthS > 0 ? ((MonthS * 30) + DayS) : DayS).ToString();
+
+            return ExpiryPeriod;
+        }
+        #endregion
+
+        public static bool ValidPassword(string password)
+        {
+            string hasUpperCase = @"[A-Z]";
+            string hasNumbers = @"[\d]";
+            bool result = false;
+            if ((password.Length >= PASSWORD_MIN_LENGTH || PASSWORD_MIN_LENGTH== -1) && (password.Length <= PASSWORD_MAX_LENGTH || PASSWORD_MAX_LENGTH ==-1))
+            {
+                if (Convert.ToInt32(new Regex(hasUpperCase).IsMatch(password))
+                    + Convert.ToInt32(new Regex(hasNumbers).IsMatch(password)) >= 2)
+                {
+                    result = true;
+                }
+            }
+            return result;
+        }
+
+
+        public static int GetFlowStatus(int RegId,out ReadCustomerResponse Response,bool isLogin=false)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                int status =(int)FlowStatus.StatusNotSet;
+                Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId);
+                DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId&&(p.RequestStatus==2||p.RequestStatus==3)&&!string.IsNullOrEmpty(p.CareemBookingID));
+                CRMWrapper CRMIntegration = new CRMWrapper();
+                Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
+                #region CheckDeliveryInfo
+                bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
+                bool IsTripEnded = false;
+                bool isSocialLogin = false;
+
+                if (ClientContext.Instance !=null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean( ClientContext.Instance["IsSocialLogin"]))
+                {
+                    isSocialLogin = true;
+                }
+
+                using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                {
+                    if (delivery!=null&&delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
+                        delivery = null;
+                    if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                    {
+                        try
+                        {
+                            IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, RegId);
+                        }
+                        catch (Exception ex)
+                        {
+                            delivery = null;
+                            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                        }
+                    }
+                }
+                #endregion
+
+                bool IsCustomerBlacklisted = false;
+                string message = string.Empty;
+                CheckBlackList checkBlackList = new CheckBlackList();
+                bool result = checkBlackList.BlackListChecking(user.CustomerID, out message);
+                if (!result)
+                {
+                    IsCustomerBlacklisted = true;
+                }
+
+
+                Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit);
+                if(number==null)
+                    number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial);
+
+                if (number == null)
+                {
+                    status = (int)FlowStatus.NoNumberSelected;
+                    return status;
+                }
+                else if (!db.UserSelectedPlan.Any(p => p.RegId == RegId) && !db.UserSelectedBundle.Any(p => p.RegId == RegId.ToString()))
+                {
+                    status = (int)FlowStatus.NoPlanSelected;
+                    return status;
+                }
+                else if (!user.IsEmailVerified && !isSocialLogin)
+                {
+                    status = (int)FlowStatus.EmailNotVerified;
+                    return status;
+                }
+                else if (string.IsNullOrEmpty(user.Password) && !isSocialLogin)
+                {
+                    status = (int)FlowStatus.PasswordNotSet;
+                    return status;
+                }
+                else if (!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit)
+                {
+                    if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && number.ReservationStatus == (int)ReservationType.initial)
+                    {
+                        if (commitReservation(number) && !isLogin) 
+                            status = GetFlowStatus(RegId, out Response);
+                        else if (enableuploaddocument)
+                            status = (int)FlowStatus.IDDetailsNotUploaded;
+                        else
+                            status = (int)FlowStatus.SIMNotDelivered;
+                        return status;
+                    }
+                    else
+                    {
+                        status = (int)FlowStatus.NoCCRegistered;
+                        return status;
+                    }
+                }
+
+                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument) )
+                {
+                    status = (int)FlowStatus.IDDetailsNotUploaded;
+                    return status;
+                }
+
+                else if (GetSubscribtionStatus(number.BookedNumber) == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
+                {
+                    status = (int)FlowStatus.AccountSuspended;
+                    return status;
+                }
+                else if (IsCustomerBlacklisted || user.Email == Blacklisted || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "fraud"))
+                {
+                    status = (int)FlowStatus.CustomerBlacklisted;
+                    return status;
+                }
+                // check  Verification Suspicious
+                else if (user.Email == Suspicious || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "suspicious"))
+                {
+                    status = (int)FlowStatus.VerificationSuspicious;
+                    return status;
+                }
+
+                // No delivery Request
+                else if ((delivery == null) || IsTripEnded)
+                {
+                    //isIDVerified = true 
+                    LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
+                    Registration reg = db.Registration.FirstOrDefault(p => p.ID == RegId);
+
+                    if (CallCAS.IsIdVerification(reg.CustomerID).Isverified)
+                    {
+                        //no active sim 
+                        if (!(number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1))
+                        {
+                            if ((CallCAS.IsIdVerification(reg.CustomerID).CustomerStatus == 0 && IsEnableVideoVerification()))
+                            {
+                                status = (int)FlowStatus.IDVerified;
+                            }
+                            else
+                            {
+                                status = (int)FlowStatus.SIMNotDelivered;
+                            }
+                            return status;
+                        }
+                        else if (number.ReservationStatus == (int)ReservationType.Termination)
+                        {
+                            status = (int)FlowStatus.SIMTerminated;
+                            return status;
+                        }
+                        else if (number.ReservationStatus != (int)ReservationType.Termination)
+                        {
+                            status = (int)FlowStatus.SIMActivated;
+                            return status;
+                        }
+                    }
+                    else
+                    {
+                        status = (int)FlowStatus.SIMNotDelivered;
+                        return status;
+                    }
+                }
+                //is delivery in progress
+                else
+                {
+                    //delivery not in progress
+                    if (IsTripEnded && delivery == null)
+                    {
+                        status = (int)FlowStatus.SIMNotDelivered;
+                        return status;
+                    }
+                    //delivery in progress
+                    else
+                    {
+                        // is driver not arrived
+                        if (!IsTripEnded && delivery != null)
+                        {
+                            status = (int)FlowStatus.DeliveryInProgress;
+                            return status;
+                        }
+                        // driver arrived
+                        else
+                        {
+                            // sim not activated
+                            if (!(number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1))
+                            {
+                                status = (int)FlowStatus.DeliveryArrived;
+                                return status;
+                            }
+                            // sim activated
+                            else
+                            {
+                                //is sim Terminated
+                                if (number.ReservationStatus == (int)ReservationType.Termination)
+                                {
+                                    status = (int)FlowStatus.SIMTerminated;
+                                    return status;
+                                }
+                                //is sim not Terminated
+                                else if (number.ReservationStatus != (int)ReservationType.Termination)
+                                {
+                                    status = (int)FlowStatus.SIMActivated;
+                                    return status;
+                                }
+                            }
+                        }
+                    }
+
+                }
+                return status;
+            }
+        }
+
+
+        public static int GetFlowStatusLight(int RegId, out ReadCustomerResponse Response)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                int status = (int)FlowStatus.StatusNotSet;
+                Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId);
+                DeliveryRequest delivery = null;
+                CRMWrapper CRMIntegration = new CRMWrapper();
+                Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
+                #region CheckDeliveryInfo
+                bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
+                bool IsTripEnded = false;
+                bool isSocialLogin = false;
+                if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
+                {
+                    isSocialLogin = true;
+                }
+                #endregion
+                Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit);
+                if (number == null)
+                    number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial);
+
+                if (number == null)
+                {
+                    status = (int)FlowStatus.NoNumberSelected;
+                    return status;
+                }
+                else if (!db.UserSelectedPlan.Any(p => p.RegId == RegId) && !db.UserSelectedBundle.Any(p => p.RegId == RegId.ToString()))
+                {
+                    status = (int)FlowStatus.NoPlanSelected;
+                    return status;
+                }
+                else if (!user.IsEmailVerified && !isSocialLogin)
+                {
+                    status = (int)FlowStatus.EmailNotVerified;
+                    return status;
+                }
+                else if (string.IsNullOrEmpty(user.Password) && !isSocialLogin)
+                {
+                    status = (int)FlowStatus.PasswordNotSet;
+                    return status;
+                }
+                else if (!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit)
+                {
+                    status = (int)FlowStatus.NoCCRegistered;
+                    return status;
+                }
+                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument))
+                {
+                    status = (int)FlowStatus.IDDetailsNotUploaded;
+                    return status;
+                }
+                else if (user.Email == Suspicious || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "suspicious"))
+                {
+                    status = (int)FlowStatus.VerificationSuspicious;
+                    return status;
+                }
+
+                // No delivery Request
+                else if ((delivery == null) || IsTripEnded)
+                {
+                    //isIDVerified = true 
+                    LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
+                    Registration reg = db.Registration.FirstOrDefault(p => p.ID == RegId);
+
+                    if (CallCAS.IsIdVerification(reg.CustomerID).Isverified)
+                    {
+                        //no active sim 
+                        if (!(number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1))
+                        {
+                            if ((CallCAS.IsIdVerification(reg.CustomerID).CustomerStatus == 0 && IsEnableVideoVerification()))
+                            {
+                                status = (int)FlowStatus.IDVerified;
+                            }
+                            else
+                            {
+                                status = (int)FlowStatus.SIMNotDelivered;
+                            }
+                            return status;
+                        }
+                        else if (number.ReservationStatus == (int)ReservationType.Termination)
+                        {
+                            status = (int)FlowStatus.SIMTerminated;
+                            return status;
+                        }
+                        else if (number.ReservationStatus != (int)ReservationType.Termination)
+                        {
+                            status = (int)FlowStatus.SIMActivated;
+                            return status;
+                        }
+                    }
+                    else
+                    {
+                        status = (int)FlowStatus.SIMNotDelivered;
+                        return status;
+                    }
+                }
+                //is delivery in progress
+                else
+                {
+                    //delivery not in progress
+                    if (IsTripEnded && delivery == null)
+                    {
+                        status = (int)FlowStatus.SIMNotDelivered;
+                        return status;
+                    }
+                    //delivery in progress
+                    else
+                    {
+                        // is driver not arrived
+                        if (!IsTripEnded && delivery != null)
+                        {
+                            status = (int)FlowStatus.DeliveryInProgress;
+                            return status;
+                        }
+                        // driver arrived
+                        else
+                        {
+                            // sim not activated
+                            if (!(number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1))
+                            {
+                                status = (int)FlowStatus.DeliveryArrived;
+                                return status;
+                            }
+                            // sim activated
+                            else
+                            {
+                                //is sim Terminated
+                                if (number.ReservationStatus == (int)ReservationType.Termination)
+                                {
+                                    status = (int)FlowStatus.SIMTerminated;
+                                    return status;
+                                }
+                                //is sim not Terminated
+                                else if (number.ReservationStatus != (int)ReservationType.Termination)
+                                {
+                                    status = (int)FlowStatus.SIMActivated;
+                                    return status;
+                                }
+                            }
+                        }
+                    }
+
+                }
+                return status;
+            }
+        }
+
+        //Notification Api
+        public bool SendDirectNotification(int eventID ,string userIdentifier, PostEventData postEventData,string ChannelName="Email",string userIdentifierType="Email",string lang="en")
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    client.BaseAddress = new Uri(NotificationURL);
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                    var response =client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendDirectNotification?eventID={0}&ChannelName={1}&userIdentifier={2}&userIdentifierType={3}&lang={4}", eventID, ChannelName, userIdentifier, userIdentifierType,lang), postEventData);
+
+                    var response2 = response.GetAwaiter().GetResult();
+                    if (response2.IsSuccessStatusCode)
+                    {
+                        var result = response2.Content.ReadAsStringAsync();
+                        result.Wait();
+
+                        return Convert.ToBoolean(result.Result);
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                }
+            }
+            catch (HttpRequestException)
+            {
+                return false;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+        public static bool UpdateNotification(int regId, string DeviceId,string Operation,string externalNumber=null)
+        {
+            NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var userreg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                if (Operation != "UnRegister")
+                {
+                    var userdevices = db.UserDevices.Where(x => x.ID == DeviceId).ToList();
+
+                    NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest UpdateCustomerPreferencesRequestobj = new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest
+                    {
+                        Email = userreg.Email,
+                        DeviceId = userdevices.Select(x => x.ID).ToList(),
+                        IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
+                        AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
+                        MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
+                        EmailIsEnable = true,
+                        InAppIsEnable = true,
+                        PushIsEnable = true,
+                        SMSIsEnable = true,
+                        OperationType = Operation,
+                        ExternalMSISDN=externalNumber
+                    };
+                    return NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj);
+                }
+                else
+                {
+                    return NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email=userreg.Email,OperationType=Operation});
+                }
+            }
+
+        }
+
+        public bool SendEmailCriticalError(int eventID, string userIdentifier, PostEventData postEventData, string ChannelName = "Email", string userIdentifierType = "Email", string lang = "en")
+        {
+            try
+            {
+                using (var client = new HttpClient())
+                {
+                    client.BaseAddress = new Uri(NotificationURL);
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                    var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendDirectNotification?eventID={0}&ChannelName={1}&userIdentifier={2}&userIdentifierType={3}&lang={4}", eventID, ChannelName, userIdentifier, userIdentifierType, lang), postEventData);
+
+                    var response2 = response.GetAwaiter().GetResult();
+                    if (response2.IsSuccessStatusCode)
+                    {
+                        var result = response2.Content.ReadAsStringAsync();
+                        result.Wait();
+
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
+
+                }
+            }
+            catch (HttpRequestException)
+            {
+                return false;
+            }
+            catch (Exception)
+            {
+                return false;
+            }
+        }
+
+
+        public static bool IsEnableVideoVerification()
+        {
+            bool flag = false;
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (db.BusinessSettings.Any(x => x.Key == "Enable-Video-Verification-iOS" && x.Value.ToLower() == "true") && db.BusinessSettings.Any(x => x.Key == "Enable-Video-Verification-Android" && x.Value.ToLower() == "true"))
+                {
+                    flag = true;
+                }
+                return flag;
+            }
+        }
+
+
+        public static BusinessSettings GetBusinessSettingsByID(int id)
+        {
+            BusinessSettings businesssettings = new BusinessSettings();
+            using (WSCEntities db = new WSCEntities())
+            {
+                businesssettings = db.BusinessSettings.FirstOrDefault(x => x.ID == id);
+                return businesssettings;
+            }
+        }
+        public static string exceptionToString(Exception exception)
+        {
+            StringBuilder sb = new StringBuilder();
+
+            sb.AppendLine("ErrorDetails:");
+            sb.AppendLine("ErrorMessage=" + exception);
+            sb.AppendLine("ErrorTrace=" + FlattenException(exception));
+            sb.Append("----------------------------------------------------------------------");
+            return sb.ToString();
+        }
+        public static string FlattenException(System.Exception exception)
+        {
+            var stringBuilder = new StringBuilder();
+
+            while (exception != null)
+            {
+                stringBuilder.AppendLine(exception.Message).AppendLine(exception.StackTrace);
+                exception = exception.InnerException;
+            }
+            return stringBuilder.ToString();
+        }
+
+        public static int getRegId()
+        {
+            try
+            {
+                if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
+                {
+                    return int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
+                }
+                return 0;
+            }
+            catch (Exception )
+            {
+                return 0;
+
+            }
+        }
+
+        public static bool CustomerIsUnderage(string birthDate)
+        {
+            DateTime birthdate = DateTime.ParseExact(birthDate, "dd/MM/yyyy HH:mm:ss", null);
+            var today = DateTime.Today;
+            int age = today.Year - birthdate.Year;
+            if (age >= Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MinCustomerAge).Value) && age <= Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MinRecurringPaymentAge).Value))
+                return true;
+            else
+                return false;
+        }
+
+        public static async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, int responseStatusCode = 8, int systemCallerId = 1)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                CustomerPreferencesLogs log = new CustomerPreferencesLogs();
+                log.AIPName = apiName;
+                log.datetime = DateTime.Now;
+                log.Request = "apiName=" + apiName;
+                log.Request += new JavaScriptSerializer().Serialize(postEventData);
+                log.Request += ",";
+                log.Request += "uniqueDeviceId=" + uniqueDeviceId + ",";
+                log.Request += "responseStatusCode=" + responseStatusCode;
+                try
+                {
+                    using (var client = new HttpClient())
+                    {
+                        client.BaseAddress = new Uri(NotificationURL);
+                        client.DefaultRequestHeaders.Accept.Clear();
+                        client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+
+                        HttpResponseMessage response = await client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendNotificationByApiName?apiName={0}&systemCallerId={1}&responseStatusCode={2}&uniqueDeviceId={3}", apiName, systemCallerId.ToString(), responseStatusCode, uniqueDeviceId), postEventData);
+                        response.EnsureSuccessStatusCode();
+
+                        log.Response = response.StatusCode.ToString();
+
+                        if (response.IsSuccessStatusCode)
+                        {
+                            db.CustomerPreferencesLogs.Add(log);
+                            db.SaveChanges();
+                            return true;
+                        }
+                        db.CustomerPreferencesLogs.Add(log);
+                        db.SaveChanges();
+                        return false;
+                    }
+                }
+                catch (HttpRequestException e)
+                {
+                    log.Exception = e.ToString();
+
+                    db.CustomerPreferencesLogs.Add(log);
+                    db.SaveChanges();
+                    return false;
+                }
+                catch (Exception ex)
+                {
+                    log.Exception = ex.ToString();
+                    db.CustomerPreferencesLogs.Add(log);
+                    db.SaveChanges();
+                    return false;
+                }
+
+            }
+
+        }
+
+        public static bool commitReservation(Booked_Numbers bookednumber,string SessionId=null)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    VanityLevels vanitylevels = new VanityLevels();
+                    var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == bookednumber.BookedNumber && x.RegId == bookednumber.RegId && x.ReservationStatus == 1);
+                    var extaernlNumber = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 11 && x.RegId == booked_numbers.RegId && x.MNPReferenceId == bookednumber.ID);
+                    if (booked_numbers != null)
+                    {
+                        using (CommitReservation.SCCommitReservationClient client = new CommitReservation.SCCommitReservationClient())
+                        {
+                            string SessionID = "";
+                            string SecTokn = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
+                            string UserIP = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
+                            string LoginId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
+                            string DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
+                            if (string.IsNullOrEmpty(SessionId))
+                                SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionID"] ?? "";
+                            else
+                                SessionID = SessionId ?? "";
+
+                            using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                            {
+
+                                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+                                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+                                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+                                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SessionID", SessionID);
+                                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
+                                if (extaernlNumber != null)
+                                    client.commitReservationForMNPAsync(booked_numbers.NumberBookingCode, extaernlNumber.BookedNumber, (int)extaernlNumber.OperatorId);
+                                else
+                                    client.commitReservationAsync(booked_numbers.NumberBookingCode);
+
+                            }
+                        }
+                    }
+                    else
+                    {
+                        return false;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, "commitReservation-CommonUtilites:" + bookednumber );
+                    return false;
+                }
+                return true;
+            }
+        }
+
+        public static DateTime IntervalfunForcommit(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+
+        public static status GetSubscribtionStatus(string msisdn)
+        {
+            status AccountStatus = status.activeBeforeFirstUse;
+            SubscribtionData subscribtionDataDetails = null;
+            NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDataDetails);
+            if (subscribtionDataDetails != null)
+            {
+                AccountStatus = subscribtionDataDetails.status;
+            }
+            return AccountStatus;
+        }
+
+        public static CheckIdStatus CheckIdStatus(string msisdn, string verificationdate, string idExpiryDate, int idType)
+        {
+            CheckIdStatus checkidstatus = new CheckIdStatus();
+            DateTime TodayDate = DateTime.Now;
+            double numberOfDays = 0;
+            SubscribtionData subscribtionDetails = null;
+
+            if (!string.IsNullOrEmpty(msisdn))
+            {
+                NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
+            }
+            if (idType == (int)IdType.EID)
+            {
+                numberOfDays = (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) - TodayDate).TotalDays;
+                checkidstatus.IDRenewDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                if (subscribtionDetails!=null &&  subscribtionDetails.blocked == blocked.chargeActivityBlocked)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
+                    checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                    checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString("dd-MM-yyyy HH:mm:ss");
+                }
+                else if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(1) <= DateTime.Now)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
+                    checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                }
+                else if (numberOfDays <= 1)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
+                }
+                else if (numberOfDays <= 30)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
+                }
+
+            }
+            else
+            {
+
+                DateTime IDRenewDate = DateTime.ParseExact(verificationdate, "dd/MM/yyyy HH:mm:ss", null).Date.AddDays(IDRenewDateAddDays);
+                if(DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null)  < IDRenewDate)
+                {
+                    IDRenewDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null);
+                }
+                numberOfDays = (IDRenewDate - TodayDate).TotalDays;
+                checkidstatus.IDRenewDate = IDRenewDate.ToString("dd-MM-yyyy HH:mm:ss");
+                if (subscribtionDetails.blocked == blocked.chargeActivityBlocked)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
+                    checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") ;
+                    checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString("dd-MM-yyyy HH:mm:ss") ;
+                }
+                else if (IDRenewDate.AddDays(1) <= DateTime.Now)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
+                    checkidstatus.SuspensionDate= IDRenewDate.AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") ;
+                }
+                else if (numberOfDays <= 1)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
+                }
+                else if (numberOfDays <= 30)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
+                }
+
+            }
+
+            return checkidstatus;
+        }
+
+        public static void HomeNotificationStatusId(int regId, string dependNotificationIDs)
+        {
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (dependNotificationIDs != null)
+                {
+                    RegistrationHomeScreenNotification registrationhomescreennotification = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegID == regId);
+
+                    if (registrationhomescreennotification != null && dependNotificationIDs.ToIntegerList().Any(x=>x.Equals(registrationhomescreennotification.HSNID)))
+                    {
+                        registrationhomescreennotification.StatusId = (int)eHomeNotificationStatusId.Invisible;
+                        db.SaveChanges();
+                    }
+                }
+
+            }
+        }
+
+    }
+    public enum BusinessProcess
+    {
+        Login = 1,
+        SendResetPasswordEmail = 2,
+        ValidateAndReservePromoCode = 3
+    }
+
+   public enum MonitoringType
+   {
+       Failed = 1,
+       Success = 2,
+       FailedAndSuccess = 3
+   }
+
+
+   #region SystemTypesAndStatuses
+   [Serializable]
+    [DataContract]
+    public enum VanityLevel
+    {
+        [EnumMember(Value = "Free")]
+        Free = 0,
+        [EnumMember(Value = "Special")]
+        Special = 1,
+        [EnumMember(Value = "Silver")]
+        Silver = 2,
+        [EnumMember(Value = "ClassicSilver")]
+        ClassicSilver = 3,
+        [EnumMember(Value = "Gold")]
+        Gold = 4,
+        //[EnumMember(Value = "All")]
+        All = -2,
+    }
+
+    public enum ReservationType
+    {
+        [EnumMember]
+        initial = 1,
+        [EnumMember]
+        extend = 2,
+        [EnumMember]
+        commit = 3,
+        [EnumMember]
+        cancel = 4,
+        [EnumMember]
+        autoCancel = 5,
+        [EnumMember]
+        Return = 6,
+        [EnumMember]
+        CommitedWaitingPayment = 7,
+        [EnumMember]
+        Termination = 8,
+        [EnumMember]
+        Activated = 9,
+        [EnumMember]
+        InitialToChangeNumber = 10,
+        [EnumMember]
+        MNPInitial = 11,
+        [EnumMember]
+        MNPRejected = 12,
+    }
+
+        [Serializable]
+    public enum MNPStatus
+    {
+        [EnumMember]
+        Pending = 1,
+        [EnumMember]
+        Submitted = 2,
+        [EnumMember]
+        FailedToSubmit = 3,
+        [EnumMember]
+        Rejected = 4,
+        [EnumMember]
+        Approved = 5,
+
+    }
+
+        [Serializable]
+    public enum TransferStatus
+    {
+        [EnumMember]
+        noSubmitted = 1,
+        [EnumMember]
+        InProgress = 2,
+        [EnumMember]
+        Expired = 3,
+        [EnumMember]
+        Rejected = 4,
+        [EnumMember]
+        Approved = 5,
+    }
+
+    public enum NumberStatus
+    {
+        [EnumMember]
+        NotBookedYet = 1,
+        [EnumMember]
+        NotActiveYet = 2,
+        [EnumMember]
+        active = 3,
+        [EnumMember]
+        Deactivated = 4,
+        [EnumMember]
+        Terminated = 5,
+    }
+
+    public enum NumberBookingStatus
+    {
+        [EnumMember]
+        Initial = 1,
+        [EnumMember]
+        Committed = 2,
+        [EnumMember]
+        Canceled = 3,
+        [EnumMember]
+        AutoCanceled = 4,
+        [EnumMember]
+        Activated = 5,
+        [EnumMember]
+        Frozen = 6,
+        [EnumMember]
+        Deactivated = 7,
+        [EnumMember]
+        Terminated = 8,
+        [EnumMember]
+        InitialNChange = 9,
+        [EnumMember]
+        InitialMNP = 10,
+        [EnumMember]
+        LostSIM = 11,
+    }
+
+    public enum SubscriptionStatus
+    {
+        [EnumMember]
+        active = 1,
+        [EnumMember]
+        Frozen = 2,
+        [EnumMember]
+        Terminated = 3,
+    }
+
+    public enum FlowStatus
+    {
+        [EnumMember]
+        StatusNotSet = -1,
+        [EnumMember]
+        NoNumberSelected = 1,
+        [EnumMember]
+        NoPlanSelected = 2,
+        [EnumMember]
+        EmailNotVerified = 3,
+        [EnumMember]
+        PasswordNotSet = 4,
+        [EnumMember]
+        NoCCRegistered = 5,
+        [EnumMember]
+        IDDetailsNotUploaded = 6,
+        [EnumMember]
+        SIMNotDelivered = 7,
+        [EnumMember]
+        DeliveryInProgress = 8,
+        [EnumMember]
+        DeliveryArrived = 9,
+        [EnumMember]
+        IDVerified = 10,
+        [EnumMember]
+        SIMActivated = 11,
+        [EnumMember]
+        SIMTerminated = 12,
+        [EnumMember]
+        CustomerBlacklisted = 13,
+        [EnumMember]
+        VerificationSuspicious = 14,
+        [EnumMember]
+        AccountSuspended = 15,
+
+    }
+
+    public enum ScannedDocumentPageID
+    {
+        [EnumMember]
+        EIDFrontSide = 1,
+        [EnumMember]
+        EIDBackSide = 2,
+        [EnumMember]
+        PassportFirstPage = 3,
+        [EnumMember]
+        PassportStampPage = 4
+
+    }
+
+    public enum IdType
+    {
+        [EnumMember]
+        EID = 1,
+        [EnumMember]
+        Passport = 2
+    }
+
+    public enum eIDStatus
+    {
+        [EnumMember]
+        LessThan30DaysForExpiry = 1,
+        [EnumMember]
+        DayForExpiry = 2,
+        [EnumMember]
+        IDExpiredAndWaitSuspension = 3,
+        [EnumMember]
+        CustomerIsSuspended = 4
+    }
+        
+    [Serializable]
+    [DataContract]
+    public enum BookingQueueStatus
+    {
+        [EnumMember]
+        initial = 1,
+        [EnumMember]
+        DeliveryNotRequested = 2,
+        [EnumMember]
+        DeliveryRequestedNotDelivered = 3,
+        [EnumMember]
+        RequestedAndActivated = 4,
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum OperatorType
+    {
+        [EnumMember]
+        du=1,
+        [EnumMember]
+        etisalat=2,
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public enum eScheduledAction
+    {
+        [EnumMember]
+        Termination = 1,
+        [EnumMember]
+        Hibernation = 2
+    }
+
+    #endregion
+
+    [AttributeUsage(AttributeTargets.Field, AllowMultiple = false)]
+    public class WSCEnumAttribute : Attribute
+    {
+        public WSCEnumAttribute(string value)
+        {
+            this.Value = value;
+        }
+
+        public string Value { get; private set; }
+    }
+
+
+    public struct Described<T> where T : struct
+    {
+        private T _value;
+        public Described(T value) { _value = value; }
+        /// <summary>
+        ///  Get the Description attribute of an item.
+        /// </summary>
+        /// <returns>The string from the Description attribute.</returns>
+        public override string ToString()
+        {
+            try
+            {
+                string text = _value.ToString();
+                object[] attr = typeof(T).GetField(text).GetCustomAttributes(typeof(DescriptionAttribute), false);
+                if (attr.Length == 1)
+                {
+                    text = ((DescriptionAttribute)attr[0]).Description;
+                }
+                return text;
+            }
+            catch
+            {
+                return "";
+            }
+        }
+        public static implicit operator Described<T>(T value)
+        {
+            return new Described<T>(value);
+        }
+        public static implicit operator T(Described<T> value)
+        {
+            return value._value;
+        }
+    }
+
+
+
+    public class RegexUtilities
+    {
+        bool invalid = false;
+
+        public bool IsValidEmail(string strIn)
+        {
+            strIn = strIn.Replace("+", "");
+            invalid = false;
+            if (String.IsNullOrEmpty(strIn))
+                return false;
+
+            // Use IdnMapping class to convert Unicode domain names.
+            try
+            {
+                strIn = Regex.Replace(strIn, @"(@)(.+)$", this.DomainMapper,
+                                      RegexOptions.None, TimeSpan.FromMilliseconds(200));
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                return false;
+            }
+
+            if (invalid)
+                return false;
+
+            // Return true if strIn is in valid e-mail format.
+            try
+            {
+                return Regex.IsMatch(strIn,
+                      @"^(?("")("".+?(?<!\\)""@)|(([0-9a-z]((\.(?!\.))|[-!#\$%&'\*\+/=\?\^`\{\}\|~\w])*)(?<=[0-9a-z])@))" +
+                      @"(?(\[)(\[(\d{1,3}\.){3}\d{1,3}\])|(([0-9a-z][-\w]*[0-9a-z]*\.)+[a-z0-9][\-a-z0-9]{0,22}[a-z0-9]))$",
+                      RegexOptions.IgnoreCase, TimeSpan.FromMilliseconds(250));
+            }
+            catch (RegexMatchTimeoutException)
+            {
+                return false;
+            }
+        }
+
+        private string DomainMapper(Match match)
+        {
+            // IdnMapping class with default property values.
+            IdnMapping idn = new IdnMapping();
+
+            string domainName = match.Groups[2].Value;
+            try
+            {
+                domainName = idn.GetAscii(domainName);
+            }
+            catch (ArgumentException)
+            {
+                invalid = true;
+            }
+            return match.Groups[1].Value + domainName;
+        }
+
+        public bool IsSocialLoginExpired(string RegID)
+        {
+            int regid = Convert.ToInt32(RegID);
+            try
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var regLoginProvider = db.RegistrationLoginProvider
+                        .Include("RegistrationLoginProviderDetails")
+                        .Where(x => x.Registration.IsActive && x.RegId == regid).FirstOrDefault();
+
+                    if (regLoginProvider != null && (ClientContext.Instance != null && ClientContext.Instance["IsSocialLogin"] != null) && ClientContext.Instance["IsSocialLogin"] == "True")
+                    {
+                        int maxID = regLoginProvider.RegistrationLoginProviderDetails.Max(det => det.Id);
+                        var loginDetails = regLoginProvider.RegistrationLoginProviderDetails.SingleOrDefault(y => y.Id == maxID);
+
+                        UserSocialProfile SocialLoginResult = new UserSocialProfile();
+
+                        switch ((SocialMediaType)regLoginProvider.ProviderId)
+                        {
+                            case SocialMediaType.facebook:
+                                var provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.facebook);
+                                string AppID = provider.ApplicationId;
+                                string SecretID = provider.SecretId;
+
+                                SocialLoginResult = FaceBook.GetFaceBookUserData(loginDetails.Token, AppID, SecretID);
+                                break;
+                            case SocialMediaType.google:
+
+                                var googleProvider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.google);
+                                SocialLoginResult = Google.GetGoogleUserInfo(loginDetails.Token, googleProvider.ApplicationId);
+                                break;
+                        }
+
+                        if (SocialLoginResult == null)
+                        {
+                            LogoutUser(db, regLoginProvider);
+                            return false;
+                        }
+
+
+                    }
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LPLogger.Error(ex);
+                return true;
+            }
+        }
+
+        private static void LogoutUser(WSCEntities db, RegistrationLoginProvider regLoginProviderItem)
+        {
+            var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
+            if (userSession != null)
+            {
+                SessionsManagement.CommonSession.ClearSessionsDB(userSession.WSCAPISessionID);
+            }
+        }
+
+
+
+    
+
+    }
+
+    [Serializable]
+    public enum PaymentStatus
+    {
+        Initiated = 1,
+        PaymentSent = 2,
+        WaitingPINVerification = 3,
+        PaymentConfirmed = 4,
+        PaymentError = 5,
+        PaymentResent = 6,
+        PaymentRefunded = 7,
+        PaymentRefundRefused = 8,
+        PaymentRefundError = 9,
+        PaymentDeclined = 10,
+        WaitingPINVerification_Extended_IncompleteInvalid = 11,
+        WaitingPINVerification_Extended_PaymentUncertain = 12,
+        AuthorizeDeletionWaiting = 13,
+        AuthorisedAndCancelled = 14,
+        AuthorDeletionRefused = 15,
+
+
+
+    }
+
+    public class CheckIdStatus
+    {
+        [DataMember]
+        public int IDStatus { get; set; }
+        [DataMember]
+        public string IDRenewDate { get; set; }
+        [DataMember]
+        public string IDExpiryDate { get; set; }
+        [DataMember]
+        public string SuspensionDate { get; set; }
+        [DataMember]
+        public string INTerminationDate { get; set; }
+    }
+
+    [Serializable]
+    public enum Services
+    {
+        BookingNumber = 1,
+        OneTimeRecharge = 2,
+        RecurrentRecharge = 3,
+        ThresholdRecharge = 4,
+        subscribBilling = 5,
+        PayPostPaidBill = 6,
+        IncreaseCreditLimit = 7,
+        VerifyCC = 8,
+        ExchangePP = 9,
+        TopUp = 10,
+        PlanSubscription=11,
+        PaymentVerification=12,
+        NumbeChangeFee=13,
+        SIMChangeFee=14,
+        CancellationDeliveryFees=15,
+        SubscribeBooster = 16,
+        SubscribeRoaming = 17,
+        SubscribeResumePlan = 18,
+        RetryRenewal = 19,
+        VerifyCCWithPayment=20
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public enum eReviewType
+    {
+        [EnumMember]
+        Approved = 1,
+        [EnumMember]
+        PartialApproval = 2,
+        [EnumMember]
+        Rejected = 3,
+        [EnumMember]
+        Expired = 4,
+        [EnumMember]
+        Canceled = 5,
+
+    }
+    [Serializable]
+    [DataContract]
+    public enum eHomeNotification
+    {
+        [EnumMember]
+        IdUnderReview = 1,
+        [EnumMember]
+        IdRejected = 2,
+        [EnumMember]
+        IdApproved = 3,
+        [EnumMember]
+        IDAboutToExpire = 4,
+        [EnumMember]
+        IdExpired = 5,
+        [EnumMember]
+        MNPRejected = 6,
+        [EnumMember]
+        MNPApproved = 7,
+        [EnumMember]
+        MNPInProgress = 8,
+        [EnumMember]
+        OneDayForExpiry = 9,
+        [EnumMember]
+        OneDayForSuspension = 10,
+    }
+
+   
+
+    public enum eMNPstatus
+    {
+        MNPRejected,
+        MNPApproved
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eHomeNotificationStatusId
+    {
+        [EnumMember]
+        Visible = 1,
+        [EnumMember]
+        Invisible =2,
+
+    }
+
+    [Serializable]
+    public enum settings
+    {
+        FacebookSharingWeight=1,
+        GoogleSharingWeight=2,
+        QueueStartFrom=3,
+        CountOfHaveTopPositionInQueue=4,
+        ResetQueuePositionWhenCancelReservationAllBookedNumbers=5,
+        IsEnableQueuing=6,
+        InstagramSharingWeight=7,
+        TwitterSharingWeight=8,
+        WhatsAppSharingWeight=9,
+        ViberSharingWeight=10,
+        EmailSharingWeight=11,
+        SMSSharingWeight=12,
+        FacebookMessengerSharingWeight=13,
+        SnapChatSharingWeight=14,
+        StarterPlan_Name = 15,
+        StarterPlan_Type = 16,
+        StarterPlan_Value = 17,
+        StarterPlan_Price = 18,
+        StarterPlan_Validity = 19,
+        StarterPlan_Unit = 20,
+
+    }
+    public enum settingsCategory
+    {
+        QueuingSettings = 1,
+        QueuingSocialSharing=2,
+        StarterPlan=3
+    }
+
+    public enum ePaymentTypes
+    {
+        CreditCardPayfort = 1,
+        Shop = 2,
+        CreditCardPayPal=3
+
+    }
+
+    public enum ePaymentStatus
+    {
+
+        COMPLETED = 1,
+
+        DECLINED = 2,
+    }
+
+    [Serializable]
+    public enum PlanType
+    {
+        VOICE_LCL = 1,
+        SMS_LCL = 2,
+        DATA = 3,
+        VOICE_INT = 4,
+        SMS_INT = 5,
+        DATA_ROM = 6,
+        SMS_ROM = 7,
+        VOICE_IN_ROM = 8,
+        VOICE_OUT_ROM = 9,
+        DATA_SOCIAL=10
+    }   
+
+  [Serializable]
+    public enum RewnewalPlanType
+    {
+        [EnumMember]
+        LocalMinutes = 1,
+        [EnumMember]
+        InternationalMinutes = 2,
+        [EnumMember]
+        LocalData = 3,
+        [EnumMember]
+        LocalSMS = 4,
+        [EnumMember]
+        InternationalSMS = 5,
+        [EnumMember]
+        RoamingSMS = 6,
+        [EnumMember]
+        RoamingData = 7,
+        [EnumMember]
+        RoamingMinutesIn = 8,
+        [EnumMember]
+        RoamingMinutesOut = 9
+    }
+
+    [Serializable]
+    public enum OperationType
+    {
+        [EnumMember]
+        ChangeNumber = 1,
+        [EnumMember]
+        MNPChangeNumber = 2,
+        [EnumMember]
+        VerificationOnly = 3,
+        [EnumMember]
+        LostSIM = 4,
+        [EnumMember]
+        ActivationSIM = 5,
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eScheduledActionHistory
+    {
+        [EnumMember]
+        RequestTermination = 1,
+        [EnumMember]
+        CancelTermination = 2,
+        [EnumMember]
+        RequestHibernation = 3,
+        [EnumMember]
+        CancelHibernation = 4,
+        [EnumMember]
+        ResumePausedPlan = 5,
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eBusinessSettings
+    {
+        ListOfRecharges = 1,
+        MinRechargeAmount = 2,
+        MaxRechargeAmount = 3,
+        DataPayAsYouGoRates = 4,
+        CCexpirydayofmonthcheck = 5,
+        ValidationrulesforSIMcardcode = 6,
+        ListOfAutoRecharges = 7,
+        AutoRechargeTrigger = 8,
+        MaxSpendLimit = 9,
+        MinSpendLimit = 10,
+        DefaultSubscriptions = 11,
+        SupportEmailSubject = 12,
+        SuppertEmailAddress = 13,
+        SupportEmailBody = 14,
+        ID_Verification_Expiry_Hours = 15,
+        free_balance_value = 16,
+        free_balance_flag = 17,
+        DataPayAsYouGoUnits = 18,
+        LocalPayAsYouGoUnits = 19,
+        LocalPayAsYouGoRates = 20,
+        SMSPerMinuteRating = 21,
+        VoucherLength = 22,
+        MNCCode = 23,
+        MNCCodeSearchKey = 24,
+        ShowVoucher = 25,
+        EnableDataPayAsYouGo = 26,
+        EnableVideoVerificationiOS = 27,
+        EnableVideoVerificationAndroid = 28,
+        EnableMNP = 29,
+        EnableDataDoubling = 30,
+        DefaultSelectedPlan = 31,
+        EnableStoreLocator = 32,
+        DefaultAutorechargeValue = 33,
+        DefaultAutorechargeTrigger = 34,
+        IsOfferActive = 35,
+        EnablePromoCodeFeature = 36,
+        MinPromoCodeLength = 37,
+        MaxPromoCodeLength = 38,
+        EnableVFF = 39,
+        DeliveryTimeFrom = 40,
+        DeliveryTimeTo = 41,
+        EnableDeliveryTimeCheck = 42,
+        PausePlanFee = 43,
+        SignupSupportNumber = 44,
+        ForceIDUploadInSignUp = 45,
+        EnableNPS,
+        MinCustomerAge,
+        MinRecurringPaymentAge,
+        EnableRecurringPaymentAgeCheck
+
+    }
+    public static class ExtensionMethods
+    {
+        public static List<int> ToIntegerList(this String str)
+        {
+            string[] strList = str.Split(',');
+            List<int> intList = new List<int>();
+
+            for (int i = 0; i < strList.Length; i++)
+            {
+                intList.Add(Int32.Parse(strList[i].Trim()));
+            }
+
+            return intList;
+        }
+
+
+        public static List<string> ToStringList(this String str)
+        {
+            string[] strList = str.Split(',');
+            List<string> stringList = new List<string>();
+
+            for (int i = 0; i < strList.Length; i++)
+            {
+                stringList.Add(strList[i].Trim());
+            }
+
+            return stringList;
+        }
+
+
+        public static IEnumerable<TSource> DistinctBy<TSource, TKey>(this IEnumerable<TSource> source, Func<TSource, TKey> keySelector)
+        {
+            HashSet<TKey> seenKeys = new HashSet<TKey>();
+            foreach (TSource element in source)
+            {
+                if (seenKeys.Add(keySelector(element)))
+                {
+                    yield return element;
+                }
+            }
+        }
+
+        public static IQueryable<TSource> DistinctBy<TSource, TKey>(this IQueryable<TSource> source, Expression<Func<TSource, TKey>> keySelector)
+        {
+            return source.GroupBy(keySelector).Select(x => x.FirstOrDefault());
+        }
+
+
+    }
+
+
+
+
+}

@@ -1,0 +1,85 @@
+<Activity mc:Ignorable="sap2010 sads" x:Class="RemindersSchedulerWorkflow.NumberBookingProxy.Activities.UpdateWorkFlowTransactionsesStatus" this:UpdateWorkFlowTransactionsesStatus.EndpointConfigurationName="BasicHttpBinding_INumberBookingProxy"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities"
+ xmlns:p="http://tempuri.org/"
+ xmlns:p1="http://schemas.microsoft.com/netfx/2009/xaml/servicemodel"
+ xmlns:rn="clr-namespace:RemindersSchedulerWorkflow.NumberBookingProxy;assembly=RemindersSchedulerWorkflow"
+ xmlns:rn1="clr-namespace:RemindersSchedulerWorkflow.NumberBookingProxy;assembly=RemindersSchedulerWorkflow, Version=0.0.0.0, Culture=neutral, PublicKeyToken=null"
+ xmlns:sads="http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:sc="clr-namespace:System.ComponentModel;assembly=System"
+ xmlns:srs="clr-namespace:System.Runtime.Serialization;assembly=System.Runtime.Serialization, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+ xmlns:this="clr-namespace:RemindersSchedulerWorkflow.NumberBookingProxy.Activities"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="EndpointConfigurationName" Type="x:String">
+      <x:Property.Attributes>
+        <sc:DefaultValueAttribute>
+          <x:Arguments>
+            <x:String>BasicHttpBinding_INumberBookingProxy</x:String>
+          </x:Arguments>
+        </sc:DefaultValueAttribute>
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="recordid" Type="InArgument(x:Int32)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="status" Type="InArgument(x:Boolean)">
+      <x:Property.Attributes>
+        <RequiredArgumentAttribute />
+      </x:Property.Attributes>
+    </x:Property>
+    <x:Property Name="UpdateWorkFlowTransactionsesStatusResult" Type="OutArgument(rn:booleanResult)" />
+  </x:Members>
+  <mva:VisualBasic.Settings>Assembly references and imported namespaces serialized as XML namespaces</mva:VisualBasic.Settings>
+  <Sequence>
+    <Sequence.Variables>
+      <x:Reference>__ReferenceID1</x:Reference>
+      <x:Reference>__ReferenceID2</x:Reference>
+    </Sequence.Variables>
+    <p1:Send x:Name="__ReferenceID0" Action="http://tempuri.org/INumberBookingProxy/UpdateWorkFlowTransactionsesStatus" OperationName="UpdateWorkFlowTransactionsesStatus" ServiceContractName="p:INumberBookingProxy">
+      <p1:Send.CorrelationInitializers>
+        <p1:RequestReplyCorrelationInitializer>
+          <p1:RequestReplyCorrelationInitializer.CorrelationHandle>
+            <InArgument x:TypeArguments="p1:CorrelationHandle">
+              <VariableValue x:TypeArguments="p1:CorrelationHandle">
+                <VariableValue.Variable>
+                  <Variable x:TypeArguments="p1:CorrelationHandle" x:Name="__ReferenceID2" />
+                </VariableValue.Variable>
+              </VariableValue>
+            </InArgument>
+          </p1:RequestReplyCorrelationInitializer.CorrelationHandle>
+        </p1:RequestReplyCorrelationInitializer>
+      </p1:Send.CorrelationInitializers>
+      <p1:SendMessageContent>
+        <InArgument x:TypeArguments="rn:UpdateWorkFlowTransactionsesStatusRequest">[New RemindersSchedulerWorkflow.NumberBookingProxy.UpdateWorkFlowTransactionsesStatusRequest() With { .recordid = recordid, .status = status }]</InArgument>
+      </p1:SendMessageContent>
+      <p1:Send.EndpointConfigurationName>
+        <PropertyReference x:TypeArguments="x:String" PropertyName="EndpointConfigurationName" />
+      </p1:Send.EndpointConfigurationName>
+    </p1:Send>
+    <p1:ReceiveReply Request="{x:Reference __ReferenceID0}" Action="http://tempuri.org/INumberBookingProxy/UpdateWorkFlowTransactionsesStatusResponse">
+      <p1:ReceiveMessageContent>
+        <OutArgument x:TypeArguments="rn:UpdateWorkFlowTransactionsesStatusResponse">
+          <VariableReference x:TypeArguments="rn:UpdateWorkFlowTransactionsesStatusResponse">
+            <VariableReference.Variable>
+              <Variable x:TypeArguments="rn:UpdateWorkFlowTransactionsesStatusResponse" x:Name="__ReferenceID1" Name="tempResult_72918a4fb16e44ec846e88d8a65e5618" />
+            </VariableReference.Variable>
+          </VariableReference>
+        </OutArgument>
+      </p1:ReceiveMessageContent>
+    </p1:ReceiveReply>
+    <Assign>
+      <Assign.To>
+        <OutArgument x:TypeArguments="rn:booleanResult">[UpdateWorkFlowTransactionsesStatusResult]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="rn:booleanResult">[tempResult_72918a4fb16e44ec846e88d8a65e5618.UpdateWorkFlowTransactionsesStatusResult]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <sads:DebugSymbol.Symbol>d84BRDpcUHJvamVjdHNcRHViYWlcTFAuV1NDLk1pZGRsZVdhcmVcUmVtaW5kZXJzU2NoZWR1bGVyV29ya2Zsb3dcU2VydmljZSBSZWZlcmVuY2VzXE51bWJlckJvb2tpbmdQcm94eVxSZW1pbmRlcnNTY2hlZHVsZXJXb3JrZmxvdy5OdW1iZXJCb29raW5nUHJveHkuSU51bWJlckJvb2tpbmdQcm94eS5VcGRhdGVXb3JrRmxvd1RyYW5zYWN0aW9uc2VzU3RhdHVzLnhhbWwJJgNUDgIBASsFPw8CAQpABUoXAgEHSwVSDgIBAjpUOuMBAgEMMA80HwIBC0MLRx8CAQlQOFCOAQIBBU05TWMCAQM=</sads:DebugSymbol.Symbol>
+  </Sequence>
+</Activity>

@@ -1,0 +1,475 @@
+﻿using LP.WSC.Core.SendEmailPRTGAndCriticalError;
+using Newtonsoft.Json;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.IO;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using System.Text;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace LP.WSC.Core.CRMIntegration
+{
+   public class CRMWrapper
+    {
+        private static string _baseAddress = string.Empty;
+  
+        static HttpClient client = new HttpClient(new CRMHandler());
+        static CRMWrapper()
+        {
+            _baseAddress = ConfigurationManager.AppSettings["CRMBaseAddress"];
+            
+        }
+
+        public static AddCustomerResponse AddCusomer(AddCustomerRequest oDMSDocument)
+        {
+            AddCustomerResponse oAddCustomerResponse = new AddCustomerResponse ();
+            try
+            {
+                HttpClient client = new HttpClient(new CRMHandler());
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/AddCustomer");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(oDMSDocument);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response =  client.SendAsync(request).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oAddCustomerResponse = JsonConvert.DeserializeObject<AddCustomerResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(IntegrationChannel.CRM, IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.generalError, string.Empty, response.IsSuccessStatusCode.ToString(), string.Empty, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer", "StatusCode: " + response.StatusCode);
+                }
+                if (oAddCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + oAddCustomerResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.CRM,IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.generalError,ex.ToString() , string.Empty,string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + ex);
+            }
+
+            return oAddCustomerResponse;
+        }
+
+        public static UpdateCustomerResponse UpdateCustomer(UpdateCustomerRequest UpdateCustomerRequest)
+        {
+            UpdateCustomerResponse UpdateCustomerResponse = new UpdateCustomerResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+
+            client.BaseAddress = new Uri(_baseAddress);
+            client.DefaultRequestHeaders.Accept.Clear();
+            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/UpdateCustomer");
+
+            var JsonObjDMSDocument = JsonConvert.SerializeObject(UpdateCustomerRequest);
+            request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+            HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            if (response.IsSuccessStatusCode)
+            {
+                var result = response.Content.ReadAsStringAsync().Result;
+                UpdateCustomerResponse = JsonConvert.DeserializeObject<UpdateCustomerResponse>(result);
+            }
+            else
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateCustomer", "StatusCode: " + response.StatusCode);
+            }
+            if (UpdateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateCustomer", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status);
+            }
+
+            return UpdateCustomerResponse;
+        }
+
+        public static AddAccountsResponse AddAccounts(AddAccountsRequest oAddAccounts)
+        {
+            AddAccountsResponse oAddAccountsResponse = new AddAccountsResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+
+            client.BaseAddress = new Uri(_baseAddress);
+            client.DefaultRequestHeaders.Accept.Clear();
+            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/AddAccounts");
+
+            var JsonObjDMSDocument = JsonConvert.SerializeObject(oAddAccounts);
+            request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+            HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            try
+            {
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oAddAccountsResponse = JsonConvert.DeserializeObject<AddAccountsResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_AddAccounts, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccounts", "StatusCode: " + response.StatusCode);
+                }
+                if (oAddAccountsResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccounts", "ErrorCode: " + oAddAccountsResponse.StatusCode + " message: " + oAddAccountsResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_AddAccounts, SendEmailPRTGAndCriticalError.Type.criticalError,ex.ToString(), string.Empty,string.Empty, Utilites.CommonUtilites.getRegId());
+            }
+            return oAddAccountsResponse;
+        }
+
+
+        public static ReadCustomerResponse ReadCustomer(ReadCustomerRequest CustomerID)
+        {
+            ReadCustomerResponse oAddCustomerResponse = new ReadCustomerResponse();
+            try
+            {
+                HttpClient client = new HttpClient(new CRMHandler());
+
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/ReadCustomer");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(CustomerID);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = client.SendAsync(request).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oAddCustomerResponse = JsonConvert.DeserializeObject<ReadCustomerResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_AddCusomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer", "StatusCode: " + oAddCustomerResponse.StatusCode);
+                }
+                if (oAddCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + oAddCustomerResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_AddCusomer, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + ex);
+            }
+
+            return oAddCustomerResponse;
+        }
+
+
+        public static DeleteCustomerResponse DeleteCustomer(DeleteCustomerRequest CustomerID)
+        {
+            DeleteCustomerResponse oReadCustomerResponse = new DeleteCustomerResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+
+            client.BaseAddress = new Uri(_baseAddress);
+            client.DefaultRequestHeaders.Accept.Clear();
+            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/DeleteCustomer");
+
+            var JsonObjDMSDocument = JsonConvert.SerializeObject(CustomerID);
+            request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+            HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            if (response.IsSuccessStatusCode)
+            {
+                var result = response.Content.ReadAsStringAsync().Result;
+                oReadCustomerResponse = JsonConvert.DeserializeObject<DeleteCustomerResponse>(result);
+            }
+            else
+            {
+                using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient PRTGAndCriticalError = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
+                {
+                    PRTGAndCriticalError.RaiseAlarm(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                }
+               // Core.PRTGAndCriticalError.Alarm.Initialize(Core.PRTGAndCriticalError.IntegrationChannel.CRM, PRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, Core.PRTGAndCriticalError.Type.criticalError).RiseAlarm(null, oReadCustomerResponse.StatusCode.ToString(), oReadCustomerResponse.Status, null, () => CustomerID.contactid);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeleteCustomer", "StatusCode: " + response.StatusCode);
+            }
+            if (oReadCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+            {
+                using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient PRTGAndCriticalError = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
+                {
+                    PRTGAndCriticalError.RaiseAlarm(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, SendEmailPRTGAndCriticalError.Type.generalError, string.Empty, oReadCustomerResponse.StatusCode.ToString(), oReadCustomerResponse.Status, Utilites.CommonUtilites.getRegId());
+                }
+              //  Core.PRTGAndCriticalError.Alarm.Initialize(Core.PRTGAndCriticalError.IntegrationChannel.CRM, PRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, Core.PRTGAndCriticalError.Type.criticalError).RiseAlarm(null, oReadCustomerResponse.StatusCode.ToString(), oReadCustomerResponse.Status, null, () => CustomerID.contactid);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeleteCustomer", "ErrorCode: " + oReadCustomerResponse.StatusCode + " message: " + oReadCustomerResponse.Status);
+            }
+
+            return oReadCustomerResponse;
+        }
+
+        public static CreateTroubleTicketResponse CreateTroubleTicket(CreateTroubleTicketRequest oTroubleTicke)
+        {
+            CreateTroubleTicketResponse oCreateTroubleTicketResponse = new CreateTroubleTicketResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/CreateTroubleTicket");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(oTroubleTicke);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oCreateTroubleTicketResponse = JsonConvert.DeserializeObject<CreateTroubleTicketResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CreateTroubleTicket, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CreateTroubleTicket", "StatusCode: " + response.StatusCode);
+                }
+                if (oCreateTroubleTicketResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CreateTroubleTicket", "ErrorCode: " + oCreateTroubleTicketResponse.StatusCode + " message: " + oCreateTroubleTicketResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CreateTroubleTicket, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+            }
+            return oCreateTroubleTicketResponse;
+        }
+
+
+        public static CRMFlowStatusResponse CRMFlowStatus(CRMFlowStatusRequest oCRMFlowStatus)
+        {
+            CRMFlowStatusResponse oCRMFlowStatusResponse = new CRMFlowStatusResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/UpdateOnboardingStatus");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oCRMFlowStatusResponse = JsonConvert.DeserializeObject<CRMFlowStatusResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CRMFlowStatus, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "StatusCode: " + response.StatusCode);
+                }
+                if (oCRMFlowStatusResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ErrorCode: " + oCRMFlowStatusResponse.StatusCode + " message: " + oCRMFlowStatusResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CRMFlowStatus, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ex: " + ex);
+            }
+
+            return oCRMFlowStatusResponse;
+        }
+
+
+        public static OutgoingintlPAYGResponse OutgoingintlPAYG()
+        {
+            OutgoingintlPAYGResponse oCRMFlowStatusResponse = new OutgoingintlPAYGResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "API/VirginWebAPIs/OutgoingintlPAYG");
+
+                //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
+                //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oCRMFlowStatusResponse = JsonConvert.DeserializeObject<OutgoingintlPAYGResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "StatusCode: " + response.StatusCode);
+                }
+                if (oCRMFlowStatusResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "ErrorCode: " + oCRMFlowStatusResponse.StatusCode + " message: " + oCRMFlowStatusResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_OutgoingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-OutgoingintlPAYG", "ex: " + ex);
+            }
+            return oCRMFlowStatusResponse;
+        }
+
+        public static RoamingintlPAYGResponse RoamingintlPAYG()
+        {
+            RoamingintlPAYGResponse oRoamingintlPAYGResponse = new RoamingintlPAYGResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+
+            client.BaseAddress = new Uri(_baseAddress);
+            client.DefaultRequestHeaders.Accept.Clear();
+            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "API/VirginWebAPIs/RoamingintlPAYG2");
+
+            //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
+            //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+            HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            if (response.IsSuccessStatusCode)
+            {
+                var result = response.Content.ReadAsStringAsync().Result;
+                oRoamingintlPAYGResponse = JsonConvert.DeserializeObject<RoamingintlPAYGResponse>(result);
+            }
+            else
+            {
+                using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient PRTGAndCriticalError = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
+                {
+                    PRTGAndCriticalError.RaiseAlarm(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                }
+              //  Core.PRTGAndCriticalError.Alarm.Initialize(Core.PRTGAndCriticalError.IntegrationChannel.CRM, PRTGAndCriticalError.IntegrationAPIName.CRM_RoamingintlPAYG, Core.PRTGAndCriticalError.Type.criticalError).RiseAlarm(null, oRoamingintlPAYGResponse.StatusCode.ToString(), oRoamingintlPAYGResponse.Status, null);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-RoamingintlPAYG", "StatusCode: " + response.StatusCode);
+            }
+            if (oRoamingintlPAYGResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+            {
+                using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient PRTGAndCriticalError = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
+                {
+                    PRTGAndCriticalError.RaiseAlarm(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingintlPAYG, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, oRoamingintlPAYGResponse.StatusCode.ToString(), oRoamingintlPAYGResponse.Status, Utilites.CommonUtilites.getRegId());
+                }
+                // Core.PRTGAndCriticalError.Alarm.Initialize(Core.PRTGAndCriticalError.IntegrationChannel.CRM, PRTGAndCriticalError.IntegrationAPIName.CRM_RoamingintlPAYG, Core.PRTGAndCriticalError.Type.generalError).RiseAlarm(null, oRoamingintlPAYGResponse.StatusCode.ToString(), oRoamingintlPAYGResponse.Status, null);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-RoamingintlPAYG", "ErrorCode: " + oRoamingintlPAYGResponse.StatusCode + " message: " + oRoamingintlPAYGResponse.Status);
+            }
+            return oRoamingintlPAYGResponse;
+        }
+
+        public static RoamingDataPlansResponse RoamingDataPlans()
+        {
+            RoamingDataPlansResponse oRoamingDataPlansResponse = new RoamingDataPlansResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "API/VirginWebAPIs/RoamingDataPlans2");
+
+                //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
+                //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oRoamingDataPlansResponse = JsonConvert.DeserializeObject<RoamingDataPlansResponse>(result);
+                }
+                else
+                {
+
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-RoamingDataPlans", "StatusCode: " + response.StatusCode);
+                }
+                if (oRoamingDataPlansResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-RoamingDataPlans", "ErrorCode: " + oRoamingDataPlansResponse.StatusCode + " message: " + oRoamingDataPlansResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-RoamingDataPlans", "ex: " + ex);
+            }
+            return oRoamingDataPlansResponse;
+        }
+
+        public static UpdateSubscriptionResponse UpdateSubscription(UpdateSubscriptionRequest oUpdateSubscriptionRequest)
+        {
+            UpdateSubscriptionResponse oUpdateSubscriptionResponse = new UpdateSubscriptionResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/UpdateSubscription");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(oUpdateSubscriptionRequest);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oUpdateSubscriptionResponse = JsonConvert.DeserializeObject<UpdateSubscriptionResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateSubscription", "StatusCode: " + response.StatusCode);
+                }
+                if (oUpdateSubscriptionResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateSubscription", "ErrorCode: " + oUpdateSubscriptionResponse.StatusCode + " message: " + oUpdateSubscriptionResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateSubscription", "ex: " + ex);
+            }
+            return oUpdateSubscriptionResponse;
+        }
+
+
+        private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
+        {
+            using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
+            {
+                Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
+            }
+        }
+    }
+
+    public class CRMHandler : HttpClientHandler
+    {
+        protected override Task<HttpResponseMessage> SendAsync(HttpRequestMessage request, CancellationToken cancellationToken)
+        {
+            //request.Headers.Add("authorization", "Basic " + Convert.ToBase64String(Encoding.Default.GetBytes("LP:PassLP3")));
+
+            return base.SendAsync(request, cancellationToken);
+        }
+    }
+
+
+
+}
+

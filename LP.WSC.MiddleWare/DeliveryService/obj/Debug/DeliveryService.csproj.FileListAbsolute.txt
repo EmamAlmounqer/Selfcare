@@ -1,0 +1,10 @@
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.csprojResolveAssemblyReference.cache
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\DeliveryService.dll.config
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\DeliveryService.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\DeliveryService.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\CallDeliveryAPIs.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\LP.WSC.DataAccess.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\CallDeliveryAPIs.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\LP.WSC.DataAccess.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.pdb

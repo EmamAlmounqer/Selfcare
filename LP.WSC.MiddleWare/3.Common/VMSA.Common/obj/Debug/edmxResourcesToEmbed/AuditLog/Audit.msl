@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="AuditLogModelStoreContainer" CdmEntityContainer="AuditLogEntities">
+    <EntitySetMapping Name="AuditLogs">
+      <EntityTypeMapping TypeName="AuditLogModel.AuditLog">
+        <MappingFragment StoreEntitySet="AuditLog">
+          <ScalarProperty Name="SourceLineNumber" ColumnName="SourceLineNumber" />
+          <ScalarProperty Name="SourceFilePath" ColumnName="SourceFilePath" />
+          <ScalarProperty Name="MemberName" ColumnName="MemberName" />
+          <ScalarProperty Name="Parameters" ColumnName="Parameters" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="Succeeded" ColumnName="Succeeded" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="Ordinal" ColumnName="Ordinal" />
+          <ScalarProperty Name="ConversationId" ColumnName="ConversationId" />
+          <ScalarProperty Name="ChannelIPAddress" ColumnName="ChannelIPAddress" />
+          <ScalarProperty Name="ChannelName" ColumnName="ChannelName" />
+          <ScalarProperty Name="Application" ColumnName="Application" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MethodTraces">
+      <EntityTypeMapping TypeName="AuditLogModel.MethodTrace">
+        <MappingFragment StoreEntitySet="MethodTrace">
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
+          <ScalarProperty Name="Application" ColumnName="Application" />
+          <ScalarProperty Name="Response" ColumnName="Response" />
+          <ScalarProperty Name="Request" ColumnName="Request" />
+          <ScalarProperty Name="Headers" ColumnName="Headers" />
+          <ScalarProperty Name="ConversationID" ColumnName="ConversationID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

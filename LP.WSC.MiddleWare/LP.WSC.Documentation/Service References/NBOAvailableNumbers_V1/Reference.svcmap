@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ba611c71-1fa9-4dc3-9c19-52d1aff7d3eb" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="NBOAvailableNumbers.xsd" MetadataType="Schema" ID="1fa4c2f6-4624-4515-b44a-ffb902cb52b2" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc?xsd=xsd0" />
+    <MetadataFile FileName="NBOAvailableNumbers1.xsd" MetadataType="Schema" ID="b7d93878-757e-448c-a963-813887003bf2" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc?xsd=xsd3" />
+    <MetadataFile FileName="NBOAvailableNumbers2.xsd" MetadataType="Schema" ID="5bca6c37-c14a-4f79-8fb4-6de892ac2f10" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc?xsd=xsd2" />
+    <MetadataFile FileName="NBOAvailableNumbers.disco" MetadataType="Disco" ID="1b50b040-9388-43e0-aa36-9ba713bdb414" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc?disco" />
+    <MetadataFile FileName="NBOAvailableNumbers3.xsd" MetadataType="Schema" ID="f4c5714b-814f-44c3-8cff-ee568c5bb323" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc?xsd=xsd4" />
+    <MetadataFile FileName="NBOAvailableNumbers4.xsd" MetadataType="Schema" ID="0912288e-aad9-4194-a73c-a88510eccad2" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc?xsd=xsd1" />
+    <MetadataFile FileName="SCAvailableNumbers.wsdl" MetadataType="Wsdl" ID="38eea3a5-cef9-4f43-98b7-166dd999cce7" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/AvailableNumbers/v1/NBOAvailableNumbers.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

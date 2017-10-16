@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="347676add6d8439b86491be95a804dde" Name="Diagram1" ZoomLevel="75">
+        <EntityTypeShape EntityType="VMWSCModel.Booked_Numbers" Width="1.5" PointX="3" PointY="1.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Registration" Width="1.5" PointX="0.75" PointY="4.375" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.Settings" Width="1.5" PointX="5.75" PointY="0.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="VMWSCModel.SocialQueueHistory" Width="1.5" PointX="3" PointY="9.625" IsExpanded="true" />
+        <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_Registration" ManuallyRouted="false" />
+        <AssociationConnector Association="VMWSCModel.FK_SocialQueueHistory_Registration" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="VMWSCModel.StarterPlan" Width="1.5" PointX="4.399659048952004" PointY="7.4452249740461" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>

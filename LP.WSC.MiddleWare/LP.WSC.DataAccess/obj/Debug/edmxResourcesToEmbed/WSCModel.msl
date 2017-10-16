@@ -1,0 +1,1660 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+  <EntityContainerMapping StorageEntityContainer="VMWSCModelStoreContainer" CdmEntityContainer="WSCEntities">
+    <EntitySetMapping Name="AuditLog">
+      <EntityTypeMapping TypeName="VMWSCModel.AuditLog">
+        <MappingFragment StoreEntitySet="AuditLog">
+          <ScalarProperty Name="SourceLineNumber" ColumnName="SourceLineNumber" />
+          <ScalarProperty Name="SourceFilePath" ColumnName="SourceFilePath" />
+          <ScalarProperty Name="MemberName" ColumnName="MemberName" />
+          <ScalarProperty Name="Parameters" ColumnName="Parameters" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="Succeeded" ColumnName="Succeeded" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="Ordinal" ColumnName="Ordinal" />
+          <ScalarProperty Name="ConversationId" ColumnName="ConversationId" />
+          <ScalarProperty Name="ChannelIPAddress" ColumnName="ChannelIPAddress" />
+          <ScalarProperty Name="ChannelName" ColumnName="ChannelName" />
+          <ScalarProperty Name="Application" ColumnName="Application" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="AuditLogBackUp">
+      <EntityTypeMapping TypeName="VMWSCModel.AuditLogBackUp">
+        <MappingFragment StoreEntitySet="AuditLogBackUp">
+          <ScalarProperty Name="SourceLineNumber" ColumnName="SourceLineNumber" />
+          <ScalarProperty Name="SourceFilePath" ColumnName="SourceFilePath" />
+          <ScalarProperty Name="MemberName" ColumnName="MemberName" />
+          <ScalarProperty Name="Parameters" ColumnName="Parameters" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="Succeeded" ColumnName="Succeeded" />
+          <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+          <ScalarProperty Name="Ordinal" ColumnName="Ordinal" />
+          <ScalarProperty Name="ConversationId" ColumnName="ConversationId" />
+          <ScalarProperty Name="ChannelIPAddress" ColumnName="ChannelIPAddress" />
+          <ScalarProperty Name="ChannelName" ColumnName="ChannelName" />
+          <ScalarProperty Name="Application" ColumnName="Application" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BlockingInfo">
+      <EntityTypeMapping TypeName="VMWSCModel.BlockingInfo">
+        <MappingFragment StoreEntitySet="BlockingInfo">
+          <ScalarProperty Name="BlockTime" ColumnName="BlockTime" />
+          <ScalarProperty Name="IsBlocked" ColumnName="IsBlocked" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="FirstAttemptTime" ColumnName="FirstAttemptTime" />
+          <ScalarProperty Name="APIName" ColumnName="APIName" />
+          <ScalarProperty Name="AttemptNumbers" ColumnName="AttemptNumbers" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BookingStatus">
+      <EntityTypeMapping TypeName="VMWSCModel.BookingStatus">
+        <MappingFragment StoreEntitySet="BookingStatus">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="City">
+      <EntityTypeMapping TypeName="VMWSCModel.City">
+        <MappingFragment StoreEntitySet="City">
+          <ScalarProperty Name="ProvinceID" ColumnName="ProvinceID" />
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ConnectedUsers">
+      <EntityTypeMapping TypeName="VMWSCModel.ConnectedUsers">
+        <MappingFragment StoreEntitySet="ConnectedUsers">
+          <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="LoginID" ColumnName="LoginID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Country">
+      <EntityTypeMapping TypeName="VMWSCModel.Country">
+        <MappingFragment StoreEntitySet="Country">
+          <ScalarProperty Name="Currency" ColumnName="Currency" />
+          <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CreditCardRegistration">
+      <EntityTypeMapping TypeName="VMWSCModel.CreditCardRegistration">
+        <MappingFragment StoreEntitySet="CreditCardRegistration">
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+          <ScalarProperty Name="HolderName" ColumnName="HolderName" />
+          <ScalarProperty Name="CardType" ColumnName="CardType" />
+          <ScalarProperty Name="CARDNO" ColumnName="CARDNO" />
+          <ScalarProperty Name="ALIAS" ColumnName="ALIAS" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CreditTransferLog">
+      <EntityTypeMapping TypeName="VMWSCModel.CreditTransferLog">
+        <MappingFragment StoreEntitySet="CreditTransferLog">
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="DestinationIdNumber" ColumnName="DestinationIdNumber" />
+          <ScalarProperty Name="AmountToTransfer" ColumnName="AmountToTransfer" />
+          <ScalarProperty Name="DestinationPhoneNumber" ColumnName="DestinationPhoneNumber" />
+          <ScalarProperty Name="SourcePin" ColumnName="SourcePin" />
+          <ScalarProperty Name="SourcePhoneNumber" ColumnName="SourcePhoneNumber" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CRM_LogTransaction">
+      <EntityTypeMapping TypeName="VMWSCModel.CRM_LogTransaction">
+        <MappingFragment StoreEntitySet="CRM_LogTransaction">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="Response" ColumnName="Response" />
+          <ScalarProperty Name="Request" ColumnName="Request" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+          <ScalarProperty Name="SarviceName" ColumnName="SarviceName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DenominationLog">
+      <EntityTypeMapping TypeName="VMWSCModel.DenominationLog">
+        <MappingFragment StoreEntitySet="DenominationLog">
+          <ScalarProperty Name="PaymentTransactionId" ColumnName="PaymentTransactionId" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Msisdn" ColumnName="Msisdn" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ExchangePricePlan">
+      <EntityTypeMapping TypeName="VMWSCModel.ExchangePricePlan">
+        <MappingFragment StoreEntitySet="ExchangePricePlan">
+          <ScalarProperty Name="CRMExchangePPLogId" ColumnName="CRMExchangePPLogId" />
+          <ScalarProperty Name="CRMPaymentLogId" ColumnName="CRMPaymentLogId" />
+          <ScalarProperty Name="CheckPaymentDate" ColumnName="CheckPaymentDate" />
+          <ScalarProperty Name="PaymentTransactionID" ColumnName="PaymentTransactionID" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="PPLcode" ColumnName="PPLcode" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IDType">
+      <EntityTypeMapping TypeName="VMWSCModel.IDType">
+        <MappingFragment StoreEntitySet="IDType">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="IncreaseCreditLimitByCardLog">
+      <EntityTypeMapping TypeName="VMWSCModel.IncreaseCreditLimitByCardLog">
+        <MappingFragment StoreEntitySet="IncreaseCreditLimitByCardLog">
+          <ScalarProperty Name="CheckPaymentDate" ColumnName="CheckPaymentDate" />
+          <ScalarProperty Name="PaymentTransactionID" ColumnName="PaymentTransactionID" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LoginProvider">
+      <EntityTypeMapping TypeName="VMWSCModel.LoginProvider">
+        <MappingFragment StoreEntitySet="LoginProvider">
+          <ScalarProperty Name="AssemblyPath" ColumnName="AssemblyPath" />
+          <ScalarProperty Name="AssemblyName" ColumnName="AssemblyName" />
+          <ScalarProperty Name="SecretId" ColumnName="SecretId" />
+          <ScalarProperty Name="ApplicationId" ColumnName="ApplicationId" />
+          <ScalarProperty Name="ProviderName" ColumnName="ProviderName" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LookUps">
+      <EntityTypeMapping TypeName="VMWSCModel.LookUps">
+        <MappingFragment StoreEntitySet="LookUps">
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LookUpsTypes">
+      <EntityTypeMapping TypeName="VMWSCModel.LookUpsTypes">
+        <MappingFragment StoreEntitySet="LookUpsTypes">
+          <ScalarProperty Name="TypeDescription" ColumnName="TypeDescription" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MessagesTemplates">
+      <EntityTypeMapping TypeName="VMWSCModel.MessagesTemplates">
+        <MappingFragment StoreEntitySet="MessagesTemplates">
+          <ScalarProperty Name="ArabicTemplet" ColumnName="ArabicTemplet" />
+          <ScalarProperty Name="EnglishTemplet" ColumnName="EnglishTemplet" />
+          <ScalarProperty Name="Message_Key" ColumnName="Message_Key" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MSISDNValidation">
+      <EntityTypeMapping TypeName="VMWSCModel.MSISDNValidation">
+        <MappingFragment StoreEntitySet="MSISDNValidation">
+          <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+          <ScalarProperty Name="RegPin" ColumnName="RegPin" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Najd_SMS_List">
+      <EntityTypeMapping TypeName="VMWSCModel.Najd_SMS_List">
+        <MappingFragment StoreEntitySet="Najd_SMS_List">
+          <ScalarProperty Name="Expiry" ColumnName="Expiry" />
+          <ScalarProperty Name="activation_code" ColumnName="activation code" />
+          <ScalarProperty Name="Booked_number" ColumnName="Booked number" />
+          <ScalarProperty Name="Customer_phone_number" ColumnName="Customer phone number" />
+          <ScalarProperty Name="Customer_email_address" ColumnName="Customer email address" />
+          <ScalarProperty Name="Full_name" ColumnName="Full name" />
+          <ScalarProperty Name="Province" ColumnName="Province" />
+          <ScalarProperty Name="Vanity_level" ColumnName="Vanity level" />
+          <ScalarProperty Name="Language" ColumnName="Language" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Nationality">
+      <EntityTypeMapping TypeName="VMWSCModel.Nationality">
+        <MappingFragment StoreEntitySet="Nationality">
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NumberSwap">
+      <EntityTypeMapping TypeName="VMWSCModel.NumberSwap">
+        <MappingFragment StoreEntitySet="NumberSwap">
+          <ScalarProperty Name="RequestID" ColumnName="RequestID" />
+          <ScalarProperty Name="OrderNo" ColumnName="OrderNo" />
+          <ScalarProperty Name="ResubmitFlag" ColumnName="ResubmitFlag" />
+          <ScalarProperty Name="ReturnMessage" ColumnName="ReturnMessage" />
+          <ScalarProperty Name="ReturnCode" ColumnName="ReturnCode" />
+          <ScalarProperty Name="LastRetryDate" ColumnName="LastRetryDate" />
+          <ScalarProperty Name="RetryCount" ColumnName="RetryCount" />
+          <ScalarProperty Name="ResponseDate" ColumnName="ResponseDate" />
+          <ScalarProperty Name="AckDate" ColumnName="AckDate" />
+          <ScalarProperty Name="NobilCreationDate" ColumnName="NobilCreationDate" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="ProvisioningStepID" ColumnName="ProvisioningStepID" />
+          <ScalarProperty Name="ICCIDNew" ColumnName="ICCIDNew" />
+          <ScalarProperty Name="ICCIDOld" ColumnName="ICCIDOld" />
+          <ScalarProperty Name="IMSINew" ColumnName="IMSINew" />
+          <ScalarProperty Name="IMSIOld" ColumnName="IMSIOld" />
+          <ScalarProperty Name="MSISDNNew" ColumnName="MSISDNNew" />
+          <ScalarProperty Name="MSISDNOld" ColumnName="MSISDNOld" />
+          <ScalarProperty Name="ReferenceNumber" ColumnName="ReferenceNumber" />
+          <ScalarProperty Name="NumberSwapRequestID" ColumnName="NumberSwapRequestID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PaymentBatchTransactions">
+      <EntityTypeMapping TypeName="VMWSCModel.PaymentBatchTransactions">
+        <MappingFragment StoreEntitySet="PaymentBatchTransactions">
+          <ScalarProperty Name="BatchServiceType" ColumnName="BatchServiceType" />
+          <ScalarProperty Name="Request_Proccess" ColumnName="Request_Proccess" />
+          <ScalarProperty Name="Request_Check" ColumnName="Request_Check" />
+          <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Guid" ColumnName="Guid" />
+          <ScalarProperty Name="Response_Proccess" ColumnName="Response_Proccess" />
+          <ScalarProperty Name="Response_Check" ColumnName="Response_Check" />
+          <ScalarProperty Name="RANGE_STOP" ColumnName="RANGE_STOP" />
+          <ScalarProperty Name="RANGE_START" ColumnName="RANGE_START" />
+          <ScalarProperty Name="OK_PAYMENTS" ColumnName="OK_PAYMENTS" />
+          <ScalarProperty Name="NumberOfPayments" ColumnName="NumberOfPayments" />
+          <ScalarProperty Name="FileId" ColumnName="FileId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PaymentStatus">
+      <EntityTypeMapping TypeName="VMWSCModel.PaymentStatus">
+        <MappingFragment StoreEntitySet="PaymentStatus">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PaymentTransactionsHistory">
+      <EntityTypeMapping TypeName="VMWSCModel.PaymentTransactionsHistory">
+        <MappingFragment StoreEntitySet="PaymentTransactionsHistory">
+          <ScalarProperty Name="Request" ColumnName="Request" />
+          <ScalarProperty Name="PaymentTransactionId" ColumnName="PaymentTransactionId" />
+          <ScalarProperty Name="ErrorDescription" ColumnName="ErrorDescription" />
+          <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+          <ScalarProperty Name="Response" ColumnName="Response" />
+          <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PaymentTypes">
+      <EntityTypeMapping TypeName="VMWSCModel.PaymentTypes">
+        <MappingFragment StoreEntitySet="PaymentTypes">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PostPaidBillPayments">
+      <EntityTypeMapping TypeName="VMWSCModel.PostPaidBillPayments">
+        <MappingFragment StoreEntitySet="PostPaidBillPayments">
+          <ScalarProperty Name="CRMLogId" ColumnName="CRMLogId" />
+          <ScalarProperty Name="CheckPaymentDate" ColumnName="CheckPaymentDate" />
+          <ScalarProperty Name="PaymentTransactionID" ColumnName="PaymentTransactionID" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PostpaidPricePlans">
+      <EntityTypeMapping TypeName="VMWSCModel.PostpaidPricePlans">
+        <MappingFragment StoreEntitySet="PostpaidPricePlans">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Prepaid20150409">
+      <EntityTypeMapping TypeName="VMWSCModel.Prepaid20150409">
+        <MappingFragment StoreEntitySet="Prepaid20150409">
+          <ScalarProperty Name="localeid" ColumnName="localeid" />
+          <ScalarProperty Name="phonenumber" ColumnName="phonenumber" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PromotionType">
+      <EntityTypeMapping TypeName="VMWSCModel.PromotionType">
+        <MappingFragment StoreEntitySet="PromotionType">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="EnglishName" ColumnName="EnglishName" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="ArabicName" ColumnName="ArabicName" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Province">
+      <EntityTypeMapping TypeName="VMWSCModel.Province">
+        <MappingFragment StoreEntitySet="Province">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RechargServicestatus">
+      <EntityTypeMapping TypeName="VMWSCModel.RechargServicestatus">
+        <MappingFragment StoreEntitySet="RechargServicestatus">
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Recurrent">
+      <EntityTypeMapping TypeName="VMWSCModel.Recurrent">
+        <MappingFragment StoreEntitySet="Recurrent">
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CardId" ColumnName="CardId" />
+          <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="DenominationID" ColumnName="DenominationID" />
+          <ScalarProperty Name="DayOfMonth" ColumnName="DayOfMonth" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RecurrentTransaction">
+      <EntityTypeMapping TypeName="VMWSCModel.RecurrentTransaction">
+        <MappingFragment StoreEntitySet="RecurrentTransaction">
+          <ScalarProperty Name="CheckPaymentDate" ColumnName="CheckPaymentDate" />
+          <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+          <ScalarProperty Name="PaymentTransactionId" ColumnName="PaymentTransactionId" />
+          <ScalarProperty Name="RecurrentId" ColumnName="RecurrentId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RedemptionChannel">
+      <EntityTypeMapping TypeName="VMWSCModel.RedemptionChannel">
+        <MappingFragment StoreEntitySet="RedemptionChannel">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RedemptionLog">
+      <EntityTypeMapping TypeName="VMWSCModel.RedemptionLog">
+        <MappingFragment StoreEntitySet="RedemptionLog">
+          <ScalarProperty Name="InviterRewaredStatus" ColumnName="InviterRewaredStatus" />
+          <ScalarProperty Name="InviteeRewaredStatus" ColumnName="InviteeRewaredStatus" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="InviterCode" ColumnName="InviterCode" />
+          <ScalarProperty Name="InviterRegId" ColumnName="InviterRegId" />
+          <ScalarProperty Name="InviteeRegId" ColumnName="InviteeRegId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistrationLoginProvider">
+      <EntityTypeMapping TypeName="VMWSCModel.RegistrationLoginProvider">
+        <MappingFragment StoreEntitySet="RegistrationLoginProvider">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="UserId" ColumnName="UserId" />
+          <ScalarProperty Name="ProviderId" ColumnName="ProviderId" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistrationStatus">
+      <EntityTypeMapping TypeName="VMWSCModel.RegistrationStatus">
+        <MappingFragment StoreEntitySet="RegistrationStatus">
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="TotalAttempts" ColumnName="TotalAttempts" />
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistrationUserProfile">
+      <EntityTypeMapping TypeName="VMWSCModel.RegistrationUserProfile">
+        <MappingFragment StoreEntitySet="RegistrationUserProfile">
+          <ScalarProperty Name="Gender" ColumnName="Gender" />
+          <ScalarProperty Name="BirhtDate" ColumnName="BirhtDate" />
+          <ScalarProperty Name="PhotoURL" ColumnName="PhotoURL" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ResendEmailAndSmsHistory">
+      <EntityTypeMapping TypeName="VMWSCModel.ResendEmailAndSmsHistory">
+        <MappingFragment StoreEntitySet="ResendEmailAndSmsHistory">
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="IdNumber" ColumnName="IdNumber" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ResendLoginCode">
+      <EntityTypeMapping TypeName="VMWSCModel.ResendLoginCode">
+        <MappingFragment StoreEntitySet="ResendLoginCode">
+          <ScalarProperty Name="Notes" ColumnName="Notes" />
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="LoginCode" ColumnName="LoginCode" />
+          <ScalarProperty Name="LoginCodeDueTime" ColumnName="LoginCodeDueTime" />
+          <ScalarProperty Name="IsSendSMS" ColumnName="IsSendSMS" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="lang" ColumnName="lang" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ReservationStatus">
+      <EntityTypeMapping TypeName="VMWSCModel.ReservationStatus">
+        <MappingFragment StoreEntitySet="ReservationStatus">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Return_Reasons">
+      <EntityTypeMapping TypeName="VMWSCModel.Return_Reasons">
+        <MappingFragment StoreEntitySet="Return_Reasons">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Salutation">
+      <EntityTypeMapping TypeName="VMWSCModel.Salutation">
+        <MappingFragment StoreEntitySet="Salutation">
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SCChannels">
+      <EntityTypeMapping TypeName="VMWSCModel.SCChannels">
+        <MappingFragment StoreEntitySet="SCChannels">
+          <ScalarProperty Name="MaxAllowedConcurrentSessions" ColumnName="MaxAllowedConcurrentSessions" />
+          <ScalarProperty Name="LoginIDTimeOut" ColumnName="LoginIDTimeOut" />
+          <ScalarProperty Name="UserSessionTimeOut" ColumnName="UserSessionTimeOut" />
+          <ScalarProperty Name="ChannelToken" ColumnName="ChannelToken" />
+          <ScalarProperty Name="ChannelName" ColumnName="ChannelName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SCModules">
+      <EntityTypeMapping TypeName="VMWSCModel.SCModules">
+        <MappingFragment StoreEntitySet="SCModules">
+          <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ServiceDeliveredLog">
+      <EntityTypeMapping TypeName="VMWSCModel.ServiceDeliveredLog">
+        <MappingFragment StoreEntitySet="ServiceDeliveredLog">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="OrderId" ColumnName="OrderId" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="PaymentTransactionsId" ColumnName="PaymentTransactionsId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Services">
+      <EntityTypeMapping TypeName="VMWSCModel.Services">
+        <MappingFragment StoreEntitySet="Services">
+          <ScalarProperty Name="Service" ColumnName="Service" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ShipmentDetails">
+      <EntityTypeMapping TypeName="VMWSCModel.ShipmentDetails">
+        <MappingFragment StoreEntitySet="ShipmentDetails">
+          <ScalarProperty Name="CopyCustomersID" ColumnName="CopyCustomersID" />
+          <ScalarProperty Name="PreferableTime" ColumnName="PreferableTime" />
+          <ScalarProperty Name="UpdatedDate" ColumnName="UpdatedDate" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="IdNumberExpiryDate" ColumnName="IdNumberExpiryDate" />
+          <ScalarProperty Name="IsSend" ColumnName="IsSend" />
+          <ScalarProperty Name="BuildingNumber" ColumnName="BuildingNumber" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Landmark" ColumnName="Landmark" />
+          <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SMSLog">
+      <EntityTypeMapping TypeName="VMWSCModel.SMSLog">
+        <MappingFragment StoreEntitySet="SMSLog">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+          <ScalarProperty Name="UserIp" ColumnName="UserIp" />
+          <ScalarProperty Name="Msisdn" ColumnName="Msisdn" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SubscribeBilling">
+      <EntityTypeMapping TypeName="VMWSCModel.SubscribeBilling">
+        <MappingFragment StoreEntitySet="SubscribeBilling">
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CardId" ColumnName="CardId" />
+          <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="DayOfMonth" ColumnName="DayOfMonth" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SubscribeBillingTransaction">
+      <EntityTypeMapping TypeName="VMWSCModel.SubscribeBillingTransaction">
+        <MappingFragment StoreEntitySet="SubscribeBillingTransaction">
+          <ScalarProperty Name="CRMLogId" ColumnName="CRMLogId" />
+          <ScalarProperty Name="CheckPaymentDate" ColumnName="CheckPaymentDate" />
+          <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+          <ScalarProperty Name="PaymentTransactionId" ColumnName="PaymentTransactionId" />
+          <ScalarProperty Name="SubscribBillingId" ColumnName="SubscribBillingId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SubscripthionPlan">
+      <EntityTypeMapping TypeName="VMWSCModel.SubscripthionPlan">
+        <MappingFragment StoreEntitySet="SubscripthionPlan">
+          <ScalarProperty Name="CounterID" ColumnName="CounterID" />
+          <ScalarProperty Name="Data" ColumnName="Data" />
+          <ScalarProperty Name="OFFNetSMS" ColumnName="OFFNetSMS" />
+          <ScalarProperty Name="OFFNetMinutes" ColumnName="OFFNetMinutes" />
+          <ScalarProperty Name="OnNetSMS" ColumnName="OnNetSMS" />
+          <ScalarProperty Name="OnNetMinutes" ColumnName="OnNetMinutes" />
+          <ScalarProperty Name="MonthlyFees" ColumnName="MonthlyFees" />
+          <ScalarProperty Name="SubscriptionType" ColumnName="SubscriptionType" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="TransactionStatus">
+      <EntityTypeMapping TypeName="VMWSCModel.TransactionStatus">
+        <MappingFragment StoreEntitySet="TransactionStatus">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UniqueNumber">
+      <EntityTypeMapping TypeName="VMWSCModel.UniqueNumber">
+        <MappingFragment StoreEntitySet="UniqueNumber">
+          <ScalarProperty Name="IsReserved" ColumnName="IsReserved" />
+          <ScalarProperty Name="VanityLevelId" ColumnName="VanityLevelId" />
+          <ScalarProperty Name="Number" ColumnName="Number" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VanityLevels">
+      <EntityTypeMapping TypeName="VMWSCModel.VanityLevels">
+        <MappingFragment StoreEntitySet="VanityLevels">
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="VanitLevel" ColumnName="VanitLevel" />
+          <ScalarProperty Name="CRMDiscountPlanID" ColumnName="CRMDiscountPlanID" />
+          <ScalarProperty Name="RefundPeriod" ColumnName="RefundPeriod" />
+          <ScalarProperty Name="ExpectedSubscriptionType" ColumnName="ExpectedSubscriptionType" />
+          <ScalarProperty Name="EventID" ColumnName="EventID" />
+          <ScalarProperty Name="Discount" ColumnName="Discount" />
+          <ScalarProperty Name="CommitmentPeriod" ColumnName="CommitmentPeriod" />
+          <ScalarProperty Name="OfferDescription" ColumnName="OfferDescription" />
+          <ScalarProperty Name="Notification" ColumnName="Notification" />
+          <ScalarProperty Name="CommitPeriod" ColumnName="CommitPeriod" />
+          <ScalarProperty Name="ExtendPeriod" ColumnName="ExtendPeriod" />
+          <ScalarProperty Name="InitialPeriod" ColumnName="InitialPeriod" />
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="VanityID" ColumnName="VanityID" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Verification">
+      <EntityTypeMapping TypeName="VMWSCModel.Verification">
+        <MappingFragment StoreEntitySet="Verification">
+          <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="MonitoredProcessID" ColumnName="MonitoredProcessID" />
+          <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+          <ScalarProperty Name="CodeDateTime" ColumnName="CodeDateTime" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VerifyEmail">
+      <EntityTypeMapping TypeName="VMWSCModel.VerifyEmail">
+        <MappingFragment StoreEntitySet="VerifyEmail">
+          <ScalarProperty Name="Datetime" ColumnName="Datetime" />
+          <ScalarProperty Name="IsVerified" ColumnName="IsVerified" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="AccountID" ColumnName="AccountID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WebToolLog">
+      <EntityTypeMapping TypeName="VMWSCModel.WebToolLog">
+        <MappingFragment StoreEntitySet="WebToolLog">
+          <ScalarProperty Name="UnReservedReason" ColumnName="UnReservedReason" />
+          <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+          <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+          <ScalarProperty Name="PhoneNumber" ColumnName="PhoneNumber" />
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="id" ColumnName="id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WorkFlow_Transactions">
+      <EntityTypeMapping TypeName="VMWSCModel.WorkFlow_Transactions">
+        <MappingFragment StoreEntitySet="WorkFlow_Transactions">
+          <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="IsSent" ColumnName="IsSent" />
+          <ScalarProperty Name="Booked_Number_Id" ColumnName="Booked_Number_Id" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WSCAPIRoles">
+      <EntityTypeMapping TypeName="VMWSCModel.WSCAPIRoles">
+        <MappingFragment StoreEntitySet="WSCAPIRoles">
+          <ScalarProperty Name="ModuleID" ColumnName="ModuleID" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WSCAPISession">
+      <EntityTypeMapping TypeName="VMWSCModel.WSCAPISession">
+        <MappingFragment StoreEntitySet="WSCAPISession">
+          <ScalarProperty Name="APIValue" ColumnName="APIValue" />
+          <ScalarProperty Name="APIKey" ColumnName="APIKey" />
+          <ScalarProperty Name="WSCAPISessionID" ColumnName="WSCAPISessionID" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistrationLoginProviderDetails">
+      <EntityTypeMapping TypeName="VMWSCModel.RegistrationLoginProviderDetails">
+        <MappingFragment StoreEntitySet="RegistrationLoginProviderDetails">
+          <ScalarProperty Name="Token" ColumnName="Token" />
+          <ScalarProperty Name="Datetime" ColumnName="Datetime" />
+          <ScalarProperty Name="AvatarURL" ColumnName="AvatarURL" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="LastName" ColumnName="LastName" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="Username" ColumnName="Username" />
+          <ScalarProperty Name="RegLoginProviderId" ColumnName="RegLoginProviderId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BusinessProcess">
+      <EntityTypeMapping TypeName="VMWSCModel.BusinessProcess">
+        <MappingFragment StoreEntitySet="BusinessProcess">
+          <ScalarProperty Name="ForigenName" ColumnName="ForigenName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MonitoredProcess">
+      <EntityTypeMapping TypeName="VMWSCModel.MonitoredProcess">
+        <MappingFragment StoreEntitySet="MonitoredProcess">
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="MaxActionOccurrences" ColumnName="MaxActionOccurrences" />
+          <ScalarProperty Name="CheckSequenceActions" ColumnName="CheckSequenceActions" />
+          <ScalarProperty Name="BlockDurationMinutes" ColumnName="BlockDurationMinutes" />
+          <ScalarProperty Name="MonitorDurationMinutes" ColumnName="MonitorDurationMinutes" />
+          <ScalarProperty Name="MonitoringTypeID" ColumnName="MonitoringTypeID" />
+          <ScalarProperty Name="BusinessProcessID" ColumnName="BusinessProcessID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MonitoringType">
+      <EntityTypeMapping TypeName="VMWSCModel.MonitoringType">
+        <MappingFragment StoreEntitySet="MonitoringType">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MonitoredProcessBlocking">
+      <EntityTypeMapping TypeName="VMWSCModel.MonitoredProcessBlocking">
+        <MappingFragment StoreEntitySet="MonitoredProcessBlocking">
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="MonitoredProcessID" ColumnName="MonitoredProcessID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ScUsersAccessInfo">
+      <EntityTypeMapping TypeName="VMWSCModel.ScUsersAccessInfo">
+        <MappingFragment StoreEntitySet="ScUsersAccessInfo">
+          <ScalarProperty Name="CountableForBlocking" ColumnName="CountableForBlocking" />
+          <ScalarProperty Name="IsSuccess" ColumnName="IsSuccess" />
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="ServiceName" ColumnName="ServiceName" />
+          <ScalarProperty Name="ModuleID" ColumnName="ModuleID" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NotificationClassifications">
+      <EntityTypeMapping TypeName="VMWSCModel.NotificationClassifications">
+        <MappingFragment StoreEntitySet="NotificationClassifications">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NotificationTypes">
+      <EntityTypeMapping TypeName="VMWSCModel.NotificationTypes">
+        <MappingFragment StoreEntitySet="NotificationTypes">
+          <ScalarProperty Name="ClassificationID" ColumnName="ClassificationID" />
+          <ScalarProperty Name="InAppURL" ColumnName="InAppURL" />
+          <ScalarProperty Name="EmailTemplateName" ColumnName="EmailTemplateName" />
+          <ScalarProperty Name="Text" ColumnName="Text" />
+          <ScalarProperty Name="EmailSubject" ColumnName="EmailSubject" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NotificationTypesChannels">
+      <EntityTypeMapping TypeName="VMWSCModel.NotificationTypesChannels">
+        <MappingFragment StoreEntitySet="NotificationTypesChannels">
+          <ScalarProperty Name="level" ColumnName="level" />
+          <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
+          <ScalarProperty Name="TypeId" ColumnName="TypeId" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NotificationChannels">
+      <EntityTypeMapping TypeName="VMWSCModel.NotificationChannels">
+        <MappingFragment StoreEntitySet="NotificationChannels">
+          <ScalarProperty Name="NeedsPermission" ColumnName="NeedsPermission" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserNotificationPermissions">
+      <EntityTypeMapping TypeName="VMWSCModel.UserNotificationPermissions">
+        <MappingFragment StoreEntitySet="UserNotificationPermissions">
+          <ScalarProperty Name="ID" ColumnName="ID" />
+          <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Notifications">
+      <EntityTypeMapping TypeName="VMWSCModel.Notifications">
+        <MappingFragment StoreEntitySet="Notifications">
+          <ScalarProperty Name="UserDevicesID" ColumnName="UserDevicesID" />
+          <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Settings">
+      <EntityTypeMapping TypeName="VMWSCModel.Settings">
+        <MappingFragment StoreEntitySet="Settings">
+          <ScalarProperty Name="CategoryID" ColumnName="CategoryID" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SocialQueueHistory">
+      <EntityTypeMapping TypeName="VMWSCModel.SocialQueueHistory">
+        <MappingFragment StoreEntitySet="SocialQueueHistory">
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="SocialSharingType" ColumnName="SocialSharingType" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="StarterPlan">
+      <EntityTypeMapping TypeName="VMWSCModel.StarterPlan">
+        <MappingFragment StoreEntitySet="StarterPlan">
+          <ScalarProperty Name="Price" ColumnName="Price" />
+          <ScalarProperty Name="Unit" ColumnName="Unit" />
+          <ScalarProperty Name="Validity" ColumnName="Validity" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="PlanType" ColumnName="PlanType" />
+          <ScalarProperty Name="PlanName" ColumnName="PlanName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PlanType">
+      <EntityTypeMapping TypeName="VMWSCModel.PlanType">
+        <MappingFragment StoreEntitySet="PlanType">
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BusinessSettings">
+      <EntityTypeMapping TypeName="VMWSCModel.BusinessSettings">
+        <MappingFragment StoreEntitySet="BusinessSettings">
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Key" ColumnName="Key" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryRequestTracking">
+      <EntityTypeMapping TypeName="VMWSCModel.DeliveryRequestTracking">
+        <MappingFragment StoreEntitySet="DeliveryRequestTracking">
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="ETA" ColumnName="ETA" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="DeliveryRequestID" ColumnName="DeliveryRequestID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Denomination">
+      <EntityTypeMapping TypeName="VMWSCModel.Denomination">
+        <MappingFragment StoreEntitySet="Denomination">
+          <ScalarProperty Name="Adjustment_Type" ColumnName="Adjustment Type" />
+          <ScalarProperty Name="Adjustment_Reason" ColumnName="Adjustment Reason" />
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="OneTimeRechargeByCardLog">
+      <EntityTypeMapping TypeName="VMWSCModel.OneTimeRechargeByCardLog">
+        <MappingFragment StoreEntitySet="OneTimeRechargeByCardLog">
+          <ScalarProperty Name="CheckPaymentDate" ColumnName="CheckPaymentDate" />
+          <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="NobillRechargeConfiguration">
+      <EntityTypeMapping TypeName="VMWSCModel.NobillRechargeConfiguration">
+        <MappingFragment StoreEntitySet="NobillRechargeConfiguration">
+          <ScalarProperty Name="Process" ColumnName="Process" />
+          <ScalarProperty Name="Adjustment_Type" ColumnName="Adjustment Type" />
+          <ScalarProperty Name="Adjustment_Reason" ColumnName="Adjustment Reason" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Countries">
+      <EntityTypeMapping TypeName="VMWSCModel.Countries">
+        <MappingFragment StoreEntitySet="Countries">
+          <ScalarProperty Name="CountryCode" ColumnName="CountryCode" />
+          <ScalarProperty Name="ISO_3" ColumnName="ISO-3" />
+          <ScalarProperty Name="ISO_2" ColumnName="ISO-2" />
+          <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+          <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BQDetails">
+      <EntityTypeMapping TypeName="VMWSCModel.BQDetails">
+        <MappingFragment StoreEntitySet="BQDetails">
+          <ScalarProperty Name="MovingToQ1Date" ColumnName="MovingToQ1Date" />
+          <ScalarProperty Name="LastUpdateDate" ColumnName="LastUpdateDate" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="QueueLevel" ColumnName="QueueLevel" />
+          <ScalarProperty Name="NumberOfShares" ColumnName="NumberOfShares" />
+          <ScalarProperty Name="NumberOfInvitations" ColumnName="NumberOfInvitations" />
+          <ScalarProperty Name="QueueJoiningDate" ColumnName="QueueJoiningDate" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BQErrorLog">
+      <EntityTypeMapping TypeName="VMWSCModel.BQErrorLog">
+        <MappingFragment StoreEntitySet="BQErrorLog">
+          <ScalarProperty Name="Date" ColumnName="Date" />
+          <ScalarProperty Name="ErrorMessage" ColumnName="ErrorMessage" />
+          <ScalarProperty Name="StackTrace" ColumnName="StackTrace" />
+          <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BQMovingAudit">
+      <EntityTypeMapping TypeName="VMWSCModel.BQMovingAudit">
+        <MappingFragment StoreEntitySet="BQMovingAudit">
+          <ScalarProperty Name="IsCount" ColumnName="IsCount" />
+          <ScalarProperty Name="NumberOfCustomer" ColumnName="NumberOfCustomer" />
+          <ScalarProperty Name="MoveDate" ColumnName="MoveDate" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BQUser">
+      <EntityTypeMapping TypeName="VMWSCModel.BQUser">
+        <MappingFragment StoreEntitySet="BQUser">
+          <ScalarProperty Name="PhotoURl" ColumnName="PhotoURl" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UpdateEmailRequest">
+      <EntityTypeMapping TypeName="VMWSCModel.UpdateEmailRequest">
+        <MappingFragment StoreEntitySet="UpdateEmailRequest">
+          <ScalarProperty Name="UpdateEmailDate" ColumnName="UpdateEmailDate" />
+          <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+          <ScalarProperty Name="CodeExpiryDate" ColumnName="CodeExpiryDate" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="NewEmail" ColumnName="NewEmail" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Threshold">
+      <EntityTypeMapping TypeName="VMWSCModel.Threshold">
+        <MappingFragment StoreEntitySet="Threshold">
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CardId" ColumnName="CardId" />
+          <ScalarProperty Name="LastUpdate" ColumnName="LastUpdate" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="MinimumRechargeBalance" ColumnName="MinimumRechargeBalance" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ThresholdTransaction">
+      <EntityTypeMapping TypeName="VMWSCModel.ThresholdTransaction">
+        <MappingFragment StoreEntitySet="ThresholdTransaction">
+          <ScalarProperty Name="CheckPaymentDate" ColumnName="CheckPaymentDate" />
+          <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+          <ScalarProperty Name="PaymentTransactionId" ColumnName="PaymentTransactionId" />
+          <ScalarProperty Name="ThresholdId" ColumnName="ThresholdId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PaymentTransactions">
+      <EntityTypeMapping TypeName="VMWSCModel.PaymentTransactions">
+        <MappingFragment StoreEntitySet="PaymentTransactions">
+          <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+          <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
+          <ScalarProperty Name="BatchId" ColumnName="BatchId" />
+          <ScalarProperty Name="DenominationId" ColumnName="DenominationId" />
+          <ScalarProperty Name="BookingCode" ColumnName="BookingCode" />
+          <ScalarProperty Name="RetriesCount" ColumnName="RetriesCount" />
+          <ScalarProperty Name="ErrorDescription" ColumnName="ErrorDescription" />
+          <ScalarProperty Name="ErrorID" ColumnName="ErrorID" />
+          <ScalarProperty Name="UserEmail" ColumnName="UserEmail" />
+          <ScalarProperty Name="UserIP" ColumnName="UserIP" />
+          <ScalarProperty Name="Response" ColumnName="Response" />
+          <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+          <ScalarProperty Name="IsServiceDelivered" ColumnName="IsServiceDelivered" />
+          <ScalarProperty Name="ServiceID" ColumnName="ServiceID" />
+          <ScalarProperty Name="Currency" ColumnName="Currency" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="PaymentID" ColumnName="PaymentID" />
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="CardBrand" ColumnName="CardBrand" />
+          <ScalarProperty Name="CardALIAS" ColumnName="CardALIAS" />
+          <ScalarProperty Name="CardNumber" ColumnName="CardNumber" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MNPChangeNumberLog">
+      <EntityTypeMapping TypeName="VMWSCModel.MNPChangeNumberLog">
+        <MappingFragment StoreEntitySet="MNPChangeNumberLog">
+          <ScalarProperty Name="BookedNumbers" ColumnName="BookedNumbers" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="DataTime" ColumnName="DataTime" />
+          <ScalarProperty Name="SignatureId" ColumnName="SignatureId" />
+          <ScalarProperty Name="Operator" ColumnName="Operator" />
+          <ScalarProperty Name="ExternalNumber" ColumnName="ExternalNumber" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserSelectedBundle">
+      <EntityTypeMapping TypeName="VMWSCModel.UserSelectedBundle">
+        <MappingFragment StoreEntitySet="UserSelectedBundle">
+          <ScalarProperty Name="IsDiscounted" ColumnName="IsDiscounted" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="BundleID" ColumnName="BundleID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserSignature">
+      <EntityTypeMapping TypeName="VMWSCModel.UserSignature">
+        <MappingFragment StoreEntitySet="UserSignature">
+          <ScalarProperty Name="OperationType" ColumnName="OperationType" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="SignatureId" ColumnName="SignatureId" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="VerificationDetails">
+      <EntityTypeMapping TypeName="VMWSCModel.VerificationDetails">
+        <MappingFragment StoreEntitySet="VerificationDetails">
+          <ScalarProperty Name="ScannedDocumentPageID" ColumnName="ScannedDocumentPageID" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="CopyCustomID" ColumnName="CopyCustomID" />
+          <ScalarProperty Name="IdType" ColumnName="IdType" />
+          <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+          <ScalarProperty Name="ExpriyDate" ColumnName="ExpriyDate" />
+          <ScalarProperty Name="IssueDate" ColumnName="IssueDate" />
+          <ScalarProperty Name="EIDNumber" ColumnName="EIDNumber" />
+          <ScalarProperty Name="DateOfBirth" ColumnName="DateOfBirth" />
+          <ScalarProperty Name="Surname" ColumnName="Surname" />
+          <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeviceRegistration">
+      <EntityTypeMapping TypeName="VMWSCModel.DeviceRegistration">
+        <MappingFragment StoreEntitySet="DeviceRegistration">
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="AccessTaken" ColumnName="AccessTaken" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SaveCustomerSelection">
+      <EntityTypeMapping TypeName="VMWSCModel.SaveCustomerSelection">
+        <MappingFragment StoreEntitySet="SaveCustomerSelection">
+          <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="PlanIDs" ColumnName="PlanIDs" />
+          <ScalarProperty Name="SelectedNumber" ColumnName="SelectedNumber" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="MNPStaging">
+      <EntityTypeMapping TypeName="VMWSCModel.MNPStaging">
+        <MappingFragment StoreEntitySet="MNPStaging">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Opreator" ColumnName="Opreator" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="LostSIMsLogs">
+      <EntityTypeMapping TypeName="VMWSCModel.LostSIMsLogs">
+        <MappingFragment StoreEntitySet="LostSIMsLogs">
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserDevices">
+      <EntityTypeMapping TypeName="VMWSCModel.UserDevices">
+        <MappingFragment StoreEntitySet="UserDevices">
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="Token" ColumnName="Token" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserCreditCard">
+      <EntityTypeMapping TypeName="VMWSCModel.UserCreditCard">
+        <MappingFragment StoreEntitySet="UserCreditCard">
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="PaymentType" ColumnName="PaymentType" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="CreditID" ColumnName="CreditID" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WSCAPIUsers">
+      <EntityTypeMapping TypeName="VMWSCModel.WSCAPIUsers">
+        <MappingFragment StoreEntitySet="WSCAPIUsers">
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="UserName" ColumnName="UserName" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CustomerPreferencesLogs">
+      <EntityTypeMapping TypeName="VMWSCModel.CustomerPreferencesLogs">
+        <MappingFragment StoreEntitySet="CustomerPreferencesLogs">
+          <ScalarProperty Name="datetime" ColumnName="datetime" />
+          <ScalarProperty Name="AIPName" ColumnName="AIPName" />
+          <ScalarProperty Name="Exception" ColumnName="Exception" />
+          <ScalarProperty Name="Response" ColumnName="Response" />
+          <ScalarProperty Name="Request" ColumnName="Request" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ChangeSpendingLimitLog">
+      <EntityTypeMapping TypeName="VMWSCModel.ChangeSpendingLimitLog">
+        <MappingFragment StoreEntitySet="ChangeSpendingLimitLog">
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="NewSpendLimit" ColumnName="NewSpendLimit" />
+          <ScalarProperty Name="OldSpendLimit" ColumnName="OldSpendLimit" />
+          <ScalarProperty Name="CardId" ColumnName="CardId" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="BoostersHistory">
+      <EntityTypeMapping TypeName="VMWSCModel.BoostersHistory">
+        <MappingFragment StoreEntitySet="BoostersHistory">
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="BoostersID" ColumnName="BoostersID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeepLinkingParams">
+      <EntityTypeMapping TypeName="VMWSCModel.DeepLinkingParams">
+        <MappingFragment StoreEntitySet="DeepLinkingParams">
+          <ScalarProperty Name="URL" ColumnName="URL" />
+          <ScalarProperty Name="operationType" ColumnName="operationType" />
+          <ScalarProperty Name="screenName" ColumnName="screenName" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="SevereErrorNotification">
+      <EntityTypeMapping TypeName="VMWSCModel.SevereErrorNotification">
+        <MappingFragment StoreEntitySet="SevereErrorNotification">
+          <ScalarProperty Name="IncludeException" ColumnName="IncludeException" />
+          <ScalarProperty Name="SensorName" ColumnName="SensorName" />
+          <ScalarProperty Name="SendEmail" ColumnName="SendEmail" />
+          <ScalarProperty Name="NotifyPRTG" ColumnName="NotifyPRTG" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Message" ColumnName="Message" />
+          <ScalarProperty Name="NotificationKey" ColumnName="NotificationKey" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PromoCode">
+      <EntityTypeMapping TypeName="VMWSCModel.PromoCode">
+        <MappingFragment StoreEntitySet="PromoCode">
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+          <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
+          <ScalarProperty Name="PromoDiscountID" ColumnName="PromoDiscountID" />
+          <ScalarProperty Name="Code" ColumnName="Code" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PromoDiscount">
+      <EntityTypeMapping TypeName="VMWSCModel.PromoDiscount">
+        <MappingFragment StoreEntitySet="PromoDiscount">
+          <ScalarProperty Name="PlanID" ColumnName="PlanID" />
+          <ScalarProperty Name="PricingEquationID" ColumnName="PricingEquationID" />
+          <ScalarProperty Name="DiscountTypeID" ColumnName="DiscountTypeID" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PromoDiscountType">
+      <EntityTypeMapping TypeName="VMWSCModel.PromoDiscountType">
+        <MappingFragment StoreEntitySet="PromoDiscountType">
+          <ScalarProperty Name="DiscountType" ColumnName="DiscountType" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PromoStatus">
+      <EntityTypeMapping TypeName="VMWSCModel.PromoStatus">
+        <MappingFragment StoreEntitySet="PromoStatus">
+          <ScalarProperty Name="StatusDescription" ColumnName="StatusDescription" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryCancellationReason">
+      <EntityTypeMapping TypeName="VMWSCModel.DeliveryCancellationReason">
+        <MappingFragment StoreEntitySet="DeliveryCancellationReason">
+          <ScalarProperty Name="Value" ColumnName="Value" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Booked_Numbers">
+      <EntityTypeMapping TypeName="VMWSCModel.Booked_Numbers">
+        <MappingFragment StoreEntitySet="Booked_Numbers">
+          <ScalarProperty Name="IsExtended" ColumnName="IsExtended" />
+          <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
+          <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
+          <ScalarProperty Name="MNPReferenceId" ColumnName="MNPReferenceId" />
+          <ScalarProperty Name="TagName" ColumnName="TagName" />
+          <ScalarProperty Name="PaymentStatus" ColumnName="PaymentStatus" />
+          <ScalarProperty Name="ExpectedSubscriptionType" ColumnName="ExpectedSubscriptionType" />
+          <ScalarProperty Name="TerminationTime" ColumnName="TerminationTime" />
+          <ScalarProperty Name="RedemptionChannel" ColumnName="RedemptionChannel" />
+          <ScalarProperty Name="RedeemBy" ColumnName="RedeemBy" />
+          <ScalarProperty Name="CancellationReason" ColumnName="CancellationReason" />
+          <ScalarProperty Name="CancellationUser" ColumnName="CancellationUser" />
+          <ScalarProperty Name="RedemptionTime" ColumnName="RedemptionTime" />
+          <ScalarProperty Name="CancelReservationTime" ColumnName="CancelReservationTime" />
+          <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+          <ScalarProperty Name="UserIP" ColumnName="UserIP" />
+          <ScalarProperty Name="Province" ColumnName="Province" />
+          <ScalarProperty Name="Nationality" ColumnName="Nationality" />
+          <ScalarProperty Name="ExtendReservationTime" ColumnName="ExtendReservationTime" />
+          <ScalarProperty Name="CommitReservationTime" ColumnName="CommitReservationTime" />
+          <ScalarProperty Name="Language" ColumnName="Language" />
+          <ScalarProperty Name="BookingExpiryDate" ColumnName="BookingExpiryDate" />
+          <ScalarProperty Name="VanityLevelId" ColumnName="VanityLevelId" />
+          <ScalarProperty Name="NumberBookingCode" ColumnName="NumberBookingCode" />
+          <ScalarProperty Name="BookingStatus" ColumnName="BookingStatus" />
+          <ScalarProperty Name="ReservationTime" ColumnName="ReservationTime" />
+          <ScalarProperty Name="ReservationStatus" ColumnName="ReservationStatus" />
+          <ScalarProperty Name="City" ColumnName="City" />
+          <ScalarProperty Name="Address" ColumnName="Address" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="CurrentMSISDN" ColumnName="CurrentMSISDN" />
+          <ScalarProperty Name="IDType" ColumnName="IDType" />
+          <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="Salutation" ColumnName="Salutation" />
+          <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="WhiteListEmails">
+      <EntityTypeMapping TypeName="VMWSCModel.WhiteListEmails">
+        <MappingFragment StoreEntitySet="WhiteListEmails">
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Courier">
+      <EntityTypeMapping TypeName="VMWSCModel.Courier">
+        <MappingFragment StoreEntitySet="Courier">
+          <ScalarProperty Name="NumberOfRetries" ColumnName="NumberOfRetries" />
+          <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+          <ScalarProperty Name="WorkingEndTime" ColumnName="WorkingEndTime" />
+          <ScalarProperty Name="WorkingStartTime" ColumnName="WorkingStartTime" />
+          <ScalarProperty Name="Prioirty" ColumnName="Prioirty" />
+          <ScalarProperty Name="ArabicName" ColumnName="ArabicName" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CourierWorkingTime">
+      <EntityTypeMapping TypeName="VMWSCModel.CourierWorkingTime">
+        <MappingFragment StoreEntitySet="CourierWorkingTime">
+          <ScalarProperty Name="WorkingEndTime" ColumnName="WorkingEndTime" />
+          <ScalarProperty Name="WorkingStartTime" ColumnName="WorkingStartTime" />
+          <ScalarProperty Name="CourierId" ColumnName="CourierId" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryTrackingStatus">
+      <EntityTypeMapping TypeName="VMWSCModel.DeliveryTrackingStatus">
+        <MappingFragment StoreEntitySet="DeliveryTrackingStatus">
+          <ScalarProperty Name="DeliveryRequestId" ColumnName="DeliveryRequestId" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="TripEndedDate" ColumnName="TripEndedDate" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="ETA" ColumnName="ETA" />
+          <ScalarProperty Name="LastUpdateDate" ColumnName="LastUpdateDate" />
+          <ScalarProperty Name="IsTripEnded" ColumnName="IsTripEnded" />
+          <ScalarProperty Name="Status" ColumnName="Status" />
+          <ScalarProperty Name="CourierBookingID" ColumnName="CourierBookingID" />
+          <ScalarProperty Name="Id" ColumnName="Id" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <AssociationSetMapping Name="CourierProvince" TypeName="VMWSCModel.CourierProvince" StoreEntitySet="CourierProvince">
+      <EndProperty Name="Province">
+        <ScalarProperty Name="Id" ColumnName="ProvinceID" />
+      </EndProperty>
+      <EndProperty Name="Courier">
+        <ScalarProperty Name="ID" ColumnName="CourierID" />
+      </EndProperty>
+    </AssociationSetMapping>
+    <EntitySetMapping Name="ScheduleHistory">
+      <EntityTypeMapping TypeName="VMWSCModel.ScheduleHistory">
+        <MappingFragment StoreEntitySet="ScheduleHistory">
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="Action" ColumnName="Action" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Registration">
+      <EntityTypeMapping TypeName="VMWSCModel.Registration">
+        <MappingFragment StoreEntitySet="Registration">
+          <ScalarProperty Name="IsPlanPaused" ColumnName="IsPlanPaused" />
+          <ScalarProperty Name="ScheduledActionDate" ColumnName="ScheduledActionDate" />
+          <ScalarProperty Name="IsTerminationScheduled" ColumnName="IsTerminationScheduled" />
+          <ScalarProperty Name="TerminationReason" ColumnName="TerminationReason" />
+          <ScalarProperty Name="TerminationDate" ColumnName="TerminationDate" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="IsEmailVerified" ColumnName="IsEmailVerified" />
+          <ScalarProperty Name="WeightDeliveryQueue" ColumnName="WeightDeliveryQueue" />
+          <ScalarProperty Name="IsSubscribed" ColumnName="IsSubscribed" />
+          <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+          <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+          <ScalarProperty Name="AccountType" ColumnName="AccountType" />
+          <ScalarProperty Name="IDType" ColumnName="IDType" />
+          <ScalarProperty Name="AcountStatus" ColumnName="AcountStatus" />
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="PrimaryMSISDN" ColumnName="PrimaryMSISDN" />
+          <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+          <ScalarProperty Name="Password" ColumnName="Password" />
+          <ScalarProperty Name="Email" ColumnName="Email" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="DeliveryRequest">
+      <EntityTypeMapping TypeName="VMWSCModel.DeliveryRequest">
+        <MappingFragment StoreEntitySet="DeliveryRequest">
+          <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+          <ScalarProperty Name="DummyDriverOrderId" ColumnName="DummyDriverOrderId" />
+          <ScalarProperty Name="DummyDriverName" ColumnName="DummyDriverName" />
+          <ScalarProperty Name="Exception" ColumnName="Exception" />
+          <ScalarProperty Name="DriverCancellationID" ColumnName="DriverCancellationID" />
+          <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+          <ScalarProperty Name="DeliveryClosingReason" ColumnName="DeliveryClosingReason" />
+          <ScalarProperty Name="DriverCancelationReason" ColumnName="DriverCancelationReason" />
+          <ScalarProperty Name="DriverCancelationTime" ColumnName="DriverCancelationTime" />
+          <ScalarProperty Name="ClosedDateTime" ColumnName="ClosedDateTime" />
+          <ScalarProperty Name="TripEndedDateTime" ColumnName="TripEndedDateTime" />
+          <ScalarProperty Name="DriverArrivingETA" ColumnName="DriverArrivingETA" />
+          <ScalarProperty Name="DriverHereDateTime" ColumnName="DriverHereDateTime" />
+          <ScalarProperty Name="DriverComingDateTime" ColumnName="DriverComingDateTime" />
+          <ScalarProperty Name="DriverAssignDateTime" ColumnName="DriverAssignDateTime" />
+          <ScalarProperty Name="DeliveryStatusId" ColumnName="DeliveryStatusId" />
+          <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
+          <ScalarProperty Name="CourierID" ColumnName="CourierID" />
+          <ScalarProperty Name="OperationType" ColumnName="OperationType" />
+          <ScalarProperty Name="RequestDateTime" ColumnName="RequestDateTime" />
+          <ScalarProperty Name="CustomerCancelationReason" ColumnName="CustomerCancelationReason" />
+          <ScalarProperty Name="CustomerCancelationTime" ColumnName="CustomerCancelationTime" />
+          <ScalarProperty Name="VehicleColor" ColumnName="VehicleColor" />
+          <ScalarProperty Name="VehicleMake" ColumnName="VehicleMake" />
+          <ScalarProperty Name="VehicleModel" ColumnName="VehicleModel" />
+          <ScalarProperty Name="VehiclePlateNumber" ColumnName="VehiclePlateNumber" />
+          <ScalarProperty Name="DriverImageURL" ColumnName="DriverImageURL" />
+          <ScalarProperty Name="DriverPhoneNumber" ColumnName="DriverPhoneNumber" />
+          <ScalarProperty Name="DriverName" ColumnName="DriverName" />
+          <ScalarProperty Name="CareemBookingID" ColumnName="CareemBookingID" />
+          <ScalarProperty Name="Latitude" ColumnName="Latitude" />
+          <ScalarProperty Name="Longitude" ColumnName="Longitude" />
+          <ScalarProperty Name="CustomerName" ColumnName="CustomerName" />
+          <ScalarProperty Name="NavigationInstructions" ColumnName="NavigationInstructions" />
+          <ScalarProperty Name="MobileNumber" ColumnName="MobileNumber" />
+          <ScalarProperty Name="NumberBookingID" ColumnName="NumberBookingID" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ChangeNumberLog">
+      <EntityTypeMapping TypeName="VMWSCModel.ChangeNumberLog">
+        <MappingFragment StoreEntitySet="ChangeNumberLog">
+          <ScalarProperty Name="DataTime" ColumnName="DataTime" />
+          <ScalarProperty Name="NewNumber" ColumnName="NewNumber" />
+          <ScalarProperty Name="OldNumber" ColumnName="OldNumber" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="PlanTransactionHistory">
+      <EntityTypeMapping TypeName="VMWSCModel.PlanTransactionHistory">
+        <MappingFragment StoreEntitySet="PlanTransactionHistory">
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="PAYID" ColumnName="PAYID" />
+          <ScalarProperty Name="PaymentTransactionsID" ColumnName="PaymentTransactionsID" />
+          <ScalarProperty Name="TransactionType" ColumnName="TransactionType" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="PlanID" ColumnName="PlanID" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="UserSelectedPlan">
+      <EntityTypeMapping TypeName="VMWSCModel.UserSelectedPlan">
+        <MappingFragment StoreEntitySet="UserSelectedPlan">
+          <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+          <ScalarProperty Name="IsProductB" ColumnName="IsProductB" />
+          <ScalarProperty Name="IsDiscounted" ColumnName="IsDiscounted" />
+          <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="SubscriptionTypeIDs" ColumnName="SubscriptionTypeIDs" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="Preference">
+      <EntityTypeMapping TypeName="VMWSCModel.Preference">
+        <MappingFragment StoreEntitySet="Preference">
+          <ScalarProperty Name="Description" ColumnName="Description" />
+          <ScalarProperty Name="AcceptableValues" ColumnName="AcceptableValues" />
+          <ScalarProperty Name="Name" ColumnName="Name" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="CustomerIdUpdate">
+      <EntityTypeMapping TypeName="VMWSCModel.CustomerIdUpdate">
+        <MappingFragment StoreEntitySet="CustomerIdUpdate">
+          <ScalarProperty Name="ShowActionStripeUntil" ColumnName="ShowActionStripeUntil" />
+          <ScalarProperty Name="ReviewActionDate" ColumnName="ReviewActionDate" />
+          <ScalarProperty Name="ReviewAction" ColumnName="ReviewAction" />
+          <ScalarProperty Name="ReviewType" ColumnName="ReviewType" />
+          <ScalarProperty Name="ReviewEndDate" ColumnName="ReviewEndDate" />
+          <ScalarProperty Name="ReviewStartDate" ColumnName="ReviewStartDate" />
+          <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+          <ScalarProperty Name="DocumentReferencesID" ColumnName="DocumentReferencesID" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HomeScreenNotificationButton">
+      <EntityTypeMapping TypeName="VMWSCModel.HomeScreenNotificationButton">
+        <MappingFragment StoreEntitySet="HomeScreenNotificationButton">
+          <ScalarProperty Name="Screen" ColumnName="Screen" />
+          <ScalarProperty Name="Action" ColumnName="Action" />
+          <ScalarProperty Name="Text" ColumnName="Text" />
+          <ScalarProperty Name="HSNID" ColumnName="HSNID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="HomeScreenNotification">
+      <EntityTypeMapping TypeName="VMWSCModel.HomeScreenNotification">
+        <MappingFragment StoreEntitySet="HomeScreenNotification">
+          <ScalarProperty Name="DependNotificationIDs" ColumnName="DependNotificationIDs" />
+          <ScalarProperty Name="Priority" ColumnName="Priority" />
+          <ScalarProperty Name="ValidUntilInHours" ColumnName="ValidUntilInHours" />
+          <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+          <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+          <ScalarProperty Name="Dismissible" ColumnName="Dismissible" />
+          <ScalarProperty Name="TextAr" ColumnName="TextAr" />
+          <ScalarProperty Name="TextEn" ColumnName="TextEn" />
+          <ScalarProperty Name="Type" ColumnName="Type" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="RegistrationHomeScreenNotification">
+      <EntityTypeMapping TypeName="VMWSCModel.RegistrationHomeScreenNotification">
+        <MappingFragment StoreEntitySet="RegistrationHomeScreenNotification">
+          <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+          <ScalarProperty Name="IsDissmissed" ColumnName="IsDissmissed" />
+          <ScalarProperty Name="ValidUntil" ColumnName="ValidUntil" />
+          <ScalarProperty Name="ActiveOn" ColumnName="ActiveOn" />
+          <ScalarProperty Name="HSNID" ColumnName="HSNID" />
+          <ScalarProperty Name="RegID" ColumnName="RegID" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+    <EntitySetMapping Name="ServicePayment">
+      <EntityTypeMapping TypeName="VMWSCModel.ServicePayment">
+        <MappingFragment StoreEntitySet="ServicePayment">
+          <ScalarProperty Name="OrderID" ColumnName="OrderID" />
+          <ScalarProperty Name="PAYID" ColumnName="PAYID" />
+          <ScalarProperty Name="RegId" ColumnName="RegId" />
+          <ScalarProperty Name="Amount" ColumnName="Amount" />
+          <ScalarProperty Name="IsConfirmed" ColumnName="IsConfirmed" />
+          <ScalarProperty Name="PaymentTransactionId" ColumnName="PaymentTransactionId" />
+          <ScalarProperty Name="PaymentTypeId" ColumnName="PaymentTypeId" />
+          <ScalarProperty Name="ChannelId" ColumnName="ChannelId" />
+          <ScalarProperty Name="DenominationId" ColumnName="DenominationId" />
+          <ScalarProperty Name="BookingCode" ColumnName="BookingCode" />
+          <ScalarProperty Name="IsServiceDelivered" ColumnName="IsServiceDelivered" />
+          <ScalarProperty Name="ServiceId" ColumnName="ServiceId" />
+          <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+          <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+          <ScalarProperty Name="ID" ColumnName="ID" />
+        </MappingFragment>
+      </EntityTypeMapping>
+    </EntitySetMapping>
+  </EntityContainerMapping>
+</Mapping>

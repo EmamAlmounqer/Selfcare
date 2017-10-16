@@ -1,0 +1,64 @@
+﻿using LP.WSC.Core.General;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LP.WSC.Micro.DataContract.GetLookUps
+{
+ 
+    [Serializable]
+    [DataContract]
+    public class GetCountryResponse : ReturnResponse
+    {
+        [DataMember]
+       public List<GetCountry> Country { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class GetCountry 
+    {
+        [DataMember]
+        public string CountryName { set; get; }
+        [DataMember]
+        public string CountryCode { set; get; }
+        [DataMember]
+        public string ISO_2Code { set; get; }
+        [DataMember]
+        public string ISO_3Code { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetChangeNumberFeesResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ChangeNumberFees { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetdeliveryCancellationFeesResponse : ReturnResponse
+    {
+        [DataMember]
+        public string deliveryCancellationFee { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class GetCurrentDateTimeResponse : ReturnResponse
+    {
+        [DataMember]
+        public string LocalDateTime { set; get; }
+        [DataMember]
+        public string UTCDateTime { set; get; }
+
+    }
+
+}

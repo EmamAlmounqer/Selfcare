@@ -1,0 +1,1018 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="WCFWSCAPI" targetNamespace="http://www.leading-point.com/WSCWebAPI" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xs:schema elementFormDefault="qualified" targetNamespace="http://www.leading-point.com/WSCWebAPI" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:import namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+      <xs:element name="Connect">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="UserName" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ConnectResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ConnectResult" nillable="true" type="q1:ServicesLoginData" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LogOut">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LogOutResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="LogOutResult" nillable="true" type="q2:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Login">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="loginID" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="LoginResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="LoginResult" nillable="true" type="q3:LoginData" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ValidateMSISDN">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ValidateMSISDNResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ValidateMSISDNResult" nillable="true" type="q4:WSCMSISDNValidityResponse" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SendRegPin">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="SendPinVia" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="SendRegPinResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="SendRegPinResult" nillable="true" type="q5:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ValidateRegPin">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="Registration_Pin" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ValidateRegPinResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ValidateRegPinResult" nillable="true" type="q6:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegisterNewUserAccountType1">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegisterNewUserAccountType1Response">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="RegisterNewUserAccountType1Result" nillable="true" type="q7:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ReSendRegPin">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="SendCodeVia" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="ReSendRegPinResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="ReSendRegPinResult" nillable="true" type="q8:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegisterNewUserAccountType2">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="RegisterNewUserAccountType2Response">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="RegisterNewUserAccountType2Result" nillable="true" type="q9:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="VerifyEmailAddress">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="VerifyEmailAddressResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="VerifyEmailAddressResult" nillable="true" type="q10:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfileRegistration">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="Password" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfileRegistrationResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UpdateUserProfileRegistrationResult" nillable="true" type="q11:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PasswordRecovery">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="LoginID" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="PasswordRecoveryResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="PasswordRecoveryResult" nillable="true" type="q12:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfilePromotion">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="acceptPromotionVia" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfilePromotionResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UpdateUserProfilePromotionResult" nillable="true" type="q13:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetUserProfileData">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetUserProfileDataResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetUserProfileDataResult" nillable="true" type="q14:UserProfileData" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetUserBalance">
+        <xs:complexType>
+          <xs:sequence />
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="GetUserBalanceResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="GetUserBalanceResult" nillable="true" type="q15:UserAcountData" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfile">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="userProfileAltPhone" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="firstName" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="lastName" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="birthDate" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfileResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UpdateUserProfileResult" nillable="true" type="q16:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfilrAirtimeTransferPassword">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="userPreferenceOldPassword" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="userPreferenceNewPassword" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfilrAirtimeTransferPasswordResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UpdateUserProfilrAirtimeTransferPasswordResult" nillable="true" type="q17:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfilePassword">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="oldPassword" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="newPassword" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfilePasswordResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UpdateUserProfilePasswordResult" nillable="true" type="q18:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfileSmsSpokenLang">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element minOccurs="0" name="SMSLang" nillable="true" type="xs:string" />
+            <xs:element minOccurs="0" name="spokenLan" nillable="true" type="xs:string" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="UpdateUserProfileSmsSpokenLangResponse">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" minOccurs="0" name="UpdateUserProfileSmsSpokenLangResult" nillable="true" type="q19:ResponseResult" />
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.microsoft.com/2003/10/Serialization/" attributeFormDefault="qualified" elementFormDefault="qualified" targetNamespace="http://schemas.microsoft.com/2003/10/Serialization/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:element name="anyType" nillable="true" type="xs:anyType" />
+      <xs:element name="anyURI" nillable="true" type="xs:anyURI" />
+      <xs:element name="base64Binary" nillable="true" type="xs:base64Binary" />
+      <xs:element name="boolean" nillable="true" type="xs:boolean" />
+      <xs:element name="byte" nillable="true" type="xs:byte" />
+      <xs:element name="dateTime" nillable="true" type="xs:dateTime" />
+      <xs:element name="decimal" nillable="true" type="xs:decimal" />
+      <xs:element name="double" nillable="true" type="xs:double" />
+      <xs:element name="float" nillable="true" type="xs:float" />
+      <xs:element name="int" nillable="true" type="xs:int" />
+      <xs:element name="long" nillable="true" type="xs:long" />
+      <xs:element name="QName" nillable="true" type="xs:QName" />
+      <xs:element name="short" nillable="true" type="xs:short" />
+      <xs:element name="string" nillable="true" type="xs:string" />
+      <xs:element name="unsignedByte" nillable="true" type="xs:unsignedByte" />
+      <xs:element name="unsignedInt" nillable="true" type="xs:unsignedInt" />
+      <xs:element name="unsignedLong" nillable="true" type="xs:unsignedLong" />
+      <xs:element name="unsignedShort" nillable="true" type="xs:unsignedShort" />
+      <xs:element name="char" nillable="true" type="tns:char" />
+      <xs:simpleType name="char">
+        <xs:restriction base="xs:int" />
+      </xs:simpleType>
+      <xs:element name="duration" nillable="true" type="tns:duration" />
+      <xs:simpleType name="duration">
+        <xs:restriction base="xs:duration">
+          <xs:pattern value="\-?P(\d*D)?(T(\d*H)?(\d*M)?(\d*(\.\d*)?S)?)?" />
+          <xs:minInclusive value="-P10675199DT2H48M5.4775808S" />
+          <xs:maxInclusive value="P10675199DT2H48M5.4775807S" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="guid" nillable="true" type="tns:guid" />
+      <xs:simpleType name="guid">
+        <xs:restriction base="xs:string">
+          <xs:pattern value="[\da-fA-F]{8}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{4}-[\da-fA-F]{12}" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:attribute name="FactoryType" type="xs:QName" />
+      <xs:attribute name="Id" type="xs:ID" />
+      <xs:attribute name="Ref" type="xs:IDREF" />
+    </xs:schema>
+    <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+      <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xs:complexType name="ServicesLoginData">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="LoginID" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="ServicesLoginData" nillable="true" type="tns:ServicesLoginData" />
+      <xs:complexType name="ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="response" nillable="true" type="tns:ResponseResult" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ReturnResponse" nillable="true" type="tns:ReturnResponse" />
+      <xs:complexType name="ResponseResult">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Code" type="xs:int" />
+          <xs:element minOccurs="0" name="ErrorMessage" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IsSuccess" type="xs:boolean" />
+          <xs:element minOccurs="0" name="SuccessMessage" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="ResponseResult" nillable="true" type="tns:ResponseResult" />
+      <xs:complexType name="LoginData">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="Profile" nillable="true" type="tns:UserProfileData" />
+              <xs:element minOccurs="0" name="ValidationResponse" nillable="true" type="tns:RegistrationValidationResponse" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="LoginData" nillable="true" type="tns:LoginData" />
+      <xs:complexType name="UserProfileData">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="AcceptPromotionalEmail" type="tns:eAcceptPromotionalEmail" />
+              <xs:element minOccurs="0" name="AcceptPromotionalSMS" type="tns:eAcceptPromotionalSMS" />
+              <xs:element minOccurs="0" name="AlternatePhone" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="BalanceInformation" type="tns:eBalanceInfoNotification" />
+              <xs:element minOccurs="0" name="BirthDate" nillable="true" type="xs:dateTime" />
+              <xs:element minOccurs="0" name="CreditTransferPassword" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="EmailAddress" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="IncludeInDirectoryListings" type="tns:eDirectoryListing" />
+              <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="MaximumCreditTransferAmount" type="xs:decimal" />
+              <xs:element minOccurs="0" name="MessagingLanguagePreference" type="tns:eLanguage" />
+              <xs:element minOccurs="0" name="MissedCallNotificationStatus" type="tns:eMissedCallNotification" />
+              <xs:element minOccurs="0" name="PUK1Code" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="SpokenLanguage" type="tns:eLanguage" />
+              <xs:element minOccurs="0" name="WSCAccountPassword" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="UserProfileData" nillable="true" type="tns:UserProfileData" />
+      <xs:simpleType name="eAcceptPromotionalEmail">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="yes" />
+          <xs:enumeration value="no" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="eAcceptPromotionalEmail" nillable="true" type="tns:eAcceptPromotionalEmail" />
+      <xs:simpleType name="eAcceptPromotionalSMS">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="yes" />
+          <xs:enumeration value="no" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="eAcceptPromotionalSMS" nillable="true" type="tns:eAcceptPromotionalSMS" />
+      <xs:simpleType name="eBalanceInfoNotification">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="AlwaysOn" />
+          <xs:enumeration value="WhenBalanceLow" />
+          <xs:enumeration value="Never" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="eBalanceInfoNotification" nillable="true" type="tns:eBalanceInfoNotification" />
+      <xs:simpleType name="eDirectoryListing">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="yes" />
+          <xs:enumeration value="no" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="eDirectoryListing" nillable="true" type="tns:eDirectoryListing" />
+      <xs:simpleType name="eLanguage">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="NOT_SET">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ENGLISH">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ARABIC">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="URDU">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="HINDI">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="BENGALI">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="MALAYALAM">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="eLanguage" nillable="true" type="tns:eLanguage" />
+      <xs:simpleType name="eMissedCallNotification">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="On" />
+          <xs:enumeration value="Off" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="eMissedCallNotification" nillable="true" type="tns:eMissedCallNotification" />
+      <xs:complexType name="RegistrationValidationResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Result" nillable="true" type="tns:StatusInformation" />
+          <xs:element minOccurs="0" name="SessionID" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="loginStatus" type="tns:LoginStatus" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="RegistrationValidationResponse" nillable="true" type="tns:RegistrationValidationResponse" />
+      <xs:complexType name="StatusInformation">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Status" type="tns:StatusCode" />
+        </xs:sequence>
+      </xs:complexType>
+      <xs:element name="StatusInformation" nillable="true" type="tns:StatusInformation" />
+      <xs:simpleType name="StatusCode">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Undefined">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">-1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Valid">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">0</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Invalid">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="RegisteredInWSC">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="NotRegisteredInWSC">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="ValidVirginUser">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="InvalidVirginUser">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="VirginAccountActive">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="VirginAccountNotActive">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Blocked">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Unblocked">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="LoggedIn">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="LoggedOut">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Success">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+          <xs:enumeration value="Failure">
+            <xs:annotation>
+              <xs:appinfo>
+                <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">13</EnumerationValue>
+              </xs:appinfo>
+            </xs:annotation>
+          </xs:enumeration>
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="StatusCode" nillable="true" type="tns:StatusCode" />
+      <xs:simpleType name="LoginStatus">
+        <xs:restriction base="xs:string">
+          <xs:enumeration value="Loggedin" />
+          <xs:enumeration value="Faild" />
+          <xs:enumeration value="FaildPassword" />
+          <xs:enumeration value="EmailAddressNotVerfied" />
+        </xs:restriction>
+      </xs:simpleType>
+      <xs:element name="LoginStatus" nillable="true" type="tns:LoginStatus" />
+      <xs:complexType name="WSCMSISDNValidityResponse">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="Result" nillable="true" type="tns:StatusInformation" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="WSCMSISDNValidityResponse" nillable="true" type="tns:WSCMSISDNValidityResponse" />
+      <xs:complexType name="UserAcountData">
+        <xs:complexContent mixed="false">
+          <xs:extension base="tns:ReturnResponse">
+            <xs:sequence>
+              <xs:element minOccurs="0" name="Currancy" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="FreeMinutes" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="FreeSMS" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="RemainingData" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="RemainingSMS" nillable="true" type="xs:string" />
+              <xs:element minOccurs="0" name="Remainingbalance" nillable="true" type="xs:string" />
+            </xs:sequence>
+          </xs:extension>
+        </xs:complexContent>
+      </xs:complexType>
+      <xs:element name="UserAcountData" nillable="true" type="tns:UserAcountData" />
+    </xs:schema>
+  </wsdl:types>
+  <wsdl:message name="IWCFWSCAPI_Connect_InputMessage">
+    <wsdl:part name="parameters" element="tns:Connect" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Connect_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConnectResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_LogOut_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogOut" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_LogOut_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Login_InputMessage">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_Login_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateMSISDN_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateMSISDN" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateMSISDN_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateMSISDNResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_SendRegPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:SendRegPin" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_SendRegPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SendRegPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateRegPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateRegPin" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ValidateRegPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateRegPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType1_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType1" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType1_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType1Response" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ReSendRegPin_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReSendRegPin" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_ReSendRegPin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReSendRegPinResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType2_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType2" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_RegisterNewUserAccountType2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterNewUserAccountType2Response" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_VerifyEmailAddress_InputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyEmailAddress" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_VerifyEmailAddress_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VerifyEmailAddressResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfileRegistration_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileRegistration" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfileRegistration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_PasswordRecovery_InputMessage">
+    <wsdl:part name="parameters" element="tns:PasswordRecovery" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_PasswordRecovery_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PasswordRecoveryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilePromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilePromotion" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilePromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilePromotionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetUserProfileData_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserProfileData" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetUserProfileData_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserProfileDataResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetUserBalance_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserBalance" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_GetUserBalance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUserBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfile" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilrAirtimeTransferPassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilrAirtimeTransferPassword" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilrAirtimeTransferPassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilrAirtimeTransferPasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilePassword_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilePassword" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfilePassword_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfilePasswordResponse" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfileSmsSpokenLang_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileSmsSpokenLang" />
+  </wsdl:message>
+  <wsdl:message name="IWCFWSCAPI_UpdateUserProfileSmsSpokenLang_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateUserProfileSmsSpokenLangResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IWCFWSCAPI">
+    <wsdl:operation name="Connect">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/Connect" message="tns:IWCFWSCAPI_Connect_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ConnectResponse" message="tns:IWCFWSCAPI_Connect_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogOut">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/LogOut" message="tns:IWCFWSCAPI_LogOut_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/LogOutResponse" message="tns:IWCFWSCAPI_LogOut_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/Login" message="tns:IWCFWSCAPI_Login_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/LoginResponse" message="tns:IWCFWSCAPI_Login_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateMSISDN">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateMSISDN" message="tns:IWCFWSCAPI_ValidateMSISDN_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateMSISDNResponse" message="tns:IWCFWSCAPI_ValidateMSISDN_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SendRegPin">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/SendRegPin" message="tns:IWCFWSCAPI_SendRegPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/SendRegPinResponse" message="tns:IWCFWSCAPI_SendRegPin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateRegPin">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateRegPin" message="tns:IWCFWSCAPI_ValidateRegPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateRegPinResponse" message="tns:IWCFWSCAPI_ValidateRegPin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterNewUserAccountType1">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType1" message="tns:IWCFWSCAPI_RegisterNewUserAccountType1_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType1Response" message="tns:IWCFWSCAPI_RegisterNewUserAccountType1_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReSendRegPin">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ReSendRegPin" message="tns:IWCFWSCAPI_ReSendRegPin_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ReSendRegPinResponse" message="tns:IWCFWSCAPI_ReSendRegPin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterNewUserAccountType2">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType2" message="tns:IWCFWSCAPI_RegisterNewUserAccountType2_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType2Response" message="tns:IWCFWSCAPI_RegisterNewUserAccountType2_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VerifyEmailAddress">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/VerifyEmailAddress" message="tns:IWCFWSCAPI_VerifyEmailAddress_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/VerifyEmailAddressResponse" message="tns:IWCFWSCAPI_VerifyEmailAddress_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfileRegistration">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileRegistration" message="tns:IWCFWSCAPI_UpdateUserProfileRegistration_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileRegistrationResponse" message="tns:IWCFWSCAPI_UpdateUserProfileRegistration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PasswordRecovery">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/PasswordRecovery" message="tns:IWCFWSCAPI_PasswordRecovery_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/PasswordRecoveryResponse" message="tns:IWCFWSCAPI_PasswordRecovery_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfilePromotion">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePromotion" message="tns:IWCFWSCAPI_UpdateUserProfilePromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePromotionResponse" message="tns:IWCFWSCAPI_UpdateUserProfilePromotion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserProfileData">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserProfileData" message="tns:IWCFWSCAPI_GetUserProfileData_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserProfileDataResponse" message="tns:IWCFWSCAPI_GetUserProfileData_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUserBalance">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserBalance" message="tns:IWCFWSCAPI_GetUserBalance_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserBalanceResponse" message="tns:IWCFWSCAPI_GetUserBalance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfile">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfile" message="tns:IWCFWSCAPI_UpdateUserProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileResponse" message="tns:IWCFWSCAPI_UpdateUserProfile_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfilrAirtimeTransferPassword">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilrAirtimeTransferPassword" message="tns:IWCFWSCAPI_UpdateUserProfilrAirtimeTransferPassword_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilrAirtimeTransferPasswordResponse" message="tns:IWCFWSCAPI_UpdateUserProfilrAirtimeTransferPassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfilePassword">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePassword" message="tns:IWCFWSCAPI_UpdateUserProfilePassword_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePasswordResponse" message="tns:IWCFWSCAPI_UpdateUserProfilePassword_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfileSmsSpokenLang">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileSmsSpokenLang" message="tns:IWCFWSCAPI_UpdateUserProfileSmsSpokenLang_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileSmsSpokenLangResponse" message="tns:IWCFWSCAPI_UpdateUserProfileSmsSpokenLang_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_IWCFWSCAPI" type="tns:IWCFWSCAPI">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="Connect">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/Connect" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogOut">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/LogOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/Login" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateMSISDN">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateMSISDN" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendRegPin">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/SendRegPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateRegPin">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ValidateRegPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterNewUserAccountType1">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType1" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReSendRegPin">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/ReSendRegPin" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterNewUserAccountType2">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/RegisterNewUserAccountType2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VerifyEmailAddress">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/VerifyEmailAddress" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfileRegistration">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileRegistration" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PasswordRecovery">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/PasswordRecovery" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfilePromotion">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePromotion" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserProfileData">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserProfileData" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUserBalance">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/GetUserBalance" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfile">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfile" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfilrAirtimeTransferPassword">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilrAirtimeTransferPassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfilePassword">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfilePassword" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateUserProfileSmsSpokenLang">
+      <soap:operation soapAction="http://www.leading-point.com/WSCWebAPI/IWCFWSCAPI/UpdateUserProfileSmsSpokenLang" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="WCFWSCAPI">
+    <wsdl:port name="BasicHttpBinding_IWCFWSCAPI" binding="tns:BasicHttpBinding_IWCFWSCAPI">
+      <soap:address location="http://wsc-app.friendisaudi.internal/WSCAPIUAT/WSCAPI.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

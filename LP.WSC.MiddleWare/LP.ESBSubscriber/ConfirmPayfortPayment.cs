@@ -1,0 +1,66 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.NBO.CommitReservation;
+using LP.WSC.Micro.RegisterCCWVerify;
+using LP.WSC.Micro.RechargeAccountBalance;
+using LP.WSC.Micro.ChangeNumber;
+using LP.WSC.Micro.NBO.ConfirmDelivery;
+
+namespace LP.ESBSubscriber
+{
+    public class ConfirmPayfortPayment
+    {
+
+        public bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status,string callBackData, out int responseCode)
+        {
+            bool result = false;
+            responseCode = 1;
+            NumberBooking numberBookingObj = new NumberBooking();
+            RegisterCCWVerify registerCCWVerify = new RegisterCCWVerify();
+            RechargeAccountBalance rechargeaccountbalance = new RechargeAccountBalance();
+            ChangeNumber changenumber = new ChangeNumber();
+            ConfirmDelivery confirmdelivery = new ConfirmDelivery();
+
+            var paymentTransaction = GetPaymentById(paymentTransactionID);
+            switch (paymentTransaction.ServiceId)
+            {
+                case (int)LP.WSC.Core.Utilites.Services.BookingNumber:
+                    result = numberBookingObj.ConfirmCommitReservationPaymentCallBack(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.VerifyCC:
+                    result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment:
+                    result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
+                    result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID,orderId, status, out responseCode);
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
+                    result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID,orderId, status,callBackData, out responseCode);
+                    break;
+                case (int)LP.WSC.Core.Utilites.Services.NumbeChangeFee:
+                    result = changenumber.ConfirmChangeNumberOnlinePaymentCallBack(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+                    
+            }
+            return result;
+        }
+     
+
+        public ServicePayment GetPaymentById(int PaymentTransactionId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var ServicePayment = db.ServicePayment.FirstOrDefault(pt => pt.PaymentTransactionId == PaymentTransactionId);
+
+                return ServicePayment;
+            }
+        }
+
+    }
+}

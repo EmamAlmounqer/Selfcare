@@ -1,0 +1,469 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" />
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" />
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" />
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.WebID.Request" />
+  <xs:import schemaLocation="http://10.6.1.45/LP.CAS.WCFService/Service/ActivationSIM.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.WebID.Response" />
+  <xs:element name="ActivateSIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="activationSIMRequest" nillable="true" type="q1:ActivationSIMRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateSIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="ActivateSIMResult" nillable="true" type="q2:ActivationSIMResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RequestIDVerification">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="idVerificationRequest" nillable="true" type="q3:IDVerificationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RequestIDVerificationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="RequestIDVerificationResult" nillable="true" type="q4:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerIDVerified">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="customerID" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerIDVerifiedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="IsCustomerIDVerifiedResult" nillable="true" type="q5:IDVerificationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NumberChange">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="numberChangeRequest" nillable="true" type="q6:NumberChangeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NumberChangeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="NumberChangeResult" nillable="true" type="q7:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReplaceSIM">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="replaceSIMRequest" nillable="true" type="q8:ReplaceSIMRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReplaceSIMResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="ReplaceSIMResult" nillable="true" type="q9:ActivationSIMResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscription">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateSubscriptionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="TerminateSubscriptionResult" nillable="true" type="q10:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyPortInStatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyPortInStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="NotifyPortInStatusResult" nillable="true" type="q11:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsUserDetailsMatched">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="request" nillable="true" type="q12:UserDetailsMatchingRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsUserDetailsMatchedResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="IsUserDetailsMatchedResult" nillable="true" type="q13:UserDetailsMatchingResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateSIMNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="SIMNumberKit" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateSIMNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="ValidateSIMNumberResult" nillable="true" type="q14:ValidationSIMNumberResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateCASSubscription">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateCASSubscriptionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="TerminateCASSubscriptionResult" nillable="true" type="q15:BusinessBaseResponse" />
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyOfActivationCompletion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyOfActivationCompletionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NotifyOfActivationCompletionResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MNPNumberChangeCallback">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="oldNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="newNumber" nillable="true" type="xs:string" />
+        <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="donor" type="q16:MNPEnums.Operator" />
+        <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="action" type="q17:CASEnums.MNPCallbackAction" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MNPNumberChangeCallbackResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="MNPNumberChangeCallbackResult" nillable="true" type="q18:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MNPNumberChangeCallbackEx">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="oldNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="newNumber" nillable="true" type="xs:string" />
+        <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="donor" type="q19:MNPEnums.Operator" />
+        <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="action" type="q20:CASEnums.MNPCallbackAction" />
+        <xs:element minOccurs="0" name="usePortinFlag" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="MNPNumberChangeCallbackExResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="MNPNumberChangeCallbackExResult" nillable="true" type="q21:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubmitPortInRequest">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubmitPortInRequestResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="SubmitPortInRequestResult" nillable="true" type="q22:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CustomerSuspensionForIDExpiry">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="doSuspend" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CustomerSuspensionForIDExpiryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="CustomerSuspensionForIDExpiryResult" nillable="true" type="q23:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivatePreCallAnnouncement">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivatePreCallAnnouncementResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="ActivatePreCallAnnouncementResult" nillable="true" type="q24:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeactivatePreCallAnnouncement">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IDType" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DeactivatePreCallAnnouncementResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q25="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="DeactivatePreCallAnnouncementResult" nillable="true" type="q25:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVideoVerificationSession">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q26="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.WebID.Request" minOccurs="0" name="request" nillable="true" type="q26:VideoVerificationRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVideoVerificationSessionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.WebID.Response" minOccurs="0" name="GetVideoVerificationSessionResult" nillable="true" type="q27:VideoVerificationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationReportCounters">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetActivationReportCountersResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="GetActivationReportCountersResult" nillable="true" type="q28:ActivationReportCountersResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDealerActivationList">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="dealerActivationListRequest" nillable="true" type="q29:DealerActivationListRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetDealerActivationListResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="GetDealerActivationListResult" nillable="true" type="q30:DealerActivationListResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToAddNewActivation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="CRMCustomerId" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToAddNewActivationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="CheckAbilityToAddNewActivationResult" nillable="true" type="q31:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCustomerIdentity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="request" nillable="true" type="q32:UpdateIdentityRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCustomerIdentityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="UpdateCustomerIdentityResult" nillable="true" type="q33:UpdateIDResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeCustomerIdentity">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="request" nillable="true" type="q34:ChangeIdentityRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ChangeCustomerIdentityResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q35="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="ChangeCustomerIdentityResult" nillable="true" type="q35:UpdateIDResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerInformation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerInformationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="GetCustomerInformationResult" nillable="true" type="q36:CustomerInformationResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateCustomer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateCustomerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q37="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="TerminateCustomerResult" nillable="true" type="q37:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyCustomer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q38="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="verifyCustomerRequest" nillable="true" type="q38:VerifyCustomerRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VerifyCustomerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q39="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="VerifyCustomerResult" nillable="true" type="q39:BusinessBaseResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyOfActivationCompletionByActivationID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="activationID" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyOfActivationCompletionByActivationIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="NotifyOfActivationCompletionByActivationIDResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompleteSubscriptionTermination">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q40="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="request" nillable="true" type="q40:TerminateSubscriptionRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompleteSubscriptionTerminationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q41="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="CompleteSubscriptionTerminationResult" nillable="true" type="q41:TerminateSubscriptionResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompleteNumberChange">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request" minOccurs="0" name="request" nillable="true" type="q42:NumberChangeRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CompleteNumberChangeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="CompleteNumberChangeResult" nillable="true" type="q43:NumberChangeResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCustomerEmail">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="customerEmail" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateCustomerEmailResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateIMSIRangeForDummyID">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="imsiRangeStart" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="imsiRangeEnd" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ActivateIMSIRangeForDummyIDResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="ActivateIMSIRangeForDummyIDResult" nillable="true" type="q44:ActivateIMSIRangeForDummyIDResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIDNumberActivatedSIMs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetIDNumberActivatedSIMsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="GetIDNumberActivatedSIMsResult" nillable="true" type="q45:IDNumberActivatedSIMsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

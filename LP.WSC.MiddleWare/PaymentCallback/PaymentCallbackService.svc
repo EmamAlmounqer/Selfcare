@@ -1,0 +1,1 @@
+﻿<%@ ServiceHost Language="C#" Debug="true" Service="PaymentCallback.PaymentCallbackService" CodeBehind="PaymentCallbackService.svc.cs" %>

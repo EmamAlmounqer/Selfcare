@@ -1,0 +1,134 @@
+﻿using LP.WSC.DataAccess;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Web;
+
+namespace LP.WSC.Core.SessionsManagement
+{
+    public class CommonSession
+    {
+        public static bool CheckConcurrentSessions()
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                string RegId = ClientContext.Instance["RegId"];
+                string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
+                var userSessions = db.WSCAPISession.Where(z => z.APIValue == RegId && z.APIKey == "RegId").Select(si => si.WSCAPISessionID).ToList();
+                var userSessions_Channels = db.WSCAPISession.Where(z => userSessions.Contains(z.WSCAPISessionID) && z.APIKey == "ChannelID").ToList();
+                var channel = db.SCChannels.Where(z => z.ID.ToLower() == ChannelID.ToLower()).FirstOrDefault();
+                var concurrentSessions_Channel = userSessions_Channels.Where(z => z.APIValue == channel.ID).OrderBy(z => z.CreationDate).ToList();
+
+                if (concurrentSessions_Channel.Count >= channel.MaxAllowedConcurrentSessions)
+                {
+                    LogOutSession(concurrentSessions_Channel.FirstOrDefault().WSCAPISessionID);
+                }
+
+
+            }
+            return true;
+        }
+
+        public static bool ClearAllDbSessions()
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                string RegId = ClientContext.Instance["RegId"];
+                var UserSessions = db.WSCAPISession.Where(z => z.APIValue == RegId).ToList();
+                foreach (var see in UserSessions)
+                {
+                    LogOutSession(see.WSCAPISessionID);
+                }
+
+            }
+            return true;
+        }
+
+        public static bool ClearSessionsDB(string SessionID)
+        {
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    var sessionOut = db.WSCAPISession.Where(z => z.WSCAPISessionID == SessionID).ToList();
+            //    foreach (var seOut in sessionOut)
+            //    {
+            //        db.WSCAPISession.Remove(seOut);
+            //    }
+            //    db.SaveChanges();
+            //}
+            using (WSCEntities db = new WSCEntities())
+            {
+                db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+            }
+            return true;
+        }
+
+        public static bool ClearSessionsDBbyEmail(string Email)
+        {
+       
+            using (WSCEntities db = new WSCEntities())
+            {
+                var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
+                // var sessionOut = db.WSCAPISession.Where(p => list.Contains(p.WSCAPISessionID)).ToList();
+                foreach (var seOut in list)
+                {
+                    LogOutSession(seOut);
+                }
+
+            }
+            return true;
+        }
+        public static bool ClearSessionsDBExceptSessionID(string Email,string SessionID)
+        {
+
+            using (WSCEntities db = new WSCEntities())
+            {
+               
+                var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.WSCAPISessionID!= SessionID).Select(si => si.WSCAPISessionID).ToList();
+
+                foreach (var seOut in list)
+                {
+                
+                    LogOutSession(seOut);
+                }
+
+            }
+            return true;
+        }
+        public static bool LogOutSession(string sessionId)
+        {
+
+            ClearSessionsDB(sessionId);
+            ClientContext.ClearSession(sessionId);
+            return true;
+        }
+
+        public static void addRegIDToUserDevice(int regid, string DeviceID)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserDevices userDevices = db.UserDevices.FirstOrDefault(p => p.ID == DeviceID);
+                if (userDevices != null && regid!=0)
+                {
+                    userDevices.RegID = Convert.ToInt32(regid);
+                    userDevices.IsActive = true;
+                    db.SaveChanges();
+                }
+            }
+        }
+
+        public static void UnRegisterUserDevice(string DeviceID)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserDevices userDevices = db.UserDevices.FirstOrDefault(p => p.ID == DeviceID);
+                if (userDevices != null)
+                {
+                    userDevices.IsActive = false;
+                    db.SaveChanges();
+                }
+            }
+        }
+    }
+}

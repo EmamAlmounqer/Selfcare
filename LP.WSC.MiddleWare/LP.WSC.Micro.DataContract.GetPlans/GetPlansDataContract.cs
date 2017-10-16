@@ -1,0 +1,216 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using System.Text;
+using System.Threading.Tasks;
+using System.Runtime.Serialization;
+using LP.WSC.Core.General;
+
+namespace LP.WSC.Micro.DataContract.GetPlans
+{
+
+
+    [Serializable]
+    [DataContract]
+    public class SubscribedPlan : PurchasablePlan
+    {
+        //[DataMember]
+        //public int ServiceId { set; get; }
+        [DataMember]
+        public double Remaining { get; set; }
+        [DataMember]
+        public string RemainingUnit { get; set; }
+        [DataMember]
+        public string ExpiryDate { get; set; }
+        [DataMember]
+        public Region Region { get; set; }
+        [DataMember]
+        public bool isBooster { get; set; }
+
+        public SubscribedPlan()
+        {
+            Region = new Region();
+        }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Plan
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class PurchasablePlan : Plan
+    {
+        [DataMember]
+        public float Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public int SubscriptionID { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class SubscriptionPlan
+    {
+        [DataMember]
+        public List<SubscribedPlan> CurrentPlans { set; get; }
+        [DataMember]
+        public PurchasablePlan NextRenew { set; get; }
+        [DataMember]
+        public string ServiceType { get; set; }
+        [DataMember]
+        public bool IsNextRenewalPlanSameToCurrent { get; set; }
+
+    }
+
+    public class SizeType
+    {
+        public string Type { set; get; }
+        public double Size { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CurrentPlansResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<SubscriptionPlan> SubscriptionPlans { set; get; }
+        [DataMember]
+        public decimal PackagePrice { get; set; }
+        [DataMember]
+        public bool IsPlanPaused { get; set; }
+        [DataMember]
+        public int LimitedSpeedBalance { get; set;}
+        [DataMember]
+        public bool IsLimitedSpeed { get; set; }
+        [DataMember]
+        public string AutoResumePlanDate { get; set; }
+        [DataMember]
+        public string PlanPauseStartDate { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AvailablePlansResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PurchasablePlan> AvailablePlans { set; get; }
+        [DataMember]
+        public List<int> RecommendedPlans = new List<int>();
+        [DataMember]
+        public PurchasablePlan UpSellingBooster { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class  PackagePriceResponse : ReturnResponse
+    {
+        [DataMember]
+        public float OriginalPrice { set; get; }
+        [DataMember]
+        public float DiscountPercentage { set; get; }
+        [DataMember]
+        public float DiscountedPrice { set; get; }
+        [DataMember]
+        public float DiscountValue { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Region
+    {
+        [DataMember]
+        public int RegionID { get; set; }
+        [DataMember]
+        public string RegionName { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Bundle
+    {
+        [DataMember]
+        public List<Plans> Plans { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Plans 
+    {
+        [DataMember]
+        public int ID  { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AvailablePlansWithBundlesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PurchasablePlan> AvailablePlans { set; get; }
+        [DataMember]
+        public List<Bundle> Bundles { set; get; }
+
+    }
+
+
+   
+
+    [Serializable]
+    [DataContract]
+    public class NextPlansRenewal: ReturnResponse
+    {
+        [DataMember]
+        public string Date { get; set; }
+        [DataMember]
+        public bool IsLastRenewalFailed { get; set; }
+        [DataMember]
+        public bool IsPlanPaused { get; set; }
+        [DataMember]
+        public bool isLastPaymentFailedDueToNonRecurringCard { get; set; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class IsEligibleForDoublingDataOffer : ReturnResponse
+    {
+
+        [DataMember]
+        public bool IsEligible { get; set; }
+        [DataMember]
+        public bool IsLastRenewalWithDataDoubling { get; set; }
+        [DataMember]
+        public bool IsEligibleForBoosterDataDoubling { get; set; }
+
+
+    }
+
+
+    
+
+
+}

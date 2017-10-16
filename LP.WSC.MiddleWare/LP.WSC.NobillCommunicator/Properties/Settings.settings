@@ -1,0 +1,9 @@
+﻿<?xml version='1.0' encoding='utf-8'?>
+<SettingsFile xmlns="http://schemas.microsoft.com/VisualStudio/2004/01/settings" CurrentProfile="(Default)" GeneratedClassNamespace="LP.WSC.NobillCommunicator.Properties" GeneratedClassName="Settings">
+  <Profiles />
+  <Settings>
+    <Setting Name="LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls" Type="(Web Service URL)" Scope="Application">
+      <Value Profile="(Default)">http://10.6.1.49/NobillAPIs/NobillCalls.asmx</Value>
+    </Setting>
+  </Settings>
+</SettingsFile>

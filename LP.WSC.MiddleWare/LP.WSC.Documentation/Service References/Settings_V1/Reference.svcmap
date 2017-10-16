@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ea767b2d-df5a-4772-a031-9d124bdefd01" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/BusinessSettings/V1/Settings.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Settings.disco" MetadataType="Disco" ID="4fd8c778-1ccb-48ea-b373-c206be1d349a" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/BusinessSettings/V1/Settings.svc?disco" />
+    <MetadataFile FileName="Settings.xsd" MetadataType="Schema" ID="321d14b2-cd1b-4569-8961-e67a40005909" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/BusinessSettings/V1/Settings.svc?xsd=xsd0" />
+    <MetadataFile FileName="Settings1.xsd" MetadataType="Schema" ID="f225f9e3-a53d-4612-86ed-050f7b8919ef" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/BusinessSettings/V1/Settings.svc?xsd=xsd1" />
+    <MetadataFile FileName="Settings2.xsd" MetadataType="Schema" ID="e4fe534a-6943-49a2-bf43-c31a88d1eb04" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/BusinessSettings/V1/Settings.svc?xsd=xsd2" />
+    <MetadataFile FileName="Settings3.xsd" MetadataType="Schema" ID="74d9dcc7-b2fd-4f1e-984d-4934846c844c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/BusinessSettings/V1/Settings.svc?xsd=xsd3" />
+    <MetadataFile FileName="SCBusinessSettings.wsdl" MetadataType="Wsdl" ID="dcd08169-a26d-4037-9197-4f49593c1a68" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/BusinessSettings/V1/Settings.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,1733 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
+using System.Configuration;
+using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContact.ExternalApis;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.NBO.ReserveNumbers;
+using System.Net;
+using System.IO;
+using CallDeliveryAPIs;
+using System.Data.SqlClient;
+
+namespace LP.WSC.Micro.ExternalApis
+{
+
+    public class ExternalApis
+    {
+        private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
+        private string DefaultSearchPattern = ConfigurationManager.AppSettings["DEFAULT_SEARCH_PATTERN"];
+        private static string Response_Code = System.Configuration.ConfigurationManager.AppSettings["Response_Code"];
+        private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
+        private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
+        private string APIURl = ConfigurationManager.AppSettings["APIURl"];
+        private string APIKey = ConfigurationManager.AppSettings["APIKey"];
+        private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
+        private int NumberOfDeliveryRequest = Convert.ToInt32(ConfigurationManager.AppSettings["NumberOfDeliveryRequest"] ?? "25");
+        private int ExtendInitialNumberToChangeInDays = Convert.ToInt32(ConfigurationManager.AppSettings["ExtendInitialNumberToChangeInDays"] ?? "7");
+        private int goingDeliveryDataInHours = Convert.ToInt32(ConfigurationManager.AppSettings["goingDeliveryDataInHours"]);
+        private static string SocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"];
+
+
+
+        APIResponse APIResultResponse = null;
+        private ValidationMsg validationMsg = new ValidationMsg();
+
+        public bool CheckEmail(string email)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration reg = db.Registration.FirstOrDefault(p => p.Email == email && p.IsActive);
+                if (reg != null)
+                    return true;
+                else
+                    return false;
+            }
+        }
+
+        public int UpdateEmailRequest(string NewEmail, string Email)
+        {
+            string verficationCode = string.Empty;
+            Registration reg;
+            Registration reg1;
+            int RegId = 0;
+            RegexUtilities regUtil = new RegexUtilities();
+
+            if (!regUtil.IsValidEmail(NewEmail))
+            {
+                return -3;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                reg = db.Registration.FirstOrDefault(p => p.Email == NewEmail);
+                if (reg != null)
+                {
+                    return 1;//the new email already exists
+                }
+                else
+                {
+                    reg1 = db.Registration.FirstOrDefault(p => p.Email == Email);
+                    if (reg1 != null)
+                        RegId = reg1.ID;
+                    else
+                        return -3;
+                }
+
+                DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+
+                UpdateEmailRequest verficationTbl = db.UpdateEmailRequest.OrderByDescending(p => p.CodeExpiryDate).FirstOrDefault(p => p.RegId == RegId && p.RegId != 0 && p.CodeExpiryDate > DateTime.Now);
+                if (verficationTbl != null)
+                {
+                    verficationCode = verficationTbl.Code;
+                    verficationTbl.NewEmail = NewEmail;
+                    db.SaveChanges();
+                }
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    //ADD RECORD TO VERFICATION TABLE
+                    verficationTbl = new UpdateEmailRequest()
+                    {
+                        Code = verficationCode,
+                        Email = Email,
+                        NewEmail = NewEmail,
+                        RegId = RegId,
+                        RequestDate = DateTime.Now,
+                        CodeExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                    };
+                    db.UpdateEmailRequest.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+
+                List<@params> param = new List<@params>();
+                param.Add(new @params { key = "email", value = Email });
+                param.Add(new @params { key = "code", value = verficationCode });
+                string Url = deepLinkingGeneration.GetDeepLinking("update_email", "update_email", param);
+
+
+
+                HttpClientContext.Add("URl_UpdateEmail_DP", Url);
+                HttpClientContext.Add("NewEmail", NewEmail);
+                HttpClientContext.Add("OldEmail", Email);
+                HttpClientContext.Add("uniqueDeviceId", Email);
+                HttpClientContext.Add("SensitiveActionName", "Change Email");
+
+                return 0;
+            }
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="Param"></param>
+        /// <param name="ID"></param>
+        /// <returns></returns>
+        public DetailsResponse GetDetails(string Param, int ID)
+        {
+            DetailsResponse returnParam = new DetailsResponse();
+            UserDevices userdevice;
+            Booked_Numbers Booked;
+            using (WSCEntities db = new WSCEntities())
+            {
+                switch (ID)
+                {
+                    case (int)ParamID.DeviceID:
+                        userdevice = db.UserDevices.FirstOrDefault(x => x.ID == Param && x.IsActive);
+                        if (userdevice != null && userdevice.RegID != null)
+                        {
+                            Booked = db.Booked_Numbers.FirstOrDefault(x => x.RegId == userdevice.RegID && x.ReservationStatus == 3);
+                            if (Booked == null) returnParam.MSISDN = "";
+                            else returnParam.MSISDN = Booked.BookedNumber;
+                            returnParam.DeviceID = userdevice.ID;
+                            returnParam.Response.IsSuccess = true;
+                        }
+                        else
+                        {
+                            returnParam.Response.IsSuccess = false;
+                            returnParam.DeviceID = Param;
+                        }
+                        break;
+
+                    case (int)ParamID.MSISDN:
+                        Param = Param.StartsWith(COUNTRY_CODE) ? Param : COUNTRY_CODE + Param;
+                        Booked = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == Param && x.ReservationStatus == 3);
+                        if (Booked != null)
+                        {
+                            userdevice = db.UserDevices.FirstOrDefault(x => x.RegID == Booked.RegId && x.IsActive);
+                            if (userdevice != null)
+                            {
+                                returnParam.DeviceID = userdevice.ID;
+                                returnParam.MSISDN = Booked.BookedNumber;
+                                returnParam.Response.IsSuccess = true;
+                            }
+                            else
+                            {
+                                returnParam.Response.IsSuccess = true;
+                                returnParam.MSISDN = Param;
+                            }
+                        }
+                        else
+                        {
+                            returnParam.Response.IsSuccess = false;
+                            returnParam.MSISDN = Param;
+                        }
+                        break;
+                }
+            }
+            return returnParam;
+        }
+
+        public SavedPlanResponse GetSavesdPlan(string MSISDN, out int responseCode)
+        {
+            SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
+            if (string.IsNullOrEmpty(MSISDN))
+            {
+                responseCode = -2;//phone number is empty
+                return SavedPlanResponseObj;
+            }
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
+                    var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
+                    if (bookednumbers != null)
+                    {
+                        var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId);
+
+                        if (saveplan != null)
+                        {
+                            var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
+                            SavedPlanResponseObj.Plan = new Plan
+                            {
+                                Ids = saveplan.SubscriptionTypeIDs,
+                                IsDiscounted = saveplan.IsDiscounted,
+
+                            };
+                            SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
+                            if (bookednumbers.PromotionID != null)
+                            {
+                                SavedPlanResponseObj.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumbers.PromoCode.PromoDiscount.PricingEquationID));
+                            }
+                            else
+                            {
+                                var bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);
+                                if (bookednumberwithpromo != null && bookednumbers.ReservationTime > usercard.CreationDate)
+                                {
+                                    SavedPlanResponseObj.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumberwithpromo.PromoCode.PromoDiscount.PricingEquationID));
+                                    bookednumbers.PromotionID = bookednumberwithpromo.PromotionID;
+                                    db.SaveChanges();
+                                }
+                            }
+
+                        }
+                        var savebundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId.ToString());
+                        if (savebundle != null)
+                        {
+                            SavedPlanResponseObj.Bundle = new Bundle
+                            {
+                                Ids = savebundle.BundleID,
+                                IsDiscounted = savebundle.IsDiscounted
+                            };
+
+                        }
+
+                        var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber);
+                        if (usercard != null)
+                        {
+                            var paymentgateway = new PaymentGateWayAPIs();
+                            var paymentresponse = paymentgateway.GetCreditCardInfo(usercard.CreditID);
+                            if (paymentresponse != null)
+                                SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
+                            SavedPlanResponseObj.CreditID = usercard.CreditID;
+                        }
+                        if (numbertochange != null)
+                        {
+                            SavedPlanResponseObj.NumberToChange = numbertochange.BookedNumber;
+                        }
+                        if (saveplan != null && saveplan.ServicePaymentId != null)
+                        {
+                            SavedPlanResponseObj.PaymentTransactionId = saveplan.ServicePayment.PaymentTransactionId;
+                        }
+                        responseCode = 0;
+                        return SavedPlanResponseObj;
+                    }
+                    else
+                    {
+                        responseCode = -2;
+                        return SavedPlanResponseObj;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("ExternalApis-GetSavesdPlan", "MSISDN=" + MSISDN + ",ex=" + ex);
+                    responseCode = -3;
+                    return SavedPlanResponseObj;
+                }
+            }
+        }
+
+        public List<BookedNumber> GetUserBookedNumbers(string Email, out int result)
+        {
+            List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            result = 0;
+            using (WSCEntities context = new WSCEntities())
+            {
+                var UserReg = context.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                if (UserReg == null)
+                {
+                    return new List<BookedNumber>();
+                }
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
+
+            }
+            List<BookedNumber> response = new List<BookedNumber>();
+            foreach (var number in numbers)
+            {
+
+                LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
+                string reservationDate = string.Empty;
+                reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : "";
+                BookedNumber bookedNumber = new BookedNumber()
+                {
+                    MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
+                    BookingCode = number.NumberBookingCode,
+                    ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToString())) : "",
+                    ReservationDate = reservationDate,
+                    StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                    StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                };
+                response.Add(bookedNumber);
+            }
+            result = 0;
+            return response;
+        }
+
+        public List<int> GetSubscriptionId(string Id)
+        {
+            List<PlanServices.Service> AvailableService = null;
+            List<int> SubscriptionTypeIDs = new List<int>();
+            var ListIDs = Id.ToIntegerList();
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                client.GetAvailableServices(Plan_Type.ToIntegerList(), out AvailableService);
+
+            }
+
+            foreach (int planTypeID in ListIDs)
+            {
+                foreach (var item in AvailableService)
+                {
+                    if (item.Id == planTypeID)
+                    {
+                        SubscriptionTypeIDs.Add(item.Id);
+                    }
+
+                }
+            }
+
+            return SubscriptionTypeIDs;
+        }
+
+        public static string GeneratePin()
+        {
+            Random generator = new Random();
+            String r = generator.Next(0, 1000000).ToString("D6");
+            return r;
+        }
+
+        public GetSavedRequestMNPResponse GetSavedRequestMNP(string Email, out int responseCode)
+        {
+            GetSavedRequestMNPResponse GetcommitReservationForMNPResponseobj = new GetSavedRequestMNPResponse();
+            GetcommitReservationForMNPResponseobj.Opreator = OperatorType.du;
+            GetcommitReservationForMNPResponseobj.Status = MNPStatus.Pending;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
+                if (UserReg != null)
+                {
+                    Booked_Numbers MNPBookingNumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == UserReg.ID && x.BookingExpiryDate > DateTime.Now && x.ReservationStatus == (int)ReservationType.MNPInitial);
+                    if (MNPBookingNumber != null)
+                    {
+                        MNPStaging MNPNumber = db.MNPStaging.OrderByDescending(p => p.Id).FirstOrDefault(x => x.RegId == UserReg.ID && x.BookedNumberId == MNPBookingNumber.MNPReferenceId);
+                        if (MNPNumber != null)
+                        {
+                            Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.ID == MNPNumber.BookedNumberId);
+                            if (MNPBookingNumber != null && MNPNumber != null)
+                            {
+                                GetcommitReservationForMNPResponseobj.CreationDate = MNPBookingNumber.ReservationTime.ToString();
+                                GetcommitReservationForMNPResponseobj.externalNumber = MNPBookingNumber.BookedNumber;
+                                GetcommitReservationForMNPResponseobj.CustomerID = UserReg.CustomerID;
+                                GetcommitReservationForMNPResponseobj.BookedNumber = number.BookedNumber;
+                                GetcommitReservationForMNPResponseobj.Opreator = (OperatorType)(int)MNPNumber.Opreator;
+                                GetcommitReservationForMNPResponseobj.Status = (MNPStatus)(int)MNPNumber.Status;
+                                UserSignature UserSignatureobj = db.UserSignature.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserReg.ID && x.OperationType == (int)OperationType.MNPChangeNumber && x.CreationDate.Value.Day >= MNPNumber.CreationDate.Value.Day);
+                                if (UserSignatureobj != null)
+                                {
+                                    GetcommitReservationForMNPResponseobj.SignatureId = UserSignatureobj.SignatureId;
+                                }
+                                responseCode = 0;
+                                return GetcommitReservationForMNPResponseobj;
+                            }
+                            else
+                            {
+                                responseCode = -2;
+                                return GetcommitReservationForMNPResponseobj;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = -55;
+                            return GetcommitReservationForMNPResponseobj;
+                        }
+                    }
+                    else
+                    {
+                        responseCode = -4;
+                        return GetcommitReservationForMNPResponseobj;
+                    }
+                }
+                else
+                {
+                    responseCode = -3;
+                    return GetcommitReservationForMNPResponseobj;
+                }
+            }
+        }
+
+        public CustomerDetailsResponse GetCustomerDetails(string Email, out int responseCode)
+        {
+            CustomerDetailsResponse CustomerDetailsResponseobj = new CustomerDetailsResponse();
+            var paymentgateway = new PaymentGateWayAPIs();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
+                if (UserReg != null)
+                {
+                    Core.CRMIntegration.ReadCustomerResponse customerData;
+                    CustomerDetailsResponseobj.FlowStatus = CommonUtilites.GetFlowStatus(UserReg.ID, out customerData);
+                    if (UserReg.IDType == null)
+                    {
+                        CustomerDetailsResponseobj.IDType = 0;
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.IDType = UserReg.IDType;
+                    }
+                    if (UserReg.CustomerID == null)
+                    {
+                        CustomerDetailsResponseobj.CustomerID = "0";
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.CustomerID = UserReg.CustomerID;
+                    }
+                    var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
+                    if (usercredit != null)
+                    {
+                        var cardInfo = paymentgateway.GetCreditCardInfo(usercredit.CreditID);
+                        CustomerDetailsResponseobj.ExpiryDate = cardInfo.ExpiryDate;
+                        CustomerDetailsResponseobj.CardNo = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4));
+                        CustomerDetailsResponseobj.CardId = usercredit.CreditID;
+                    }
+                    responseCode = 0;
+                    CustomerDetailsResponseobj.RegistrationDate = UserReg.DateTime;
+                    CustomerDetailsResponseobj.DeviceId = UserReg.DeviceId;
+                    return CustomerDetailsResponseobj;
+                }
+                else
+                {
+                    responseCode = -3;
+                    return CustomerDetailsResponseobj;
+                }
+            }
+        }
+
+        public CheckOperation checkRequestedOperation(string email, out int responseCode)
+        {
+            CheckOperation opreation = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
+                if (user != null)
+                {
+                    DataAccess.DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == user.ID);
+                    LostSIMsLogs lostsim = db.LostSIMsLogs.FirstOrDefault(x => x.Booked_Numbers.RegId == user.ID);
+                    LP.WSC.Core.DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new LP.WSC.Core.DeliveryCommunicator.TrackInformationResponse();
+                    using (LP.WSC.Core.DeliveryCommunicator.DeliveryCommunicatorClient Client = new LP.WSC.Core.DeliveryCommunicator.DeliveryCommunicatorClient())
+                    {
+                        if (delivery != null && delivery.CareemBookingID != null)
+                            TrackInformationResponseobj = Client.GetTrackInformation(delivery.CareemBookingID, user.ID);
+                    }
+                    int Opreation = 5;
+                    if (delivery != null)
+                    {
+                        if (lostsim != null)
+                        {
+                            Opreation = DateTime.Compare(lostsim.CreationDate, delivery.RequestDateTime) == 1 ? (int)OperationType.LostSIM : delivery.OperationType ?? 5;
+                        }
+                        else
+                        {
+                            Opreation = delivery.OperationType ?? 5;
+                        }
+                    }
+                    if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() != "trip_ended" || TrackInformationResponseobj.status.ToLower() != "canceled" || TrackInformationResponseobj.status.ToLower() != "rejected_due_to_capacity" || TrackInformationResponseobj.status.ToLower() != "rejected_due_to_black_out" || TrackInformationResponseobj.status.ToLower() != "rejected_due_to_no_drivers"))
+                    {
+                        opreation = new CheckOperation();
+                        opreation.Opreation = Opreation;
+                        opreation.OpreationDescription = Enum.GetName(typeof(OperationType), Opreation);
+                        responseCode = 0;
+                        return opreation;
+                    }
+                    int result = 0;
+                    SubscribtionData subscribtionDetails = null;
+                    foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1).ToList())
+                    {
+                        result = NobillCustomerDetails.GetSubscribtionData(item.BookedNumber, out subscribtionDetails);
+                        if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked))
+                        {
+                            opreation = new CheckOperation();
+                            opreation.Opreation = (int)OperationType.LostSIM;
+                            opreation.OpreationDescription = OperationType.LostSIM.ToString();
+                            responseCode = 0;
+                            return opreation;
+                        }
+                    }
+                    opreation = new CheckOperation();
+                    opreation.Opreation = (int)OperationType.ActivationSIM;
+                    opreation.OpreationDescription = OperationType.ActivationSIM.ToString();
+                    responseCode = 0;
+                    return opreation;
+                }
+                else
+                {
+                    responseCode = -1;
+                    return new CheckOperation();
+                }
+            }
+        }
+
+        public RandomNumberResponse GetRandomNumber(string email, out int responseCode)
+        {
+            RandomNumberResponse RandomNumbersResponseobj = new RandomNumberResponse();
+            string MSISDN = string.Empty;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var registrationTbl = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (registrationTbl != null)
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    if (bookednumber == null)
+                    {
+                        var numberCollection = NumberBookingAPIs.GetRandomNumbers(DefaultSearchPattern, 1);
+                        if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                        {
+                            if (numberCollection.Numbers[0].Value != null)
+                            {
+                                MSISDN = numberCollection.Numbers[0].Value;
+                                if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1);
+                                if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+                                responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, MSISDN); // NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, MSISDN, MSISDN);
+                                #region ReserveRandomNumber
+                                if (responseCode == 0)
+                                {
+                                    DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                                    string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                                    Booked_Numbers RandomNumbers = new Booked_Numbers();
+                                    RandomNumbers.RegId = registrationTbl.ID;
+                                    RandomNumbers.BookedNumber = MSISDN;
+                                    RandomNumbers.ReservationTime = DateTime.Now;
+                                    RandomNumbers.ReservationStatus = (int)ReservationType.initial;
+                                    RandomNumbers.BookingStatus = 0;
+                                    RandomNumbers.NumberBookingCode = bookingCode;
+                                    RandomNumbers.BookingExpiryDate = InitialexpiryDate;
+                                    RandomNumbers.Email = email;
+                                    RandomNumbers.UserIP = "10.10.10.10";
+                                    RandomNumbers.VanityLevelId = 1;
+                                    RandomNumbers.Language = "en";
+                                    db.Booked_Numbers.Add(RandomNumbers);
+                                    db.SaveChanges();
+                                    responseCode = 0;
+                                    RandomNumbersResponseobj.RandomNumber = MSISDN;
+                                    return RandomNumbersResponseobj;
+                                }
+                                else
+                                {
+                                    responseCode = -1;
+                                    return RandomNumbersResponseobj;
+                                }
+                            }
+                            else
+                            {
+                                responseCode = -1;
+                                return RandomNumbersResponseobj;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = -1;
+                            return RandomNumbersResponseobj;
+                        }
+                    }
+                    else
+                    {
+                        if (bookednumber.BookingStatus != 1)
+                        {
+                            responseCode = 0;
+                            RandomNumbersResponseobj.RandomNumber = bookednumber.BookedNumber;
+                            return RandomNumbersResponseobj;
+                        }
+                        else
+                        {
+                            responseCode = -2;
+                            return RandomNumbersResponseobj;
+                        }
+                    }
+                }
+                else
+                {
+                    responseCode = -1;
+                    return RandomNumbersResponseobj;
+                }
+                #endregion
+            }
+        }
+
+        public string Register(string email, string password, string lang, out int responseCode)
+        {
+            string CustomerId = string.Empty;
+            bool verifiEmail = VerifiEmailAddress(email);
+            if (!verifiEmail)
+            {
+                responseCode = -3;
+                return CustomerId;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
+                if (userreg == null)
+                {
+                    using (Register_Service.SCRegisterClient Client = new Register_Service.SCRegisterClient())
+                    {
+                        var result = Client.Register(email, string.Empty, string.Empty, "DST", string.Empty, false);
+
+                        if (result.Response.IsSuccess == true)
+                        {
+                            var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                            CustomerId = newreg.CustomerID;
+                            responseCode = 0;
+                            return CustomerId;
+                        }
+                        else
+                        {
+                            responseCode = -1;
+                            return CustomerId;
+                        }
+                    }
+                }
+                else if (!userreg.IsActive)
+                {
+                    responseCode = -4;
+                    return CustomerId;
+                }
+                else
+                {
+                    responseCode = -2;
+                    return CustomerId;
+                }
+            }
+        }
+
+        public bool Terminatenumber(string MSISDN, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (number != null)
+                {
+                    number.ReservationStatus = (int)ReservationType.Termination;
+                    number.TerminationTime = DateTime.Now;
+                    db.SaveChanges();
+                    responseCode = 0;
+                    return true;
+                }
+                else
+                {
+                    responseCode = -1;
+                    return true;
+                }
+            }
+        }
+
+        public bool Redeemnumber(string MSISDN, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
+                if (number != null)
+                {
+                    bool InitialToChangeNumber = number.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? true : false;
+                    if (InitialToChangeNumber)
+                    {
+                        Booked_Numbers OldNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == number.RegId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        var obj = new ChangeNumberLog
+                        {
+                            RegId = (int)number.RegId,
+                            DataTime = DateTime.Now.ToString(),
+                            NewNumber = MSISDN,
+                        };
+                        if (OldNumber != null)
+                        {
+                            obj.OldNumber = OldNumber.BookedNumber;
+                            OldNumber.ReservationStatus = (int)ReservationType.Termination;
+                            OldNumber.TerminationTime = DateTime.Now;
+                        }
+
+                        number.PromotionID = OldNumber.PromotionID;
+
+                        db.ChangeNumberLog.Add(obj);
+                        db.SaveChanges();
+
+                    }
+                    number.BookingStatus = 1;
+                    number.ReservationStatus = 3;
+                    number.RedemptionTime = DateTime.Now;
+                    db.SaveChanges();
+                    responseCode = 0;
+                    if (InitialToChangeNumber)
+                    {
+                        UserDevices userdevices = db.UserDevices.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegID == number.RegId);
+                        if (userdevices != null && userdevices.ID != null)
+                        {
+                            if (!CommonUtilites.UpdateNotification(Convert.ToInt32(userdevices.RegID), userdevices.ID, "ChangeNumber"))
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalApis-Redeemnumber-UpdateNotification", "MSISDN=" + MSISDN);
+                            }
+                        }
+                    }
+                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.ID == number.MNPReferenceId && number.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (MNPNumber != null)
+                    {
+                        HttpClientContext.Add("ResponseCode", "1000");//MNP-Change Occurred
+                        MNPNumber.ReservationStatus = (int)ReservationType.Termination;
+                        MNPNumber.TerminationTime = DateTime.Now;
+                        MNPNumber.PromotionID = number.PromotionID;
+                        db.SaveChanges();
+                    }
+                    return true;
+                }
+                else
+                {
+                    responseCode = -1;
+                    return true;
+                }
+            }
+        }
+
+        private List<AvailableNumbers> convertToList(string[] numberList)
+        {
+
+            List<AvailableNumbers> AvailableNumbersList = new List<AvailableNumbers>();
+            VanityLevels MainVanityLevel = GetAllVanityLevel().FirstOrDefault();
+
+            string[] numberArray = Array.FindAll<string>(numberList, delegate (string nameValuePair)
+            {
+                string[] numberArr = nameValuePair.Split(",".ToCharArray(), StringSplitOptions.RemoveEmptyEntries);
+                if (numberArr.Length == 2 && !string.IsNullOrEmpty(numberArr[0]))
+                {
+                    AvailableNumbers AvailableNumber = new AvailableNumbers();
+                    string num = "0" + numberArr[0].Substring(3);
+                    AvailableNumber.phoneNumber = num;
+                    AvailableNumber.price = MainVanityLevel.Price.ToString();
+                    AvailableNumber.DeliveryFees = "0";
+                    AvailableNumbersList.Add(AvailableNumber);
+                    return true;
+                }
+                return false;
+            });
+
+            return AvailableNumbersList;
+        }
+
+        public string GetEmailByMsisdin(string MSISDN, out int responseCode)
+        {
+            string email = "";
+            using (WSCEntities db = new WSCEntities())
+            {
+                var usernumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                if (usernumber != null)
+                {
+                    email = usernumber.Registration.Email;
+                }
+                responseCode = 0;
+                return email;
+            }
+        }
+        private List<VanityLevels> GetAllVanityLevel()
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var vanitLevel = db.VanityLevels.Where(v => v.IsActive == true).ToList();
+                return vanitLevel;
+            }
+        }
+
+        public DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+
+        public FlowStatusesResponse FlowStatuses(string Email)
+        {
+            FlowStatusesResponse response = new FlowStatusesResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive);
+                if (user != null)
+                {
+                    Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial));
+                    if (number != null)
+                    {
+                        response.NumberReserved = flages.True;
+                        response.MSISDN = number.BookedNumber;
+                    }
+                    if (db.UserSelectedPlan.Any(p => p.RegId == user.ID) || db.UserSelectedBundle.Any(p => p.RegId == user.ID.ToString()))
+                    {
+                        response.PlanSelected = flages.True;
+                    }
+                    if (user.IsEmailVerified)
+                    {
+                        response.EmailVerified = flages.True;
+                    }
+                    if (!string.IsNullOrEmpty(user.Password))
+                    {
+                        response.PasswordSet = flages.True;
+                    }
+                    if (db.UserCreditCard.Any(p => p.RegID == user.ID && p.IsActive && p.PaymentType == 1))
+                    {
+                        response.CreditCardRegistered = flages.True;
+                    }
+                    LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
+                    Registration reg = db.Registration.FirstOrDefault(p => p.ID == user.ID);
+                    if (CallCAS.IsIdVerification(reg.CustomerID).Isverified)
+                    {
+                        response.CustomerValidated = flages.True;
+                        //no active sim 
+                        if (number != null)
+                        {
+                            if (number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1)
+                            {
+                                response.SIMActivated = flages.True;
+                            }
+                        }
+                        else
+                        {
+                            response.SIMActivated = flages.False;
+                        }
+                    }
+                    response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                {
+                    response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                }
+            }
+            return response;
+        }
+
+
+        public bool VerifiEmailAddress(string email)
+        {
+
+            bool issuccess = false;
+            var requestUrl = string.Format("{0}?e={1}&k={2}", APIURl, email, APIKey);
+
+            var myRequest = (HttpWebRequest)WebRequest.Create(requestUrl);
+
+            WebResponse webResponse = null;
+            APIResultResponse = new APIResponse();
+            try
+            {
+                webResponse = myRequest.GetResponse();
+                using (var reader = new StreamReader(webResponse.GetResponseStream()))
+                {
+                    dynamic result = new System.Web.Script.Serialization.JavaScriptSerializer().Deserialize<dynamic>(reader.ReadToEnd());
+                    APIResultResponse.result = result["result"];
+                }
+
+                if (AcceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                {
+                    issuccess = true;
+                }
+                else
+                {
+                    issuccess = false;
+                }
+            }
+            catch (Exception exception)
+            {
+                LP.WSC.Core.Logs.Logs.Error(exception, null);
+            }
+            finally
+            {
+                if (webResponse != null)
+                {
+                    webResponse.Dispose();
+                }
+            }
+            return issuccess;
+
+        }
+
+        public NotifiDLGeneratorResponse NotificationDeepLinkingGenerator(NotifiDLGeneratorRequest request, out int responseCode)
+        {
+            responseCode = 0;
+            NotifiDLGeneratorResponse response = new NotifiDLGeneratorResponse();
+            response.DeepLinking = new List<NotifiDLGeneratorResult>();
+            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            List<@params> param = new List<@params>();
+            string EmailPath = string.Empty;
+            string Url = string.Empty;
+            if (request != null && request.Request != null)
+            {
+                foreach (NotifiDLGenerator i in request.Request)
+                {
+                    foreach (DeepLinkingParam item in i.Params)
+                    {
+                        param.Add(new @params { key = item.Name, value = item.Value });
+                    }
+                    Url = deepLinkingGeneration.GetDeepLinking(string.Empty, string.Empty, param);
+                    response.DeepLinking.Add(new NotifiDLGeneratorResult { DeepLinkingName = i.DeepLinkingName, DeepLinkingURL = Url });
+                    param = new List<@params>();
+                }
+            }
+            else
+            {
+                responseCode = 1;
+            }
+            return response;
+        }
+
+        public bool UpdateSavedMNP(string email, int status)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration reg = db.Registration.FirstOrDefault(p => p.Email == email);
+                if (reg != null)
+                {
+                    MNPStaging MNP = db.MNPStaging.OrderByDescending(p => p.Id).FirstOrDefault(p => p.RegId == reg.ID);
+                    if (MNP != null)
+                    {
+                        Booked_Numbers ExternalNumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.MNPReferenceId == MNP.BookedNumberId);
+                        Booked_Numbers Number = db.Booked_Numbers.FirstOrDefault(p => p.ID == MNP.BookedNumberId);
+                        if (ExternalNumber != null && (status == (int)MNPStatus.FailedToSubmit || status == (int)MNPStatus.Rejected))
+                        {
+                            ExternalNumber.ReservationStatus = (int)ReservationType.MNPRejected;
+                            ExternalNumber.CancelReservationTime = DateTime.Now;
+                        }
+                        if (status == (int)MNPStatus.Submitted)
+                        {
+                            HttpClientContext.Add("ResponseCode", "1000");
+                        }
+                        MNP.Status = (byte)status;
+                        HttpClientContext.Add("uniqueDeviceId", email);
+
+                        if (status == (int)MNPStatus.Rejected)
+                        {
+                            AddHomeScreenNotification((int)eHomeNotification.MNPRejected, reg.Email, DateTime.Now, null);
+                        }
+                        else if (status == (int)MNPStatus.Approved)
+                        {
+                            AddHomeScreenNotification((int)eHomeNotification.MNPApproved, reg.Email, DateTime.Now, null);
+                        }
+                        db.SaveChanges();
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }
+
+        public List<CreditCardIDAndMSISDN> GetActiveCreditCardIDsByMSISDNs(List<string> MSISDNs)
+        {
+            List<CreditCardIDAndMSISDN> list = new List<CreditCardIDAndMSISDN>();
+            List<string> MSISDNsList = new List<string>();
+            MSISDNs.ForEach(p =>
+            {
+                if (!string.IsNullOrEmpty(p))
+                {
+                    if (p.StartsWith("0")) p = p.Remove(0, 1);
+                    if (!p.StartsWith(COUNTRY_CODE)) p = COUNTRY_CODE + p;
+                    MSISDNsList.Add(p);
+                }
+            });
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Booked_Numbers> results = db.Booked_Numbers.OrderByDescending(p => p.ID).Where(p => MSISDNsList.Contains(p.BookedNumber) && p.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" && p.BookingStatus == 1 && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.Termination)).Distinct().ToList();
+                List<int?> RegIDs = new List<int?>();
+
+                results.ForEach(p =>
+                {
+                    RegIDs.Add(p.RegId);
+                });
+
+                if (results != null)
+                {
+                    List<UserCreditCard> CreditCards = db.UserCreditCard.Where(p => RegIDs.Contains(p.RegID) && p.IsActive).Distinct().ToList();
+                    if (CreditCards != null)
+                    {
+                        foreach (UserCreditCard item in CreditCards)
+                        {
+                            list.Add(new CreditCardIDAndMSISDN { CreditCardID = item.CreditID, MSISDN = results.FirstOrDefault(p => p.RegId == item.RegID).BookedNumber });
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+
+        public string DeepLinkingGeneratorById(int operationId, string email, out int responseCode)
+        {
+            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            List<@params> param = new List<@params>();
+            string Url = string.Empty;
+            bool flag = false;
+            param.Add(new @params { key = "email", value = email });
+            using (WSCEntities db = new WSCEntities())
+            {
+                var deeplinkparam = db.DeepLinkingParams.FirstOrDefault(x => x.ID == operationId);
+                if (deeplinkparam != null)
+                {
+                    if (!string.IsNullOrEmpty(deeplinkparam.URL))
+                    {
+                        Url = deeplinkparam.URL;
+                        flag = true;
+                    }
+                    else
+                    {
+                        for (int i = 0; i < 9; i++)
+                        {
+                            if (flag == false)
+                            {
+                                try
+                                {
+                                    Url = deepLinkingGeneration.GetDeepLinking(deeplinkparam.screenName, deeplinkparam.operationType, param);
+                                    flag = true;
+                                }
+                                catch
+                                {
+                                    flag = false;
+                                }
+                            }
+                            else
+                            {
+                                break;
+                            }
+                        }
+                    }
+                }
+
+            }
+            if (flag)
+            {
+                responseCode = 0;
+                return Url;
+            }
+            else
+            {
+                responseCode = -1;
+                return Url;
+            }
+        }
+
+        public List<CreditCardIDAndMSISDN> GetMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
+        {
+            List<CreditCardIDAndMSISDN> list = new List<CreditCardIDAndMSISDN>();
+            List<int?> RegIDs = new List<int?>();
+            using (WSCEntities db = new WSCEntities())
+            {
+                CreditCardIDs = CreditCardIDs.Where(p => p != 0).ToList();
+                List<UserCreditCard> crediCards = db.UserCreditCard.Where(p => CreditCardIDs.Contains(p.CreditID)).ToList();
+
+                crediCards.ForEach(p =>
+                {
+                    RegIDs.Add(p.RegID);
+                });
+
+                if (crediCards != null)
+                {
+                    List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(p => RegIDs.Contains(p.RegId)).Distinct().ToList();
+                    if (Numbers != null)
+                    {
+                        foreach (Booked_Numbers item in Numbers)
+                        {
+                            list.Add(new CreditCardIDAndMSISDN { CreditCardID = crediCards.FirstOrDefault(p => p.RegID == item.RegId).CreditID, MSISDN = item.BookedNumber });
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+
+        public bool SIMActivated(string MSISDN, string IMSI, string dealerCode, out int code)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var deliveryrequest = db.DeliveryRequest.OrderByDescending(x => x.RequestDateTime).FirstOrDefault(x => x.Booked_Numbers.BookedNumber == MSISDN && x.CourierID == (int)CourierType.Carry);
+
+                if (deliveryrequest != null)
+                {
+                    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                    {
+                        var trackinformation = Client.GetTrackInformation(deliveryrequest.CareemBookingID, deliveryrequest.RegID);
+
+                        if ((trackinformation != null && trackinformation.status != null && (trackinformation.status.ToLower() == "driver_here" || trackinformation.status.ToLower() == "trip_ended")))
+                        {
+                            var activateorder = Client.ActivateOrder(deliveryrequest.CareemBookingID, IMSI, "0", deliveryrequest.RegID);
+
+                            if (string.IsNullOrEmpty(activateorder.code))
+                            {
+                                code = 0;
+                                return true;
+                            }
+                            else
+                            {
+                                code = -1;
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            code = -1;
+                            return false;
+                        }
+                    }
+                }
+                else
+                {
+                    code = 0;
+                    return true;
+                }
+            }
+        }
+
+
+        public bool UpdatePromoCode(int promoCodeId)
+        {
+            if (promoCodeId != 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    PromoCode promoCode = db.PromoCode.FirstOrDefault(p => p.ID == promoCodeId);
+                    if (promoCode != null && promoCode.ExpiryDate > DateTime.Now)
+                    {
+                        if (db.Booked_Numbers.Where(p => p.PromotionID == promoCode.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).Count() <= promoCode.MaxNumberOfUses)
+                        {
+                            promoCode.Status = 1;
+                            db.SaveChanges();
+                            return true;
+                        }
+                        return true;
+                    }
+                    return false;
+                }
+            }
+            return true;
+        }
+
+        public bool CancelCommitedNumber(string MSISDN, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit));
+                if (number != null)
+                {
+                    int unReserveNumber = NumberBookingAPIs.UnReserveNumber(number.BookedNumber);
+                    if (unReserveNumber == 0)
+                    {
+                        try
+                        {
+                            var MNPnumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == number.ID);
+                            if (MNPnumber != null)
+                            {
+                                MNPnumber.ReservationStatus = (int)ReservationType.cancel;
+                            }
+                            number.ReservationStatus = (int)ReservationType.cancel;
+                            number.CancelReservationTime = DateTime.Now;
+                            responseCode = 0;
+                            UpdatePromoCode(number.PromotionID ?? 0);
+                            db.SaveChanges();
+                            return true;
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            responseCode = -2;
+                            return true;
+                        }
+                    }
+                    else
+                    {
+                        responseCode = -2;
+                        return true;
+                    }
+                }
+                else
+                {
+                    responseCode = -1;
+                    return true;
+                }
+            }
+        }
+
+
+
+        private Promotion GetPromotionEquation(int equationId)
+        {
+            PlanServices.PromotionEquation promotionequation = null;
+            Promotion promotion = new Promotion();
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                var resultCode = client.GetPromotionEquation(equationId, out promotionequation);
+                if (promotionequation != null)
+                {
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        switch (promotionequation.Type.ToLower())
+                        {
+                            case "percentage":
+                                promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
+                                break;
+                            case "fixedamount":
+                                promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
+                                break;
+                            default:
+                                promotion.Type = DataContact.ExternalApis.PromotionType.FreePlan.ToString();
+                                break;
+                        }
+                        promotion.Value = equationId;
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                }
+            }
+            return promotion;
+        }
+
+        public GetDeiveryInfoResponse GetDeiveryInfomation(string email, out int responseCode)
+        {
+            GetDeiveryInfoResponse getDeiveryInfoResponse = new GetDeiveryInfoResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
+                if (user == null)
+                {
+                    responseCode = -1;//email doesn't exist
+                    return getDeiveryInfoResponse;
+                }
+                List<DataAccess.DeliveryRequest> AllUserDelivery = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == user.ID).Take(NumberOfDeliveryRequest).ToList();
+                getDeiveryInfoResponse.GetDeiveryInfo = new List<GetDeiveryInfo>();
+                foreach (DataAccess.DeliveryRequest item in AllUserDelivery)
+                {
+                    GetDeiveryInfo DeliveryInfo = new GetDeiveryInfo();
+                    DeliveryInfo.NavigationInstruction = item.NavigationInstructions;
+                    DeliveryInfo.CourierId = item.CareemBookingID;
+                    DeliveryInfo.CustomerCancellationReason = item.CustomerCancelationReason;
+                    DeliveryInfo.CustomerCancellationTime = item.CustomerCancelationTime.HasValue ? item.CustomerCancelationTime.ToString() : string.Empty;
+                    DeliveryInfo.CustomerLatitude = item.Latitude;
+                    DeliveryInfo.CustomerLongitude = item.Longitude;
+                    DeliveryInfo.CustomerName = item.CustomerName;
+                    DeliveryInfo.CustomerMobileNumber = item.MobileNumber;
+                    DeliveryInfo.TripEndDate = item.TripEndedDateTime.HasValue ? item.TripEndedDateTime.ToString() : string.Empty;
+                    DeliveryInfo.DriverCancellationReason = item.DriverCancelationReason;
+                    DeliveryInfo.DriverCancellationTime = item.DriverCancelationTime.HasValue ? item.DriverCancelationTime.ToString() : string.Empty;
+                    DeliveryInfo.DriverName = item.DriverName;
+                    DeliveryInfo.DeriverAssignTime = item.DriverAssignDateTime.HasValue ? item.DriverAssignDateTime.ToString() : string.Empty;
+                    DeliveryInfo.DriverComingTime = item.DriverComingDateTime.HasValue ? item.DriverComingDateTime.ToString() : string.Empty;
+                    DeliveryInfo.DriverHereTime = item.DriverHereDateTime.HasValue ? item.DriverHereDateTime.ToString() : string.Empty;
+                    DeliveryInfo.DriverURL = item.DriverImageURL;
+                    DeliveryInfo.RequestDatetime = item.RequestDateTime.ToString();
+                    DeliveryInfo.PlateNumber = item.VehiclePlateNumber;
+                    DeliveryInfo.DriverArrivingETA = item.DriverArrivingETA.HasValue ? item.DriverArrivingETA.ToString() : string.Empty;
+                    DeliveryInfo.DeliveryRequestType = item.OperationType != null ? Enum.GetName(typeof(OperationType), item.OperationType.HasValue ? item.OperationType.Value : (int)OperationType.ActivationSIM) : string.Empty;
+                    DeliveryInfo.CourierPartner = item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
+                    DataAccess.DeliveryTrackingStatus DeliveryTrackingStatus = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
+                    if (DeliveryTrackingStatus != null)
+                    {
+                        DeliveryInfo.CurrentDeliveryStatus = DeliveryTrackingStatus.Status;
+                        DeliveryInfo.CurrentDriverETA = DeliveryTrackingStatus.ETA;
+                        DeliveryInfo.DriverLongitude = DeliveryTrackingStatus.Longitude;
+                        DeliveryInfo.DriverLatitude = DeliveryTrackingStatus.Latitude;
+                    }
+                    getDeiveryInfoResponse.GetDeiveryInfo.Add(DeliveryInfo);
+                }
+                responseCode = 0;
+                return getDeiveryInfoResponse;
+            }
+        }
+
+        public bool ExtendInitialNumberToChange(string email, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
+                if (user != null)
+                {
+                    int regId = user.ID;
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.InitialToChangeNumber);
+                    if (number != null)
+                    {
+                        number.BookingExpiryDate = DateTime.Now.AddDays(ExtendInitialNumberToChangeInDays);
+                        number.IsExtended = true;
+                        number.ExtendReservationTime = DateTime.Now;
+                        db.SaveChanges();
+                        responseCode = 0;
+                        return true;
+                    }
+                    responseCode = -2;// No Reserve Number To Change
+                }
+                else
+                {
+                    responseCode = -1;//InvalidEmail
+                }
+            }
+            return false;
+        }
+
+        public bool TerminationAccount(string email, out int responseCode)
+        {
+            LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
+            Core.CASService.BusinessBaseResponse NumberChangeResult = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+
+                if (registration != null)
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    if (bookednumber != null)
+                    {
+                        NumberChangeResult = CAS_ServicesIntegrationobj.TerminateCustomer(bookednumber.BookedNumber);
+                        if (NumberChangeResult.Code == "0")
+                        {
+                            UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive && x.PaymentType == 1);
+                            registration.IsActive = false;
+                            registration.TerminationDate = DateTime.Now;
+                            usercreditcard.IsActive = false;
+                            CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                            db.SaveChanges();
+                            responseCode = 0;
+                            return true;
+                        }
+                        else
+                        {
+                            responseCode = -1;
+                            return false;
+                        }
+                    }
+                    else
+                    {
+
+                        responseCode = -2;
+                        return false;
+                    }
+
+                }
+                else
+                {
+                    responseCode = -1;
+                    return false;
+
+                }
+            }
+
+        }
+
+
+        public GetOngoingDeliveryResponse GetOngoingDeliveryData()
+        {
+            GetOngoingDeliveryResponse response = new GetOngoingDeliveryResponse();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<DataAccess.DeliveryRequest> DeliveryRequest = db.DeliveryRequest.Where(p => p.RequestStatus == 3 && p.ClosedDateTime == null).ToList();
+                foreach (DataAccess.DeliveryRequest item in DeliveryRequest.Where(p => p.RequestDateTime.AddHours(goingDeliveryDataInHours) > DateTime.Now))
+                {
+                    List<DataAccess.DeliveryTrackingStatus> statuses = item.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).Where(p => p.RegId == item.RegID && p.CourierBookingID == item.CareemBookingID).ToList();
+                    DataAccess.DeliveryTrackingStatus LaststatusUpdated = statuses.FirstOrDefault();
+                    if (LaststatusUpdated != null)
+                    {
+                        if (!(LaststatusUpdated.Status == DeliverBookingStatus.CANCELED.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.TRIP_ENDED.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_CAPACITY.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower()))
+                        {
+                            OperationType peration = item.OperationType.HasValue ? (OperationType)item.OperationType.Value : OperationType.ActivationSIM;
+                            string bookedNumber = string.Empty;
+                            Booked_Numbers number = item.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == item.RegID && p.ReservationStatus == 3);
+                            if (number != null)
+                            {
+                                bookedNumber = number.BookedNumber;
+                            }
+                            OngoingDriverDetails driverDetails = new OngoingDriverDetails() { CurrentLocation = new Location() { Latitude = LaststatusUpdated.Latitude, Longtiude = LaststatusUpdated.Longitude }, ETA = Convert.ToInt32(LaststatusUpdated.ETA), Name = item.DriverName, PhoneNumber = item.DriverPhoneNumber, VehicleColor = item.VehicleColor, VehicleMake = item.VehicleMake, VehicleModel = item.VehicleModel, VehiclePlateNumber = item.VehiclePlateNumber };
+                            OngoingCustomerDetails CustomerDetails = new OngoingCustomerDetails() { RequestLocation = new Location() { Latitude = item.Latitude, Longtiude = item.Longitude }, CustomerID = item.CustomerID, Name = item.CustomerName, NavigationInstructions = item.NavigationInstructions, PhoneNumber = item.MobileNumber, Email = item.Registration.Email };
+                            response.OngoingDeliverys.Add(new OngoingDelivery() { CourierOrderID = item.CareemBookingID, BookedNumber = bookedNumber, Operation = peration.ToString(), MinutesSinceRequested = Convert.ToInt32(DateTime.Now.Subtract(item.RequestDateTime).TotalMinutes), DriverInfo = driverDetails, CustomerInfo = CustomerDetails });
+                        }
+                    }
+                }
+                return response;
+            }
+        }
+
+
+
+        public string RegisterWithContact(string email, string password, string lang, string contactNumber, out int responseCode)
+        {
+            string CustomerId = string.Empty;
+            bool verifiEmail = VerifiEmailAddress(email);
+            if (!verifiEmail)
+            {
+                responseCode = -3;
+                return CustomerId;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
+                if (userreg == null)
+                {
+                    using (Register_Service.SCRegisterClient Client = new Register_Service.SCRegisterClient())
+                    {
+                        var result = Client.Register(email, string.Empty, string.Empty, "DST", string.Empty, false);
+
+                        if (result.Response.IsSuccess == true)
+                        {
+                            var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                            CustomerId = newreg.CustomerID;
+                            CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = CustomerId, mobilephone = contactNumber });
+                            responseCode = 0;
+                            return CustomerId;
+                        }
+                        else
+                        {
+                            responseCode = -1;
+                            return CustomerId;
+                        }
+                    }
+                }
+                else if (!userreg.IsActive)
+                {
+                    responseCode = -4;
+                    return CustomerId;
+                }
+                else
+                {
+                    responseCode = -2;
+                    return CustomerId;
+                }
+
+            }
+        }
+
+        public int CancelScheduledActions(string email, eScheduledAction ScheduledAction)
+        {
+            int result = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email && p.IsActive);
+                if (user != null)
+                {
+                    if (user.ScheduledActionDate != null)
+                    {
+                        if (user.ScheduledActionDate < DateTime.Now)
+                        {
+                            result = 0;
+                        }
+                        ScheduleHistory schedulehistory = new ScheduleHistory()
+                        {
+                            Action = eScheduledActionHistory.CancelHibernation.ToString(),
+                            DateTime = DateTime.Now,
+                            RegId = user.ID
+                        };
+                        db.ScheduleHistory.Add(schedulehistory);
+                        user.IsPlanPaused = false;
+                        user.ScheduledActionDate = null;
+                        db.SaveChanges();
+                        result = 0;
+                    }
+                }
+                else
+                {
+                    result = -2;//email not exist
+                }
+
+            }
+            return result;
+        }
+
+        public bool UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                CustomerIdUpdate CustomerId = db.CustomerIdUpdate.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.DocumentReferencesID == updateIDRequest.refernceCode);
+                if (CustomerId != null)
+                {
+                    RegistrationHomeScreenNotification Notification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == CustomerId.RegID && (p.HSNID == (int)eHomeNotification.IdApproved || p.HSNID == (int)eHomeNotification.IdUnderReview || p.HSNID == (int)eHomeNotification.IdRejected || p.HSNID == (int)eHomeNotification.IdExpired || p.HSNID == (int)eHomeNotification.IDAboutToExpire));
+                    CustomerId.ReviewActionDate = updateIDRequest.ActionDate;
+                    CustomerId.ReviewAction = (int)updateIDRequest.Action;
+                    CustomerId.ShowActionStripeUntil = DateTime.Now.AddDays(1);
+                    CustomerId.ReviewEndDate = DateTime.Now;
+
+                    HomeScreenNotification homeScreenNotification = new HomeScreenNotification();
+                    if (updateIDRequest.Action == eReviewType.Approved)
+                    {
+                        homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdApproved);
+                        Notification.HomeScreenNotification = homeScreenNotification;
+                        HttpClientContext.Add("ResponseCode", "9");
+                    }
+                    else if (updateIDRequest.Action == eReviewType.Rejected)
+                    {
+                        homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdRejected);
+                        Notification.HomeScreenNotification = homeScreenNotification;
+                        HttpClientContext.Add("ResponseCode", "10");
+                    }
+                    else if (updateIDRequest.Action == eReviewType.Expired)
+                    {
+                        homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdExpired);
+                        Notification.HomeScreenNotification = homeScreenNotification;
+                    }
+                    string email = string.Empty;
+                    Registration user = db.Registration.FirstOrDefault(p => p.ID == CustomerId.RegID);
+                    if (user != null)
+                    {
+                        HttpClientContext.Add("uniqueDeviceId", user.Email);
+                    }
+                    Notification.ValidUntil = DateTime.Now.AddHours(homeScreenNotification.ValidUntilInHours.Value);
+                    Notification.ActiveOn = DateTime.Now;
+                    Notification.StatusId = (int)eHomeNotificationStatusId.Visible;
+
+                    db.SaveChanges();
+                    RegistrationHomeScreenNotification UnderReviewNotification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == CustomerId.RegID && p.HSNID == (int)eHomeNotification.IdUnderReview && p.ValidUntil > DateTime.Now);
+                    if (UnderReviewNotification != null)
+                    {
+                        UnderReviewNotification.ActiveOn = DateTime.Now.AddDays(-1);
+                        UnderReviewNotification.ValidUntil = DateTime.Now;
+                        db.SaveChanges();
+                    }
+                    responseCode = 0;
+                    return true;
+                }
+                responseCode = 1;//document doesn't exist
+                return false;
+            }
+        }
+
+        /// <summary>
+        /// Add Notification in the home screen 
+        /// </summary>
+        /// <param name="notificationId">Notification Id</param>
+        /// <param name="email">User email</param>
+        /// <returns></returns>
+        public bool AddHomeScreenNotification(int notificationId, string email, DateTime startDate, DateTime? endDate)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email && p.IsActive);
+                if (user != null && db.HomeScreenNotification.Any(p => p.ID == notificationId))
+                {
+                    HomeScreenNotification notification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == notificationId);
+                    CommonUtilites.HomeNotificationStatusId(user.ID, notification.DependNotificationIDs);
+                    RegistrationHomeScreenNotification obj = new RegistrationHomeScreenNotification
+                    {
+                        ActiveOn = startDate,
+                        IsDissmissed = false,
+                        RegID = user.ID,
+                        ValidUntil = endDate ?? startDate.AddHours(notification.ValidUntilInHours.Value),
+                        HSNID = notificationId,
+                    };
+
+                    db.RegistrationHomeScreenNotification.Add(obj);
+                    db.SaveChanges();
+                }
+                return false;
+            }
+        }
+
+        private SizeType GetSizeType(double byteCount)
+        {
+            SizeType data = new SizeType() { Type = "GB", Size = 0 };
+            data.Size = byteCount;
+            data.Type = "bytes";
+            return data;
+        }
+        public List<UsageHistory> GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
+        {
+            List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
+            History GetDWHData = new History();
+            GetDWHData.Data = new List<GetDataUsage_Result>();
+            GetDWHData.InitCalls = new List<GetInternationalCalls_Result>();
+            GetDWHData.InitSMSs = new List<GetInternationalSMS_Result>();
+            GetDWHData.LocalCalls = new List<GetLocalCalls_Result>();
+            GetDWHData.LocalSMSs = new List<GetNationalSMS_Result>();
+            GetDWHData.RoamData = new List<GetRoamingDataUsage_Result>();
+            GetDWHData.RoamInCalls = new List<GetRoamInCalls_Result>();
+            GetDWHData.RoamOutCalls = new List<GetRoamOutCalls_Result>();
+            GetDWHData.RoamSMSs = new List<GetRoamingSMS_Result>();
+
+            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task3 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task4 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task5 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task6 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task7 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task8 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+            var task9 = System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { GetDWHData.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", msisdn), new SqlParameter("fromDate", fromDate), new SqlParameter("toDate", toDate)).ToList(); } });
+
+            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2, task3, task4, task5, task6, task7, task8, task9 });
+
+
+            List<UsageHistory> s1 = new List<UsageHistory>();
+            List<LP.WSC.DataAccess.PlanType> planType = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                planType = db.PlanType.ToList();
+            }
+
+            s1.Add(new UsageHistory()
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+
+                Unit = "milliseconds",
+                Value = GetDWHData.LocalCalls.Sum(p => p.duration).Value
+            });
+            s1.Add(new UsageHistory()
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+                Unit = "milliseconds",
+                Value = GetDWHData.InitCalls.Sum(p => p.duration).Value
+            });
+
+            s1.Add(new UsageHistory()
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+                Unit = "milliseconds",
+                Value = GetDWHData.RoamOutCalls.Sum(p => p.duration).Value
+            });
+
+            s1.Add(new UsageHistory
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+                Unit = "milliseconds",
+                Value = GetDWHData.RoamInCalls.Sum(p => p.duration).Value
+            });
+            s1.Add(new UsageHistory
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+                Unit = "sms",
+                Value = GetDWHData.LocalSMSs.Count
+            });
+            s1.Add(new UsageHistory
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+                Unit = "sms",
+                Value = GetDWHData.InitSMSs.Count
+            });
+            s1.Add(new UsageHistory
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+                Unit = "sms",
+                Value = GetDWHData.RoamSMSs.Count
+            });
+
+            SizeType data = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
+            s1.Add(new UsageHistory
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                Unit = data.Type,
+                Value = data.Size
+            });
+            SizeType dataSocial = GetSizeType(Convert.ToDouble(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota)));
+            s1.Add(new UsageHistory
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+                Unit = dataSocial.Type,
+                Value = dataSocial.Size
+            });
+            SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Sum(p => p.usedquota)));
+            s1.Add(new UsageHistory
+            {
+                Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+                Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+                Unit = dataRoam.Type,
+                Value = dataRoam.Size
+            });
+
+            return s1;
+        }
+
+
+        public void GetCustomerAge(string email, out int age, out ResponseCode responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (registration != null && !string.IsNullOrEmpty(registration.CustomerID))
+                {
+                    var result = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
+                    if (result?.Data != null && !string.IsNullOrEmpty(result.Data.birthdate))
+                    {
+                        DateTime birthdate = DateTime.ParseExact(result.Data.birthdate, "dd/MM/yyyy HH:mm:ss", null);
+                        var today = DateTime.Today;
+                        age = today.Year - birthdate.Year;
+                        responseCode = ResponseCode.Success;
+                    }
+                    else
+                    {
+                        age = 0;
+                        responseCode = ResponseCode.FAILED;
+                    }
+                }
+                else
+                {
+                    age = 0;
+                    responseCode = ResponseCode.EmailNotregistered;
+                }
+            }
+        }
+    }
+}

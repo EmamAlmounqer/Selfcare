@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="NumberManagementCalls" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://tempuri.org/Imports">
+      <xsd:import schemaLocation="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.NumberManagement" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="INumberManagementCalls_ReserveSpecialNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReserveSpecialNumber" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_ReserveSpecialNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReserveSpecialNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_UnReserveNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnReserveNumber" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_UnReserveNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnReserveNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_SearchFreeNumbers_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchFreeNumbers" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_SearchFreeNumbers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchFreeNumbersResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetRandomNumbers_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRandomNumbers" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetRandomNumbers_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRandomNumbersResponse" />
+  </wsdl:message>
+  <wsdl:portType name="INumberManagementCalls">
+    <wsdl:operation name="ReserveSpecialNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/ReserveSpecialNumber" message="tns:INumberManagementCalls_ReserveSpecialNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/ReserveSpecialNumberResponse" message="tns:INumberManagementCalls_ReserveSpecialNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnReserveNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/UnReserveNumber" message="tns:INumberManagementCalls_UnReserveNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/UnReserveNumberResponse" message="tns:INumberManagementCalls_UnReserveNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchFreeNumbers">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/SearchFreeNumbers" message="tns:INumberManagementCalls_SearchFreeNumbers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/SearchFreeNumbersResponse" message="tns:INumberManagementCalls_SearchFreeNumbers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRandomNumbers">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbers" message="tns:INumberManagementCalls_GetRandomNumbers_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbersResponse" message="tns:INumberManagementCalls_GetRandomNumbers_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="BasicHttpBinding_INumberManagementCalls" type="tns:INumberManagementCalls">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="ReserveSpecialNumber">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/ReserveSpecialNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UnReserveNumber">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/UnReserveNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchFreeNumbers">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/SearchFreeNumbers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRandomNumbers">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/GetRandomNumbers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="NumberManagementCalls">
+    <wsdl:port name="BasicHttpBinding_INumberManagementCalls" binding="tns:BasicHttpBinding_INumberManagementCalls">
+      <soap:address location="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

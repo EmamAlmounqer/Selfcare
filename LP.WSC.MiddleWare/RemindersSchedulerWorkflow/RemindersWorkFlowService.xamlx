@@ -1,0 +1,641 @@
+﻿<WorkflowService mc:Ignorable="sads sap sap2010" p1:TextExpression.Namespaces="{x:Reference __ReferenceID0}" p1:TextExpression.References="{x:Reference __ReferenceID1}" ConfigurationName="Service1" sap2010:ExpressionActivityEditor.ExpressionActivityEditor="C#" sap2010:WorkflowViewState.IdRef="WorkflowService_1" Name="Service1"
+ xmlns="http://schemas.microsoft.com/netfx/2009/xaml/servicemodel"
+ xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+ xmlns:mca="clr-namespace:Microsoft.CSharp.Activities;assembly=System.Activities"
+ xmlns:mva="clr-namespace:Microsoft.VisualBasic.Activities;assembly=System.Activities"
+ xmlns:p="http://tempuri.org/"
+ xmlns:p1="http://schemas.microsoft.com/netfx/2009/xaml/activities"
+ xmlns:rn="clr-namespace:RemindersSchedulerWorkflow.NumberBookingProxy;assembly=RemindersSchedulerWorkflow"
+ xmlns:rna="clr-namespace:RemindersSchedulerWorkflow.NumberBookingProxy.Activities;assembly=RemindersSchedulerWorkflow"
+ xmlns:rr="clr-namespace:RemindersSchedulerWorkflow.RemindersSchedulerService;assembly=RemindersSchedulerWorkflow"
+ xmlns:rra="clr-namespace:RemindersSchedulerWorkflow.RemindersSchedulerService.Activities;assembly=RemindersSchedulerWorkflow"
+ xmlns:s="clr-namespace:System;assembly=mscorlib"
+ xmlns:sads="http://schemas.microsoft.com/netfx/2010/xaml/activities/debugger"
+ xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation"
+ xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation"
+ xmlns:sc="clr-namespace:System.ComponentModel;assembly=System"
+ xmlns:scg="clr-namespace:System.Collections.Generic;assembly=mscorlib"
+ xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=mscorlib"
+ xmlns:srs="clr-namespace:System.Runtime.Serialization;assembly=System.Runtime.Serialization, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <p1:Sequence DisplayName="Sequential Service" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <p1:TextExpression.Namespaces>
+      <sco:Collection x:TypeArguments="x:String" x:Name="__ReferenceID0">
+        <x:String>System</x:String>
+        <x:String>System.Collections.Generic</x:String>
+        <x:String>System.Data</x:String>
+        <x:String>System.Linq</x:String>
+        <x:String>System.Text</x:String>
+        <x:String>RemindersSchedulerWorkflow.NumberBookingProxy</x:String>
+        <x:String>RemindersSchedulerWorkflow.RemindersSchedulerService</x:String>
+      </sco:Collection>
+    </p1:TextExpression.Namespaces>
+    <p1:TextExpression.References>
+      <sco:Collection x:TypeArguments="p1:AssemblyReference" x:Name="__ReferenceID1">
+        <p1:AssemblyReference>System</p1:AssemblyReference>
+        <p1:AssemblyReference>System.Activities</p1:AssemblyReference>
+        <p1:AssemblyReference>System.Core</p1:AssemblyReference>
+        <p1:AssemblyReference>System.Data</p1:AssemblyReference>
+        <p1:AssemblyReference>System.Runtime.Serialization</p1:AssemblyReference>
+        <p1:AssemblyReference>System.ServiceModel</p1:AssemblyReference>
+        <p1:AssemblyReference>System.ServiceModel.Activities</p1:AssemblyReference>
+        <p1:AssemblyReference>System.Xaml</p1:AssemblyReference>
+        <p1:AssemblyReference>System.Xml</p1:AssemblyReference>
+        <p1:AssemblyReference>System.Xml.Linq</p1:AssemblyReference>
+        <p1:AssemblyReference>mscorlib</p1:AssemblyReference>
+        <p1:AssemblyReference>RemindersSchedulerWorkflow</p1:AssemblyReference>
+      </sco:Collection>
+    </p1:TextExpression.References>
+    <p1:Sequence.Variables>
+      <p1:Variable x:TypeArguments="CorrelationHandle" Name="handle" />
+      <p1:Variable x:TypeArguments="x:Int32" Name="data" />
+      <p1:Variable x:TypeArguments="x:Int32" Name="pBookedNumber_ID" />
+      <p1:Variable x:TypeArguments="rn:ReservationByBookedNumberID" Name="pGetReservationByBookedNumberIDResult" />
+      <p1:Variable x:TypeArguments="rr:Templates" Name="pTemplates" />
+      <p1:Variable x:TypeArguments="s:DateTime" Name="pCreationDate" />
+      <p1:Variable x:TypeArguments="s:Nullable(x:Int32)" Name="pDaysOfVanity" />
+      <p1:Variable x:TypeArguments="s:DateTime" Name="pSendExpiryDate" />
+      <p1:Variable x:TypeArguments="x:Boolean" Default="False" Name="pOneDayForReservationExpiry" />
+      <p1:Variable x:TypeArguments="s:Nullable(s:DateTime)" Name="pOriginalExpiryDate">
+        <p1:Variable.Default>
+          <mca:CSharpValue x:TypeArguments="s:Nullable(s:DateTime)">null</mca:CSharpValue>
+        </p1:Variable.Default>
+      </p1:Variable>
+    </p1:Sequence.Variables>
+    <Receive CanCreateInstance="True" DisplayName="ReceiveRequest" sap2010:WorkflowViewState.IdRef="Receive_1" OperationName="StartRemindersWorkFlow" ServiceContractName="p:RemindersWorkFlowService">
+      <ReceiveParametersContent>
+        <p1:OutArgument x:TypeArguments="x:Int32" x:Key="BookedNumber_ID">
+          <mca:CSharpReference x:TypeArguments="x:Int32">pBookedNumber_ID</mca:CSharpReference>
+        </p1:OutArgument>
+      </ReceiveParametersContent>
+    </Receive>
+    <p1:While sap2010:WorkflowViewState.IdRef="While_1" Condition="True">
+      <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_3">
+        <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_1" />
+        <rna:GetReservationByBookedNumberID sap2010:WorkflowViewState.IdRef="GetReservationByBookedNumberID_1" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces">
+          <rna:GetReservationByBookedNumberID.GetReservationByBookedNumberIDResult>
+            <p1:OutArgument x:TypeArguments="rn:ReservationByBookedNumberID">
+              <mca:CSharpReference x:TypeArguments="rn:ReservationByBookedNumberID">pGetReservationByBookedNumberIDResult</mca:CSharpReference>
+            </p1:OutArgument>
+          </rna:GetReservationByBookedNumberID.GetReservationByBookedNumberIDResult>
+          <rna:GetReservationByBookedNumberID.bookedNumber_ID>
+            <p1:InArgument x:TypeArguments="x:Int32">
+              <mca:CSharpValue x:TypeArguments="x:Int32">pBookedNumber_ID</mca:CSharpValue>
+            </p1:InArgument>
+          </rna:GetReservationByBookedNumberID.bookedNumber_ID>
+        </rna:GetReservationByBookedNumberID>
+        <p1:If sap2010:WorkflowViewState.IdRef="If_12">
+          <p1:If.Condition>
+            <p1:InArgument x:TypeArguments="x:Boolean">
+              <mca:CSharpValue x:TypeArguments="x:Boolean">pGetReservationByBookedNumberIDResult==null</mca:CSharpValue>
+            </p1:InArgument>
+          </p1:If.Condition>
+          <p1:If.Then>
+            <p1:TerminateWorkflow sap2010:WorkflowViewState.IdRef="TerminateWorkflow_3" Reason="The ReservationBookedNumber is Null" />
+          </p1:If.Then>
+        </p1:If>
+        <p1:If sap2010:WorkflowViewState.IdRef="If_10">
+          <p1:If.Condition>
+            <p1:InArgument x:TypeArguments="x:Boolean">
+              <mca:CSharpValue x:TypeArguments="x:Boolean">pOriginalExpiryDate==null</mca:CSharpValue>
+            </p1:InArgument>
+          </p1:If.Condition>
+          <p1:If.Then>
+            <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_6">
+              <p1:Assign.To>
+                <p1:OutArgument x:TypeArguments="s:Nullable(s:DateTime)">
+                  <mca:CSharpReference x:TypeArguments="s:Nullable(s:DateTime)">pOriginalExpiryDate</mca:CSharpReference>
+                </p1:OutArgument>
+              </p1:Assign.To>
+              <p1:Assign.Value>
+                <p1:InArgument x:TypeArguments="s:Nullable(s:DateTime)">
+                  <mca:CSharpValue x:TypeArguments="s:Nullable(s:DateTime)">pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value</mca:CSharpValue>
+                </p1:InArgument>
+              </p1:Assign.Value>
+            </p1:Assign>
+          </p1:If.Then>
+        </p1:If>
+        <p1:If sap2010:WorkflowViewState.IdRef="If_11">
+          <p1:If.Condition>
+            <p1:InArgument x:TypeArguments="x:Boolean">
+              <mca:CSharpValue x:TypeArguments="x:Boolean">pOriginalExpiryDate!=pGetReservationByBookedNumberIDResult.BookingExpiryDate</mca:CSharpValue>
+            </p1:InArgument>
+          </p1:If.Condition>
+          <p1:If.Then>
+            <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_9">
+              <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_7">
+                <p1:Assign.To>
+                  <p1:OutArgument x:TypeArguments="s:Nullable(s:DateTime)">
+                    <mca:CSharpReference x:TypeArguments="s:Nullable(s:DateTime)">pOriginalExpiryDate</mca:CSharpReference>
+                  </p1:OutArgument>
+                </p1:Assign.To>
+                <p1:Assign.Value>
+                  <p1:InArgument x:TypeArguments="s:Nullable(s:DateTime)">
+                    <mca:CSharpValue x:TypeArguments="s:Nullable(s:DateTime)">pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value</mca:CSharpValue>
+                  </p1:InArgument>
+                </p1:Assign.Value>
+              </p1:Assign>
+              <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_8">
+                <p1:Assign.To>
+                  <p1:OutArgument x:TypeArguments="x:Boolean">
+                    <mca:CSharpReference x:TypeArguments="x:Boolean">pOneDayForReservationExpiry</mca:CSharpReference>
+                  </p1:OutArgument>
+                </p1:Assign.To>
+                <p1:Assign.Value>
+                  <p1:InArgument x:TypeArguments="x:Boolean">False</p1:InArgument>
+                </p1:Assign.Value>
+              </p1:Assign>
+            </p1:Sequence>
+          </p1:If.Then>
+        </p1:If>
+        <p1:If sap2010:WorkflowViewState.IdRef="If_2">
+          <p1:If.Condition>
+            <p1:InArgument x:TypeArguments="x:Boolean">
+              <mca:CSharpValue x:TypeArguments="x:Boolean">pGetReservationByBookedNumberIDResult.BookingStatus.Value == 1 || (pGetReservationByBookedNumberIDResult.ReservationStatus.Value != 3 &amp;&amp; pGetReservationByBookedNumberIDResult.ReservationStatus.Value!=5)</mca:CSharpValue>
+            </p1:InArgument>
+          </p1:If.Condition>
+          <p1:If.Then>
+            <p1:TerminateWorkflow sap2010:WorkflowViewState.IdRef="TerminateWorkflow_6" Reason="Workflow End: Email and SMS sent." />
+          </p1:If.Then>
+          <p1:If.Else>
+            <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_5">
+              <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_1">
+                <p1:Assign.To>
+                  <p1:OutArgument x:TypeArguments="s:DateTime">
+                    <mca:CSharpReference x:TypeArguments="s:DateTime">pCreationDate</mca:CSharpReference>
+                  </p1:OutArgument>
+                </p1:Assign.To>
+                <p1:Assign.Value>
+                  <p1:InArgument x:TypeArguments="s:DateTime">
+                    <mca:CSharpValue x:TypeArguments="s:DateTime">DateTime.Now</mca:CSharpValue>
+                  </p1:InArgument>
+                </p1:Assign.Value>
+              </p1:Assign>
+              <p1:If sap2010:WorkflowViewState.IdRef="If_1">
+                <p1:If.Condition>
+                  <p1:InArgument x:TypeArguments="x:Boolean">
+                    <mca:CSharpValue x:TypeArguments="x:Boolean">pGetReservationByBookedNumberIDResult.BookingExpiryDate &lt; DateTime.Now</mca:CSharpValue>
+                  </p1:InArgument>
+                </p1:If.Condition>
+                <p1:If.Then>
+                  <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_2">
+                    <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_2" />
+                    <rra:GetTemplateID sap2010:WorkflowViewState.IdRef="GetTemplateID_2" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces" expiryDays="0">
+                      <rra:GetTemplateID.GetTemplateIDResult>
+                        <p1:OutArgument x:TypeArguments="rr:Templates">
+                          <mca:CSharpReference x:TypeArguments="rr:Templates">pTemplates</mca:CSharpReference>
+                        </p1:OutArgument>
+                      </rra:GetTemplateID.GetTemplateIDResult>
+                      <rra:GetTemplateID.Lang>
+                        <p1:InArgument x:TypeArguments="x:String">
+                          <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.Language</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:GetTemplateID.Lang>
+                      <rra:GetTemplateID.VanityLevelID>
+                        <p1:InArgument x:TypeArguments="x:Int32">
+                          <mca:CSharpValue x:TypeArguments="x:Int32">pGetReservationByBookedNumberIDResult.VanityLevelId.Value</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:GetTemplateID.VanityLevelID>
+                    </rra:GetTemplateID>
+                    <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_3" />
+                    <rra:AddEmailTransaction AddEmailTransactionResult="{x:Null}" sap2010:WorkflowViewState.IdRef="AddEmailTransaction_1" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces">
+                      <rra:AddEmailTransaction.Email_Template_Id>
+                        <p1:InArgument x:TypeArguments="x:Int32">
+                          <mca:CSharpValue x:TypeArguments="x:Int32">pTemplates.Email_TemplateID.Value</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddEmailTransaction.Email_Template_Id>
+                      <rra:AddEmailTransaction.bookedNumber_Id>
+                        <p1:InArgument x:TypeArguments="x:Int32">
+                          <mca:CSharpValue x:TypeArguments="x:Int32">pGetReservationByBookedNumberIDResult.UserBookedNumberId</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddEmailTransaction.bookedNumber_Id>
+                      <rra:AddEmailTransaction.creationDate>
+                        <p1:InArgument x:TypeArguments="s:DateTime">
+                          <mca:CSharpValue x:TypeArguments="s:DateTime">pCreationDate</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddEmailTransaction.creationDate>
+                      <rra:AddEmailTransaction.expiryDate>
+                        <p1:InArgument x:TypeArguments="s:DateTime">
+                          <mca:CSharpValue x:TypeArguments="s:DateTime">DateTime.Now.AddDays(1)</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddEmailTransaction.expiryDate>
+                      <rra:AddEmailTransaction.numberBookingExpiryDate>
+                        <p1:InArgument x:TypeArguments="s:DateTime">
+                          <mca:CSharpValue x:TypeArguments="s:DateTime">pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddEmailTransaction.numberBookingExpiryDate>
+                      <rra:AddEmailTransaction.toEmail>
+                        <p1:InArgument x:TypeArguments="x:String">
+                          <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.Email</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddEmailTransaction.toEmail>
+                      <rra:AddEmailTransaction.toName>
+                        <p1:InArgument x:TypeArguments="x:String">
+                          <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.Name</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddEmailTransaction.toName>
+                    </rra:AddEmailTransaction>
+                    <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_4" />
+                    <rra:AddSMSTransaction AddSMSTransactionResult="{x:Null}" sap2010:WorkflowViewState.IdRef="AddSMSTransaction_1" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces">
+                      <rra:AddSMSTransaction.SMS_Template_Id>
+                        <p1:InArgument x:TypeArguments="x:Int32">
+                          <mca:CSharpValue x:TypeArguments="x:Int32">pTemplates.SMS_TemplateID.Value</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddSMSTransaction.SMS_Template_Id>
+                      <rra:AddSMSTransaction.bookedNumber_Id>
+                        <p1:InArgument x:TypeArguments="x:Int32">
+                          <mca:CSharpValue x:TypeArguments="x:Int32">pGetReservationByBookedNumberIDResult.UserBookedNumberId</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddSMSTransaction.bookedNumber_Id>
+                      <rra:AddSMSTransaction.creationDate>
+                        <p1:InArgument x:TypeArguments="s:DateTime">
+                          <mca:CSharpValue x:TypeArguments="s:DateTime">pCreationDate</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddSMSTransaction.creationDate>
+                      <rra:AddSMSTransaction.expiryDate>
+                        <p1:InArgument x:TypeArguments="s:DateTime">
+                          <mca:CSharpValue x:TypeArguments="s:DateTime">DateTime.Now.AddDays(1)</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddSMSTransaction.expiryDate>
+                      <rra:AddSMSTransaction.numberBookingExpiryDate>
+                        <p1:InArgument x:TypeArguments="s:DateTime">
+                          <mca:CSharpValue x:TypeArguments="s:DateTime">pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddSMSTransaction.numberBookingExpiryDate>
+                      <rra:AddSMSTransaction.toMSISDN>
+                        <p1:InArgument x:TypeArguments="x:String">
+                          <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.CurrentMSISDN</mca:CSharpValue>
+                        </p1:InArgument>
+                      </rra:AddSMSTransaction.toMSISDN>
+                    </rra:AddSMSTransaction>
+                    <p1:TerminateWorkflow sap2010:WorkflowViewState.IdRef="TerminateWorkflow_2" Reason="Workflow End: Email and SMS sent." />
+                  </p1:Sequence>
+                </p1:If.Then>
+                <p1:If.Else>
+                  <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_8">
+                    <p1:If sap2010:WorkflowViewState.IdRef="If_9">
+                      <p1:If.Condition>
+                        <p1:InArgument x:TypeArguments="x:Boolean">
+                          <mca:CSharpValue x:TypeArguments="x:Boolean">Convert.ToInt32(Math.Round(pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value.Subtract(DateTime.Now).TotalDays)) &gt; 1</mca:CSharpValue>
+                        </p1:InArgument>
+                      </p1:If.Condition>
+                      <p1:If.Then>
+                        <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_5">
+                          <p1:Assign.To>
+                            <p1:OutArgument x:TypeArguments="x:Boolean">
+                              <mca:CSharpReference x:TypeArguments="x:Boolean">pOneDayForReservationExpiry</mca:CSharpReference>
+                            </p1:OutArgument>
+                          </p1:Assign.To>
+                          <p1:Assign.Value>
+                            <p1:InArgument x:TypeArguments="x:Boolean">False</p1:InArgument>
+                          </p1:Assign.Value>
+                        </p1:Assign>
+                      </p1:If.Then>
+                    </p1:If>
+                    <p1:If sap2010:WorkflowViewState.IdRef="If_3">
+                      <p1:If.Condition>
+                        <p1:InArgument x:TypeArguments="x:Boolean">
+                          <mca:CSharpValue x:TypeArguments="x:Boolean">!(pOneDayForReservationExpiry)</mca:CSharpValue>
+                        </p1:InArgument>
+                      </p1:If.Condition>
+                      <p1:If.Then>
+                        <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_4">
+                          <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_5" />
+                          <rra:GetTemplateID sap2010:WorkflowViewState.IdRef="GetTemplateID_1" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces">
+                            <rra:GetTemplateID.GetTemplateIDResult>
+                              <p1:OutArgument x:TypeArguments="rr:Templates">
+                                <mca:CSharpReference x:TypeArguments="rr:Templates">pTemplates</mca:CSharpReference>
+                              </p1:OutArgument>
+                            </rra:GetTemplateID.GetTemplateIDResult>
+                            <rra:GetTemplateID.Lang>
+                              <p1:InArgument x:TypeArguments="x:String">
+                                <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.Language</mca:CSharpValue>
+                              </p1:InArgument>
+                            </rra:GetTemplateID.Lang>
+                            <rra:GetTemplateID.VanityLevelID>
+                              <p1:InArgument x:TypeArguments="x:Int32">
+                                <mca:CSharpValue x:TypeArguments="x:Int32">pGetReservationByBookedNumberIDResult.VanityLevelId.Value</mca:CSharpValue>
+                              </p1:InArgument>
+                            </rra:GetTemplateID.VanityLevelID>
+                            <rra:GetTemplateID.expiryDays>
+                              <p1:InArgument x:TypeArguments="x:Int32">
+                                <mca:CSharpValue x:TypeArguments="x:Int32">Convert.ToInt32(Math.Round(pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value.Subtract(DateTime.Now).TotalDays))</mca:CSharpValue>
+                              </p1:InArgument>
+                            </rra:GetTemplateID.expiryDays>
+                          </rra:GetTemplateID>
+                          <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_6" />
+                          <rra:GetDaysOfVanity sap2010:WorkflowViewState.IdRef="GetDaysOfVanity_2" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces">
+                            <rra:GetDaysOfVanity.GetDaysOfVanityResult>
+                              <p1:OutArgument x:TypeArguments="s:Nullable(x:Int32)">
+                                <mca:CSharpReference x:TypeArguments="s:Nullable(x:Int32)">pDaysOfVanity</mca:CSharpReference>
+                              </p1:OutArgument>
+                            </rra:GetDaysOfVanity.GetDaysOfVanityResult>
+                            <rra:GetDaysOfVanity.Lang>
+                              <p1:InArgument x:TypeArguments="x:String">
+                                <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.Language</mca:CSharpValue>
+                              </p1:InArgument>
+                            </rra:GetDaysOfVanity.Lang>
+                            <rra:GetDaysOfVanity.VanityLevelID>
+                              <p1:InArgument x:TypeArguments="x:Int32">
+                                <mca:CSharpValue x:TypeArguments="x:Int32">pGetReservationByBookedNumberIDResult.VanityLevelId.Value</mca:CSharpValue>
+                              </p1:InArgument>
+                            </rra:GetDaysOfVanity.VanityLevelID>
+                            <rra:GetDaysOfVanity.expiryDays>
+                              <p1:InArgument x:TypeArguments="x:Int32">
+                                <mca:CSharpValue x:TypeArguments="x:Int32">Convert.ToInt32(Math.Round(pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value.Subtract(DateTime.Now).TotalDays))</mca:CSharpValue>
+                              </p1:InArgument>
+                            </rra:GetDaysOfVanity.expiryDays>
+                          </rra:GetDaysOfVanity>
+                          <p1:If sap2010:WorkflowViewState.IdRef="If_6">
+                            <p1:If.Condition>
+                              <p1:InArgument x:TypeArguments="x:Boolean">
+                                <mca:CSharpValue x:TypeArguments="x:Boolean">pDaysOfVanity.HasValue</mca:CSharpValue>
+                              </p1:InArgument>
+                            </p1:If.Condition>
+                            <p1:If.Then>
+                              <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_2">
+                                <p1:Assign.To>
+                                  <p1:OutArgument x:TypeArguments="s:DateTime">
+                                    <mca:CSharpReference x:TypeArguments="s:DateTime">pSendExpiryDate</mca:CSharpReference>
+                                  </p1:OutArgument>
+                                </p1:Assign.To>
+                                <p1:Assign.Value>
+                                  <p1:InArgument x:TypeArguments="s:DateTime">
+                                    <mca:CSharpValue x:TypeArguments="s:DateTime">DateTime.Now.AddDays(pDaysOfVanity.Value)</mca:CSharpValue>
+                                  </p1:InArgument>
+                                </p1:Assign.Value>
+                              </p1:Assign>
+                            </p1:If.Then>
+                            <p1:If.Else>
+                              <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_3">
+                                <p1:Assign.To>
+                                  <p1:OutArgument x:TypeArguments="s:DateTime">
+                                    <mca:CSharpReference x:TypeArguments="s:DateTime">pSendExpiryDate</mca:CSharpReference>
+                                  </p1:OutArgument>
+                                </p1:Assign.To>
+                                <p1:Assign.Value>
+                                  <p1:InArgument x:TypeArguments="s:DateTime">
+                                    <mca:CSharpValue x:TypeArguments="s:DateTime">DateTime.Now.AddDays(1)</mca:CSharpValue>
+                                  </p1:InArgument>
+                                </p1:Assign.Value>
+                              </p1:Assign>
+                            </p1:If.Else>
+                          </p1:If>
+                          <p1:If sap2010:WorkflowViewState.IdRef="If_4">
+                            <p1:If.Condition>
+                              <p1:InArgument x:TypeArguments="x:Boolean">
+                                <mca:CSharpValue x:TypeArguments="x:Boolean">pTemplates.Email_TemplateID.HasValue</mca:CSharpValue>
+                              </p1:InArgument>
+                            </p1:If.Condition>
+                            <p1:If.Then>
+                              <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_6">
+                                <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_7" />
+                                <rra:AddEmailTransaction AddEmailTransactionResult="{x:Null}" sap2010:WorkflowViewState.IdRef="AddEmailTransaction_2" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces">
+                                  <rra:AddEmailTransaction.Email_Template_Id>
+                                    <p1:InArgument x:TypeArguments="x:Int32">
+                                      <mca:CSharpValue x:TypeArguments="x:Int32">pTemplates.Email_TemplateID.Value</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddEmailTransaction.Email_Template_Id>
+                                  <rra:AddEmailTransaction.bookedNumber_Id>
+                                    <p1:InArgument x:TypeArguments="x:Int32">
+                                      <mca:CSharpValue x:TypeArguments="x:Int32">pGetReservationByBookedNumberIDResult.UserBookedNumberId</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddEmailTransaction.bookedNumber_Id>
+                                  <rra:AddEmailTransaction.creationDate>
+                                    <p1:InArgument x:TypeArguments="s:DateTime">
+                                      <mca:CSharpValue x:TypeArguments="s:DateTime">pCreationDate</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddEmailTransaction.creationDate>
+                                  <rra:AddEmailTransaction.expiryDate>
+                                    <p1:InArgument x:TypeArguments="s:DateTime">
+                                      <mca:CSharpValue x:TypeArguments="s:DateTime">DateTime.Now.AddDays(pDaysOfVanity.Value)</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddEmailTransaction.expiryDate>
+                                  <rra:AddEmailTransaction.numberBookingExpiryDate>
+                                    <p1:InArgument x:TypeArguments="s:DateTime">
+                                      <mca:CSharpValue x:TypeArguments="s:DateTime">pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddEmailTransaction.numberBookingExpiryDate>
+                                  <rra:AddEmailTransaction.toEmail>
+                                    <p1:InArgument x:TypeArguments="x:String">
+                                      <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.Email</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddEmailTransaction.toEmail>
+                                  <rra:AddEmailTransaction.toName>
+                                    <p1:InArgument x:TypeArguments="x:String">
+                                      <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.Name</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddEmailTransaction.toName>
+                                </rra:AddEmailTransaction>
+                              </p1:Sequence>
+                            </p1:If.Then>
+                          </p1:If>
+                          <p1:If sap2010:WorkflowViewState.IdRef="If_5">
+                            <p1:If.Condition>
+                              <p1:InArgument x:TypeArguments="x:Boolean">
+                                <mca:CSharpValue x:TypeArguments="x:Boolean">pTemplates.SMS_TemplateID.HasValue</mca:CSharpValue>
+                              </p1:InArgument>
+                            </p1:If.Condition>
+                            <p1:If.Then>
+                              <p1:Sequence sap2010:WorkflowViewState.IdRef="Sequence_7">
+                                <p1:Persist sap2010:WorkflowViewState.IdRef="Persist_8" />
+                                <rra:AddSMSTransaction AddSMSTransactionResult="{x:Null}" sap2010:WorkflowViewState.IdRef="AddSMSTransaction_2" mva:VisualBasic.Settings="Assembly references and imported namespaces serialized as XML namespaces">
+                                  <rra:AddSMSTransaction.SMS_Template_Id>
+                                    <p1:InArgument x:TypeArguments="x:Int32">
+                                      <mca:CSharpValue x:TypeArguments="x:Int32">pTemplates.SMS_TemplateID.Value</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddSMSTransaction.SMS_Template_Id>
+                                  <rra:AddSMSTransaction.bookedNumber_Id>
+                                    <p1:InArgument x:TypeArguments="x:Int32">
+                                      <mca:CSharpValue x:TypeArguments="x:Int32">pGetReservationByBookedNumberIDResult.UserBookedNumberId</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddSMSTransaction.bookedNumber_Id>
+                                  <rra:AddSMSTransaction.creationDate>
+                                    <p1:InArgument x:TypeArguments="s:DateTime">
+                                      <mca:CSharpValue x:TypeArguments="s:DateTime">pCreationDate</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddSMSTransaction.creationDate>
+                                  <rra:AddSMSTransaction.expiryDate>
+                                    <p1:InArgument x:TypeArguments="s:DateTime">
+                                      <mca:CSharpValue x:TypeArguments="s:DateTime">DateTime.Now.AddDays(pDaysOfVanity.Value)</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddSMSTransaction.expiryDate>
+                                  <rra:AddSMSTransaction.numberBookingExpiryDate>
+                                    <p1:InArgument x:TypeArguments="s:DateTime">
+                                      <mca:CSharpValue x:TypeArguments="s:DateTime">pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddSMSTransaction.numberBookingExpiryDate>
+                                  <rra:AddSMSTransaction.toMSISDN>
+                                    <p1:InArgument x:TypeArguments="x:String">
+                                      <mca:CSharpValue x:TypeArguments="x:String">pGetReservationByBookedNumberIDResult.CurrentMSISDN</mca:CSharpValue>
+                                    </p1:InArgument>
+                                  </rra:AddSMSTransaction.toMSISDN>
+                                </rra:AddSMSTransaction>
+                              </p1:Sequence>
+                            </p1:If.Then>
+                          </p1:If>
+                          <p1:If sap2010:WorkflowViewState.IdRef="If_7">
+                            <p1:If.Condition>
+                              <p1:InArgument x:TypeArguments="x:Boolean">
+                                <mca:CSharpValue x:TypeArguments="x:Boolean">Convert.ToInt32(Math.Round(pGetReservationByBookedNumberIDResult.BookingExpiryDate.Value.Subtract(DateTime.Now).TotalDays)) == 1</mca:CSharpValue>
+                              </p1:InArgument>
+                            </p1:If.Condition>
+                            <p1:If.Then>
+                              <p1:Assign sap2010:WorkflowViewState.IdRef="Assign_4">
+                                <p1:Assign.To>
+                                  <p1:OutArgument x:TypeArguments="x:Boolean">
+                                    <mca:CSharpReference x:TypeArguments="x:Boolean">pOneDayForReservationExpiry</mca:CSharpReference>
+                                  </p1:OutArgument>
+                                </p1:Assign.To>
+                                <p1:Assign.Value>
+                                  <p1:InArgument x:TypeArguments="x:Boolean">True</p1:InArgument>
+                                </p1:Assign.Value>
+                              </p1:Assign>
+                            </p1:If.Then>
+                          </p1:If>
+                        </p1:Sequence>
+                      </p1:If.Then>
+                    </p1:If>
+                    <p1:If sap2010:WorkflowViewState.IdRef="If_8">
+                      <p1:If.Condition>
+                        <p1:InArgument x:TypeArguments="x:Boolean">
+                          <mca:CSharpValue x:TypeArguments="x:Boolean">pOneDayForReservationExpiry</mca:CSharpValue>
+                        </p1:InArgument>
+                      </p1:If.Condition>
+                      <p1:If.Then>
+                        <p1:Delay sap2010:WorkflowViewState.IdRef="Delay_1">
+                          <p1:InArgument x:TypeArguments="x:TimeSpan">
+                            <mca:CSharpValue x:TypeArguments="x:TimeSpan">TimeSpan.Parse(System.Configuration.ConfigurationSettings.AppSettings["DelayLastDayPeriod"]);</mca:CSharpValue>
+                          </p1:InArgument>
+                        </p1:Delay>
+                      </p1:If.Then>
+                      <p1:If.Else>
+                        <p1:Delay sap2010:WorkflowViewState.IdRef="Delay_2">
+                          <p1:InArgument x:TypeArguments="x:TimeSpan">
+                            <mca:CSharpValue x:TypeArguments="x:TimeSpan">TimeSpan.Parse(System.Configuration.ConfigurationSettings.AppSettings["DelayPeriod"]);</mca:CSharpValue>
+                          </p1:InArgument>
+                        </p1:Delay>
+                      </p1:If.Else>
+                    </p1:If>
+                  </p1:Sequence>
+                </p1:If.Else>
+              </p1:If>
+            </p1:Sequence>
+          </p1:If.Else>
+        </p1:If>
+      </p1:Sequence>
+    </p1:While>
+    <sads:DebugSymbol.Symbol>d3hEOlxfY29kZVxMUC5XU0MuTWlkZGxlV2FyZVxMUC5XU0MuTWlkZGxlV2FyZVxMUC5XU0MuTWlkZGxlV2FyZVxSZW1pbmRlcnNTY2hlZHVsZXJXb3JrZmxvd1xSZW1pbmRlcnNXb3JrRmxvd1NlcnZpY2UueGFtbHiBARUDkQQRAQE6ODo/AQ09Cz1bAQJBBUcPAp4GSAWPBBABDkQLRGACnwZJB44EFQEQSENISQEPSglKQwKdBksJVi4ChgZXCWARAvgFYQl1EQLVBXYJlgERAqQFlwEJjQQRARFOD06QAQKSBlMPU1wChwZaD1p5AvkFXg1eiAEChAZkD2RnAtYFaA1zGQLhBXkPeZoBAqUFfQ2UARsCsAWaAQ+aAaACARKeAQ2eAYYBAqIFoQENiwQbAR1eYF6FAQKFBnATcJwBAu0FaxNregLiBX4PiQEbAr4FigEPkwEbArEFngFgngGDAQKjBaIBD60BGwKLBa4BD4oEFwEehgEVhgGeAQLKBYEBFYEBfAK/BZEBPpEBQwK9BY0BFY0BdwKyBaoBFaoBYQKXBaUBFaUBagKMBbEBFbEBnQEBH7UBE5ACIQLRA5MCE4gEIQEqtgEVtgFPAooFtwEVxwEpAucEyAEVyAFPAuYEyQEV7QEvApgE7gEV7gFPApcE7wEVjgItAtQDjwIVjwKOAQLSA5QCFaYCHQK4A6cCFfIDHQFP8wMVhwQdASu/ARu/AYcBAv8EugEbugFvAvQExAEbxAGRAQLpBLcByQG3AcwBAugE0QEb0QGQAQLbBOABG+ABmAEC0ATWARvWAWgCxQTlARvlAYQBAroEzAEbzAF5Aq8E6gEb6gGDAQKkBNsBG9sBcgKZBPcBG/cBkAECjASGAhuGApgBAoEE/AEb/AFoAvYD8gEb8gF3AusDiwIbiwKMAQLgA4ECG4ECcgLVA48CaI8CiwEC0wOXAhuXAtwBArkDmwIZpAIlAsQDqgIbqgJ4AVCuAhnwAycBW/YDG/YDdQEs+gMZ/gMkAUOBBBmFBCQBN6ICSKICTQLQA54CH54CgQECxQOvAhuvAlUCtwOwAhvFAi8CigPGAhvGAlUCiQPHAhvcAjEC3ALdAhv/AiMCogKAAxuwAyMCxgGxAxvcAyMBdd0DG+8DIwFc/AMd/AO6AQFEgwQdgwSzAQE4uAIhuAKNAQKsA7MCIbMCdQKhA70CIb0ClwEClgPCAiHCAtkBAosDzwIhzwKNAQL+AsoCIcoCfwLzAtQCIdQClwEC6ALZAiHZAtkBAt0C4AIh4AJ2AqMC5AIf7wIrAsUC8gIf/QIrAq4CgwMhgwOEAQLHAYcDH64DLQLSAbQDIbQDggEBdrgDH9oDLQKBAeADIeAD4AEBXeQDH+0DKwFo7AIl7AKOAQLRAucCJecCfALGAvoCJfoCfAK6AvUCJfUCfAKvAogDIYgDWwKhAokDIa0DOwLTAbkDIbkDWwLFAboDIdkDOQKCAesDTusDUgF05wMl5wOHAQFpkQMnkQOcAQKWAqADJ6ADpAECiwKWAyeWA3QCgAKlAyelA5ABAvUBjAMnjAOFAQLqAaoDJ6oDjwEC3wGbAyebA5ABAtQBwgMnwgOcAQK6AdEDJ9EDpAECrwHHAyfHA3QCpAG9Aye9A4MBApkB1gMn1gOYAQKOAcwDJ8wDkAECgwE=</sads:DebugSymbol.Symbol>
+  </p1:Sequence>
+  <sap2010:WorkflowViewState.ViewStateManager>
+    <sap2010:ViewStateManager>
+      <sap2010:ViewStateData Id="Receive_1" sap:VirtualizedContainerService.HintSize="1220,86" />
+      <sap2010:ViewStateData Id="Persist_1" sap:VirtualizedContainerService.HintSize="1172,22" />
+      <sap2010:ViewStateData Id="GetReservationByBookedNumberID_1" sap:VirtualizedContainerService.HintSize="1172,22" />
+      <sap2010:ViewStateData Id="TerminateWorkflow_3" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="If_12" sap:VirtualizedContainerService.HintSize="1172,210" />
+      <sap2010:ViewStateData Id="Assign_6" sap:VirtualizedContainerService.HintSize="242,62" />
+      <sap2010:ViewStateData Id="If_10" sap:VirtualizedContainerService.HintSize="1172,212" />
+      <sap2010:ViewStateData Id="Assign_7" sap:VirtualizedContainerService.HintSize="242,62" />
+      <sap2010:ViewStateData Id="Assign_8" sap:VirtualizedContainerService.HintSize="242,62" />
+      <sap2010:ViewStateData Id="Sequence_9" sap:VirtualizedContainerService.HintSize="264,288">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_11" sap:VirtualizedContainerService.HintSize="1172,438" />
+      <sap2010:ViewStateData Id="TerminateWorkflow_6" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="Assign_1" sap:VirtualizedContainerService.HintSize="925,62" />
+      <sap2010:ViewStateData Id="Persist_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="GetTemplateID_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="Persist_3" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="AddEmailTransaction_1" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="Persist_4" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="AddSMSTransaction_1" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="TerminateWorkflow_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="Sequence_2" sap:VirtualizedContainerService.HintSize="222,518">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="Assign_5" sap:VirtualizedContainerService.HintSize="242,62" />
+      <sap2010:ViewStateData Id="If_9" sap:VirtualizedContainerService.HintSize="656,212" />
+      <sap2010:ViewStateData Id="Persist_5" sap:VirtualizedContainerService.HintSize="509,22" />
+      <sap2010:ViewStateData Id="GetTemplateID_1" sap:VirtualizedContainerService.HintSize="509,22" />
+      <sap2010:ViewStateData Id="Persist_6" sap:VirtualizedContainerService.HintSize="509,22" />
+      <sap2010:ViewStateData Id="GetDaysOfVanity_2" sap:VirtualizedContainerService.HintSize="509,22" />
+      <sap2010:ViewStateData Id="Assign_2" sap:VirtualizedContainerService.HintSize="242,62" />
+      <sap2010:ViewStateData Id="Assign_3" sap:VirtualizedContainerService.HintSize="242,62" />
+      <sap2010:ViewStateData Id="If_6" sap:VirtualizedContainerService.HintSize="509,212" />
+      <sap2010:ViewStateData Id="Persist_7" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="AddEmailTransaction_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="Sequence_6" sap:VirtualizedContainerService.HintSize="222,208">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_4" sap:VirtualizedContainerService.HintSize="509,358" />
+      <sap2010:ViewStateData Id="Persist_8" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="AddSMSTransaction_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="Sequence_7" sap:VirtualizedContainerService.HintSize="222,208">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_5" sap:VirtualizedContainerService.HintSize="509,358" />
+      <sap2010:ViewStateData Id="Assign_4" sap:VirtualizedContainerService.HintSize="242,62" />
+      <sap2010:ViewStateData Id="If_7" sap:VirtualizedContainerService.HintSize="509,212" />
+      <sap2010:ViewStateData Id="Sequence_4" sap:VirtualizedContainerService.HintSize="531,1632">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_3" sap:VirtualizedContainerService.HintSize="656,1782" />
+      <sap2010:ViewStateData Id="Delay_1" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="Delay_2" sap:VirtualizedContainerService.HintSize="200,22" />
+      <sap2010:ViewStateData Id="If_8" sap:VirtualizedContainerService.HintSize="656,210" />
+      <sap2010:ViewStateData Id="Sequence_8" sap:VirtualizedContainerService.HintSize="678,2408">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_1" sap:VirtualizedContainerService.HintSize="925,2558" />
+      <sap2010:ViewStateData Id="Sequence_5" sap:VirtualizedContainerService.HintSize="947,2784">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="If_2" sap:VirtualizedContainerService.HintSize="1172,2934" />
+      <sap2010:ViewStateData Id="Sequence_3" sap:VirtualizedContainerService.HintSize="1194,4162">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="While_1" sap:VirtualizedContainerService.HintSize="1220,4322" />
+      <sap2010:ViewStateData Id="Sequence_1" sap:VirtualizedContainerService.HintSize="1242,4572">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </sap2010:ViewStateData>
+      <sap2010:ViewStateData Id="WorkflowService_1" sap:VirtualizedContainerService.HintSize="1272,4642" />
+    </sap2010:ViewStateManager>
+  </sap2010:WorkflowViewState.ViewStateManager>
+</WorkflowService>

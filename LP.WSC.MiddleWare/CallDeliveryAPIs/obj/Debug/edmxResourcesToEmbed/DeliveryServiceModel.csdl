@@ -1,0 +1,211 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="DeliveryServiceModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="DeliveryServiceEntities" p1:LazyLoadingEnabled="true">
+    <EntitySet Name="DeliveryServiceTransactionLog" EntityType="DeliveryServiceModel.DeliveryServiceTransactionLog" />
+    <EntitySet Name="Countries" EntityType="DeliveryServiceModel.Countries" />
+    <EntitySet Name="CustomerPreferencesLogs" EntityType="DeliveryServiceModel.CustomerPreferencesLogs" />
+    <EntitySet Name="DeliveryRequestTracking" EntityType="DeliveryServiceModel.DeliveryRequestTracking" />
+    <EntitySet Name="DeliveryTrackingStatus" EntityType="DeliveryServiceModel.DeliveryTrackingStatus" />
+    <EntitySet Name="Courier" EntityType="DeliveryServiceModel.Courier" />
+    <EntitySet Name="CourierWorkingTime" EntityType="DeliveryServiceModel.CourierWorkingTime" />
+    <EntitySet Name="Province" EntityType="DeliveryServiceModel.Province" />
+    <AssociationSet Name="FK_CourierWorkingTime_Courier" Association="DeliveryServiceModel.FK_CourierWorkingTime_Courier">
+      <End Role="Courier" EntitySet="Courier" />
+      <End Role="CourierWorkingTime" EntitySet="CourierWorkingTime" />
+    </AssociationSet>
+    <AssociationSet Name="CourierProvince" Association="DeliveryServiceModel.CourierProvince">
+      <End Role="Courier" EntitySet="Courier" />
+      <End Role="Province" EntitySet="Province" />
+    </AssociationSet>
+    <EntitySet Name="DeliveryRequest" EntityType="DeliveryServiceModel.DeliveryRequest" />
+    <AssociationSet Name="FK_DeliveryRequestTracking_DeliveryRequest" Association="DeliveryServiceModel.FK_DeliveryRequestTracking_DeliveryRequest">
+      <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+      <End Role="DeliveryRequestTracking" EntitySet="DeliveryRequestTracking" />
+    </AssociationSet>
+    <AssociationSet Name="FK_DeliveryTrackingStatus_DeliveryRequest" Association="DeliveryServiceModel.FK_DeliveryTrackingStatus_DeliveryRequest">
+      <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+      <End Role="DeliveryTrackingStatus" EntitySet="DeliveryTrackingStatus" />
+    </AssociationSet>
+  </EntityContainer>
+  <EntityType Name="DeliveryServiceTransactionLog">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+    <Property Name="MethodName" Type="String" MaxLength="100" Unicode="true" FixedLength="false" />
+    <Property Name="RegId" Type="Int32" />
+    <Property Name="Request" Type="String" MaxLength="Max" Unicode="true" FixedLength="false" />
+    <Property Name="Response" Type="String" MaxLength="Max" Unicode="true" FixedLength="false" />
+    <Property Name="CreationDate" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="Countries">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" />
+    <Property Name="ArabicDescription" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="EnglishDescription" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="ISO_2" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="ISO_3" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+    <Property Name="CountryCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+  </EntityType>
+  <EntityType Name="CustomerPreferencesLogs">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Request" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Response" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Exception" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="AIPName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="datetime" Type="DateTime" Precision="3" />
+  </EntityType>
+  <EntityType Name="DeliveryRequestTracking">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="DeliveryRequestID" Type="Int32" Nullable="false" />
+    <Property Name="Status" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="ETA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Longitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Latitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
+    <NavigationProperty Name="DeliveryRequest" Relationship="DeliveryServiceModel.FK_DeliveryRequestTracking_DeliveryRequest" FromRole="DeliveryRequestTracking" ToRole="DeliveryRequest" />
+  </EntityType>
+  <EntityType Name="DeliveryTrackingStatus">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CourierBookingID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="IsTripEnded" Type="Boolean" Nullable="false" />
+    <Property Name="LastUpdateDate" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="ETA" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Longitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Latitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="TripEndedDate" Type="DateTime" Precision="3" />
+    <Property Name="RegId" Type="Int32" />
+    <Property Name="DeliveryRequestId" Type="Int32" />
+    <NavigationProperty Name="DeliveryRequest" Relationship="DeliveryServiceModel.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryTrackingStatus" ToRole="DeliveryRequest" />
+  </EntityType>
+  <EntityType Name="Courier">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ArabicName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Prioirty" Type="Byte" Nullable="false" />
+    <Property Name="WorkingStartTime" Type="Time" Nullable="false" Precision="7" />
+    <Property Name="WorkingEndTime" Type="Time" Nullable="false" Precision="7" />
+    <Property Name="IsEnabled" Type="Boolean" Nullable="false" />
+    <Property Name="NumberOfRetries" Type="Int32" Nullable="false" />
+    <NavigationProperty Name="CourierWorkingTime" Relationship="DeliveryServiceModel.FK_CourierWorkingTime_Courier" FromRole="Courier" ToRole="CourierWorkingTime" />
+    <NavigationProperty Name="Province" Relationship="DeliveryServiceModel.CourierProvince" FromRole="Courier" ToRole="Province" />
+  </EntityType>
+  <EntityType Name="CourierWorkingTime">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="CourierId" Type="Int32" Nullable="false" />
+    <Property Name="WorkingStartTime" Type="Time" Nullable="false" Precision="7" />
+    <Property Name="WorkingEndTime" Type="Time" Nullable="false" Precision="7" />
+    <NavigationProperty Name="Courier" Relationship="DeliveryServiceModel.FK_CourierWorkingTime_Courier" FromRole="CourierWorkingTime" ToRole="Courier" />
+  </EntityType>
+  <EntityType Name="Province">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Name="Id" Type="Int32" Nullable="false" />
+    <Property Name="ArabicDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="EnglishDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="Courier" Relationship="DeliveryServiceModel.CourierProvince" FromRole="Province" ToRole="Courier" />
+  </EntityType>
+  <Association Name="FK_CourierWorkingTime_Courier">
+    <End Type="DeliveryServiceModel.Courier" Role="Courier" Multiplicity="1" />
+    <End Type="DeliveryServiceModel.CourierWorkingTime" Role="CourierWorkingTime" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="Courier">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="CourierWorkingTime">
+        <PropertyRef Name="CourierId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="CourierProvince">
+    <End Type="DeliveryServiceModel.Courier" Role="Courier" Multiplicity="*" />
+    <End Type="DeliveryServiceModel.Province" Role="Province" Multiplicity="*" />
+  </Association>
+  <EntityType Name="DeliveryRequest">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="RegID" Type="Int32" Nullable="false" />
+    <Property Name="NumberBookingID" Type="Int32" Nullable="false" />
+    <Property Name="MobileNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="NavigationInstructions" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+    <Property Name="CustomerName" Type="String" Nullable="false" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="Longitude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="Latitude" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CareemBookingID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DriverName" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+    <Property Name="DriverPhoneNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DriverImageURL" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+    <Property Name="VehiclePlateNumber" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="VehicleModel" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="VehicleMake" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="VehicleColor" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="CustomerCancelationTime" Type="DateTime" Precision="3" />
+    <Property Name="CustomerCancelationReason" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+    <Property Name="RequestDateTime" Type="DateTime" Nullable="false" Precision="3" />
+    <Property Name="OperationType" Type="Int32" />
+    <Property Name="CourierID" Type="Int32" />
+    <Property Name="RequestStatus" Type="Int32" />
+    <Property Name="DeliveryStatusId" Type="Int32" />
+    <Property Name="DriverAssignDateTime" Type="DateTime" Precision="3" />
+    <Property Name="DriverComingDateTime" Type="DateTime" Precision="3" />
+    <Property Name="DriverHereDateTime" Type="DateTime" Precision="3" />
+    <Property Name="DriverArrivingETA" Type="DateTime" Precision="3" />
+    <Property Name="TripEndedDateTime" Type="DateTime" Precision="3" />
+    <Property Name="ClosedDateTime" Type="DateTime" Precision="3" />
+    <Property Name="DriverCancelationTime" Type="DateTime" Precision="3" />
+    <Property Name="DriverCancelationReason" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+    <Property Name="DeliveryClosingReason" Type="Int32" />
+    <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DriverCancellationID" Type="Int32" />
+    <Property Name="Exception" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="DummyDriverName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <Property Name="DummyDriverOrderId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+    <NavigationProperty Name="DeliveryRequestTracking" Relationship="DeliveryServiceModel.FK_DeliveryRequestTracking_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryRequestTracking" />
+    <NavigationProperty Name="DeliveryTrackingStatus" Relationship="DeliveryServiceModel.FK_DeliveryTrackingStatus_DeliveryRequest" FromRole="DeliveryRequest" ToRole="DeliveryTrackingStatus" />
+  </EntityType>
+  <Association Name="FK_DeliveryRequestTracking_DeliveryRequest">
+    <End Type="DeliveryServiceModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="1" />
+    <End Type="DeliveryServiceModel.DeliveryRequestTracking" Role="DeliveryRequestTracking" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DeliveryRequest">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="DeliveryRequestTracking">
+        <PropertyRef Name="DeliveryRequestID" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+  <Association Name="FK_DeliveryTrackingStatus_DeliveryRequest">
+    <End Type="DeliveryServiceModel.DeliveryRequest" Role="DeliveryRequest" Multiplicity="0..1" />
+    <End Type="DeliveryServiceModel.DeliveryTrackingStatus" Role="DeliveryTrackingStatus" Multiplicity="*" />
+    <ReferentialConstraint>
+      <Principal Role="DeliveryRequest">
+        <PropertyRef Name="ID" />
+      </Principal>
+      <Dependent Role="DeliveryTrackingStatus">
+        <PropertyRef Name="DeliveryRequestId" />
+      </Dependent>
+    </ReferentialConstraint>
+  </Association>
+</Schema>

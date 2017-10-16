@@ -1,0 +1,272 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using LP.WSC.Core.Utilites;
+using System.Text.RegularExpressions;
+using LP.WSC.DataAccess;
+using System.Configuration;
+using LP.WSC.Core.SessionsManagement;
+using VMSA.Common.ErrorHandling;
+using LP.WSC.Micro.DataContract.Promotion;
+using LP.WSC.Core.Integration;
+
+namespace LP.WSC.Micro.PromotionV2
+{
+    public class Promotion
+    {
+        private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private int LimitPromoCodeToEID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LimitPromoCodeToEID"));
+        private bool ValidatePromoWithDevicesIdFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ValidatePromoWithDevicesIdFlag"));
+        /// <summary>
+        /// Validate And Reserve Promo Code
+        /// </summary>
+        /// <param name="promoCode"></param>
+        /// <param name="idNumber"></param>
+        /// <param name="regId"></param>
+        /// <param name="code"></param>
+        /// <returns></returns>
+        public LP.WSC.Micro.DataContract.Promotion.Promotion ValidateAndReservePromoCode(string promoCode, string idNumber, string devicesId, int regId, out int code)
+        {
+            Booked_Numbers bookednumber = null;
+            PromoCode promocode = null;
+            int result = -1;
+            LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (!string.IsNullOrEmpty(idNumber))
+                    idNumber = RemoveSpecialCharacters(idNumber);
+                else
+                {
+                    code = -6;
+                    return promotion;
+                }
+                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                if (bookednumber != null)
+                {
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    if (promocode != null && bookednumber.PromotionID == promocode.ID)
+                    {
+                        promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                        code = 0;
+                        return promotion;
+                    }
+                    if (promocode != null)
+                    {
+                        if (promocode.MaxNumberOfUses == -1)
+                        {
+
+                            if (bookednumber.PromotionID != null)
+                            {
+                                CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
+                                bookednumber.PromotionID = null;
+                            }
+                            result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId);
+                            if (result != 0)
+                            {
+                                code = result;
+                                return promotion;
+                            }
+                            bookednumber.PromotionID = promocode.ID;
+                            bookednumber.IDNumber = idNumber;
+                            db.SaveChanges();
+                            promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                            code = 0;
+                            return promotion;
+                        }
+                        else
+                        {
+                            int reservationcodecount = db.Booked_Numbers.Where(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && (x.PromotionID == promocode.ID)).Count();
+                            if (reservationcodecount < promocode.MaxNumberOfUses)
+                            {
+                                if (bookednumber.PromotionID != null)
+                                {
+                                    CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
+                                    bookednumber.PromotionID = null;
+                                }
+                                result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId);
+                                if (result != 0)
+                                {
+                                    code = result;
+                                    return promotion;
+                                }
+                                bookednumber.PromotionID = promocode.ID;
+                                bookednumber.IDNumber = idNumber;
+                                if (promocode.MaxNumberOfUses - reservationcodecount == 1)
+                                {
+                                    promocode.Status = 2;
+                                }
+                                promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                                db.SaveChanges();
+                                code = 0;
+                                return promotion;
+                            }
+                            else
+                            {
+                                code = -3;
+                                return promotion;
+                            }
+                        }
+                    }
+                    else
+                    {
+                        code = -2;
+                        return promotion;
+                    }
+                }
+                else
+                {
+                    code = -1;
+                    return promotion;
+                }
+
+            }
+
+        }
+        /// <summary>
+        /// Get Promotion Equation(PromotionType)
+        /// </summary>
+        /// <param name="equationId"></param>
+        /// <returns></returns>
+        private LP.WSC.Micro.DataContract.Promotion.Promotion GetPromotionEquation(int equationId)
+        {
+            PlanServices.PromotionEquation promotionequation = null;
+            LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                var resultCode = client.GetPromotionEquation(equationId, out promotionequation);
+                if (promotionequation != null)
+                {
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        switch (promotionequation.Type.ToLower())
+                        {
+                            case "percentage":
+                                promotion.Type = DataContract.Promotion.PromotionType.PercentDiscount.ToString();
+                                break;
+                            case "fixedamount":
+                                promotion.Type = DataContract.Promotion.PromotionType.AmountDiscount.ToString();
+                                break;
+                            default:
+                                promotion.Type = DataContract.Promotion.PromotionType.FreePlan.ToString();
+                                break;
+                        }
+                        promotion.Value = Convert.ToInt32(promotionequation.Value);
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                }
+            }
+            return promotion;
+        }
+        /// <summary>
+        /// Cancel Promotion Equation
+        /// </summary>
+        /// <param name="PromoID"></param>
+        /// <returns></returns>
+        private bool CancelPromotionEquation(int PromoID)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var promocode = db.PromoCode.FirstOrDefault(x => x.ID == PromoID && x.Status == 2);
+                if (promocode != null)
+                {
+                    promocode.Status = 1;
+                    db.SaveChanges();
+                }
+            }
+            return true;
+        }
+        /// <summary>
+        /// Validate Emirates ID Number Format
+        /// </summary>
+        /// <param name="idNumber"> ex: 784-1934-1234567-1</param>
+        /// <returns></returns>
+        ///
+        private int ValidatePromoWithIdNumber(string idNumber, string promoCode, string devicesId, int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                int age = 0;
+                string DOB = "";
+                int Count = 0;
+                CAS_ServicesIntegration CAS_ServicesIntegrationObj = new CAS_ServicesIntegration();
+
+                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag)
+                {
+                    if (Regex.Match(idNumber.Trim(), @"^(784)([0-9]{12})").Success)
+                    {
+                        DOB = idNumber.Substring(3, 4);
+                        age = DateTime.Now.Year - Convert.ToInt32(DOB);
+                        if (age >= 21)//to do config
+                        {
+                            Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
+                            if (bookednumber == null)
+                            {
+                                var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());
+                                if (result.Code == "0")
+                                {
+                                    foreach (var item in result.ActivatedSIMs)
+                                    {
+                                        if (db.Booked_Numbers.Any(x => x.BookedNumber == item.MSISDN && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null))
+                                        {
+                                            Count++;
+                                            if (Count >= LimitPromoCodeToEID)
+                                                return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                                        }
+                                    }
+                                }
+                                return 0;//Success
+                            }
+                            else
+                            {
+                                return -4; //"FAILED - This IDNumber Already Reserved same Promo";
+                            }
+                        }
+                        else
+                        {
+                            return -5;// "FAILED - User Is Underage";
+                        }
+                    }
+                    else
+                    {
+                        return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                    }
+                }
+                else
+                {
+                    return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                }
+            }
+        }
+        /// <summary>
+        /// Remove Special Characters
+        /// </summary>
+        /// <param name="str"></param>
+        /// <returns></returns>
+        public static string RemoveSpecialCharacters(string str)
+        {
+            return Regex.Replace(str, "[^a-zA-Z0-9_.]+", "", RegexOptions.Compiled);
+        }
+        /// <summary>
+        /// Validate Promo With DevicesId
+        /// </summary>
+        /// <param name="devicesId"></param>
+        /// <returns></returns>
+        private bool ValidatePromoWithDevicesId(string devicesId)
+        {
+            bool result = true;
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (devicesId != null)
+                    result = db.Booked_Numbers.Any(x => x.Registration.DeviceId == devicesId && x.PromotionID != null && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                else
+                    return result;
+            }
+            return result;
+        }
+    }
+}

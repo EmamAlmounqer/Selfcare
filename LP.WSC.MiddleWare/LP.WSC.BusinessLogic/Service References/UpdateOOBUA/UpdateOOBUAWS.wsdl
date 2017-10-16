@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://Eska/Billing/ServicesManager/VMKSA/" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://Eska/Billing/ServicesManager/VMKSA/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <s:schema elementFormDefault="qualified" targetNamespace="http://Eska/Billing/ServicesManager/VMKSA/">
+      <s:element name="UpdateOOBUA">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="PhoneNo" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="Amount" type="s:decimal" />
+            <s:element minOccurs="1" maxOccurs="1" name="OperationType" type="tns:OOBUAOperationType" />
+            <s:element minOccurs="0" maxOccurs="1" name="UserName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="Password" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:simpleType name="OOBUAOperationType">
+        <s:restriction base="s:string">
+          <s:enumeration value="Decrease" />
+          <s:enumeration value="Increase" />
+        </s:restriction>
+      </s:simpleType>
+      <s:element name="UpdateOOBUAResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="UpdateOOBUAResult">
+              <s:complexType mixed="true">
+                <s:sequence>
+                  <s:any />
+                </s:sequence>
+              </s:complexType>
+            </s:element>
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+    </s:schema>
+  </wsdl:types>
+  <wsdl:message name="UpdateOOBUASoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateOOBUA" />
+  </wsdl:message>
+  <wsdl:message name="UpdateOOBUASoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateOOBUAResponse" />
+  </wsdl:message>
+  <wsdl:message name="UpdateOOBUAHttpGetIn">
+    <wsdl:part name="PhoneNo" type="s:string" />
+    <wsdl:part name="Amount" type="s:string" />
+    <wsdl:part name="OperationType" type="s:string" />
+    <wsdl:part name="UserName" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateOOBUAHttpGetOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:message name="UpdateOOBUAHttpPostIn">
+    <wsdl:part name="PhoneNo" type="s:string" />
+    <wsdl:part name="Amount" type="s:string" />
+    <wsdl:part name="OperationType" type="s:string" />
+    <wsdl:part name="UserName" type="s:string" />
+    <wsdl:part name="Password" type="s:string" />
+  </wsdl:message>
+  <wsdl:message name="UpdateOOBUAHttpPostOut">
+    <wsdl:part name="Body" />
+  </wsdl:message>
+  <wsdl:portType name="UpdateOOBUAWSSoap">
+    <wsdl:operation name="UpdateOOBUA">
+      <wsdl:input message="tns:UpdateOOBUASoapIn" />
+      <wsdl:output message="tns:UpdateOOBUASoapOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="UpdateOOBUAWSHttpGet">
+    <wsdl:operation name="UpdateOOBUA">
+      <wsdl:input message="tns:UpdateOOBUAHttpGetIn" />
+      <wsdl:output message="tns:UpdateOOBUAHttpGetOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:portType name="UpdateOOBUAWSHttpPost">
+    <wsdl:operation name="UpdateOOBUA">
+      <wsdl:input message="tns:UpdateOOBUAHttpPostIn" />
+      <wsdl:output message="tns:UpdateOOBUAHttpPostOut" />
+    </wsdl:operation>
+  </wsdl:portType>
+  <wsdl:binding name="UpdateOOBUAWSSoap" type="tns:UpdateOOBUAWSSoap">
+    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UpdateOOBUA">
+      <soap:operation soapAction="http://Eska/Billing/ServicesManager/VMKSA/UpdateOOBUA" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UpdateOOBUAWSSoap12" type="tns:UpdateOOBUAWSSoap">
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UpdateOOBUA">
+      <soap12:operation soapAction="http://Eska/Billing/ServicesManager/VMKSA/UpdateOOBUA" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UpdateOOBUAWSHttpGet" type="tns:UpdateOOBUAWSHttpGet">
+    <http:binding verb="GET" />
+    <wsdl:operation name="UpdateOOBUA">
+      <http:operation location="/UpdateOOBUA" />
+      <wsdl:input>
+        <http:urlEncoded />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:binding name="UpdateOOBUAWSHttpPost" type="tns:UpdateOOBUAWSHttpPost">
+    <http:binding verb="POST" />
+    <wsdl:operation name="UpdateOOBUA">
+      <http:operation location="/UpdateOOBUA" />
+      <wsdl:input>
+        <mime:content type="application/x-www-form-urlencoded" />
+      </wsdl:input>
+      <wsdl:output>
+        <mime:content part="Body" type="text/xml" />
+      </wsdl:output>
+    </wsdl:operation>
+  </wsdl:binding>
+  <wsdl:service name="UpdateOOBUAWS">
+    <wsdl:port name="UpdateOOBUAWSSoap" binding="tns:UpdateOOBUAWSSoap">
+      <soap:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/UpdateOOBUAWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UpdateOOBUAWSSoap12" binding="tns:UpdateOOBUAWSSoap12">
+      <soap12:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/UpdateOOBUAWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UpdateOOBUAWSHttpGet" binding="tns:UpdateOOBUAWSHttpGet">
+      <http:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/UpdateOOBUAWS.asmx" />
+    </wsdl:port>
+    <wsdl:port name="UpdateOOBUAWSHttpPost" binding="tns:UpdateOOBUAWSHttpPost">
+      <http:address location="http://10.4.1.77/Services/VMKSAServices/WebSelfCare/UpdateOOBUAWS.asmx" />
+    </wsdl:port>
+  </wsdl:service>
+</wsdl:definitions>

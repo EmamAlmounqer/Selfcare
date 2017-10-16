@@ -1,0 +1,79 @@
+﻿using LP.WSC.Core.Utilites;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.ServiceModel;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LP.WSC.Micro.DataContact.ExternalApis
+{
+    [ServiceContract]
+    public interface ISCExternalApis
+    {
+        [OperationContract]
+        booleanResult CheckExistingEmail(string email);
+        [OperationContract]
+        UpdateEmailRequestResponse UpdateEmailRequest(string NewEmail, string OldEmail);
+        [OperationContract]
+        DetailsResponse GetDetails(string Param, int ID);
+        [OperationContract]
+        SavedPlanResponse GetSavesdPlan(string MSISDN);
+        [OperationContract]
+        BookedNumberResponse GetUserBookedNumbers(string Email);
+        [OperationContract]
+        GetSavedRequestMNPResponse GetSavedRequestMNP(string Email);
+        [OperationContract]
+        CustomerDetailsResponse GetCustomerDetails(string Email);
+        [OperationContract]
+        CheckOperation checkRequestedOperation(string email);
+        [OperationContract]
+        RandomNumberResponse GetRandomNumber(string email);
+        [OperationContract]
+        booleanResult Redeemnumber(string MSISDN);
+        [OperationContract(Name = "Register")]
+        RegisterResponse Register(string email);
+        [OperationContract]
+        booleanResult Terminatenumber(string MSISDN);
+        [OperationContract]
+        GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN);
+        [OperationContract]
+        FlowStatusesResponse FlowStatuses(string email);
+        [OperationContract]
+        booleanResult VerifiEmailAddress(string email);
+        [OperationContract]
+        NotifiDLGeneratorResponse NotificationDeepLinkingGenerator(NotifiDLGeneratorRequest request);
+        [OperationContract]
+        booleanResult UpdateSavedMNP(string email, int status);
+        [OperationContract]
+        GetActiveCreditCardIDsByMSISDNsResponse GetActiveCreditCardIDsByMSISDNs(List<string> MSISDNs);
+        [OperationContract]
+        DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorById(int operationId, string email);
+        [OperationContract]
+        GetMSISDNsByCreditCardIDsResponse GetMSISDNsByCreditCardIDs(List<int> CreditCardIDs);
+        [OperationContract]
+        booleanResult SIMActivated(string MSISDN, string IMSI, string dealerCode);
+        [OperationContract]
+        booleanResult CancelCommitedNumber(string MSISDN);
+        [OperationContract]
+        GetDeiveryInfoResponse GetDeiveryInfomation(string email);
+        [OperationContract]
+        booleanResult ExtendInitialNumberToChange(string email);
+        [OperationContract]
+        booleanResult TerminationAccount(string email);
+        [OperationContract]
+        GetOngoingDeliveryResponse GetOngoingDeliveryData();
+        [OperationContract(Name = "RegisterWithContact")]
+        RegisterResponse Register(string email, string contactNumber);
+        [OperationContract]
+        booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction);
+        [OperationContract]
+        booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest);
+        [OperationContract]
+        booleanResult AddHomeScreenNotification(int notificationId, string email, DateTime startDate, DateTime? endDate);
+        [OperationContract]
+        UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate);
+        [OperationContract]
+        CustomerAge GetCustomerAge(string email);
+    }
+}

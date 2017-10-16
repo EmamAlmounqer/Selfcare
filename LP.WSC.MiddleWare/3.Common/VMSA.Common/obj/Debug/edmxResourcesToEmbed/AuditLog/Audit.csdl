@@ -1,0 +1,39 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Schema Namespace="AuditLogModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+  <EntityContainer Name="AuditLogEntities" p1:LazyLoadingEnabled="true">
+    <EntitySet Name="AuditLogs" EntityType="AuditLogModel.AuditLog" />
+    <EntitySet Name="MethodTraces" EntityType="AuditLogModel.MethodTrace" />
+  </EntityContainer>
+  <EntityType Name="AuditLog">
+    <Key>
+      <PropertyRef Name="Id" />
+    </Key>
+    <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Type="String" Name="Application" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Type="String" Name="ChannelName" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Type="String" Name="ChannelIPAddress" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Type="Guid" Name="ConversationId" Nullable="false" />
+    <Property Type="Int32" Name="Ordinal" Nullable="false" />
+    <Property Type="DateTime" Name="Timestamp" Nullable="false" Precision="3" />
+    <Property Type="Boolean" Name="Succeeded" Nullable="false" />
+    <Property Type="String" Name="Message" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Type="String" Name="Parameters" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Type="String" Name="MemberName" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Type="String" Name="SourceFilePath" MaxLength="Max" FixedLength="false" Unicode="false" />
+    <Property Type="Int32" Name="SourceLineNumber" />
+  </EntityType>
+  <EntityType Name="MethodTrace">
+    <Key>
+      <PropertyRef Name="ID" />
+    </Key>
+    <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+    <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="ConversationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="Headers" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+    <Property Name="Request" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Response" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+    <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+    <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
+    <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+  </EntityType>
+</Schema>

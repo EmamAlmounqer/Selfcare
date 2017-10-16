@@ -1,0 +1,372 @@
+﻿@{
+    ViewBag.Title = "Queuing ,";
+}
+
+<link href="~/Content/bootstrap.min.css" rel="stylesheet" />
+<div id="loading" style="display: none">
+    <img id="loading-image" src="~/Images/loading.gif" class="img-responsive center-block" alt="Loading..." />
+</div>
+
+@section featured {
+    <section class="featured">
+        <div class="content-wrapper" style="color: white">
+            <hgroup class="title">
+                <h4>@ViewBag.Title</h4>
+                <h4>@ViewBag.Message</h4>
+            </hgroup>
+
+            <div class="container-fluid">
+                <div class="row">
+                    <div id="flip_panel_Qsetting" class="col-md-12 col-sm-12 col-xs-12  flip_panel">
+                        <div style="float: left">
+                            <img width="30px" height="30px" src="~/Images/SearchUsers.png" />Get Users</div>
+                        <div style="float: right">
+                            <img src="~/Images/dots.png" width="30px" height="30px" /></div>
+                    </div>
+                    <div id="flip_panel_Qsetting_container" class="col-md-12 col-sm-12 col-xs-12 flip_panel_container" style="display: block">
+
+                        <br />
+                        <form class="form-horizontal">
+                            <div class="form-group">
+                                <div class=" col-md-2 col-sm-3 col-xs-5 ">
+                                    <label for="LBLSocialShare" class="control-label">Select Count</label>
+                                </div>
+                                <div class="col-md-2 col-sm-3 col-xs-7 " style="color: black">
+                                    <select id="DDLUsersCount" style="height: 33px">
+                                        <option value="-99">Please Select</option>
+                                        <option value="10">10-Rows</option>
+                                        <option value="20" selected="selected">25-Rows</option>
+                                        <option value="50">50-Rows</option>
+                                        <option value="100">100-Rows</option>
+                                        <option value="200">200-Rows</option>
+                                        <option value="300">300-Rows</option>
+                                        <option value="500">500-Rows</option>
+                                    </select>
+
+                                </div>
+                                <div class="col-sm-4 col-xs-12 " style="color: black">
+                                    <button type="button" id="BTNGetUsers1" class="btn btn-primary col-sm-5 col-xs-12">GetUsers</button>
+                                </div>
+                            </div>
+
+                        </form>
+                        <br />
+                        <table id="TBLusers" class="table table-bordered" style="display: none;font-size:11px">
+                            <tbody>
+                                <tr>
+                                    @*<th>#</th>*@
+                                    <th>Email</th>
+                                    <th>head</th>
+                                    <th>Order</th>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <br />
+
+                    </div>
+                </div>
+
+                <br />
+                <div class="row">
+                    <div id="flip_panel_user" class="col-md-12 col-sm-12 col-xs-12  flip_panel">
+                        <div style="float: left">
+                            <img width="30px" height="30px" src="~/Images/SearchUser.png" />Find User</div>
+                        <div style="float: right">
+                            <img src="~/Images/dots.png" width="30px" height="30px" /></div>
+                    </div>
+                    <div id="flip_panel_user_container" class="col-md-12 col-sm-12 col-xs-12 flip_panel_container">
+
+                        <br />
+                        <form class="form-horizontal">
+                            <div class="form-group">
+                                <div class="col-sm-1 col-xs-2 ">
+                                    <label for="inputEmail" class="control-label">Email</label>
+                                </div>
+                                <div class="col-sm-8 col-xs-12">
+                                    <input type="search" id="TXTsearch" class="form-control" placeholder="email@example.com">
+                                </div>
+                                <button type="button" id="BTNsearch1" class="btn btn-primary col-sm-2 hidden-xs">Search</button>
+                            </div>
+                            <button type="button" id="BTNsearch2" class="btn btn-primary visible-xs-block col-xs-12">Search</button>
+                        </form>
+                        <br />
+                        <table id="TBLuser" class="table table-bordered" style="display: none">
+                            <tbody>
+                                <tr>
+                                    <th>Email</th>
+                                    <th>Ahead</th>
+                                    <th>Order</th>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <br />
+
+
+                        <form class="form-horizontal" id="BumpUpProperties" style="display: none">
+                            <div class="form-group">
+
+                                <div class="col-sm-2 col-xs-7 ">
+                                    <label for="inputEmail" class="control-label">BumpUp</label>
+                                </div>
+
+                                <div class="col-md-2 col-sm-3 col-xs-4 " style="color: black; display: none">
+                                    <select id="DDLBumpUp" style="height: 33px">
+                                        <option value="-99">Please Select</option>
+                                        <option value="2" selected="selected">Social share</option>
+                                    </select>
+
+                                </div>
+                                <div class="col-md-3 col-sm-3 col-xs-7 " id="DivDDLSocialshare" style="color: black;">
+                                    <select id="DDLSocialshare" style="height: 33px">
+                                    </select>
+
+                                </div>
+                                <div class="col-md-4 col-sm-3 col-xs-4 " id="DivBTNBumpUp">
+                                    <button type="button" id="BTNBumpUp" class="btn btn-primary col-md-4  col-xs-12">BumpUp</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+}
+
+@section scripts
+{
+    <script type="text/javascript">
+        $(document).ready(function () {
+
+            GetUsersAjax(25);
+            GetSocialshareTypeAjax();
+
+            $("#flip_panel_user").click(function () {
+                $("#flip_panel_user_container").slideToggle("fast");
+
+            });
+            $("#flip_panel_Qsetting").click(function () {
+                $("#flip_panel_Qsetting_container").slideToggle("fast");
+            });
+            //Search
+            $('#BTNsearch1, #BTNsearch2').click(function () {
+                SearchUserAjax();
+            });
+            //fill Social share Type 
+            $('#DDLBumpUp').change(function () {
+                if (this.value == -99) {
+                    $('#DivBTNBumpUp').css('display', 'none');
+                }
+                else {
+                    $('#DivBTNBumpUp').css('display', '');
+                }
+
+                if (this.value == 2) {
+                    $('#DivDDLSocialshare').css('display', '');
+                    GetSocialshareTypeAjax();
+                }
+                else {
+                    $('#DivDDLSocialshare').css('display', 'none');
+                }
+            });
+            //change Text for Social share Type DDL And store SocialTypeID
+            $('#DDLSocialshare').on('change', function () {
+                var x = this.value;
+                storeData('socialId', this.value);
+                $('#DivBTNBumpUp').css('display', '');
+            });
+
+            //BumpUp For user
+            $('#BTNBumpUp').click(function () {
+                if (confirm('BumpUp user,Are you sure?'))
+                    BumpUpUserAjax();
+
+            });
+
+
+            $('#DDLUsersCount').on('change', function () {
+                if (this.value != -99) {
+                    storeData('CountOfRows', this.value);
+                    $('#BTNGetUsers1').css('display', '');
+                }
+                else {
+                    $('#BTNGetUsers1').css('display', 'none');
+
+                }
+            });
+
+            $('#BTNGetUsers1').click(function () {
+                var rowCount = $("body").data('CountOfRows');
+                if (rowCount == null)
+                    rowCount = 25;
+                GetUsersAjax(rowCount);
+            });
+        });
+
+
+        function fillUsers(response) {
+            var TBLuser = $('#TBLusers')
+            TBLuser.find('tr:gt(0)').remove()
+            if (response.length > 0) {
+                TBLuser.css('display', '');
+            }
+            else {
+                TBLuser.css('display', 'none');
+            }
+            for (var i = 0; i < response.length; i++) {
+                TBLuser.find('tbody')
+               .append(
+               '<tr>' +
+               //'<td>' + (i + 1) + '</td>' +
+               '<td>' + response[i].Email + '</td>' +
+                '<td>' + response[i].Position + '</td>' +
+               '<td>' + response[i].Order + '</td></tr>'
+               )
+            }
+        }
+
+        function SearchUserAjax() {
+
+            var TXTsearch = $('#TXTsearch');
+            if ($.trim(TXTsearch.val()) != '') {
+                if (isValidEmail(TXTsearch.val())) {
+                    $.ajax({
+                        url: '/AdministrationTool/Home/Search',
+                        type: 'GET',
+                        data: { email: TXTsearch.val() },
+                        dataType: 'json',
+                        contentType: 'application/json; charset=utf-8',
+                        success: function (response) {
+                            fillUser(response);
+                        },
+                        beforeSend: function () {
+                            $('#loading').show();
+                        },
+                        complete: function () {
+                            $('#loading').hide();
+                        },
+                        error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+                        cache: false
+                    });
+                }
+                else {
+                    alert('InValid email format.')
+                }
+            }
+            else {
+                alert('Please fill the email field.')
+            }
+        }
+
+        function BumpUpUserAjax() {
+            var socialId = parseInt($("body").data('socialId'));
+            $.ajax({
+                url: '/AdministrationTool/Home/BumpUp',
+                type: 'POST',
+                data: "{SocialSharingType:'" + parseInt(socialId) + "', regId:'" + $("body").data('userId') + "'}",
+                dataType: 'json',
+                contentType: 'application/json; charset=utf-8',
+                beforeSend: function () {
+                    $('#loading').show();
+                },
+                complete: function () {
+                    $('#loading').hide();
+                    SearchUserAjax();
+                    alert('Updated successfully.');
+
+                },
+                error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+            });
+        }
+
+        function fillUser(response) {
+            var TBLuser = $('#TBLuser')
+            TBLuser.find('tr:gt(0)').remove()
+            if (response.length > 0) {
+                TBLuser.css('display', '');
+                $('#BumpUpProperties').css('display', '');
+            }
+            else {
+                TBLuser.css('display', 'none');
+                $('#BumpUpProperties').css('display', 'none');
+            }
+            for (var i = 0; i < response.length; i++) {
+                TBLuser.find('tbody')
+               .append(
+               '<tr>' +
+               '<td>' + response[i].Email + '</td>' +
+                '<td>' + response[i].Position + '</td>' +
+               '<td>' + response[i].Order + '</td></tr>'
+               )
+                if (response.length == 1)
+                    storeData('userId', response[i].ID);
+            }
+        }
+
+        function fillSocialshareType(response) {
+            ddl = $('#DDLSocialshare');
+            ddl.empty();
+            for (var i = 0; i < response.length; i++) {
+                ddl.append('<option value=' + response[i].ID + '>' + response[i].Name + '</option>');
+            }
+            if (response.length > 0)
+                storeData('socialId', response[0].ID);
+        }
+
+        function storeData(key, value) {
+            $("body").data(key, value);
+        }
+
+        function GetUsersAjax(Rows) {
+            $.ajax({
+                url: '/AdministrationTool/Home/Getusers',
+                type: 'GET',
+                data: { count: Rows },
+                dataType: 'json',
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    fillUsers(response);
+                },
+                beforeSend: function () {
+                    $('#loading').show();
+                },
+                complete: function () {
+                    $('#loading').hide();
+                },
+                error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+                cache: false
+            })
+        }
+
+        function GetSocialshareTypeAjax() {
+            $.ajax({
+                url: '/AdministrationTool/Home/GetSocialshareType',
+                type: 'GET',
+                dataType: 'json',
+                contentType: 'application/json; charset=utf-8',
+                success: function (response) {
+                    fillSocialshareType(response);
+                },
+                beforeSend: function () {
+                    $('#loading').show();
+                },
+                complete: function () {
+                    $('#loading').hide();
+                },
+                error: function (xhr, ajaxOptions, thrownError) { alert(xhr.responseText); },
+                cache: false
+            });
+        }
+
+        function isValidEmail(emailText) {
+            var pattern = new RegExp(/^((([a-z]|\d|[!#\$%&'\*\+\-\/=\?\^_`{\|}~]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+(\.([a-z]|\d|[!#\$%&'\*\+\-\/=\?\^_`{\|}~]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])+)*)|((\x22)((((\x20|\x09)*(\x0d\x0a))?(\x20|\x09)+)?(([\x01-\x08\x0b\x0c\x0e-\x1f\x7f]|\x21|[\x23-\x5b]|[\x5d-\x7e]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(\\([\x01-\x09\x0b\x0c\x0d-\x7f]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF]))))*(((\x20|\x09)*(\x0d\x0a))?(\x20|\x09)+)?(\x22)))@@((([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|\d|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))\.)+(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])|(([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])([a-z]|\d|-|\.|_|~|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])*([a-z]|[\u00A0-\uD7FF\uF900-\uFDCF\uFDF0-\uFFEF])))\.?$/i);
+            return pattern.test(emailText);
+        };
+
+</script>
+}
+

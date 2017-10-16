@@ -1,0 +1,12 @@
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\LP.WSC.DataContracts.dll.config
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\LP.WSC.DataContracts.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\LP.WSC.DataContracts.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.SqlServer.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\WCF.Validation.Engine.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\WCF.Validation.Engine.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.xml
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.SqlServer.xml
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.csprojResolveAssemblyReference.cache
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.pdb

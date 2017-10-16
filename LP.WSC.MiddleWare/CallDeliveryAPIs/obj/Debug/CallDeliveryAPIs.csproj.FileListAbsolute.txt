@@ -1,0 +1,9 @@
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.csprojResolveAssemblyReference.cache
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\CallDeliveryAPIs.dll.config
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\CallDeliveryAPIs.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\CallDeliveryAPIs.pdb
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\EntityFramework.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\EntityFramework.SqlServer.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\Newtonsoft.Json.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.dll
+F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.pdb

@@ -1,0 +1,1 @@
+D:\git_LP.WSC.Middleware\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.ServiceAPIHost\obj\Debug\LP.WSC.ServiceAPIHost.csprojResolveAssemblyReference.cache

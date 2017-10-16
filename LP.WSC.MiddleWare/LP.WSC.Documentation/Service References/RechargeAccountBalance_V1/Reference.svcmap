@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="c6b1712c-4085-4552-9e96-8e7ee4383589" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/RechargeAccountBalance/V1/RechargeAccountBalance.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="SCRechargeAccountBalance.wsdl" MetadataType="Wsdl" ID="85520e94-be45-436e-b10a-ccd7d904c6ea" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeAccountBalance/V1/RechargeAccountBalance.svc?wsdl" />
+    <MetadataFile FileName="RechargeAccountBalance.disco" MetadataType="Disco" ID="21698514-8797-434d-8205-362b440c0d35" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeAccountBalance/V1/RechargeAccountBalance.svc?disco" />
+    <MetadataFile FileName="RechargeAccountBalance.xsd" MetadataType="Schema" ID="be9639a5-88c6-4d5e-83f2-1adb485aa0d5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeAccountBalance/V1/RechargeAccountBalance.svc?xsd=xsd3" />
+    <MetadataFile FileName="RechargeAccountBalance1.xsd" MetadataType="Schema" ID="9a7dade1-a400-41dc-8e5d-ea91675dc39f" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeAccountBalance/V1/RechargeAccountBalance.svc?xsd=xsd2" />
+    <MetadataFile FileName="RechargeAccountBalance2.xsd" MetadataType="Schema" ID="5f65338d-4f52-40a4-964a-fe4ca8cc3d37" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeAccountBalance/V1/RechargeAccountBalance.svc?xsd=xsd1" />
+    <MetadataFile FileName="RechargeAccountBalance3.xsd" MetadataType="Schema" ID="06bc7494-df39-4103-a76f-eb8f3bb591b8" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/RechargeAccountBalance/V1/RechargeAccountBalance.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

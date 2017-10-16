@@ -1,0 +1,158 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using LP.WSC.Core.General;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
+using LP.WSC.Core.SecurityManagement;
+using System.Configuration;
+using LP.WSC.Micro.DataContact.Register;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.CRMIntegration;
+
+namespace LP.WSC.Micro.Register
+{
+    public class RegisterOperation
+    {
+        private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private ValidationMsg validationMsg=new ValidationMsg();
+
+        public booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
+        {
+            Registration reg = new Registration();
+            Registration regUsingDeviceID=null;
+            int RegistarionId = 0;
+            booleanResult result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email=="DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
+                    if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data==null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email="+Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                        result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                        return result;
+                    }
+                    reg = new Registration()
+                    {
+                        Email = Email,
+                        AcountStatus = (int)StatusCode.RegisteredInWSC,
+                        DateTime = DateTime.Now,
+                        IsActive = true,
+                        ChannelID = ChannelID,
+                        Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                        DeviceId = DeviceID,
+                    };
+
+                    if (AddCusomer.Data != null)
+                    {
+                        if (AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                        {
+                            reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
+                            reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                            result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                            return result;
+                        }
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                        result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                        return result;
+                    }
+                    if (isSocial)
+                    {
+                        reg.IsEmailVerified = true;
+                    }
+                    db.Registration.Add(reg);
+                    db.SaveChanges();
+                    RegistarionId = reg.ID;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    result.Response = validationMsg[ResponseCode.LpGeneralerror].Result;
+                    return result;
+                }
+                string BookedNumber = string.Empty;
+                if (regUsingDeviceID != null)
+                {
+                    Booked_Numbers number = regUsingDeviceID.Booked_Numbers.FirstOrDefault(p => p.RegId == regUsingDeviceID.ID && p.ReservationStatus == (int)ReservationType.initial);
+                    if (number != null)
+                        BookedNumber = number.BookedNumber;
+                    HttpClientContext.Add("BookedNumber", BookedNumber);
+                }
+                CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register");
+            }
+            HttpClientContext.Add("uniqueDeviceId", DeviceID);
+            result.Response = validationMsg[ResponseCode.Success].Result;
+            return result;
+        }
+
+        public ResponseResult SendVerifyCodeToEmail(string Email, int? RegistarionId, string deviceID)
+        {
+            string code = CommonUtilites.GeneratePin();
+            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            List<@params> param = new List<@params>();
+            param.Add(new @params { key = "email", value = Email });
+            param.Add(new @params { key = "code", value = code });
+            string Url = deepLinkingGeneration.GetDeepLinking("email_verification", "verify_email", param);
+            HttpClientContext.Add("URl_VerificationCode_DP", Url);
+            HttpClientContext.Add("uniqueDeviceId", deviceID);
+            HttpClientContext.Add("ResponseCode", "9");
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var allUserCodes = db.VerifyEmail.Where(z => z.AccountID == RegistarionId);
+                    db.VerifyEmail.RemoveRange(allUserCodes);
+                    if (RegistarionId == null)
+                    {
+                        var user = db.Registration.FirstOrDefault(z => z.Email == Email);
+                        if (user != null)
+                            RegistarionId = user.ID;
+                        else
+                            return (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                    }
+                    //ADD RECORD TO VERFICATION TABLE
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = RegistarionId,
+                        Code = code,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)MonitoredProcesses.resetPassword,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                        Status = 1
+
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                return (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+        }
+
+        public ResponseResult ConfirmRegistrationEmail(string Email, string Key)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                var user = db.Registration.FirstOrDefault(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase));
+                var verifyEmail = user.VerifyEmail.FirstOrDefault();
+                if (verifyEmail != null)
+                {
+                    if (user.VerifyEmail.FirstOrDefault().Code == Key)
+                    {
+                        verifyEmail.IsVerified = true;
+                        db.SaveChanges();
+                        return (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
+                }
+                return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+        }
+    }
+}

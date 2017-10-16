@@ -1,0 +1,400 @@
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SecurityManagement;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContact.PasswordManagement;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+
+namespace LP.WSC.Micro.PasswordManagement
+{
+    public class PasswordOperation : OperationBase
+    {
+        private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+        private static int waitToRetryGenerateDL = Convert.ToInt32(ConfigurationManager.AppSettings["waitToRetryGenerateDL"]);
+
+        private ResponseResult Result;
+        private ValidationMsg validationMsg;
+        internal PasswordOperation()
+            : base()
+        {
+            Result = new ResponseResult();
+            validationMsg = new ValidationMsg();
+
+        }
+
+        internal ResponseResult ChangePassword(string newPassword, string oldPassword)
+        {
+            using (var db = new WSCEntities())
+            {
+                string Email = string.Empty;
+                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+                {
+                    Email = ClientContext.Instance["Email"].Trim();
+                }
+                var user = db.Registration.FirstOrDefault(z => z.Email.Equals(Email, StringComparison.OrdinalIgnoreCase) && z.IsActive);
+                if (user != null)
+                {
+                    if(string.IsNullOrWhiteSpace(user.Password))
+                    {
+                        var returnparam= (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        returnparam.ErrorMessage= returnparam.ErrorMessage + " password may be not set.";
+                        return returnparam;
+                    }
+                    if (CommonSecurity.DecryptPassword(user.Password) == oldPassword)
+                    {
+                        if (newPassword != CommonSecurity.DecryptPassword(user.Password))
+                        {
+                            if (CommonUtilites.ValidPassword(newPassword))
+                            {
+                                user.Password = CommonSecurity.EncryptPassword(newPassword);
+                                db.SaveChanges();
+                                CommonSession.ClearSessionsDBExceptSessionID(Email, ClientContext.APISessionId());
+                            }
+                            else
+                            {
+                                return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                            }
+                        }
+                        else
+                        {
+                            return (new ValidationMsg())[ResponseCode.NewPasswordSameAsOldPassword].Result;
+                        }
+                    }
+                    else return (new ValidationMsg())[ResponseCode.OldPasswordInvalid].Result;
+                }
+                else return (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                string DeviceId = string.Empty;
+                if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                    DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                else
+                {
+                    if (user != null && !string.IsNullOrEmpty(user.DeviceId))
+                        DeviceId = user.DeviceId;
+                }
+                HttpClientContext.Add("uniqueDeviceId", DeviceId);
+                return (new ValidationMsg())[ResponseCode.Success].Result; 
+            }
+        }
+        internal ResponseResult VerifyPassword(string Password)
+        {
+            using (var db = new WSCEntities())
+            {
+                string Email = string.Empty;
+                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+                {
+                    Email = ClientContext.Instance["Email"].Trim();
+
+                }
+                var user = db.Registration.FirstOrDefault(z => z.Email.Equals(Email, StringComparison.OrdinalIgnoreCase) && z.IsActive);
+                if (user != null)
+                {
+                    if (CommonSecurity.DecryptPassword(user.Password) != Password)
+                    {
+                        return (new ValidationMsg())[ResponseCode.OldPasswordInvalid].Result;
+                    }
+
+                }
+                else return (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+            }
+            return (new ValidationMsg())[ResponseCode.Success].Result;
+        }
+        internal ResponseResult SendResetPasswordEmail(string email)
+        {
+            int regId = 0;
+            string verficationCode = string.Empty;
+            string BookedNumber = string.Empty;
+
+            using (var db = new WSCEntities())
+            {
+                var user = db.Registration.FirstOrDefault(x => x.Email.Equals(email, StringComparison.OrdinalIgnoreCase));
+
+                if (user == null)//NOT REGISTERED EMAIL
+                    return (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+
+                regId = user.ID;
+
+                int blockDurationInMin = 0;
+                if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendResetPasswordEmail, out blockDurationInMin))
+                {
+                    ResponseResult responseResult = new ResponseResult();
+                    responseResult = (new ValidationMsg())[ResponseCode.LoginBlocked].Result;
+                    if (ClientContext.Instance["ReleaseBlockedTime"] == null)
+                        ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
+                    responseResult.ErrorMessage = string.Format(responseResult.ErrorMessage, "your account will be released after " + blockDurationInMin.ToString() + " minutes");
+                    return responseResult;
+                }
+                //GENERATE VERFICATION CODE
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.RegID != 0 && p.ExpiryDate > DateTime.Now && p.Status == 1);
+                if (ExistVerification != null)
+                    verficationCode = ExistVerification.Code;
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    //ADD RECORD TO VERFICATION TABLE
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = regId,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)MonitoredProcesses.resetPassword,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                        Status = 1
+
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+                Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.initial);
+                if (number != null)
+                    BookedNumber = number.BookedNumber;
+            }
+            int responseCode = 0;
+            for (int i = 0; i < waitToRetryGenerateDL; i++)
+            {
+                SendCodeToEmail(email, verficationCode, BookedNumber, out responseCode);
+                if (responseCode == 0)
+                    break;
+                else
+                    System.Threading.Thread.Sleep(500);
+                if (waitToRetryGenerateDL - 1 == i)
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Generate DeepLink","email="+email+",Number of Retry="+ waitToRetryGenerateDL.ToString());
+            }
+            if (responseCode == -1)
+                return (new ValidationMsg())[ResponseCode.FailedToGenerateDeepLinking].Result;
+            return (new ValidationMsg())[ResponseCode.Success].Result;
+        }
+
+        internal ResponseResult SetPassword(string email, string code, string newPassword, string lang)
+        {
+            string ChannelID = "";
+            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            List<@params> param = new List<@params>();
+            string Url = string.Empty;
+            bool flag = false;
+            param.Add(new @params { key = "email", value = email });
+            if (System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] != null)
+            {
+                ChannelID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"];
+            }
+            using (var db = new WSCEntities())
+            {
+                var verficationTbl = db.Verification.OrderByDescending(z => z.ID).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
+                if (verficationTbl != null)
+                {
+                    if (verficationTbl.Code == code)
+                    {
+                        HttpClientContext.Add("uniqueDeviceId", email);
+
+                        if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
+                        {
+                            if (CommonUtilites.ValidPassword(newPassword))
+                            {
+                              
+                                if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
+                                {
+                                    Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                    if (bookedNumber != null)
+                                    HttpClientContext.Add("ResponseCode", "9");
+                                    if (bookedNumber != null)
+                                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                                    else
+                                        HttpClientContext.Add("BookedNumber", string.Empty);
+                                }
+                                verficationTbl.Registration.Password = CommonSecurity.EncryptPassword(newPassword);
+                                verficationTbl.Registration.IsEmailVerified = true;
+                                verficationTbl.Status = 2;
+                                verficationTbl.UpdateTime = DateTime.Now;
+                                db.SaveChanges();
+                                if (ChannelID.ToLower() != "web")
+                                {
+                                    CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId());
+                                }
+                                for (int i = 0; i < 9; i++)
+                                {
+                                    if (flag == false)
+                                    {
+                                        try
+                                        {
+                                            Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
+                                            flag = true;
+                                        }
+                                        catch
+                                        {
+                                            flag = false;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        break;
+                                    }
+                                }
+                                HttpClientContext.Add("DP_AddPaymentDetails_URL", Url);
+                            }
+                            else
+                            {
+                                return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                            }
+                        }
+                        else
+                        {
+                            return (new ValidationMsg())[ResponseCode.ExpiredReservationCode].Result;
+                        }
+
+                    }
+                    else {
+                        return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
+                    }
+
+                }
+                else {
+
+                    return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                }
+            }
+            return (new ValidationMsg())[ResponseCode.Success].Result;
+        }
+
+        private ResponseResult SendCodeToEmail(string Email, string code, string BookedNumber,out int responseCode)
+        {
+            responseCode = 0;
+            string screenName = string.Empty;
+            bool isUserLoggedin = false;
+            string deviceID=string.Empty;
+            if(!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                deviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                isUserLoggedin = true;
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email);
+                if (!string.IsNullOrEmpty(deviceID) && registrationTbl == null)
+                    registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == deviceID);
+                if ((registrationTbl.DeviceId != null && registrationTbl.Booked_Numbers.Where(p => p.ReservationStatus == (int)ReservationType.initial).Count() >= 1) && !isUserLoggedin)
+                    screenName = "secondary";
+                else
+                {
+                    screenName = "primary";
+                }
+                DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                List<@params> param = new List<@params>();
+                 string Url = string.Empty;
+                 bool IsSocialLogin = false;
+                 if (ClientContext.Instance != null && ClientContext.Instance["IsSocialLogin"] != null)
+                 {
+                     IsSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
+                 }
+                else
+                {
+                    IsSocialLogin = db.RegistrationLoginProvider.Any(p => p.RegId == registrationTbl.ID);
+                }
+                 try
+                 {
+                     if (!string.IsNullOrEmpty(registrationTbl.Password) || IsSocialLogin)
+                     {
+                        param.Add(new @params { key = "email", value = Email });
+                        param.Add(new @params { key = "verification_code", value = code });
+                        if (!IsSocialLogin)
+                        {
+                            Url = deepLinkingGeneration.GetDeepLinking(screenName, "forgot_password", param);
+                            HttpClientContext.Add("ResponseCode", "10");
+                        }
+                        else
+                        {
+                            if (string.IsNullOrEmpty(registrationTbl.Password))
+                            {
+                                Url = deepLinkingGeneration.GetDeepLinking(screenName, "set_password", param);
+                                HttpClientContext.Add("ResponseCode", "9");
+                            }
+                            else
+                            {
+                                Url = deepLinkingGeneration.GetDeepLinking(screenName, "forgot_password", param);
+                                HttpClientContext.Add("ResponseCode", "10");
+                            }
+                        }                         
+                         HttpClientContext.Add("URl_ForgotPassword_DP", Url);
+                     }
+                     else
+                     {
+                         param.Add(new @params { key = "email", value = Email });
+                         param.Add(new @params { key = "code", value = code });
+                         Url = deepLinkingGeneration.GetDeepLinking("email_verification", "verify_email", param);
+                         HttpClientContext.Add("URl_VerificationCode_DP", Url);
+                     }
+                 }
+                catch{
+                    responseCode=-1;
+                }
+                 string DeviceId = string.Empty;
+                 if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                     DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                 else
+                     DeviceId = registrationTbl.DeviceId;
+                 HttpClientContext.Add("uniqueDeviceId", Email);
+                 HttpClientContext.Add("BookedNumber", BookedNumber);
+                return (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+        }
+
+        internal ResponseResult ValidateVerificationCode(string code,string Email)
+        {
+            ResponseResult responseResult = new ResponseResult();
+            string email = string.Empty;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                using (var db = new WSCEntities())
+                {
+                    Registration reg = db.Registration.FirstOrDefault(p => p.Email == Email);
+                    if (reg != null)
+                    {
+                        email = reg.Email;
+                    }
+                    else
+                    {
+                        responseResult = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                        return responseResult;
+                    }
+                }
+            }
+            using (var db = new WSCEntities())
+            {
+
+                var verficationTbl = db.Verification.OrderByDescending(z => z.ID).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
+                if (verficationTbl != null)
+                {
+                    if (verficationTbl.Code == code)
+                    {
+                        if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
+                        {
+                            verficationTbl.Registration.IsEmailVerified = true;
+                            db.SaveChanges();
+                            return (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                        else
+                        {
+                            return (new ValidationMsg())[ResponseCode.ExpiredReservationCode].Result;
+                        }
+                    }
+                    else
+                    {
+                        return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
+                    }
+                }
+                else
+                {
+
+                    return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                }
+            }
+        }
+    }
+}

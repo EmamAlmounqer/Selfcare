@@ -1,0 +1,22 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.General;
+
+namespace LP.WSC.Micro.DataContract.GetCurrentBalance
+{
+    [Serializable]
+    [DataContract]
+    public class CurrentBalanceResponse : ReturnResponse
+    {
+        [DataMember]
+        public string RemainingBalance { set; get; }
+        [DataMember]
+        public decimal RemainingBalanceValue { set; get; }
+        [DataMember]
+        public string Currency { set; get; }
+    }
+}

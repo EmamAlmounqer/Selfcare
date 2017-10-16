@@ -1,0 +1,630 @@
+﻿using System.Collections.Generic;
+using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContact.ExternalApis;
+using LP.WSC.Core.Utilites;
+using System;
+
+namespace LP.WSC.Micro.ExternalApis
+{
+    public class ExternalApisOperation
+    {
+        ExternalApis ExternalApisObj = new ExternalApis();
+
+        public booleanResult CheckExistingEmail(string email)
+        {
+            booleanResult Response = new booleanResult();
+            ExternalApis CheckExistingEmailObj = new ExternalApis();
+            bool result = CheckExistingEmailObj.CheckEmail(email);
+            if (result)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public DetailsResponse GetDetails(string Param, int ID)
+        {
+            DetailsResponse Response = new DetailsResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            Response = ExternalApisObj.GetDetails(Param, ID);
+            if (Response.Response.IsSuccess == true)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public FlowStatusesResponse FlowStatuses(string email)
+        {
+            FlowStatusesResponse Response = new FlowStatusesResponse();
+            string Email = string.Empty;
+            ExternalApis ExternalApisObj = new ExternalApis();
+
+            Response = ExternalApisObj.FlowStatuses(email);
+
+            return Response;
+        }
+
+
+        public SavedPlanResponse GetSavesdPlan(string MSISDN)
+        {
+            SavedPlanResponse Response = new SavedPlanResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetSavesdPlan(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public BookedNumberResponse GetUserBookedNumbers(string Email)
+        {
+            BookedNumberResponse Response = new BookedNumberResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int result = -1;
+            Response.ListResult = ExternalApisObj.GetUserBookedNumbers(Email, out result);
+            if (result == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public UpdateEmailRequestResponse UpdateEmailRequest(string NewEmail, string OldEmail)
+        {
+            UpdateEmailRequestResponse Response = new UpdateEmailRequestResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = ExternalApisObj.UpdateEmailRequest(NewEmail, OldEmail);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == 1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.TheNewEmailAlreadyExists].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public GetSavedRequestMNPResponse GetSavedRequestMNP(string Email)
+        {
+            GetSavedRequestMNPResponse Response = new GetSavedRequestMNPResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetSavedRequestMNP(Email, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.youDontHaveAnyNumberReservedToMNP].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.theEmailDoesNotHaveInitialMNP].Result;
+            }
+            else if (responseCode == -5)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.SignatureIdNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public CustomerDetailsResponse GetCustomerDetails(string Email)
+        {
+            CustomerDetailsResponse Response = new CustomerDetailsResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetCustomerDetails(Email, out responseCode);
+
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public CheckOperation checkRequestedOperation(string email)
+        {
+            CheckOperation Response = new CheckOperation();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = 0;
+            Response = ExternalApisObj.checkRequestedOperation(email, out responseCode);
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public RandomNumberResponse GetRandomNumber(string email)
+        {
+            RandomNumberResponse Response = new RandomNumberResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = 0;
+            Response = ExternalApisObj.GetRandomNumber(email, out responseCode);
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThisCustomerHasActiveNumber].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+
+        public RegisterResponse Register(string email)
+        {
+            RegisterResponse booleanResultobj = new RegisterResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj.CustomerId = ExternalApisObj.Register(email, "", "", out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.TheNewEmailAlreadyExists].Result;
+            }
+            else if (responseCode == -3)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public booleanResult Terminatenumber(string MSISDN)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            ExternalApisObj.Terminatenumber(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public booleanResult Redeemnumber(string MSISDN)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            ExternalApisObj.Redeemnumber(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public GetEmailByMsisdinResponse GetEmailByMsisdin(string MSISDN)
+        {
+            GetEmailByMsisdinResponse booleanResultobj = new GetEmailByMsisdinResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj.email = ExternalApisObj.GetEmailByMsisdin(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public booleanResult VerifiEmailAddress(string email)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            booleanResultobj.Response.IsSuccess = ExternalApisObj.VerifiEmailAddress(email);
+            if (booleanResultobj.Response.IsSuccess == true)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public NotifiDLGeneratorResponse NotificationDeepLinkingGenerator(NotifiDLGeneratorRequest request)
+        {
+            NotifiDLGeneratorResponse booleanResultobj = new NotifiDLGeneratorResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = 0;
+            booleanResultobj = ExternalApisObj.NotificationDeepLinkingGenerator(request, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public booleanResult UpdateSavedMNP(string email, int status)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            bool result = ExternalApisObj.UpdateSavedMNP(email, status);
+            if (result)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public GetActiveCreditCardIDsByMSISDNsResponse GetActiveCreditCardIDsByMSISDNs(List<string> MSISDNs)
+        {
+            ExternalApis ExternalApisObj = new ExternalApis();
+            GetActiveCreditCardIDsByMSISDNsResponse response = new GetActiveCreditCardIDsByMSISDNsResponse();
+            response.CreditCardIDs = ExternalApisObj.GetActiveCreditCardIDsByMSISDNs(MSISDNs);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+        public DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorById(int operationId, string email)
+        {
+            DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorByIdResponseobj = new DeepLinkingGeneratorByIdResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            DeepLinkingGeneratorByIdResponseobj.URL = ExternalApisObj.DeepLinkingGeneratorById(operationId, email, out responseCode);
+            if (responseCode == 0)
+            {
+                DeepLinkingGeneratorByIdResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                DeepLinkingGeneratorByIdResponseobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return DeepLinkingGeneratorByIdResponseobj;
+        }
+
+        public GetMSISDNsByCreditCardIDsResponse GetMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
+        {
+            ExternalApis ExternalApisObj = new ExternalApis();
+            GetMSISDNsByCreditCardIDsResponse response = new GetMSISDNsByCreditCardIDsResponse();
+            response.CreditCardIDs = ExternalApisObj.GetMSISDNsByCreditCardIDs(CreditCardIDs);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return response;
+        }
+
+        public booleanResult SIMActivated(string MSISDN, string IMSI, string dealerCode)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int code = -1;
+            bool result = ExternalApisObj.SIMActivated(MSISDN, IMSI, dealerCode, out code);
+            if (code == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (code == -2)
+            {
+
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.DealerCodeOutOfRange].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+
+        }
+
+
+        public booleanResult CancelCommitedNumber(string MSISDN)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+
+            ExternalApisObj.CancelCommitedNumber(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public GetDeiveryInfoResponse GetDeiveryInfomation(string email)
+        {
+            GetDeiveryInfoResponse getDeiveryInfoResponseobj = new GetDeiveryInfoResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            getDeiveryInfoResponseobj = ExternalApisObj.GetDeiveryInfomation(email, out responseCode);
+            if (responseCode == 0)
+            {
+                getDeiveryInfoResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                getDeiveryInfoResponseobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            return getDeiveryInfoResponseobj;
+        }
+
+        public booleanResult ExtendInitialNumberToChange(string email)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+
+            ExternalApisObj.ExtendInitialNumberToChange(email, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoReserveNumberToChange].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+
+        public booleanResult TerminationAccount(string email)
+        {
+            booleanResult Response = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            bool result = ExternalApisObj.TerminationAccount(email, out responseCode);
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
+        public GetOngoingDeliveryResponse GetOngoingDeliveryData()
+        {
+            GetOngoingDeliveryResponse GetOngoingDeliveryResponseobj = new GetOngoingDeliveryResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            GetOngoingDeliveryResponseobj = ExternalApisObj.GetOngoingDeliveryData();
+            GetOngoingDeliveryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return GetOngoingDeliveryResponseobj;
+        }
+
+        public RegisterResponse Register(string email, string contactNumber)
+        {
+            RegisterResponse booleanResultobj = new RegisterResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj.CustomerId = ExternalApisObj.RegisterWithContact(email, "", "", contactNumber, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.TheNewEmailAlreadyExists].Result;
+            }
+            else if (responseCode == -3)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else if (responseCode == -4)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            responseCode = ExternalApisObj.CancelScheduledActions(email, ScheduledAction);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            bool result = ExternalApisObj.UpdateCustomerIdStatus(updateIDRequest, out responseCode);
+            if (responseCode == 0 && result)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == 1)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.documentDoesNotExist].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+
+        public booleanResult AddHomeScreenNotification(int notificationId, string email, DateTime startDate, DateTime? endDate)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            if (ExternalApisObj.AddHomeScreenNotification(notificationId, email, startDate, endDate))
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
+        public UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
+        {
+            UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummary(msisdn, fromDate, toDate);
+
+            UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return UsageHistoryResponseobj;
+        }
+
+
+        public CustomerAge GetCustomerAge(string email)
+        {
+            CustomerAge customerageobj = new CustomerAge();
+            int age = 0;
+            ResponseCode responseCode = new ResponseCode();
+            ExternalApisObj.GetCustomerAge(email, out age, out responseCode);
+            customerageobj.Age = age;
+            customerageobj.Response = (new ValidationMsg())[responseCode].Result;
+            return customerageobj;
+
+        }
+
+    }
+}

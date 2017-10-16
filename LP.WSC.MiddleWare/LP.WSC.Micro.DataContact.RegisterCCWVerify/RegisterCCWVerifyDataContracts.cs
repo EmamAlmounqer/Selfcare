@@ -1,0 +1,90 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+using LP.WSC.Core.General;
+
+
+namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
+{
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+        //[DataMember]
+        //public bool result { set; get; }
+    }
+    [DataContract]
+    [Serializable]
+    public class RegisterCreditCardWithVerificationResults : ReturnResponse
+    {
+        [DataMember]
+        public string Status { set; get; }
+
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
+
+        [DataMember]
+        public string PAYPAL_REDIRECT_URL { get; set; }
+
+        [DataMember]
+        public string Note { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class ConfirmRegisterCreditCardWithVerificationResult : ReturnResponse
+    {
+        [DataMember]
+        public string Note { get; set; }
+        [DataMember]
+        public bool result { set; get; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class CreditCardInfo : ReturnResponse
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string ALIAS { set; get; }
+        [DataMember]
+        public string CARDNO { set; get; }
+        [DataMember]
+        public string CardType { set; get; }
+        [DataMember]
+        public string HolderName { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public bool SupportRecurringPayment { set; get; }
+    }
+
+
+    [DataContract]
+    [Serializable]
+    public class CheckCCEligibilityResult : ReturnResponse
+    {
+        [DataMember]
+        public bool IsEligibile { set; get; }
+        [DataMember]
+        public bool SupportRecurringPayment { set; get; }
+    }
+
+
+
+    public enum PromotionType
+    {
+        [EnumMember]
+        DiscountEquation = 1,
+        [EnumMember]
+        FreePlan = 2,
+
+    }
+}

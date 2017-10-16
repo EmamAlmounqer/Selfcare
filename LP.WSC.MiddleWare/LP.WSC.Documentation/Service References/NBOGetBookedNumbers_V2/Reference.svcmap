@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="61d2ad59-89e9-4b0f-aa38-07465cadb9f3" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="NBOGetBookedNumbers4.xsd" MetadataType="Schema" ID="0bf3bd23-2cf0-418e-9976-272d152ac127" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd4" />
+    <MetadataFile FileName="NBOGetBookedNumbers.xsd" MetadataType="Schema" ID="b319e9c6-ea1b-4f5c-9335-f43c5e8b2f99" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd3" />
+    <MetadataFile FileName="NBOGetBookedNumbers1.xsd" MetadataType="Schema" ID="e5fa02c7-12bf-4c03-89cf-856cad7660d5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd0" />
+    <MetadataFile FileName="NBOGetBookedNumbers.disco" MetadataType="Disco" ID="4914ee0f-e314-42af-8f12-fa0cc5883110" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?disco" />
+    <MetadataFile FileName="NBOGetBookedNumbers2.xsd" MetadataType="Schema" ID="f144bbe9-df4c-48a6-9811-f8309e0313bb" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd1" />
+    <MetadataFile FileName="NBOGetBookedNumbers3.xsd" MetadataType="Schema" ID="3e9e9a80-8fcb-462a-afa4-f8d97e5a19cc" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd2" />
+    <MetadataFile FileName="SCGetBookedNumbers.wsdl" MetadataType="Wsdl" ID="d867ede8-9f2f-41d6-bb20-0586346e62c5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

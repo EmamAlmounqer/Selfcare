@@ -1,0 +1,514 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="ReminderAlertsSchedulerModel.Store" Alias="Self" Provider="System.Data.SqlClient" ProviderManifestToken="2008" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityContainer Name="ReminderAlertsSchedulerModelStoreContainer">
+          <EntitySet Name="Email_Templates" EntityType="ReminderAlertsSchedulerModel.Store.Email_Templates" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="Email_Transactions" EntityType="ReminderAlertsSchedulerModel.Store.Email_Transactions" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="SMS_Templates" EntityType="ReminderAlertsSchedulerModel.Store.SMS_Templates" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="SMS_Transactions" EntityType="ReminderAlertsSchedulerModel.Store.SMS_Transactions" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="TransactionStatus" EntityType="ReminderAlertsSchedulerModel.Store.TransactionStatus" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="WF_Configurations" EntityType="ReminderAlertsSchedulerModel.Store.WF_Configurations" store:Type="Tables" Schema="dbo" />
+          <EntitySet Name="WF_Days" EntityType="ReminderAlertsSchedulerModel.Store.WF_Days" store:Type="Tables" Schema="dbo" />
+          <AssociationSet Name="FK_Email_Transactions_Email_Templates" Association="ReminderAlertsSchedulerModel.Store.FK_Email_Transactions_Email_Templates">
+            <End Role="Email_Templates" EntitySet="Email_Templates" />
+            <End Role="Email_Transactions" EntitySet="Email_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Email_Transactions_Email_Transactions" Association="ReminderAlertsSchedulerModel.Store.FK_Email_Transactions_Email_Transactions">
+            <End Role="TransactionStatus" EntitySet="TransactionStatus" />
+            <End Role="Email_Transactions" EntitySet="Email_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SMS_Transactions_SMS_Templates" Association="ReminderAlertsSchedulerModel.Store.FK_SMS_Transactions_SMS_Templates">
+            <End Role="SMS_Templates" EntitySet="SMS_Templates" />
+            <End Role="SMS_Transactions" EntitySet="SMS_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SMS_Transactions_TransactionStatus" Association="ReminderAlertsSchedulerModel.Store.FK_SMS_Transactions_TransactionStatus">
+            <End Role="TransactionStatus" EntitySet="TransactionStatus" />
+            <End Role="SMS_Transactions" EntitySet="SMS_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WF_Configurations_Email_Templates" Association="ReminderAlertsSchedulerModel.Store.FK_WF_Configurations_Email_Templates">
+            <End Role="Email_Templates" EntitySet="Email_Templates" />
+            <End Role="WF_Configurations" EntitySet="WF_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WF_Configurations_SMS_Templates" Association="ReminderAlertsSchedulerModel.Store.FK_WF_Configurations_SMS_Templates">
+            <End Role="SMS_Templates" EntitySet="SMS_Templates" />
+            <End Role="WF_Configurations" EntitySet="WF_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WF_Configurations_WF_Days" Association="ReminderAlertsSchedulerModel.Store.FK_WF_Configurations_WF_Days">
+            <End Role="WF_Days" EntitySet="WF_Days" />
+            <End Role="WF_Configurations" EntitySet="WF_Configurations" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Email_Templates">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="TemplateKey" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="Email_Transactions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ToName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ToEmail" Type="nvarchar" MaxLength="200" />
+          <Property Name="CreationDate" Type="datetime" />
+          <Property Name="StatusID" Type="int" />
+          <Property Name="Email_Template_Id" Type="int" />
+          <Property Name="ExpiryDate" Type="datetime" />
+          <Property Name="BookedNumber_ID" Type="int" />
+          <Property Name="NumberBookingExpiryDate" Type="datetime" />
+          <Property Name="UpdateDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="SMS_Templates">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="TemplateKey" Type="nvarchar" MaxLength="150" />
+        </EntityType>
+        <EntityType Name="SMS_Transactions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="ToMSISDN" Type="nvarchar" MaxLength="50" />
+          <Property Name="CreationDate" Type="datetime" />
+          <Property Name="StatusID" Type="int" />
+          <Property Name="SMS_Template_Id" Type="int" />
+          <Property Name="ExpiryDate" Type="datetime" />
+          <Property Name="BookedNumber_ID" Type="int" />
+          <Property Name="NumberBookingExpiryDate" Type="datetime" />
+          <Property Name="UpdateDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="TransactionStatus">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="WF_Configurations">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="WF_Days_ID" Type="int" Nullable="false" />
+          <Property Name="VanityLevelID" Type="int" Nullable="false" />
+          <Property Name="Email_Template_ID" Type="int" />
+          <Property Name="SMS_Template_ID" Type="int" />
+          <Property Name="IsEnabled" Type="bit" Nullable="false" />
+          <Property Name="Lang" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="WF_Days">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" StoreGeneratedPattern="Identity" />
+          <Property Name="Days" Type="int" />
+          <Property Name="Description" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <Association Name="FK_Email_Transactions_Email_Templates">
+          <End Role="Email_Templates" Type="ReminderAlertsSchedulerModel.Store.Email_Templates" Multiplicity="0..1" />
+          <End Role="Email_Transactions" Type="ReminderAlertsSchedulerModel.Store.Email_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Email_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Email_Transactions">
+              <PropertyRef Name="Email_Template_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Email_Transactions_Email_Transactions">
+          <End Role="TransactionStatus" Type="ReminderAlertsSchedulerModel.Store.TransactionStatus" Multiplicity="0..1" />
+          <End Role="Email_Transactions" Type="ReminderAlertsSchedulerModel.Store.Email_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransactionStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Email_Transactions">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SMS_Transactions_SMS_Templates">
+          <End Role="SMS_Templates" Type="ReminderAlertsSchedulerModel.Store.SMS_Templates" Multiplicity="0..1" />
+          <End Role="SMS_Transactions" Type="ReminderAlertsSchedulerModel.Store.SMS_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SMS_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SMS_Transactions">
+              <PropertyRef Name="SMS_Template_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SMS_Transactions_TransactionStatus">
+          <End Role="TransactionStatus" Type="ReminderAlertsSchedulerModel.Store.TransactionStatus" Multiplicity="0..1" />
+          <End Role="SMS_Transactions" Type="ReminderAlertsSchedulerModel.Store.SMS_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransactionStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SMS_Transactions">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WF_Configurations_Email_Templates">
+          <End Role="Email_Templates" Type="ReminderAlertsSchedulerModel.Store.Email_Templates" Multiplicity="0..1" />
+          <End Role="WF_Configurations" Type="ReminderAlertsSchedulerModel.Store.WF_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Email_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WF_Configurations">
+              <PropertyRef Name="Email_Template_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WF_Configurations_SMS_Templates">
+          <End Role="SMS_Templates" Type="ReminderAlertsSchedulerModel.Store.SMS_Templates" Multiplicity="0..1" />
+          <End Role="WF_Configurations" Type="ReminderAlertsSchedulerModel.Store.WF_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SMS_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WF_Configurations">
+              <PropertyRef Name="SMS_Template_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WF_Configurations_WF_Days">
+          <End Role="WF_Days" Type="ReminderAlertsSchedulerModel.Store.WF_Days" Multiplicity="1" />
+          <End Role="WF_Configurations" Type="ReminderAlertsSchedulerModel.Store.WF_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WF_Days">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WF_Configurations">
+              <PropertyRef Name="WF_Days_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ReminderAlertsSchedulerModel" Alias="Self" p1:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:p1="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityContainer Name="ReminderAlertsSchedulerEntities" p1:LazyLoadingEnabled="true">
+          <EntitySet Name="Email_Templates" EntityType="ReminderAlertsSchedulerModel.Email_Templates" />
+          <EntitySet Name="Email_Transactions" EntityType="ReminderAlertsSchedulerModel.Email_Transactions" />
+          <EntitySet Name="SMS_Templates" EntityType="ReminderAlertsSchedulerModel.SMS_Templates" />
+          <EntitySet Name="SMS_Transactions" EntityType="ReminderAlertsSchedulerModel.SMS_Transactions" />
+          <EntitySet Name="TransactionStatus" EntityType="ReminderAlertsSchedulerModel.TransactionStatus" />
+          <EntitySet Name="WF_Configurations" EntityType="ReminderAlertsSchedulerModel.WF_Configurations" />
+          <EntitySet Name="WF_Days" EntityType="ReminderAlertsSchedulerModel.WF_Days" />
+          <AssociationSet Name="FK_Email_Transactions_Email_Templates" Association="ReminderAlertsSchedulerModel.FK_Email_Transactions_Email_Templates">
+            <End Role="Email_Templates" EntitySet="Email_Templates" />
+            <End Role="Email_Transactions" EntitySet="Email_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WF_Configurations_Email_Templates" Association="ReminderAlertsSchedulerModel.FK_WF_Configurations_Email_Templates">
+            <End Role="Email_Templates" EntitySet="Email_Templates" />
+            <End Role="WF_Configurations" EntitySet="WF_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Email_Transactions_Email_Transactions" Association="ReminderAlertsSchedulerModel.FK_Email_Transactions_Email_Transactions">
+            <End Role="TransactionStatus" EntitySet="TransactionStatus" />
+            <End Role="Email_Transactions" EntitySet="Email_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SMS_Transactions_SMS_Templates" Association="ReminderAlertsSchedulerModel.FK_SMS_Transactions_SMS_Templates">
+            <End Role="SMS_Templates" EntitySet="SMS_Templates" />
+            <End Role="SMS_Transactions" EntitySet="SMS_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WF_Configurations_SMS_Templates" Association="ReminderAlertsSchedulerModel.FK_WF_Configurations_SMS_Templates">
+            <End Role="SMS_Templates" EntitySet="SMS_Templates" />
+            <End Role="WF_Configurations" EntitySet="WF_Configurations" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SMS_Transactions_TransactionStatus" Association="ReminderAlertsSchedulerModel.FK_SMS_Transactions_TransactionStatus">
+            <End Role="TransactionStatus" EntitySet="TransactionStatus" />
+            <End Role="SMS_Transactions" EntitySet="SMS_Transactions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_WF_Configurations_WF_Days" Association="ReminderAlertsSchedulerModel.FK_WF_Configurations_WF_Days">
+            <End Role="WF_Days" EntitySet="WF_Days" />
+            <End Role="WF_Configurations" EntitySet="WF_Configurations" />
+          </AssociationSet>
+        </EntityContainer>
+        <EntityType Name="Email_Templates">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="TemplateKey" Type="String" MaxLength="150" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="Email_Transactions" Relationship="ReminderAlertsSchedulerModel.FK_Email_Transactions_Email_Templates" FromRole="Email_Templates" ToRole="Email_Transactions" />
+          <NavigationProperty Name="WF_Configurations" Relationship="ReminderAlertsSchedulerModel.FK_WF_Configurations_Email_Templates" FromRole="Email_Templates" ToRole="WF_Configurations" />
+        </EntityType>
+        <EntityType Name="Email_Transactions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="ToName" Type="String" MaxLength="50" Unicode="true" FixedLength="false" />
+          <Property Name="ToEmail" Type="String" MaxLength="200" Unicode="true" FixedLength="false" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="StatusID" Type="Int32" />
+          <Property Name="Email_Template_Id" Type="Int32" />
+          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="BookedNumber_ID" Type="Int32" />
+          <Property Name="NumberBookingExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Email_Templates" Relationship="ReminderAlertsSchedulerModel.FK_Email_Transactions_Email_Templates" FromRole="Email_Transactions" ToRole="Email_Templates" />
+          <NavigationProperty Name="TransactionStatus" Relationship="ReminderAlertsSchedulerModel.FK_Email_Transactions_Email_Transactions" FromRole="Email_Transactions" ToRole="TransactionStatus" />
+        </EntityType>
+        <EntityType Name="SMS_Templates">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="TemplateKey" Type="String" MaxLength="150" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="SMS_Transactions" Relationship="ReminderAlertsSchedulerModel.FK_SMS_Transactions_SMS_Templates" FromRole="SMS_Templates" ToRole="SMS_Transactions" />
+          <NavigationProperty Name="WF_Configurations" Relationship="ReminderAlertsSchedulerModel.FK_WF_Configurations_SMS_Templates" FromRole="SMS_Templates" ToRole="WF_Configurations" />
+        </EntityType>
+        <EntityType Name="SMS_Transactions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="ToMSISDN" Type="String" MaxLength="50" Unicode="true" FixedLength="false" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="StatusID" Type="Int32" />
+          <Property Name="SMS_Template_Id" Type="Int32" />
+          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="BookedNumber_ID" Type="Int32" />
+          <Property Name="NumberBookingExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="UpdateDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="SMS_Templates" Relationship="ReminderAlertsSchedulerModel.FK_SMS_Transactions_SMS_Templates" FromRole="SMS_Transactions" ToRole="SMS_Templates" />
+          <NavigationProperty Name="TransactionStatus" Relationship="ReminderAlertsSchedulerModel.FK_SMS_Transactions_TransactionStatus" FromRole="SMS_Transactions" ToRole="TransactionStatus" />
+        </EntityType>
+        <EntityType Name="TransactionStatus">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" MaxLength="50" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="Email_Transactions" Relationship="ReminderAlertsSchedulerModel.FK_Email_Transactions_Email_Transactions" FromRole="TransactionStatus" ToRole="Email_Transactions" />
+          <NavigationProperty Name="SMS_Transactions" Relationship="ReminderAlertsSchedulerModel.FK_SMS_Transactions_TransactionStatus" FromRole="TransactionStatus" ToRole="SMS_Transactions" />
+        </EntityType>
+        <EntityType Name="WF_Configurations">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="WF_Days_ID" Type="Int32" Nullable="false" />
+          <Property Name="VanityLevelID" Type="Int32" Nullable="false" />
+          <Property Name="Email_Template_ID" Type="Int32" />
+          <Property Name="SMS_Template_ID" Type="Int32" />
+          <Property Name="IsEnabled" Type="Boolean" Nullable="false" />
+          <Property Name="Lang" Type="String" MaxLength="50" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="Email_Templates" Relationship="ReminderAlertsSchedulerModel.FK_WF_Configurations_Email_Templates" FromRole="WF_Configurations" ToRole="Email_Templates" />
+          <NavigationProperty Name="SMS_Templates" Relationship="ReminderAlertsSchedulerModel.FK_WF_Configurations_SMS_Templates" FromRole="WF_Configurations" ToRole="SMS_Templates" />
+          <NavigationProperty Name="WF_Days" Relationship="ReminderAlertsSchedulerModel.FK_WF_Configurations_WF_Days" FromRole="WF_Configurations" ToRole="WF_Days" />
+        </EntityType>
+        <EntityType Name="WF_Days">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" p1:StoreGeneratedPattern="Identity" />
+          <Property Name="Days" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="50" Unicode="true" FixedLength="false" />
+          <NavigationProperty Name="WF_Configurations" Relationship="ReminderAlertsSchedulerModel.FK_WF_Configurations_WF_Days" FromRole="WF_Days" ToRole="WF_Configurations" />
+        </EntityType>
+        <Association Name="FK_Email_Transactions_Email_Templates">
+          <End Role="Email_Templates" Type="ReminderAlertsSchedulerModel.Email_Templates" Multiplicity="0..1" />
+          <End Role="Email_Transactions" Type="ReminderAlertsSchedulerModel.Email_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Email_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Email_Transactions">
+              <PropertyRef Name="Email_Template_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WF_Configurations_Email_Templates">
+          <End Role="Email_Templates" Type="ReminderAlertsSchedulerModel.Email_Templates" Multiplicity="0..1" />
+          <End Role="WF_Configurations" Type="ReminderAlertsSchedulerModel.WF_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Email_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WF_Configurations">
+              <PropertyRef Name="Email_Template_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Email_Transactions_Email_Transactions">
+          <End Role="TransactionStatus" Type="ReminderAlertsSchedulerModel.TransactionStatus" Multiplicity="0..1" />
+          <End Role="Email_Transactions" Type="ReminderAlertsSchedulerModel.Email_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransactionStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Email_Transactions">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SMS_Transactions_SMS_Templates">
+          <End Role="SMS_Templates" Type="ReminderAlertsSchedulerModel.SMS_Templates" Multiplicity="0..1" />
+          <End Role="SMS_Transactions" Type="ReminderAlertsSchedulerModel.SMS_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SMS_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="SMS_Transactions">
+              <PropertyRef Name="SMS_Template_Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WF_Configurations_SMS_Templates">
+          <End Role="SMS_Templates" Type="ReminderAlertsSchedulerModel.SMS_Templates" Multiplicity="0..1" />
+          <End Role="WF_Configurations" Type="ReminderAlertsSchedulerModel.WF_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SMS_Templates">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WF_Configurations">
+              <PropertyRef Name="SMS_Template_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SMS_Transactions_TransactionStatus">
+          <End Role="TransactionStatus" Type="ReminderAlertsSchedulerModel.TransactionStatus" Multiplicity="0..1" />
+          <End Role="SMS_Transactions" Type="ReminderAlertsSchedulerModel.SMS_Transactions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TransactionStatus">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SMS_Transactions">
+              <PropertyRef Name="StatusID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_WF_Configurations_WF_Days">
+          <End Role="WF_Days" Type="ReminderAlertsSchedulerModel.WF_Days" Multiplicity="1" />
+          <End Role="WF_Configurations" Type="ReminderAlertsSchedulerModel.WF_Configurations" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="WF_Days">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="WF_Configurations">
+              <PropertyRef Name="WF_Days_ID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="ReminderAlertsSchedulerModelStoreContainer" CdmEntityContainer="ReminderAlertsSchedulerEntities">
+          <EntitySetMapping Name="Email_Templates">
+            <EntityTypeMapping TypeName="ReminderAlertsSchedulerModel.Email_Templates">
+              <MappingFragment StoreEntitySet="Email_Templates">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TemplateKey" ColumnName="TemplateKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Email_Transactions">
+            <EntityTypeMapping TypeName="ReminderAlertsSchedulerModel.Email_Transactions">
+              <MappingFragment StoreEntitySet="Email_Transactions">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ToName" ColumnName="ToName" />
+                <ScalarProperty Name="ToEmail" ColumnName="ToEmail" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="Email_Template_Id" ColumnName="Email_Template_Id" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="BookedNumber_ID" ColumnName="BookedNumber_ID" />
+                <ScalarProperty Name="NumberBookingExpiryDate" ColumnName="NumberBookingExpiryDate" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SMS_Templates">
+            <EntityTypeMapping TypeName="ReminderAlertsSchedulerModel.SMS_Templates">
+              <MappingFragment StoreEntitySet="SMS_Templates">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="TemplateKey" ColumnName="TemplateKey" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SMS_Transactions">
+            <EntityTypeMapping TypeName="ReminderAlertsSchedulerModel.SMS_Transactions">
+              <MappingFragment StoreEntitySet="SMS_Transactions">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ToMSISDN" ColumnName="ToMSISDN" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="StatusID" ColumnName="StatusID" />
+                <ScalarProperty Name="SMS_Template_Id" ColumnName="SMS_Template_Id" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="BookedNumber_ID" ColumnName="BookedNumber_ID" />
+                <ScalarProperty Name="NumberBookingExpiryDate" ColumnName="NumberBookingExpiryDate" />
+                <ScalarProperty Name="UpdateDate" ColumnName="UpdateDate" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TransactionStatus">
+            <EntityTypeMapping TypeName="ReminderAlertsSchedulerModel.TransactionStatus">
+              <MappingFragment StoreEntitySet="TransactionStatus">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WF_Configurations">
+            <EntityTypeMapping TypeName="ReminderAlertsSchedulerModel.WF_Configurations">
+              <MappingFragment StoreEntitySet="WF_Configurations">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="WF_Days_ID" ColumnName="WF_Days_ID" />
+                <ScalarProperty Name="VanityLevelID" ColumnName="VanityLevelID" />
+                <ScalarProperty Name="Email_Template_ID" ColumnName="Email_Template_ID" />
+                <ScalarProperty Name="SMS_Template_ID" ColumnName="SMS_Template_ID" />
+                <ScalarProperty Name="IsEnabled" ColumnName="IsEnabled" />
+                <ScalarProperty Name="Lang" ColumnName="Lang" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WF_Days">
+            <EntityTypeMapping TypeName="ReminderAlertsSchedulerModel.WF_Days">
+              <MappingFragment StoreEntitySet="WF_Days">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Days" ColumnName="Days" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="True" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="True" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

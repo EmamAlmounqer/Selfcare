@@ -1,0 +1,51 @@
+﻿using LP.WSC.Core.General;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace LP.WSC.Micro.DataContract.HomeNotifications
+{
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+    }
+
+    [Serializable]
+    [DataContract]
+    public class HomeNotificationsList: ReturnResponse
+    {    
+        [DataMember]
+        public List<HomeNotification> HomeNotifications { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class HomeNotification
+    {
+        [DataMember]
+        public int NotificationID { set; get; }
+        [DataMember]
+        public int Priority { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Text { set; get; }
+        [DataMember]
+        public List<HomeNotificationButtons> Buttons { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class HomeNotificationButtons
+    {
+        [DataMember]
+        public string Text { set; get; }
+        [DataMember]
+        public string Action { set; get; }
+        [DataMember]
+        public string Screen { set; get; }
+    }
+}
