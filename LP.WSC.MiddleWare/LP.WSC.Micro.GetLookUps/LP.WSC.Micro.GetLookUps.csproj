@@ -143,23 +143,23 @@
       <Project>{9ad80495-a55e-45f9-b684-84d944469f67}</Project>
       <Name>LP.WSC.Micro.DataContract.GetLookUps</Name>
     </ProjectReference>
-    <ProjectReference Include="F:\MiddleWare.d\LP.WSC.MiddleWare\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
+    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
       <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
       <Name>LP.Core.Utilities</Name>
     </ProjectReference>
-    <ProjectReference Include="F:\MiddleWare.d\LP.WSC.MiddleWare\3.Common\VMSA.Common\VMSA.Common.csproj">
+    <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>
     </ProjectReference>
-    <ProjectReference Include="F:\MiddleWare.d\LP.WSC.MiddleWare\LP.WSC.Core\LP.WSC.Core.csproj">
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
-    <ProjectReference Include="F:\MiddleWare.d\LP.WSC.MiddleWare\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
-    <ProjectReference Include="F:\MiddleWare.d\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>

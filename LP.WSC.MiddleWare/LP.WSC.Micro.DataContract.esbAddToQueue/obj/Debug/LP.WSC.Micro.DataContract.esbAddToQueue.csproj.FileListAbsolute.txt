@@ -3,3 +3,8 @@ F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.Micro.DataContrac
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\obj\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.csprojResolveAssemblyReference.cache
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\obj\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.dll
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\obj\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\bin\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\bin\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\obj\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.csprojResolveAssemblyReference.cache
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\obj\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.Micro.DataContract.esbAddToQueue\obj\Debug\LP.WSC.Micro.DataContract.esbAddToQueue.pdb

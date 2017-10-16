@@ -4,3 +4,9 @@ F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.NobillCommunicato
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\obj\Debug\LP.WSC.NobillCommunicator.csprojResolveAssemblyReference.cache
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\obj\Debug\LP.WSC.NobillCommunicator.dll
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\obj\Debug\LP.WSC.NobillCommunicator.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\bin\Debug\LP.WSC.NobillCommunicator.dll.config
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\bin\Debug\LP.WSC.NobillCommunicator.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\bin\Debug\LP.WSC.NobillCommunicator.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\obj\Debug\LP.WSC.NobillCommunicator.csprojResolveAssemblyReference.cache
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\obj\Debug\LP.WSC.NobillCommunicator.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.NobillCommunicator\obj\Debug\LP.WSC.NobillCommunicator.pdb

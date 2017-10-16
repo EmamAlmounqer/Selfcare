@@ -8,3 +8,13 @@ F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\Call
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\bin\LP.WSC.DataAccess.pdb
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.dll
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\bin\DeliveryService.dll.config
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\bin\DeliveryService.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\bin\DeliveryService.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\bin\CallDeliveryAPIs.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\bin\LP.WSC.DataAccess.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\bin\CallDeliveryAPIs.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\bin\LP.WSC.DataAccess.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.csprojResolveAssemblyReference.cache
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DeliveryService\obj\Debug\DeliveryService.pdb

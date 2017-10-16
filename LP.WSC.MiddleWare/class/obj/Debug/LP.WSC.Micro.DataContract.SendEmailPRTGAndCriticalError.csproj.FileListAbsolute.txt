@@ -3,3 +3,9 @@ F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.M
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll.config
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.csprojResolveAssemblyReference.cache
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb

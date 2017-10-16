@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.BusinessSettings" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.BusinessSettings" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.30/WSCRestAPI/BusinessSettings/V1/BusinessConfiguration.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="SettingsResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="result" nillable="true" type="tns:ArrayOfsettings" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SettingsResponse" nillable="true" type="tns:SettingsResponse" />
+  <xs:complexType name="ArrayOfsettings">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="settings" nillable="true" type="tns:settings" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfsettings" nillable="true" type="tns:ArrayOfsettings" />
+  <xs:complexType name="settings">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="key" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="settings" nillable="true" type="tns:settings" />
+</xs:schema>

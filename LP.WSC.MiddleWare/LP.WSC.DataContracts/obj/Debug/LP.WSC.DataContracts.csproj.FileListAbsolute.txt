@@ -10,3 +10,15 @@ F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.csprojResolveAssemblyReference.cache
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.dll
 F:\git_Middleware.d\SCAPI\Development\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\LP.WSC.DataContracts.dll.config
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\LP.WSC.DataContracts.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\LP.WSC.DataContracts.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.SqlServer.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\WCF.Validation.Engine.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\WCF.Validation.Engine.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.xml
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\bin\Debug\EntityFramework.SqlServer.xml
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.csprojResolveAssemblyReference.cache
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.dll
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataContracts\obj\Debug\LP.WSC.DataContracts.pdb
