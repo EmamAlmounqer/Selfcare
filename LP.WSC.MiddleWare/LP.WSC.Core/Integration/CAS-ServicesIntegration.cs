@@ -96,7 +96,7 @@ namespace LP.WSC.Core.Integration
                         RenewIDAutomatically = renewIDAutomatically,
                         DateOfBirth = DateOfBirth,
                         PersonalPhoto = null,
-                        Gender = CASEnumsGender.Unknown,
+                        Gender = gender,
                         Source = CASEnumsSource.SelfCareApp,//selfcare
                         RequestAppName= "SelfCare",
                         RequestAppHost="10.10.10.10",
@@ -143,7 +143,7 @@ namespace LP.WSC.Core.Integration
                         RenewIDAutomatically = renewIDAutomatically,
                         DateOfBirth = DateOfBirth,
                         PersonalPhoto = null,
-                        Gender = CASEnumsGender.Unknown,
+                        Gender = gender,
                         Source = CASEnumsSource.SelfCareApp,//selfcare
                         RequestAppName = "SelfCare",
                         RequestAppHost = "10.10.10.10",
