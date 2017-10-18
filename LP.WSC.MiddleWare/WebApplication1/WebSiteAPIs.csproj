@@ -155,6 +155,13 @@
     <Content Include="Service References\connect\WebSiteAPIs.connect.ServicesLoginData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\connect\Connect.disco" />
+    <None Include="Service References\connect\configuration91.svcinfo" />
+    <None Include="Service References\connect\configuration.svcinfo" />
+    <None Include="Service References\connect\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <None Include="Service References\GetPackagesPricing\GetPackagesPricing.wsdl" />
     <None Include="Service References\GetPackagesPricing\GetPackagesPricing.xsd">
       <SubType>Designer</SubType>
@@ -175,13 +182,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\GetPackagesPricing\SCPackagesPricing.wsdl" />
-    <None Include="Service References\connect\Connect.disco" />
-    <None Include="Service References\connect\configuration91.svcinfo" />
-    <None Include="Service References\connect\configuration.svcinfo" />
-    <None Include="Service References\connect\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Service References\GetPackagesPricing\WebSiteAPIs.GetPackagesPricing.GetPackagesData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>

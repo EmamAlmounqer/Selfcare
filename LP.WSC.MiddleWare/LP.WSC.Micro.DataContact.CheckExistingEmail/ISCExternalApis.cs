@@ -75,5 +75,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         UsageHistoryResponse GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate);
         [OperationContract]
         CustomerAge GetCustomerAge(string email);
+        [OperationContract]
+        GetMSISDNsByCreditCardIDsResponse GetActiveMSISDNsByCreditCardIDs(List<int> CreditCardIDs);
+        [OperationContract]
+        GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs);
     }
 }

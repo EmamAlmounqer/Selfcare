@@ -124,14 +124,14 @@
     </dependentAssembly>
   </dependency>
   <dependency>
-    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="LP.WSC.Core.dll" size="579584">
+    <dependentAssembly dependencyType="install" allowDelayedBinding="true" codebase="LP.WSC.Core.dll" size="579072">
       <assemblyIdentity name="LP.WSC.Core" version="1.0.0.0" language="neutral" processorArchitecture="msil" />
       <hash>
         <dsig:Transforms>
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>t/At00tGyErvljjsfBuImdSIkMUjGJD5yzqjzS5ADhw=</dsig:DigestValue>
+        <dsig:DigestValue>2fittNJzOnRKOElFJHQynlfj7s8CWeZDXh0bEV+wK9I=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -155,7 +155,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>FiO9YA7Kauk2mFgZifhiWrgdDpvEQLWslvU1DNyzZFo=</dsig:DigestValue>
+        <dsig:DigestValue>0CMVvGQBhlYg5BUVgsksa/p+yVBizJ+lb3HO4DcOh4Y=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>
@@ -179,7 +179,7 @@
           <dsig:Transform Algorithm="urn:schemas-microsoft-com:HashTransforms.Identity" />
         </dsig:Transforms>
         <dsig:DigestMethod Algorithm="http://www.w3.org/2000/09/xmldsig#sha256" />
-        <dsig:DigestValue>cfkXQpnqp2ubYvcP0X6gmMaqNF3+k5zNUN6KKYrnOJk=</dsig:DigestValue>
+        <dsig:DigestValue>V/Czb7AJ1zwqJI/nPARphmUpHrRGHmmP5HLB5IrF1oY=</dsig:DigestValue>
       </hash>
     </dependentAssembly>
   </dependency>

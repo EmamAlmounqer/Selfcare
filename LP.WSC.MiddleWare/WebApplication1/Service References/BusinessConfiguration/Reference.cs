@@ -8,3 +8,331 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
+namespace WebSiteAPIs.BusinessConfiguration {
+    using System.Runtime.Serialization;
+    using System;
+    
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.BusinessConfiguration.SettingsResponse))]
+    public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.BusinessConfiguration.ResponseResult ResponseField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.BusinessConfiguration.ResponseResult Response {
+            get {
+                return this.ResponseField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseField, value) != true)) {
+                    this.ResponseField = value;
+                    this.RaisePropertyChanged("Response");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
+    [System.SerializableAttribute()]
+    public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuccessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SuccessMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuccess {
+            get {
+                return this.IsSuccessField;
+            }
+            set {
+                if ((this.IsSuccessField.Equals(value) != true)) {
+                    this.IsSuccessField = value;
+                    this.RaisePropertyChanged("IsSuccess");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SuccessMessage {
+            get {
+                return this.SuccessMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SuccessMessageField, value) != true)) {
+                    this.SuccessMessageField = value;
+                    this.RaisePropertyChanged("SuccessMessage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SettingsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.BusinessSettings" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class SettingsResponse : WebSiteAPIs.BusinessConfiguration.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.BusinessConfiguration.settings[] resultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.BusinessConfiguration.settings[] result {
+            get {
+                return this.resultField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.resultField, value) != true)) {
+                    this.resultField = value;
+                    this.RaisePropertyChanged("result");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="settings", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.BusinessSettings" +
+        "")]
+    [System.SerializableAttribute()]
+    public partial class settings : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string keyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string valueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string key {
+            get {
+                return this.keyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.keyField, value) != true)) {
+                    this.keyField = value;
+                    this.RaisePropertyChanged("key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string value {
+            get {
+                return this.valueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.valueField, value) != true)) {
+                    this.valueField = value;
+                    this.RaisePropertyChanged("value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/Settings/V1", ConfigurationName="BusinessConfiguration.IBusinessSettings")]
+    public interface IBusinessSettings {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Settings/V1/IBusinessSettings/GetBusinessC" +
+            "onfiguration", ReplyAction="http://www.leading-point.com/WSCWebAPI/Settings/V1/IBusinessSettings/GetBusinessC" +
+            "onfigurationResponse")]
+        WebSiteAPIs.BusinessConfiguration.SettingsResponse GetBusinessConfiguration();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Settings/V1/IBusinessSettings/GetBusinessC" +
+            "onfiguration", ReplyAction="http://www.leading-point.com/WSCWebAPI/Settings/V1/IBusinessSettings/GetBusinessC" +
+            "onfigurationResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.BusinessConfiguration.SettingsResponse> GetBusinessConfigurationAsync();
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IBusinessSettingsChannel : WebSiteAPIs.BusinessConfiguration.IBusinessSettings, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class BusinessSettingsClient : System.ServiceModel.ClientBase<WebSiteAPIs.BusinessConfiguration.IBusinessSettings>, WebSiteAPIs.BusinessConfiguration.IBusinessSettings {
+        
+        public BusinessSettingsClient() {
+        }
+        
+        public BusinessSettingsClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public BusinessSettingsClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public BusinessSettingsClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public BusinessSettingsClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public WebSiteAPIs.BusinessConfiguration.SettingsResponse GetBusinessConfiguration() {
+            return base.Channel.GetBusinessConfiguration();
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.BusinessConfiguration.SettingsResponse> GetBusinessConfigurationAsync() {
+            return base.Channel.GetBusinessConfigurationAsync();
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="BusinessConfiguration.ISCBusinessSettings")]
+    public interface ISCBusinessSettings {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBusinessSettings/GetBusinessConfiguration", ReplyAction="http://tempuri.org/ISCBusinessSettings/GetBusinessConfigurationResponse")]
+        WebSiteAPIs.BusinessConfiguration.SettingsResponse GetBusinessConfiguration();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBusinessSettings/GetBusinessConfiguration", ReplyAction="http://tempuri.org/ISCBusinessSettings/GetBusinessConfigurationResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.BusinessConfiguration.SettingsResponse> GetBusinessConfigurationAsync();
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface ISCBusinessSettingsChannel : WebSiteAPIs.BusinessConfiguration.ISCBusinessSettings, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class SCBusinessSettingsClient : System.ServiceModel.ClientBase<WebSiteAPIs.BusinessConfiguration.ISCBusinessSettings>, WebSiteAPIs.BusinessConfiguration.ISCBusinessSettings {
+        
+        public SCBusinessSettingsClient() {
+        }
+        
+        public SCBusinessSettingsClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public SCBusinessSettingsClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCBusinessSettingsClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCBusinessSettingsClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public WebSiteAPIs.BusinessConfiguration.SettingsResponse GetBusinessConfiguration() {
+            return base.Channel.GetBusinessConfiguration();
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.BusinessConfiguration.SettingsResponse> GetBusinessConfigurationAsync() {
+            return base.Channel.GetBusinessConfigurationAsync();
+        }
+    }
+}

@@ -18,3 +18,13 @@ D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataAcces
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataAccess\obj\Debug\LP.WSC.DataAccess.csprojResolveAssemblyReference.cache
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataAccess\obj\Debug\LP.WSC.DataAccess.dll
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\LP.WSC.DataAccess\obj\Debug\LP.WSC.DataAccess.pdb
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\bin\Debug\LP.WSC.DataAccess.dll.config
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\bin\Debug\LP.WSC.DataAccess.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\bin\Debug\LP.WSC.DataAccess.pdb
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\bin\Debug\EntityFramework.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\bin\Debug\EntityFramework.SqlServer.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\bin\Debug\EntityFramework.xml
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\bin\Debug\EntityFramework.SqlServer.xml
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\obj\Debug\LP.WSC.DataAccess.csprojResolveAssemblyReference.cache
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\obj\Debug\LP.WSC.DataAccess.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\LP.WSC.DataAccess\obj\Debug\LP.WSC.DataAccess.pdb

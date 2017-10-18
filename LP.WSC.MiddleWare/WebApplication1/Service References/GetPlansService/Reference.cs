@@ -8,3 +8,1346 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
+namespace WebSiteAPIs.GetPlansService {
+    using System.Runtime.Serialization;
+    using System;
+    
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.AvailablePlansResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.PackagePriceResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.NextPlansRenewal))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.CurrentPlansResponse))]
+    public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.ResponseResult ResponseField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.ResponseResult Response {
+            get {
+                return this.ResponseField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseField, value) != true)) {
+                    this.ResponseField = value;
+                    this.RaisePropertyChanged("Response");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
+    [System.SerializableAttribute()]
+    public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuccessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SuccessMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuccess {
+            get {
+                return this.IsSuccessField;
+            }
+            set {
+                if ((this.IsSuccessField.Equals(value) != true)) {
+                    this.IsSuccessField = value;
+                    this.RaisePropertyChanged("IsSuccess");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SuccessMessage {
+            get {
+                return this.SuccessMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SuccessMessageField, value) != true)) {
+                    this.SuccessMessageField = value;
+                    this.RaisePropertyChanged("SuccessMessage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AvailablePlansResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class AvailablePlansResponse : WebSiteAPIs.GetPlansService.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.PurchasablePlan[] AvailablePlansField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int[] RecommendedPlansField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.PurchasablePlan[] AvailablePlans {
+            get {
+                return this.AvailablePlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AvailablePlansField, value) != true)) {
+                    this.AvailablePlansField = value;
+                    this.RaisePropertyChanged("AvailablePlans");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int[] RecommendedPlans {
+            get {
+                return this.RecommendedPlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecommendedPlansField, value) != true)) {
+                    this.RecommendedPlansField = value;
+                    this.RaisePropertyChanged("RecommendedPlans");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PackagePriceResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class PackagePriceResponse : WebSiteAPIs.GetPlansService.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private float DiscountPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private float DiscountValueField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private float DiscountedPriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private float OriginalPriceField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public float DiscountPercentage {
+            get {
+                return this.DiscountPercentageField;
+            }
+            set {
+                if ((this.DiscountPercentageField.Equals(value) != true)) {
+                    this.DiscountPercentageField = value;
+                    this.RaisePropertyChanged("DiscountPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public float DiscountValue {
+            get {
+                return this.DiscountValueField;
+            }
+            set {
+                if ((this.DiscountValueField.Equals(value) != true)) {
+                    this.DiscountValueField = value;
+                    this.RaisePropertyChanged("DiscountValue");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public float DiscountedPrice {
+            get {
+                return this.DiscountedPriceField;
+            }
+            set {
+                if ((this.DiscountedPriceField.Equals(value) != true)) {
+                    this.DiscountedPriceField = value;
+                    this.RaisePropertyChanged("DiscountedPrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public float OriginalPrice {
+            get {
+                return this.OriginalPriceField;
+            }
+            set {
+                if ((this.OriginalPriceField.Equals(value) != true)) {
+                    this.OriginalPriceField = value;
+                    this.RaisePropertyChanged("OriginalPrice");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AvailablePlansWithBundlesResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class AvailablePlansWithBundlesResponse : WebSiteAPIs.GetPlansService.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.PurchasablePlan[] AvailablePlansField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.Bundle[] BundlesField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.PurchasablePlan[] AvailablePlans {
+            get {
+                return this.AvailablePlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AvailablePlansField, value) != true)) {
+                    this.AvailablePlansField = value;
+                    this.RaisePropertyChanged("AvailablePlans");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.Bundle[] Bundles {
+            get {
+                return this.BundlesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.BundlesField, value) != true)) {
+                    this.BundlesField = value;
+                    this.RaisePropertyChanged("Bundles");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NextPlansRenewal", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class NextPlansRenewal : WebSiteAPIs.GetPlansService.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLastRenewalFailedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPlanPausedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool isLastPaymentFailedDueToNonRecurringCardField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Date {
+            get {
+                return this.DateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DateField, value) != true)) {
+                    this.DateField = value;
+                    this.RaisePropertyChanged("Date");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLastRenewalFailed {
+            get {
+                return this.IsLastRenewalFailedField;
+            }
+            set {
+                if ((this.IsLastRenewalFailedField.Equals(value) != true)) {
+                    this.IsLastRenewalFailedField = value;
+                    this.RaisePropertyChanged("IsLastRenewalFailed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPlanPaused {
+            get {
+                return this.IsPlanPausedField;
+            }
+            set {
+                if ((this.IsPlanPausedField.Equals(value) != true)) {
+                    this.IsPlanPausedField = value;
+                    this.RaisePropertyChanged("IsPlanPaused");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool isLastPaymentFailedDueToNonRecurringCard {
+            get {
+                return this.isLastPaymentFailedDueToNonRecurringCardField;
+            }
+            set {
+                if ((this.isLastPaymentFailedDueToNonRecurringCardField.Equals(value) != true)) {
+                    this.isLastPaymentFailedDueToNonRecurringCardField = value;
+                    this.RaisePropertyChanged("isLastPaymentFailedDueToNonRecurringCard");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IsEligibleForDoublingDataOffer", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class IsEligibleForDoublingDataOffer : WebSiteAPIs.GetPlansService.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEligibleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEligibleForBoosterDataDoublingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLastRenewalWithDataDoublingField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEligible {
+            get {
+                return this.IsEligibleField;
+            }
+            set {
+                if ((this.IsEligibleField.Equals(value) != true)) {
+                    this.IsEligibleField = value;
+                    this.RaisePropertyChanged("IsEligible");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEligibleForBoosterDataDoubling {
+            get {
+                return this.IsEligibleForBoosterDataDoublingField;
+            }
+            set {
+                if ((this.IsEligibleForBoosterDataDoublingField.Equals(value) != true)) {
+                    this.IsEligibleForBoosterDataDoublingField = value;
+                    this.RaisePropertyChanged("IsEligibleForBoosterDataDoubling");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLastRenewalWithDataDoubling {
+            get {
+                return this.IsLastRenewalWithDataDoublingField;
+            }
+            set {
+                if ((this.IsLastRenewalWithDataDoublingField.Equals(value) != true)) {
+                    this.IsLastRenewalWithDataDoublingField = value;
+                    this.RaisePropertyChanged("IsLastRenewalWithDataDoubling");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CurrentPlansResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class CurrentPlansResponse : WebSiteAPIs.GetPlansService.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AutoResumePlanDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsLimitedSpeedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPlanPausedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int LimitedSpeedBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PackagePriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PlanPauseStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.SubscriptionPlan[] SubscriptionPlansField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AutoResumePlanDate {
+            get {
+                return this.AutoResumePlanDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AutoResumePlanDateField, value) != true)) {
+                    this.AutoResumePlanDateField = value;
+                    this.RaisePropertyChanged("AutoResumePlanDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsLimitedSpeed {
+            get {
+                return this.IsLimitedSpeedField;
+            }
+            set {
+                if ((this.IsLimitedSpeedField.Equals(value) != true)) {
+                    this.IsLimitedSpeedField = value;
+                    this.RaisePropertyChanged("IsLimitedSpeed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPlanPaused {
+            get {
+                return this.IsPlanPausedField;
+            }
+            set {
+                if ((this.IsPlanPausedField.Equals(value) != true)) {
+                    this.IsPlanPausedField = value;
+                    this.RaisePropertyChanged("IsPlanPaused");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int LimitedSpeedBalance {
+            get {
+                return this.LimitedSpeedBalanceField;
+            }
+            set {
+                if ((this.LimitedSpeedBalanceField.Equals(value) != true)) {
+                    this.LimitedSpeedBalanceField = value;
+                    this.RaisePropertyChanged("LimitedSpeedBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PackagePrice {
+            get {
+                return this.PackagePriceField;
+            }
+            set {
+                if ((this.PackagePriceField.Equals(value) != true)) {
+                    this.PackagePriceField = value;
+                    this.RaisePropertyChanged("PackagePrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PlanPauseStartDate {
+            get {
+                return this.PlanPauseStartDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlanPauseStartDateField, value) != true)) {
+                    this.PlanPauseStartDateField = value;
+                    this.RaisePropertyChanged("PlanPauseStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.SubscriptionPlan[] SubscriptionPlans {
+            get {
+                return this.SubscriptionPlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubscriptionPlansField, value) != true)) {
+                    this.SubscriptionPlansField = value;
+                    this.RaisePropertyChanged("SubscriptionPlans");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SubscriptionPlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class SubscriptionPlan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.SubscribedPlan[] CurrentPlansField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsNextRenewalPlanSameToCurrentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.PurchasablePlan NextRenewField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.SubscribedPlan[] CurrentPlans {
+            get {
+                return this.CurrentPlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrentPlansField, value) != true)) {
+                    this.CurrentPlansField = value;
+                    this.RaisePropertyChanged("CurrentPlans");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsNextRenewalPlanSameToCurrent {
+            get {
+                return this.IsNextRenewalPlanSameToCurrentField;
+            }
+            set {
+                if ((this.IsNextRenewalPlanSameToCurrentField.Equals(value) != true)) {
+                    this.IsNextRenewalPlanSameToCurrentField = value;
+                    this.RaisePropertyChanged("IsNextRenewalPlanSameToCurrent");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.PurchasablePlan NextRenew {
+            get {
+                return this.NextRenewField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NextRenewField, value) != true)) {
+                    this.NextRenewField = value;
+                    this.RaisePropertyChanged("NextRenew");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceTypeField, value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PurchasablePlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.SubscribedPlan))]
+    public partial class PurchasablePlan : WebSiteAPIs.GetPlansService.Plan {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private float PriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValidityField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public float Price {
+            get {
+                return this.PriceField;
+            }
+            set {
+                if ((this.PriceField.Equals(value) != true)) {
+                    this.PriceField = value;
+                    this.RaisePropertyChanged("Price");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionID {
+            get {
+                return this.SubscriptionIDField;
+            }
+            set {
+                if ((this.SubscriptionIDField.Equals(value) != true)) {
+                    this.SubscriptionIDField = value;
+                    this.RaisePropertyChanged("SubscriptionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Validity {
+            get {
+                return this.ValidityField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValidityField, value) != true)) {
+                    this.ValidityField = value;
+                    this.RaisePropertyChanged("Validity");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Plan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.PurchasablePlan))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(WebSiteAPIs.GetPlansService.SubscribedPlan))]
+    public partial class Plan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsChangeBaseField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsChangeBase {
+            get {
+                return this.IsChangeBaseField;
+            }
+            set {
+                if ((this.IsChangeBaseField.Equals(value) != true)) {
+                    this.IsChangeBaseField = value;
+                    this.RaisePropertyChanged("IsChangeBase");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SubscribedPlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class SubscribedPlan : WebSiteAPIs.GetPlansService.PurchasablePlan {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.Region RegionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double RemainingField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RemainingUnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool isBoosterField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExpiryDateField, value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.Region Region {
+            get {
+                return this.RegionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RegionField, value) != true)) {
+                    this.RegionField = value;
+                    this.RaisePropertyChanged("Region");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Remaining {
+            get {
+                return this.RemainingField;
+            }
+            set {
+                if ((this.RemainingField.Equals(value) != true)) {
+                    this.RemainingField = value;
+                    this.RaisePropertyChanged("Remaining");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RemainingUnit {
+            get {
+                return this.RemainingUnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RemainingUnitField, value) != true)) {
+                    this.RemainingUnitField = value;
+                    this.RaisePropertyChanged("RemainingUnit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool isBooster {
+            get {
+                return this.isBoosterField;
+            }
+            set {
+                if ((this.isBoosterField.Equals(value) != true)) {
+                    this.isBoosterField = value;
+                    this.RaisePropertyChanged("isBooster");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Region", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class Region : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RegionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RegionNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RegionID {
+            get {
+                return this.RegionIDField;
+            }
+            set {
+                if ((this.RegionIDField.Equals(value) != true)) {
+                    this.RegionIDField = value;
+                    this.RaisePropertyChanged("RegionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RegionName {
+            get {
+                return this.RegionNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RegionNameField, value) != true)) {
+                    this.RegionNameField = value;
+                    this.RaisePropertyChanged("RegionName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Bundle", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class Bundle : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private WebSiteAPIs.GetPlansService.Plans[] PlansField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public WebSiteAPIs.GetPlansService.Plans[] Plans {
+            get {
+                return this.PlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PlansField, value) != true)) {
+                    this.PlansField = value;
+                    this.RaisePropertyChanged("Plans");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Plans", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
+    [System.SerializableAttribute()]
+    public partial class Plans : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="GetPlansService.ISCGetPlansV4")]
+    public interface ISCGetPlansV4 {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetCurrentPlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetCurrentPlansResponse")]
+        WebSiteAPIs.GetPlansService.CurrentPlansResponse GetCurrentPlans(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetCurrentPlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetCurrentPlansResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansResponse")]
+        WebSiteAPIs.GetPlansService.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetPackagePrice", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetPackagePriceResponse")]
+        WebSiteAPIs.GetPlansService.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetPackagePrice", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetPackagePriceResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundles", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundlesResponse")]
+        WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundles", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundlesResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewal", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewalResponse")]
+        WebSiteAPIs.GetPlansService.NextPlansRenewal GetNextPlanRenewal(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewal", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewalResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOffer", ReplyAction="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOfferResponse")]
+        WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOffer", ReplyAction="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOfferResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface ISCGetPlansV4Channel : WebSiteAPIs.GetPlansService.ISCGetPlansV4, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class SCGetPlansV4Client : System.ServiceModel.ClientBase<WebSiteAPIs.GetPlansService.ISCGetPlansV4>, WebSiteAPIs.GetPlansService.ISCGetPlansV4 {
+        
+        public SCGetPlansV4Client() {
+        }
+        
+        public SCGetPlansV4Client(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public SCGetPlansV4Client(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCGetPlansV4Client(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCGetPlansV4Client(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public WebSiteAPIs.GetPlansService.CurrentPlansResponse GetCurrentPlans(string MSISDN) {
+            return base.Channel.GetCurrentPlans(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN) {
+            return base.Channel.GetCurrentPlansAsync(MSISDN);
+        }
+        
+        public WebSiteAPIs.GetPlansService.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlans(MSISDN, serviceTypes);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansAsync(MSISDN, serviceTypes);
+        }
+        
+        public WebSiteAPIs.GetPlansService.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs) {
+            return base.Channel.GetPackagePrice(MSISDN, subscriptionTypeIDs);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs) {
+            return base.Channel.GetPackagePriceAsync(MSISDN, subscriptionTypeIDs);
+        }
+        
+        public WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansWithBundles(MSISDN, serviceTypes);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansWithBundlesAsync(MSISDN, serviceTypes);
+        }
+        
+        public WebSiteAPIs.GetPlansService.NextPlansRenewal GetNextPlanRenewal(string MSISDN) {
+            return base.Channel.GetNextPlanRenewal(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN) {
+            return base.Channel.GetNextPlanRenewalAsync(MSISDN);
+        }
+        
+        public WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN) {
+            return base.Channel.IsEligibleForDoublingDataOffer(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN) {
+            return base.Channel.IsEligibleForDoublingDataOfferAsync(MSISDN);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4", ConfigurationName="GetPlansService.IGetPlansV4")]
+    public interface IGetPlansV4 {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetCurrentPlans", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetCurrentPlansR" +
+            "esponse")]
+        WebSiteAPIs.GetPlansService.CurrentPlansResponse GetCurrentPlans(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetCurrentPlans", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetCurrentPlansR" +
+            "esponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "s", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "sResponse")]
+        WebSiteAPIs.GetPlansService.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "s", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "sResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetPackagePrice", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetPackagePriceR" +
+            "esponse")]
+        WebSiteAPIs.GetPlansService.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetPackagePrice", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetPackagePriceR" +
+            "esponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "sWithBundles", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "sWithBundlesResponse")]
+        WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "sWithBundles", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
+            "sWithBundlesResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetNextPlanRenew" +
+            "al", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetNextPlanRenew" +
+            "alResponse")]
+        WebSiteAPIs.GetPlansService.NextPlansRenewal GetNextPlanRenewal(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetNextPlanRenew" +
+            "al", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetNextPlanRenew" +
+            "alResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/IsEligibleForDou" +
+            "blingDataOffer", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/IsEligibleForDou" +
+            "blingDataOfferResponse")]
+        WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/IsEligibleForDou" +
+            "blingDataOffer", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/IsEligibleForDou" +
+            "blingDataOfferResponse")]
+        System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface IGetPlansV4Channel : WebSiteAPIs.GetPlansService.IGetPlansV4, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class GetPlansV4Client : System.ServiceModel.ClientBase<WebSiteAPIs.GetPlansService.IGetPlansV4>, WebSiteAPIs.GetPlansService.IGetPlansV4 {
+        
+        public GetPlansV4Client() {
+        }
+        
+        public GetPlansV4Client(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public GetPlansV4Client(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public GetPlansV4Client(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public GetPlansV4Client(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public WebSiteAPIs.GetPlansService.CurrentPlansResponse GetCurrentPlans(string MSISDN) {
+            return base.Channel.GetCurrentPlans(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN) {
+            return base.Channel.GetCurrentPlansAsync(MSISDN);
+        }
+        
+        public WebSiteAPIs.GetPlansService.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlans(MSISDN, serviceTypes);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansAsync(MSISDN, serviceTypes);
+        }
+        
+        public WebSiteAPIs.GetPlansService.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs) {
+            return base.Channel.GetPackagePrice(MSISDN, subscriptionTypeIDs);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs) {
+            return base.Channel.GetPackagePriceAsync(MSISDN, subscriptionTypeIDs);
+        }
+        
+        public WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansWithBundles(MSISDN, serviceTypes);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansWithBundlesAsync(MSISDN, serviceTypes);
+        }
+        
+        public WebSiteAPIs.GetPlansService.NextPlansRenewal GetNextPlanRenewal(string MSISDN) {
+            return base.Channel.GetNextPlanRenewal(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN) {
+            return base.Channel.GetNextPlanRenewalAsync(MSISDN);
+        }
+        
+        public WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN) {
+            return base.Channel.IsEligibleForDoublingDataOffer(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<WebSiteAPIs.GetPlansService.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN) {
+            return base.Channel.IsEligibleForDoublingDataOfferAsync(MSISDN);
+        }
+    }
+}

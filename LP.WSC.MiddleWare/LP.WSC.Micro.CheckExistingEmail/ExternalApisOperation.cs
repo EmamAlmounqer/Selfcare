@@ -365,6 +365,15 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+        public GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs)
+        {
+            ExternalApis ExternalApisObj = new ExternalApis();
+            GetActiveCreditCardIDsByMSISDNsResponse response = new GetActiveCreditCardIDsByMSISDNsResponse();
+            response.CreditCardIDs = ExternalApisObj.GetCreditCardIDsByMSISDNs(MSISDNs);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        } 
+
         public DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorById(int operationId, string email)
         {
             DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorByIdResponseobj = new DeepLinkingGeneratorByIdResponse();
@@ -624,6 +633,16 @@ namespace LP.WSC.Micro.ExternalApis
             customerageobj.Response = (new ValidationMsg())[responseCode].Result;
             return customerageobj;
 
+        }
+
+
+        public GetMSISDNsByCreditCardIDsResponse GetActiveMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
+        {
+            ExternalApis ExternalApisObj = new ExternalApis();
+            GetMSISDNsByCreditCardIDsResponse response = new GetMSISDNsByCreditCardIDsResponse();
+            response.CreditCardIDs = ExternalApisObj.GetActiveMSISDNsByCreditCardIDs(CreditCardIDs);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
         }
 
     }

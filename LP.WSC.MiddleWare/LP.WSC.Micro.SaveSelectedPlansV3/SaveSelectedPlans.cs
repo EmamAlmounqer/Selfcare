@@ -215,7 +215,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             var UserSelectedBundle = new UserSelectedBundle();
             SubscriptionType SubscriptionTypeobj = new SubscriptionType();
             SavedPlan result = new SavedPlan();
-            result.Promotion = new Promotion();
+            result.Promotion = null;
             Pricing_Services.PlanPrice planprice = null;
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
@@ -230,6 +230,8 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                 userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID || (x.DeviceId == deviceId && x.RegId == -1));
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString() || (x.DeviceId == deviceId && x.RegId == "-1"));
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                if (bookednumber != null && bookednumber.PromotionID != null)
+                    result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
                 if (userSelectedPlan != null)
                 {
                     result = new SavedPlan()
@@ -237,9 +239,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                         Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID),
 
                     };
-                    if (bookednumber != null && bookednumber.PromotionID != null)
-                        result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
-
+                   
                     using (Pricing_Services.PricingServiceClient Client = new Pricing_Services.PricingServiceClient())
                     {
                         var price = Client.GetPlanPrice(planID, null, out planprice);
@@ -304,7 +304,8 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                 else
                 {
                     responseCode = 0;
-                    return new List<SavedPlan>();
+                    SavedPlans.Add(result);
+                    return SavedPlans;
                 }
             }
 

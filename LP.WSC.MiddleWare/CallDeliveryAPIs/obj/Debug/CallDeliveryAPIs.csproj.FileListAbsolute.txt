@@ -16,3 +16,12 @@ D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\CallDeliveryAPIs
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.csprojResolveAssemblyReference.cache
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.dll
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.pdb
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\CallDeliveryAPIs.dll.config
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\CallDeliveryAPIs.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\CallDeliveryAPIs.pdb
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\EntityFramework.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\EntityFramework.SqlServer.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\bin\Debug\Newtonsoft.Json.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.csprojResolveAssemblyReference.cache
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\CallDeliveryAPIs\obj\Debug\CallDeliveryAPIs.pdb

@@ -47,7 +47,7 @@ namespace WSC.Micro.SCWebSiteAPIs
                     WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
                     WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "10.10.10.10");
                     WebOperationContext.Current.OutgoingRequest.Headers.Add("ChannelID", "website");
-                    WebSiteAPIs.GetPlansService.AvailablePlansResponse availablePlansResponse = client.GetAvailablePlans(string.Empty, "1,2,3,4,5,6,7,8,9");
+                    WebSiteAPIs.GetPlansService.AvailablePlansResponse availablePlansResponse = client.GetAvailablePlans(string.Empty, "1,2,3,4,5,6,7,8,9,10");
                     foreach (WebSiteAPIs.GetPlansService.PurchasablePlan item in availablePlansResponse.AvailablePlans)
                     {
                         getPlansAndPricingTableResponse.AvailablePlans.Add(new PurchasablePlan()

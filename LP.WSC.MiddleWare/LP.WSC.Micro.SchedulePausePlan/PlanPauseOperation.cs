@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.PlanPause
                         Response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
 
                     }
-                    else if (resultCode.ErrorCode == "061")
+                    else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067")
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
 

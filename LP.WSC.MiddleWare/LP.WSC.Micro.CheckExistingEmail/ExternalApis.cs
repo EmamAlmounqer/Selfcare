@@ -1012,6 +1012,45 @@ namespace LP.WSC.Micro.ExternalApis
             return list;
         }
 
+
+        public List<CreditCardIDAndMSISDN> GetCreditCardIDsByMSISDNs(List<string> MSISDNs)
+        {
+            List<CreditCardIDAndMSISDN> list = new List<CreditCardIDAndMSISDN>();
+            List<string> MSISDNsList = new List<string>();
+            MSISDNs.ForEach(p =>
+            {
+                if (!string.IsNullOrEmpty(p))
+                {
+                    if (p.StartsWith("0")) p = p.Remove(0, 1);
+                    if (!p.StartsWith(COUNTRY_CODE)) p = COUNTRY_CODE + p;
+                    MSISDNsList.Add(p);
+                }
+            });
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Booked_Numbers> results = db.Booked_Numbers.OrderByDescending(p => p.ID).Where(p => MSISDNsList.Contains(p.BookedNumber) && p.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" && p.BookingStatus == 1 && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.Termination)).Distinct().ToList();
+                List<int?> RegIDs = new List<int?>();
+
+                results.ForEach(p =>
+                {
+                    RegIDs.Add(p.RegId);
+                });
+
+                if (results != null)
+                {
+                    List<UserCreditCard> CreditCards = db.UserCreditCard.Where(p => RegIDs.Contains(p.RegID)).ToList();
+                    if (CreditCards != null)
+                    {
+                        foreach (UserCreditCard item in CreditCards)
+                        {
+                            list.Add(new CreditCardIDAndMSISDN { CreditCardID = item.CreditID, MSISDN = results.FirstOrDefault(p => p.RegId == item.RegID).BookedNumber });
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+
         public string DeepLinkingGeneratorById(int operationId, string email, out int responseCode)
         {
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
@@ -1088,6 +1127,36 @@ namespace LP.WSC.Micro.ExternalApis
                         foreach (Booked_Numbers item in Numbers)
                         {
                             list.Add(new CreditCardIDAndMSISDN { CreditCardID = crediCards.FirstOrDefault(p => p.RegID == item.RegId).CreditID, MSISDN = item.BookedNumber });
+                        }
+                    }
+                }
+            }
+            return list;
+        }
+
+        public List<CreditCardIDAndMSISDN> GetActiveMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
+        {
+            List<CreditCardIDAndMSISDN> list = new List<CreditCardIDAndMSISDN>();
+            List<int?> RegIDs = new List<int?>();
+            string msisdn = string.Empty;
+            using (WSCEntities db = new WSCEntities())
+            {
+                CreditCardIDs = CreditCardIDs.Where(p => p != 0).ToList();
+                List<UserCreditCard> crediCards = db.UserCreditCard.Where(p => CreditCardIDs.Contains(p.CreditID)).ToList();
+
+                crediCards.ForEach(p =>
+                {
+                    RegIDs.Add(p.RegID);
+                });
+
+                if (crediCards != null)
+                {
+                    List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(p => RegIDs.Contains(p.RegId)).DistinctBy(x => x.BookedNumber).ToList();
+                    if (Numbers != null)
+                    {
+                        foreach (UserCreditCard item in crediCards)
+                        {
+                            list.Add(new CreditCardIDAndMSISDN { CreditCardID = item.CreditID, MSISDN = Numbers.OrderBy(x=>x.ReservationStatus).FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.RegId==item.RegID)?.BookedNumber ?? "" });
                         }
                     }
                 }
