@@ -958,7 +958,7 @@ namespace LP.WSC.Micro.ExternalApis
                         MNP.Status = (byte)status;
                         HttpClientContext.Add("uniqueDeviceId", email);
 
-                        if (status == (int)MNPStatus.Rejected)
+                        if (status == (int)MNPStatus.Rejected || status == (int)MNPStatus.FailedToSubmit)
                         {
                             AddHomeScreenNotification((int)eHomeNotification.MNPRejected, reg.Email, DateTime.Now, null);
                         }
