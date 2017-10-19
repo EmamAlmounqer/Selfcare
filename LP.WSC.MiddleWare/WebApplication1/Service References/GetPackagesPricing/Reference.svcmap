@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="b05e3d30-fc6c-4951-96b0-a9f9e070b268" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GetPackagesPricing.xsd" MetadataType="Schema" ID="cdd5b208-4999-429e-aaff-1472b29719b4" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?xsd=xsd1" />
+    <MetadataFile FileName="GetPackagesPricing1.xsd" MetadataType="Schema" ID="5b232be6-6763-4203-ae1f-e104b55ca0b8" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?xsd=xsd3" />
+    <MetadataFile FileName="GetPackagesPricing2.xsd" MetadataType="Schema" ID="1c1ec31e-298c-428c-80bc-23a8522fb5e7" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?xsd=xsd0" />
+    <MetadataFile FileName="GetPackagesPricing.wsdl" MetadataType="Wsdl" ID="a7571a8c-f99e-40be-911a-496fc6b7d6cf" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="GetPackagesPricing3.xsd" MetadataType="Schema" ID="d2693d1b-1738-4cfb-a557-86ad3db93cbf" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?xsd=xsd2" />
+    <MetadataFile FileName="GetPackagesPricing4.xsd" MetadataType="Schema" ID="4d8468a9-0c5d-4dab-bb9a-f59cb797d8bf" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?xsd=xsd5" />
+    <MetadataFile FileName="GetPackagesPricing5.xsd" MetadataType="Schema" ID="21c2f21d-4347-457b-a9f2-2aa5a2bd94b5" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?xsd=xsd4" />
+    <MetadataFile FileName="SCPackagesPricing.wsdl" MetadataType="Wsdl" ID="a3c28406-9bc6-4665-9cfe-e72b4a670ff4" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?wsdl" />
+    <MetadataFile FileName="GetPackagesPricing.disco" MetadataType="Disco" ID="8a38df4c-8316-48a0-93c6-53ca29d06ace" SourceId="1" SourceUrl="http://10.6.1.30/WSCRestAPI/GetPackagesPricing/V1/GetPackagesPricing.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>
