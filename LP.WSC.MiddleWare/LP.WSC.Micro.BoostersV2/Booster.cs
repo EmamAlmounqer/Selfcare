@@ -16,7 +16,6 @@ namespace LP.WSC.Micro.BoostersV2
 {
     public class Booster
     {
-
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private int[] UpSellingBoosterIds = Array.ConvertAll(ConfigurationManager.AppSettings.Get("UpSellingBoosterIds").Split(','), int.Parse).ToArray();
         /// <summary>

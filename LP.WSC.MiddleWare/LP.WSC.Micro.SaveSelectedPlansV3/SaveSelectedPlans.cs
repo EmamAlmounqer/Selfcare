@@ -234,12 +234,8 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                     result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
                 if (userSelectedPlan != null)
                 {
-                    result = new SavedPlan()
-                    {
-                        Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID),
+                    result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
 
-                    };
-                   
                     using (Pricing_Services.PricingServiceClient Client = new Pricing_Services.PricingServiceClient())
                     {
                         var price = Client.GetPlanPrice(planID, null, out planprice);

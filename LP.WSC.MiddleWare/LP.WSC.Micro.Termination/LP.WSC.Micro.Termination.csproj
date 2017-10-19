@@ -288,23 +288,41 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.SubscribeWithoutRetriesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\PlanServices\PlanServices1.wsdl" />
-    <None Include="Service References\PlanServices\PlanServices6.xsd">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.GetNextRenewablePlansPriceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.GetNextRenewalDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.GetSubscriptionRecommendedPlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PlanServices\PlanServices.wsdl" />
+    <None Include="Service References\PlanServices\PlanServices.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices61.xsd">
+    <None Include="Service References\PlanServices\PlanServices1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices62.xsd">
+    <None Include="Service References\PlanServices\PlanServices2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices63.xsd">
+    <None Include="Service References\PlanServices\PlanServices3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices64.xsd">
+    <None Include="Service References\PlanServices\PlanServices4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices65.xsd">
+    <None Include="Service References\PlanServices\PlanServices5.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\Reference.svcmap">

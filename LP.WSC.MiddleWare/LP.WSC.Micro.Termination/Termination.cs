@@ -8,6 +8,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Termination;
+using LP.WSC.Micro.Termination.PlanServices;
 
 namespace LP.WSC.Micro.Termination
 {
@@ -107,7 +108,7 @@ namespace LP.WSC.Micro.Termination
         {
             try
             {
-                string nextrenewaldatetime = string.Empty;
+                PlanServices.NextRenewalDetails nextrenewaldetails = null;
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
@@ -117,12 +118,12 @@ namespace LP.WSC.Micro.Termination
                         {
                             var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
                             string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
-                            nextrenewaldatetime = GetNextPlanRenewal(msisdn);
-                            if (!string.IsNullOrEmpty(nextrenewaldatetime))
+                            nextrenewaldetails = GetNextPlanRenewal(msisdn);
+                            if (!string.IsNullOrEmpty(nextrenewaldetails.NextRenewalDate.ToString()))
                             {
                                 if (SuspendCustomerSubscriptions(msisdn))
                                 {
-                                    if (Convert.ToDateTime(nextrenewaldatetime) <= DateTime.Now)
+                                    if (nextrenewaldetails.LastRenewalStatus == RenewalStatus.Failed || nextrenewaldetails.LastRenewalStatus == RenewalStatus.FailedAndOfflinePaymentNotSupported || nextrenewaldetails.CurrentPlansStatus == PlansStatus.Hibernated)
                                     {
                                         HttpClientContext.Add("ResponseCode", "9");
                                         ScheduleHistory schedulehistory = new ScheduleHistory()
@@ -133,7 +134,7 @@ namespace LP.WSC.Micro.Termination
                                         };
                                         db.ScheduleHistory.Add(schedulehistory);
                                         registration.IsTerminationScheduled = true;
-                                        registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldatetime);
+                                        registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
                                         if (registration.IsPlanPaused == true)
                                         {
                                             CancelCustomerPlansSuspension(msisdn, eScheduledAction.Hibernation);
@@ -144,10 +145,10 @@ namespace LP.WSC.Micro.Termination
                                         return true;
                                     }
                                     else
-                                    if (AddToQueue(registration.Email, DateTimeOffset.Parse(nextrenewaldatetime).UtcDateTime))
+                                    if (AddToQueue(registration.Email, DateTimeOffset.Parse(nextrenewaldetails.NextRenewalDate.ToString()).UtcDateTime))
                                     {
 
-                                        HttpClientContext.Add("SCHEDULEDTERMINATIONDATE", Convert.ToDateTime(nextrenewaldatetime).ToString("dd/MM/yyyy HH:mm:ss"));
+                                        HttpClientContext.Add("SCHEDULEDTERMINATIONDATE", Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString()).ToString("dd/MM/yyyy HH:mm:ss"));
                                         ScheduleHistory schedulehistory = new ScheduleHistory()
                                         {
                                             Action = eScheduledActionHistory.RequestTermination.ToString(),
@@ -156,7 +157,7 @@ namespace LP.WSC.Micro.Termination
                                         };
                                         db.ScheduleHistory.Add(schedulehistory);
                                         registration.IsTerminationScheduled = true;
-                                        registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldatetime);
+                                        registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
                                         if (registration.IsPlanPaused == true)
                                         {
                                             CancelCustomerPlansSuspension(msisdn, eScheduledAction.Hibernation);
@@ -270,33 +271,30 @@ namespace LP.WSC.Micro.Termination
         /// </summary>
         /// <param name="MSISDN"></param>
         /// <returns></returns>
-        private string GetNextPlanRenewal(string MSISDN)
+        private PlanServices.NextRenewalDetails GetNextPlanRenewal(string MSISDN)
         {
-            string nextrenewaldatetime = string.Empty;
+            PlanServices.NextRenewalDetails nextrenewaldetails = null;
             PlanServices.ResultCode resultcode = null;
-            DateTime NextRenewalDate;
-            bool IsLastRenewalFailed;
-            bool IsHibernate;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
 
                 try
                 {
-                    resultcode = client.GetNextRenewalDateV2(MSISDN, out IsLastRenewalFailed, out NextRenewalDate, out IsHibernate);
+                    resultcode = client.GetNextRenewalDetails(MSISDN, out nextrenewaldetails);
                     if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
-                        return NextRenewalDate.ToString();
+                        return nextrenewaldetails;
                     }
                     else
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Termination-GetNextRenewalDate", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
-                        return nextrenewaldatetime;
+                        return nextrenewaldetails;
                     }
                 }
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("Termination-GetNextPlanRenewal", " ex: " + ex);
-                    return nextrenewaldatetime;
+                    return nextrenewaldetails;
                 }
             }
         }

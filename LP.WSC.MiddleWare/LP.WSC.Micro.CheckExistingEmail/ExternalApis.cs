@@ -1012,7 +1012,6 @@ namespace LP.WSC.Micro.ExternalApis
             return list;
         }
 
-
         public List<CreditCardIDAndMSISDN> GetCreditCardIDsByMSISDNs(List<string> MSISDNs)
         {
             List<CreditCardIDAndMSISDN> list = new List<CreditCardIDAndMSISDN>();
@@ -1028,7 +1027,7 @@ namespace LP.WSC.Micro.ExternalApis
             });
             using (WSCEntities db = new WSCEntities())
             {
-                List<Booked_Numbers> results = db.Booked_Numbers.OrderByDescending(p => p.ID).Where(p => MSISDNsList.Contains(p.BookedNumber) && p.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" && p.BookingStatus == 1 && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.Termination)).Distinct().ToList();
+                List<Booked_Numbers> results = db.Booked_Numbers.OrderByDescending(p => p.ID).Where(p => MSISDNsList.Contains(p.BookedNumber) && p.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" && p.BookingStatus == 1 && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.Termination)).DistinctBy(x=>x.BookedNumber).ToList();
                 List<int?> RegIDs = new List<int?>();
 
                 results.ForEach(p =>

@@ -11,7 +11,6 @@ using System.Linq;
 using System.Text;
 using System.Web;
 using VMSA.Common.ErrorHandling;
-
 namespace LP.WSC.Micro.SubscribePlans
 {
     public class SubscribePlans
