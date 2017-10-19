@@ -317,7 +317,6 @@ namespace LP.WSC.Micro.PlanPause
                 }
             }
         }
-
         /// <summary>
         /// Suspend Customer Subscriptions
         /// </summary>

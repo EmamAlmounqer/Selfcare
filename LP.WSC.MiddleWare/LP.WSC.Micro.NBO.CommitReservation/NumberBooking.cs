@@ -464,5 +464,10 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             return result;
         }
 
+        private string GetNotificationResponce(string msisdn)
+        {
+            string responseCode = string.Empty;
+            return responseCode;
+        }
     }
 }
