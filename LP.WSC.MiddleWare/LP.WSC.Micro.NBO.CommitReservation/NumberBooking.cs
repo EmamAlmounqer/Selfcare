@@ -467,7 +467,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
         private string GetNotificationResponce(string msisdn)
         {
             string responseCode = string.Empty;
-            HttpClientContext.Add("ResponseCode", "11");
+      
             return responseCode;
         }
     }
