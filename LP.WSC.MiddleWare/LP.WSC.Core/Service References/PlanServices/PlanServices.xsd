@@ -20,6 +20,7 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="IsBooster" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="NobillSubscriptionTypeID" type="xs:long" />
       <xs:element minOccurs="0" name="Renewable" type="xs:boolean" />
@@ -119,6 +120,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DATA_SOCIAL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -224,6 +232,7 @@
       <xs:element minOccurs="0" name="IsBonus" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsBooster" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsNextRenewalPlanSameCurrentPlan" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />

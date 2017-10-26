@@ -767,6 +767,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7102")]
         CVVShouldNotBeEmpty,
 
+        [Description("Transaction blocked by fraud check.")]
+        [WSCEnumAttribute("-7103")]
+        TransactionBlockedByFraud,
+
         #endregion CreditManagement
 
 

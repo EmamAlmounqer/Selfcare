@@ -459,6 +459,9 @@
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.GetAvailableServicesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.GetBoostersByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.GetBoostersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -584,6 +587,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\PlanServices5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">

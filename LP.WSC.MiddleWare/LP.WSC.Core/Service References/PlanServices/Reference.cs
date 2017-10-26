@@ -163,6 +163,9 @@ namespace LP.WSC.Core.PlanServices {
         private bool IsBoosterField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSocialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.PlanServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -327,6 +330,19 @@ namespace LP.WSC.Core.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSocial {
+            get {
+                return this.IsSocialField;
+            }
+            set {
+                if ((this.IsSocialField.Equals(value) != true)) {
+                    this.IsSocialField = value;
+                    this.RaisePropertyChanged("IsSocial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Core.PlanServices.eMeasurementUnit MeasurementUnit {
             get {
                 return this.MeasurementUnitField;
@@ -484,6 +500,9 @@ namespace LP.WSC.Core.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_OUT_ROM = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_SOCIAL = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -736,6 +755,9 @@ namespace LP.WSC.Core.PlanServices {
         private bool IsNextRenewalPlanSameCurrentPlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSocialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime LastRenewalDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -924,6 +946,19 @@ namespace LP.WSC.Core.PlanServices {
                 if ((this.IsNextRenewalPlanSameCurrentPlanField.Equals(value) != true)) {
                     this.IsNextRenewalPlanSameCurrentPlanField = value;
                     this.RaisePropertyChanged("IsNextRenewalPlanSameCurrentPlan");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSocial {
+            get {
+                return this.IsSocialField;
+            }
+            set {
+                if ((this.IsSocialField.Equals(value) != true)) {
+                    this.IsSocialField = value;
+                    this.RaisePropertyChanged("IsSocial");
                 }
             }
         }
@@ -2552,6 +2587,64 @@ namespace LP.WSC.Core.PlanServices {
         FailedAndNoPaymentSupported = 3,
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="KeyValuePairOfstringint", Namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic")]
+    [System.SerializableAttribute()]
+    public partial struct KeyValuePairOfstringint : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        private string keyField;
+        
+        private int valueField;
+        
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public string key {
+            get {
+                return this.keyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.keyField, value) != true)) {
+                    this.keyField = value;
+                    this.RaisePropertyChanged("key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public int value {
+            get {
+                return this.valueField;
+            }
+            set {
+                if ((this.valueField.Equals(value) != true)) {
+                    this.valueField = value;
+                    this.RaisePropertyChanged("value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="PlanServices.IPlanServices")]
     public interface IPlanServices {
@@ -2648,10 +2741,10 @@ namespace LP.WSC.Core.PlanServices {
         System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.GetCardLimitResponse> GetCardLimitAsync(LP.WSC.Core.PlanServices.GetCardLimitRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        LP.WSC.Core.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster);
+        LP.WSC.Core.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster);
+        System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/EnablDisablePlan", ReplyAction="http://tempuri.org/IPlanServices/EnablDisablePlanResponse")]
         LP.WSC.Core.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable);
@@ -2718,6 +2811,13 @@ namespace LP.WSC.Core.PlanServices {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoosters", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Core.PlanServices.GetBoostersRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
+        LP.WSC.Core.PlanServices.GetBoostersByIdResponse GetBoostersById(LP.WSC.Core.PlanServices.GetBoostersByIdRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Core.PlanServices.GetBoostersByIdRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SetExhaustToPlan", ReplyAction="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse")]
         LP.WSC.Core.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption);
@@ -3763,6 +3863,46 @@ namespace LP.WSC.Core.PlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetBoostersById", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetBoostersByIdRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<int> IDs;
+        
+        public GetBoostersByIdRequest() {
+        }
+        
+        public GetBoostersByIdRequest(string msisdn, System.Collections.Generic.List<int> IDs) {
+            this.msisdn = msisdn;
+            this.IDs = IDs;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetBoostersByIdResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetBoostersByIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Core.PlanServices.ResultCode GetBoostersByIdResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<LP.WSC.Core.PlanServices.Service> boosterServices;
+        
+        public GetBoostersByIdResponse() {
+        }
+        
+        public GetBoostersByIdResponse(LP.WSC.Core.PlanServices.ResultCode GetBoostersByIdResult, System.Collections.Generic.List<LP.WSC.Core.PlanServices.Service> boosterServices) {
+            this.GetBoostersByIdResult = GetBoostersByIdResult;
+            this.boosterServices = boosterServices;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.MessageContractAttribute(WrapperName="RenewServices", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
     public partial class RenewServicesRequest {
         
@@ -4369,11 +4509,15 @@ namespace LP.WSC.Core.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
         public string msisdn;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<LP.WSC.Core.PlanServices.KeyValuePairOfstringint> plans;
+        
         public CalculatePlanRecommendationRequest() {
         }
         
-        public CalculatePlanRecommendationRequest(string msisdn) {
+        public CalculatePlanRecommendationRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Core.PlanServices.KeyValuePairOfstringint> plans) {
             this.msisdn = msisdn;
+            this.plans = plans;
         }
     }
     
@@ -4386,12 +4530,12 @@ namespace LP.WSC.Core.PlanServices {
         public LP.WSC.Core.PlanServices.ResultCode CalculatePlanRecommendationResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Core.PlanServices.Service> recommendedServices;
+        public LP.WSC.Core.PlanServices.SubscriptionRecommendedPlans recommendedServices;
         
         public CalculatePlanRecommendationResponse() {
         }
         
-        public CalculatePlanRecommendationResponse(LP.WSC.Core.PlanServices.ResultCode CalculatePlanRecommendationResult, System.Collections.Generic.List<LP.WSC.Core.PlanServices.Service> recommendedServices) {
+        public CalculatePlanRecommendationResponse(LP.WSC.Core.PlanServices.ResultCode CalculatePlanRecommendationResult, LP.WSC.Core.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
             this.CalculatePlanRecommendationResult = CalculatePlanRecommendationResult;
             this.recommendedServices = recommendedServices;
         }
@@ -4650,12 +4794,12 @@ namespace LP.WSC.Core.PlanServices {
             return base.Channel.GetCardLimitAsync(request);
         }
         
-        public LP.WSC.Core.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster) {
-            return base.Channel.AddUpdatePlanConfiguration(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster);
+        public LP.WSC.Core.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
+            return base.Channel.AddUpdatePlanConfiguration(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster) {
-            return base.Channel.AddUpdatePlanConfigurationAsync(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster);
+        public System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
+            return base.Channel.AddUpdatePlanConfigurationAsync(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial);
         }
         
         public LP.WSC.Core.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable) {
@@ -4809,6 +4953,24 @@ namespace LP.WSC.Core.PlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Core.PlanServices.GetBoostersRequest request) {
             return base.Channel.GetBoostersAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Core.PlanServices.GetBoostersByIdResponse LP.WSC.Core.PlanServices.IPlanServices.GetBoostersById(LP.WSC.Core.PlanServices.GetBoostersByIdRequest request) {
+            return base.Channel.GetBoostersById(request);
+        }
+        
+        public LP.WSC.Core.PlanServices.ResultCode GetBoostersById(string msisdn, System.Collections.Generic.List<int> IDs, out System.Collections.Generic.List<LP.WSC.Core.PlanServices.Service> boosterServices) {
+            LP.WSC.Core.PlanServices.GetBoostersByIdRequest inValue = new LP.WSC.Core.PlanServices.GetBoostersByIdRequest();
+            inValue.msisdn = msisdn;
+            inValue.IDs = IDs;
+            LP.WSC.Core.PlanServices.GetBoostersByIdResponse retVal = ((LP.WSC.Core.PlanServices.IPlanServices)(this)).GetBoostersById(inValue);
+            boosterServices = retVal.boosterServices;
+            return retVal.GetBoostersByIdResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Core.PlanServices.GetBoostersByIdRequest request) {
+            return base.Channel.GetBoostersByIdAsync(request);
         }
         
         public LP.WSC.Core.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption) {
@@ -5238,9 +5400,10 @@ namespace LP.WSC.Core.PlanServices {
             return base.Channel.CalculatePlanRecommendation(request);
         }
         
-        public LP.WSC.Core.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, out System.Collections.Generic.List<LP.WSC.Core.PlanServices.Service> recommendedServices) {
+        public LP.WSC.Core.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, System.Collections.Generic.List<LP.WSC.Core.PlanServices.KeyValuePairOfstringint> plans, out LP.WSC.Core.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
             LP.WSC.Core.PlanServices.CalculatePlanRecommendationRequest inValue = new LP.WSC.Core.PlanServices.CalculatePlanRecommendationRequest();
             inValue.msisdn = msisdn;
+            inValue.plans = plans;
             LP.WSC.Core.PlanServices.CalculatePlanRecommendationResponse retVal = ((LP.WSC.Core.PlanServices.IPlanServices)(this)).CalculatePlanRecommendation(inValue);
             recommendedServices = retVal.recommendedServices;
             return retVal.CalculatePlanRecommendationResult;

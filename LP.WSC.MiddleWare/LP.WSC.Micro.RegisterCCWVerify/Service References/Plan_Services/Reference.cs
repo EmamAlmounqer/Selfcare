@@ -15,6 +15,116 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling")]
+    [System.SerializableAttribute()]
+    public partial class ResultCode : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MessageDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCodeStatus ResultStatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorCode {
+            get {
+                return this.ErrorCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorCodeField, value) != true)) {
+                    this.ErrorCodeField = value;
+                    this.RaisePropertyChanged("ErrorCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Message {
+            get {
+                return this.MessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
+                    this.MessageField = value;
+                    this.RaisePropertyChanged("Message");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MessageDetails {
+            get {
+                return this.MessageDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageDetailsField, value) != true)) {
+                    this.MessageDetailsField = value;
+                    this.RaisePropertyChanged("MessageDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCodeStatus ResultStatus {
+            get {
+                return this.ResultStatusField;
+            }
+            set {
+                if ((this.ResultStatusField.Equals(value) != true)) {
+                    this.ResultStatusField = value;
+                    this.RaisePropertyChanged("ResultStatus");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResultCodeStatus", Namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling")]
+    public enum ResultCodeStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Failure = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RetryLater = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SevereFailure = 4,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Service", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
     [System.SerializableAttribute()]
     public partial class Service : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -51,6 +161,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsBoosterField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSocialField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eMeasurementUnit MeasurementUnitField;
@@ -217,6 +330,19 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSocial {
+            get {
+                return this.IsSocialField;
+            }
+            set {
+                if ((this.IsSocialField.Equals(value) != true)) {
+                    this.IsSocialField = value;
+                    this.RaisePropertyChanged("IsSocial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eMeasurementUnit MeasurementUnit {
             get {
                 return this.MeasurementUnitField;
@@ -374,6 +500,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_OUT_ROM = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_SOCIAL = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -564,6 +693,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOUCHER = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ONLINE_PAYMENT = 5,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -621,6 +753,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsNextRenewalPlanSameCurrentPlanField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSocialField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime LastRenewalDateField;
@@ -816,6 +951,19 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSocial {
+            get {
+                return this.IsSocialField;
+            }
+            set {
+                if ((this.IsSocialField.Equals(value) != true)) {
+                    this.IsSocialField = value;
+                    this.RaisePropertyChanged("IsSocial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime LastRenewalDate {
             get {
                 return this.LastRenewalDateField;
@@ -969,6 +1117,73 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         WAIT_TO_SUBSCRIBE = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SUSPENDED = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FAILED_TO_RESUME = 9,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Promotion", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Promotion : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1044,6 +1259,103 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Delete = 3,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CardLimit", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CardLimit : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CurrentSpendingPerPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal LimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eSetLimitPeriod LimitPeriodField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CurrentSpendingPerPeriod {
+            get {
+                return this.CurrentSpendingPerPeriodField;
+            }
+            set {
+                if ((this.CurrentSpendingPerPeriodField.Equals(value) != true)) {
+                    this.CurrentSpendingPerPeriodField = value;
+                    this.RaisePropertyChanged("CurrentSpendingPerPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Limit {
+            get {
+                return this.LimitField;
+            }
+            set {
+                if ((this.LimitField.Equals(value) != true)) {
+                    this.LimitField = value;
+                    this.RaisePropertyChanged("Limit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eSetLimitPeriod LimitPeriod {
+            get {
+                return this.LimitPeriodField;
+            }
+            set {
+                if ((this.LimitPeriodField.Equals(value) != true)) {
+                    this.LimitPeriodField = value;
+                    this.RaisePropertyChanged("LimitPeriod");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eSetLimitPeriod", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    public enum eSetLimitPeriod : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DAILY = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        WEEKLY = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        MONTHLY = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        YEARLY = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UNDEFINED = 5,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1357,6 +1669,982 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SubscriptionPaymentsHistory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class SubscriptionPaymentsHistory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ActivationCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> BalanceConsumptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> CreditCardConsumptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsCosumedViaOnlineTransactionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime PaymentDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PaymentOrderIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> ServicesField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Action {
+            get {
+                return this.ActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActionField, value) != true)) {
+                    this.ActionField = value;
+                    this.RaisePropertyChanged("Action");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ActivationCode {
+            get {
+                return this.ActivationCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActivationCodeField, value) != true)) {
+                    this.ActivationCodeField = value;
+                    this.RaisePropertyChanged("ActivationCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> BalanceConsumption {
+            get {
+                return this.BalanceConsumptionField;
+            }
+            set {
+                if ((this.BalanceConsumptionField.Equals(value) != true)) {
+                    this.BalanceConsumptionField = value;
+                    this.RaisePropertyChanged("BalanceConsumption");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> CreditCardConsumption {
+            get {
+                return this.CreditCardConsumptionField;
+            }
+            set {
+                if ((this.CreditCardConsumptionField.Equals(value) != true)) {
+                    this.CreditCardConsumptionField = value;
+                    this.RaisePropertyChanged("CreditCardConsumption");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsCosumedViaOnlineTransaction {
+            get {
+                return this.IsCosumedViaOnlineTransactionField;
+            }
+            set {
+                if ((this.IsCosumedViaOnlineTransactionField.Equals(value) != true)) {
+                    this.IsCosumedViaOnlineTransactionField = value;
+                    this.RaisePropertyChanged("IsCosumedViaOnlineTransaction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime PaymentDate {
+            get {
+                return this.PaymentDateField;
+            }
+            set {
+                if ((this.PaymentDateField.Equals(value) != true)) {
+                    this.PaymentDateField = value;
+                    this.RaisePropertyChanged("PaymentDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PaymentOrderId {
+            get {
+                return this.PaymentOrderIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PaymentOrderIdField, value) != true)) {
+                    this.PaymentOrderIdField = value;
+                    this.RaisePropertyChanged("PaymentOrderId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> Services {
+            get {
+                return this.ServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServicesField, value) != true)) {
+                    this.ServicesField = value;
+                    this.RaisePropertyChanged("Services");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceTypes", Namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts")]
+    public enum eServiceTypes : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NUMBER_BOOKING = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        OneTimeRecharge = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RECURRENT_TOP_UP = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        THRESHOLD_TOPUP = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        subscribBilling = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PAY_BILL = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        INCREASE_CREDIT_LIMIT = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        REGISTER_CREDIT_CARD = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        EXCHANGE_PRICE_PLAN = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TOPUP = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PLAN_SUBSCRIPTION = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Payment_Verification = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NumbeChangeFee = 13,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SIMChangeFee = 14,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CancellationDeliveryFees = 15,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubscribeBooster = 16,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubscribeRoaming = 17,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubscribeResumePlan = 18,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RetryRenewal = 19,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PLAN_RENEWAL = 20,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        REFUND = 21,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RenewalHistory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class RenewalHistory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CustomerSubsIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime NextRenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime RenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServicesIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string StatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountNo {
+            get {
+                return this.AccountNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountNoField, value) != true)) {
+                    this.AccountNoField = value;
+                    this.RaisePropertyChanged("AccountNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CustomerSubsIDs {
+            get {
+                return this.CustomerSubsIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomerSubsIDsField, value) != true)) {
+                    this.CustomerSubsIDsField = value;
+                    this.RaisePropertyChanged("CustomerSubsIDs");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ID {
+            get {
+                return this.IDField;
+            }
+            set {
+                if ((this.IDField.Equals(value) != true)) {
+                    this.IDField = value;
+                    this.RaisePropertyChanged("ID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime NextRenewalDate {
+            get {
+                return this.NextRenewalDateField;
+            }
+            set {
+                if ((this.NextRenewalDateField.Equals(value) != true)) {
+                    this.NextRenewalDateField = value;
+                    this.RaisePropertyChanged("NextRenewalDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime RenewalDate {
+            get {
+                return this.RenewalDateField;
+            }
+            set {
+                if ((this.RenewalDateField.Equals(value) != true)) {
+                    this.RenewalDateField = value;
+                    this.RaisePropertyChanged("RenewalDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServicesIDs {
+            get {
+                return this.ServicesIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServicesIDsField, value) != true)) {
+                    this.ServicesIDsField = value;
+                    this.RaisePropertyChanged("ServicesIDs");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StatusField, value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionEquation", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class PromotionEquation : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eScheduledActions", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    public enum eScheduledActions : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Suspend = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Hibernate = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerSubscription", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CustomerSubscription : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> AutomaticResumePlanDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService> CustomerServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RegisterCCWVerify.Plan_Services.FUPDetails FUPDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> HibernateStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsBundlesConsumedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsHibernateRequestedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuspensionRequestedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> AutomaticResumePlanDate {
+            get {
+                return this.AutomaticResumePlanDateField;
+            }
+            set {
+                if ((this.AutomaticResumePlanDateField.Equals(value) != true)) {
+                    this.AutomaticResumePlanDateField = value;
+                    this.RaisePropertyChanged("AutomaticResumePlanDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService> CustomerServices {
+            get {
+                return this.CustomerServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomerServicesField, value) != true)) {
+                    this.CustomerServicesField = value;
+                    this.RaisePropertyChanged("CustomerServices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.FUPDetails FUPDetails {
+            get {
+                return this.FUPDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FUPDetailsField, value) != true)) {
+                    this.FUPDetailsField = value;
+                    this.RaisePropertyChanged("FUPDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> HibernateStartDate {
+            get {
+                return this.HibernateStartDateField;
+            }
+            set {
+                if ((this.HibernateStartDateField.Equals(value) != true)) {
+                    this.HibernateStartDateField = value;
+                    this.RaisePropertyChanged("HibernateStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsBundlesConsumed {
+            get {
+                return this.IsBundlesConsumedField;
+            }
+            set {
+                if ((this.IsBundlesConsumedField.Equals(value) != true)) {
+                    this.IsBundlesConsumedField = value;
+                    this.RaisePropertyChanged("IsBundlesConsumed");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsHibernateRequested {
+            get {
+                return this.IsHibernateRequestedField;
+            }
+            set {
+                if ((this.IsHibernateRequestedField.Equals(value) != true)) {
+                    this.IsHibernateRequestedField = value;
+                    this.RaisePropertyChanged("IsHibernateRequested");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuspensionRequested {
+            get {
+                return this.IsSuspensionRequestedField;
+            }
+            set {
+                if ((this.IsSuspensionRequestedField.Equals(value) != true)) {
+                    this.IsSuspensionRequestedField = value;
+                    this.RaisePropertyChanged("IsSuspensionRequested");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="FUPDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class FUPDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal FUPBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsFUPUsageStartedField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal FUPBalance {
+            get {
+                return this.FUPBalanceField;
+            }
+            set {
+                if ((this.FUPBalanceField.Equals(value) != true)) {
+                    this.FUPBalanceField = value;
+                    this.RaisePropertyChanged("FUPBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsFUPUsageStarted {
+            get {
+                return this.IsFUPUsageStartedField;
+            }
+            set {
+                if ((this.IsFUPUsageStartedField.Equals(value) != true)) {
+                    this.IsFUPUsageStartedField = value;
+                    this.RaisePropertyChanged("IsFUPUsageStarted");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SubscriptionRecommendedPlans", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class SubscriptionRecommendedPlans : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime CycleRenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime PlanRecommendationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PlanRecommendationCalculation> RecommendedPlansIDsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime CycleRenewalDate {
+            get {
+                return this.CycleRenewalDateField;
+            }
+            set {
+                if ((this.CycleRenewalDateField.Equals(value) != true)) {
+                    this.CycleRenewalDateField = value;
+                    this.RaisePropertyChanged("CycleRenewalDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime PlanRecommendationDate {
+            get {
+                return this.PlanRecommendationDateField;
+            }
+            set {
+                if ((this.PlanRecommendationDateField.Equals(value) != true)) {
+                    this.PlanRecommendationDateField = value;
+                    this.RaisePropertyChanged("PlanRecommendationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PlanRecommendationCalculation> RecommendedPlansIDs {
+            get {
+                return this.RecommendedPlansIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RecommendedPlansIDsField, value) != true)) {
+                    this.RecommendedPlansIDsField = value;
+                    this.RaisePropertyChanged("RecommendedPlansIDs");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanRecommendationCalculation", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class PlanRecommendationCalculation : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RecommendedPlanField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RecommendedPlan {
+            get {
+                return this.RecommendedPlanField;
+            }
+            set {
+                if ((this.RecommendedPlanField.Equals(value) != true)) {
+                    this.RecommendedPlanField = value;
+                    this.RaisePropertyChanged("RecommendedPlan");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NextRenewalDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class NextRenewalDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PlansStatus CurrentPlansStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> HibernateStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewalStatus LastRenewalStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime NextRenewalDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PlansStatus CurrentPlansStatus {
+            get {
+                return this.CurrentPlansStatusField;
+            }
+            set {
+                if ((this.CurrentPlansStatusField.Equals(value) != true)) {
+                    this.CurrentPlansStatusField = value;
+                    this.RaisePropertyChanged("CurrentPlansStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> HibernateStartDate {
+            get {
+                return this.HibernateStartDateField;
+            }
+            set {
+                if ((this.HibernateStartDateField.Equals(value) != true)) {
+                    this.HibernateStartDateField = value;
+                    this.RaisePropertyChanged("HibernateStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewalStatus LastRenewalStatus {
+            get {
+                return this.LastRenewalStatusField;
+            }
+            set {
+                if ((this.LastRenewalStatusField.Equals(value) != true)) {
+                    this.LastRenewalStatusField = value;
+                    this.RaisePropertyChanged("LastRenewalStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime NextRenewalDate {
+            get {
+                return this.NextRenewalDateField;
+            }
+            set {
+                if ((this.NextRenewalDateField.Equals(value) != true)) {
+                    this.NextRenewalDateField = value;
+                    this.RaisePropertyChanged("NextRenewalDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlansStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    public enum PlansStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Active = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Hibernated = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Terminated = 2,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RenewalStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    public enum RenewalStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Failed = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedAndOfflinePaymentNotSupported = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FailedAndNoPaymentSupported = 3,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="KeyValuePairOfstringint", Namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic")]
+    [System.SerializableAttribute()]
+    public partial struct KeyValuePairOfstringint : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        private string keyField;
+        
+        private int valueField;
+        
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public string key {
+            get {
+                return this.keyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.keyField, value) != true)) {
+                    this.keyField = value;
+                    this.RaisePropertyChanged("key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public int value {
+            get {
+                return this.valueField;
+            }
+            set {
+                if ((this.valueField.Equals(value) != true)) {
+                    this.valueField = value;
+                    this.RaisePropertyChanged("value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Plan_Services.IPlanServices")]
     public interface IPlanServices {
@@ -1419,18 +2707,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Subscribe", ReplyAction="http://tempuri.org/IPlanServices/SubscribeResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeResponse> SubscribeAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Unsubscribe", ReplyAction="http://tempuri.org/IPlanServices/UnsubscribeResponse")]
-        VMSA.Common.ErrorHandling.ResultCode Unsubscribe(string msisdn, System.Collections.Generic.List<int> customerSubscriptionIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Unsubscribe", ReplyAction="http://tempuri.org/IPlanServices/UnsubscribeResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> UnsubscribeAsync(string msisdn, System.Collections.Generic.List<int> customerSubscriptionIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminatePlan", ReplyAction="http://tempuri.org/IPlanServices/TerminatePlanResponse")]
-        VMSA.Common.ErrorHandling.ResultCode TerminatePlan(string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminatePlan", ReplyAction="http://tempuri.org/IPlanServices/TerminatePlanResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> TerminatePlanAsync(string msisdn);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscription", ReplyAction="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionResponse")]
         LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionResponse ChangeCustomerSubscription(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionRequest request);
         
@@ -1438,17 +2714,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscription", ReplyAction="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionResponse> ChangeCustomerSubscriptionAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewCustomerPlan", ReplyAction="http://tempuri.org/IPlanServices/RenewCustomerPlanResponse")]
-        VMSA.Common.ErrorHandling.ResultCode RenewCustomerPlan(string msisdn, int eventId, string bundleType);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewCustomerPlan", ReplyAction="http://tempuri.org/IPlanServices/RenewCustomerPlanResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> RenewCustomerPlanAsync(string msisdn, int eventId, string bundleType);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardId", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardIdResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardId", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardIdResponse")]
-        VMSA.Common.ErrorHandling.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardId", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardIdResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedToPlan", ReplyAction="http://tempuri.org/IPlanServices/IsCustomerSubscribedToPlanResponse")]
         LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsCustomerSubscribedToPlanResponse IsCustomerSubscribedToPlan(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsCustomerSubscribedToPlanRequest request);
@@ -1458,10 +2728,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsCustomerSubscribedToPlanResponse> IsCustomerSubscribedToPlanAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsCustomerSubscribedToPlanRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateMsisdn", ReplyAction="http://tempuri.org/IPlanServices/UpdateMsisdnResponse")]
-        VMSA.Common.ErrorHandling.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn);
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateMsisdn", ReplyAction="http://tempuri.org/IPlanServices/UpdateMsisdnResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCardLimit", ReplyAction="http://tempuri.org/IPlanServices/GetCardLimitResponse")]
         LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitResponse GetCardLimit(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitRequest request);
@@ -1470,23 +2740,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCardLimit", ReplyAction="http://tempuri.org/IPlanServices/GetCardLimitResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitResponse> GetCardLimitAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ForceTerminatePlan", ReplyAction="http://tempuri.org/IPlanServices/ForceTerminatePlanResponse")]
-        VMSA.Common.ErrorHandling.ResultCode ForceTerminatePlan(string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ForceTerminatePlan", ReplyAction="http://tempuri.org/IPlanServices/ForceTerminatePlanResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> ForceTerminatePlanAsync(string msisdn);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        VMSA.Common.ErrorHandling.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/EnablDisablePlan", ReplyAction="http://tempuri.org/IPlanServices/EnablDisablePlanResponse")]
-        VMSA.Common.ErrorHandling.ResultCode EnablDisablePlan(string csName, bool isEnable);
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode EnablDisablePlan(int eventID, bool isEnable);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/EnablDisablePlan", ReplyAction="http://tempuri.org/IPlanServices/EnablDisablePlanResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> EnablDisablePlanAsync(string csName, bool isEnable);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> EnablDisablePlanAsync(int eventID, bool isEnable);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetCustomerPlanSubscriptionPaymentDetails", ReplyAction="http://tempuri.org/IPlanServices/GetCustomerPlanSubscriptionPaymentDetailsRespons" +
             "e")]
@@ -1512,6 +2776,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDate", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDateResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateResponse> GetNextRenewalDateAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDateV2", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDateV2Response")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Response GetNextRenewalDateV2(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Request request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDateV2", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDateV2Response")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Response> GetNextRenewalDateV2Async(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Request request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPackagePrices", ReplyAction="http://tempuri.org/IPlanServices/GetPackagePricesResponse")]
         LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesResponse GetPackagePrices(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesRequest request);
@@ -1541,11 +2812,18 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoosters", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersResponse> GetBoostersAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SetExhaustToPlan", ReplyAction="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse")]
-        VMSA.Common.ErrorHandling.ResultCode SetExhaustToPlan(string msisdn, int eventId);
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdResponse GetBoostersById(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SetExhaustToPlan", ReplyAction="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId);
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SetExhaustToPlan", ReplyAction="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId, string bundleType, string USSDOption);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewServices", ReplyAction="http://tempuri.org/IPlanServices/RenewServicesResponse")]
         LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewServicesResponse RenewServices(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewServicesRequest request);
@@ -1576,10 +2854,199 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePriceResponse> GetPackagePriceAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePriceRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ForceRetryActivateServices", ReplyAction="http://tempuri.org/IPlanServices/ForceRetryActivateServicesResponse")]
-        VMSA.Common.ErrorHandling.ResultCode ForceRetryActivateServices(string msisdn, int cardId);
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ForceRetryActivateServices(string msisdn, int cardId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ForceRetryActivateServices", ReplyAction="http://tempuri.org/IPlanServices/ForceRetryActivateServicesResponse")]
-        System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistory", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistoryResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryResponse GetSubscriptionsPaymentHistory(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistory", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistoryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryResponse> GetSubscriptionsPaymentHistoryAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServices", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesResponse DirectSubscribeToServices(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServices", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesResponse> DirectSubscribeToServicesAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalLowBalanceResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyInternationalLowBalance(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalLowBalanceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyInternationalLowBalanceAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRoamingConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyRoamingConsumedResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyRoamingConsumed(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRoamingConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyRoamingConsumedResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyRoamingConsumedAsync(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBooster", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBoosterResponse" +
+            "")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyDataConsumedWithRecommendedBooster(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBooster", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBoosterResponse" +
+            "")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyDataConsumedWithRecommendedBoosterAsync(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLocalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyLocalMinConsumedResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyLocalMinConsumed(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLocalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyLocalMinConsumedResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyLocalMinConsumedAsync(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumedResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyInternationalMinConsumed(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumed", ReplyAction="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumedResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyInternationalMinConsumedAsync(string msisdn, int eventId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifySMSLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifySMSLowBalanceResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifySMSLowBalance(string msisdn, decimal premiumSMSCost);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifySMSLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifySMSLowBalanceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifySMSLowBalanceAsync(string msisdn, decimal premiumSMSCost);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyLowBalanceResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyLowBalance(string msisdn, int eventId, string bundleType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyLowBalance", ReplyAction="http://tempuri.org/IPlanServices/NotifyLowBalanceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyLowBalanceAsync(string msisdn, int eventId, string bundleType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEvent", ReplyAction="http://tempuri.org/IPlanServices/PayForEventResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventResponse PayForEvent(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEvent", ReplyAction="http://tempuri.org/IPlanServices/PayForEventResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventResponse> PayForEventAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanServices/TerminateSubscriptionResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode TerminateSubscription(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanServices/TerminateSubscriptionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> TerminateSubscriptionAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetRenewalsHistory", ReplyAction="http://tempuri.org/IPlanServices/GetRenewalsHistoryResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryResponse GetRenewalsHistory(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetRenewalsHistory", ReplyAction="http://tempuri.org/IPlanServices/GetRenewalsHistoryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryResponse> GetRenewalsHistoryAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPromotionEquation", ReplyAction="http://tempuri.org/IPlanServices/GetPromotionEquationResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationResponse GetPromotionEquation(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPromotionEquation", ReplyAction="http://tempuri.org/IPlanServices/GetPromotionEquationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationResponse> GetPromotionEquationAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiryResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyDataRoamingBeforeExpiryAsync(string msisdn, int eventId, string bundleType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ApplyCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> ApplyCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatusResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode CancleCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> CancleCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptions", ReplyAction="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptionsResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SuspendCustomerSubscriptions(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptions", ReplyAction="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptionsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> SuspendCustomerSubscriptionsAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspension", ReplyAction="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspensionResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode CancelCustomerPlansSuspension(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspension", ReplyAction="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspensionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> CancelCustomerPlansSuspensionAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionPlansResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansResponse GetSubscriptionPlans(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionPlansResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansResponse> GetSubscriptionPlansAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetries", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesResponse SubscribeWithoutRetries(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetries", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesResponse> SubscribeWithoutRetriesAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode UpdateCustomerEmail(string msisdn, string customerEmail);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, int transactionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, int transactionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEventByTxdId", ReplyAction="http://tempuri.org/IPlanServices/PayForEventByTxdIdResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceTypes eServiceType, int transactionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEventByTxdId", ReplyAction="http://tempuri.org/IPlanServices/PayForEventByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> PayForEventByTxdIdAsync(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceTypes eServiceType, int transactionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewablePlansPriceResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceResponse GetNextRenewablePlansPrice(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewablePlansPriceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceResponse> GetNextRenewablePlansPriceAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDateResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyRenewalBeforeActualDate(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDate", ReplyAction="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDateResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyRenewalBeforeActualDateAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlansResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansResponse GetSubscriptionRecommendedPlans(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlansResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansResponse> GetSubscriptionRecommendedPlansAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancel", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancelRe" +
+            "sponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ApplyCustomerPlansScheduleStatusWithAutoCancel(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions, System.DateTime autoCancelDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancel", ReplyAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancelRe" +
+            "sponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions, System.DateTime autoCancelDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDetailsResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsResponse GetNextRenewalDetails(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanServices/GetNextRenewalDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsResponse> GetNextRenewalDetailsAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation", ReplyAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse")]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationResponse CalculatePlanRecommendation(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation", ReplyAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1604,7 +3071,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetAvailableServicesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailableServicesResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailableServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices;
@@ -1612,7 +3079,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetAvailableServicesResponse() {
         }
         
-        public GetAvailableServicesResponse(VMSA.Common.ErrorHandling.ResultCode GetAvailableServicesResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
+        public GetAvailableServicesResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailableServicesResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
             this.GetAvailableServicesResult = GetAvailableServicesResult;
             this.availableServices = availableServices;
         }
@@ -1644,7 +3111,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetAvailableServicesForExistingCustomerResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailableServicesForExistingCustomerResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailableServicesForExistingCustomerResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices;
@@ -1652,7 +3119,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetAvailableServicesForExistingCustomerResponse() {
         }
         
-        public GetAvailableServicesForExistingCustomerResponse(VMSA.Common.ErrorHandling.ResultCode GetAvailableServicesForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
+        public GetAvailableServicesForExistingCustomerResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailableServicesForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
             this.GetAvailableServicesForExistingCustomerResult = GetAvailableServicesForExistingCustomerResult;
             this.availableServices = availableServices;
         }
@@ -1680,7 +3147,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetEnabledServicesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetEnabledServicesResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetEnabledServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices;
@@ -1688,7 +3155,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetEnabledServicesResponse() {
         }
         
-        public GetEnabledServicesResponse(VMSA.Common.ErrorHandling.ResultCode GetEnabledServicesResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
+        public GetEnabledServicesResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetEnabledServicesResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
             this.GetEnabledServicesResult = GetEnabledServicesResult;
             this.availableServices = availableServices;
         }
@@ -1720,7 +3187,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetAvailablePredefinedPlansResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailablePredefinedPlansResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailablePredefinedPlansResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList;
@@ -1728,7 +3195,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetAvailablePredefinedPlansResponse() {
         }
         
-        public GetAvailablePredefinedPlansResponse(VMSA.Common.ErrorHandling.ResultCode GetAvailablePredefinedPlansResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
+        public GetAvailablePredefinedPlansResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailablePredefinedPlansResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
             this.GetAvailablePredefinedPlansResult = GetAvailablePredefinedPlansResult;
             this.predefinedPlanList = predefinedPlanList;
         }
@@ -1756,7 +3223,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetAvailablePredefinedPlansForExistingCustomerResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList;
@@ -1764,7 +3231,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetAvailablePredefinedPlansForExistingCustomerResponse() {
         }
         
-        public GetAvailablePredefinedPlansForExistingCustomerResponse(VMSA.Common.ErrorHandling.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
+        public GetAvailablePredefinedPlansForExistingCustomerResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailablePredefinedPlansForExistingCustomerResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
             this.GetAvailablePredefinedPlansForExistingCustomerResult = GetAvailablePredefinedPlansForExistingCustomerResult;
             this.predefinedPlanList = predefinedPlanList;
         }
@@ -1820,7 +3287,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class SubscribeToPredefinedPlansResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode SubscribeToPredefinedPlansResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeToPredefinedPlansResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -1831,7 +3298,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public SubscribeToPredefinedPlansResponse() {
         }
         
-        public SubscribeToPredefinedPlansResponse(VMSA.Common.ErrorHandling.ResultCode SubscribeToPredefinedPlansResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public SubscribeToPredefinedPlansResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeToPredefinedPlansResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.SubscribeToPredefinedPlansResult = SubscribeToPredefinedPlansResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -1860,7 +3327,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetCustomerSubscriptionsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetCustomerSubscriptionsResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomerSubscriptionsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService> customerServices;
@@ -1868,7 +3335,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetCustomerSubscriptionsResponse() {
         }
         
-        public GetCustomerSubscriptionsResponse(VMSA.Common.ErrorHandling.ResultCode GetCustomerSubscriptionsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService> customerServices) {
+        public GetCustomerSubscriptionsResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomerSubscriptionsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService> customerServices) {
             this.GetCustomerSubscriptionsResult = GetCustomerSubscriptionsResult;
             this.customerServices = customerServices;
         }
@@ -1886,7 +3353,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public System.Collections.Generic.List<int> serviceIdList;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public System.Nullable<int> discountRangeId;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Promotion promotion;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public int cardId;
@@ -1906,10 +3373,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public SubscribeRequest() {
         }
         
-        public SubscribeRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language) {
+        public SubscribeRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Promotion promotion, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language) {
             this.msisdn = msisdn;
             this.serviceIdList = serviceIdList;
-            this.discountRangeId = discountRangeId;
+            this.promotion = promotion;
             this.cardId = cardId;
             this.paymentMethod = paymentMethod;
             this.cardHolder = cardHolder;
@@ -1924,7 +3391,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class SubscribeResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode SubscribeResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -1935,7 +3402,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public SubscribeResponse() {
         }
         
-        public SubscribeResponse(VMSA.Common.ErrorHandling.ResultCode SubscribeResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public SubscribeResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.SubscribeResult = SubscribeResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -1976,7 +3443,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class ChangeCustomerSubscriptionResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode ChangeCustomerSubscriptionResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ChangeCustomerSubscriptionResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -1987,7 +3454,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public ChangeCustomerSubscriptionResponse() {
         }
         
-        public ChangeCustomerSubscriptionResponse(VMSA.Common.ErrorHandling.ResultCode ChangeCustomerSubscriptionResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public ChangeCustomerSubscriptionResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ChangeCustomerSubscriptionResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.ChangeCustomerSubscriptionResult = ChangeCustomerSubscriptionResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -2020,7 +3487,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class IsCustomerSubscribedToPlanResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode IsCustomerSubscribedToPlanResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode IsCustomerSubscribedToPlanResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool isPlanCustomer;
@@ -2028,7 +3495,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public IsCustomerSubscribedToPlanResponse() {
         }
         
-        public IsCustomerSubscribedToPlanResponse(VMSA.Common.ErrorHandling.ResultCode IsCustomerSubscribedToPlanResult, bool isPlanCustomer) {
+        public IsCustomerSubscribedToPlanResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode IsCustomerSubscribedToPlanResult, bool isPlanCustomer) {
             this.IsCustomerSubscribedToPlanResult = IsCustomerSubscribedToPlanResult;
             this.isPlanCustomer = isPlanCustomer;
         }
@@ -2056,15 +3523,15 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetCardLimitResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetCardLimitResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCardLimitResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Core.wsPaymentGateWay.CardLimit cardLimit;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CardLimit cardLimit;
         
         public GetCardLimitResponse() {
         }
         
-        public GetCardLimitResponse(VMSA.Common.ErrorHandling.ResultCode GetCardLimitResult, LP.WSC.Core.wsPaymentGateWay.CardLimit cardLimit) {
+        public GetCardLimitResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCardLimitResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CardLimit cardLimit) {
             this.GetCardLimitResult = GetCardLimitResult;
             this.cardLimit = cardLimit;
         }
@@ -2100,7 +3567,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetCustomerPlanSubscriptionPaymentDetailsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
@@ -2108,7 +3575,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetCustomerPlanSubscriptionPaymentDetailsResponse() {
         }
         
-        public GetCustomerPlanSubscriptionPaymentDetailsResponse(VMSA.Common.ErrorHandling.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public GetCustomerPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomerPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
             this.GetCustomerPlanSubscriptionPaymentDetailsResult = GetCustomerPlanSubscriptionPaymentDetailsResult;
             this.CPSsPaymentDetails = CPSsPaymentDetails;
         }
@@ -2144,7 +3611,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetCustomersPlanSubscriptionPaymentDetailsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails;
@@ -2152,7 +3619,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetCustomersPlanSubscriptionPaymentDetailsResponse() {
         }
         
-        public GetCustomersPlanSubscriptionPaymentDetailsResponse(VMSA.Common.ErrorHandling.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public GetCustomersPlanSubscriptionPaymentDetailsResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomersPlanSubscriptionPaymentDetailsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
             this.GetCustomersPlanSubscriptionPaymentDetailsResult = GetCustomersPlanSubscriptionPaymentDetailsResult;
             this.CPSsPaymentDetails = CPSsPaymentDetails;
         }
@@ -2180,7 +3647,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetNextRenewalDateResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetNextRenewalDateResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDateResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool isLastRenewalSuccess;
@@ -2191,10 +3658,54 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetNextRenewalDateResponse() {
         }
         
-        public GetNextRenewalDateResponse(VMSA.Common.ErrorHandling.ResultCode GetNextRenewalDateResult, bool isLastRenewalSuccess, System.DateTime renewalDate) {
+        public GetNextRenewalDateResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDateResult, bool isLastRenewalSuccess, System.DateTime renewalDate) {
             this.GetNextRenewalDateResult = GetNextRenewalDateResult;
             this.isLastRenewalSuccess = isLastRenewalSuccess;
             this.renewalDate = renewalDate;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetNextRenewalDateV2", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetNextRenewalDateV2Request {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public GetNextRenewalDateV2Request() {
+        }
+        
+        public GetNextRenewalDateV2Request(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetNextRenewalDateV2Response", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetNextRenewalDateV2Response {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDateV2Result;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public bool isLastRenewalSuccess;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public System.DateTime renewalDate;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public bool isHibernatedPlans;
+        
+        public GetNextRenewalDateV2Response() {
+        }
+        
+        public GetNextRenewalDateV2Response(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDateV2Result, bool isLastRenewalSuccess, System.DateTime renewalDate, bool isHibernatedPlans) {
+            this.GetNextRenewalDateV2Result = GetNextRenewalDateV2Result;
+            this.isLastRenewalSuccess = isLastRenewalSuccess;
+            this.renewalDate = renewalDate;
+            this.isHibernatedPlans = isHibernatedPlans;
         }
     }
     
@@ -2220,7 +3731,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetPackagePricesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetPackagePricesResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPackagePricesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice> PackagePrices;
@@ -2228,7 +3739,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetPackagePricesResponse() {
         }
         
-        public GetPackagePricesResponse(VMSA.Common.ErrorHandling.ResultCode GetPackagePricesResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice> PackagePrices) {
+        public GetPackagePricesResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPackagePricesResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice> PackagePrices) {
             this.GetPackagePricesResult = GetPackagePricesResult;
             this.PackagePrices = PackagePrices;
         }
@@ -2256,7 +3767,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetLowBalanceFlagsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetLowBalanceFlagsResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetLowBalanceFlagsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.LowBalanceService> lowBalanceServices;
@@ -2264,7 +3775,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetLowBalanceFlagsResponse() {
         }
         
-        public GetLowBalanceFlagsResponse(VMSA.Common.ErrorHandling.ResultCode GetLowBalanceFlagsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.LowBalanceService> lowBalanceServices) {
+        public GetLowBalanceFlagsResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetLowBalanceFlagsResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.LowBalanceService> lowBalanceServices) {
             this.GetLowBalanceFlagsResult = GetLowBalanceFlagsResult;
             this.lowBalanceServices = lowBalanceServices;
         }
@@ -2296,7 +3807,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetRecommendedBoosterResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetRecommendedBoosterResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetRecommendedBoosterResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service recommendedService;
@@ -2304,7 +3815,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetRecommendedBoosterResponse() {
         }
         
-        public GetRecommendedBoosterResponse(VMSA.Common.ErrorHandling.ResultCode GetRecommendedBoosterResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service recommendedService) {
+        public GetRecommendedBoosterResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetRecommendedBoosterResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service recommendedService) {
             this.GetRecommendedBoosterResult = GetRecommendedBoosterResult;
             this.recommendedService = recommendedService;
         }
@@ -2336,7 +3847,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetBoostersResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetBoostersResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetBoostersResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices;
@@ -2344,8 +3855,48 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetBoostersResponse() {
         }
         
-        public GetBoostersResponse(VMSA.Common.ErrorHandling.ResultCode GetBoostersResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices) {
+        public GetBoostersResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetBoostersResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices) {
             this.GetBoostersResult = GetBoostersResult;
+            this.boosterServices = boosterServices;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetBoostersById", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetBoostersByIdRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<int> IDs;
+        
+        public GetBoostersByIdRequest() {
+        }
+        
+        public GetBoostersByIdRequest(string msisdn, System.Collections.Generic.List<int> IDs) {
+            this.msisdn = msisdn;
+            this.IDs = IDs;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetBoostersByIdResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetBoostersByIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetBoostersByIdResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices;
+        
+        public GetBoostersByIdResponse() {
+        }
+        
+        public GetBoostersByIdResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetBoostersByIdResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices) {
+            this.GetBoostersByIdResult = GetBoostersByIdResult;
             this.boosterServices = boosterServices;
         }
     }
@@ -2372,7 +3923,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class RenewServicesResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode RenewServicesResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode RenewServicesResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -2383,7 +3934,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public RenewServicesResponse() {
         }
         
-        public RenewServicesResponse(VMSA.Common.ErrorHandling.ResultCode RenewServicesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public RenewServicesResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode RenewServicesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.RenewServicesResult = RenewServicesResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -2412,17 +3963,21 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class IsApplicableForSignupDoubleDataResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode IsApplicableForSignupDoubleDataResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode IsApplicableForSignupDoubleDataResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool isApplicable;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public bool isBoosterApplicable;
+        
         public IsApplicableForSignupDoubleDataResponse() {
         }
         
-        public IsApplicableForSignupDoubleDataResponse(VMSA.Common.ErrorHandling.ResultCode IsApplicableForSignupDoubleDataResult, bool isApplicable) {
+        public IsApplicableForSignupDoubleDataResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode IsApplicableForSignupDoubleDataResult, bool isApplicable, bool isBoosterApplicable) {
             this.IsApplicableForSignupDoubleDataResult = IsApplicableForSignupDoubleDataResult;
             this.isApplicable = isApplicable;
+            this.isBoosterApplicable = isBoosterApplicable;
         }
     }
     
@@ -2460,7 +4015,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class ChangeCustomerSubscriptionPlanResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode ChangeCustomerSubscriptionPlanResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ChangeCustomerSubscriptionPlanResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public decimal cardPaymentAmount;
@@ -2471,7 +4026,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public ChangeCustomerSubscriptionPlanResponse() {
         }
         
-        public ChangeCustomerSubscriptionPlanResponse(VMSA.Common.ErrorHandling.ResultCode ChangeCustomerSubscriptionPlanResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+        public ChangeCustomerSubscriptionPlanResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ChangeCustomerSubscriptionPlanResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
             this.ChangeCustomerSubscriptionPlanResult = ChangeCustomerSubscriptionPlanResult;
             this.cardPaymentAmount = cardPaymentAmount;
             this.balanceDeductedAmount = balanceDeductedAmount;
@@ -2500,7 +4055,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
     public partial class GetPackagePriceResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetPackagePriceResult;
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPackagePriceResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice;
@@ -2508,9 +4063,481 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         public GetPackagePriceResponse() {
         }
         
-        public GetPackagePriceResponse(VMSA.Common.ErrorHandling.ResultCode GetPackagePriceResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice) {
+        public GetPackagePriceResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPackagePriceResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice) {
             this.GetPackagePriceResult = GetPackagePriceResult;
             this.packagePrice = packagePrice;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetSubscriptionsPaymentHistory", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetSubscriptionsPaymentHistoryRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.DateTime dateFrom;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public System.DateTime dateTo;
+        
+        public GetSubscriptionsPaymentHistoryRequest() {
+        }
+        
+        public GetSubscriptionsPaymentHistoryRequest(string msisdn, System.DateTime dateFrom, System.DateTime dateTo) {
+            this.msisdn = msisdn;
+            this.dateFrom = dateFrom;
+            this.dateTo = dateTo;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetSubscriptionsPaymentHistoryResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetSubscriptionsPaymentHistoryResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionsPaymentHistoryResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionPaymentsHistory> payments;
+        
+        public GetSubscriptionsPaymentHistoryResponse() {
+        }
+        
+        public GetSubscriptionsPaymentHistoryResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionsPaymentHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionPaymentsHistory> payments) {
+            this.GetSubscriptionsPaymentHistoryResult = GetSubscriptionsPaymentHistoryResult;
+            this.payments = payments;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="DirectSubscribeToServices", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class DirectSubscribeToServicesRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<int> servicesIds;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public int cardId;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language;
+        
+        public DirectSubscribeToServicesRequest() {
+        }
+        
+        public DirectSubscribeToServicesRequest(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language) {
+            this.msisdn = msisdn;
+            this.servicesIds = servicesIds;
+            this.cardId = cardId;
+            this.language = language;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="DirectSubscribeToServicesResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class DirectSubscribeToServicesResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode DirectSubscribeToServicesResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public decimal cardPaymentAmount;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public decimal balanceDeductedAmount;
+        
+        public DirectSubscribeToServicesResponse() {
+        }
+        
+        public DirectSubscribeToServicesResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode DirectSubscribeToServicesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+            this.DirectSubscribeToServicesResult = DirectSubscribeToServicesResult;
+            this.cardPaymentAmount = cardPaymentAmount;
+            this.balanceDeductedAmount = balanceDeductedAmount;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="PayForEvent", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class PayForEventRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string email;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public int cardId;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public int eventID;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public string paymentCom;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceTypes eServiceType;
+        
+        public PayForEventRequest() {
+        }
+        
+        public PayForEventRequest(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceTypes eServiceType) {
+            this.msisdn = msisdn;
+            this.email = email;
+            this.cardId = cardId;
+            this.eventID = eventID;
+            this.paymentCom = paymentCom;
+            this.eServiceType = eServiceType;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="PayForEventResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class PayForEventResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode PayForEventResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public decimal cardPaymentAmount;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public decimal balanceDeductedAmount;
+        
+        public PayForEventResponse() {
+        }
+        
+        public PayForEventResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode PayForEventResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+            this.PayForEventResult = PayForEventResult;
+            this.cardPaymentAmount = cardPaymentAmount;
+            this.balanceDeductedAmount = balanceDeductedAmount;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetRenewalsHistory", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetRenewalsHistoryRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.DateTime fromDate;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public System.DateTime toDate;
+        
+        public GetRenewalsHistoryRequest() {
+        }
+        
+        public GetRenewalsHistoryRequest(string msisdn, System.DateTime fromDate, System.DateTime toDate) {
+            this.msisdn = msisdn;
+            this.fromDate = fromDate;
+            this.toDate = toDate;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetRenewalsHistoryResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetRenewalsHistoryResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetRenewalsHistoryResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewalHistory> renewalHistories;
+        
+        public GetRenewalsHistoryResponse() {
+        }
+        
+        public GetRenewalsHistoryResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetRenewalsHistoryResult, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewalHistory> renewalHistories) {
+            this.GetRenewalsHistoryResult = GetRenewalsHistoryResult;
+            this.renewalHistories = renewalHistories;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetPromotionEquation", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetPromotionEquationRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public int equationID;
+        
+        public GetPromotionEquationRequest() {
+        }
+        
+        public GetPromotionEquationRequest(int equationID) {
+            this.equationID = equationID;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetPromotionEquationResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetPromotionEquationResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPromotionEquationResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PromotionEquation promotionEquation;
+        
+        public GetPromotionEquationResponse() {
+        }
+        
+        public GetPromotionEquationResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPromotionEquationResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PromotionEquation promotionEquation) {
+            this.GetPromotionEquationResult = GetPromotionEquationResult;
+            this.promotionEquation = promotionEquation;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetSubscriptionPlans", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetSubscriptionPlansRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public GetSubscriptionPlansRequest() {
+        }
+        
+        public GetSubscriptionPlansRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetSubscriptionPlansResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetSubscriptionPlansResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionPlansResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerSubscription customerSubscription;
+        
+        public GetSubscriptionPlansResponse() {
+        }
+        
+        public GetSubscriptionPlansResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionPlansResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerSubscription customerSubscription) {
+            this.GetSubscriptionPlansResult = GetSubscriptionPlansResult;
+            this.customerSubscription = customerSubscription;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="SubscribeWithoutRetries", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class SubscribeWithoutRetriesRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<int> serviceIdList;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public int cardId;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language;
+        
+        public SubscribeWithoutRetriesRequest() {
+        }
+        
+        public SubscribeWithoutRetriesRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language) {
+            this.msisdn = msisdn;
+            this.serviceIdList = serviceIdList;
+            this.cardId = cardId;
+            this.language = language;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="SubscribeWithoutRetriesResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class SubscribeWithoutRetriesResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeWithoutRetriesResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public decimal cardPaymentAmount;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public decimal balanceDeductedAmount;
+        
+        public SubscribeWithoutRetriesResponse() {
+        }
+        
+        public SubscribeWithoutRetriesResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeWithoutRetriesResult, decimal cardPaymentAmount, decimal balanceDeductedAmount) {
+            this.SubscribeWithoutRetriesResult = SubscribeWithoutRetriesResult;
+            this.cardPaymentAmount = cardPaymentAmount;
+            this.balanceDeductedAmount = balanceDeductedAmount;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetNextRenewablePlansPrice", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetNextRenewablePlansPriceRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public GetNextRenewablePlansPriceRequest() {
+        }
+        
+        public GetNextRenewablePlansPriceRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetNextRenewablePlansPriceResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetNextRenewablePlansPriceResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewablePlansPriceResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice;
+        
+        public GetNextRenewablePlansPriceResponse() {
+        }
+        
+        public GetNextRenewablePlansPriceResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewablePlansPriceResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice) {
+            this.GetNextRenewablePlansPriceResult = GetNextRenewablePlansPriceResult;
+            this.packagePrice = packagePrice;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetSubscriptionRecommendedPlans", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetSubscriptionRecommendedPlansRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public GetSubscriptionRecommendedPlansRequest() {
+        }
+        
+        public GetSubscriptionRecommendedPlansRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetSubscriptionRecommendedPlansResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetSubscriptionRecommendedPlansResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionRecommendedPlansResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans;
+        
+        public GetSubscriptionRecommendedPlansResponse() {
+        }
+        
+        public GetSubscriptionRecommendedPlansResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionRecommendedPlansResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans) {
+            this.GetSubscriptionRecommendedPlansResult = GetSubscriptionRecommendedPlansResult;
+            this.objSubscriptionRecommendedPlans = objSubscriptionRecommendedPlans;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetNextRenewalDetails", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetNextRenewalDetailsRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public GetNextRenewalDetailsRequest() {
+        }
+        
+        public GetNextRenewalDetailsRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetNextRenewalDetailsResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetNextRenewalDetailsResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDetailsResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.NextRenewalDetails objNextRenewalDetails;
+        
+        public GetNextRenewalDetailsResponse() {
+        }
+        
+        public GetNextRenewalDetailsResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDetailsResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.NextRenewalDetails objNextRenewalDetails) {
+            this.GetNextRenewalDetailsResult = GetNextRenewalDetailsResult;
+            this.objNextRenewalDetails = objNextRenewalDetails;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="CalculatePlanRecommendation", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class CalculatePlanRecommendationRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.KeyValuePairOfstringint> plans;
+        
+        public CalculatePlanRecommendationRequest() {
+        }
+        
+        public CalculatePlanRecommendationRequest(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.KeyValuePairOfstringint> plans) {
+            this.msisdn = msisdn;
+            this.plans = plans;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="CalculatePlanRecommendationResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class CalculatePlanRecommendationResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode CalculatePlanRecommendationResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans recommendedServices;
+        
+        public CalculatePlanRecommendationResponse() {
+        }
+        
+        public CalculatePlanRecommendationResponse(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode CalculatePlanRecommendationResult, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans recommendedServices) {
+            this.CalculatePlanRecommendationResult = CalculatePlanRecommendationResult;
+            this.recommendedServices = recommendedServices;
         }
     }
     
@@ -2546,7 +4573,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetAvailableServices(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailableServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailableServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailableServicesRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailableServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailableServicesResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetAvailableServices(inValue);
@@ -2563,7 +4590,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetAvailableServicesForExistingCustomer(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailableServicesForExistingCustomerRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailableServicesForExistingCustomerRequest();
             inValue.msisdn = msisdn;
             inValue.serviceTypeIdList = serviceTypeIdList;
@@ -2581,7 +4608,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetEnabledServices(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetEnabledServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetEnabledServices(System.Collections.Generic.List<int> serviceTypeIdList, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> availableServices) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetEnabledServicesRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetEnabledServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetEnabledServicesResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetEnabledServices(inValue);
@@ -2598,7 +4625,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetAvailablePredefinedPlans(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailablePredefinedPlansRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailablePredefinedPlansRequest();
             inValue.subscriptionType = subscriptionType;
             inValue.discountRangeId = discountRangeId;
@@ -2616,7 +4643,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetAvailablePredefinedPlansForExistingCustomer(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan> predefinedPlanList) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailablePredefinedPlansForExistingCustomerRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailablePredefinedPlansForExistingCustomerRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailablePredefinedPlansForExistingCustomerResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetAvailablePredefinedPlansForExistingCustomer(inValue);
@@ -2633,7 +4660,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.SubscribeToPredefinedPlans(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode SubscribeToPredefinedPlans(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeToPredefinedPlans(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeToPredefinedPlansRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeToPredefinedPlansRequest();
             inValue.msisdn = msisdn;
             inValue.predefinedPlanId = predefinedPlanId;
@@ -2658,7 +4685,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetCustomerSubscriptions(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetCustomerSubscriptions(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService> customerServices) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomerSubscriptions(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService> customerServices) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerSubscriptionsRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerSubscriptionsRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerSubscriptionsResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetCustomerSubscriptions(inValue);
@@ -2675,11 +4702,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.Subscribe(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode Subscribe(string msisdn, System.Collections.Generic.List<int> serviceIdList, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode Subscribe(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Promotion promotion, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeRequest();
             inValue.msisdn = msisdn;
             inValue.serviceIdList = serviceIdList;
-            inValue.discountRangeId = discountRangeId;
+            inValue.promotion = promotion;
             inValue.cardId = cardId;
             inValue.paymentMethod = paymentMethod;
             inValue.cardHolder = cardHolder;
@@ -2695,28 +4722,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.SubscribeAsync(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode Unsubscribe(string msisdn, System.Collections.Generic.List<int> customerSubscriptionIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language) {
-            return base.Channel.Unsubscribe(msisdn, customerSubscriptionIdList, language);
-        }
-        
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> UnsubscribeAsync(string msisdn, System.Collections.Generic.List<int> customerSubscriptionIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language) {
-            return base.Channel.UnsubscribeAsync(msisdn, customerSubscriptionIdList, language);
-        }
-        
-        public VMSA.Common.ErrorHandling.ResultCode TerminatePlan(string msisdn) {
-            return base.Channel.TerminatePlan(msisdn);
-        }
-        
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> TerminatePlanAsync(string msisdn) {
-            return base.Channel.TerminatePlanAsync(msisdn);
-        }
-        
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.ChangeCustomerSubscription(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionRequest request) {
             return base.Channel.ChangeCustomerSubscription(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode ChangeCustomerSubscription(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ChangeCustomerSubscription(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionRequest();
             inValue.msisdn = msisdn;
             inValue.changePlanList = changePlanList;
@@ -2732,19 +4743,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.ChangeCustomerSubscriptionAsync(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode RenewCustomerPlan(string msisdn, int eventId, string bundleType) {
-            return base.Channel.RenewCustomerPlan(msisdn, eventId, bundleType);
-        }
-        
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> RenewCustomerPlanAsync(string msisdn, int eventId, string bundleType) {
-            return base.Channel.RenewCustomerPlanAsync(msisdn, eventId, bundleType);
-        }
-        
-        public VMSA.Common.ErrorHandling.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode UpdateCustomerCreditCardId(string msisdn, int cardId, string customerEmail) {
             return base.Channel.UpdateCustomerCreditCardId(msisdn, cardId, customerEmail);
         }
         
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> UpdateCustomerCreditCardIdAsync(string msisdn, int cardId, string customerEmail) {
             return base.Channel.UpdateCustomerCreditCardIdAsync(msisdn, cardId, customerEmail);
         }
         
@@ -2753,7 +4756,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.IsCustomerSubscribedToPlan(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode IsCustomerSubscribedToPlan(string msisdn, System.Collections.Generic.List<int> serviceTypeIds, out bool isPlanCustomer) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode IsCustomerSubscribedToPlan(string msisdn, System.Collections.Generic.List<int> serviceTypeIds, out bool isPlanCustomer) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsCustomerSubscribedToPlanRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsCustomerSubscribedToPlanRequest();
             inValue.msisdn = msisdn;
             inValue.serviceTypeIds = serviceTypeIds;
@@ -2766,11 +4769,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.IsCustomerSubscribedToPlanAsync(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode UpdateMsisdn(string oldMsisdn, string newMsisdn) {
             return base.Channel.UpdateMsisdn(oldMsisdn, newMsisdn);
         }
         
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> UpdateMsisdnAsync(string oldMsisdn, string newMsisdn) {
             return base.Channel.UpdateMsisdnAsync(oldMsisdn, newMsisdn);
         }
         
@@ -2779,7 +4782,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetCardLimit(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetCardLimit(string msisdn, out LP.WSC.Core.wsPaymentGateWay.CardLimit cardLimit) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCardLimit(string msisdn, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CardLimit cardLimit) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetCardLimit(inValue);
@@ -2791,28 +4794,20 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetCardLimitAsync(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode ForceTerminatePlan(string msisdn) {
-            return base.Channel.ForceTerminatePlan(msisdn);
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
+            return base.Channel.AddUpdatePlanConfiguration(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial);
         }
         
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> ForceTerminatePlanAsync(string msisdn) {
-            return base.Channel.ForceTerminatePlanAsync(msisdn);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial) {
+            return base.Channel.AddUpdatePlanConfigurationAsync(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price) {
-            return base.Channel.AddUpdatePlanConfiguration(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price);
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode EnablDisablePlan(int eventID, bool isEnable) {
+            return base.Channel.EnablDisablePlan(eventID, isEnable);
         }
         
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price) {
-            return base.Channel.AddUpdatePlanConfigurationAsync(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price);
-        }
-        
-        public VMSA.Common.ErrorHandling.ResultCode EnablDisablePlan(string csName, bool isEnable) {
-            return base.Channel.EnablDisablePlan(csName, isEnable);
-        }
-        
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> EnablDisablePlanAsync(string csName, bool isEnable) {
-            return base.Channel.EnablDisablePlanAsync(csName, isEnable);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> EnablDisablePlanAsync(int eventID, bool isEnable) {
+            return base.Channel.EnablDisablePlanAsync(eventID, isEnable);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -2820,7 +4815,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetCustomerPlanSubscriptionPaymentDetails(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetCustomerPlanSubscriptionPaymentDetails(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomerPlanSubscriptionPaymentDetails(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerPlanSubscriptionPaymentDetailsRequest();
             inValue.msisdn = msisdn;
             inValue.fromDate = fromDate;
@@ -2839,7 +4834,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetCustomersPlanSubscriptionPaymentDetails(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetCustomersPlanSubscriptionPaymentDetails(System.Collections.Generic.List<string> msisdns, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetCustomersPlanSubscriptionPaymentDetails(System.Collections.Generic.List<string> msisdns, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails> CPSsPaymentDetails) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomersPlanSubscriptionPaymentDetailsRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomersPlanSubscriptionPaymentDetailsRequest();
             inValue.msisdns = msisdns;
             inValue.fromDate = fromDate;
@@ -2858,7 +4853,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetNextRenewalDate(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetNextRenewalDate(string msisdn, out bool isLastRenewalSuccess, out System.DateTime renewalDate) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDate(string msisdn, out bool isLastRenewalSuccess, out System.DateTime renewalDate) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetNextRenewalDate(inValue);
@@ -2872,11 +4867,30 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Response LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetNextRenewalDateV2(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Request request) {
+            return base.Channel.GetNextRenewalDateV2(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDateV2(string msisdn, out bool isLastRenewalSuccess, out System.DateTime renewalDate, out bool isHibernatedPlans) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Request inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Request();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Response retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetNextRenewalDateV2(inValue);
+            isLastRenewalSuccess = retVal.isLastRenewalSuccess;
+            renewalDate = retVal.renewalDate;
+            isHibernatedPlans = retVal.isHibernatedPlans;
+            return retVal.GetNextRenewalDateV2Result;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Response> GetNextRenewalDateV2Async(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Request request) {
+            return base.Channel.GetNextRenewalDateV2Async(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
         LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetPackagePrices(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesRequest request) {
             return base.Channel.GetPackagePrices(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetPackagePrices(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice> PackagePrices) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPackagePrices(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice> PackagePrices) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetPackagePrices(inValue);
@@ -2893,7 +4907,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetLowBalanceFlags(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetLowBalanceFlags(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.LowBalanceService> lowBalanceServices) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetLowBalanceFlags(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.LowBalanceService> lowBalanceServices) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetLowBalanceFlagsRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetLowBalanceFlagsRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetLowBalanceFlagsResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetLowBalanceFlags(inValue);
@@ -2910,7 +4924,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetRecommendedBooster(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetRecommendedBooster(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceType serviceType, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service recommendedService) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetRecommendedBooster(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceType serviceType, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service recommendedService) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRecommendedBoosterRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRecommendedBoosterRequest();
             inValue.msisdn = msisdn;
             inValue.serviceType = serviceType;
@@ -2928,7 +4942,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetBoosters(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceType serviceType, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceType serviceType, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersRequest();
             inValue.msisdn = msisdn;
             inValue.serviceType = serviceType;
@@ -2941,12 +4955,30 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetBoostersAsync(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode SetExhaustToPlan(string msisdn, int eventId) {
-            return base.Channel.SetExhaustToPlan(msisdn, eventId);
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetBoostersById(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdRequest request) {
+            return base.Channel.GetBoostersById(request);
         }
         
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId) {
-            return base.Channel.SetExhaustToPlanAsync(msisdn, eventId);
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetBoostersById(string msisdn, System.Collections.Generic.List<int> IDs, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service> boosterServices) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdRequest();
+            inValue.msisdn = msisdn;
+            inValue.IDs = IDs;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetBoostersById(inValue);
+            boosterServices = retVal.boosterServices;
+            return retVal.GetBoostersByIdResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdRequest request) {
+            return base.Channel.GetBoostersByIdAsync(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption) {
+            return base.Channel.SetExhaustToPlan(msisdn, eventId, bundleType, USSDOption);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> SetExhaustToPlanAsync(string msisdn, int eventId, string bundleType, string USSDOption) {
+            return base.Channel.SetExhaustToPlanAsync(msisdn, eventId, bundleType, USSDOption);
         }
         
         [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
@@ -2954,7 +4986,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.RenewServices(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode RenewServices(string msisdn, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode RenewServices(string msisdn, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewServicesRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewServicesRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewServicesResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).RenewServices(inValue);
@@ -2972,11 +5004,12 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.IsApplicableForSignupDoubleData(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode IsApplicableForSignupDoubleData(string msisdn, out bool isApplicable) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode IsApplicableForSignupDoubleData(string msisdn, out bool isApplicable, out bool isBoosterApplicable) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsApplicableForSignupDoubleDataRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsApplicableForSignupDoubleDataRequest();
             inValue.msisdn = msisdn;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsApplicableForSignupDoubleDataResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).IsApplicableForSignupDoubleData(inValue);
             isApplicable = retVal.isApplicable;
+            isBoosterApplicable = retVal.isBoosterApplicable;
             return retVal.IsApplicableForSignupDoubleDataResult;
         }
         
@@ -2989,7 +5022,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.ChangeCustomerSubscriptionPlan(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode ChangeCustomerSubscriptionPlan(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ChangeCustomerSubscriptionPlan(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangePlan> changePlanList, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionPlanRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionPlanRequest();
             inValue.msisdn = msisdn;
             inValue.changePlanList = changePlanList;
@@ -3010,7 +5043,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetPackagePrice(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetPackagePrice(System.Collections.Generic.List<int> serviceIds, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPackagePrice(System.Collections.Generic.List<int> serviceIds, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice) {
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePriceRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePriceRequest();
             inValue.serviceIds = serviceIds;
             LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePriceResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetPackagePrice(inValue);
@@ -3022,12 +5055,362 @@ namespace LP.WSC.Micro.RegisterCCWVerify.Plan_Services {
             return base.Channel.GetPackagePriceAsync(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode ForceRetryActivateServices(string msisdn, int cardId) {
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ForceRetryActivateServices(string msisdn, int cardId) {
             return base.Channel.ForceRetryActivateServices(msisdn, cardId);
         }
         
-        public System.Threading.Tasks.Task<VMSA.Common.ErrorHandling.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> ForceRetryActivateServicesAsync(string msisdn, int cardId) {
             return base.Channel.ForceRetryActivateServicesAsync(msisdn, cardId);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetSubscriptionsPaymentHistory(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryRequest request) {
+            return base.Channel.GetSubscriptionsPaymentHistory(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionsPaymentHistory(string msisdn, System.DateTime dateFrom, System.DateTime dateTo, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionPaymentsHistory> payments) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryRequest();
+            inValue.msisdn = msisdn;
+            inValue.dateFrom = dateFrom;
+            inValue.dateTo = dateTo;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetSubscriptionsPaymentHistory(inValue);
+            payments = retVal.payments;
+            return retVal.GetSubscriptionsPaymentHistoryResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryResponse> GetSubscriptionsPaymentHistoryAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryRequest request) {
+            return base.Channel.GetSubscriptionsPaymentHistoryAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.DirectSubscribeToServices(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesRequest request) {
+            return base.Channel.DirectSubscribeToServices(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode DirectSubscribeToServices(string msisdn, System.Collections.Generic.List<int> servicesIds, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesRequest();
+            inValue.msisdn = msisdn;
+            inValue.servicesIds = servicesIds;
+            inValue.cardId = cardId;
+            inValue.language = language;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).DirectSubscribeToServices(inValue);
+            cardPaymentAmount = retVal.cardPaymentAmount;
+            balanceDeductedAmount = retVal.balanceDeductedAmount;
+            return retVal.DirectSubscribeToServicesResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesResponse> DirectSubscribeToServicesAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesRequest request) {
+            return base.Channel.DirectSubscribeToServicesAsync(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyInternationalLowBalance(string msisdn) {
+            return base.Channel.NotifyInternationalLowBalance(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyInternationalLowBalanceAsync(string msisdn) {
+            return base.Channel.NotifyInternationalLowBalanceAsync(msisdn);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyRoamingConsumed(string msisdn, int eventId) {
+            return base.Channel.NotifyRoamingConsumed(msisdn, eventId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyRoamingConsumedAsync(string msisdn, int eventId) {
+            return base.Channel.NotifyRoamingConsumedAsync(msisdn, eventId);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyDataConsumedWithRecommendedBooster(string msisdn, int eventId) {
+            return base.Channel.NotifyDataConsumedWithRecommendedBooster(msisdn, eventId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyDataConsumedWithRecommendedBoosterAsync(string msisdn, int eventId) {
+            return base.Channel.NotifyDataConsumedWithRecommendedBoosterAsync(msisdn, eventId);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyLocalMinConsumed(string msisdn, int eventId) {
+            return base.Channel.NotifyLocalMinConsumed(msisdn, eventId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyLocalMinConsumedAsync(string msisdn, int eventId) {
+            return base.Channel.NotifyLocalMinConsumedAsync(msisdn, eventId);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyInternationalMinConsumed(string msisdn, int eventId) {
+            return base.Channel.NotifyInternationalMinConsumed(msisdn, eventId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyInternationalMinConsumedAsync(string msisdn, int eventId) {
+            return base.Channel.NotifyInternationalMinConsumedAsync(msisdn, eventId);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifySMSLowBalance(string msisdn, decimal premiumSMSCost) {
+            return base.Channel.NotifySMSLowBalance(msisdn, premiumSMSCost);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifySMSLowBalanceAsync(string msisdn, decimal premiumSMSCost) {
+            return base.Channel.NotifySMSLowBalanceAsync(msisdn, premiumSMSCost);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyLowBalance(string msisdn, int eventId, string bundleType) {
+            return base.Channel.NotifyLowBalance(msisdn, eventId, bundleType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyLowBalanceAsync(string msisdn, int eventId, string bundleType) {
+            return base.Channel.NotifyLowBalanceAsync(msisdn, eventId, bundleType);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.PayForEvent(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventRequest request) {
+            return base.Channel.PayForEvent(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode PayForEvent(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceTypes eServiceType, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventRequest();
+            inValue.msisdn = msisdn;
+            inValue.email = email;
+            inValue.cardId = cardId;
+            inValue.eventID = eventID;
+            inValue.paymentCom = paymentCom;
+            inValue.eServiceType = eServiceType;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).PayForEvent(inValue);
+            cardPaymentAmount = retVal.cardPaymentAmount;
+            balanceDeductedAmount = retVal.balanceDeductedAmount;
+            return retVal.PayForEventResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventResponse> PayForEventAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventRequest request) {
+            return base.Channel.PayForEventAsync(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode TerminateSubscription(string msisdn) {
+            return base.Channel.TerminateSubscription(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> TerminateSubscriptionAsync(string msisdn) {
+            return base.Channel.TerminateSubscriptionAsync(msisdn);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetRenewalsHistory(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryRequest request) {
+            return base.Channel.GetRenewalsHistory(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetRenewalsHistory(string msisdn, System.DateTime fromDate, System.DateTime toDate, out System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewalHistory> renewalHistories) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryRequest();
+            inValue.msisdn = msisdn;
+            inValue.fromDate = fromDate;
+            inValue.toDate = toDate;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetRenewalsHistory(inValue);
+            renewalHistories = retVal.renewalHistories;
+            return retVal.GetRenewalsHistoryResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryResponse> GetRenewalsHistoryAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryRequest request) {
+            return base.Channel.GetRenewalsHistoryAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetPromotionEquation(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationRequest request) {
+            return base.Channel.GetPromotionEquation(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetPromotionEquation(int equationID, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PromotionEquation promotionEquation) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationRequest();
+            inValue.equationID = equationID;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetPromotionEquation(inValue);
+            promotionEquation = retVal.promotionEquation;
+            return retVal.GetPromotionEquationResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationResponse> GetPromotionEquationAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationRequest request) {
+            return base.Channel.GetPromotionEquationAsync(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType) {
+            return base.Channel.NotifyDataRoamingBeforeExpiry(msisdn, eventId, bundleType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyDataRoamingBeforeExpiryAsync(string msisdn, int eventId, string bundleType) {
+            return base.Channel.NotifyDataRoamingBeforeExpiryAsync(msisdn, eventId, bundleType);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ApplyCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions) {
+            return base.Channel.ApplyCustomerPlansScheduleStatus(msisdn, eScheduledActions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> ApplyCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions) {
+            return base.Channel.ApplyCustomerPlansScheduleStatusAsync(msisdn, eScheduledActions);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode CancleCustomerPlansScheduleStatus(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions) {
+            return base.Channel.CancleCustomerPlansScheduleStatus(msisdn, eScheduledActions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> CancleCustomerPlansScheduleStatusAsync(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions) {
+            return base.Channel.CancleCustomerPlansScheduleStatusAsync(msisdn, eScheduledActions);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SuspendCustomerSubscriptions(string msisdn) {
+            return base.Channel.SuspendCustomerSubscriptions(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> SuspendCustomerSubscriptionsAsync(string msisdn) {
+            return base.Channel.SuspendCustomerSubscriptionsAsync(msisdn);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode CancelCustomerPlansSuspension(string msisdn) {
+            return base.Channel.CancelCustomerPlansSuspension(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> CancelCustomerPlansSuspensionAsync(string msisdn) {
+            return base.Channel.CancelCustomerPlansSuspensionAsync(msisdn);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetSubscriptionPlans(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansRequest request) {
+            return base.Channel.GetSubscriptionPlans(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionPlans(string msisdn, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerSubscription customerSubscription) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetSubscriptionPlans(inValue);
+            customerSubscription = retVal.customerSubscription;
+            return retVal.GetSubscriptionPlansResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansResponse> GetSubscriptionPlansAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansRequest request) {
+            return base.Channel.GetSubscriptionPlansAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.SubscribeWithoutRetries(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesRequest request) {
+            return base.Channel.SubscribeWithoutRetries(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeWithoutRetries(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesRequest();
+            inValue.msisdn = msisdn;
+            inValue.serviceIdList = serviceIdList;
+            inValue.cardId = cardId;
+            inValue.language = language;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).SubscribeWithoutRetries(inValue);
+            cardPaymentAmount = retVal.cardPaymentAmount;
+            balanceDeductedAmount = retVal.balanceDeductedAmount;
+            return retVal.SubscribeWithoutRetriesResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesResponse> SubscribeWithoutRetriesAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesRequest request) {
+            return base.Channel.SubscribeWithoutRetriesAsync(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode UpdateCustomerEmail(string msisdn, string customerEmail) {
+            return base.Channel.UpdateCustomerEmail(msisdn, customerEmail);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail) {
+            return base.Channel.UpdateCustomerEmailAsync(msisdn, customerEmail);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, int transactionId) {
+            return base.Channel.SubscribeByTxdId(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eLanguage language, int transactionId) {
+            return base.Channel.SubscribeByTxdIdAsync(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceTypes eServiceType, int transactionId) {
+            return base.Channel.PayForEventByTxdId(msisdn, email, cardId, eventID, paymentCom, eServiceType, transactionId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> PayForEventByTxdIdAsync(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eServiceTypes eServiceType, int transactionId) {
+            return base.Channel.PayForEventByTxdIdAsync(msisdn, email, cardId, eventID, paymentCom, eServiceType, transactionId);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetNextRenewablePlansPrice(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceRequest request) {
+            return base.Channel.GetNextRenewablePlansPrice(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewablePlansPrice(string msisdn, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice packagePrice) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetNextRenewablePlansPrice(inValue);
+            packagePrice = retVal.packagePrice;
+            return retVal.GetNextRenewablePlansPriceResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceResponse> GetNextRenewablePlansPriceAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceRequest request) {
+            return base.Channel.GetNextRenewablePlansPriceAsync(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode NotifyRenewalBeforeActualDate(string msisdn) {
+            return base.Channel.NotifyRenewalBeforeActualDate(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> NotifyRenewalBeforeActualDateAsync(string msisdn) {
+            return base.Channel.NotifyRenewalBeforeActualDateAsync(msisdn);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetSubscriptionRecommendedPlans(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansRequest request) {
+            return base.Channel.GetSubscriptionRecommendedPlans(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetSubscriptionRecommendedPlans(string msisdn, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans objSubscriptionRecommendedPlans) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetSubscriptionRecommendedPlans(inValue);
+            objSubscriptionRecommendedPlans = retVal.objSubscriptionRecommendedPlans;
+            return retVal.GetSubscriptionRecommendedPlansResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansResponse> GetSubscriptionRecommendedPlansAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansRequest request) {
+            return base.Channel.GetSubscriptionRecommendedPlansAsync(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode ApplyCustomerPlansScheduleStatusWithAutoCancel(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions, System.DateTime autoCancelDate) {
+            return base.Channel.ApplyCustomerPlansScheduleStatusWithAutoCancel(msisdn, eScheduledActions, autoCancelDate);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode> ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(string msisdn, LP.WSC.Micro.RegisterCCWVerify.Plan_Services.eScheduledActions eScheduledActions, System.DateTime autoCancelDate) {
+            return base.Channel.ApplyCustomerPlansScheduleStatusWithAutoCancelAsync(msisdn, eScheduledActions, autoCancelDate);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.GetNextRenewalDetails(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsRequest request) {
+            return base.Channel.GetNextRenewalDetails(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode GetNextRenewalDetails(string msisdn, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.NextRenewalDetails objNextRenewalDetails) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).GetNextRenewalDetails(inValue);
+            objNextRenewalDetails = retVal.objNextRenewalDetails;
+            return retVal.GetNextRenewalDetailsResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsResponse> GetNextRenewalDetailsAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsRequest request) {
+            return base.Channel.GetNextRenewalDetailsAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationResponse LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices.CalculatePlanRecommendation(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationRequest request) {
+            return base.Channel.CalculatePlanRecommendation(request);
+        }
+        
+        public LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode CalculatePlanRecommendation(string msisdn, System.Collections.Generic.List<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.KeyValuePairOfstringint> plans, out LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans recommendedServices) {
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationRequest inValue = new LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationRequest();
+            inValue.msisdn = msisdn;
+            inValue.plans = plans;
+            LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationResponse retVal = ((LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IPlanServices)(this)).CalculatePlanRecommendation(inValue);
+            recommendedServices = retVal.recommendedServices;
+            return retVal.CalculatePlanRecommendationResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationRequest request) {
+            return base.Channel.CalculatePlanRecommendationAsync(request);
         }
     }
 }

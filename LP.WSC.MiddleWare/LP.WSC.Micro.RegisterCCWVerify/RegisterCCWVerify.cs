@@ -237,7 +237,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     string plansList = string.Empty;
                     PlanServices planServices = new PlanServices();
                     planServices.GetAvailableServices(null, out Services);
-                    amount = GetPlanPrice(regId, out PlanIDs);
+                    amount = GetPlanPrice(regId, Services, out PlanIDs);
                     foreach (int item in PlanIDs.OrderBy(p => p))
                     {
                         if (!string.IsNullOrEmpty(plansList))
@@ -380,6 +380,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                     }
                                     else
                                     {
+
+                                        if (CheckIsUserHaveSocialPlan(paymenttransaction.RegId ?? 0))
+                                        {
+                                            CancelPromoCode(paymenttransaction.RegId ?? 0);
+                                        }
                                         paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
                                         IsSavedCardId = true;
                                         CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
@@ -477,9 +482,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 }
                 else
                 {
-                    if (Convert.ToInt32(status) == 13029 || Convert.ToInt32(status) == 3029)
+                    if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds || Convert.ToInt32(status) == 3029)
                     {
                         responseCode = -1;
+                        return false;
+                    }
+                    else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                    {
+                        responseCode = -8;
                         return false;
                     }
                     else
@@ -761,7 +771,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
         /// <param name="regId"></param>
         /// <param name="planIds"></param>
         /// <returns></returns>
-        private decimal GetPlanPrice(int regId, out List<int> planIds)
+        private decimal GetPlanPrice(int regId, List<Service> services, out List<int> planIds)
         {
             decimal amount = 0;
             PlanServices planservices = new PlanServices();
@@ -773,13 +783,24 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 if (userselectedplan != null)
                 {
-                    if (bookednumber != null && bookednumber.PromotionID != null)
+                    planIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList();
+                    bool IsSocial = false;
+                    foreach (int planId in planIds)
+                    {
+                       Service service = services.FirstOrDefault(p => p.Id == planId);
+                       if(service!=null && service.IsSocial)
+                        {
+                            IsSocial = true;
+                            break;
+                        }
+                    }
+                    if (bookednumber != null && bookednumber.PromotionID != null && !IsSocial)
                     {
                         Promotion promotionResult = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
                         promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
                     }
                     planservices.GetPlanPrice(userselectedplan.SubscriptionTypeIDs.ToIntegerList(), promotion, out amount);
-                    planIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList();
+                   
                 }
             }
             return amount;
@@ -886,6 +907,57 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 expirydate = expiryDate.ToString("yyyy-MM-") + DateTime.DaysInMonth(expiryDate.Year, expiryDate.Month).ToString();
             }
             return expirydate;
+        }
+
+        public bool CancelPromoCode(int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.PromoCode != null && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                if (number != null)
+                {
+                    PromoCode promoCode = db.PromoCode.FirstOrDefault(p => p.ID == number.PromotionID);
+                    number.PromotionID = null;
+                    db.SaveChanges();
+                    if (promoCode != null && promoCode.ExpiryDate > DateTime.Now)
+                    {
+                        if (db.Booked_Numbers.Where(p => p.PromotionID == promoCode.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).Count() <= promoCode.MaxNumberOfUses)
+                        {
+                            promoCode.Status = 1;
+                            db.SaveChanges();
+                            return true;
+                        }
+                    
+                        return true;
+                    }
+                    return false;
+                }
+                return false;
+            }
+        }
+
+        public bool CheckIsUserHaveSocialPlan(int regId)
+        {
+            List<Service> Services = null;
+            PlanServices planServices = new PlanServices();
+            planServices.GetAvailableServices(null, out Services);
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                if (userselectedplan != null)
+                {
+                    List<int> planIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList();
+                    foreach (int planId in planIds)
+                    {
+                        Service service = Services.FirstOrDefault(p => p.Id == planId);
+                        if (service != null && service.IsSocial)
+                        {
+                            return true;
+                        }
+                    }
+                }
+                return false;
+            }
         }
     }
 }

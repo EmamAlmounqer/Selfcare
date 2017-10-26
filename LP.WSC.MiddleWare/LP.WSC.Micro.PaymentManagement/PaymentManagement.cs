@@ -223,8 +223,10 @@ namespace LP.WSC.Micro.PaymentManagement
             }
             else
             {
-                if (Convert.ToInt32(status) == 13029)
+                if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds)
                     responseCode = -1;
+                else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                    responseCode = -8;
                 else
                     responseCode = -2;
                 return false;

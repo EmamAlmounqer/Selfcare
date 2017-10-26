@@ -130,6 +130,11 @@ namespace LP.WSC.Micro.PaymentManagement
                     Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                     return Response;
                 }
+                else if (responceCode == -8)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                    return Response;
+                }
                 else
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
