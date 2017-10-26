@@ -73,10 +73,29 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CalculatePlanRecommendationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CardLimit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerSubscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.DirectSubscribeToServicesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailablePredefinedPlansForExistingCustomerResponse.datasource">
@@ -91,13 +110,97 @@
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetAvailableServicesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerPlanSubscriptionPaymentDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomersPlanSubscriptionPaymentDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetEnabledServicesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetLowBalanceFlagsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewablePlansPriceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePriceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPromotionEquationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRecommendedBoosterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRenewalsHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionPlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionRecommendedPlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetSubscriptionsPaymentHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsApplicableForSignupDoubleDataResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsCustomerSubscribedToPlanResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PayForEventResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PredefinedPlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PromotionEquation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewalHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewServicesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.Service.datasource">
@@ -109,55 +212,13 @@
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeToPredefinedPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
-    <None Include="Service References\Plan_Services\configuration91.svcinfo" />
-    <None Include="Service References\Plan_Services\configuration.svcinfo" />
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCardLimitResponse.datasource">
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscribeWithoutRetriesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.ChangeCustomerSubscriptionPlanResponse.datasource">
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionPaymentsHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.CustomerPlanSubscriptionPaymentDetails.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetBoostersResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomerPlanSubscriptionPaymentDetailsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetCustomersPlanSubscriptionPaymentDetailsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetEnabledServicesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetLowBalanceFlagsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetNextRenewalDateResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePriceResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetPackagePricesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.GetRecommendedBoosterResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.IsApplicableForSignupDoubleDataResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.LowBalanceService.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.PackagePrice.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.RenewServicesResponse.datasource">
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\Plan_Services\PlanServices.wsdl" />
@@ -179,14 +240,18 @@
     <None Include="Service References\Plan_Services\PlanServices5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
+    <None Include="Service References\Plan_Services\PlanServices6.xsd">
+      <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\PlanServices.disco" />
     <None Include="Service References\PricingServices\configuration91.svcinfo" />
     <None Include="Service References\PricingServices\configuration.svcinfo" />
     <None Include="Service References\PricingServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\Plan_Services\configuration91.svcinfo" />
+    <None Include="Service References\Plan_Services\configuration.svcinfo" />
+    <None Include="Service References\Plan_Services\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

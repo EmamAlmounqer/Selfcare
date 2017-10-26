@@ -33,7 +33,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             string ChannelID = "Web";
             string comment = null;
             SubscribtionData subscribtionDetails = null;
-            ConfirmOneTimeRecharge(377865, "105740139528201754f1315d-f82e-",ePaymentStatus.COMPLETED,out responseCode);
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
@@ -114,9 +113,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             result = false;
                             return result;
                         }
-                        else if (Convert.ToInt32(paymentresponse.NCERROR) == 13029)
+                        else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
                         {
                             responseCode = -7;
+                            return false;
+                        }
+                        else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        {
+                            responseCode = -8;
                             return false;
                         }
 

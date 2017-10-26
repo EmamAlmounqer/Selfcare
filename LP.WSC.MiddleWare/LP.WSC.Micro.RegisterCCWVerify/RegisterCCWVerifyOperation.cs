@@ -170,6 +170,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 Result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
             else if (responseCode == -1)
                 Result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+            else if (responseCode == -8)
+                Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
             else
                 Result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
 

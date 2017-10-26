@@ -9,12 +9,13 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanServices_GetAvailableServices_InputMessage">
@@ -65,29 +66,11 @@
   <wsdl:message name="IPlanServices_Subscribe_OutputMessage">
     <wsdl:part name="parameters" element="tns:SubscribeResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanServices_Unsubscribe_InputMessage">
-    <wsdl:part name="parameters" element="tns:Unsubscribe" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_Unsubscribe_OutputMessage">
-    <wsdl:part name="parameters" element="tns:UnsubscribeResponse" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_TerminatePlan_InputMessage">
-    <wsdl:part name="parameters" element="tns:TerminatePlan" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_TerminatePlan_OutputMessage">
-    <wsdl:part name="parameters" element="tns:TerminatePlanResponse" />
-  </wsdl:message>
   <wsdl:message name="IPlanServices_ChangeCustomerSubscription_InputMessage">
     <wsdl:part name="parameters" element="tns:ChangeCustomerSubscription" />
   </wsdl:message>
   <wsdl:message name="IPlanServices_ChangeCustomerSubscription_OutputMessage">
     <wsdl:part name="parameters" element="tns:ChangeCustomerSubscriptionResponse" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_RenewCustomerPlan_InputMessage">
-    <wsdl:part name="parameters" element="tns:RenewCustomerPlan" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_RenewCustomerPlan_OutputMessage">
-    <wsdl:part name="parameters" element="tns:RenewCustomerPlanResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanServices_UpdateCustomerCreditCardId_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateCustomerCreditCardId" />
@@ -112,12 +95,6 @@
   </wsdl:message>
   <wsdl:message name="IPlanServices_GetCardLimit_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetCardLimitResponse" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_ForceTerminatePlan_InputMessage">
-    <wsdl:part name="parameters" element="tns:ForceTerminatePlan" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_ForceTerminatePlan_OutputMessage">
-    <wsdl:part name="parameters" element="tns:ForceTerminatePlanResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanServices_AddUpdatePlanConfiguration_InputMessage">
     <wsdl:part name="parameters" element="tns:AddUpdatePlanConfiguration" />
@@ -149,6 +126,12 @@
   <wsdl:message name="IPlanServices_GetNextRenewalDate_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetNextRenewalDateResponse" />
   </wsdl:message>
+  <wsdl:message name="IPlanServices_GetNextRenewalDateV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewalDateV2" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetNextRenewalDateV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewalDateV2Response" />
+  </wsdl:message>
   <wsdl:message name="IPlanServices_GetPackagePrices_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPackagePrices" />
   </wsdl:message>
@@ -172,6 +155,12 @@
   </wsdl:message>
   <wsdl:message name="IPlanServices_GetBoosters_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetBoostersResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetBoostersById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoostersById" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetBoostersById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoostersByIdResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanServices_SetExhaustToPlan_InputMessage">
     <wsdl:part name="parameters" element="tns:SetExhaustToPlan" />
@@ -209,6 +198,180 @@
   <wsdl:message name="IPlanServices_ForceRetryActivateServices_OutputMessage">
     <wsdl:part name="parameters" element="tns:ForceRetryActivateServicesResponse" />
   </wsdl:message>
+  <wsdl:message name="IPlanServices_GetSubscriptionsPaymentHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionsPaymentHistory" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetSubscriptionsPaymentHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionsPaymentHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_DirectSubscribeToServices_InputMessage">
+    <wsdl:part name="parameters" element="tns:DirectSubscribeToServices" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_DirectSubscribeToServices_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DirectSubscribeToServicesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyInternationalLowBalance_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyInternationalLowBalance" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyInternationalLowBalance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyInternationalLowBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyRoamingConsumed_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRoamingConsumed" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyRoamingConsumed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRoamingConsumedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyDataConsumedWithRecommendedBooster_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyDataConsumedWithRecommendedBooster" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyDataConsumedWithRecommendedBooster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyDataConsumedWithRecommendedBoosterResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyLocalMinConsumed_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyLocalMinConsumed" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyLocalMinConsumed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyLocalMinConsumedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyInternationalMinConsumed_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyInternationalMinConsumed" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyInternationalMinConsumed_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyInternationalMinConsumedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifySMSLowBalance_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifySMSLowBalance" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifySMSLowBalance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifySMSLowBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyLowBalance_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyLowBalance" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyLowBalance_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyLowBalanceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_PayForEvent_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayForEvent" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_PayForEvent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayForEventResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_TerminateSubscription_InputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateSubscription" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_TerminateSubscription_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateSubscriptionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetRenewalsHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRenewalsHistory" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetRenewalsHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRenewalsHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetPromotionEquation_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionEquation" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetPromotionEquation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPromotionEquationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyDataRoamingBeforeExpiry_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyDataRoamingBeforeExpiry" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyDataRoamingBeforeExpiry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyDataRoamingBeforeExpiryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_ApplyCustomerPlansScheduleStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyCustomerPlansScheduleStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_ApplyCustomerPlansScheduleStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyCustomerPlansScheduleStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CancleCustomerPlansScheduleStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancleCustomerPlansScheduleStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CancleCustomerPlansScheduleStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancleCustomerPlansScheduleStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SuspendCustomerSubscriptions_InputMessage">
+    <wsdl:part name="parameters" element="tns:SuspendCustomerSubscriptions" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SuspendCustomerSubscriptions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SuspendCustomerSubscriptionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CancelCustomerPlansSuspension_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelCustomerPlansSuspension" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CancelCustomerPlansSuspension_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelCustomerPlansSuspensionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetSubscriptionPlans_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionPlans" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetSubscriptionPlans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionPlansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SubscribeWithoutRetries_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeWithoutRetries" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SubscribeWithoutRetries_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeWithoutRetriesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_UpdateCustomerEmail_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerEmail" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_UpdateCustomerEmail_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerEmailResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SubscribeByTxdId_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeByTxdId" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SubscribeByTxdId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeByTxdIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_PayForEventByTxdId_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayForEventByTxdId" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_PayForEventByTxdId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayForEventByTxdIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetNextRenewablePlansPrice_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewablePlansPrice" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetNextRenewablePlansPrice_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewablePlansPriceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyRenewalBeforeActualDate_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRenewalBeforeActualDate" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyRenewalBeforeActualDate_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyRenewalBeforeActualDateResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetSubscriptionRecommendedPlans_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionRecommendedPlans" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetSubscriptionRecommendedPlans_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionRecommendedPlansResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_ApplyCustomerPlansScheduleStatusWithAutoCancel_InputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyCustomerPlansScheduleStatusWithAutoCancel" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_ApplyCustomerPlansScheduleStatusWithAutoCancel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ApplyCustomerPlansScheduleStatusWithAutoCancelResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetNextRenewalDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewalDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetNextRenewalDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNextRenewalDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CalculatePlanRecommendation_InputMessage">
+    <wsdl:part name="parameters" element="tns:CalculatePlanRecommendation" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CalculatePlanRecommendation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CalculatePlanRecommendationResponse" />
+  </wsdl:message>
   <wsdl:portType name="IPlanServices">
     <wsdl:operation name="GetAvailableServices">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetAvailableServices" message="tns:IPlanServices_GetAvailableServices_InputMessage" />
@@ -242,21 +405,9 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/Subscribe" message="tns:IPlanServices_Subscribe_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/SubscribeResponse" message="tns:IPlanServices_Subscribe_OutputMessage" />
     </wsdl:operation>
-    <wsdl:operation name="Unsubscribe">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/Unsubscribe" message="tns:IPlanServices_Unsubscribe_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/UnsubscribeResponse" message="tns:IPlanServices_Unsubscribe_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="TerminatePlan">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/TerminatePlan" message="tns:IPlanServices_TerminatePlan_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/TerminatePlanResponse" message="tns:IPlanServices_TerminatePlan_OutputMessage" />
-    </wsdl:operation>
     <wsdl:operation name="ChangeCustomerSubscription">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscription" message="tns:IPlanServices_ChangeCustomerSubscription_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/ChangeCustomerSubscriptionResponse" message="tns:IPlanServices_ChangeCustomerSubscription_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="RenewCustomerPlan">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/RenewCustomerPlan" message="tns:IPlanServices_RenewCustomerPlan_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/RenewCustomerPlanResponse" message="tns:IPlanServices_RenewCustomerPlan_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="UpdateCustomerCreditCardId">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/UpdateCustomerCreditCardId" message="tns:IPlanServices_UpdateCustomerCreditCardId_InputMessage" />
@@ -273,10 +424,6 @@
     <wsdl:operation name="GetCardLimit">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetCardLimit" message="tns:IPlanServices_GetCardLimit_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetCardLimitResponse" message="tns:IPlanServices_GetCardLimit_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="ForceTerminatePlan">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/ForceTerminatePlan" message="tns:IPlanServices_ForceTerminatePlan_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/ForceTerminatePlanResponse" message="tns:IPlanServices_ForceTerminatePlan_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="AddUpdatePlanConfiguration">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration" message="tns:IPlanServices_AddUpdatePlanConfiguration_InputMessage" />
@@ -298,6 +445,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewalDate" message="tns:IPlanServices_GetNextRenewalDate_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewalDateResponse" message="tns:IPlanServices_GetNextRenewalDate_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetNextRenewalDateV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewalDateV2" message="tns:IPlanServices_GetNextRenewalDateV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewalDateV2Response" message="tns:IPlanServices_GetNextRenewalDateV2_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetPackagePrices">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetPackagePrices" message="tns:IPlanServices_GetPackagePrices_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetPackagePricesResponse" message="tns:IPlanServices_GetPackagePrices_OutputMessage" />
@@ -313,6 +464,10 @@
     <wsdl:operation name="GetBoosters">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetBoosters" message="tns:IPlanServices_GetBoosters_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetBoostersResponse" message="tns:IPlanServices_GetBoosters_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBoostersById">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetBoostersById" message="tns:IPlanServices_GetBoostersById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetBoostersByIdResponse" message="tns:IPlanServices_GetBoostersById_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="SetExhaustToPlan">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SetExhaustToPlan" message="tns:IPlanServices_SetExhaustToPlan_InputMessage" />
@@ -337,6 +492,122 @@
     <wsdl:operation name="ForceRetryActivateServices">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/ForceRetryActivateServices" message="tns:IPlanServices_ForceRetryActivateServices_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/ForceRetryActivateServicesResponse" message="tns:IPlanServices_ForceRetryActivateServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionsPaymentHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistory" message="tns:IPlanServices_GetSubscriptionsPaymentHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistoryResponse" message="tns:IPlanServices_GetSubscriptionsPaymentHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DirectSubscribeToServices">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/DirectSubscribeToServices" message="tns:IPlanServices_DirectSubscribeToServices_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/DirectSubscribeToServicesResponse" message="tns:IPlanServices_DirectSubscribeToServices_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyInternationalLowBalance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyInternationalLowBalance" message="tns:IPlanServices_NotifyInternationalLowBalance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyInternationalLowBalanceResponse" message="tns:IPlanServices_NotifyInternationalLowBalance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRoamingConsumed">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyRoamingConsumed" message="tns:IPlanServices_NotifyRoamingConsumed_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyRoamingConsumedResponse" message="tns:IPlanServices_NotifyRoamingConsumed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDataConsumedWithRecommendedBooster">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBooster" message="tns:IPlanServices_NotifyDataConsumedWithRecommendedBooster_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBoosterResponse" message="tns:IPlanServices_NotifyDataConsumedWithRecommendedBooster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyLocalMinConsumed">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyLocalMinConsumed" message="tns:IPlanServices_NotifyLocalMinConsumed_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyLocalMinConsumedResponse" message="tns:IPlanServices_NotifyLocalMinConsumed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyInternationalMinConsumed">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumed" message="tns:IPlanServices_NotifyInternationalMinConsumed_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumedResponse" message="tns:IPlanServices_NotifyInternationalMinConsumed_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifySMSLowBalance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifySMSLowBalance" message="tns:IPlanServices_NotifySMSLowBalance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifySMSLowBalanceResponse" message="tns:IPlanServices_NotifySMSLowBalance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyLowBalance">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyLowBalance" message="tns:IPlanServices_NotifyLowBalance_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyLowBalanceResponse" message="tns:IPlanServices_NotifyLowBalance_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PayForEvent">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/PayForEvent" message="tns:IPlanServices_PayForEvent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/PayForEventResponse" message="tns:IPlanServices_PayForEvent_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscription">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/TerminateSubscription" message="tns:IPlanServices_TerminateSubscription_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/TerminateSubscriptionResponse" message="tns:IPlanServices_TerminateSubscription_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRenewalsHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetRenewalsHistory" message="tns:IPlanServices_GetRenewalsHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetRenewalsHistoryResponse" message="tns:IPlanServices_GetRenewalsHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionEquation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetPromotionEquation" message="tns:IPlanServices_GetPromotionEquation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetPromotionEquationResponse" message="tns:IPlanServices_GetPromotionEquation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDataRoamingBeforeExpiry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry" message="tns:IPlanServices_NotifyDataRoamingBeforeExpiry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiryResponse" message="tns:IPlanServices_NotifyDataRoamingBeforeExpiry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ApplyCustomerPlansScheduleStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatus" message="tns:IPlanServices_ApplyCustomerPlansScheduleStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusResponse" message="tns:IPlanServices_ApplyCustomerPlansScheduleStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancleCustomerPlansScheduleStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatus" message="tns:IPlanServices_CancleCustomerPlansScheduleStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatusResponse" message="tns:IPlanServices_CancleCustomerPlansScheduleStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SuspendCustomerSubscriptions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptions" message="tns:IPlanServices_SuspendCustomerSubscriptions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptionsResponse" message="tns:IPlanServices_SuspendCustomerSubscriptions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelCustomerPlansSuspension">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspension" message="tns:IPlanServices_CancelCustomerPlansSuspension_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspensionResponse" message="tns:IPlanServices_CancelCustomerPlansSuspension_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionPlans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetSubscriptionPlans" message="tns:IPlanServices_GetSubscriptionPlans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetSubscriptionPlansResponse" message="tns:IPlanServices_GetSubscriptionPlans_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeWithoutRetries">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetries" message="tns:IPlanServices_SubscribeWithoutRetries_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesResponse" message="tns:IPlanServices_SubscribeWithoutRetries_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerEmail">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail" message="tns:IPlanServices_UpdateCustomerEmail_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse" message="tns:IPlanServices_UpdateCustomerEmail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeByTxdId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SubscribeByTxdId" message="tns:IPlanServices_SubscribeByTxdId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse" message="tns:IPlanServices_SubscribeByTxdId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PayForEventByTxdId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/PayForEventByTxdId" message="tns:IPlanServices_PayForEventByTxdId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/PayForEventByTxdIdResponse" message="tns:IPlanServices_PayForEventByTxdId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewablePlansPrice">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewablePlansPrice" message="tns:IPlanServices_GetNextRenewablePlansPrice_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewablePlansPriceResponse" message="tns:IPlanServices_GetNextRenewablePlansPrice_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRenewalBeforeActualDate">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDate" message="tns:IPlanServices_NotifyRenewalBeforeActualDate_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDateResponse" message="tns:IPlanServices_NotifyRenewalBeforeActualDate_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionRecommendedPlans">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlans" message="tns:IPlanServices_GetSubscriptionRecommendedPlans_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlansResponse" message="tns:IPlanServices_GetSubscriptionRecommendedPlans_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ApplyCustomerPlansScheduleStatusWithAutoCancel">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancel" message="tns:IPlanServices_ApplyCustomerPlansScheduleStatusWithAutoCancel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancelResponse" message="tns:IPlanServices_ApplyCustomerPlansScheduleStatusWithAutoCancel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewalDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewalDetails" message="tns:IPlanServices_GetNextRenewalDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetNextRenewalDetailsResponse" message="tns:IPlanServices_GetNextRenewalDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CalculatePlanRecommendation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation" message="tns:IPlanServices_CalculatePlanRecommendation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse" message="tns:IPlanServices_CalculatePlanRecommendation_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="PlanServices" type="tns:IPlanServices">
@@ -414,35 +685,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="Unsubscribe">
-      <soap12:operation soapAction="http://tempuri.org/IPlanServices/Unsubscribe" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="TerminatePlan">
-      <soap12:operation soapAction="http://tempuri.org/IPlanServices/TerminatePlan" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
     <wsdl:operation name="ChangeCustomerSubscription">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/ChangeCustomerSubscription" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="RenewCustomerPlan">
-      <soap12:operation soapAction="http://tempuri.org/IPlanServices/RenewCustomerPlan" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -479,15 +723,6 @@
     </wsdl:operation>
     <wsdl:operation name="GetCardLimit">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetCardLimit" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ForceTerminatePlan">
-      <soap12:operation soapAction="http://tempuri.org/IPlanServices/ForceTerminatePlan" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -540,6 +775,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetNextRenewalDateV2">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetNextRenewalDateV2" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetPackagePrices">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetPackagePrices" style="document" />
       <wsdl:input>
@@ -569,6 +813,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetBoosters">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetBoosters" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBoostersById">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetBoostersById" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -630,12 +883,273 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionsPaymentHistory">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetSubscriptionsPaymentHistory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DirectSubscribeToServices">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/DirectSubscribeToServices" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyInternationalLowBalance">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyInternationalLowBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRoamingConsumed">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyRoamingConsumed" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDataConsumedWithRecommendedBooster">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyDataConsumedWithRecommendedBooster" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyLocalMinConsumed">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyLocalMinConsumed" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyInternationalMinConsumed">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyInternationalMinConsumed" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifySMSLowBalance">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifySMSLowBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyLowBalance">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyLowBalance" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayForEvent">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/PayForEvent" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateSubscription">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/TerminateSubscription" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRenewalsHistory">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetRenewalsHistory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPromotionEquation">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetPromotionEquation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyDataRoamingBeforeExpiry">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ApplyCustomerPlansScheduleStatus">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancleCustomerPlansScheduleStatus">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/CancleCustomerPlansScheduleStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SuspendCustomerSubscriptions">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/SuspendCustomerSubscriptions" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelCustomerPlansSuspension">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/CancelCustomerPlansSuspension" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionPlans">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetSubscriptionPlans" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeWithoutRetries">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetries" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateCustomerEmail">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/UpdateCustomerEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeByTxdId">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/SubscribeByTxdId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayForEventByTxdId">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/PayForEventByTxdId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewablePlansPrice">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetNextRenewablePlansPrice" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyRenewalBeforeActualDate">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyRenewalBeforeActualDate" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionRecommendedPlans">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetSubscriptionRecommendedPlans" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ApplyCustomerPlansScheduleStatusWithAutoCancel">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/ApplyCustomerPlansScheduleStatusWithAutoCancel" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNextRenewalDetails">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetNextRenewalDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CalculatePlanRecommendation">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="PlanServices">
     <wsdl:port name="PlanServices" binding="tns:PlanServices">
-      <soap12:address location="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc" />
+      <soap12:address location="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc</wsa10:Address>
+        <wsa10:Address>http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

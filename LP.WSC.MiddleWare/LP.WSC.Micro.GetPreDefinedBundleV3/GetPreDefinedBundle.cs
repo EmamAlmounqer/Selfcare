@@ -51,10 +51,6 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV3
                         plans = new List<PreDefinedPlan>();
                         foreach (PlanServices.Service plan in service.ServiceList)
                         {
-                            if (service.Id== 3 && plan.ServiceType==PlanServices.eServiceType.DATA && !plan.IsSocial)
-                            {
-                                continue;
-                            }
                             double orignalSize = 0;
                             string orignalUnit = string.Empty;
                             if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)

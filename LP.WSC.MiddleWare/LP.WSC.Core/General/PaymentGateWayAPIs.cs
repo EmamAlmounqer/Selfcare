@@ -13,7 +13,7 @@ namespace LP.WSC.Core.General
     {
         #region ------------------------------- Methods :: PaymentOnline -------------------------------
 
-        public PaymentClientResponse PaymentOnline(int cardId,string CVV, string com, string email, int paymenttransactionid, string subscribername, string device, string msisdn, string ownertelno,
+        public PaymentClientResponse PaymentOnline(int cardId, string CVV, string com, string email, int paymenttransactionid, string subscribername, string device, string msisdn, string ownertelno,
           string ownertown, string userip, PaymentItem[] listpaymenttypeItems)
         {
             try
@@ -25,7 +25,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid,subscribername, device, email,ownertelno,ownertown, userip, listpaymenttypeItems);
+                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems);
                     if (response == null)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + ",paymenttransactionid=" + paymenttransactionid, "email=" + email);
@@ -36,7 +36,7 @@ namespace LP.WSC.Core.General
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.PaymentOnline, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
-                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn +  "email=" + email,ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + "email=" + email, ex);
                 return new PaymentClientResponse();
             }
         }
@@ -126,7 +126,8 @@ namespace LP.WSC.Core.General
 
                     return response;
                 }
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.RegisterCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 return new RegisterCreditCardResult();
@@ -140,7 +141,8 @@ namespace LP.WSC.Core.General
 
         public CreditCardRegistrationResponse GetSavedCard(string key, eCardBy keytype)
         {
-            try {
+            try
+            {
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -172,7 +174,8 @@ namespace LP.WSC.Core.General
 
                     return response;
                 }
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetSavedCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 return new CreditCardRegistrationResponse();
@@ -224,7 +227,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS,ownertelno, ownertown, HolderName, ExpiryDate,cvc, emailAddresss, userIp, serviceName_MSISDN,items);
+                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
@@ -242,7 +245,8 @@ namespace LP.WSC.Core.General
 
         public bool UnRegisterOldCreditCard(int invalidCreditCardID, int newCreditCardID)
         {
-            try {
+            try
+            {
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -257,7 +261,7 @@ namespace LP.WSC.Core.General
                     return response;
                 }
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.UnRegisterOldCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 return false;
@@ -274,7 +278,8 @@ namespace LP.WSC.Core.General
 
         public bool ConfirmPaymentByOrderId(string orderId)
         {
-            try {
+            try
+            {
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -288,7 +293,8 @@ namespace LP.WSC.Core.General
                     //    LP.WSC.Core.Logs.Logs.IntegrationError("Payment-ConfirmPaymentByOrderId", "orderId=" + orderId);
                     return response;
                 }
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ConfirmPaymentByOrderID, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 return false;
@@ -302,7 +308,8 @@ namespace LP.WSC.Core.General
 
         public int CheckAndDeleteExpiredCreditCard(int cardid)
         {
-            try {
+            try
+            {
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -316,7 +323,8 @@ namespace LP.WSC.Core.General
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CheckAndDeleteExpiredCreditCard", "cardid=" + cardid);
                     return response;
                 }
-            }catch(Exception ex)
+            }
+            catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.CheckAndDeleteExpiredCreditCard, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 return 0;
@@ -525,7 +533,7 @@ namespace LP.WSC.Core.General
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetCardLimit, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
-                return new  CardLimit();
+                return new CardLimit();
             }
         }
 
@@ -582,7 +590,7 @@ namespace LP.WSC.Core.General
         }
 
 
-        public CreditCardRegistrationResponse ConfirmUIPaymentAsync(string orderId,string status)
+        public CreditCardRegistrationResponse ConfirmUIPaymentAsync(string orderId, string status)
         {
             try
             {
@@ -608,7 +616,7 @@ namespace LP.WSC.Core.General
             }
         }
 
-        public int[] GetCardIDByCardProperties(string firstSixDigts, string lasFourDigits,DateTime expiry)
+        public int[] GetCardIDByCardProperties(string firstSixDigts, string lasFourDigits, DateTime expiry)
         {
             try
             {
@@ -630,7 +638,7 @@ namespace LP.WSC.Core.General
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetCardIDByCardProperties, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
-                return new int[] { } ;
+                return new int[] { };
             }
         }
 
@@ -645,9 +653,10 @@ namespace LP.WSC.Core.General
         }
 
 
-        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs,DateTime fromDate, System.DateTime toDate)
+        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, DateTime fromDate, System.DateTime toDate)
         {
-            try {
+            try
+            {
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -662,9 +671,10 @@ namespace LP.WSC.Core.General
                     }
                     return response;
                 }
-            }catch (Exception ex)
+            }
+            catch (Exception ex)
             {
-                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetPaymentTransactionsAllStatuses, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, "creditCardIDs="+creditCardIDs[0].ToString(), 0);
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetPaymentTransactionsAllStatuses, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, "creditCardIDs=" + creditCardIDs[0].ToString(), 0);
                 return new PaymentTransaction[0];
             }
 
@@ -732,7 +742,8 @@ namespace LP.WSC.Core.General
 
 
         private void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
-        { try
+        {
+            try
             {
                 using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
                 {
@@ -755,10 +766,11 @@ namespace LP.WSC.Core.General
 
     }
 
- public enum ePaymentResponse
+    public enum ePaymentResponse
     {
-        Success= 14000,
-        InsufficientFunds= 13029,
+        Success = 14000,
+        InsufficientFunds = 13029,
         CardExpired = 13012,
+        TransactionBlockedByFraud = 10785,
     }
 }
