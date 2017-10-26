@@ -190,6 +190,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool IsPlanPaused { get; set; }
         [DataMember]
         public bool isLastPaymentFailedDueToNonRecurringCard { get; set; }
+        [DataMember]
+        public bool RenewalPaymentPending { get; set; }
 
     }
 

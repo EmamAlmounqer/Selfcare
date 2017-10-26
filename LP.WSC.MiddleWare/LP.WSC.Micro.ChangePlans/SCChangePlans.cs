@@ -28,7 +28,8 @@ namespace LP.WSC.Micro.ChangePlans
                     {
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "ChangePlan");
-                        return subscribePlansOperation.ChangePlan(MSISDN, newID);
+                        boolResult = subscribePlansOperation.ChangePlan(MSISDN, newID);
+                        return boolResult;
                     }
 
                 }

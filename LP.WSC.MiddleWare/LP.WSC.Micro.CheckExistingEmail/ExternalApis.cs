@@ -1141,7 +1141,7 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 CreditCardIDs = CreditCardIDs.Where(p => p != 0).ToList();
-                List<UserCreditCard> crediCards = db.UserCreditCard.Where(p => CreditCardIDs.Contains(p.CreditID)).ToList();
+                List<UserCreditCard> crediCards = db.UserCreditCard.Where(p => CreditCardIDs.Contains(p.CreditID)).DistinctBy(x=>x.CreditID).ToList();
 
                 crediCards.ForEach(p =>
                 {
@@ -1150,7 +1150,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 if (crediCards != null)
                 {
-                    List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(p => RegIDs.Contains(p.RegId)).DistinctBy(x => x.BookedNumber).ToList();
+                    List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(p => RegIDs.Contains(p.RegId)).ToList();
                     if (Numbers != null)
                     {
                         foreach (UserCreditCard item in crediCards)

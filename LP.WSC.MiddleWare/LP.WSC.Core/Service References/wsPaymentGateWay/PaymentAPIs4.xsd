@@ -518,7 +518,7 @@
   <xs:element name="GetPending3DSecurePaymentTransactionResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetPending3DSecurePaymentTransactionResult" nillable="true" type="q30:PaymentTransaction" />
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetPending3DSecurePaymentTransactionResult" nillable="true" type="q30:ArrayOfPaymentTransaction" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -550,6 +550,7 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="paymentTransActionId" type="xs:int" />
         <xs:element minOccurs="0" name="amount" type="xs:decimal" />
+        <xs:element minOccurs="0" name="reason" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

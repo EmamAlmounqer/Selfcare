@@ -277,6 +277,7 @@ namespace LP.WSC.Micro.GetPlansV4
                         result.IsLastRenewalFailed = IsPlanPaused ? false : islastrenewalfailed;
                         result.isLastPaymentFailedDueToNonRecurringCard = IsPlanPaused ? false : isLastPaymentFailedDueToNonRecurringCard;
                         result.IsPlanPaused = IsPlanPaused;
+                        result.RenewalPaymentPending = true;
                         return result;
                     }
                     else

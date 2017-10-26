@@ -54,7 +54,7 @@ namespace LP.WSC.Micro.PaymentManagement
 
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                if ((string.IsNullOrEmpty(planIds) && transactionType==(int)eTransactionType.RetryRenewal)||Regex.Match(planIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(planIds.Trim(), @"([0-9]){1}$").Success)
+                if ((string.IsNullOrEmpty(planIds) && transactionType == (int)eTransactionType.RetryRenewal) || Regex.Match(planIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(planIds.Trim(), @"([0-9]){1}$").Success)
                 {
                     int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                     MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -95,7 +95,7 @@ namespace LP.WSC.Micro.PaymentManagement
                     else if (resultCode == -11)
                         result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
                     else
-                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;                  
+                        result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 }
                 else
                 {
@@ -116,7 +116,7 @@ namespace LP.WSC.Micro.PaymentManagement
             int responceCode = -1;
             ConfirmOnlinePaymentTransactionResult Response = new ConfirmOnlinePaymentTransactionResult();
             PaymentManagement paymentmanagement = new PaymentManagement();
-            bool result=paymentmanagement.ConfirmOnlinePaymentTransaction(orderId, status,out responceCode);
+            bool result = paymentmanagement.ConfirmOnlinePaymentTransaction(orderId, status, out responceCode);
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 if (result)
@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.PaymentManagement
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Response;
                 }
-                else if(responceCode == -1)
+                else if (responceCode == -1)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                     return Response;
@@ -140,6 +140,27 @@ namespace LP.WSC.Micro.PaymentManagement
                     return Response;
                 }
 
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public PaymentTransactionResult GetPendingPayments()
+        {
+            string Email = string.Empty;
+            PaymentTransactionResult Response = new PaymentTransactionResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                Response.PaymentTransaction =new PaymentTransaction
+                {
+                    ServiceType = 1,
+                    DateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now)
+                };
+                return Response;
             }
             else
             {

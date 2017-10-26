@@ -2087,10 +2087,10 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> GetPaymentTransactionAsync(int paymentTransactionID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransaction", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransactionResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPending3DSecurePaymentTransaction(int cardID);
+        LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPending3DSecurePaymentTransaction(int cardID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransaction", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransactionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> GetPending3DSecurePaymentTransactionAsync(int cardID);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPending3DSecurePaymentTransactionAsync(int cardID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentResponse")]
         LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
@@ -2099,10 +2099,10 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RefundPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RefundPaymentResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RefundPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RefundPaymentResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount, string reason);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetCardBlockingByPin", ReplyAction="http://tempuri.org/IPaymentAPIs/GetCardBlockingByPinResponse")]
         int GetCardBlockingByPin(string cardPin);
@@ -2392,11 +2392,11 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.GetPaymentTransactionAsync(paymentTransactionID);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPending3DSecurePaymentTransaction(int cardID) {
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPending3DSecurePaymentTransaction(int cardID) {
             return base.Channel.GetPending3DSecurePaymentTransaction(cardID);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> GetPending3DSecurePaymentTransactionAsync(int cardID) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPending3DSecurePaymentTransactionAsync(int cardID) {
             return base.Channel.GetPending3DSecurePaymentTransactionAsync(cardID);
         }
         
@@ -2408,12 +2408,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.RegisterCreditCardWithPaymentAsync(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount) {
-            return base.Channel.RefundPayment(paymentTransActionId, amount);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason) {
+            return base.Channel.RefundPayment(paymentTransActionId, amount, reason);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount) {
-            return base.Channel.RefundPaymentAsync(paymentTransActionId, amount);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount, string reason) {
+            return base.Channel.RefundPaymentAsync(paymentTransActionId, amount, reason);
         }
         
         public int GetCardBlockingByPin(string cardPin) {
