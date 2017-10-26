@@ -35,6 +35,23 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
         public PayLoad PayLoad { set; get; }
 
     }
+    [Serializable]
+    [DataContract]
+    public class PaymentTransactionResult : ReturnResponse
+    {
+        [DataMember]
+        public PaymentTransaction PaymentTransaction { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
+    public class PaymentTransaction 
+    {
+        [DataMember]
+        public int ServiceType { set; get; }
+        [DataMember]
+        public string DateTime { set; get; }
+    }
 
     [DataContract]
     [Serializable]

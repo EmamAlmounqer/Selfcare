@@ -19,9 +19,9 @@ namespace LP.WSC.Micro.PaymentManagement
             param.Add("status", status);
             var outParam = new Dictionary<string, object>();
 
-#pragma warning disable CS0219 // Variable is assigned but its value is never used
+            #pragma warning disable CS0219 // Variable is assigned but its value is never used
             Core.General.ResponseResult returnParam = null;
-#pragma warning restore CS0219 // Variable is assigned but its value is never used
+            #pragma warning restore CS0219 // Variable is assigned but its value is never used
 
             ConfirmOnlinePaymentTransactionResult boolResult = new ConfirmOnlinePaymentTransactionResult();
 
@@ -83,6 +83,55 @@ namespace LP.WSC.Micro.PaymentManagement
             }
         
     }
+
+        public PaymentTransactionResult GetPendingPayments()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { };
+            PaymentTransactionResult returnParam = new PaymentTransactionResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PaymentManagementOperation opration = new PaymentManagementOperation())
+                    {
+                        returnParam = opration.GetPendingPayments();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetPendingPayments");
+                        return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
 
         public RetryPaymentResponse RetryPayment(string MSISDN)
         {

@@ -19,6 +19,9 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
 
         [OperationContract]
         ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status);
+
+        [OperationContract]
+        PaymentTransactionResult GetPendingPayments();
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1")]
@@ -42,6 +45,12 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmOnlinePaymentTransaction?orderId={orderId}&status={status}")]
         ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status);
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPendingPayments")]
+        PaymentTransactionResult GetPendingPayments();
 
     }
 }

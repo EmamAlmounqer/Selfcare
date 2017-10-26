@@ -692,10 +692,11 @@ namespace LP.WSC.Core.General
             }
         }
 
-        public int GetCardBlockingByID(int cardId)
+        public List<PaymentTransaction>  GetPending3DSecurePaymentTransaction(int cardId)
         {
             try
             {
+                
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -703,16 +704,19 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    return client.GetCardBlockingByID(cardId);
+                    return client.GetPending3DSecurePaymentTransaction(cardId).ToList();
                 }
             }
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
-                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetCardBlockingByID", "cardId=" + cardId);
-                return -1;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPending3DSecurePaymentTransaction", "cardId=" + cardId);
+                return new List<PaymentTransaction>();
             }
         }
+
+
+
         #region Method :: GetValue
         public static string GetKeyValue(string key)
         {
