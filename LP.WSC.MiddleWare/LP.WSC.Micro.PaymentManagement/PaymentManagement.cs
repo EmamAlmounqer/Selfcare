@@ -266,5 +266,30 @@ namespace LP.WSC.Micro.PaymentManagement
                 return 0;
             }
         }
+
+        public PaymentTransactionResult GetPendingPayments(int regId)
+        {
+            PaymentTransactionResult paymentResult = new PaymentTransactionResult();
+            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive);
+                if (usercreditcard != null)
+                {
+                    var pending3dsecurepaymenttransaction = paymentgateway.GetPending3DSecurePaymentTransaction(usercreditcard.CreditID);
+                    if (pending3dsecurepaymenttransaction.Count > 0)
+                    {
+                        var paymentTransaction = pending3dsecurepaymenttransaction.OrderByDescending(x => x.TransactionDateTime).FirstOrDefault();
+                        paymentResult.PaymentTransaction = new DataContract.PaymentManagement.PaymentTransaction
+                        {
+                            DateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", paymentTransaction.TransactionDateTime),
+                            ServiceType = (int)paymentTransaction.PaymentService
+
+                        };
+                    }
+                }
+                return paymentResult;
+            }
+        }
     }
 }

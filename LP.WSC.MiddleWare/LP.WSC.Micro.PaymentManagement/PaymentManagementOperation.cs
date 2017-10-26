@@ -17,6 +17,7 @@ namespace LP.WSC.Micro.PaymentManagement
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
+        PaymentManagement paymentmanagement = new PaymentManagement();
         public RetryPaymentResponse RetryPayment(string MSISDN)
         {
             string Email = string.Empty;
@@ -36,7 +37,7 @@ namespace LP.WSC.Micro.PaymentManagement
         public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType)
         {
             SubmitPlanTransactionOnlinePaymentResult result = new SubmitPlanTransactionOnlinePaymentResult();
-            PaymentManagement paymentmanagement = new PaymentManagement();
+           
             int resultCode = -1;
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             List<string> strList = WhiteListNumber.Split(',').ToList();
@@ -145,23 +146,19 @@ namespace LP.WSC.Micro.PaymentManagement
 
         public PaymentTransactionResult GetPendingPayments()
         {
-            string Email = string.Empty;
+
             PaymentTransactionResult Response = new PaymentTransactionResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                paymentmanagement.GetPendingPayments(regId);
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                Response.PaymentTransaction =new PaymentTransaction
-                {
-                    ServiceType = 1,
-                    DateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now)
-                };
-                return Response;
             }
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
             }
+            return Response;
         }
     }
 }
