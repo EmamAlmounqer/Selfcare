@@ -704,6 +704,7 @@ namespace LP.WSC.Core.General
 
         public List<PaymentTransaction>  GetPending3DSecurePaymentTransaction(int cardId)
         {
+            List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
             try
             {
                 
@@ -714,15 +715,15 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    return client.GetPending3DSecurePaymentTransaction(cardId).ToList();
+                    paymenttransactions= client.GetPending3DSecurePaymentTransaction(cardId).ToList();
                 }
             }
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPending3DSecurePaymentTransaction", "cardId=" + cardId);
-                return new List<PaymentTransaction>();
             }
+            return paymenttransactions;
         }
 
 
