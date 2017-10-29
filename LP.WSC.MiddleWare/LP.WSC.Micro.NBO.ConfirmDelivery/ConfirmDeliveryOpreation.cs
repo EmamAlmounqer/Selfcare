@@ -168,6 +168,13 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                     Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                     return Response;
                 }
+                else if (Response_Code == "069")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                    return Response;
+                }
+
+
 
                 else if (Response_Code == "061")
                 {

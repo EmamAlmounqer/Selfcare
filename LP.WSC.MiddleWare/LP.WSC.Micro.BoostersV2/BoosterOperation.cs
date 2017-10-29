@@ -136,6 +136,12 @@ namespace LP.WSC.Micro.BoostersV2
                     Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
 
                 }
+                else if (resultCode.ErrorCode == "069")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+
+                }
+
                 else if (resultCode.ErrorCode == "002")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;

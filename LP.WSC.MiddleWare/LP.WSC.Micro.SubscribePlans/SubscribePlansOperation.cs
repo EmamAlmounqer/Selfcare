@@ -100,6 +100,11 @@ namespace LP.WSC.Micro.SubscribePlans
                         result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
 
                     }
+                    else if (resultCode.ErrorCode == "069")
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+
+                    }
                     else if (resultCode.ErrorCode == "002")
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.InvalidPlan].Result;
@@ -221,6 +226,11 @@ namespace LP.WSC.Micro.SubscribePlans
                 else if (resultCode.ErrorCode == "015")
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+
+                }
+                else if (resultCode.ErrorCode == "069")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
 
                 }
                 else if (resultCode.ErrorCode == "002")
