@@ -116,10 +116,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             }
         }
 
-        public PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV,string MSISDN, decimal amount)
+        public PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV,string MSISDN, decimal amount,bool skipPendingPaymentCheck)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "amount", amount } , { "skipPendingPaymentCheck", skipPendingPaymentCheck } };
 
             PaymentOneTimeResults returnParam = new PaymentOneTimeResults();
             using (Audit audit = new Audit(param, () => returnParam))

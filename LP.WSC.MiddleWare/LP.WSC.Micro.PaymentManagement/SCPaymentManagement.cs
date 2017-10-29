@@ -84,10 +84,10 @@ namespace LP.WSC.Micro.PaymentManagement
         
     }
 
-        public PaymentTransactionResult GetPendingPayments()
+        public PaymentTransactionResult GetPendingPayments(int serviceType)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "serviceType", serviceType }  };
             PaymentTransactionResult returnParam = new PaymentTransactionResult();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -183,7 +183,7 @@ namespace LP.WSC.Micro.PaymentManagement
             }
         }
 
-        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType)
+        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck)
         {
 
             var param = new Dictionary<string, object>();
@@ -191,6 +191,7 @@ namespace LP.WSC.Micro.PaymentManagement
             param.Add("planIds", planIds);
             param.Add("CVV", CVV);
             param.Add("transactionType", transactionType);
+            param.Add("skipPendingPaymentCheck", skipPendingPaymentCheck);
             var outParam = new Dictionary<string, object>();
 
             Core.General.ResponseResult returnParam = new ResponseResult();
@@ -205,7 +206,7 @@ namespace LP.WSC.Micro.PaymentManagement
                     {
                         
                         
-                        boolResult = subscribePlansOperation.SubmitPlanTransactionOnlinePayment(planIds, MSISDN, CVV, transactionType);
+                        boolResult = subscribePlansOperation.SubmitPlanTransactionOnlinePayment(planIds, MSISDN, CVV, transactionType, skipPendingPaymentCheck);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "SubmitPlanTransactionOnlinePayment");
                         return boolResult;

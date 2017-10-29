@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.PaymentManagement
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, int regId, out int responseCode)
+        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType,bool skipPendingPaymentCheck, int regId, out int responseCode)
         {
             SubmitPlanTransactionOnlinePaymentResult paymentonetimeresults = new SubmitPlanTransactionOnlinePaymentResult();
             string ChannelID = "Web";
@@ -268,7 +268,6 @@ namespace LP.WSC.Micro.PaymentManagement
                 return 0;
             }
         }
-
         public PaymentTransactionResult GetPendingPayments(int regId)
         {
             PaymentTransactionResult paymentResult = new PaymentTransactionResult();
@@ -282,12 +281,6 @@ namespace LP.WSC.Micro.PaymentManagement
                     if (pending3dsecurepaymenttransaction.Count > 0)
                     {
                         var paymentTransaction = pending3dsecurepaymenttransaction.OrderByDescending(x => x.TransactionDateTime).FirstOrDefault();
-                        paymentResult.PaymentTransaction = new DataContract.PaymentManagement.PaymentTransaction
-                        {
-                            DateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", paymentTransaction.TransactionDateTime),
-                            ServiceType = (int)paymentTransaction.PaymentService
-
-                        };
                     }
                 }
                 return paymentResult;

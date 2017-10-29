@@ -14,7 +14,7 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         [OperationContract]
         booleanResult RechargeBalance(string MSISDN, decimal amount);
         [OperationContract]
-        PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV,string MSISDN, decimal amount);
+        PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV,string MSISDN, decimal amount,bool skipPendingPaymentCheck);
         [OperationContract]
         spendingResponse GetSpendinglimit(string MSISDN);
         [OperationContract]
@@ -33,8 +33,8 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         [OperationContract()]
         [WebInvoke(Method = "GET",
         ResponseFormat = WebMessageFormat.Json,
-        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "RechargeBalanceOnlinePayment?CVV={CVV}&MSISDN={MSISDN}&amount={amount}")]
-        PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV,string MSISDN, decimal amount);
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "RechargeBalanceOnlinePayment?CVV={CVV}&MSISDN={MSISDN}&amount={amount}&skipPendingPaymentCheck={skipPendingPaymentCheck}")]
+        PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV,string MSISDN, decimal amount,bool skipPendingPaymentCheck);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",

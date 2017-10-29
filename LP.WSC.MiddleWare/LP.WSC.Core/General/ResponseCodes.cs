@@ -1314,6 +1314,11 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-10014")]
         documentDoesNotExist,
 
+
+        [Description("Pending Payments")]
+        [WSCEnumAttribute("-10015")]
+        PendingPayments,
+
         [Description("Wrong user name or password.")]
         [WSCEnumAttribute("-107")]
         WrongUserNameOrPassword,
