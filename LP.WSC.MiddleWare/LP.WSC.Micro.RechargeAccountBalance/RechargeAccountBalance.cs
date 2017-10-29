@@ -278,6 +278,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             responseCode = -7;
                             return paymentonetimeresults;
                         }
+                        else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                        {
+                            responseCode = -8;
+                            return paymentonetimeresults;
+                        }
                         var servicepayment = new ServicePayment
                         {
                             ServiceId = (int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge,

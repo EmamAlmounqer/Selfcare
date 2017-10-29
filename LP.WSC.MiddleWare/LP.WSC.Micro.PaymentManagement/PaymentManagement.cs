@@ -165,6 +165,11 @@ namespace LP.WSC.Micro.PaymentManagement
                                 responseCode = 0;
                                 return paymentonetimeresults;
                             }
+                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                            {
+                                responseCode = -12;
+                                return paymentonetimeresults;
+                            }
                             else if (Convert.ToInt32(paymentresponse.Status) == 20)
                             {
                                 paymentonetimeresults = new SubmitPlanTransactionOnlinePaymentResult

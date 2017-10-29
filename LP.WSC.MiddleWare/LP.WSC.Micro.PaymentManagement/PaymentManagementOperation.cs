@@ -87,6 +87,8 @@ namespace LP.WSC.Micro.PaymentManagement
                         result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
                     else if (resultCode == -7)
                         result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                    else if (resultCode == -12)
+                        result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
                     else if (resultCode == -8)
                         result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
                     else if (resultCode == -9)

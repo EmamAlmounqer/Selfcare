@@ -120,6 +120,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
                 else if (responseCode == -7)
                     result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else if (responseCode == -8)
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
                 else if (responseCode == 16)
                     result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
                 else if (responseCode == 17)
