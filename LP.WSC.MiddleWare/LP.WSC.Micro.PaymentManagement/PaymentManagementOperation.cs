@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.PaymentManagement
             }
         }
 
-        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType)
+        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType,bool skipPendingPaymentCheck)
         {
             SubmitPlanTransactionOnlinePaymentResult result = new SubmitPlanTransactionOnlinePaymentResult();
            
@@ -68,7 +68,7 @@ namespace LP.WSC.Micro.PaymentManagement
                             return result;
                         }
                     }
-                    result = paymentmanagement.SubmitPlanTransactionOnlinePayment(planIds, MSISDN, CVV, transactionType, regId, out resultCode);
+                    result = paymentmanagement.SubmitPlanTransactionOnlinePayment(planIds, MSISDN, CVV, transactionType, skipPendingPaymentCheck, regId, out resultCode);
                     if (resultCode == 0)
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     else if (resultCode == 1)

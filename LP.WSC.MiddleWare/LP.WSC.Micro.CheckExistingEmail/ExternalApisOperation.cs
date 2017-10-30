@@ -372,7 +372,7 @@ namespace LP.WSC.Micro.ExternalApis
             response.CreditCardIDs = ExternalApisObj.GetCreditCardIDsByMSISDNs(MSISDNs);
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
-        } 
+        }
 
         public DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorById(int operationId, string email)
         {
@@ -641,6 +641,15 @@ namespace LP.WSC.Micro.ExternalApis
             ExternalApis ExternalApisObj = new ExternalApis();
             GetMSISDNsByCreditCardIDsResponse response = new GetMSISDNsByCreditCardIDsResponse();
             response.CreditCardIDs = ExternalApisObj.GetActiveMSISDNsByCreditCardIDs(CreditCardIDs);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+
+        public booleanResult UpdateOnlinePaymentStatus(int transactionID, DataContact.ExternalApis.PaymentStatus paymentStatus)
+        {
+            ExternalApis ExternalApisObj = new ExternalApis();
+            booleanResult response = new booleanResult();
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }

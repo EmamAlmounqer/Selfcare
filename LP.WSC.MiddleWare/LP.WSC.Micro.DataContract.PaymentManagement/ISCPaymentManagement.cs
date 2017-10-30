@@ -15,13 +15,13 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
         RetryPaymentResponse RetryPayment(string MSISDN);
 
         [OperationContract]
-        SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType);
+        SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType,bool skipPendingPaymentCheck);
 
         [OperationContract]
         ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status);
 
         [OperationContract]
-        PaymentTransactionResult GetPendingPayments();
+        PaymentTransactionResult GetPendingPayments(int serviceType);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1")]
@@ -37,8 +37,8 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
         [OperationContract()]
         [WebInvoke(Method = "GET",
         ResponseFormat = WebMessageFormat.Json,
-        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SubmitPlanTransactionOnlinePayment?planIds={planIds}&MSISDN={MSISDN}&CVV={CVV}&transactionType={transactionType}")]
-        SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType);
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SubmitPlanTransactionOnlinePayment?planIds={planIds}&MSISDN={MSISDN}&CVV={CVV}&transactionType={transactionType}&skipPendingPaymentCheck={skipPendingPaymentCheck}")]
+        SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",
@@ -49,8 +49,8 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
         [OperationContract()]
         [WebInvoke(Method = "GET",
         ResponseFormat = WebMessageFormat.Json,
-        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPendingPayments")]
-        PaymentTransactionResult GetPendingPayments();
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPendingPayments?serviceType={serviceType}")]
+        PaymentTransactionResult GetPendingPayments(int serviceType);
 
     }
 }

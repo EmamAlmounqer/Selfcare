@@ -476,7 +476,7 @@ namespace LP.WSC.Micro.GetPlansV4
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.ServiceNameEn;
                         purchasablePlan.Price = (float)service.Cost;
-                        purchasablePlan.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                        purchasablePlan.Type = service.IsSocial ? plantypes.FirstOrDefault(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).Name : (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.MeasurementUnit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
@@ -701,7 +701,7 @@ namespace LP.WSC.Micro.GetPlansV4
                                         if (subscription.CurrentServiceID != subscription.FutureServiceID)
                                         {
                                             subscriptionPlan.NextRenew.ID = subscription.FutureServiceID;
-                                            var AvailablePlans = GetAvailableAllPlans(MSISDN, "1,2,3,4,5,6,7,8,9", out responseCode).AvailablePlans.First(p => p.ID == subscription.FutureServiceID);
+                                            var AvailablePlans = GetAvailableAllPlans(MSISDN, "1,2,3,4,5,6,7,8,9,10", out responseCode).AvailablePlans.First(p => p.ID == subscription.FutureServiceID);
                                             subscriptionPlan.NextRenew.Name = AvailablePlans.Name;
                                             subscriptionPlan.NextRenew.Price = (float)AvailablePlans.Price;
                                             subscriptionPlan.NextRenew.Type = AvailablePlans.Type;

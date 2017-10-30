@@ -79,5 +79,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         GetMSISDNsByCreditCardIDsResponse GetActiveMSISDNsByCreditCardIDs(List<int> CreditCardIDs);
         [OperationContract]
         GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs);
+        [OperationContract]
+        booleanResult UpdateOnlinePaymentStatus(int transactionID,PaymentStatus paymentStatus);
     }
 }
