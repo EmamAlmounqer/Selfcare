@@ -10,6 +10,7 @@ using System.Threading.Tasks;
 using System.Web;
 using LP.Core.Utilities.Logging;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Core.General
 {
@@ -261,6 +262,34 @@ namespace LP.WSC.Core.General
 
         }
 
+        public bool CheckPendingPayments(int paymentServiceType, int regId,bool skipPendingPaymentCheck)
+        {
+            bool result = false;
+            try
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    ServicePayment servicepayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.ServiceId == paymentServiceType && x.RegId == regId && x.Status != (int)ServiceStatus.Success && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed);
+                    if (servicepayment != null && skipPendingPaymentCheck)
+                    {
+                        if (skipPendingPaymentCheck == servicepayment.Services.ApplicableToSkipPendingPaymentCheck)
+                            result = false;
+                        else
+                            result = true;
+                    }
+                    else if (servicepayment != null)
+                    {
+                        result = true;
+                    }
+                    return result;
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CheckPendingPayments", "paymentServiceType=" + paymentServiceType + ",regId=" + regId,"ex:" +ex);
+                return false;
+            }
+        }
 
     }
 

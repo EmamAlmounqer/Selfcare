@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="0c465a5b-69a7-4c95-b469-c689387e8c58" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ExternalApis.xsd" MetadataType="Schema" ID="056393de-224c-4b41-8b13-aee4ce41e981" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd5" />
+    <MetadataFile FileName="SCExternalApis.wsdl" MetadataType="Wsdl" ID="5eb7a772-8371-4e0a-873e-b0c64a54efd1" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?wsdl" />
+    <MetadataFile FileName="ExternalApis1.xsd" MetadataType="Schema" ID="08d45c88-2295-4430-b2c9-3c828aed9b56" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd3" />
+    <MetadataFile FileName="ExternalApis2.xsd" MetadataType="Schema" ID="b9dcbbda-ce2e-40e1-aef8-09b9256b6943" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd1" />
+    <MetadataFile FileName="ExternalApis3.xsd" MetadataType="Schema" ID="722f8a36-4ec8-44d4-bcfc-867378e81dbc" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd4" />
+    <MetadataFile FileName="ExternalApis4.xsd" MetadataType="Schema" ID="fed1666d-cfe7-4018-802a-0d0f598df517" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd2" />
+    <MetadataFile FileName="ExternalApis5.xsd" MetadataType="Schema" ID="144e398b-46ca-4b4d-9746-df088ca8d558" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

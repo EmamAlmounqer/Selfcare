@@ -129,7 +129,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     using (RechargeAccountBalanceOperation opration = new RechargeAccountBalanceOperation())
                     {
 
-                        returnParam = opration.RechargeBalanceOnlinePayment(CVV,MSISDN, amount);
+                        returnParam = opration.RechargeBalanceOnlinePayment(CVV,MSISDN, amount,skipPendingPaymentCheck);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RechargeBalanceOnlinePayment");
                         return returnParam;

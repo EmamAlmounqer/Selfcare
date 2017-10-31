@@ -646,11 +646,12 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult UpdateOnlinePaymentStatus(int transactionID, DataContact.ExternalApis.PaymentStatus paymentStatus)
+        public booleanResult UpdateServiceStatus(ServiceStatusObj serviceStatusObj)
         {
-            ExternalApis ExternalApisObj = new ExternalApis();
             booleanResult response = new booleanResult();
-            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            ResponseCode responseCode;
+            ExternalApisObj.UpdateServiceStatus(serviceStatusObj.transactionID, serviceStatusObj.status, out responseCode);
+            response.Response = (new ValidationMsg())[responseCode].Result;
             return response;
         }
 

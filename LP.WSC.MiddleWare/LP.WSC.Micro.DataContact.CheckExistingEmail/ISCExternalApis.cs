@@ -80,6 +80,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs);
         [OperationContract]
-        booleanResult UpdateOnlinePaymentStatus(int transactionID,PaymentStatus paymentStatus);
+        booleanResult UpdateServiceStatus(ServiceStatusObj serviceStatusObj);
     }
 }

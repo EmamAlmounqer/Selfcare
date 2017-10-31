@@ -2056,6 +2056,18 @@ namespace LP.WSC.Core.Utilites
 
     [Serializable]
     [DataContract]
+    public enum ServiceStatus
+    {
+        [EnumMember]
+        Success = 1,
+        [EnumMember]
+        FailedPermanently = 2,
+        [EnumMember]
+        FailedTemporary = 3,
+    }
+
+    [Serializable]
+    [DataContract]
     public enum eBusinessSettings
     {
         ListOfRecharges = 1,

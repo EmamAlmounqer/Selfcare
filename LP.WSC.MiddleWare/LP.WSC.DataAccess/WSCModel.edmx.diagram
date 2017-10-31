@@ -222,10 +222,12 @@
         <AssociationConnector Association="VMWSCModel.FK_RegistrationHomeScreenNotification_HomeScreenNotification" />
         <AssociationConnector Association="VMWSCModel.FK_RegistrationHomeScreenNotification_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_DeliveryRequest" />
-        <EntityTypeShape EntityType="VMWSCModel.ServicePayment" Width="1.5" PointX="0.75" PointY="26.25" />
+        <EntityTypeShape EntityType="VMWSCModel.ServicePayment" Width="1.5" PointX="13" PointY="28.25" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_PaymentTransactions" />
         <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_ServicePayment" />
         <AssociationConnector Association="VMWSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" />
+        <AssociationConnector Association="VMWSCModel.FK_ServicePayment_PaymentStatus" />
+        <AssociationConnector Association="VMWSCModel.FK_ServicePayment_Services" />
         <AssociationConnector Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment" />
         </Diagram>
     </edmx:Diagrams>

@@ -95,7 +95,7 @@ namespace LP.WSC.Micro.PaymentManagement
                 {
                     using (PaymentManagementOperation opration = new PaymentManagementOperation())
                     {
-                        returnParam = opration.GetPendingPayments();
+                        returnParam = opration.GetPendingPayments(serviceType);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPendingPayments");
                         return returnParam;
