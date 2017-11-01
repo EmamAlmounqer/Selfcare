@@ -18,7 +18,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -27,7 +29,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         private LP.WSC.Documentation.Promotion_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -37,7 +41,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Promotion_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -49,9 +55,13 @@ namespace LP.WSC.Documentation.Promotion_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -63,7 +73,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -81,7 +93,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -91,7 +105,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -104,7 +120,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -117,7 +135,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -130,7 +150,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -142,9 +164,13 @@ namespace LP.WSC.Documentation.Promotion_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -156,13 +182,17 @@ namespace LP.WSC.Documentation.Promotion_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ValidateAndReservePromoCodeResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Promotion")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ValidateAndReservePromoCodeResponse : LP.WSC.Documentation.Promotion_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.Promotion_V1.Promotion PromotionField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Promotion_V1.Promotion Promotion {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PromotionField;
             }
@@ -179,7 +209,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Promotion", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Promotion")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Promotion : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -191,7 +223,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         private int ValueField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -201,7 +235,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Type {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.TypeField;
             }
@@ -214,7 +250,9 @@ namespace LP.WSC.Documentation.Promotion_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Value {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ValueField;
             }
@@ -226,9 +264,13 @@ namespace LP.WSC.Documentation.Promotion_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -238,98 +280,146 @@ namespace LP.WSC.Documentation.Promotion_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Promotion_V1.ISCPromotion")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCPromotion {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPromotion/ValidateAndReservePromoCode", ReplyAction="http://tempuri.org/ISCPromotion/ValidateAndReservePromoCodeResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse ValidateAndReservePromoCode(string promoCode);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPromotion/ValidateAndReservePromoCode", ReplyAction="http://tempuri.org/ISCPromotion/ValidateAndReservePromoCodeResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse> ValidateAndReservePromoCodeAsync(string promoCode);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCPromotionChannel : LP.WSC.Documentation.Promotion_V1.ISCPromotion, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCPromotionClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Promotion_V1.ISCPromotion>, LP.WSC.Documentation.Promotion_V1.ISCPromotion {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPromotionClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPromotionClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPromotionClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPromotionClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPromotionClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse ValidateAndReservePromoCode(string promoCode) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ValidateAndReservePromoCode(promoCode);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse> ValidateAndReservePromoCodeAsync(string promoCode) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ValidateAndReservePromoCodeAsync(promoCode);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/Promotion/V1", ConfigurationName="Promotion_V1.IPromotion")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IPromotion {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Promotion/V1/IPromotion/ValidateAndReserve" +
             "PromoCode", ReplyAction="http://www.leading-point.com/WSCWebAPI/Promotion/V1/IPromotion/ValidateAndReserve" +
             "PromoCodeResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse ValidateAndReservePromoCode(string promoCode);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Promotion/V1/IPromotion/ValidateAndReserve" +
             "PromoCode", ReplyAction="http://www.leading-point.com/WSCWebAPI/Promotion/V1/IPromotion/ValidateAndReserve" +
             "PromoCodeResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse> ValidateAndReservePromoCodeAsync(string promoCode);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IPromotionChannel : LP.WSC.Documentation.Promotion_V1.IPromotion, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PromotionClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Promotion_V1.IPromotion>, LP.WSC.Documentation.Promotion_V1.IPromotion {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PromotionClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PromotionClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PromotionClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PromotionClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PromotionClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse ValidateAndReservePromoCode(string promoCode) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ValidateAndReservePromoCode(promoCode);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Promotion_V1.ValidateAndReservePromoCodeResponse> ValidateAndReservePromoCodeAsync(string promoCode) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ValidateAndReservePromoCodeAsync(promoCode);
         }
     }

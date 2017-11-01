@@ -18,7 +18,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -27,7 +29,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         private LP.WSC.Documentation.GetPackagesPricing_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -37,7 +41,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetPackagesPricing_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -49,9 +55,13 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -63,7 +73,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -81,7 +93,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -91,7 +105,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -104,7 +120,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -117,7 +135,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -130,7 +150,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -142,9 +164,13 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -157,13 +183,17 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPackagesData", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPackagesPric" +
         "ing")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetPackagesData : LP.WSC.Documentation.GetPackagesPricing_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.GetPackagesPricing_V1.PackagesPricingTable[] PackagesPricingTableField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetPackagesPricing_V1.PackagesPricingTable[] PackagesPricingTable {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PackagesPricingTableField;
             }
@@ -181,7 +211,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="PackagesPricingTable", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPackagesPric" +
         "ing")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PackagesPricingTable : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -193,7 +225,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         private decimal PriceField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -203,7 +237,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int[] Plans {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PlansField;
             }
@@ -216,7 +252,9 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public decimal Price {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PriceField;
             }
@@ -228,9 +266,13 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -240,98 +282,146 @@ namespace LP.WSC.Documentation.GetPackagesPricing_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="GetPackagesPricing_V1.ISCGetPackagesPricing")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetPackagesPricing {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPackagesPricing/GetPackagesPricing", ReplyAction="http://tempuri.org/ISCGetPackagesPricing/GetPackagesPricingResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData GetPackagesPricing(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPackagesPricing/GetPackagesPricing", ReplyAction="http://tempuri.org/ISCGetPackagesPricing/GetPackagesPricingResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData> GetPackagesPricingAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetPackagesPricingChannel : LP.WSC.Documentation.GetPackagesPricing_V1.ISCGetPackagesPricing, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCGetPackagesPricingClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.GetPackagesPricing_V1.ISCGetPackagesPricing>, LP.WSC.Documentation.GetPackagesPricing_V1.ISCGetPackagesPricing {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetPackagesPricingClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetPackagesPricingClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetPackagesPricingClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetPackagesPricingClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetPackagesPricingClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData GetPackagesPricing(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPackagesPricing(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData> GetPackagesPricingAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPackagesPricingAsync(MSISDN);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/GetPackagesPricing/V1", ConfigurationName="GetPackagesPricing_V1.IGetPackagesPricing")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IGetPackagesPricing {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPackagesPricing/V1/IGetPackagesPricing/" +
             "GetPackagesPricing", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPackagesPricing/V1/IGetPackagesPricing/" +
             "GetPackagesPricingResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData GetPackagesPricing(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPackagesPricing/V1/IGetPackagesPricing/" +
             "GetPackagesPricing", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPackagesPricing/V1/IGetPackagesPricing/" +
             "GetPackagesPricingResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData> GetPackagesPricingAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IGetPackagesPricingChannel : LP.WSC.Documentation.GetPackagesPricing_V1.IGetPackagesPricing, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetPackagesPricingClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.GetPackagesPricing_V1.IGetPackagesPricing>, LP.WSC.Documentation.GetPackagesPricing_V1.IGetPackagesPricing {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public GetPackagesPricingClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public GetPackagesPricingClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public GetPackagesPricingClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public GetPackagesPricingClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public GetPackagesPricingClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData GetPackagesPricing(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPackagesPricing(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData> GetPackagesPricingAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPackagesPricingAsync(MSISDN);
         }
     }

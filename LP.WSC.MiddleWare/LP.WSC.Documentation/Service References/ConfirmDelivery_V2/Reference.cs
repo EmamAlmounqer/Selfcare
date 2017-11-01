@@ -19,7 +19,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmdelivernowcancellationResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmDeliveryResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -28,7 +30,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
         private LP.WSC.Documentation.ConfirmDelivery_V2.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -38,7 +42,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.ConfirmDelivery_V2.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -50,9 +56,13 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -64,7 +74,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -82,7 +94,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -92,7 +106,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -105,7 +121,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -118,7 +136,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -131,7 +151,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -143,9 +165,13 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -158,7 +184,9 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ConfirmdelivernowcancellationResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.ConfirmDeli" +
         "very")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ConfirmdelivernowcancellationResponse : LP.WSC.Documentation.ConfirmDelivery_V2.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -166,13 +194,17 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ConfirmDeliveryResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.ConfirmDeli" +
         "very")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ConfirmDeliveryResponse : LP.WSC.Documentation.ConfirmDelivery_V2.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DeliveryBookingIDField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string DeliveryBookingID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.DeliveryBookingIDField;
             }
@@ -187,61 +219,93 @@ namespace LP.WSC.Documentation.ConfirmDelivery_V2 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ConfirmDelivery_V2.ISCConfirmDelivery")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCConfirmDelivery {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNow", ReplyAction="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNowResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNow", ReplyAction="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNowResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmDeliveryResponse> ConfirmDeliverSIMNowAsync(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNowCancellation", ReplyAction="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNowCancellationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmdelivernowcancellationResponse ConfirmDeliverSIMNowCancellation(string deliverybookingID, string reason);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNowCancellation", ReplyAction="http://tempuri.org/ISCConfirmDelivery/ConfirmDeliverSIMNowCancellationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmdelivernowcancellationResponse> ConfirmDeliverSIMNowCancellationAsync(string deliverybookingID, string reason);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCConfirmDeliveryChannel : LP.WSC.Documentation.ConfirmDelivery_V2.ISCConfirmDelivery, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCConfirmDeliveryClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.ConfirmDelivery_V2.ISCConfirmDelivery>, LP.WSC.Documentation.ConfirmDelivery_V2.ISCConfirmDelivery {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCConfirmDeliveryClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCConfirmDeliveryClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCConfirmDeliveryClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCConfirmDeliveryClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCConfirmDeliveryClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmDeliveryResponse> ConfirmDeliverSIMNowAsync(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmDeliverSIMNowAsync(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmdelivernowcancellationResponse ConfirmDeliverSIMNowCancellation(string deliverybookingID, string reason) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmDeliverSIMNowCancellation(deliverybookingID, reason);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.ConfirmDelivery_V2.ConfirmdelivernowcancellationResponse> ConfirmDeliverSIMNowCancellationAsync(string deliverybookingID, string reason) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmDeliverSIMNowCancellationAsync(deliverybookingID, reason);
         }
     }

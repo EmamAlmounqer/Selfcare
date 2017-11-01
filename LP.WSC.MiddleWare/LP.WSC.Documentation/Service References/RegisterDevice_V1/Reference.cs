@@ -19,7 +19,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.RegisterDevice_V1.UserDevice))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.RegisterDevice_V1.booleanResult))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -28,7 +30,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         private LP.WSC.Documentation.RegisterDevice_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -38,7 +42,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterDevice_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -50,9 +56,13 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -64,7 +74,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -82,7 +94,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -92,7 +106,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -105,7 +121,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -118,7 +136,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -131,7 +151,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -143,9 +165,13 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -157,7 +183,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UserDevice", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.RegisterDevice")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class UserDevice : LP.WSC.Documentation.RegisterDevice_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.RegisterDevice_V1.Channel[] ChannelPermissionsField;
@@ -175,7 +203,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         private string TokenField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterDevice_V1.Channel[] ChannelPermissions {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ChannelPermissionsField;
             }
@@ -188,7 +218,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string DeviceID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.DeviceIDField;
             }
@@ -201,7 +233,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Email {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.EmailField;
             }
@@ -214,7 +248,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string MSISDN {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MSISDNField;
             }
@@ -227,7 +263,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Token {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.TokenField;
             }
@@ -244,14 +282,18 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.RegisterDevice")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class booleanResult : LP.WSC.Documentation.RegisterDevice_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Channel", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.RegisterDevice")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Channel : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -263,7 +305,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         private string ChannelNameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -273,7 +317,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ChannelID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ChannelIDField;
             }
@@ -286,7 +332,9 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ChannelName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ChannelNameField;
             }
@@ -298,9 +346,13 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -310,75 +362,115 @@ namespace LP.WSC.Documentation.RegisterDevice_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="RegisterDevice_V1.ISCRegisterDevice")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCRegisterDevice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterDevice/RegisterDevice", ReplyAction="http://tempuri.org/ISCRegisterDevice/RegisterDeviceResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterDevice_V1.booleanResult RegisterDevice(string Token);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterDevice/RegisterDevice", ReplyAction="http://tempuri.org/ISCRegisterDevice/RegisterDeviceResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterDevice_V1.booleanResult> RegisterDeviceAsync(string Token);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterDevice/RevokePushNotificationPermission", ReplyAction="http://tempuri.org/ISCRegisterDevice/RevokePushNotificationPermissionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterDevice_V1.booleanResult RevokePushNotificationPermission(string Token);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterDevice/RevokePushNotificationPermission", ReplyAction="http://tempuri.org/ISCRegisterDevice/RevokePushNotificationPermissionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterDevice_V1.booleanResult> RevokePushNotificationPermissionAsync(string Token);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterDevice/GetCustomerReferenceAndNotification", ReplyAction="http://tempuri.org/ISCRegisterDevice/GetCustomerReferenceAndNotificationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterDevice_V1.UserDevice GetCustomerReferenceAndNotification(string Param, int ID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterDevice/GetCustomerReferenceAndNotification", ReplyAction="http://tempuri.org/ISCRegisterDevice/GetCustomerReferenceAndNotificationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterDevice_V1.UserDevice> GetCustomerReferenceAndNotificationAsync(string Param, int ID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCRegisterDeviceChannel : LP.WSC.Documentation.RegisterDevice_V1.ISCRegisterDevice, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCRegisterDeviceClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.RegisterDevice_V1.ISCRegisterDevice>, LP.WSC.Documentation.RegisterDevice_V1.ISCRegisterDevice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterDeviceClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterDeviceClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterDeviceClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterDeviceClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterDeviceClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterDevice_V1.booleanResult RegisterDevice(string Token) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterDevice(Token);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterDevice_V1.booleanResult> RegisterDeviceAsync(string Token) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterDeviceAsync(Token);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterDevice_V1.booleanResult RevokePushNotificationPermission(string Token) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RevokePushNotificationPermission(Token);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterDevice_V1.booleanResult> RevokePushNotificationPermissionAsync(string Token) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RevokePushNotificationPermissionAsync(Token);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterDevice_V1.UserDevice GetCustomerReferenceAndNotification(string Param, int ID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCustomerReferenceAndNotification(Param, ID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterDevice_V1.UserDevice> GetCustomerReferenceAndNotificationAsync(string Param, int ID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCustomerReferenceAndNotificationAsync(Param, ID);
         }
     }

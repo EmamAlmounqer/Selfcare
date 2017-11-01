@@ -8,7 +8,9 @@ using System.Web.Mvc;
 
 namespace LP.WSC.Documentation.Controllers
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class NBOCancelReservationController : ApiController
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         /// <summary>
         /// Cancel reservation for the reserved MSISDN

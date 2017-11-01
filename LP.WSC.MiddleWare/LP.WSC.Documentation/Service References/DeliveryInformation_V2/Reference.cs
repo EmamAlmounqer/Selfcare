@@ -20,7 +20,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripTrackingResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.DeliveryInformation_V2.GetnearestdriverfordelivernowResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripInformationResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -29,7 +31,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         private LP.WSC.Documentation.DeliveryInformation_V2.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -39,7 +43,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.DeliveryInformation_V2.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -51,9 +57,13 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -65,7 +75,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -83,7 +95,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -93,7 +107,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -106,7 +122,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -119,7 +137,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -132,7 +152,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -144,9 +166,13 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -159,7 +185,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDeliveryTripTrackingResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.DeliveryInf" +
         "ormation")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetDeliveryTripTrackingResponse : LP.WSC.Documentation.DeliveryInformation_V2.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ETAField;
@@ -174,7 +202,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         private string StatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ETA {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ETAField;
             }
@@ -187,7 +217,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Latitude {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.LatitudeField;
             }
@@ -200,7 +232,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Longitude {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.LongitudeField;
             }
@@ -213,7 +247,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Status {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.StatusField;
             }
@@ -231,13 +267,17 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetnearestdriverfordelivernowResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.DeliveryInf" +
         "ormation")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetnearestdriverfordelivernowResponse : LP.WSC.Documentation.DeliveryInformation_V2.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ETAField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ETA {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ETAField;
             }
@@ -255,7 +295,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetDeliveryTripInformationResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.DeliveryInf" +
         "ormation")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetDeliveryTripInformationResponse : LP.WSC.Documentation.DeliveryInformation_V2.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CancellationFeesField;
@@ -285,7 +327,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         private LP.WSC.Documentation.DeliveryInformation_V2.vehicleDetails VehicleDetailsField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string CancellationFees {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CancellationFeesField;
             }
@@ -298,7 +342,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string CustomerName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CustomerNameField;
             }
@@ -311,7 +357,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string DeliveryBookingId {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.DeliveryBookingIdField;
             }
@@ -324,7 +372,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.DeliveryInformation_V2.DriverDetails DriverDetails {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.DriverDetailsField;
             }
@@ -337,7 +387,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Latitude {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.LatitudeField;
             }
@@ -350,7 +402,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Longitude {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.LongitudeField;
             }
@@ -363,7 +417,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string MobileNumber {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MobileNumberField;
             }
@@ -376,7 +432,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string NavigationInstructions {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NavigationInstructionsField;
             }
@@ -389,7 +447,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.DeliveryInformation_V2.vehicleDetails VehicleDetails {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.VehicleDetailsField;
             }
@@ -407,7 +467,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     [System.Runtime.Serialization.DataContractAttribute(Name="DriverDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.DeliveryInf" +
         "ormation")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class DriverDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -422,7 +484,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         private string DriverPhoneNumberField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -432,7 +496,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string DriverImage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.DriverImageField;
             }
@@ -445,7 +511,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string DriverName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.DriverNameField;
             }
@@ -458,7 +526,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string DriverPhoneNumber {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.DriverPhoneNumberField;
             }
@@ -470,9 +540,13 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -485,7 +559,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     [System.Runtime.Serialization.DataContractAttribute(Name="vehicleDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.DeliveryInf" +
         "ormation")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class vehicleDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -503,7 +579,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         private string ModelField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -513,7 +591,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Color {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ColorField;
             }
@@ -526,7 +606,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string LicensePlate {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.LicensePlateField;
             }
@@ -539,7 +621,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Make {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MakeField;
             }
@@ -552,7 +636,9 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Model {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ModelField;
             }
@@ -564,9 +650,13 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -576,75 +666,115 @@ namespace LP.WSC.Documentation.DeliveryInformation_V2 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="DeliveryInformation_V2.ISCDeliveryInformation")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCDeliveryInformation {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripInformation", ReplyAction="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripInformationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripInformationResponse GetDeliverSIMTripInformation(string deliveryBookingID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripInformation", ReplyAction="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripInformationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripInformationResponse> GetDeliverSIMTripInformationAsync(string deliveryBookingID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripTracking", ReplyAction="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripTrackingResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripTrackingResponse GetDeliverSIMTripTracking(string deliveryBookingID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripTracking", ReplyAction="http://tempuri.org/ISCDeliveryInformation/GetDeliverSIMTripTrackingResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripTrackingResponse> GetDeliverSIMTripTrackingAsync(string deliveryBookingID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCDeliveryInformation/GetETAforDeliverSIMNow", ReplyAction="http://tempuri.org/ISCDeliveryInformation/GetETAforDeliverSIMNowResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.DeliveryInformation_V2.GetnearestdriverfordelivernowResponse GetETAforDeliverSIMNow(double longitude, double latitude);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCDeliveryInformation/GetETAforDeliverSIMNow", ReplyAction="http://tempuri.org/ISCDeliveryInformation/GetETAforDeliverSIMNowResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.DeliveryInformation_V2.GetnearestdriverfordelivernowResponse> GetETAforDeliverSIMNowAsync(double longitude, double latitude);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCDeliveryInformationChannel : LP.WSC.Documentation.DeliveryInformation_V2.ISCDeliveryInformation, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCDeliveryInformationClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.DeliveryInformation_V2.ISCDeliveryInformation>, LP.WSC.Documentation.DeliveryInformation_V2.ISCDeliveryInformation {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCDeliveryInformationClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCDeliveryInformationClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCDeliveryInformationClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCDeliveryInformationClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCDeliveryInformationClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripInformationResponse GetDeliverSIMTripInformation(string deliveryBookingID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetDeliverSIMTripInformation(deliveryBookingID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripInformationResponse> GetDeliverSIMTripInformationAsync(string deliveryBookingID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetDeliverSIMTripInformationAsync(deliveryBookingID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripTrackingResponse GetDeliverSIMTripTracking(string deliveryBookingID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetDeliverSIMTripTracking(deliveryBookingID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.DeliveryInformation_V2.GetDeliveryTripTrackingResponse> GetDeliverSIMTripTrackingAsync(string deliveryBookingID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetDeliverSIMTripTrackingAsync(deliveryBookingID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.DeliveryInformation_V2.GetnearestdriverfordelivernowResponse GetETAforDeliverSIMNow(double longitude, double latitude) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetETAforDeliverSIMNow(longitude, latitude);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.DeliveryInformation_V2.GetnearestdriverfordelivernowResponse> GetETAforDeliverSIMNowAsync(double longitude, double latitude) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetETAforDeliverSIMNowAsync(longitude, latitude);
         }
     }

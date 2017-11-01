@@ -18,7 +18,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Termination_V1.booleanResult))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -27,7 +29,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
         private LP.WSC.Documentation.Termination_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -37,7 +41,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -49,9 +55,13 @@ namespace LP.WSC.Documentation.Termination_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -63,7 +73,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -81,7 +93,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -91,7 +105,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -104,7 +120,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -117,7 +135,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -130,7 +150,9 @@ namespace LP.WSC.Documentation.Termination_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -142,9 +164,13 @@ namespace LP.WSC.Documentation.Termination_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -156,199 +182,297 @@ namespace LP.WSC.Documentation.Termination_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Termination")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class booleanResult : LP.WSC.Documentation.Termination_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Termination_V1.ISCTermination")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCTermination {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/TerminationAccount", ReplyAction="http://tempuri.org/ISCTermination/TerminationAccountResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult TerminationAccount();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/TerminationAccount", ReplyAction="http://tempuri.org/ISCTermination/TerminationAccountResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationAccountAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/TerminationReason", ReplyAction="http://tempuri.org/ISCTermination/TerminationReasonResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult TerminationReason(string email, string reason);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/TerminationReason", ReplyAction="http://tempuri.org/ISCTermination/TerminationReasonResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationReasonAsync(string email, string reason);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/CancelTermination", ReplyAction="http://tempuri.org/ISCTermination/CancelTerminationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult CancelTermination();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/CancelTermination", ReplyAction="http://tempuri.org/ISCTermination/CancelTerminationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> CancelTerminationAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/ScheduleAccountTermination", ReplyAction="http://tempuri.org/ISCTermination/ScheduleAccountTerminationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult ScheduleAccountTermination();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCTermination/ScheduleAccountTermination", ReplyAction="http://tempuri.org/ISCTermination/ScheduleAccountTerminationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> ScheduleAccountTerminationAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCTerminationChannel : LP.WSC.Documentation.Termination_V1.ISCTermination, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCTerminationClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Termination_V1.ISCTermination>, LP.WSC.Documentation.Termination_V1.ISCTermination {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCTerminationClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCTerminationClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCTerminationClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCTerminationClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCTerminationClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult TerminationAccount() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationAccount();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationAccountAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationAccountAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult TerminationReason(string email, string reason) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationReason(email, reason);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationReasonAsync(string email, string reason) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationReasonAsync(email, reason);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult CancelTermination() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelTermination();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> CancelTerminationAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelTerminationAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult ScheduleAccountTermination() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ScheduleAccountTermination();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> ScheduleAccountTerminationAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ScheduleAccountTerminationAsync();
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/Termination/V1", ConfigurationName="Termination_V1.ITermination")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ITermination {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationAcc" +
             "ount", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationAcc" +
             "ountResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult TerminationAccount();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationAcc" +
             "ount", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationAcc" +
             "ountResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationAccountAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationRea" +
             "son", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationRea" +
             "sonResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult TerminationReason(string email, string reason);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationRea" +
             "son", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/TerminationRea" +
             "sonResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationReasonAsync(string email, string reason);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/CancelTerminat" +
             "ion", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/CancelTerminat" +
             "ionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult CancelTermination();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/CancelTerminat" +
             "ion", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/CancelTerminat" +
             "ionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> CancelTerminationAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/ScheduleAccoun" +
             "tTermination", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/ScheduleAccoun" +
             "tTerminationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Termination_V1.booleanResult ScheduleAccountTermination();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/ScheduleAccoun" +
             "tTermination", ReplyAction="http://www.leading-point.com/WSCWebAPI/Termination/V1/ITermination/ScheduleAccoun" +
             "tTerminationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> ScheduleAccountTerminationAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ITerminationChannel : LP.WSC.Documentation.Termination_V1.ITermination, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class TerminationClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Termination_V1.ITermination>, LP.WSC.Documentation.Termination_V1.ITermination {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public TerminationClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public TerminationClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public TerminationClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public TerminationClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public TerminationClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult TerminationAccount() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationAccount();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationAccountAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationAccountAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult TerminationReason(string email, string reason) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationReason(email, reason);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> TerminationReasonAsync(string email, string reason) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.TerminationReasonAsync(email, reason);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult CancelTermination() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelTermination();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> CancelTerminationAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelTerminationAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Termination_V1.booleanResult ScheduleAccountTermination() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ScheduleAccountTermination();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Termination_V1.booleanResult> ScheduleAccountTerminationAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ScheduleAccountTerminationAsync();
         }
     }

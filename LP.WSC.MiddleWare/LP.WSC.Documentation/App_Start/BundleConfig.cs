@@ -3,10 +3,14 @@ using System.Web.Optimization;
 
 namespace LP.WSC.Documentation
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class BundleConfig
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         // For more information on bundling, visit http://go.microsoft.com/fwlink/?LinkId=301862
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public static void RegisterBundles(BundleCollection bundles)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             bundles.Add(new ScriptBundle("~/bundles/jquery").Include(
                         "~/Scripts/jquery-{version}.js"));

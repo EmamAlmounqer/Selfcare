@@ -19,7 +19,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetCountryRates_V1.GetInternationalPlanCountriesResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetCountryRates_V1.GetCountryRatesResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -28,7 +30,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         private LP.WSC.Documentation.GetCountryRates_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -38,7 +42,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -50,9 +56,13 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -64,7 +74,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -82,7 +94,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -92,7 +106,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -105,7 +121,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -118,7 +136,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -131,7 +151,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -143,9 +165,13 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -158,13 +184,17 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetInternationalPlanCountriesResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetInternationalPlanCountriesResponse : LP.WSC.Documentation.GetCountryRates_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string[] ISO3Field;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string[] ISO3 {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ISO3Field;
             }
@@ -182,7 +212,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCountryRatesResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetCountryRatesResponse : LP.WSC.Documentation.GetCountryRates_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CountryCodeField;
@@ -197,7 +229,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         private LP.WSC.Documentation.GetCountryRates_V1.Roamingcallsrates RoamingCallsRatesField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string CountryCode {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CountryCodeField;
             }
@@ -210,7 +244,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsIncludedInInterPacks {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsIncludedInInterPacksField;
             }
@@ -223,7 +259,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Outgoingcallrates OutgoingCallRates {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.OutgoingCallRatesField;
             }
@@ -236,7 +274,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Roamingcallsrates RoamingCallsRates {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RoamingCallsRatesField;
             }
@@ -254,7 +294,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="Outgoingcallrates", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Outgoingcallrates : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -266,7 +308,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         private LP.WSC.Documentation.GetCountryRates_V1.Price SMSPriceField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -276,7 +320,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price CallsPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CallsPriceField;
             }
@@ -289,7 +335,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price SMSPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SMSPriceField;
             }
@@ -301,9 +349,13 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -316,7 +368,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="Roamingcallsrates", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Roamingcallsrates : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -334,7 +388,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         private LP.WSC.Documentation.GetCountryRates_V1.CarrierRating PreferedCarriersRatingField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -344,7 +400,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string[] OtherCarriers {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.OtherCarriersField;
             }
@@ -357,7 +415,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.CarrierRating OtherCarriersRating {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.OtherCarriersRatingField;
             }
@@ -370,7 +430,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string[] PreferedCarriers {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PreferedCarriersField;
             }
@@ -383,7 +445,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.CarrierRating PreferedCarriersRating {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PreferedCarriersRatingField;
             }
@@ -395,9 +459,13 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -410,7 +478,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="Price", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Price : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -425,7 +495,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         private string UnitField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -435,7 +507,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public float Amount {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AmountField;
             }
@@ -448,7 +522,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Currency {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CurrencyField;
             }
@@ -461,7 +537,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Unit {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.UnitField;
             }
@@ -473,9 +551,13 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -488,7 +570,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="CarrierRating", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class CarrierRating : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -512,7 +596,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         private LP.WSC.Documentation.GetCountryRates_V1.Price ToAnotherCountryPriceField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -522,7 +608,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price BackToUAEPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.BackToUAEPriceField;
             }
@@ -535,7 +623,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price CallReceivingPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CallReceivingPriceField;
             }
@@ -548,7 +638,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price InsideCountryPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.InsideCountryPriceField;
             }
@@ -561,7 +653,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price SMSReceivingPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SMSReceivingPriceField;
             }
@@ -574,7 +668,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price SMSSendingPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SMSSendingPriceField;
             }
@@ -587,7 +683,9 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.Price ToAnotherCountryPrice {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ToAnotherCountryPriceField;
             }
@@ -599,9 +697,13 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -611,61 +713,93 @@ namespace LP.WSC.Documentation.GetCountryRates_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="GetCountryRates_V1.ISCGetCountryRates")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetCountryRates {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetCountryRates/GetCountryRates", ReplyAction="http://tempuri.org/ISCGetCountryRates/GetCountryRatesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetCountryRates_V1.GetCountryRatesResponse GetCountryRates(string iso3);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetCountryRates/GetCountryRates", ReplyAction="http://tempuri.org/ISCGetCountryRates/GetCountryRatesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetCountryRates_V1.GetCountryRatesResponse> GetCountryRatesAsync(string iso3);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetCountryRates/GetInternationalPlanCountries", ReplyAction="http://tempuri.org/ISCGetCountryRates/GetInternationalPlanCountriesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetCountryRates_V1.GetInternationalPlanCountriesResponse GetInternationalPlanCountries();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetCountryRates/GetInternationalPlanCountries", ReplyAction="http://tempuri.org/ISCGetCountryRates/GetInternationalPlanCountriesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetCountryRates_V1.GetInternationalPlanCountriesResponse> GetInternationalPlanCountriesAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetCountryRatesChannel : LP.WSC.Documentation.GetCountryRates_V1.ISCGetCountryRates, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCGetCountryRatesClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.GetCountryRates_V1.ISCGetCountryRates>, LP.WSC.Documentation.GetCountryRates_V1.ISCGetCountryRates {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetCountryRatesClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetCountryRatesClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetCountryRatesClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetCountryRatesClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetCountryRatesClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.GetCountryRatesResponse GetCountryRates(string iso3) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCountryRates(iso3);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetCountryRates_V1.GetCountryRatesResponse> GetCountryRatesAsync(string iso3) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCountryRatesAsync(iso3);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetCountryRates_V1.GetInternationalPlanCountriesResponse GetInternationalPlanCountries() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetInternationalPlanCountries();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetCountryRates_V1.GetInternationalPlanCountriesResponse> GetInternationalPlanCountriesAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetInternationalPlanCountriesAsync();
         }
     }

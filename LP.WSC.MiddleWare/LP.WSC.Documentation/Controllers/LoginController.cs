@@ -8,7 +8,9 @@ using System.Web.Http;
 
 namespace LP.WSC.Documentation.Controllers
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class LoginController : ApiController
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         /// <summary>
         /// This method allows the user login to application , in order to use the APIs

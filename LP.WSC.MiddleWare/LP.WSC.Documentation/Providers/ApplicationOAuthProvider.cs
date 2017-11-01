@@ -13,11 +13,15 @@ using LP.WSC.Documentation.Models;
 
 namespace LP.WSC.Documentation.Providers
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class ApplicationOAuthProvider : OAuthAuthorizationServerProvider
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         private readonly string _publicClientId;
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public ApplicationOAuthProvider(string publicClientId)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             if (publicClientId == null)
             {
@@ -27,7 +31,9 @@ namespace LP.WSC.Documentation.Providers
             _publicClientId = publicClientId;
         }
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public override async Task GrantResourceOwnerCredentials(OAuthGrantResourceOwnerCredentialsContext context)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             var userManager = context.OwinContext.GetUserManager<ApplicationUserManager>();
 
@@ -50,7 +56,9 @@ namespace LP.WSC.Documentation.Providers
             context.Request.Context.Authentication.SignIn(cookiesIdentity);
         }
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public override Task TokenEndpoint(OAuthTokenEndpointContext context)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             foreach (KeyValuePair<string, string> property in context.Properties.Dictionary)
             {
@@ -60,7 +68,9 @@ namespace LP.WSC.Documentation.Providers
             return Task.FromResult<object>(null);
         }
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public override Task ValidateClientAuthentication(OAuthValidateClientAuthenticationContext context)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             // Resource owner password credentials does not provide a client ID.
             if (context.ClientId == null)
@@ -71,7 +81,9 @@ namespace LP.WSC.Documentation.Providers
             return Task.FromResult<object>(null);
         }
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public override Task ValidateClientRedirectUri(OAuthValidateClientRedirectUriContext context)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             if (context.ClientId == _publicClientId)
             {
@@ -86,7 +98,9 @@ namespace LP.WSC.Documentation.Providers
             return Task.FromResult<object>(null);
         }
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public static AuthenticationProperties CreateProperties(string userName)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             IDictionary<string, string> data = new Dictionary<string, string>
             {

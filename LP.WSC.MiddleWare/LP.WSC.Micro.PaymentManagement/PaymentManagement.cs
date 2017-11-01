@@ -316,7 +316,7 @@ namespace LP.WSC.Micro.PaymentManagement
             }
         }
         /// <summary>
-        /// 
+        /// Get Pending Payments
         /// </summary>
         /// <param name="serviceType"></param>
         /// <param name="regId"></param>

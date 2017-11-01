@@ -10,9 +10,13 @@ using Swashbuckle.Swagger;
 
 namespace LP.WSC.Documentation
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class SwaggerConfig
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public static void Register()
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             var thisAssembly = typeof(SwaggerConfig).Assembly;
 

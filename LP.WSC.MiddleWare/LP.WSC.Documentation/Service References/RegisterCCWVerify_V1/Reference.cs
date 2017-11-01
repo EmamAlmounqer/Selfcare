@@ -21,7 +21,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -30,7 +32,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         private LP.WSC.Documentation.RegisterCCWVerify_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -40,7 +44,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -52,9 +58,13 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -66,7 +76,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -84,7 +96,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -94,7 +108,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -107,7 +123,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -120,7 +138,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -133,7 +153,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -145,9 +167,13 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -160,7 +186,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ConfirmRegisterCreditCardWithVerificationResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.RegisterCCWVerif" +
         "y")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ConfirmRegisterCreditCardWithVerificationResult : LP.WSC.Documentation.RegisterCCWVerify_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NoteField;
@@ -169,7 +197,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         private bool resultField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Note {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NoteField;
             }
@@ -182,7 +212,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool result {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.resultField;
             }
@@ -200,7 +232,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="CreditCardInfo", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.RegisterCCWVerif" +
         "y")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class CreditCardInfo : LP.WSC.Documentation.RegisterCCWVerify_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ALIASField;
@@ -221,7 +255,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         private int IDField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ALIAS {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ALIASField;
             }
@@ -234,7 +270,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string CARDNO {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CARDNOField;
             }
@@ -247,7 +285,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string CardType {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CardTypeField;
             }
@@ -260,7 +300,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ExpiryDate {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ExpiryDateField;
             }
@@ -273,7 +315,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string HolderName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.HolderNameField;
             }
@@ -286,7 +330,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IDField;
             }
@@ -304,13 +350,17 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="CheckCCEligibilityResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.RegisterCCWVerif" +
         "y")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class CheckCCEligibilityResult : LP.WSC.Documentation.RegisterCCWVerify_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsEligibileField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsEligibile {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsEligibileField;
             }
@@ -328,7 +378,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="RegisterCreditCardWithVerificationResults", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.RegisterCCWVerif" +
         "y")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class RegisterCreditCardWithVerificationResults : LP.WSC.Documentation.RegisterCCWVerify_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string HTML_ANSWERField;
@@ -346,7 +398,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         private string StatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string HTML_ANSWER {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.HTML_ANSWERField;
             }
@@ -359,7 +413,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Note {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NoteField;
             }
@@ -372,7 +428,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string OrderID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.OrderIDField;
             }
@@ -385,7 +443,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string PAYPAL_REDIRECT_URL {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PAYPAL_REDIRECT_URLField;
             }
@@ -398,7 +458,9 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Status {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.StatusField;
             }
@@ -413,290 +475,434 @@ namespace LP.WSC.Documentation.RegisterCCWVerify_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="RegisterCCWVerify_V1.ISCRegisterCCWVerify")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCRegisterCCWVerify {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayFort", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayFort(string ALIAS, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayFort", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayFortAsync(string ALIAS, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/PayForPlansWithCCRegistration", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/PayForPlansWithCCRegistrationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults PayForPlansWithCCRegistration(string ALIAS, string CVV, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/PayForPlansWithCCRegistration", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/PayForPlansWithCCRegistrationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> PayForPlansWithCCRegistrationAsync(string ALIAS, string CVV, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayFort", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayFort(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayFort", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayFortAsync(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayPal", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayPal(bool addNewCreditCard);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayPal", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/RegisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayPalAsync(bool addNewCreditCard);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayPal", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayPal(string payerID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayPal", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/ConfirmRegisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayPalAsync(string payerID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/GetCreditCardInfo", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/GetCreditCardInfoResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo GetCreditCardInfo();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/GetCreditCardInfo", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/GetCreditCardInfoResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo> GetCreditCardInfoAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/CheckCCEligibility", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/CheckCCEligibilityResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCRegisterCCWVerify/CheckCCEligibility", ReplyAction="http://tempuri.org/ISCRegisterCCWVerify/CheckCCEligibilityResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult> CheckCCEligibilityAsync(string ALIAS, string fortResponse);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCRegisterCCWVerifyChannel : LP.WSC.Documentation.RegisterCCWVerify_V1.ISCRegisterCCWVerify, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCRegisterCCWVerifyClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.RegisterCCWVerify_V1.ISCRegisterCCWVerify>, LP.WSC.Documentation.RegisterCCWVerify_V1.ISCRegisterCCWVerify {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterCCWVerifyClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterCCWVerifyClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterCCWVerifyClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterCCWVerifyClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCRegisterCCWVerifyClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayFort(string ALIAS, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayFort(ALIAS, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayFortAsync(string ALIAS, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayFortAsync(ALIAS, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults PayForPlansWithCCRegistration(string ALIAS, string CVV, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.PayForPlansWithCCRegistration(ALIAS, CVV, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> PayForPlansWithCCRegistrationAsync(string ALIAS, string CVV, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.PayForPlansWithCCRegistrationAsync(ALIAS, CVV, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayFort(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayFort(orderId, status);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayFortAsync(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayFortAsync(orderId, status);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayPal(bool addNewCreditCard) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayPal(addNewCreditCard);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayPalAsync(bool addNewCreditCard) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayPalAsync(addNewCreditCard);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayPal(string payerID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayPal(payerID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayPalAsync(string payerID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayPalAsync(payerID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo GetCreditCardInfo() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCreditCardInfo();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo> GetCreditCardInfoAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCreditCardInfoAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CheckCCEligibility(ALIAS, fortResponse);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult> CheckCCEligibilityAsync(string ALIAS, string fortResponse) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CheckCCEligibilityAsync(ALIAS, fortResponse);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1", ConfigurationName="RegisterCCWVerify_V1.IRegisterCCWVerify")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IRegisterCCWVerify {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayFort", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayFort(string ALIAS, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayFort", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayFortAsync(string ALIAS, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Pa" +
             "yForPlansWithCCRegistration", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Pa" +
             "yForPlansWithCCRegistrationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults PayForPlansWithCCRegistration(string ALIAS, string CVV, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Pa" +
             "yForPlansWithCCRegistration", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Pa" +
             "yForPlansWithCCRegistrationResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> PayForPlansWithCCRegistrationAsync(string ALIAS, string CVV, string customerName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayFort", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayFort(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayFort", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayFortResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayFortAsync(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayPal", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayPal(bool addNewCreditCard);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayPal", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Re" +
             "gisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayPalAsync(bool addNewCreditCard);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayPal", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayPal(string payerID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayPal", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Co" +
             "nfirmRegisterCCWVerifyPayPalResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayPalAsync(string payerID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ge" +
             "tCreditCardInfo", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ge" +
             "tCreditCardInfoResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo GetCreditCardInfo();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ge" +
             "tCreditCardInfo", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ge" +
             "tCreditCardInfoResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo> GetCreditCardInfoAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ch" +
             "eckCCEligibility", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ch" +
             "eckCCEligibilityResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ch" +
             "eckCCEligibility", ReplyAction="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/Ch" +
             "eckCCEligibilityResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult> CheckCCEligibilityAsync(string ALIAS, string fortResponse);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IRegisterCCWVerifyChannel : LP.WSC.Documentation.RegisterCCWVerify_V1.IRegisterCCWVerify, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class RegisterCCWVerifyClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.RegisterCCWVerify_V1.IRegisterCCWVerify>, LP.WSC.Documentation.RegisterCCWVerify_V1.IRegisterCCWVerify {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public RegisterCCWVerifyClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public RegisterCCWVerifyClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public RegisterCCWVerifyClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public RegisterCCWVerifyClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public RegisterCCWVerifyClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayFort(string ALIAS, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayFort(ALIAS, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayFortAsync(string ALIAS, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayFortAsync(ALIAS, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults PayForPlansWithCCRegistration(string ALIAS, string CVV, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.PayForPlansWithCCRegistration(ALIAS, CVV, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> PayForPlansWithCCRegistrationAsync(string ALIAS, string CVV, string customerName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.PayForPlansWithCCRegistrationAsync(ALIAS, CVV, customerName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayFort(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayFort(orderId, status);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayFortAsync(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayFortAsync(orderId, status);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults RegisterCCWVerifyPayPal(bool addNewCreditCard) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayPal(addNewCreditCard);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.RegisterCreditCardWithVerificationResults> RegisterCCWVerifyPayPalAsync(bool addNewCreditCard) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RegisterCCWVerifyPayPalAsync(addNewCreditCard);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult ConfirmRegisterCCWVerifyPayPal(string payerID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayPal(payerID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.ConfirmRegisterCreditCardWithVerificationResult> ConfirmRegisterCCWVerifyPayPalAsync(string payerID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmRegisterCCWVerifyPayPalAsync(payerID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo GetCreditCardInfo() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCreditCardInfo();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CreditCardInfo> GetCreditCardInfoAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCreditCardInfoAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CheckCCEligibility(ALIAS, fortResponse);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.RegisterCCWVerify_V1.CheckCCEligibilityResult> CheckCCEligibilityAsync(string ALIAS, string fortResponse) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CheckCCEligibilityAsync(ALIAS, fortResponse);
         }
     }

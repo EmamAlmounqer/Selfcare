@@ -20,7 +20,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.NBOGetBookedNumbers_V1.InitialBookingNumbersResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.NBOGetBookedNumbers_V1.IsUserCommitedBookingNumbers))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.NBOGetBookedNumbers_V1.CommitedBookingNumbersResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -29,7 +31,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         private LP.WSC.Documentation.NBOGetBookedNumbers_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -39,7 +43,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOGetBookedNumbers_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -51,9 +57,13 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -65,7 +75,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -83,7 +95,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -93,7 +107,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -106,7 +122,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -119,7 +137,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -132,7 +152,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -144,9 +166,13 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -159,13 +185,17 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="InitialBookingNumbersResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.GetBookedNu" +
         "mbers")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class InitialBookingNumbersResponse : LP.WSC.Documentation.NBOGetBookedNumbers_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.NBOGetBookedNumbers_V1.BookedNumber[] ListResultField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOGetBookedNumbers_V1.BookedNumber[] ListResult {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ListResultField;
             }
@@ -183,7 +213,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="IsUserCommitedBookingNumbers", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.GetBookedNu" +
         "mbers")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class IsUserCommitedBookingNumbers : LP.WSC.Documentation.NBOGetBookedNumbers_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -191,13 +223,17 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="CommitedBookingNumbersResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.GetBookedNu" +
         "mbers")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class CommitedBookingNumbersResponse : LP.WSC.Documentation.NBOGetBookedNumbers_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.NBOGetBookedNumbers_V1.BookedNumber[] ListResultField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOGetBookedNumbers_V1.BookedNumber[] ListResult {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ListResultField;
             }
@@ -215,7 +251,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="BookedNumber", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.GetBookedNu" +
         "mbers")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class BookedNumber : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -260,7 +298,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         private int TransferStatusField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -270,7 +310,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string BookingCode {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.BookingCodeField;
             }
@@ -283,7 +325,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOGetBookedNumbers_V1.ReservationType BookingStatus {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.BookingStatusField;
             }
@@ -296,7 +340,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ExpiryDate {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ExpiryDateField;
             }
@@ -309,7 +355,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string InTransferTo {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.InTransferToField;
             }
@@ -322,7 +370,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string MSISDN {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MSISDNField;
             }
@@ -335,7 +385,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int NumberStatus {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NumberStatusField;
             }
@@ -348,7 +400,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string PUKCode {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PUKCodeField;
             }
@@ -361,7 +415,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ReservationDate {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ReservationDateField;
             }
@@ -374,7 +430,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string StatusDesc {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.StatusDescField;
             }
@@ -387,7 +445,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int SubscriptionStatus {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SubscriptionStatusField;
             }
@@ -400,7 +460,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int SubscriptionStatusChangeDays {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SubscriptionStatusChangeDaysField;
             }
@@ -413,7 +475,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string TagName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.TagNameField;
             }
@@ -426,7 +490,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int TransferStatus {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.TransferStatusField;
             }
@@ -438,9 +504,13 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -450,113 +520,177 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ReservationType", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public enum ReservationType : int {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         initial = 1,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         extend = 2,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         commit = 3,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         cancel = 4,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         autoCancel = 5,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         Return = 6,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         CommitedWaitingPayment = 7,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         Termination = 8,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         Activated = 9,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         InitialToChangeNumber = 10,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         MNPInitial = 11,
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="NBOGetBookedNumbers_V1.ISCGetBookedNumbers")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetBookedNumbers {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetBookedNumbers/GetUserCommitedBookingNumbers", ReplyAction="http://tempuri.org/ISCGetBookedNumbers/GetUserCommitedBookingNumbersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.NBOGetBookedNumbers_V1.CommitedBookingNumbersResponse GetUserCommitedBookingNumbers();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetBookedNumbers/GetUserCommitedBookingNumbers", ReplyAction="http://tempuri.org/ISCGetBookedNumbers/GetUserCommitedBookingNumbersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.NBOGetBookedNumbers_V1.CommitedBookingNumbersResponse> GetUserCommitedBookingNumbersAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetBookedNumbers/GetUserInitialBookingNumbers", ReplyAction="http://tempuri.org/ISCGetBookedNumbers/GetUserInitialBookingNumbersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.NBOGetBookedNumbers_V1.InitialBookingNumbersResponse GetUserInitialBookingNumbers();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetBookedNumbers/GetUserInitialBookingNumbers", ReplyAction="http://tempuri.org/ISCGetBookedNumbers/GetUserInitialBookingNumbersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.NBOGetBookedNumbers_V1.InitialBookingNumbersResponse> GetUserInitialBookingNumbersAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetBookedNumbers/IsUserCommitedBookingNumbers", ReplyAction="http://tempuri.org/ISCGetBookedNumbers/IsUserCommitedBookingNumbersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.NBOGetBookedNumbers_V1.IsUserCommitedBookingNumbers IsUserCommitedBookingNumbers();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetBookedNumbers/IsUserCommitedBookingNumbers", ReplyAction="http://tempuri.org/ISCGetBookedNumbers/IsUserCommitedBookingNumbersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.NBOGetBookedNumbers_V1.IsUserCommitedBookingNumbers> IsUserCommitedBookingNumbersAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetBookedNumbersChannel : LP.WSC.Documentation.NBOGetBookedNumbers_V1.ISCGetBookedNumbers, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCGetBookedNumbersClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.NBOGetBookedNumbers_V1.ISCGetBookedNumbers>, LP.WSC.Documentation.NBOGetBookedNumbers_V1.ISCGetBookedNumbers {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetBookedNumbersClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetBookedNumbersClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetBookedNumbersClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetBookedNumbersClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetBookedNumbersClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOGetBookedNumbers_V1.CommitedBookingNumbersResponse GetUserCommitedBookingNumbers() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetUserCommitedBookingNumbers();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.NBOGetBookedNumbers_V1.CommitedBookingNumbersResponse> GetUserCommitedBookingNumbersAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetUserCommitedBookingNumbersAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOGetBookedNumbers_V1.InitialBookingNumbersResponse GetUserInitialBookingNumbers() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetUserInitialBookingNumbers();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.NBOGetBookedNumbers_V1.InitialBookingNumbersResponse> GetUserInitialBookingNumbersAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetUserInitialBookingNumbersAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOGetBookedNumbers_V1.IsUserCommitedBookingNumbers IsUserCommitedBookingNumbers() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.IsUserCommitedBookingNumbers();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.NBOGetBookedNumbers_V1.IsUserCommitedBookingNumbers> IsUserCommitedBookingNumbersAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.IsUserCommitedBookingNumbersAsync();
         }
     }

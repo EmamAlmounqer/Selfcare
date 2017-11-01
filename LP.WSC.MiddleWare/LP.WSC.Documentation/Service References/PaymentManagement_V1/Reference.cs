@@ -20,7 +20,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -29,7 +31,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         private LP.WSC.Documentation.PaymentManagement_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -39,7 +43,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -51,9 +57,13 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -65,7 +75,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -83,7 +95,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -93,7 +107,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -106,7 +122,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -119,7 +137,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -132,7 +152,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -144,9 +166,13 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -159,7 +185,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="SubmitPlanTransactionOnlinePaymentResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManageme" +
         "nt")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SubmitPlanTransactionOnlinePaymentResult : LP.WSC.Documentation.PaymentManagement_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string HTML_ANSWERField;
@@ -177,7 +205,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         private string StatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string HTML_ANSWER {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.HTML_ANSWERField;
             }
@@ -190,7 +220,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string OrderID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.OrderIDField;
             }
@@ -203,7 +235,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.PayLoad PayLoad {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PayLoadField;
             }
@@ -216,7 +250,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.PaymentMethod[] PaymentMethod {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PaymentMethodField;
             }
@@ -229,7 +265,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Status {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.StatusField;
             }
@@ -247,7 +285,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ConfirmOnlinePaymentTransactionResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManageme" +
         "nt")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ConfirmOnlinePaymentTransactionResult : LP.WSC.Documentation.PaymentManagement_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -255,7 +295,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="RetryPaymentResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManageme" +
         "nt")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class RetryPaymentResponse : LP.WSC.Documentation.PaymentManagement_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -263,7 +305,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="PayLoad", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManageme" +
         "nt")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PayLoad : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -272,7 +316,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         private double AmountField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -282,7 +328,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Amount {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AmountField;
             }
@@ -294,9 +342,13 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -309,7 +361,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="PaymentMethod", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManageme" +
         "nt")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PaymentMethod : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -321,7 +375,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         private string NameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -331,7 +387,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Amount {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AmountField;
             }
@@ -344,7 +402,9 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Name {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NameField;
             }
@@ -356,9 +416,13 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -368,164 +432,244 @@ namespace LP.WSC.Documentation.PaymentManagement_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="PaymentManagement_V1.ISCPaymentManagement")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCPaymentManagement {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPaymentManagement/RetryPayment", ReplyAction="http://tempuri.org/ISCPaymentManagement/RetryPaymentResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse RetryPayment(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPaymentManagement/RetryPayment", ReplyAction="http://tempuri.org/ISCPaymentManagement/RetryPaymentResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse> RetryPaymentAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPaymentManagement/SubmitPlanTransactionOnlinePayment", ReplyAction="http://tempuri.org/ISCPaymentManagement/SubmitPlanTransactionOnlinePaymentRespons" +
             "e")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPaymentManagement/SubmitPlanTransactionOnlinePayment", ReplyAction="http://tempuri.org/ISCPaymentManagement/SubmitPlanTransactionOnlinePaymentRespons" +
             "e")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult> SubmitPlanTransactionOnlinePaymentAsync(string planIds, string MSISDN, string CVV, int transactionType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPaymentManagement/ConfirmOnlinePaymentTransaction", ReplyAction="http://tempuri.org/ISCPaymentManagement/ConfirmOnlinePaymentTransactionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCPaymentManagement/ConfirmOnlinePaymentTransaction", ReplyAction="http://tempuri.org/ISCPaymentManagement/ConfirmOnlinePaymentTransactionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult> ConfirmOnlinePaymentTransactionAsync(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCPaymentManagementChannel : LP.WSC.Documentation.PaymentManagement_V1.ISCPaymentManagement, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCPaymentManagementClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.PaymentManagement_V1.ISCPaymentManagement>, LP.WSC.Documentation.PaymentManagement_V1.ISCPaymentManagement {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPaymentManagementClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPaymentManagementClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPaymentManagementClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPaymentManagementClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCPaymentManagementClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse RetryPayment(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RetryPayment(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse> RetryPaymentAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RetryPaymentAsync(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubmitPlanTransactionOnlinePayment(planIds, MSISDN, CVV, transactionType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult> SubmitPlanTransactionOnlinePaymentAsync(string planIds, string MSISDN, string CVV, int transactionType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubmitPlanTransactionOnlinePaymentAsync(planIds, MSISDN, CVV, transactionType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmOnlinePaymentTransaction(orderId, status);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult> ConfirmOnlinePaymentTransactionAsync(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmOnlinePaymentTransactionAsync(orderId, status);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1", ConfigurationName="PaymentManagement_V1.IPaymentManagement")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IPaymentManagement {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Re" +
             "tryPayment", ReplyAction="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Re" +
             "tryPaymentResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse RetryPayment(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Re" +
             "tryPayment", ReplyAction="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Re" +
             "tryPaymentResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse> RetryPaymentAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Su" +
             "bmitPlanTransactionOnlinePayment", ReplyAction="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Su" +
             "bmitPlanTransactionOnlinePaymentResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Su" +
             "bmitPlanTransactionOnlinePayment", ReplyAction="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Su" +
             "bmitPlanTransactionOnlinePaymentResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult> SubmitPlanTransactionOnlinePaymentAsync(string planIds, string MSISDN, string CVV, int transactionType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Co" +
             "nfirmOnlinePaymentTransaction", ReplyAction="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Co" +
             "nfirmOnlinePaymentTransactionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Co" +
             "nfirmOnlinePaymentTransaction", ReplyAction="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/Co" +
             "nfirmOnlinePaymentTransactionResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult> ConfirmOnlinePaymentTransactionAsync(string orderId, string status);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IPaymentManagementChannel : LP.WSC.Documentation.PaymentManagement_V1.IPaymentManagement, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PaymentManagementClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.PaymentManagement_V1.IPaymentManagement>, LP.WSC.Documentation.PaymentManagement_V1.IPaymentManagement {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PaymentManagementClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PaymentManagementClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PaymentManagementClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PaymentManagementClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public PaymentManagementClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse RetryPayment(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RetryPayment(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.RetryPaymentResponse> RetryPaymentAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.RetryPaymentAsync(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubmitPlanTransactionOnlinePayment(planIds, MSISDN, CVV, transactionType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult> SubmitPlanTransactionOnlinePaymentAsync(string planIds, string MSISDN, string CVV, int transactionType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubmitPlanTransactionOnlinePaymentAsync(planIds, MSISDN, CVV, transactionType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmOnlinePaymentTransaction(orderId, status);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.PaymentManagement_V1.ConfirmOnlinePaymentTransactionResult> ConfirmOnlinePaymentTransactionAsync(string orderId, string status) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmOnlinePaymentTransactionAsync(orderId, status);
         }
     }

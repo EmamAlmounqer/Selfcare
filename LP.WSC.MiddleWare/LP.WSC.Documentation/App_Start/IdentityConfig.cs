@@ -9,14 +9,20 @@ namespace LP.WSC.Documentation
 {
     // Configure the application user manager used in this application. UserManager is defined in ASP.NET Identity and is used by the application.
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class ApplicationUserManager : UserManager<ApplicationUser>
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public ApplicationUserManager(IUserStore<ApplicationUser> store)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             : base(store)
         {
         }
 
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public static ApplicationUserManager Create(IdentityFactoryOptions<ApplicationUserManager> options, IOwinContext context)
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         {
             var manager = new ApplicationUserManager(new UserStore<ApplicationUser>(context.Get<ApplicationDbContext>()));
             // Configure validation logic for usernames
