@@ -1199,6 +1199,9 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="RegId" Type="int" />
           <Property Name="PAYID" Type="nvarchar" MaxLength="250" />
           <Property Name="OrderID" Type="nvarchar" MaxLength="250" />
+          <Property Name="Status" Type="int" />
+          <Property Name="UpdateStatusDate" Type="datetime" />
+          <Property Name="PaymentStatus" Type="int" />
         </EntityType>
         <EntityType Name="Services">
           <Key>
@@ -1206,6 +1209,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="Service" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ApplicableToSkipPendingPaymentCheck" Type="bit" />
         </EntityType>
         <EntityType Name="Settings">
           <Key>
@@ -2369,6 +2373,30 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_ServicePayment_PaymentStatus">
+          <End Role="PaymentStatus" Type="Self.PaymentStatus" Multiplicity="0..1" />
+          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentStatus">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ServicePayment">
+              <PropertyRef Name="PaymentStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServicePayment_Services">
+          <End Role="Services" Type="Self.Services" Multiplicity="1" />
+          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Services">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ServicePayment">
+              <PropertyRef Name="ServiceId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_ShipmentDetails_Booked_Numbers">
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
           <End Role="ShipmentDetails" Type="Self.ShipmentDetails" Multiplicity="*" />
@@ -3099,6 +3127,14 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="PaymentTransactions" EntitySet="PaymentTransactions" />
             <End Role="ServiceDeliveredLog" EntitySet="ServiceDeliveredLog" />
           </AssociationSet>
+          <AssociationSet Name="FK_ServicePayment_PaymentStatus" Association="Self.FK_ServicePayment_PaymentStatus">
+            <End Role="PaymentStatus" EntitySet="PaymentStatus" />
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServicePayment_Services" Association="Self.FK_ServicePayment_Services">
+            <End Role="Services" EntitySet="Services" />
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+          </AssociationSet>
           <AssociationSet Name="FK_ShipmentDetails_Booked_Numbers" Association="Self.FK_ShipmentDetails_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="ShipmentDetails" EntitySet="ShipmentDetails" />
@@ -3691,6 +3727,14 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="OneTimeRechargeByCardLog" EntitySet="OneTimeRechargeByCardLog" />
           </AssociationSet>
+          <AssociationSet Name="FK_ServicePayment_PaymentStatus" Association="VMWSCModel.FK_ServicePayment_PaymentStatus">
+            <End Role="PaymentStatus" EntitySet="PaymentStatus" />
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_ServicePayment_Services" Association="VMWSCModel.FK_ServicePayment_Services">
+            <End Role="Services" EntitySet="Services" />
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+          </AssociationSet>
           <AssociationSet Name="FK_UserSelectedPlan_ServicePayment" Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment">
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
@@ -4018,6 +4062,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Type="Int32" Name="ID" Nullable="false" />
           <Property Type="String" Name="Status" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="SubscribeBilling" Relationship="VMWSCModel.FK_SubscribeBilling_PaymentStatus" FromRole="PaymentStatus" ToRole="SubscribeBilling" />
+          <NavigationProperty Name="ServicePayment" Relationship="VMWSCModel.FK_ServicePayment_PaymentStatus" FromRole="PaymentStatus" ToRole="ServicePayment" />
         </EntityType>
         <EntityType Name="PaymentTransactionsHistory">
           <Key>
@@ -4278,6 +4323,8 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Type="Int32" Name="ID" Nullable="false" />
           <Property Type="String" Name="Service" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="PaymentBatchTransactions" Relationship="VMWSCModel.FK_PaymentBatchTransactions_PaymentBatchTransactions" FromRole="Services" ToRole="PaymentBatchTransactions" />
+          <Property Name="ApplicableToSkipPendingPaymentCheck" Type="Boolean" />
+          <NavigationProperty Name="ServicePayment" Relationship="VMWSCModel.FK_ServicePayment_Services" FromRole="Services" ToRole="ServicePayment" />
         </EntityType>
         <EntityType Name="ShipmentDetails">
           <Key>
@@ -6456,11 +6503,16 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
           <Property Name="RegId" Type="Int32" />
           <Property Name="PAYID" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="OrderID" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="UpdateStatusDate" Type="DateTime" Precision="3" />
+          <Property Name="PaymentStatus" Type="Int32" />
           <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Booked_Numbers_PaymentTransactions" FromRole="ServicePayment" ToRole="Booked_Numbers" />
           <NavigationProperty Name="DeliveryRequest" Relationship="VMWSCModel.FK_DeliveryRequest_ServicePayment" FromRole="ServicePayment" ToRole="DeliveryRequest" />
           <NavigationProperty Name="OneTimeRechargeByCardLog" Relationship="VMWSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" FromRole="ServicePayment" ToRole="OneTimeRechargeByCardLog" />
+          <NavigationProperty Name="PaymentStatus1" Relationship="VMWSCModel.FK_ServicePayment_PaymentStatus" FromRole="ServicePayment" ToRole="PaymentStatus" />
+          <NavigationProperty Name="Services" Relationship="VMWSCModel.FK_ServicePayment_Services" FromRole="ServicePayment" ToRole="Services" />
           <NavigationProperty Name="UserSelectedPlan" Relationship="VMWSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="ServicePayment" ToRole="UserSelectedPlan" />
-          <Property Name="OrderID" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_PaymentTransactions">
           <End Type="VMWSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
@@ -6495,6 +6547,30 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Principal>
             <Dependent Role="OneTimeRechargeByCardLog">
               <PropertyRef Name="ServicePaymentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServicePayment_PaymentStatus">
+          <End Type="VMWSCModel.PaymentStatus" Role="PaymentStatus" Multiplicity="0..1" />
+          <End Type="VMWSCModel.ServicePayment" Role="ServicePayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PaymentStatus">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ServicePayment">
+              <PropertyRef Name="PaymentStatus" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_ServicePayment_Services">
+          <End Type="VMWSCModel.Services" Role="Services" Multiplicity="1" />
+          <End Type="VMWSCModel.ServicePayment" Role="ServicePayment" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Services">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ServicePayment">
+              <PropertyRef Name="ServiceId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -7080,6 +7156,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySetMapping Name="Services">
             <EntityTypeMapping TypeName="VMWSCModel.Services">
               <MappingFragment StoreEntitySet="Services">
+                <ScalarProperty Name="ApplicableToSkipPendingPaymentCheck" ColumnName="ApplicableToSkipPendingPaymentCheck" />
                 <ScalarProperty Name="Service" ColumnName="Service" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
@@ -8153,6 +8230,9 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySetMapping Name="ServicePayment">
             <EntityTypeMapping TypeName="VMWSCModel.ServicePayment">
               <MappingFragment StoreEntitySet="ServicePayment">
+                <ScalarProperty Name="PaymentStatus" ColumnName="PaymentStatus" />
+                <ScalarProperty Name="UpdateStatusDate" ColumnName="UpdateStatusDate" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
                 <ScalarProperty Name="OrderID" ColumnName="OrderID" />
                 <ScalarProperty Name="PAYID" ColumnName="PAYID" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />

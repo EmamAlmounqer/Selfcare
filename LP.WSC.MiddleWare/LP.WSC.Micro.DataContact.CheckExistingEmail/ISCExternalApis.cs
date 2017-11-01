@@ -87,5 +87,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         CustomerScheduledActionResponse GetCustomerScheduledActions(string email);
         [OperationContract]
         booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction);
+        booleanResult UpdateServiceStatus(ServiceStatusObj serviceStatusObj);
     }
 }

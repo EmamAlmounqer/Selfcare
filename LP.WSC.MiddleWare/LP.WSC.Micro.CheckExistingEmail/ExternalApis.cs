@@ -1027,7 +1027,7 @@ namespace LP.WSC.Micro.ExternalApis
             });
             using (WSCEntities db = new WSCEntities())
             {
-                List<Booked_Numbers> results = db.Booked_Numbers.OrderByDescending(p => p.ID).Where(p => MSISDNsList.Contains(p.BookedNumber) && p.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" && p.BookingStatus == 1 && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.Termination)).DistinctBy(x=>x.BookedNumber).ToList();
+                List<Booked_Numbers> results = db.Booked_Numbers.OrderByDescending(p => p.ID).Where(p => MSISDNsList.Contains(p.BookedNumber) && p.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" && p.BookingStatus == 1 && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.Termination)).DistinctBy(x => x.BookedNumber).ToList();
                 List<int?> RegIDs = new List<int?>();
 
                 results.ForEach(p =>
@@ -1141,7 +1141,7 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 CreditCardIDs = CreditCardIDs.Where(p => p != 0).ToList();
-                List<UserCreditCard> crediCards = db.UserCreditCard.Where(p => CreditCardIDs.Contains(p.CreditID)).DistinctBy(x=>x.CreditID).ToList();
+                List<UserCreditCard> crediCards = db.UserCreditCard.Where(p => CreditCardIDs.Contains(p.CreditID)).DistinctBy(x => x.CreditID).ToList();
 
                 crediCards.ForEach(p =>
                 {
@@ -1155,7 +1155,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         foreach (UserCreditCard item in crediCards)
                         {
-                            list.Add(new CreditCardIDAndMSISDN { CreditCardID = item.CreditID, MSISDN = Numbers.OrderBy(x=>x.ReservationStatus).FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.RegId==item.RegID)?.BookedNumber ?? "" });
+                            list.Add(new CreditCardIDAndMSISDN { CreditCardID = item.CreditID, MSISDN = Numbers.OrderBy(x => x.ReservationStatus).FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.RegId == item.RegID)?.BookedNumber ?? "" });
                         }
                     }
                 }
@@ -2257,6 +2257,45 @@ namespace LP.WSC.Micro.ExternalApis
                 LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", " ex: " + ex);
                 return false;
             }
+        }
+
+
+        /// <summary>
+        ///  Update Online Payment Status
+        /// </summary>
+        /// <param name="transactionID"></param>
+        /// <param name="status"></param>
+        /// <param name="responseCode"></param>
+        public void UpdateServiceStatus(int transactionID, ServiceStatus status ,out ResponseCode responseCode)
+        {
+            using(WSCEntities db=new WSCEntities())
+            {
+                ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == transactionID);
+                if(servicepayment != null)
+                {
+                    if(status == ServiceStatus.Success)
+                    {
+                        servicepayment.UpdateStatusDate = DateTime.Now;
+                        servicepayment.Status = (int)status;
+                        servicepayment.IsConfirmed = true;
+                        servicepayment.IsServiceDelivered = true;
+                    }
+                    else
+                    {
+                        servicepayment.UpdateStatusDate = DateTime.Now;
+                        servicepayment.Status = (int)status;
+                        servicepayment.IsConfirmed = true;
+                        servicepayment.IsServiceDelivered = false;
+                    }
+                    responseCode = ResponseCode.Success;
+                    db.SaveChanges();
+                }
+                else
+                {
+                    responseCode = ResponseCode.transactionidnotfound;
+                }
+            }
+            
         }
 
 

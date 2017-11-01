@@ -1839,11 +1839,11 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public booleanResult UpdateOnlinePaymentStatus(int transactionID, DataContact.ExternalApis.PaymentStatus paymentStatus)
+        public booleanResult UpdateServiceStatus(ServiceStatusObj serviceStatusObj)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
-            { "transactionID", transactionID },  { "paymentStatus", paymentStatus }};
+            { "serviceStatusObj", serviceStatusObj }};
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -1851,9 +1851,9 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.UpdateOnlinePaymentStatus(transactionID, paymentStatus);
+                    returnParam = opration.UpdateServiceStatus(serviceStatusObj);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "UpdateOnlinePaymentStatus");
+                    audit.NotifyOutputParameters(outParam, "", "UpdateServiceStatus");
                     return returnParam;
                 }
                 catch (FaultException ex)

@@ -97,6 +97,8 @@ namespace LP.WSC.Micro.PaymentManagement
                         result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                     else if (resultCode == -11)
                         result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+                    else if (resultCode == -13)
+                        result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
                     else
                         result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 }
@@ -151,15 +153,19 @@ namespace LP.WSC.Micro.PaymentManagement
             }
         }
 
-        public PaymentTransactionResult GetPendingPayments()
+        public PaymentTransactionResult GetPendingPayments(int serviceType)
         {
 
             PaymentTransactionResult Response = new PaymentTransactionResult();
+            bool result = false;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                paymentmanagement.GetPendingPayments(regId);
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                result = paymentmanagement.GetPendingPayments(serviceType,regId);
+                if (result)
+                    Response.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+                else
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
             else
             {

@@ -150,7 +150,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, amount, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)//  "0" Success reponce from nobil
                                 {
-                                    if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db))
+                                    if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                     {
                                         oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
                                         result = true;
@@ -201,7 +201,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public PaymentOneTimeResults OneTimeRechargeByCardOnline(string CVV, string MSISDN, decimal amount, int regId, out int responseCode)
+        public PaymentOneTimeResults OneTimeRechargeByCardOnline(string CVV, string MSISDN, decimal amount, int regId,bool skipPendingPaymentCheck, out int responseCode)
         {
             PaymentOneTimeResults paymentonetimeresults = new PaymentOneTimeResults();
             string ChannelID = "Web";
@@ -212,6 +212,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             SubscribtionData subscribtionDetails = null;
             PaymentClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            PaymentsManagement paymentsmanagement = new PaymentsManagement();
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
@@ -266,6 +267,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             responseCode = 26;
                             return paymentonetimeresults;
                         }
+                        if(paymentsmanagement.CheckPendingPayments((int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge, regId, skipPendingPaymentCheck))
+                        {
+                            responseCode = 31;
+                            return paymentonetimeresults;
+                        }
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge } };
                         paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray());
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
@@ -292,7 +298,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             ChannelId = ChannelID,
                             CreationDate = DateTime.Now,
                             RegId = regId,
-                            PAYID = paymentresponse.PAYID
+                            PAYID = paymentresponse.PAYID,
+                            OrderID= paymentresponse.OrderId,
+                            PaymentStatus=(int)Core.Utilites.PaymentStatus.Initiated
+
                         };
                         db.ServicePayment.Add(servicepayment);
                         db.SaveChanges();
@@ -309,7 +318,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, amount, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)
                                 {
-                                    if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db))
+                                    if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db,(int)ServiceStatus.Success))
                                     {
                                         oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
                                         db.SaveChanges();
@@ -401,9 +410,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                             if (responseCode == 0)
                             {
-                                if (UpdateserviceAndConfirmDelivery(paymentTransactionId, db))
+                                if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
                                 {
-
                                     onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
                                     Task.Run(async () => await CommonUtilites.CallNotification("RechargeBalance", new Core.NotificationContract.PostEventData(), userReg.Email, 8));
                                     db.SaveChanges();
@@ -413,6 +421,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             else
                             {
                                 responseCode = -1;
+                                UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
                                 return false;
                             }
                         }
@@ -574,13 +583,15 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         /// <param name="paymentTransactionId"></param>
         /// <param name="db"></param>
         /// <returns></returns>
-        public bool UpdateserviceAndConfirmDelivery(int paymentTransactionId, WSCEntities db)
+        public bool UpdateserviceAndConfirmDelivery(int paymentTransactionId, WSCEntities db, int paymentOnlineStatus)
         {
             bool result = false;
             var paymentTransaction = db.ServicePayment.FirstOrDefault(pt => pt.PaymentTransactionId == paymentTransactionId);
             if (paymentTransaction != null)
             {
                 paymentTransaction.IsServiceDelivered = true;
+                paymentTransaction.Status = paymentOnlineStatus;
+                paymentTransaction.UpdateStatusDate = DateTime.Now;
                 paymentTransaction.IsConfirmed = true;
                 result = true;
             }
@@ -590,6 +601,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             }
             db.SaveChanges();
             return result;
+        }
+        public bool UpdateServiceAndConfirmDeliveryOnlinePayment(int paymentTransactionId, ExternalApis.ServiceStatus status)
+        {
+            using (ExternalApis.SCExternalApisClient client = new ExternalApis.SCExternalApisClient())
+            {
+                client.UpdateServiceStatusAsync(new ExternalApis.ServiceStatusObj { status = status , transactionID=paymentTransactionId});
+            }
+            return true;
         }
         /// <summary>
         /// To Make sure the money is enough to buy the plan

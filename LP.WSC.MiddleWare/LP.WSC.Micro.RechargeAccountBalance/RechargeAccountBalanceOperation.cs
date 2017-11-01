@@ -83,7 +83,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
 
         }
 
-        public PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV, string MSISDN, decimal amount)
+        public PaymentOneTimeResults RechargeBalanceOnlinePayment(string CVV, string MSISDN, decimal amount, bool skipPendingPaymentCheck)
         {
             PaymentOneTimeResults result = new PaymentOneTimeResults();
             int responseCode;
@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
-                result = RechargeAccountBalanceobj.OneTimeRechargeByCardOnline(CVV, MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+                result = RechargeAccountBalanceobj.OneTimeRechargeByCardOnline(CVV, MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), skipPendingPaymentCheck, out responseCode);
 
                 if (responseCode == 0)
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -144,6 +144,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                 else if (responseCode == 30)
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                else if (responseCode == 31)
+                    result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }

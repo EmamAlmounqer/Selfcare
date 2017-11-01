@@ -156,18 +156,16 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         FreePlan = 2,
 
     }
+
     [Serializable]
     [DataContract]
-    public enum PaymentStatus
+    public class ServiceStatusObj
     {
-        [EnumMember]
-        Initiated = 1,
-        [EnumMember]
-        PaymentConfirmedButServiceNotDelivered = 2,
-        [EnumMember]
-        PaymentConfirmedAndServiceDelivered = 3,
+        [DataMember]
+        public ServiceStatus status { set; get; }
+        [DataMember]
+        public int transactionID { set; get; }
     }
-
 
     [Serializable]
     [DataContract]
