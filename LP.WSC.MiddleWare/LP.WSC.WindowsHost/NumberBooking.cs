@@ -67,11 +67,9 @@ namespace LP.WSC.WindowsHost
                         }
                         else
                         {
-                            LPLogger.Error("there is more than one commit reservation for this  number==>" + number);
+                            LPLogger.Error("there is more than one commit reservation for this  number==>" + number.BookedNumber);
                         }
-
                     }
-
                     return true;
                 }
             }

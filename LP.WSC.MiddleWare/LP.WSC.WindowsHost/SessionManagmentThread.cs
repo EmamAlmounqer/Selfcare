@@ -62,10 +62,8 @@ namespace LP.WSC.WindowsHost
                 // DebugMode();
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var session = db.WSCAPISession.Where(z => z.APIKey == "IsConnected" || z.APIKey == "ReleaseBlockedTime").ToList();
+                    var session = db.WSCAPISession.Where(z => (z.APIKey == "IsConnected" || z.APIKey == "ReleaseBlockedTime")).ToList();
                     var channelsObj = db.SCChannels;
-
-
                     foreach (var se in session)
                     {
                         if (db.WSCAPISession != null)
@@ -128,8 +126,8 @@ namespace LP.WSC.WindowsHost
                             }
                         }
                     }
+                    return true;
                 }
-                return true;
             }
             catch (Exception ex)
             {
