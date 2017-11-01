@@ -313,6 +313,40 @@ namespace LP.WSC.Core.PlanServices
             }
         }
 
+
+
+        public void NotifyOnlinePaymentSREProcessStart(string msisdn, int serviceTypes)
+        {
+            try
+            {
+                using (PlanServicesClient client = new PlanServicesClient())
+                {
+                    client.NotifyOnlinePaymentSREProcessStartAsync(msisdn, (eServiceTypes)serviceTypes);
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("Renewal-NotifyOnlinePaymentSREProcessStart", string.Empty, ex);
+            }
+        }
+
+
+        public ResultCode CheckAbilityToPurchaseService(string msisdn, int serviceTypes,string data)
+        {
+            ResultCode resultcode = new ResultCode();
+            try
+            {
+                using (PlanServicesClient client = new PlanServicesClient())
+                {
+                    resultcode = client.CheckAbilityToPurchaseService(msisdn, (eServiceTypes)serviceTypes,data);
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("Renewal-CheckAbilityToPurchaseService", string.Empty, ex);
+            }
+            return resultcode;
+        }
     }
    public enum PlanServicesResponse
     {

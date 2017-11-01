@@ -324,6 +324,18 @@
   <wsdl:message name="IPlanServices_UpdateCustomerEmail_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateCustomerEmailResponse" />
   </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyOnlinePaymentSREProcessStart_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentSREProcessStart" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyOnlinePaymentSREProcessStart_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentSREProcessStartResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CheckAbilityToPurchaseService_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseService" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CheckAbilityToPurchaseService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseServiceResponse" />
+  </wsdl:message>
   <wsdl:message name="IPlanServices_SubscribeByTxdId_InputMessage">
     <wsdl:part name="parameters" element="tns:SubscribeByTxdId" />
   </wsdl:message>
@@ -576,6 +588,14 @@
     <wsdl:operation name="UpdateCustomerEmail">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail" message="tns:IPlanServices_UpdateCustomerEmail_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse" message="tns:IPlanServices_UpdateCustomerEmail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart" message="tns:IPlanServices_NotifyOnlinePaymentSREProcessStart_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStartResponse" message="tns:IPlanServices_NotifyOnlinePaymentSREProcessStart_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService" message="tns:IPlanServices_CheckAbilityToPurchaseService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseServiceResponse" message="tns:IPlanServices_CheckAbilityToPurchaseService_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="SubscribeByTxdId">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SubscribeByTxdId" message="tns:IPlanServices_SubscribeByTxdId_InputMessage" />
@@ -1065,6 +1085,24 @@
     </wsdl:operation>
     <wsdl:operation name="UpdateCustomerEmail">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/UpdateCustomerEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

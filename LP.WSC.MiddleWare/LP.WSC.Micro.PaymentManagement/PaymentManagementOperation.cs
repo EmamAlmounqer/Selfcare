@@ -99,6 +99,8 @@ namespace LP.WSC.Micro.PaymentManagement
                         result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
                     else if (resultCode == -13)
                         result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+                    else if (resultCode == -14)
+                        result.Response = (new ValidationMsg())[ResponseCode.CustomerNotAllowedToSubscribeServiec].Result;
                     else
                         result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 }

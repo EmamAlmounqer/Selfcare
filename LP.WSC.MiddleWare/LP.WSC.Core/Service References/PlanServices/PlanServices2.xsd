@@ -838,16 +838,47 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="NotifyOnlinePaymentSREProcessStart">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="serviceType" type="q97:eServiceTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyOnlinePaymentSREProcessStartResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q98="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="NotifyOnlinePaymentSREProcessStartResult" nillable="true" type="q98:ResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToPurchaseService">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q99="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="serviceType" type="q99:eServiceTypes" />
+        <xs:element minOccurs="0" name="data" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToPurchaseServiceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q100="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="CheckAbilityToPurchaseServiceResult" nillable="true" type="q100:ResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="SubscribeByTxdId">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q97="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIdList" nillable="true" type="q97:ArrayOfint" />
-        <xs:element xmlns:q98="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="promotion" nillable="true" type="q98:Promotion" />
+        <xs:element xmlns:q101="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIdList" nillable="true" type="q101:ArrayOfint" />
+        <xs:element xmlns:q102="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="promotion" nillable="true" type="q102:Promotion" />
         <xs:element minOccurs="0" name="cardId" type="xs:int" />
         <xs:element minOccurs="0" name="cardHolder" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
-        <xs:element xmlns:q99="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="language" type="q99:eLanguage" />
+        <xs:element xmlns:q103="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="language" type="q103:eLanguage" />
         <xs:element minOccurs="0" name="transactionId" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
@@ -855,7 +886,7 @@
   <xs:element name="SubscribeByTxdIdResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q100="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="SubscribeByTxdIdResult" nillable="true" type="q100:ResultCode" />
+        <xs:element xmlns:q104="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="SubscribeByTxdIdResult" nillable="true" type="q104:ResultCode" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -867,7 +898,7 @@
         <xs:element minOccurs="0" name="cardId" type="xs:int" />
         <xs:element minOccurs="0" name="eventID" type="xs:int" />
         <xs:element minOccurs="0" name="paymentCom" nillable="true" type="xs:string" />
-        <xs:element xmlns:q101="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="eServiceType" type="q101:eServiceTypes" />
+        <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="eServiceType" type="q105:eServiceTypes" />
         <xs:element minOccurs="0" name="transactionId" type="xs:int" />
       </xs:sequence>
     </xs:complexType>
@@ -875,7 +906,7 @@
   <xs:element name="PayForEventByTxdIdResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q102="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="PayForEventByTxdIdResult" nillable="true" type="q102:ResultCode" />
+        <xs:element xmlns:q106="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="PayForEventByTxdIdResult" nillable="true" type="q106:ResultCode" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -889,8 +920,8 @@
   <xs:element name="GetNextRenewablePlansPriceResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q103="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetNextRenewablePlansPriceResult" nillable="true" type="q103:ResultCode" />
-        <xs:element xmlns:q104="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="packagePrice" nillable="true" type="q104:PackagePrice" />
+        <xs:element xmlns:q107="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetNextRenewablePlansPriceResult" nillable="true" type="q107:ResultCode" />
+        <xs:element xmlns:q108="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="packagePrice" nillable="true" type="q108:PackagePrice" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -904,7 +935,7 @@
   <xs:element name="NotifyRenewalBeforeActualDateResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="NotifyRenewalBeforeActualDateResult" nillable="true" type="q105:ResultCode" />
+        <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="NotifyRenewalBeforeActualDateResult" nillable="true" type="q109:ResultCode" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -918,8 +949,8 @@
   <xs:element name="GetSubscriptionRecommendedPlansResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q106="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetSubscriptionRecommendedPlansResult" nillable="true" type="q106:ResultCode" />
-        <xs:element xmlns:q107="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="objSubscriptionRecommendedPlans" nillable="true" type="q107:SubscriptionRecommendedPlans" />
+        <xs:element xmlns:q110="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetSubscriptionRecommendedPlansResult" nillable="true" type="q110:ResultCode" />
+        <xs:element xmlns:q111="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="objSubscriptionRecommendedPlans" nillable="true" type="q111:SubscriptionRecommendedPlans" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -927,7 +958,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q108="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="eScheduledActions" type="q108:eScheduledActions" />
+        <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="eScheduledActions" type="q112:eScheduledActions" />
         <xs:element minOccurs="0" name="autoCancelDate" type="xs:dateTime" />
       </xs:sequence>
     </xs:complexType>
@@ -935,7 +966,7 @@
   <xs:element name="ApplyCustomerPlansScheduleStatusWithAutoCancelResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q109="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="ApplyCustomerPlansScheduleStatusWithAutoCancelResult" nillable="true" type="q109:ResultCode" />
+        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="ApplyCustomerPlansScheduleStatusWithAutoCancelResult" nillable="true" type="q113:ResultCode" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -949,8 +980,8 @@
   <xs:element name="GetNextRenewalDetailsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q110="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetNextRenewalDetailsResult" nillable="true" type="q110:ResultCode" />
-        <xs:element xmlns:q111="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="objNextRenewalDetails" nillable="true" type="q111:NextRenewalDetails" />
+        <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetNextRenewalDetailsResult" nillable="true" type="q114:ResultCode" />
+        <xs:element xmlns:q115="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="objNextRenewalDetails" nillable="true" type="q115:NextRenewalDetails" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -958,15 +989,15 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element xmlns:q112="http://schemas.datacontract.org/2004/07/System.Collections.Generic" minOccurs="0" name="plans" nillable="true" type="q112:ArrayOfKeyValuePairOfstringint" />
+        <xs:element xmlns:q116="http://schemas.datacontract.org/2004/07/System.Collections.Generic" minOccurs="0" name="plans" nillable="true" type="q116:ArrayOfKeyValuePairOfstringint" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="CalculatePlanRecommendationResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q113="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="CalculatePlanRecommendationResult" nillable="true" type="q113:ResultCode" />
-        <xs:element xmlns:q114="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="recommendedServices" nillable="true" type="q114:SubscriptionRecommendedPlans" />
+        <xs:element xmlns:q117="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="CalculatePlanRecommendationResult" nillable="true" type="q117:ResultCode" />
+        <xs:element xmlns:q118="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="recommendedServices" nillable="true" type="q118:SubscriptionRecommendedPlans" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
