@@ -1015,7 +1015,7 @@ namespace LP.WSC.Core.Utilites
 
             using (WSCEntities db = new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                var userreg = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (Operation != "UnRegister")
                 {
                     var userdevices = db.UserDevices.Where(x => x.ID == DeviceId).ToList();
@@ -1026,7 +1026,7 @@ namespace LP.WSC.Core.Utilites
                         DeviceId = userdevices.Select(x => x.ID).ToList(),
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
-                        MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
+                        MSISDN =userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
                         EmailIsEnable = true,
                         InAppIsEnable = true,
                         PushIsEnable = true,
@@ -1034,6 +1034,10 @@ namespace LP.WSC.Core.Utilites
                         OperationType = Operation,
                         ExternalMSISDN=externalNumber
                     };
+                    if (UpdateCustomerPreferencesRequestobj.MSISDN == null)
+                    {
+                        UpdateCustomerPreferencesRequestobj.MSISDN = new List<string>();
+                    }
                     return NotificationWrapperobj.UpdateCustomerPreferences(UpdateCustomerPreferencesRequestobj);
                 }
                 else
@@ -2054,6 +2058,15 @@ namespace LP.WSC.Core.Utilites
         ResumePausedPlan = 5,
     }
 
+    [Serializable]
+    [DataContract]
+    public enum eAction
+    {
+        [EnumMember]
+        Cancel = 1,
+        [EnumMember]
+        Schedule = 2,     
+    }
     [Serializable]
     [DataContract]
     public enum eBusinessSettings

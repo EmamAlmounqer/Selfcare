@@ -81,5 +81,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs);
         [OperationContract]
         booleanResult UpdateOnlinePaymentStatus(int transactionID,PaymentStatus paymentStatus);
+        [OperationContract]
+        CustomerPromoCodesResponse GetCustomerPromoCodes(string email);
+        [OperationContract]
+        CustomerScheduledActionResponse GetCustomerScheduledActions(string email);
+        [OperationContract]
+        booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction);
     }
 }

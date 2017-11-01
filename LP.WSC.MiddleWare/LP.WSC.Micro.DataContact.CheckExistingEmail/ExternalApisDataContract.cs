@@ -651,4 +651,52 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int Age { get; set; }
 
     }
+    [Serializable]
+    [DataContract]
+    public class CustomerPromoCodes
+    {
+        [DataMember]
+        public string MSISDN { get; set; }
+        [DataMember]
+        public string PromoCodes { get; set; }
+        [DataMember]
+        public int PromotionID { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class CustomerPromoCodesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<CustomerPromoCodes> CustomerPromoCodes { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class CustomerScheduledActionResponse: ReturnResponse
+    {
+        [DataMember]
+        public CurrentScheduledAction currentScheduledAction { get; set; }
+        [DataMember]
+        public List<ScheduledActionHistory> ScheduledActionHistory { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CurrentScheduledAction
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string EffectiveDate { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class ScheduledActionHistory
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string RequestDate { get; set; }
+        [DataMember]
+        public string CancelDate { get; set; }
+    }
 }
