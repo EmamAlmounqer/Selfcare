@@ -1797,6 +1797,469 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
+
+        public CustomerPromoCodesResponse GetCustomerPromoCodes(string email, out ResponseCode responseCode)
+        {
+            CustomerPromoCodesResponse customerPromoCodesResponse = new CustomerPromoCodesResponse();
+            customerPromoCodesResponse.CustomerPromoCodes = new List<CustomerPromoCodes>();
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (!db.Registration.Any(p => p.Email == email && p.IsActive))
+                {
+                    responseCode = ResponseCode.EmailNotregistered;
+                    return customerPromoCodesResponse;
+                }
+                List<Booked_Numbers> numbers = db.Booked_Numbers.OrderByDescending(p => p.ID).Where(p => p.Email == email && p.PromoCode != null && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.Termination)).ToList();
+                numbers = numbers.GroupBy(x => x.PromotionID).Select(x => x.FirstOrDefault()).ToList();
+                if (numbers != null)
+                {
+                    foreach (Booked_Numbers number in numbers)
+                    {
+                        customerPromoCodesResponse.CustomerPromoCodes.Add(new CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID??0});
+                    }
+                }
+            }
+            responseCode = ResponseCode.Success;
+            return customerPromoCodesResponse;
+        }
+
+        public CustomerScheduledActionResponse GetCustomerScheduledActions(string email, out ResponseCode responseCode)
+        {
+            CustomerScheduledActionResponse CustomerScheduledActionObj = new CustomerScheduledActionResponse();
+            CustomerScheduledActionObj.currentScheduledAction = new CurrentScheduledAction();
+            CustomerScheduledActionObj.ScheduledActionHistory = new List<ScheduledActionHistory>();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email && p.IsActive);
+                if (user != null)
+                {
+                    if (user.ScheduledActionDate != null)
+                    {
+                        if (user.IsTerminationScheduled == true)
+                        {
+                            CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Termination.ToString();
+                            CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                        }
+                        else if (user.IsPlanPaused == true)
+                        {
+                            string nextRenewalDate = string.Empty;
+                            string bookednumber = user.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1).BookedNumber;
+                            if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber,out nextRenewalDate) == false)
+                            {
+                                CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Hibernation.ToString();
+                                CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                            }
+                        }
+                    }
+                }
+                ScheduledActionHistory scheduledActionHistory = null;
+                foreach (ScheduleHistory action in db.ScheduleHistory.OrderBy(p => p.DateTime).Where(p => p.RegId == user.ID).ToList())
+                {
+                    if (action.Action.Contains("Request"))
+                    {
+                        scheduledActionHistory = new ScheduledActionHistory();
+                        scheduledActionHistory.Name = (action.Action == eScheduledActionHistory.RequestHibernation.ToString() || action.Action == eScheduledActionHistory.CancelHibernation.ToString()) ? eScheduledAction.Hibernation.ToString() : eScheduledAction.Termination.ToString();
+                        scheduledActionHistory.RequestDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(action.DateTime.Value.ToString()));
+                    }
+                    else
+                    {
+                        if (scheduledActionHistory != null && action.Action.Contains(scheduledActionHistory.Name))
+                        {
+                            scheduledActionHistory.CancelDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(action.DateTime.Value.ToString()));
+                            CustomerScheduledActionObj.ScheduledActionHistory.Add(scheduledActionHistory);
+                        }
+                        else
+                        {
+                            CustomerScheduledActionObj.ScheduledActionHistory.Add(scheduledActionHistory);
+                        }
+                    }
+                }
+            }
+            responseCode = ResponseCode.Success;
+            return CustomerScheduledActionObj;
+        }
+
+        private bool GetNextPlanRenewal(string MSISDN,out string nextRenewalDate)
+        {
+            nextRenewalDate = string.Empty;
+            PlanServices.ResultCode resultcode = null;
+            DateTime NextRenewalDate;
+            bool IsLastRenewalFailed;
+            bool IsHibernate = false;
+            using (PlanServices.PlanServicesClient planservice = new PlanServices.PlanServicesClient())
+            {
+                try
+                {
+                    resultcode = planservice.GetNextRenewalDateV2(MSISDN, out IsLastRenewalFailed, out NextRenewalDate, out IsHibernate);
+                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    {
+                        nextRenewalDate = NextRenewalDate.ToString();
+                        return IsHibernate;
+                   
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextRenewalDate", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                        return IsHibernate;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextPlanRenewal", " ex: " + ex);
+                    return IsHibernate;
+                }
+            }
+        }
+
+        private PlanServices.NextRenewalDetails GetNextPlanRenewalDetail(string MSISDN)
+        {
+            PlanServices.NextRenewalDetails nextrenewaldetails = null;
+            PlanServices.ResultCode resultcode = null;
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+
+                try
+                {
+                    resultcode = client.GetNextRenewalDetails(MSISDN, out nextrenewaldetails);
+                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    {
+                        return nextrenewaldetails;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Termination-GetNextRenewalDate", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                        return nextrenewaldetails;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Termination-GetNextPlanRenewal", " ex: " + ex);
+                    return nextrenewaldetails;
+                }
+            }
+        }
+
+
+        public bool ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, out ResponseCode responseCode)
+        {
+            PlanServices.NextRenewalDetails nextrenewaldetails = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                Booked_Numbers number = registration.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                if (registration != null && number != null)
+                {
+                    #region CancelHibernation
+                    if (action == eAction.Cancel && scheduledAction == eScheduledAction.Hibernation)
+                    {
+                        bool IsPlanPaused = registration.IsPlanPaused??false;
+                        if (registration.ScheduledActionDate != null && IsPlanPaused)
+                        {
+                            if (registration.ScheduledActionDate < DateTime.Now)
+                            {
+                                responseCode = ResponseCode.Success;
+                                return true;
+                            }
+                            if (CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction))
+                            {
+                                ScheduleHistory schedulehistory = new ScheduleHistory()
+                                {
+                                    Action = eScheduledActionHistory.CancelHibernation.ToString(),
+                                    DateTime = DateTime.Now,
+                                    RegId = registration.ID
+                                };
+                                db.ScheduleHistory.Add(schedulehistory);
+                                registration.IsPlanPaused = false;
+                                registration.ScheduledActionDate = null;
+                                db.SaveChanges();
+                                responseCode = ResponseCode.Success;
+                                return true;
+                            }
+                            else
+                            {
+                                responseCode = ResponseCode.FAILED;
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.Success;
+                            return true;
+                        }
+                    }
+                    #endregion
+
+                    #region CancelTermination
+
+                    else if (action == eAction.Cancel && scheduledAction == eScheduledAction.Termination)
+                    {
+                        bool IsTerminationScheduled = registration.IsTerminationScheduled ?? false;
+                        if (registration.ScheduledActionDate != null && IsTerminationScheduled)
+                        {
+                            if (CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction))
+                            {
+                                ScheduleHistory schedulehistory = new ScheduleHistory()
+                                {
+                                    Action = eScheduledActionHistory.CancelTermination.ToString(),
+                                    DateTime = DateTime.Now,
+                                    RegId = registration.ID
+                                };
+                                db.ScheduleHistory.Add(schedulehistory);
+                                registration.IsTerminationScheduled = false;
+                                registration.ScheduledActionDate = null;
+                                registration.TerminationReason = null;
+                                db.SaveChanges();
+                                responseCode = ResponseCode.Success;
+                                return true;
+                            }
+                            else
+                            {
+                                responseCode = ResponseCode.FAILED;
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.Success;
+                            return true;
+                        }
+                    }
+                    #endregion
+
+                    #region scheduledHibernation
+                    else if (action == eAction.Schedule && scheduledAction == eScheduledAction.Hibernation)
+                    {
+                        if (registration.IsTerminationScheduled != true)
+                        {
+                            var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
+                            string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
+                            string nextrenewaldatetime = string.Empty;
+                            GetNextPlanRenewal(msisdn, out nextrenewaldatetime);
+                            if (!string.IsNullOrEmpty(nextrenewaldatetime))
+                            {
+                                bool result = false;
+                                result = ApplyCustomerPlansScheduleStatus(msisdn, PlanServices.eScheduledActions.Hibernate);
+                                if (result)
+                                {
+                                    ScheduleHistory schedulehistory = new ScheduleHistory()
+                                    {
+                                        Action = eScheduledActionHistory.RequestHibernation.ToString(),
+                                        DateTime = DateTime.Now,
+                                        RegId = registration.ID
+                                    };
+                                    db.ScheduleHistory.Add(schedulehistory);
+                                    registration.IsPlanPaused = true;
+                                    registration.IsTerminationScheduled = false;
+                                    registration.TerminationReason = null;
+                                    registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldatetime);
+                                    db.SaveChanges();
+                                    responseCode = ResponseCode.Success;
+                                    return true;
+                                }
+                                else
+                                {
+                                    responseCode = ResponseCode.FAILED;
+                                    return false;
+                                }
+                            }
+                            else
+                            {
+                                responseCode = ResponseCode.FAILED;
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.Success;
+                            return true;
+                        }
+                    }
+                    #endregion
+
+                    #region scheduledTermination
+                    else if (action == eAction.Schedule && scheduledAction == eScheduledAction.Termination)
+                    {
+                        if (registration.IsTerminationScheduled != true)
+                        {
+                            nextrenewaldetails = GetNextPlanRenewalDetail(number.BookedNumber);
+                            if (!string.IsNullOrEmpty(nextrenewaldetails.NextRenewalDate.ToString()))
+                            {
+                                if (ApplyCustomerPlansScheduleStatus(number.BookedNumber, PlanServices.eScheduledActions.Suspend))
+                                {
+                                    if (nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.Failed || nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.FailedAndOfflinePaymentNotSupported || nextrenewaldetails.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
+                                    {
+                                        HttpClientContext.Add("ResponseCode", "9");
+                                        ScheduleHistory schedulehistory = new ScheduleHistory()
+                                        {
+                                            Action = eScheduledActionHistory.RequestTermination.ToString(),
+                                            DateTime = DateTime.Now,
+                                            RegId = registration.ID
+                                        };
+                                        db.ScheduleHistory.Add(schedulehistory);
+                                        registration.IsTerminationScheduled = true;
+                                        registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
+                                        if (registration.IsPlanPaused == true)
+                                        {
+                                            CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                                            registration.IsPlanPaused = false;
+                                        }
+                                        db.SaveChanges();
+                                        int Code = 0;
+                                        TerminationAccount(registration.Email, out Code);
+                                        if (Code != 0)
+                                        {
+                                            responseCode = ResponseCode.FAILED;
+                                            return false;
+                                        }
+                                        else
+                                        {
+                                            responseCode = ResponseCode.Success;
+                                            return true;
+                                        }
+                                    }
+                                    else if (AddToQueue(registration.Email, DateTimeOffset.Parse(nextrenewaldetails.NextRenewalDate.ToString()).UtcDateTime))
+                                    {
+
+                                        HttpClientContext.Add("SCHEDULEDTERMINATIONDATE", Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString()).ToString("dd/MM/yyyy HH:mm:ss"));
+                                        ScheduleHistory schedulehistory = new ScheduleHistory()
+                                        {
+                                            Action = eScheduledActionHistory.RequestTermination.ToString(),
+                                            DateTime = DateTime.Now,
+                                            RegId = registration.ID
+                                        };
+                                        db.ScheduleHistory.Add(schedulehistory);
+                                        registration.IsTerminationScheduled = true;
+                                        registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
+                                        if (registration.IsPlanPaused == true)
+                                        {
+                                            CancleCustomerPlansScheduleStatus(number.BookedNumber, eScheduledAction.Hibernation);
+                                            registration.IsPlanPaused = false;
+                                        }
+                                        db.SaveChanges();
+                                        responseCode = ResponseCode.Success;
+                                        return true;
+                                    }
+                                    else
+                                    {
+                                        responseCode = ResponseCode.FAILED;
+                                        return false;
+                                    }
+                                }
+                                else
+                                {
+                                    responseCode = ResponseCode.FAILED;
+                                    return false;
+                                }
+                            }
+                            else
+                            {
+                                responseCode = ResponseCode.FAILED;
+                                return false;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.Success;
+                            return true;
+                        }
+                    }
+                    #endregion
+
+                    else
+                    {
+                        responseCode = ResponseCode.FAILED;
+                        return false;
+                    }
+                }
+                else
+                {
+                    responseCode = ResponseCode.FAILED;
+                    return false;
+                }
+            }
+        }
+
+        private bool CancleCustomerPlansScheduleStatus(string MSISDN, eScheduledAction eAction)
+        {
+            PlanServices.ResultCode resultcode = null;
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                try
+                {
+
+                    if (eAction == eScheduledAction.Termination)
+                    {
+                        resultcode = client.CancleCustomerPlansScheduleStatus(MSISDN, PlanServices.eScheduledActions.Suspend);
+                    }
+                    else
+                    {
+                        resultcode = client.CancleCustomerPlansScheduleStatus(MSISDN, PlanServices.eScheduledActions.Hibernate);
+                    }
+                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                        return false;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", " ex: " + ex);
+                    return false;
+                }
+            }
+        }
+
+        private bool ApplyCustomerPlansScheduleStatus(string MSISDN,PlanServices.eScheduledActions scheduledActions)
+        {
+            PlanServices.ResultCode resultcode = null;
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                try
+                {
+                    resultcode = client.ApplyCustomerPlansScheduleStatus(MSISDN,scheduledActions);
+                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Termination-SuspendCustomerSubscriptions", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                        return false;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Termination-SuspendCustomerSubscriptions", " ex: " + ex);
+                    return false;
+                }
+            }
+        }
+
+        private bool AddToQueue(string email, DateTime scheduleDate)
+        {
+            try
+            {
+                using (AddToQueue.CSesbAddToQueueClient client = new AddToQueue.CSesbAddToQueueClient())
+                {
+                    if (client.AddScheduleAccountTermination(email, scheduleDate))
+                        return true;
+                    else
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Termination-AddToQueue", " email: " + email);
+                    return false;
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", " ex: " + ex);
+                return false;
+            }
+        }
+
+
         /// <summary>
         ///  Update Online Payment Status
         /// </summary>

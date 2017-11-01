@@ -655,5 +655,37 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+        public CustomerPromoCodesResponse GetCustomerPromoCodes(string email)
+        {
+            CustomerPromoCodesResponse customerPromoCodesObj = new CustomerPromoCodesResponse();
+            ResponseCode responseCode = new ResponseCode();
+            customerPromoCodesObj = ExternalApisObj.GetCustomerPromoCodes(email, out responseCode);
+            customerPromoCodesObj.Response = (new ValidationMsg())[responseCode].Result;
+            return customerPromoCodesObj;
+        }
+
+        public CustomerScheduledActionResponse GetCustomerScheduledActions(string email)
+        {
+            CustomerScheduledActionResponse customerScheduledActionObj = new CustomerScheduledActionResponse();
+            ResponseCode responseCode = new ResponseCode();
+            customerScheduledActionObj = ExternalApisObj.GetCustomerScheduledActions(email, out responseCode);
+            customerScheduledActionObj.Response = (new ValidationMsg())[responseCode].Result;
+            return customerScheduledActionObj;
+        }
+
+        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction)
+        {
+            booleanResult booleanResultObj = new booleanResult();
+            ResponseCode responseCode = new ResponseCode();
+            if (ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, out responseCode))
+            {
+                booleanResultObj.Response = (new ValidationMsg())[responseCode].Result;
+            }
+            else
+            {
+                booleanResultObj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultObj;
+        }
     }
 }
