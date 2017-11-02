@@ -19,7 +19,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetRoamingPlans_V1.CurrentPlansResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetRoamingPlans_V1.RomaingRatingResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -28,7 +30,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private LP.WSC.Documentation.GetRoamingPlans_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -38,7 +42,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -50,9 +56,13 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -64,7 +74,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -82,7 +94,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -92,7 +106,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -105,7 +121,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -118,7 +136,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -131,7 +151,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -143,9 +165,13 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -157,13 +183,17 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="CurrentPlansResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class CurrentPlansResponse : LP.WSC.Documentation.GetRoamingPlans_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.GetRoamingPlans_V1.SubscriptionPlan[] SubscriptionPlansField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.SubscriptionPlan[] SubscriptionPlans {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SubscriptionPlansField;
             }
@@ -181,7 +211,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="RomaingRatingResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetRoamingPlans" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class RomaingRatingResponse : LP.WSC.Documentation.GetRoamingPlans_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.GetRoamingPlans_V1.Region[] RegionField;
@@ -190,7 +222,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private LP.WSC.Documentation.GetRoamingPlans_V1.PurchasablePlan[] RomaingPlansField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.Region[] Region {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RegionField;
             }
@@ -203,7 +237,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.PurchasablePlan[] RomaingPlans {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RomaingPlansField;
             }
@@ -221,7 +257,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="Region", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetRoamingPlans" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Region : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -239,7 +277,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private string RegionNameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -249,7 +289,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string[] Countries {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CountriesField;
             }
@@ -262,7 +304,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.PlanPrices[] PlanPrices {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PlanPricesField;
             }
@@ -275,7 +319,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int RegionID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RegionIDField;
             }
@@ -288,7 +334,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string RegionName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RegionNameField;
             }
@@ -300,9 +348,13 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -315,7 +367,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="PurchasablePlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetRoamingPlans_V1.SubscribedPlan))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PurchasablePlan : LP.WSC.Documentation.GetRoamingPlans_V1.Plan {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IDField;
@@ -330,7 +384,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private string ValidityField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IDField;
             }
@@ -343,7 +399,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public float Price {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PriceField;
             }
@@ -356,7 +414,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int SubscriptionID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SubscriptionIDField;
             }
@@ -369,7 +429,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Validity {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ValidityField;
             }
@@ -386,7 +448,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SubscriptionPlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SubscriptionPlan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -401,7 +465,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private string ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -411,7 +477,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.SubscribedPlan[] CurrentPlans {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CurrentPlansField;
             }
@@ -424,7 +492,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.PurchasablePlan NextRenew {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NextRenewField;
             }
@@ -437,7 +507,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ServiceType {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ServiceTypeField;
             }
@@ -449,9 +521,13 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -463,7 +539,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SubscribedPlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SubscribedPlan : LP.WSC.Documentation.GetRoamingPlans_V1.PurchasablePlan {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ExpiryDateField;
@@ -478,7 +556,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private string RemainingUnitField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ExpiryDate {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ExpiryDateField;
             }
@@ -491,7 +571,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.Region1 Region {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RegionField;
             }
@@ -504,7 +586,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Remaining {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RemainingField;
             }
@@ -517,7 +601,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string RemainingUnit {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RemainingUnitField;
             }
@@ -536,7 +622,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetRoamingPlans_V1.PurchasablePlan))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetRoamingPlans_V1.SubscribedPlan))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Plan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -554,7 +642,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private double ValueField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -564,7 +654,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Name {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NameField;
             }
@@ -577,7 +669,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Type {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.TypeField;
             }
@@ -590,7 +684,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Unit {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.UnitField;
             }
@@ -603,7 +699,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Value {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ValueField;
             }
@@ -615,9 +713,13 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -629,7 +731,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Region", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Region1 : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -641,7 +745,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private string RegionNameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -651,7 +757,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int RegionID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RegionIDField;
             }
@@ -664,7 +772,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string RegionName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.RegionNameField;
             }
@@ -676,9 +786,13 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -691,7 +805,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="PlanPrices", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetRoamingPlans" +
         "")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PlanPrices : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -703,7 +819,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         private decimal PriceField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -713,7 +831,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int PlanID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PlanIDField;
             }
@@ -726,7 +846,9 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public decimal Price {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PriceField;
             }
@@ -738,9 +860,13 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -750,61 +876,93 @@ namespace LP.WSC.Documentation.GetRoamingPlans_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="GetRoamingPlans_V1.ISCGetRoamingPlans")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetRoamingPlans {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetRoamingPlans/GetRoamingDataPlans", ReplyAction="http://tempuri.org/ISCGetRoamingPlans/GetRoamingDataPlansResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetRoamingPlans_V1.RomaingRatingResponse GetRoamingDataPlans();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetRoamingPlans/GetRoamingDataPlans", ReplyAction="http://tempuri.org/ISCGetRoamingPlans/GetRoamingDataPlansResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetRoamingPlans_V1.RomaingRatingResponse> GetRoamingDataPlansAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetRoamingPlans/GetCurrentRoamingDataPlans", ReplyAction="http://tempuri.org/ISCGetRoamingPlans/GetCurrentRoamingDataPlansResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetRoamingPlans_V1.CurrentPlansResponse GetCurrentRoamingDataPlans(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetRoamingPlans/GetCurrentRoamingDataPlans", ReplyAction="http://tempuri.org/ISCGetRoamingPlans/GetCurrentRoamingDataPlansResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetRoamingPlans_V1.CurrentPlansResponse> GetCurrentRoamingDataPlansAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetRoamingPlansChannel : LP.WSC.Documentation.GetRoamingPlans_V1.ISCGetRoamingPlans, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCGetRoamingPlansClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.GetRoamingPlans_V1.ISCGetRoamingPlans>, LP.WSC.Documentation.GetRoamingPlans_V1.ISCGetRoamingPlans {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetRoamingPlansClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetRoamingPlansClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetRoamingPlansClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetRoamingPlansClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetRoamingPlansClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.RomaingRatingResponse GetRoamingDataPlans() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetRoamingDataPlans();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetRoamingPlans_V1.RomaingRatingResponse> GetRoamingDataPlansAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetRoamingDataPlansAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetRoamingPlans_V1.CurrentPlansResponse GetCurrentRoamingDataPlans(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCurrentRoamingDataPlans(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetRoamingPlans_V1.CurrentPlansResponse> GetCurrentRoamingDataPlansAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCurrentRoamingDataPlansAsync(MSISDN);
         }
     }

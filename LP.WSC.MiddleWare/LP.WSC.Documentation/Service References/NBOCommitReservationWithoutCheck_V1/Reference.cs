@@ -18,7 +18,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.CommitResult))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -27,7 +29,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
         private LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -37,7 +41,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -49,9 +55,13 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -63,7 +73,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -81,7 +93,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -91,7 +105,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -104,7 +120,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -117,7 +135,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -130,7 +150,9 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -142,9 +164,13 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -157,56 +183,82 @@ namespace LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="CommitResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.CommitReser" +
         "vationWithoutCheck")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class CommitResult : LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="NBOCommitReservationWithoutCheck_V1.ISCCommitReservationWithoutCheck")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCCommitReservationWithoutCheck {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCCommitReservationWithoutCheck/commitReservationWithoutCheck" +
             "", ReplyAction="http://tempuri.org/ISCCommitReservationWithoutCheck/commitReservationWithoutCheck" +
             "Response")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.CommitResult commitReservationWithoutCheck(string bookingCode);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCCommitReservationWithoutCheck/commitReservationWithoutCheck" +
             "", ReplyAction="http://tempuri.org/ISCCommitReservationWithoutCheck/commitReservationWithoutCheck" +
             "Response")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.CommitResult> commitReservationWithoutCheckAsync(string bookingCode);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCCommitReservationWithoutCheckChannel : LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.ISCCommitReservationWithoutCheck, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCCommitReservationWithoutCheckClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.ISCCommitReservationWithoutCheck>, LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.ISCCommitReservationWithoutCheck {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCommitReservationWithoutCheckClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCommitReservationWithoutCheckClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCommitReservationWithoutCheckClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCommitReservationWithoutCheckClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCommitReservationWithoutCheckClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.CommitResult commitReservationWithoutCheck(string bookingCode) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.commitReservationWithoutCheck(bookingCode);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.NBOCommitReservationWithoutCheck_V1.CommitResult> commitReservationWithoutCheckAsync(string bookingCode) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.commitReservationWithoutCheckAsync(bookingCode);
         }
     }

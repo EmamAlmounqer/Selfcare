@@ -21,7 +21,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Boosters_V1.GetBoostersResponse))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -30,7 +32,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         private LP.WSC.Documentation.Boosters_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -40,7 +44,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -52,9 +58,13 @@ namespace LP.WSC.Documentation.Boosters_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -66,7 +76,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -84,7 +96,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -94,7 +108,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -107,7 +123,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -120,7 +138,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -133,7 +153,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -145,9 +167,13 @@ namespace LP.WSC.Documentation.Boosters_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -159,13 +185,17 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetRecommendedBoosterResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetRecommendedBoosterResponse : LP.WSC.Documentation.Boosters_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.Boosters_V1.PurchasablePlan PlanField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.PurchasablePlan Plan {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PlanField;
             }
@@ -182,13 +212,17 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="SubscribeBoosterResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SubscribeBoosterResponse : LP.WSC.Documentation.Boosters_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.Boosters_V1.PaymentMethod[] PaymentMethodField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.PaymentMethod[] PaymentMethod {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PaymentMethodField;
             }
@@ -205,13 +239,17 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ServiceTypesLowBalanceLevelsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ServiceTypesLowBalanceLevelsResponse : LP.WSC.Documentation.Boosters_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevels[] ServiceTypesLowBalanceLevelsField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevels[] ServiceTypesLowBalanceLevels {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ServiceTypesLowBalanceLevelsField;
             }
@@ -228,13 +266,17 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetBoostersResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetBoostersResponse : LP.WSC.Documentation.Boosters_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.Boosters_V1.PurchasablePlan[] PlansField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.PurchasablePlan[] Plans {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PlansField;
             }
@@ -251,7 +293,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PurchasablePlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PurchasablePlan : LP.WSC.Documentation.Boosters_V1.Plan {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IDField;
@@ -266,7 +310,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         private string ValidityField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IDField;
             }
@@ -279,7 +325,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public float Price {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PriceField;
             }
@@ -292,7 +340,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int SubscriptionID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SubscriptionIDField;
             }
@@ -305,7 +355,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Validity {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ValidityField;
             }
@@ -323,7 +375,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="Plan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Boosters_V1.PurchasablePlan))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Plan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -344,7 +398,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         private double ValueField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -354,7 +410,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsChangeBase {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsChangeBaseField;
             }
@@ -367,7 +425,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Name {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NameField;
             }
@@ -380,7 +440,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Type {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.TypeField;
             }
@@ -393,7 +455,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Unit {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.UnitField;
             }
@@ -406,7 +470,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Value {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ValueField;
             }
@@ -418,9 +484,13 @@ namespace LP.WSC.Documentation.Boosters_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -432,7 +502,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PaymentMethod", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class PaymentMethod : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -444,7 +516,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         private string NameField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -454,7 +528,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public double Amount {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AmountField;
             }
@@ -467,7 +543,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Name {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.NameField;
             }
@@ -479,9 +557,13 @@ namespace LP.WSC.Documentation.Boosters_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -493,7 +575,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ServiceTypesLowBalanceLevels", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ServiceTypesLowBalanceLevels : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -505,7 +589,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         private string ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -515,7 +601,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool LowBalanceReached {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.LowBalanceReachedField;
             }
@@ -528,7 +616,9 @@ namespace LP.WSC.Documentation.Boosters_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ServiceType {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ServiceTypeField;
             }
@@ -540,9 +630,13 @@ namespace LP.WSC.Documentation.Boosters_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -552,188 +646,284 @@ namespace LP.WSC.Documentation.Boosters_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Boosters_V1.ISCBooster")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCBooster {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/GetBoosters", ReplyAction="http://tempuri.org/ISCBooster/GetBoostersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.GetBoostersResponse GetBoosters(string MSISDN, string serviceType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/GetBoosters", ReplyAction="http://tempuri.org/ISCBooster/GetBoostersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetBoostersResponse> GetBoostersAsync(string MSISDN, string serviceType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/GetRecommendedBooster", ReplyAction="http://tempuri.org/ISCBooster/GetRecommendedBoosterResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse GetRecommendedBooster(string MSISDN, string serviceTypes);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/GetRecommendedBooster", ReplyAction="http://tempuri.org/ISCBooster/GetRecommendedBoosterResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(string MSISDN, string serviceTypes);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/SubscribeBooster", ReplyAction="http://tempuri.org/ISCBooster/SubscribeBoosterResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse SubscribeBooster(string MSISDN, string planID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/SubscribeBooster", ReplyAction="http://tempuri.org/ISCBooster/SubscribeBoosterResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse> SubscribeBoosterAsync(string MSISDN, string planID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/ServiceTypesLowBalanceLevels", ReplyAction="http://tempuri.org/ISCBooster/ServiceTypesLowBalanceLevelsResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse ServiceTypesLowBalanceLevels(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCBooster/ServiceTypesLowBalanceLevels", ReplyAction="http://tempuri.org/ISCBooster/ServiceTypesLowBalanceLevelsResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse> ServiceTypesLowBalanceLevelsAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCBoosterChannel : LP.WSC.Documentation.Boosters_V1.ISCBooster, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCBoosterClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Boosters_V1.ISCBooster>, LP.WSC.Documentation.Boosters_V1.ISCBooster {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCBoosterClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCBoosterClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCBoosterClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCBoosterClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCBoosterClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.GetBoostersResponse GetBoosters(string MSISDN, string serviceType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetBoosters(MSISDN, serviceType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetBoostersResponse> GetBoostersAsync(string MSISDN, string serviceType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetBoostersAsync(MSISDN, serviceType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse GetRecommendedBooster(string MSISDN, string serviceTypes) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetRecommendedBooster(MSISDN, serviceTypes);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(string MSISDN, string serviceTypes) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetRecommendedBoosterAsync(MSISDN, serviceTypes);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse SubscribeBooster(string MSISDN, string planID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubscribeBooster(MSISDN, planID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse> SubscribeBoosterAsync(string MSISDN, string planID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubscribeBoosterAsync(MSISDN, planID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse ServiceTypesLowBalanceLevels(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ServiceTypesLowBalanceLevels(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse> ServiceTypesLowBalanceLevelsAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ServiceTypesLowBalanceLevelsAsync(MSISDN);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/GetPlans/V1", ConfigurationName="Boosters_V1.IBooster")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IBooster {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetBoosters", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetBoostersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.GetBoostersResponse GetBoosters(string MSISDN, string serviceType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetBoosters", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetBoostersResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetBoostersResponse> GetBoostersAsync(string MSISDN, string serviceType);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetRecommendedBooster" +
             "", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetRecommendedBooster" +
             "Response")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse GetRecommendedBooster(string MSISDN, string serviceTypes);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetRecommendedBooster" +
             "", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/GetRecommendedBooster" +
             "Response")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(string MSISDN, string serviceTypes);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/SubscribeBooster", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/SubscribeBoosterRespo" +
             "nse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse SubscribeBooster(string MSISDN, string planID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/SubscribeBooster", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/SubscribeBoosterRespo" +
             "nse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse> SubscribeBoosterAsync(string MSISDN, string planID);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/ServiceTypesLowBalanc" +
             "eLevels", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/ServiceTypesLowBalanc" +
             "eLevelsResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse ServiceTypesLowBalanceLevels(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/ServiceTypesLowBalanc" +
             "eLevels", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlans/V1/IBooster/ServiceTypesLowBalanc" +
             "eLevelsResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse> ServiceTypesLowBalanceLevelsAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IBoosterChannel : LP.WSC.Documentation.Boosters_V1.IBooster, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class BoosterClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Boosters_V1.IBooster>, LP.WSC.Documentation.Boosters_V1.IBooster {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public BoosterClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public BoosterClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public BoosterClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public BoosterClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public BoosterClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.GetBoostersResponse GetBoosters(string MSISDN, string serviceType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetBoosters(MSISDN, serviceType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetBoostersResponse> GetBoostersAsync(string MSISDN, string serviceType) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetBoostersAsync(MSISDN, serviceType);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse GetRecommendedBooster(string MSISDN, string serviceTypes) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetRecommendedBooster(MSISDN, serviceTypes);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.GetRecommendedBoosterResponse> GetRecommendedBoosterAsync(string MSISDN, string serviceTypes) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetRecommendedBoosterAsync(MSISDN, serviceTypes);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse SubscribeBooster(string MSISDN, string planID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubscribeBooster(MSISDN, planID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.SubscribeBoosterResponse> SubscribeBoosterAsync(string MSISDN, string planID) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SubscribeBoosterAsync(MSISDN, planID);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse ServiceTypesLowBalanceLevels(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ServiceTypesLowBalanceLevels(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Boosters_V1.ServiceTypesLowBalanceLevelsResponse> ServiceTypesLowBalanceLevelsAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ServiceTypesLowBalanceLevelsAsync(MSISDN);
         }
     }

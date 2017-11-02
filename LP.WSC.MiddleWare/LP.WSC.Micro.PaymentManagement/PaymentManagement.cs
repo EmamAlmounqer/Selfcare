@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.PaymentManagement
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType,bool skipPendingPaymentCheck, int regId, out int responseCode)
+        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck, int regId, out int responseCode)
         {
             SubmitPlanTransactionOnlinePaymentResult paymentonetimeresults = new SubmitPlanTransactionOnlinePaymentResult();
             string ChannelID = "Web";
@@ -67,6 +67,7 @@ namespace LP.WSC.Micro.PaymentManagement
             }
             string userIp = "10.10.10.10";
             string emailAddresss = ClientContext.Instance["Email"];
+
             SubscribtionData subscribtionDetails = null;
             PaymentClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
@@ -90,6 +91,12 @@ namespace LP.WSC.Micro.PaymentManagement
                     serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
                     break;
             }
+            ResultCode resultCode = planServices.CheckAbilityToPurchaseService(MSISDN, Convert.ToInt32(serviceType), planIds);
+            if (resultCode.ResultStatus != ResultCodeStatus.Success)
+            {
+                responseCode = -14;
+                return paymentonetimeresults;
+            }
             if (!string.IsNullOrEmpty(emailAddresss))
             {
                 using (WSCEntities db = new WSCEntities())
@@ -107,18 +114,7 @@ namespace LP.WSC.Micro.PaymentManagement
                         };
                         db.PlanTransactionHistory.Add(plantransactionhistory);
 
-                        var servicepayment = new ServicePayment
-                        {
-                            ServiceId = (int)serviceType,
-                            MSISDN = MSISDN,
-                            Amount = amount,
-                            ChannelId = ChannelID,
-                            CreationDate = DateTime.Now,
-                            RegId = regId,
-                            PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
-                        };
-                        db.ServicePayment.Add(servicepayment);
-                        db.SaveChanges();
+
                         var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                         if (bookednumber == null)
                         {
@@ -129,9 +125,22 @@ namespace LP.WSC.Micro.PaymentManagement
                         {
                             if (paymentsmanagement.CheckPendingPayments((int)serviceType, regId, skipPendingPaymentCheck))
                             {
-                                responseCode = 13;
+                                responseCode = -13;
                                 return paymentonetimeresults;
                             }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)serviceType,
+                                MSISDN = MSISDN,
+                                Amount = amount,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+                            };
+                            db.ServicePayment.Add(servicepayment);
+                            db.SaveChanges();
+
                             int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                             if (NumberDetails == 0)
                             {
@@ -196,6 +205,9 @@ namespace LP.WSC.Micro.PaymentManagement
                                 responseCode = 1;
                                 servicepayment.PaymentTransactionId = paymentresponse.PaymentTransactionsId;
                                 servicepayment.OrderID = paymentresponse.OrderId;
+                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.WaitingPINVerification;
+                                servicepayment.PAYID = paymentresponse.PAYID;
+                                db.SaveChanges();
                                 paymentonetimeresults.PayLoad = new PayLoad { Amount = 0 };
                                 paymentonetimeresults.PaymentMethod = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(amount), Name = "CrditCard" }, new PaymentMethod() { Amount = 0, Name = "Balance" } };
                                 return paymentonetimeresults;
@@ -203,6 +215,8 @@ namespace LP.WSC.Micro.PaymentManagement
                             }
                             else
                             {
+                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
+                                db.SaveChanges();
                                 responseCode = -8;
                                 return paymentonetimeresults;
                             }
@@ -237,6 +251,7 @@ namespace LP.WSC.Micro.PaymentManagement
         public bool ConfirmOnlinePaymentTransaction(string orderId, string status, out int responseCode)
         {
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            PlanServices planservices = new PlanServices();
             CreditCardRegistrationResponse result = paymentGateWayAPIs.ConfirmUIPaymentAsync(orderId, status);
             if (result.ID != 0)
             {
@@ -246,6 +261,7 @@ namespace LP.WSC.Micro.PaymentManagement
                     if(servicepayment!= null)
                     {
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+                        planservices.NotifyOnlinePaymentSREProcessStart(servicepayment.MSISDN, servicepayment.ServiceId);
                         db.SaveChanges();
                     }
                 }
@@ -299,6 +315,12 @@ namespace LP.WSC.Micro.PaymentManagement
                 return 0;
             }
         }
+        /// <summary>
+        /// Get Pending Payments
+        /// </summary>
+        /// <param name="serviceType"></param>
+        /// <param name="regId"></param>
+        /// <returns></returns>
         public bool GetPendingPayments(int serviceType,int regId )
         {
             bool result = false;

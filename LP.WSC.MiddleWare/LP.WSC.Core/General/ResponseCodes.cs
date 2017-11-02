@@ -2078,6 +2078,10 @@ namespace LP.WSC.Core.General
         [Description("Invalid Spending Limt value.")]
         [WSCEnumAttribute("-550")]
         InvalidSpendingLimtValue,
+
+        [Description("Customer Not Allowed To Subscribe Serviec.")]
+        [WSCEnumAttribute("-551")]
+        CustomerNotAllowedToSubscribeServiec,
     }
 
     public class ValidationMsg

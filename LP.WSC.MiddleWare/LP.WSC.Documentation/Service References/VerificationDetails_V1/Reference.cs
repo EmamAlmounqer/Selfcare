@@ -18,7 +18,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="Documents", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.VerificationDet" +
         "ails")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Documents : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -30,7 +32,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         private int ScannedDocumentPageIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -40,7 +44,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ContentBase64 {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ContentBase64Field;
             }
@@ -53,7 +59,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ScannedDocumentPageID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ScannedDocumentPageIDField;
             }
@@ -65,9 +73,13 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -80,7 +92,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.VerificationDetails_V1.booleanResult))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -89,7 +103,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         private LP.WSC.Documentation.VerificationDetails_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -99,7 +115,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.VerificationDetails_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -111,9 +129,13 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -125,7 +147,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -143,7 +167,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -153,7 +179,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -166,7 +194,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -179,7 +209,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -192,7 +224,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -204,9 +238,13 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -219,7 +257,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.VerificationDet" +
         "ails")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class booleanResult : LP.WSC.Documentation.VerificationDetails_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -227,7 +267,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="SignatureId", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.VerificationDet" +
         "ails")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SignatureId : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -236,7 +278,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         private string ContentBase64Field;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -246,7 +290,9 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ContentBase64 {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ContentBase64Field;
             }
@@ -258,9 +304,13 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -270,75 +320,115 @@ namespace LP.WSC.Documentation.VerificationDetails_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="VerificationDetails_V1.ISCVerificationDetails")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCVerificationDetails {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCVerificationDetails/SaveVerificationDetails", ReplyAction="http://tempuri.org/ISCVerificationDetails/SaveVerificationDetailsResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.VerificationDetails_V1.booleanResult SaveVerificationDetails(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.VerificationDetails_V1.Documents> Documents);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCVerificationDetails/SaveVerificationDetails", ReplyAction="http://tempuri.org/ISCVerificationDetails/SaveVerificationDetailsResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.VerificationDetails_V1.booleanResult> SaveVerificationDetailsAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.VerificationDetails_V1.Documents> Documents);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCVerificationDetails/SaveSignature", ReplyAction="http://tempuri.org/ISCVerificationDetails/SaveSignatureResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.VerificationDetails_V1.booleanResult SaveSignature(string MSISDN, int operation, LP.WSC.Documentation.VerificationDetails_V1.SignatureId SignatureId);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCVerificationDetails/SaveSignature", ReplyAction="http://tempuri.org/ISCVerificationDetails/SaveSignatureResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.VerificationDetails_V1.booleanResult> SaveSignatureAsync(string MSISDN, int operation, LP.WSC.Documentation.VerificationDetails_V1.SignatureId SignatureId);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCVerificationDetails/UpdateNumberTagName", ReplyAction="http://tempuri.org/ISCVerificationDetails/UpdateNumberTagNameResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.VerificationDetails_V1.booleanResult UpdateNumberTagName(string MSISDN, string TagName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCVerificationDetails/UpdateNumberTagName", ReplyAction="http://tempuri.org/ISCVerificationDetails/UpdateNumberTagNameResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.VerificationDetails_V1.booleanResult> UpdateNumberTagNameAsync(string MSISDN, string TagName);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCVerificationDetailsChannel : LP.WSC.Documentation.VerificationDetails_V1.ISCVerificationDetails, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCVerificationDetailsClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.VerificationDetails_V1.ISCVerificationDetails>, LP.WSC.Documentation.VerificationDetails_V1.ISCVerificationDetails {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCVerificationDetailsClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCVerificationDetailsClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCVerificationDetailsClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCVerificationDetailsClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCVerificationDetailsClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.VerificationDetails_V1.booleanResult SaveVerificationDetails(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.VerificationDetails_V1.Documents> Documents) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SaveVerificationDetails(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, Documents);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.VerificationDetails_V1.booleanResult> SaveVerificationDetailsAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.VerificationDetails_V1.Documents> Documents) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SaveVerificationDetailsAsync(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, Documents);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.VerificationDetails_V1.booleanResult SaveSignature(string MSISDN, int operation, LP.WSC.Documentation.VerificationDetails_V1.SignatureId SignatureId) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SaveSignature(MSISDN, operation, SignatureId);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.VerificationDetails_V1.booleanResult> SaveSignatureAsync(string MSISDN, int operation, LP.WSC.Documentation.VerificationDetails_V1.SignatureId SignatureId) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.SaveSignatureAsync(MSISDN, operation, SignatureId);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.VerificationDetails_V1.booleanResult UpdateNumberTagName(string MSISDN, string TagName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateNumberTagName(MSISDN, TagName);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.VerificationDetails_V1.booleanResult> UpdateNumberTagNameAsync(string MSISDN, string TagName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateNumberTagNameAsync(MSISDN, TagName);
         }
     }

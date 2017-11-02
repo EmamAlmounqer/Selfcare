@@ -18,7 +18,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.UpdateEmail_V1.booleanResult))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -27,7 +29,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
         private LP.WSC.Documentation.UpdateEmail_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -37,7 +41,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.UpdateEmail_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -49,9 +55,13 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -63,7 +73,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -81,7 +93,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -91,7 +105,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -104,7 +120,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -117,7 +135,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -130,7 +150,9 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -142,9 +164,13 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -156,167 +182,249 @@ namespace LP.WSC.Documentation.UpdateEmail_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.UpdateEmail")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class booleanResult : LP.WSC.Documentation.UpdateEmail_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1", ConfigurationName="UpdateEmail_V1.IUpdateEmail")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IUpdateEmail {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/UpdateEmailReq" +
             "uest", ReplyAction="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/UpdateEmailReq" +
             "uestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.UpdateEmail_V1.booleanResult UpdateEmailRequest(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/UpdateEmailReq" +
             "uest", ReplyAction="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/UpdateEmailReq" +
             "uestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> UpdateEmailRequestAsync(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/ConfirmUpdateE" +
             "mail", ReplyAction="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/ConfirmUpdateE" +
             "mailResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.UpdateEmail_V1.booleanResult ConfirmUpdateEmail(string code, string oldEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/ConfirmUpdateE" +
             "mail", ReplyAction="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/ConfirmUpdateE" +
             "mailResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> ConfirmUpdateEmailAsync(string code, string oldEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/CancelEmailReq" +
             "uest", ReplyAction="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/CancelEmailReq" +
             "uestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.UpdateEmail_V1.booleanResult CancelEmailRequest(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/CancelEmailReq" +
             "uest", ReplyAction="http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1/IUpdateEmail/CancelEmailReq" +
             "uestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> CancelEmailRequestAsync(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IUpdateEmailChannel : LP.WSC.Documentation.UpdateEmail_V1.IUpdateEmail, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class UpdateEmailClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.UpdateEmail_V1.IUpdateEmail>, LP.WSC.Documentation.UpdateEmail_V1.IUpdateEmail {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public UpdateEmailClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public UpdateEmailClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public UpdateEmailClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public UpdateEmailClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public UpdateEmailClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.UpdateEmail_V1.booleanResult UpdateEmailRequest(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateEmailRequest(newEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> UpdateEmailRequestAsync(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateEmailRequestAsync(newEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.UpdateEmail_V1.booleanResult ConfirmUpdateEmail(string code, string oldEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmUpdateEmail(code, oldEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> ConfirmUpdateEmailAsync(string code, string oldEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmUpdateEmailAsync(code, oldEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.UpdateEmail_V1.booleanResult CancelEmailRequest(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelEmailRequest(newEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> CancelEmailRequestAsync(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelEmailRequestAsync(newEmail);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="UpdateEmail_V1.ISCUpdateEmail")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCUpdateEmail {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCUpdateEmail/UpdateEmailRequest", ReplyAction="http://tempuri.org/ISCUpdateEmail/UpdateEmailRequestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.UpdateEmail_V1.booleanResult UpdateEmailRequest(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCUpdateEmail/UpdateEmailRequest", ReplyAction="http://tempuri.org/ISCUpdateEmail/UpdateEmailRequestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> UpdateEmailRequestAsync(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCUpdateEmail/CancelEmailRequest", ReplyAction="http://tempuri.org/ISCUpdateEmail/CancelEmailRequestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.UpdateEmail_V1.booleanResult CancelEmailRequest(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCUpdateEmail/CancelEmailRequest", ReplyAction="http://tempuri.org/ISCUpdateEmail/CancelEmailRequestResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> CancelEmailRequestAsync(string newEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCUpdateEmail/ConfirmUpdateEmail", ReplyAction="http://tempuri.org/ISCUpdateEmail/ConfirmUpdateEmailResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.UpdateEmail_V1.booleanResult ConfirmUpdateEmail(string code, string oldEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCUpdateEmail/ConfirmUpdateEmail", ReplyAction="http://tempuri.org/ISCUpdateEmail/ConfirmUpdateEmailResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> ConfirmUpdateEmailAsync(string code, string oldEmail);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCUpdateEmailChannel : LP.WSC.Documentation.UpdateEmail_V1.ISCUpdateEmail, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCUpdateEmailClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.UpdateEmail_V1.ISCUpdateEmail>, LP.WSC.Documentation.UpdateEmail_V1.ISCUpdateEmail {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCUpdateEmailClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCUpdateEmailClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCUpdateEmailClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCUpdateEmailClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCUpdateEmailClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.UpdateEmail_V1.booleanResult UpdateEmailRequest(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateEmailRequest(newEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> UpdateEmailRequestAsync(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateEmailRequestAsync(newEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.UpdateEmail_V1.booleanResult CancelEmailRequest(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelEmailRequest(newEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> CancelEmailRequestAsync(string newEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.CancelEmailRequestAsync(newEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.UpdateEmail_V1.booleanResult ConfirmUpdateEmail(string code, string oldEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmUpdateEmail(code, oldEmail);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.UpdateEmail_V1.booleanResult> ConfirmUpdateEmailAsync(string code, string oldEmail) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ConfirmUpdateEmailAsync(code, oldEmail);
         }
     }

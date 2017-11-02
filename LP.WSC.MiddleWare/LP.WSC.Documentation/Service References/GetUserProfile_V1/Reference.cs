@@ -19,7 +19,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetUserProfile_V1.GetFlowStatusResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.GetUserProfile_V1.LoginData))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -28,7 +30,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         private LP.WSC.Documentation.GetUserProfile_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -38,7 +42,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetUserProfile_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -50,9 +56,13 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -64,7 +74,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -82,7 +94,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -92,7 +106,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -105,7 +121,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -118,7 +136,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -131,7 +151,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -143,9 +165,13 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -157,7 +183,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetFlowStatusResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUserProfile")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetFlowStatusResponse : LP.WSC.Documentation.GetUserProfile_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsCustomerAssistedField;
@@ -166,7 +194,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         private int StatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsCustomerAssisted {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsCustomerAssistedField;
             }
@@ -179,7 +209,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Status {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.StatusField;
             }
@@ -196,7 +228,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="LoginData", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUserProfile")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class LoginData : LP.WSC.Documentation.GetUserProfile_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.GetUserProfile_V1.UserProfileData ProfileField;
@@ -208,7 +242,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         private string SessionIDField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetUserProfile_V1.UserProfileData Profile {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ProfileField;
             }
@@ -221,7 +257,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ReleaseBlockedTime {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ReleaseBlockedTimeField;
             }
@@ -234,7 +272,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SessionID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SessionIDField;
             }
@@ -251,7 +291,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UserProfileData", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetUserProfile")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class UserProfileData : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -332,7 +374,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         private string nationalityField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -342,7 +386,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string AcceptPromotionalEmail {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AcceptPromotionalEmailField;
             }
@@ -355,7 +401,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string AcceptPromotionalSMS {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AcceptPromotionalSMSField;
             }
@@ -368,7 +416,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string AccountNumber {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AccountNumberField;
             }
@@ -381,7 +431,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string AlternatePhone {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AlternatePhoneField;
             }
@@ -394,7 +446,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool AnyFrozenNumber {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.AnyFrozenNumberField;
             }
@@ -407,7 +461,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string BalanceInformation {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.BalanceInformationField;
             }
@@ -420,7 +476,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string BirthDate {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.BirthDateField;
             }
@@ -433,7 +491,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string EmailAddress {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.EmailAddressField;
             }
@@ -446,7 +506,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string FirstName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.FirstNameField;
             }
@@ -459,7 +521,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int FlowStatus {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.FlowStatusField;
             }
@@ -472,7 +536,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string IncludeInDirectoryListings {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IncludeInDirectoryListingsField;
             }
@@ -485,7 +551,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string JoiningDate {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.JoiningDateField;
             }
@@ -498,7 +566,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string LastName {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.LastNameField;
             }
@@ -511,7 +581,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public decimal MaximumCreditTransferAmount {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MaximumCreditTransferAmountField;
             }
@@ -524,7 +596,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string MessagingLanguagePreference {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MessagingLanguagePreferenceField;
             }
@@ -537,7 +611,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string MissedCallNotificationStatus {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MissedCallNotificationStatusField;
             }
@@ -550,7 +626,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string PUK1Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PUK1CodeField;
             }
@@ -563,7 +641,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string PhotoURL {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PhotoURLField;
             }
@@ -576,7 +656,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SpokenLanguage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SpokenLanguageField;
             }
@@ -589,7 +671,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int UID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.UIDField;
             }
@@ -602,7 +686,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string gender {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.genderField;
             }
@@ -615,7 +701,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool isPasswordSet {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.isPasswordSetField;
             }
@@ -628,7 +716,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool isSocialLogin {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.isSocialLoginField;
             }
@@ -641,7 +731,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool isSubscribed {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.isSubscribedField;
             }
@@ -654,7 +746,9 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string nationality {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.nationalityField;
             }
@@ -666,9 +760,13 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -678,61 +776,93 @@ namespace LP.WSC.Documentation.GetUserProfile_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="GetUserProfile_V1.ISCGetUserProfile")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetUserProfile {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetUserProfile/GetUserProfile", ReplyAction="http://tempuri.org/ISCGetUserProfile/GetUserProfileResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetUserProfile_V1.LoginData GetUserProfile();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetUserProfile/GetUserProfile", ReplyAction="http://tempuri.org/ISCGetUserProfile/GetUserProfileResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetUserProfile_V1.LoginData> GetUserProfileAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetUserProfile/GetFlowStatus", ReplyAction="http://tempuri.org/ISCGetUserProfile/GetFlowStatusResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.GetUserProfile_V1.GetFlowStatusResponse GetFlowStatus();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetUserProfile/GetFlowStatus", ReplyAction="http://tempuri.org/ISCGetUserProfile/GetFlowStatusResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.GetUserProfile_V1.GetFlowStatusResponse> GetFlowStatusAsync();
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCGetUserProfileChannel : LP.WSC.Documentation.GetUserProfile_V1.ISCGetUserProfile, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCGetUserProfileClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.GetUserProfile_V1.ISCGetUserProfile>, LP.WSC.Documentation.GetUserProfile_V1.ISCGetUserProfile {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetUserProfileClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetUserProfileClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetUserProfileClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetUserProfileClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCGetUserProfileClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetUserProfile_V1.LoginData GetUserProfile() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetUserProfile();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetUserProfile_V1.LoginData> GetUserProfileAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetUserProfileAsync();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.GetUserProfile_V1.GetFlowStatusResponse GetFlowStatus() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetFlowStatus();
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.GetUserProfile_V1.GetFlowStatusResponse> GetFlowStatusAsync() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetFlowStatusAsync();
         }
     }

@@ -2994,6 +2994,18 @@ namespace LP.WSC.Core.PlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart", ReplyAction="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStartResponse")]
+        LP.WSC.Core.PlanServices.ResultCode NotifyOnlinePaymentSREProcessStart(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart", ReplyAction="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStartResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> NotifyOnlinePaymentSREProcessStartAsync(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseServiceResponse")]
+        LP.WSC.Core.PlanServices.ResultCode CheckAbilityToPurchaseService(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType, string data);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseServiceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> CheckAbilityToPurchaseServiceAsync(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType, string data);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
         LP.WSC.Core.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Core.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Core.PlanServices.eLanguage language, int transactionId);
         
@@ -5310,6 +5322,22 @@ namespace LP.WSC.Core.PlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail) {
             return base.Channel.UpdateCustomerEmailAsync(msisdn, customerEmail);
+        }
+        
+        public LP.WSC.Core.PlanServices.ResultCode NotifyOnlinePaymentSREProcessStart(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType) {
+            return base.Channel.NotifyOnlinePaymentSREProcessStart(msisdn, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> NotifyOnlinePaymentSREProcessStartAsync(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType) {
+            return base.Channel.NotifyOnlinePaymentSREProcessStartAsync(msisdn, serviceType);
+        }
+        
+        public LP.WSC.Core.PlanServices.ResultCode CheckAbilityToPurchaseService(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType, string data) {
+            return base.Channel.CheckAbilityToPurchaseService(msisdn, serviceType, data);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.PlanServices.ResultCode> CheckAbilityToPurchaseServiceAsync(string msisdn, LP.WSC.Core.PlanServices.eServiceTypes serviceType, string data) {
+            return base.Channel.CheckAbilityToPurchaseServiceAsync(msisdn, serviceType, data);
         }
         
         public LP.WSC.Core.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Core.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Core.PlanServices.eLanguage language, int transactionId) {

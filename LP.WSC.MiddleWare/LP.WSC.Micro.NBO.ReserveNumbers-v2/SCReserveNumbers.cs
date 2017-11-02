@@ -121,7 +121,6 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 }
             }
         }
-
         /// <summary>
         /// to extend the reservation period
         /// </summary>

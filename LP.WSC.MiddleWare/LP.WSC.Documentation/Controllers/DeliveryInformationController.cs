@@ -8,7 +8,9 @@ using System.Web.Mvc;
 
 namespace LP.WSC.Documentation.Controllers
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class DeliveryInformationController : ApiController
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         // GET: DeliveryInformation_v1
         /// <summary>

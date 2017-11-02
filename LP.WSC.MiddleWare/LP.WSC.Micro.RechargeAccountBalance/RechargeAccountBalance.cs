@@ -213,6 +213,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             PaymentClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
+
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
@@ -342,11 +343,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                     Status = "2"
                                 };
                                 responseCode = 1;
+                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.WaitingPINVerification;
+                                db.SaveChanges();
                                 return paymentonetimeresults;
                             }
                             else
                             {
                                 oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
+                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
                                 db.SaveChanges();
                                 responseCode = 6;
                                 return paymentonetimeresults;
@@ -602,6 +606,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             db.SaveChanges();
             return result;
         }
+        /// <summary>
+        /// Update Service And Confirm Delivery Online Payment
+        /// </summary>
+        /// <param name="paymentTransactionId"></param>
+        /// <param name="status"></param>
+        /// <returns></returns>
         public bool UpdateServiceAndConfirmDeliveryOnlinePayment(int paymentTransactionId, ExternalApis.ServiceStatus status)
         {
             using (ExternalApis.SCExternalApisClient client = new ExternalApis.SCExternalApisClient())
@@ -682,6 +692,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                 }
                 return 0;
             }
-        }
+        }   
     }
 }

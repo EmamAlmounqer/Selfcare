@@ -18,7 +18,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="preferences", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.CustomerPrefere" +
         "nces")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class preferences : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -30,7 +32,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         private string ValueField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -40,7 +44,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int PreferenceID {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PreferenceIDField;
             }
@@ -53,7 +59,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Value {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ValueField;
             }
@@ -65,9 +73,13 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -81,7 +93,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
     [System.SerializableAttribute()]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult))]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -90,7 +104,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         private LP.WSC.Documentation.CustomerPreferences_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -100,7 +116,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.CustomerPreferences_V1.ResponseResult Response {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -112,9 +130,13 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -126,7 +148,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -144,7 +168,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -154,7 +180,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -167,7 +195,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -180,7 +210,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -193,7 +225,9 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -205,9 +239,13 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
             }
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -220,13 +258,17 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomerPreferencesResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.CustomerPrefere" +
         "nces")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetCustomerPreferencesResult : LP.WSC.Documentation.CustomerPreferences_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> PreferencesField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> Preferences {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.PreferencesField;
             }
@@ -244,135 +286,201 @@ namespace LP.WSC.Documentation.CustomerPreferences_V1 {
     [System.Runtime.Serialization.DataContractAttribute(Name="UpdateCustomerPreferencesResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.CustomerPrefere" +
         "nces")]
     [System.SerializableAttribute()]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class UpdateCustomerPreferencesResult : LP.WSC.Documentation.CustomerPreferences_V1.ReturnResponse {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="CustomerPreferences_V1.ISCCustomerPreferences")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCCustomerPreferences {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCCustomerPreferences/UpdateCustomerPreferences", ReplyAction="http://tempuri.org/ISCCustomerPreferences/UpdateCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult UpdateCustomerPreferences(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCCustomerPreferences/UpdateCustomerPreferences", ReplyAction="http://tempuri.org/ISCCustomerPreferences/UpdateCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult> UpdateCustomerPreferencesAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCCustomerPreferences/GetCustomerPreferences", ReplyAction="http://tempuri.org/ISCCustomerPreferences/GetCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult GetCustomerPreferences(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCCustomerPreferences/GetCustomerPreferences", ReplyAction="http://tempuri.org/ISCCustomerPreferences/GetCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult> GetCustomerPreferencesAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCCustomerPreferencesChannel : LP.WSC.Documentation.CustomerPreferences_V1.ISCCustomerPreferences, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCCustomerPreferencesClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.CustomerPreferences_V1.ISCCustomerPreferences>, LP.WSC.Documentation.CustomerPreferences_V1.ISCCustomerPreferences {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCustomerPreferencesClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCustomerPreferencesClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCustomerPreferencesClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCustomerPreferencesClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCCustomerPreferencesClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult UpdateCustomerPreferences(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateCustomerPreferences(MSISDN, preferences);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult> UpdateCustomerPreferencesAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateCustomerPreferencesAsync(MSISDN, preferences);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult GetCustomerPreferences(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCustomerPreferences(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult> GetCustomerPreferencesAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCustomerPreferencesAsync(MSISDN);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1", ConfigurationName="CustomerPreferences_V1.ICustomerPreferences")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ICustomerPreferences {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/UpdateCustomerPreferences", ReplyAction="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/UpdateCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult UpdateCustomerPreferences(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/UpdateCustomerPreferences", ReplyAction="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/UpdateCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult> UpdateCustomerPreferencesAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/GetCustomerPreferences", ReplyAction="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/GetCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult GetCustomerPreferences(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/GetCustomerPreferences", ReplyAction="http://www.leading-point.com/WSCWebAPI/NotificationPermission/V1/ICustomerPrefere" +
             "nces/GetCustomerPreferencesResponse")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult> GetCustomerPreferencesAsync(string MSISDN);
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ICustomerPreferencesChannel : LP.WSC.Documentation.CustomerPreferences_V1.ICustomerPreferences, System.ServiceModel.IClientChannel {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class CustomerPreferencesClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.CustomerPreferences_V1.ICustomerPreferences>, LP.WSC.Documentation.CustomerPreferences_V1.ICustomerPreferences {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public CustomerPreferencesClient() {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public CustomerPreferencesClient(string endpointConfigurationName) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public CustomerPreferencesClient(string endpointConfigurationName, string remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public CustomerPreferencesClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public CustomerPreferencesClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult UpdateCustomerPreferences(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateCustomerPreferences(MSISDN, preferences);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.UpdateCustomerPreferencesResult> UpdateCustomerPreferencesAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Documentation.CustomerPreferences_V1.preferences> preferences) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.UpdateCustomerPreferencesAsync(MSISDN, preferences);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult GetCustomerPreferences(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCustomerPreferences(MSISDN);
         }
         
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.CustomerPreferences_V1.GetCustomerPreferencesResult> GetCustomerPreferencesAsync(string MSISDN) {
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetCustomerPreferencesAsync(MSISDN);
         }
     }

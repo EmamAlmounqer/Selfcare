@@ -278,7 +278,7 @@ namespace LP.WSC.Micro.GetPlansV4
                         result.IsLastRenewalFailed = IsPlanPaused ? false : islastrenewalfailed;
                         result.isLastPaymentFailedDueToNonRecurringCard = IsPlanPaused ? false : isLastPaymentFailedDueToNonRecurringCard;
                         result.IsPlanPaused = IsPlanPaused;
-                        result.RenewalPaymentPending = GetPendingPayments(regId);
+                        result.RenewalPaymentPending = GetPendingPayments((int)eServiceTypes.RetryRenewal,regId);
                         return result;
                     }
                     else
@@ -788,7 +788,6 @@ namespace LP.WSC.Micro.GetPlansV4
                 return CurrentPlansResponseobj;
             }
         }
-
         private SubscriptionPlan GetDataSocialPlan(CustomerSubscription socialPlan)
         {
             SubscriptionPlan subscriptionplan = new SubscriptionPlan();
@@ -942,24 +941,10 @@ namespace LP.WSC.Micro.GetPlansV4
             }
         }
 
-        public bool GetPendingPayments(int regId)
+        public bool GetPendingPayments(int serviceType,int regId)
         {
-            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
-            bool result = false;
-            using (WSCEntities db = new WSCEntities())
-            {
-                UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive);
-                if (usercreditcard != null)
-                {
-                    var pending3dsecurepaymenttransaction = paymentgateway.GetPending3DSecurePaymentTransaction(usercreditcard.CreditID);
-                    if (pending3dsecurepaymenttransaction.Count > 0)
-                    {
-                        result= pending3dsecurepaymenttransaction.OrderByDescending(x => x.TransactionDateTime).Any(x => x.PaymentService == Core.wsPaymentGateWay.Services.RetryRenewal);
-
-                    }
-                }
-            }
-            return result;
+            PaymentsManagement paymentsmanagement = new PaymentsManagement();
+            return paymentsmanagement.CheckPendingPayments(serviceType, regId, false);
         }
     }
 

@@ -10,7 +10,9 @@ using System.Web.Http;
 
 namespace LP.WSC.Documentation
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public static class Utility
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         private static string secToken = "cb52c1fd-eea4-4c33-b70e-0099889988554";
         private static string userIP = "10.0.0.1";

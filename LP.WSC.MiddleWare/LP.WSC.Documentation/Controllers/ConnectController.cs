@@ -8,7 +8,9 @@ using System.Web.Http;
 
 namespace LP.WSC.Documentation.Controllers
 {
+#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class ConnectController : ApiController
+#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         /// <summary>
         /// Connect to the service and start a new session for the client
