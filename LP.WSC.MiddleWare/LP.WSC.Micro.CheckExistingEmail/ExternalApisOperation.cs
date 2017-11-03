@@ -677,14 +677,10 @@ namespace LP.WSC.Micro.ExternalApis
         {
             booleanResult booleanResultObj = new booleanResult();
             ResponseCode responseCode = new ResponseCode();
-            if (ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, out responseCode))
-            {
+            ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, out responseCode);
                 booleanResultObj.Response = (new ValidationMsg())[responseCode].Result;
-            }
-            else
-            {
-                booleanResultObj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            }
+            
+         
             return booleanResultObj;
         }
     }
