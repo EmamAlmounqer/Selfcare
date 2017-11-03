@@ -1946,6 +1946,11 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (registration == null)
+                {
+                    responseCode = ResponseCode.EmailNotregistered;
+                    return false;
+                }
                 Booked_Numbers number = registration.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                 if (registration != null && number != null)
                 {
