@@ -213,7 +213,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             PaymentClientResponse paymentresponse;
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
-
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();

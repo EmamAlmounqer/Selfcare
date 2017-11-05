@@ -198,11 +198,11 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
-                    var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
+                   
                     if (bookednumbers != null)
                     {
+                        var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId);
-
                         if (saveplan != null)
                         {
                             var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
