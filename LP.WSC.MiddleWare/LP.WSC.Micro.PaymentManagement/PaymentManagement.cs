@@ -43,26 +43,31 @@ namespace LP.WSC.Micro.PaymentManagement
             Core.wsPaymentGateWay.eServiceTypes serviceType = new Core.wsPaymentGateWay.eServiceTypes();
             if (transactionType != (int)eTransactionType.RetryRenewal)
             {
-
                 foreach (int item in planIds.ToIntegerList())
                 {
                     if (!string.IsNullOrEmpty(plansList))
                         plansList += "-";
                     plansList += Services.FirstOrDefault(p => p.Id == item).ServiceNameEn;
                 }
-
                 amount = GetPlanPrice(planIds.ToIntegerList());
             }
             else
             {
                 List<int> PlanIDs = new List<int>();
                 amount = GetNextRenewablePlansPrice(MSISDN, out PlanIDs);
-
                 foreach (int item in PlanIDs.OrderBy(p => p))
                 {
-                    if (!string.IsNullOrEmpty(plansList))
+                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
                         plansList += "-";
-                    plansList += Services.FirstOrDefault(p => p.Id == item).ServiceNameEn;
+                    if (Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
+                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == eServiceType.DATA).ServiceNameEn;
+                }
+                foreach (int item in PlanIDs.OrderBy(p => p))
+                {
+                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
+                        plansList += "-";
+                    if (Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
+                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != eServiceType.DATA).ServiceNameEn;
                 }
             }
             string userIp = "10.10.10.10";
