@@ -197,7 +197,7 @@ namespace LP.WSC.Micro.IDUpdate
                     switch (reviewType)
                     {
                         case (int)eReviewType.Approved:
-                            CommonUtilites.HomeNotificationStatusId(regId, homescreennotification.FirstOrDefault(x => x.ID == (int)eHomeNotification.IdApproved).DependNotificationIDs);
+                            CommonUtilites.HomeNotificationStatusId(regId, homescreennotification.FirstOrDefault(x => x.ID == (int)eHomeNotification.IdApproved).DependNotificationIDs, (int)eHomeNotification.IdApproved);
                             customeridupdate.ReviewStartDate = DateTime.Now;
                             customeridupdate.ReviewEndDate = DateTime.Now.AddHours(homescreennotification.FirstOrDefault(x => x.ID == (int)eHomeNotification.IdApproved).ValidUntilInHours.Value);
                             customeridupdate.ReviewAction = reviewAction;
@@ -225,7 +225,7 @@ namespace LP.WSC.Micro.IDUpdate
                             break;
 
                         case (int)eReviewType.PartialApproval:
-                            CommonUtilites.HomeNotificationStatusId(regId, homescreennotification.FirstOrDefault(x => x.ID == (int)eHomeNotification.IdApproved).DependNotificationIDs);
+                            CommonUtilites.HomeNotificationStatusId(regId, homescreennotification.FirstOrDefault(x => x.ID == (int)eHomeNotification.IdUnderReview).DependNotificationIDs, (int)eHomeNotification.IdUnderReview);
                             customeridupdate.ReviewStartDate = DateTime.Now;
                             customeridupdate.ShowActionStripeUntil = DateTime.Now.AddHours(homescreennotification.FirstOrDefault(x => x.ID == (int)eHomeNotification.IdUnderReview).ValidUntilInHours.Value);
                             customeridupdate.ReviewType = reviewType;

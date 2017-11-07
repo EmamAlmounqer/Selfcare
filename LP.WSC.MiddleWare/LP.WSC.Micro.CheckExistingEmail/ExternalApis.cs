@@ -1628,7 +1628,11 @@ namespace LP.WSC.Micro.ExternalApis
                 if (user != null && db.HomeScreenNotification.Any(p => p.ID == notificationId))
                 {
                     HomeScreenNotification notification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == notificationId);
-                    CommonUtilites.HomeNotificationStatusId(user.ID, notification.DependNotificationIDs);
+                    if (notification == null)
+                    {
+                        return false;
+                    }
+                    CommonUtilites.HomeNotificationStatusId(user.ID, notification.DependNotificationIDs, notification.ID);
                     RegistrationHomeScreenNotification obj = new RegistrationHomeScreenNotification
                     {
                         ActiveOn = startDate,
@@ -1641,7 +1645,7 @@ namespace LP.WSC.Micro.ExternalApis
                     db.RegistrationHomeScreenNotification.Add(obj);
                     db.SaveChanges();
                 }
-                return false;
+                return true;
             }
         }
 
@@ -2094,6 +2098,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     if (nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.Failed || nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.FailedAndOfflinePaymentNotSupported || nextrenewaldetails.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
                                     {
                                         HttpClientContext.Add("ResponseCode", "9");
+                                        HttpClientContext.Add("uniqueDeviceId", email);
                                         ScheduleHistory schedulehistory = new ScheduleHistory()
                                         {
                                             Action = eScheduledActionHistory.RequestTermination.ToString(),
