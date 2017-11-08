@@ -71,3 +71,4 @@ F:\git_Middlwware.dubai\LP.WSC.MiddleWare\WebApplication1\bin\WCF.Validation.Eng
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\WebApplication1\bin\System.Net.Http.Formatting.xml
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.dll
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.pdb
+C:\Git\UAE\scapi\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.csprojResolveAssemblyReference.cache

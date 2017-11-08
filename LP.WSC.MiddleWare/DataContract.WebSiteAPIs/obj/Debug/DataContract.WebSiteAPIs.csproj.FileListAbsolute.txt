@@ -127,3 +127,6 @@ F:\git_Middlwware.dubai\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\bin\Debug\Sys
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojResolveAssemblyReference.cache
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.dll
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.pdb
+C:\Git\UAE\scapi\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojResolveAssemblyReference.cache
+C:\Git\UAE\scapi\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.dll
+C:\Git\UAE\scapi\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.pdb
