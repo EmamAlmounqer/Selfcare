@@ -16,6 +16,16 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
         [DataMember]
         public string DeliveryFees { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbersWithVanityLevel
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public int VanityLevel { set; get; }
+    }
     [Serializable]
     [DataContract]
     public class AvailableNumbersResponse : ReturnResponse
@@ -42,6 +52,24 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
             : base()
         {
             ListResult = new List<string>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SearchNumbersWithVanityLevelResponse : ReturnResponse
+    {
+        [DataMember]
+        public AvailableNumbersWithVanityLevel AvailableNumber { get; set; }
+        [DataMember]
+        public bool IsRecommendedNumber { get; set; }
+        [DataMember]
+        public List<AvailableNumbersWithVanityLevel> AvailableNumbers { set; get; }
+        public SearchNumbersWithVanityLevelResponse()
+            : base()
+        {
+            AvailableNumbers = new List<AvailableNumbersWithVanityLevel>();
+            AvailableNumber = new AvailableNumbersWithVanityLevel();
         }
     }
 }
