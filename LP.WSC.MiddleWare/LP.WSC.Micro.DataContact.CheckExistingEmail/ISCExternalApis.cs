@@ -80,6 +80,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         GetActiveCreditCardIDsByMSISDNsResponse GetCreditCardIDsByMSISDNs(List<string> MSISDNs);
         [OperationContract]
+        GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails);
+        [OperationContract]
         booleanResult UpdateServiceStatus(ServiceStatusObj serviceStatusObj);
         [OperationContract]
         CustomerPromoCodesResponse GetCustomerPromoCodes(string email);

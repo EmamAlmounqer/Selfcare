@@ -198,7 +198,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
-                   
+
                     if (bookednumbers != null)
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
@@ -1050,6 +1050,37 @@ namespace LP.WSC.Micro.ExternalApis
             return list;
         }
 
+        /// <summary>
+        /// Getting a credit cards ids by emails
+        /// </summary>
+        /// <param name="emails">Emails for searching</param>
+        /// <returns></returns>
+        public List<CreditCardIDAndEmail> GetCreditCardIDsByEmails(List<string> emails)
+        {
+            if (emails == null || !emails.Any())
+            {
+                return new List<CreditCardIDAndEmail>();
+            }
+            emails = emails.Where(Helpers.IsValidEmailAddress).Select(e => e.ToLower()).ToList();
+            if (!emails.Any())
+            {
+                return new List<CreditCardIDAndEmail>();
+            }
+            using (var db = new WSCEntities())
+            {
+                var creditCardIDsWithEmails =
+                    (from registration in db.Registration
+                     join userCredit in db.UserCreditCard on registration.ID equals userCredit.RegID
+                     where emails.Contains(registration.Email.ToLower())
+                     select new CreditCardIDAndEmail
+                     {
+                         CreditCardID = userCredit.CreditID,
+                         Email = registration.Email
+                     }).ToList();
+                return creditCardIDsWithEmails;
+            }
+        }
+
         public string DeepLinkingGeneratorById(int operationId, string email, out int responseCode)
         {
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
@@ -1815,7 +1846,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     foreach (Booked_Numbers number in numbers)
                     {
-                        customerPromoCodesResponse.CustomerPromoCodes.Add(new CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID??0});
+                        customerPromoCodesResponse.CustomerPromoCodes.Add(new CustomerPromoCodes() { MSISDN = number.BookedNumber, PromoCodes = number.PromoCode.Code, PromotionID = number.PromotionID ?? 0 });
                     }
                 }
             }
@@ -1844,7 +1875,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             string nextRenewalDate = string.Empty;
                             string bookednumber = user.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1).BookedNumber;
-                            if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber,out nextRenewalDate) == false)
+                            if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber, out nextRenewalDate) == false)
                             {
                                 CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Hibernation.ToString();
                                 CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
@@ -1879,7 +1910,7 @@ namespace LP.WSC.Micro.ExternalApis
             return CustomerScheduledActionObj;
         }
 
-        private bool GetNextPlanRenewal(string MSISDN,out string nextRenewalDate)
+        private bool GetNextPlanRenewal(string MSISDN, out string nextRenewalDate)
         {
             nextRenewalDate = string.Empty;
             PlanServices.ResultCode resultcode = null;
@@ -1895,7 +1926,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         nextRenewalDate = NextRenewalDate.ToString();
                         return IsHibernate;
-                   
+
                     }
                     else
                     {
@@ -1957,7 +1988,7 @@ namespace LP.WSC.Micro.ExternalApis
                     #region CancelHibernation
                     if (action == eAction.Cancel && scheduledAction == eScheduledAction.Hibernation)
                     {
-                        bool IsPlanPaused = registration.IsPlanPaused??false;
+                        bool IsPlanPaused = registration.IsPlanPaused ?? false;
                         if (registration.ScheduledActionDate != null && IsPlanPaused)
                         {
                             if (registration.ScheduledActionDate < DateTime.Now)
@@ -2218,14 +2249,14 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        private bool ApplyCustomerPlansScheduleStatus(string MSISDN,PlanServices.eScheduledActions scheduledActions)
+        private bool ApplyCustomerPlansScheduleStatus(string MSISDN, PlanServices.eScheduledActions scheduledActions)
         {
             PlanServices.ResultCode resultcode = null;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
                 try
                 {
-                    resultcode = client.ApplyCustomerPlansScheduleStatus(MSISDN,scheduledActions);
+                    resultcode = client.ApplyCustomerPlansScheduleStatus(MSISDN, scheduledActions);
                     if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
                         return true;
@@ -2271,14 +2302,14 @@ namespace LP.WSC.Micro.ExternalApis
         /// <param name="transactionID"></param>
         /// <param name="status"></param>
         /// <param name="responseCode"></param>
-        public void UpdateServiceStatus(int transactionID, ServiceStatus status ,out ResponseCode responseCode)
+        public void UpdateServiceStatus(int transactionID, ServiceStatus status, out ResponseCode responseCode)
         {
-            using(WSCEntities db=new WSCEntities())
+            using (WSCEntities db = new WSCEntities())
             {
                 ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == transactionID);
-                if(servicepayment != null)
+                if (servicepayment != null)
                 {
-                    if(status == ServiceStatus.Success)
+                    if (status == ServiceStatus.Success)
                     {
                         servicepayment.UpdateStatusDate = DateTime.Now;
                         servicepayment.Status = (int)status;
@@ -2300,7 +2331,7 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = ResponseCode.transactionidnotfound;
                 }
             }
-            
+
         }
 
 
