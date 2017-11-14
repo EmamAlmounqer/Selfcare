@@ -328,11 +328,13 @@ namespace LP.WSC.Micro.AutoRechargeDetails
                                 if (Convert.ToInt32(paymentresponse.Status) == -100)
                                 {
                                     responseCode = -12;
+                                    HttpClientContext.Add("ResponseCode", "-12");//INSUFFICIENTFUNDS
                                     return false;
                                 }
                                 else if (Convert.ToInt32(paymentresponse.Status) == 13)
                                 {
                                     responseCode = -7;
+                                    HttpClientContext.Add("ResponseCode", "-7");//Spendlimitreached
                                     return false;
                                 }
                                 ThresholdTransaction thresholdTransaction = AddNewThresholdTransaction(itemThreshold.Id, paymentresponse.PaymentTransactionsId, db);
@@ -413,6 +415,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails
                 else
                 {
                     responseCode = -5;
+                    HttpClientContext.Add("ResponseCode", "-5");//number not found
+
                 }
             }
             HttpClientContext.Add("uniqueDeviceId", emailAddresss);//to NotificationEngine

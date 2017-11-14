@@ -102,6 +102,10 @@ namespace LP.WSC.Micro.Termination
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
             }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Accountnotfound].Result;
+            }
             else
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

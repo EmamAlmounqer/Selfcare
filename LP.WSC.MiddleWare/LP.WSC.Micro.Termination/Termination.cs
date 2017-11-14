@@ -217,6 +217,7 @@ namespace LP.WSC.Micro.Termination
             {
                 using (WSCEntities db = new WSCEntities())
                 {
+                    ResultCode resultcode = null;
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
                     string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
@@ -225,7 +226,8 @@ namespace LP.WSC.Micro.Termination
                     {
                         if (registration.ScheduledActionDate != null)
                         {
-                            if (CancelCustomerPlansSuspension(msisdn, eScheduledAction.Termination))
+                            resultcode = CancelCustomerPlansSuspension(msisdn, eScheduledAction.Termination);
+                            if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
@@ -238,6 +240,11 @@ namespace LP.WSC.Micro.Termination
                                 registration.ScheduledActionDate = null;
                                 registration.TerminationReason = null;
                                 db.SaveChanges();
+                            }
+                            else if (resultcode.ErrorCode == "070")
+                            {
+                                responseCode = -3;
+                                return false;
                             }
                             else
                             {
@@ -334,7 +341,7 @@ namespace LP.WSC.Micro.Termination
         /// <param name="MSISDN"></param>
         /// <param name="eAction"></param>
         /// <returns></returns>
-        private bool CancelCustomerPlansSuspension(string MSISDN, eScheduledAction eAction)
+        private ResultCode CancelCustomerPlansSuspension(string MSISDN, eScheduledAction eAction)
         {
             PlanServices.ResultCode resultcode = null;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
@@ -352,18 +359,18 @@ namespace LP.WSC.Micro.Termination
                     }
                     if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
-                        return true;
+                        return resultcode;
                     }
                     else
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
-                        return false;
+                        return resultcode;
                     }
                 }
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", " ex: " + ex);
-                    return false;
+                    return resultcode;
                 }
             }
         }
