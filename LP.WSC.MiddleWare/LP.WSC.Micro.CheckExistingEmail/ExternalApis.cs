@@ -2096,6 +2096,7 @@ namespace LP.WSC.Micro.ExternalApis
             PlanServices.NextRenewalDetails nextrenewaldetails = null;
             using (WSCEntities db = new WSCEntities())
             {
+                PlanServices.ResultCode resultcode = null;
                 Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (registration == null)
                 {
@@ -2116,7 +2117,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            if (CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction))
+                            resultcode = CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                            if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
@@ -2130,6 +2132,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 db.SaveChanges();
                                 responseCode = ResponseCode.Success;
                                 return true;
+                            }
+                            else if (resultcode.ErrorCode == "070")
+                            {
+                                responseCode = ResponseCode.Accountnotfound;
+                                return false;
                             }
                             else
                             {
@@ -2152,8 +2159,10 @@ namespace LP.WSC.Micro.ExternalApis
                         bool IsTerminationScheduled = registration.IsTerminationScheduled ?? false;
                         if (registration.ScheduledActionDate != null && IsTerminationScheduled)
                         {
-                            if (CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction))
+                            resultcode = CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                            if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                             {
+
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
                                     Action = eScheduledActionHistory.CancelTermination.ToString(),
@@ -2167,6 +2176,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 db.SaveChanges();
                                 responseCode = ResponseCode.Success;
                                 return true;
+                            }
+                            else if (resultcode.ErrorCode == "070")
+                            {
+                                responseCode = ResponseCode.Accountnotfound;
+                                return false;
                             }
                             else
                             {
@@ -2336,7 +2350,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        private bool CancleCustomerPlansScheduleStatus(string MSISDN, eScheduledAction eAction)
+        private PlanServices.ResultCode CancleCustomerPlansScheduleStatus(string MSISDN, eScheduledAction eAction)
         {
             PlanServices.ResultCode resultcode = null;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
@@ -2354,18 +2368,18 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
-                        return true;
+                        return resultcode;
                     }
                     else
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
-                        return false;
+                        return resultcode;
                     }
                 }
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", " ex: " + ex);
-                    return false;
+                    return resultcode;
                 }
             }
         }

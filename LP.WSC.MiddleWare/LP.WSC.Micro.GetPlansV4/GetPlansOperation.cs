@@ -63,10 +63,6 @@ namespace LP.WSC.Micro.GetPlansV4
             {
                 Email = ClientContext.Instance["Email"].Trim();
             }
-         
-
-
-
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
             Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes, out responseCode);
@@ -85,15 +81,15 @@ namespace LP.WSC.Micro.GetPlansV4
         {
             PackagePriceResponse Response = new PackagePriceResponse();
             string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                Email = ClientContext.Instance["Email"].Trim();
-            }
-            else
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
-            }
+            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
+            //    Email = ClientContext.Instance["Email"].Trim();
+            //}
+            //else
+            //{
+            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Response;
+            //}
 
             GetPlans getPlansObj = new GetPlans();
             int responseCode = -1;
@@ -181,8 +177,6 @@ namespace LP.WSC.Micro.GetPlansV4
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-
-
 
         public IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN)
         {
