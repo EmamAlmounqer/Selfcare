@@ -316,7 +316,7 @@ namespace LP.WSC.Micro.ChangeNumber
                         }
 
                         HomeScreenNotification homeNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.MNPInProgress);
-                        CommonUtilites.HomeNotificationStatusId(RegId, homeNotification.DependNotificationIDs);
+                        CommonUtilites.HomeNotificationStatusId(RegId, homeNotification.DependNotificationIDs, homeNotification.ID);
                         if (homeNotification != null)
                         {
                             db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification()

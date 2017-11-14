@@ -249,7 +249,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             db.SaveChanges();
 
                             HomeScreenNotification homeNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.MNPInProgress);
-                            CommonUtilites.HomeNotificationStatusId(regId, homeNotification.DependNotificationIDs);
+                            CommonUtilites.HomeNotificationStatusId(regId, homeNotification.DependNotificationIDs, homeNotification.ID);
                             if (homeNotification != null)
                             {
                                 db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification()

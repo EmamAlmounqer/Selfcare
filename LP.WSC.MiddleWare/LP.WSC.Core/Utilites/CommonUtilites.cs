@@ -1373,22 +1373,24 @@ namespace LP.WSC.Core.Utilites
             return checkidstatus;
         }
 
-        public static void HomeNotificationStatusId(int regId, string dependNotificationIDs)
+        public static void HomeNotificationStatusId(int regId, string dependNotificationIDs,int homeScreenNotificationID)
         {
 
             using (WSCEntities db = new WSCEntities())
             {
                 if (dependNotificationIDs != null)
                 {
-                    RegistrationHomeScreenNotification registrationhomescreennotification = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegID == regId);
+                    List<RegistrationHomeScreenNotification> registrationhomescreennotifications = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).Where(x => x.RegID == regId && x.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
 
-                    if (registrationhomescreennotification != null && dependNotificationIDs.ToIntegerList().Any(x=>x.Equals(registrationhomescreennotification.HSNID)))
+                    foreach (RegistrationHomeScreenNotification notification in registrationhomescreennotifications)
                     {
-                        registrationhomescreennotification.StatusId = (int)eHomeNotificationStatusId.Invisible;
-                        db.SaveChanges();
+                        if (notification != null && notification.HomeScreenNotification.DependNotificationIDs.ToIntegerList().Any(p => p.Equals(homeScreenNotificationID)))
+                        {
+                            notification.StatusId = (int)eHomeNotificationStatusId.Invisible;
+                            db.SaveChanges();
+                        }
                     }
                 }
-
             }
         }
 
