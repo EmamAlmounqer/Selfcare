@@ -622,6 +622,15 @@ namespace LP.WSC.Micro.ExternalApis
             return UsageHistoryResponseobj;
         }
 
+        public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate)
+        {
+            PaymentHistoryLogs getPaymentTransactionsHistoryeobj = new PaymentHistoryLogs();
+            ResponseCode responseCode = new ResponseCode();
+            getPaymentTransactionsHistoryeobj = ExternalApisObj.GetPaymentTransactionsHistory(email, fromDate, toDate, out responseCode);
+            getPaymentTransactionsHistoryeobj.Response = (new ValidationMsg())[responseCode].Result;
+            return getPaymentTransactionsHistoryeobj;
+        }
+
 
         public CustomerAge GetCustomerAge(string email)
         {

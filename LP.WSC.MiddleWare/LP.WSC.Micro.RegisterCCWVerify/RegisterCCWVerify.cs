@@ -240,9 +240,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     amount = GetPlanPrice(regId, Services, out PlanIDs);
                     foreach (int item in PlanIDs.OrderBy(p => p))
                     {
-                        if (!string.IsNullOrEmpty(plansList))
+                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
                             plansList += "-";
-                        plansList += Services.FirstOrDefault(p => p.Id == item).ServiceNameEn;
+                        if (Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
+                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == eServiceType.DATA).ServiceNameEn;
+                    }
+                    foreach (int item in PlanIDs.OrderBy(p => p))
+                    {
+                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
+                            plansList += "-";
+                        if (Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
+                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != eServiceType.DATA).ServiceNameEn;
                     }
                     HttpClientContext.Add("uniqueDeviceId", emailAddresss);
                     deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];

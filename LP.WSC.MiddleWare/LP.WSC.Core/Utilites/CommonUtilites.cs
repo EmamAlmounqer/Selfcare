@@ -1380,9 +1380,9 @@ namespace LP.WSC.Core.Utilites
             {
                 if (dependNotificationIDs != null)
                 {
-                    List<RegistrationHomeScreenNotification> registrationhomescreennotifications = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).Where(x => x.RegID == regId && x.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
+                    List<RegistrationHomeScreenNotification> registrationHomeScreenNotifications = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).Where(x => x.RegID == regId && x.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
 
-                    foreach (RegistrationHomeScreenNotification notification in registrationhomescreennotifications)
+                    foreach (RegistrationHomeScreenNotification notification in registrationHomeScreenNotifications)
                     {
                         if (notification != null && notification.HomeScreenNotification.DependNotificationIDs.ToIntegerList().Any(p => p.Equals(homeScreenNotificationID)))
                         {
@@ -1991,6 +1991,8 @@ namespace LP.WSC.Core.Utilites
         DECLINED = 2,
     }
 
+
+
     [Serializable]
     public enum PlanType
     {
@@ -2136,6 +2138,32 @@ namespace LP.WSC.Core.Utilites
         EnableRecurringPaymentAgeCheck
 
     }
+
+    public enum ePaymentMethodServiceType
+    {
+        AutomaticRecharge,
+        Recharge,
+        Plans,
+        Booster,
+        Roaming,
+        HibernateCharge,
+    }
+    public enum ePaymentMethod
+    {
+        Voucher,
+        CreditTransfer,
+        CreditCard,
+        Balance
+    }
+
+    public static class SREPaymentActions
+    {
+        public const string DirectSubscribe = "directsubscribe";
+        public const string Subscribe = "subscribe";
+        public const string Renew = "renew";
+        public const string HibernateCharge = "hibernate charge";
+    }
+
     public static class ExtensionMethods
     {
         public static List<int> ToIntegerList(this String str)
