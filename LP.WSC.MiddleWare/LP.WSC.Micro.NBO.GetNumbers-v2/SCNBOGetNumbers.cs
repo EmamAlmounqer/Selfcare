@@ -1,11 +1,11 @@
 ﻿using LP.WSC.Core.General;
-using LP.WSC.Micro.DataContact.NBO.GetNumbers;
+using LP.WSC.Micro.DataContact.NBO.GetNumbersV2;
 using System;
 using System.Collections.Generic;
 using System.ServiceModel;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.NBO.GetNumbers
+namespace LP.WSC.Micro.NBO.GetNumbersV2
 {
     public class SCNBOGetNumbers : ISCNBOGetNumbersV2, IGetNumbersV2
     {

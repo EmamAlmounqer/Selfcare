@@ -1,11 +1,12 @@
-﻿using LP.WSC.Micro.DataContact.NBO.GetNumbers;
+﻿
+using LP.WSC.Micro.DataContact.NBO.GetNumbersV2;
 using LP.WSC.NobillCommunicator;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 
-namespace LP.WSC.Micro.NBO.GetNumbers
+namespace LP.WSC.Micro.NBO.GetNumbersV2
 {
     public class NumberManager
     {
@@ -31,7 +32,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers
         internal SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, int pageNumber = 1, int pageSize = 10, bool containClosetNumbers = false)
         {
             bool IsRecommendedNumber = false;
-            List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
+
             Random rnd = new Random();
             NobillCommunicator.NumberManagementCalls.Response numberCollection = null;
             SearchNumbersWithVanityLevelResponse SearchResult = new SearchNumbersWithVanityLevelResponse();
@@ -64,7 +65,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers
                 {
                     foreach(var number in  convertToList(numberCollection.Numbers).Select(z => z.phoneNumber).ToList())
                     {
-                        SearchResult.AvailableNumbers.Add(new AvailableNumbersWithVanityLevel { MSISDN = number, VanityLevel = rnd.Next(1, 4) });
+                        SearchResult.ListResult.Add(new AvailableNumbersWithVanityLevel { MSISDN = number, VanityLevel = rnd.Next(1, 4) });
                     }
                 }
             }

@@ -1,4 +1,4 @@
-﻿using LP.WSC.Micro.DataContact.NBO.GetNumbers;
+﻿using LP.WSC.Micro.DataContact.NBO.GetNumbersV2;
 using System;
 using System.Collections.Generic;
 using System.Linq;

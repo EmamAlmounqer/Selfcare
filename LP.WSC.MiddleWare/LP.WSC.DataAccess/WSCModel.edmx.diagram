@@ -229,6 +229,9 @@
         <AssociationConnector Association="VMWSCModel.FK_ServicePayment_PaymentStatus" />
         <AssociationConnector Association="VMWSCModel.FK_ServicePayment_Services" />
         <AssociationConnector Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment" />
+        <EntityTypeShape EntityType="VMWSCModel.PromotionHistory" Width="1.5" PointX="8" PointY="80.875" />
+        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoCode" />
+        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoDiscount" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
