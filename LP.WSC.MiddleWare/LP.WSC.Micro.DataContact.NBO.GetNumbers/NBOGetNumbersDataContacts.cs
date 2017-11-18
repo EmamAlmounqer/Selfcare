@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
-namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
+namespace LP.WSC.Micro.DataContact.NBO.GetNumbersV2
 {
     [Serializable]
     [DataContract]
@@ -17,15 +17,7 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
         public string DeliveryFees { set; get; }
     }
 
-    [Serializable]
-    [DataContract]
-    public class AvailableNumbersWithVanityLevel
-    {
-        [DataMember]
-        public string MSISDN { set; get; }
-        [DataMember]
-        public int VanityLevel { set; get; }
-    }
+
     [Serializable]
     [DataContract]
     public class AvailableNumbersResponse : ReturnResponse
@@ -55,21 +47,4 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
         }
     }
 
-    [Serializable]
-    [DataContract]
-    public class SearchNumbersWithVanityLevelResponse : ReturnResponse
-    {
-        [DataMember]
-        public AvailableNumbersWithVanityLevel AvailableNumber { get; set; }
-        [DataMember]
-        public bool IsRecommendedNumber { get; set; }
-        [DataMember]
-        public List<AvailableNumbersWithVanityLevel> AvailableNumbers { set; get; }
-        public SearchNumbersWithVanityLevelResponse()
-            : base()
-        {
-            AvailableNumbers = new List<AvailableNumbersWithVanityLevel>();
-            AvailableNumber = new AvailableNumbersWithVanityLevel();
-        }
-    }
 }

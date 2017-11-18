@@ -113,9 +113,9 @@
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.GetNumbers\LP.WSC.Micro.DataContact.NBO.GetNumbers.csproj">
-      <Project>{a77eb70b-53c5-45c9-9edd-ac274a7d280d}</Project>
-      <Name>LP.WSC.Micro.DataContact.NBO.GetNumbers</Name>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBO.GetNumbersV2\LP.WSC.Micro.DataContact.NBO.GetNumbersV2.csproj">
+      <Project>{46f3649c-e300-4e4e-b8ca-4baa2ae6efe7}</Project>
+      <Name>LP.WSC.Micro.DataContact.NBO.GetNumbersV2</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
@@ -137,7 +137,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>49739</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.NBO.GetNumbers</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.NBO.GetNumbersV2</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>
