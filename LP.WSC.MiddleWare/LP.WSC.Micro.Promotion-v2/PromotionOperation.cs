@@ -82,7 +82,36 @@ namespace LP.WSC.Micro.PromotionV2
 
         }
 
-        
+        public ValidatePromoCode RedeemPromoCode(string promoCode)
+        {
+            ValidatePromoCode Response = new ValidatePromoCode();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                Response.Promotion = new DataContract.Promotion.Promotion { Type = "FreePlan", Value = 125 };
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+        public ValidatePromoCode ValidatePromoCode(string promoCode)
+        {
+            ValidatePromoCode Response = new ValidatePromoCode();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                Response.Promotion = new DataContract.Promotion.Promotion { Type = "FreePlan", Value = 125 };
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
 
-    }
+        }
 }

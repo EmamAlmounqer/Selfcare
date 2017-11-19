@@ -4,13 +4,17 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{EDFA4E7C-9BD8-4300-ACBB-E03A1C4B0787}</ProjectGuid>
+    <ProjectGuid>{46F3649C-E300-4E4E-B8CA-4BAA2AE6EFE7}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
-    <RootNamespace>LP.WSC.Micro.DataContract.AccountStatement</RootNamespace>
-    <AssemblyName>LP.WSC.Micro.DataContract.AccountStatement</AssemblyName>
+    <RootNamespace>LP.WSC.Micro.DataContact.NBO.GetNumbers</RootNamespace>
+    <AssemblyName>LP.WSC.Micro.DataContact.NBO.GetNumbers</AssemblyName>
     <TargetFrameworkVersion>v4.6.1</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
+    <SccProjectName>SAK</SccProjectName>
+    <SccLocalPath>SAK</SccLocalPath>
+    <SccAuxPath>SAK</SccAuxPath>
+    <SccProvider>SAK</SccProvider>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -43,19 +47,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="AccountStatementContract.cs" />
-    <Compile Include="ISCAccountStatement.cs" />
+    <Compile Include="ISCNBOGetNumbers.cs" />
+    <Compile Include="NBOGetNumbersDataContacts.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
-      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
-      <Name>LP.Core.Utilities</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
       <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

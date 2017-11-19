@@ -10,6 +10,7 @@ using LP.WSC.Core.SessionsManagement;
 using VMSA.Common.ErrorHandling;
 using LP.WSC.Micro.DataContract.Promotion;
 using LP.WSC.Core.Integration;
+using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.PromotionV2
 {
@@ -268,5 +269,122 @@ namespace LP.WSC.Micro.PromotionV2
             }
             return result;
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="promoCode"></param>
+        /// <param name="regId"></param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public LP.WSC.Micro.DataContract.Promotion.Promotion RedeemPromoCode(string promoCode ,int regId ,ResponseCode responseCode)
+        {
+            PromoCode promocode = null;
+            Booked_Numbers bookednumber = null;
+            LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
+            using (WSCEntities db = new WSCEntities())
+            {
+                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus==1) );
+                PromotionHistory chechUesrResveThePromo =db.PromotionHistory.FirstOrDefault(x => x.PromoCodeID == promocode.ID && x.RegID == regId);
+                if (bookednumber != null)
+                {
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    if (promocode != null)
+                    {
+                        promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                        if (promotion != null) // todo check in PlanServiecs 
+                        {
+                            if (promocode.MaxNumberOfUses == -1)
+                            {
+
+                                if (chechUesrResveThePromo != null)
+                                {
+                                    CancelPromotionEquation(Convert.ToInt32(chechUesrResveThePromo.PromoCodeID));
+                                    chechUesrResveThePromo.PromoCodeID = null;
+                                }
+                                // to do redem promo
+                                db.SaveChanges();
+                                return promotion;
+                            }
+                            else
+                            {
+                                int reservationcodecount = db.PromotionHistory.Where(x => x.PromoCodeID == promocode.ID).Count();
+                                if (reservationcodecount < promocode.MaxNumberOfUses)
+                                {
+                                    if (chechUesrResveThePromo != null)
+                                    {
+                                        CancelPromotionEquation(Convert.ToInt32(chechUesrResveThePromo.PromoCodeID));
+                                        chechUesrResveThePromo.PromoCodeID = null;
+                                    }
+                                    // to do redem promo
+                                    if (promocode.MaxNumberOfUses - reservationcodecount == 1)
+                                    {
+                                        promocode.Status = 2;
+                                    }
+                                    
+                                    db.SaveChanges();
+                                    return promotion;
+                                }
+                                else
+                                {
+                                    return promotion;
+                                }
+                            }
+
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                            return promotion;
+                        }
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                        return promotion;
+                    }
+                }
+                else
+                {
+                    responseCode = ResponseCode.PhoneNumberNotFound;
+                    return promotion;
+                }
+            }
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="promoCode"></param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public LP.WSC.Micro.DataContract.Promotion.Promotion ValidatePromoCode(string promoCode, ResponseCode responseCode)
+        {
+            PromoCode promocode = null;
+            LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
+            using (WSCEntities db = new WSCEntities())
+            {
+                promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                if (promocode != null)
+                {
+                    promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                    if (promotion != null)// todo check in PlanServiecs 
+                    {
+                        responseCode = ResponseCode.Success;
+                        return promotion;
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                        return promotion;
+                    }
+                }
+                else
+                {
+                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                    return promotion;
+                }
+            }
+
+        }
     }
+   
 }

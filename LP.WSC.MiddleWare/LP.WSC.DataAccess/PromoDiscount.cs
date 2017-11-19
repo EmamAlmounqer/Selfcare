@@ -23,6 +23,8 @@ public partial class PromoDiscount
 
         this.PromoCode = new HashSet<PromoCode>();
 
+        this.PromotionHistory = new HashSet<PromotionHistory>();
+
     }
 
 
@@ -41,6 +43,8 @@ public partial class PromoDiscount
     public virtual ICollection<PromoCode> PromoCode { get; set; }
 
     public virtual PromoDiscountType PromoDiscountType { get; set; }
+
+    public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
 
 }
 

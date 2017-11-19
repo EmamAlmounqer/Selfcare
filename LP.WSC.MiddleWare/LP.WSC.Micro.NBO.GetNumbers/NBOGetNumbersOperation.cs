@@ -1,7 +1,7 @@
 ﻿using LP.WSC.Core.General;
-using LP.WSC.Micro.DataContact.NBO.GetNumbers;
+using LP.WSC.Micro.DataContact.NBO.GetNumbersV2;
 
-namespace LP.WSC.Micro.NBO.GetNumbers
+namespace LP.WSC.Micro.NBO.GetNumbersV2
 {
     public class NBOGetNumbersOperation : OperationBase
     {

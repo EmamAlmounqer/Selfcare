@@ -606,6 +606,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public List<UsageHistory> UsageHistory { get; set; }
+        [DataMember]
+        public string Amount { get; set; }
     }
 
     [Serializable]
@@ -620,8 +622,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public double Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
-        [DataMember]
-        public decimal Amount { get; set; }
     }
 
     public class SizeType

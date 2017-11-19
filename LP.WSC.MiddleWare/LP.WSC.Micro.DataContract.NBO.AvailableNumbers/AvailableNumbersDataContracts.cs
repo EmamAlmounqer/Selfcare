@@ -18,7 +18,16 @@ namespace LP.WSC.Micro.DataContract.NBO.AvailableNumbers
         public string phoneNumber { set; get; }
     }
 
-   
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbersWithVanityLevel
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public int VanityLevel { set; get; }
+    }
+
     [Serializable]
     [DataContract]
     public class AvailableNumbersResponse : ReturnResponse
@@ -29,6 +38,22 @@ namespace LP.WSC.Micro.DataContract.NBO.AvailableNumbers
             : base()
         {
             ListResult = new List<string>();
+        }
+    }
+
+
+
+
+    [Serializable]
+    [DataContract]
+    public class AvailableNumbersWithVanityLevelResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<AvailableNumbersWithVanityLevel> AvailableNumbers { set; get; }
+        public AvailableNumbersWithVanityLevelResponse()
+            : base()
+        {
+            AvailableNumbers = new List<NBO.AvailableNumbers.AvailableNumbersWithVanityLevel>();
         }
     }
 }

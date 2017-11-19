@@ -292,6 +292,8 @@ public partial class WSCEntities : DbContext
 
     public DbSet<ServicePayment> ServicePayment { get; set; }
 
+    public DbSet<PromotionHistory> PromotionHistory { get; set; }
+
 }
 
 }

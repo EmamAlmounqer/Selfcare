@@ -3,7 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Runtime.Serialization;
 
-namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
+namespace LP.WSC.Micro.DataContact.NBO.GetNumbersV2
 {
     [Serializable]
     [DataContract]
@@ -16,6 +16,8 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
         [DataMember]
         public string DeliveryFees { set; get; }
     }
+
+
     [Serializable]
     [DataContract]
     public class AvailableNumbersResponse : ReturnResponse
@@ -44,4 +46,5 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
             ListResult = new List<string>();
         }
     }
+
 }

@@ -1,11 +1,11 @@
-﻿using LP.WSC.Micro.DataContact.NBO.GetNumbers;
+﻿using LP.WSC.Micro.DataContact.NBO.GetNumbersV2;
 using LP.WSC.NobillCommunicator;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 
-namespace LP.WSC.Micro.NBO.GetNumbers
+namespace LP.WSC.Micro.NBO.GetNumbersV2
 {
     public class NumberManager
     {

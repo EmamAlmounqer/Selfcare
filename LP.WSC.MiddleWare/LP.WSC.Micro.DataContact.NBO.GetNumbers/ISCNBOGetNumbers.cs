@@ -2,7 +2,7 @@
 using System.ServiceModel.Web;
 
 
-namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
+namespace LP.WSC.Micro.DataContact.NBO.GetNumbersV2
 {
     [ServiceContract]
     public interface ISCNBOGetNumbers
@@ -20,4 +20,6 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbers
          BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SearchNumber?searchPattern={searchPattern}&MNCCode={MNCCode}&pageSize={pageSize}&pageNumber={pageNumber}&containClosetNumbers={containClosetNumbers}")]
         SearchNumbersResponse SearchNumber(string searchPattern, string MNCCode, int pageSize, int pageNumber, bool containClosetNumbers = false);
     }
+
+
 }

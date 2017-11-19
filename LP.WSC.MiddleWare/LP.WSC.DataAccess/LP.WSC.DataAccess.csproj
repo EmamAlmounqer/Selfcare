@@ -312,6 +312,9 @@
     <Compile Include="PromoStatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="PromotionHistory.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="PromotionType.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
