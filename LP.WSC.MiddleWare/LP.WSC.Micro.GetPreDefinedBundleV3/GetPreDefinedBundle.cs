@@ -12,6 +12,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV3
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
+        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
         /// <summary>
         /// Get PreDefined Bundles
         /// </summary>
@@ -42,6 +43,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV3
                     {
                         resultCode = client.GetAvailablePredefinedPlans(null, null, out PredefinedPlanService);
                         responseCode = resultCode.ErrorCode;
+                    }
+                }
+                if (!string.IsNullOrEmpty(_excludedPredefinedPlansIds))
+                {
+                    List<int> excludedPredefinedPlansIds = _excludedPredefinedPlansIds.Split(',').Select(p => int.Parse(p)).ToList();
+                    if (excludedPredefinedPlansIds.Count > 0)
+                    {
+                        PredefinedPlanService = PredefinedPlanService.Where(p => !excludedPredefinedPlansIds.Contains(p.Id)).ToList();
                     }
                 }
                 if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
