@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.AccountStatement
 {
     public class AccountStatementOperation : OperationBase
     {
-        public booleanResult SendAccountStatement()
+        public booleanResult SendAccountStatement(string date)
         {
             booleanResult Response = new booleanResult();
             string Email = string.Empty;
