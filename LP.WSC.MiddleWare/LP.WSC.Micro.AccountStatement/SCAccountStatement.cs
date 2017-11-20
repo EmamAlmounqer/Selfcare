@@ -10,10 +10,10 @@ namespace LP.WSC.Micro.AccountStatement
 
     public class SCAccountStatement : ISCAccountStatement, IAccountStatement
     {
-        public booleanResult SendAccountStatement()
+        public booleanResult SendAccountStatement(string date)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { {"date", date } };
             booleanResult returnParam = new booleanResult();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.AccountStatement
                 {
                     using (AccountStatementOperation opration = new AccountStatementOperation())
                     {
-                        returnParam = opration.SendAccountStatement();
+                        returnParam = opration.SendAccountStatement(date);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SendAccountStatement");
                         return returnParam;
