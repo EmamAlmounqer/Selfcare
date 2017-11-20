@@ -23,4 +23,12 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Number" nillable="true" type="tns:Number" />
+  <xs:complexType name="NumberResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Code" type="xs:int" />
+      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Number" nillable="true" type="tns:Number" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NumberResponse" nillable="true" type="tns:NumberResponse" />
 </xs:schema>

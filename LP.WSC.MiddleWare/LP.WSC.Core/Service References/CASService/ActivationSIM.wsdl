@@ -91,6 +91,12 @@
   <wsdl:message name="IActivationSIM_MNPNumberChangeCallbackEx_OutputMessage">
     <wsdl:part name="parameters" element="tns:MNPNumberChangeCallbackExResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationSIM_MNPSystemCallback_InputMessage">
+    <wsdl:part name="parameters" element="tns:MNPSystemCallback" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_MNPSystemCallback_OutputMessage">
+    <wsdl:part name="parameters" element="tns:MNPSystemCallbackResponse" />
+  </wsdl:message>
   <wsdl:message name="IActivationSIM_SubmitPortInRequest_InputMessage">
     <wsdl:part name="parameters" element="tns:SubmitPortInRequest" />
   </wsdl:message>
@@ -205,6 +211,18 @@
   <wsdl:message name="IActivationSIM_GetIDNumberActivatedSIMs_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetIDNumberActivatedSIMsResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationSIM_ActivateTestSIM_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateTestSIM" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_ActivateTestSIM_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivateTestSIMResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_ResubmitPortINDocuments_InputMessage">
+    <wsdl:part name="parameters" element="tns:ResubmitPortINDocuments" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_ResubmitPortINDocuments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ResubmitPortINDocumentsResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationSIM">
     <wsdl:operation name="ActivateSIM">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/ActivateSIM" message="tns:IActivationSIM_ActivateSIM_InputMessage" />
@@ -257,6 +275,10 @@
     <wsdl:operation name="MNPNumberChangeCallbackEx">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/MNPNumberChangeCallbackEx" message="tns:IActivationSIM_MNPNumberChangeCallbackEx_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/MNPNumberChangeCallbackExResponse" message="tns:IActivationSIM_MNPNumberChangeCallbackEx_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="MNPSystemCallback">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/MNPSystemCallback" message="tns:IActivationSIM_MNPSystemCallback_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/MNPSystemCallbackResponse" message="tns:IActivationSIM_MNPSystemCallback_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="SubmitPortInRequest">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/SubmitPortInRequest" message="tns:IActivationSIM_SubmitPortInRequest_InputMessage" />
@@ -333,6 +355,14 @@
     <wsdl:operation name="GetIDNumberActivatedSIMs">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/GetIDNumberActivatedSIMs" message="tns:IActivationSIM_GetIDNumberActivatedSIMs_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/GetIDNumberActivatedSIMsResponse" message="tns:IActivationSIM_GetIDNumberActivatedSIMs_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ActivateTestSIM">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/ActivateTestSIM" message="tns:IActivationSIM_ActivateTestSIM_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/ActivateTestSIMResponse" message="tns:IActivationSIM_ActivateTestSIM_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ResubmitPortINDocuments">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/ResubmitPortINDocuments" message="tns:IActivationSIM_ResubmitPortINDocuments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/ResubmitPortINDocumentsResponse" message="tns:IActivationSIM_ResubmitPortINDocuments_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IActivationSIM" type="tns:IActivationSIM">
@@ -447,6 +477,15 @@
     </wsdl:operation>
     <wsdl:operation name="MNPNumberChangeCallbackEx">
       <soap:operation soapAction="http://tempuri.org/IActivationSIM/MNPNumberChangeCallbackEx" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="MNPSystemCallback">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/MNPSystemCallback" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -618,6 +657,24 @@
     </wsdl:operation>
     <wsdl:operation name="GetIDNumberActivatedSIMs">
       <soap:operation soapAction="http://tempuri.org/IActivationSIM/GetIDNumberActivatedSIMs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ActivateTestSIM">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/ActivateTestSIM" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ResubmitPortINDocuments">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/ResubmitPortINDocuments" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

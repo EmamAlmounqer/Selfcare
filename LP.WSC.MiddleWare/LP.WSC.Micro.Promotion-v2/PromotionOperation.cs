@@ -88,7 +88,7 @@ namespace LP.WSC.Micro.PromotionV2
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                Response.Promotion = new DataContract.Promotion.Promotion { Type = "FreePlan", Value = 125 };
+                Response.Promotion = new DataContract.Promotion.Promotion { Type = "Booster", Value = 125 };
                 return Response;
             }
             else
@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.PromotionV2
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                Response.Promotion = new DataContract.Promotion.Promotion { Type = "FreePlan", Value = 125 };
+                Response.Promotion = new DataContract.Promotion.Promotion { Type = "Booster", Value = 125 };
                 return Response;
             }
             else

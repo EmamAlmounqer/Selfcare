@@ -183,6 +183,83 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NumberResponse", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.NumberManagement")]
+    [System.SerializableAttribute()]
+    public partial class NumberResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.NobillCommunicator.NumberManagementCalls.Number NumberField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Message {
+            get {
+                return this.MessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
+                    this.MessageField = value;
+                    this.RaisePropertyChanged("Message");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.NobillCommunicator.NumberManagementCalls.Number Number {
+            get {
+                return this.NumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NumberField, value) != true)) {
+                    this.NumberField = value;
+                    this.RaisePropertyChanged("Number");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="NumberManagementCalls.INumberManagementCalls")]
     public interface INumberManagementCalls {
@@ -210,6 +287,36 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbers", ReplyAction="http://tempuri.org/INumberManagementCalls/GetRandomNumbersResponse")]
         System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetRandomNumbersAsync(string pattern, int pageSize);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumber", ReplyAction="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumberResponse")]
+        LP.WSC.NobillCommunicator.NumberManagementCalls.Response GetAndReserveFreeNumber(int category);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumber", ReplyAction="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumberResponse")]
+        System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetAndReserveFreeNumberAsync(int category);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/ReserveVanityNumber", ReplyAction="http://tempuri.org/INumberManagementCalls/ReserveVanityNumberResponse")]
+        int ReserveVanityNumber(string number, int vanity);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/ReserveVanityNumber", ReplyAction="http://tempuri.org/INumberManagementCalls/ReserveVanityNumberResponse")]
+        System.Threading.Tasks.Task<int> ReserveVanityNumberAsync(string number, int vanity);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanity", ReplyAction="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityResponse")]
+        LP.WSC.NobillCommunicator.NumberManagementCalls.Response SearchNumbersWithVanity(string pattern, int[] lstVanityIds, int pageSize, int pageIndex);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanity", ReplyAction="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityResponse")]
+        System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> SearchNumbersWithVanityAsync(string pattern, int[] lstVanityIds, int pageSize, int pageIndex);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbersWithVanity", ReplyAction="http://tempuri.org/INumberManagementCalls/GetRandomNumbersWithVanityResponse")]
+        LP.WSC.NobillCommunicator.NumberManagementCalls.Response GetRandomNumbersWithVanity(string pattern, int[] lstVanityIds, int pageSize);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbersWithVanity", ReplyAction="http://tempuri.org/INumberManagementCalls/GetRandomNumbersWithVanityResponse")]
+        System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetRandomNumbersWithVanityAsync(string pattern, int[] lstVanityIds, int pageSize);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetNumberDetails", ReplyAction="http://tempuri.org/INumberManagementCalls/GetNumberDetailsResponse")]
+        LP.WSC.NobillCommunicator.NumberManagementCalls.NumberResponse GetNumberDetails(string number);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetNumberDetails", ReplyAction="http://tempuri.org/INumberManagementCalls/GetNumberDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.NumberResponse> GetNumberDetailsAsync(string number);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -269,6 +376,46 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetRandomNumbersAsync(string pattern, int pageSize) {
             return base.Channel.GetRandomNumbersAsync(pattern, pageSize);
+        }
+        
+        public LP.WSC.NobillCommunicator.NumberManagementCalls.Response GetAndReserveFreeNumber(int category) {
+            return base.Channel.GetAndReserveFreeNumber(category);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetAndReserveFreeNumberAsync(int category) {
+            return base.Channel.GetAndReserveFreeNumberAsync(category);
+        }
+        
+        public int ReserveVanityNumber(string number, int vanity) {
+            return base.Channel.ReserveVanityNumber(number, vanity);
+        }
+        
+        public System.Threading.Tasks.Task<int> ReserveVanityNumberAsync(string number, int vanity) {
+            return base.Channel.ReserveVanityNumberAsync(number, vanity);
+        }
+        
+        public LP.WSC.NobillCommunicator.NumberManagementCalls.Response SearchNumbersWithVanity(string pattern, int[] lstVanityIds, int pageSize, int pageIndex) {
+            return base.Channel.SearchNumbersWithVanity(pattern, lstVanityIds, pageSize, pageIndex);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> SearchNumbersWithVanityAsync(string pattern, int[] lstVanityIds, int pageSize, int pageIndex) {
+            return base.Channel.SearchNumbersWithVanityAsync(pattern, lstVanityIds, pageSize, pageIndex);
+        }
+        
+        public LP.WSC.NobillCommunicator.NumberManagementCalls.Response GetRandomNumbersWithVanity(string pattern, int[] lstVanityIds, int pageSize) {
+            return base.Channel.GetRandomNumbersWithVanity(pattern, lstVanityIds, pageSize);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> GetRandomNumbersWithVanityAsync(string pattern, int[] lstVanityIds, int pageSize) {
+            return base.Channel.GetRandomNumbersWithVanityAsync(pattern, lstVanityIds, pageSize);
+        }
+        
+        public LP.WSC.NobillCommunicator.NumberManagementCalls.NumberResponse GetNumberDetails(string number) {
+            return base.Channel.GetNumberDetails(number);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.NumberResponse> GetNumberDetailsAsync(string number) {
+            return base.Channel.GetNumberDetailsAsync(number);
         }
     }
 }

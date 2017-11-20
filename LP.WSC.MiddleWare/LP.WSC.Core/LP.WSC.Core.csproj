@@ -321,6 +321,9 @@
     <None Include="Service References\CASService\LP.WSC.Core.CASService.ActivateIMSIRangeForDummyIDResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.ActivateTestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CASService\LP.WSC.Core.CASService.ActivationReportCountersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public bool IsCustomerAllowedToChangeNumber { set; get; }
         [DataMember]
         public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
     }
 
     [Serializable]
@@ -83,6 +85,8 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public bool IsCustomerAllowedToChangeNumber { set; get; }
         [DataMember]
         public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
     }
 
     [Serializable]

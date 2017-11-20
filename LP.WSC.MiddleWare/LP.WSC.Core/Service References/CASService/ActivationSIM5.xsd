@@ -68,6 +68,17 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="UserDetailsMatchingRequest" nillable="true" type="tns:UserDetailsMatchingRequest" />
+  <xs:complexType name="MNPCallbackRequest">
+    <xs:sequence>
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Action" type="q9:CASEnums.MNPCallbackAction" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Donor" type="q10:MNPEnums.Operator" />
+      <xs:element minOccurs="0" name="NewNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OldNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RejectionReason" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="UsePortinFlag" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MNPCallbackRequest" nillable="true" type="tns:MNPCallbackRequest" />
   <xs:complexType name="DealerActivationListRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
@@ -87,25 +98,25 @@
       <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DateOfBirth" type="xs:dateTime" />
       <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
-      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="Documents" nillable="true" type="q9:ArrayOfDocument" />
+      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="Documents" nillable="true" type="q11:ArrayOfDocument" />
       <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
-      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Gender" type="q10:CASEnums.Gender" />
+      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Gender" type="q12:CASEnums.Gender" />
       <xs:element minOccurs="0" name="IDExpiryDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="IDIssueDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
-      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="IDType" type="q11:CASEnums.IDType" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="IDType" type="q13:CASEnums.IDType" />
       <xs:element minOccurs="0" name="IDTypeCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
-      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="PersonalPhoto" nillable="true" type="q12:BaseDocument" />
+      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="PersonalPhoto" nillable="true" type="q14:BaseDocument" />
       <xs:element minOccurs="0" name="RefernceCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RenewIDAutomatically" type="xs:boolean" />
       <xs:element minOccurs="0" name="RequestAppHost" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RequestAppName" nillable="true" type="xs:string" />
-      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Source" type="q13:CASEnums.Source" />
+      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Source" type="q15:CASEnums.Source" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="UpdateIdentityRequest" nillable="true" type="tns:UpdateIdentityRequest" />
@@ -117,25 +128,25 @@
       <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DateOfBirth" type="xs:dateTime" />
       <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
-      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="Documents" nillable="true" type="q14:ArrayOfDocument" />
+      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="Documents" nillable="true" type="q16:ArrayOfDocument" />
       <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
-      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Gender" type="q15:CASEnums.Gender" />
+      <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Gender" type="q17:CASEnums.Gender" />
       <xs:element minOccurs="0" name="IDExpiryDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="IDIssueDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="IDNumber" nillable="true" type="xs:string" />
-      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="IDType" type="q16:CASEnums.IDType" />
+      <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="IDType" type="q18:CASEnums.IDType" />
       <xs:element minOccurs="0" name="IDTypeCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Latitude" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Longitude" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="NationalityCode" nillable="true" type="xs:string" />
-      <xs:element xmlns:q17="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="PersonalPhoto" nillable="true" type="q17:BaseDocument" />
+      <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="PersonalPhoto" nillable="true" type="q19:BaseDocument" />
       <xs:element minOccurs="0" name="RefernceCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RenewIDAutomatically" type="xs:boolean" />
       <xs:element minOccurs="0" name="RequestAppHost" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="RequestAppName" nillable="true" type="xs:string" />
-      <xs:element xmlns:q18="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Source" type="q18:CASEnums.Source" />
+      <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="Source" type="q20:CASEnums.Source" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ChangeIdentityRequest" nillable="true" type="tns:ChangeIdentityRequest" />
@@ -150,8 +161,18 @@
   <xs:complexType name="TerminateSubscriptionRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
-      <xs:element xmlns:q19="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="StartPoint" nillable="true" type="q19:StartPoint" />
+      <xs:element xmlns:q21="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="StartPoint" nillable="true" type="q21:StartPoint" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="TerminateSubscriptionRequest" nillable="true" type="tns:TerminateSubscriptionRequest" />
+  <xs:complexType name="SubmitPortInRequest">
+    <xs:sequence>
+      <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="CustomerDetails" nillable="true" type="q22:CustomerInfo" />
+      <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General" minOccurs="0" name="MNPInfo" nillable="true" type="q23:MNPInfo" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SubmitPortInRequest" nillable="true" type="tns:SubmitPortInRequest" />
 </xs:schema>

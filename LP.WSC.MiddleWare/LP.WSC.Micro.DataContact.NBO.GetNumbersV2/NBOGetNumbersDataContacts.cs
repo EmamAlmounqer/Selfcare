@@ -15,6 +15,8 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbersV2
         public string price { set; get; }
         [DataMember]
         public string DeliveryFees { set; get; }
+        [DataMember]
+        public int VanityLevel { set; get; }
     }
 
     [Serializable]

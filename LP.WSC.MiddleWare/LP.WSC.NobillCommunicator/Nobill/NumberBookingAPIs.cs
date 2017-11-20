@@ -57,5 +57,55 @@ namespace LP.WSC.NobillCommunicator
             }
             return responseCode;
         }
+
+
+
+        public static NumberResponse GetNumberDetails(string MSISDN)
+        {
+            NumberResponse responseCode;
+
+            using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
+            {
+                //  serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                responseCode = serviceInstance.GetNumberDetails(MSISDN);
+            }
+            return responseCode;
+        }
+
+
+        public static NumberManagementCalls.Response SearchNumbersWithVanity(string searchPattern,int[] lstVanityIds, int pageSize, int pageIndex)
+        {
+            NumberManagementCalls.Response response = null;
+            using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
+            {
+                response = serviceInstance.SearchNumbersWithVanity(searchPattern,lstVanityIds, pageSize, pageIndex);
+            }
+
+            return response;
+        }
+
+
+        public static NumberManagementCalls.Response GetRandomNumbersWithVanity(string searchPattern, int[] lstVanityIds, int pageSize)
+        {
+            NumberManagementCalls.Response response = null;
+            using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
+            {
+                response = serviceInstance.GetRandomNumbersWithVanity(searchPattern, lstVanityIds, pageSize);
+            }
+            return response;
+        }
+
+
+        public static int ReserveVanityNumber(string MSISDN, int vanity)
+        {
+            int responseCode;
+            using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
+            {
+                responseCode = serviceInstance.ReserveVanityNumber(MSISDN,vanity);
+            }
+
+            return responseCode;
+        }
+
     }
 }

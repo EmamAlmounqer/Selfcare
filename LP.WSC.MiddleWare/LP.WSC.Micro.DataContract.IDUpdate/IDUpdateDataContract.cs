@@ -21,6 +21,13 @@ namespace LP.WSC.Micro.DataContract.IDUpdate
 
     [Serializable]
     [DataContract]
+    public class UpdateIDForMNPResubmissionResult : ReturnResponse
+    {
+
+    }
+
+    [Serializable]
+    [DataContract]
     public class Documents
     {
         [DataMember]

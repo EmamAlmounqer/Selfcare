@@ -284,4 +284,14 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ActivatedSIM" nillable="true" type="tns:ActivatedSIM" />
+  <xs:complexType name="ActivateTestResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="SIMActivation" nillable="true" type="tns:SIMActivation" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ActivateTestResponse" nillable="true" type="tns:ActivateTestResponse" />
 </xs:schema>

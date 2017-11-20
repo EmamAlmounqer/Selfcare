@@ -332,6 +332,9 @@ namespace LP.WSC.Core.CASService {
         private string ArabicNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ContactNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CustomerIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -405,6 +408,19 @@ namespace LP.WSC.Core.CASService {
                 if ((object.ReferenceEquals(this.ArabicNameField, value) != true)) {
                     this.ArabicNameField = value;
                     this.RaisePropertyChanged("ArabicName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ContactNumber {
+            get {
+                return this.ContactNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ContactNumberField, value) != true)) {
+                    this.ContactNumberField = value;
+                    this.RaisePropertyChanged("ContactNumber");
                 }
             }
         }
@@ -905,6 +921,7 @@ namespace LP.WSC.Core.CASService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.NumberChangeResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.ActivateIMSIRangeForDummyIDResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.ActivateTestResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.ActivationSIMResponse))]
     public partial class BusinessBaseResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1323,6 +1340,29 @@ namespace LP.WSC.Core.CASService {
                 if ((object.ReferenceEquals(this.ActivatedSIMsField, value) != true)) {
                     this.ActivatedSIMsField = value;
                     this.RaisePropertyChanged("ActivatedSIMs");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActivateTestResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response")]
+    [System.SerializableAttribute()]
+    public partial class ActivateTestResponse : LP.WSC.Core.CASService.BusinessBaseResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.CASService.SIMActivation SIMActivationField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.CASService.SIMActivation SIMActivation {
+            get {
+                return this.SIMActivationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SIMActivationField, value) != true)) {
+                    this.SIMActivationField = value;
+                    this.RaisePropertyChanged("SIMActivation");
                 }
             }
         }
@@ -2684,6 +2724,131 @@ namespace LP.WSC.Core.CASService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MNPCallbackRequest", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request")]
+    [System.SerializableAttribute()]
+    public partial class MNPCallbackRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.CASService.CASEnumsMNPCallbackAction ActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.CASService.MNPEnumsOperator DonorField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NewNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string OldNumberField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RejectionReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool UsePortinFlagField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.CASService.CASEnumsMNPCallbackAction Action {
+            get {
+                return this.ActionField;
+            }
+            set {
+                if ((this.ActionField.Equals(value) != true)) {
+                    this.ActionField = value;
+                    this.RaisePropertyChanged("Action");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.CASService.MNPEnumsOperator Donor {
+            get {
+                return this.DonorField;
+            }
+            set {
+                if ((this.DonorField.Equals(value) != true)) {
+                    this.DonorField = value;
+                    this.RaisePropertyChanged("Donor");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string NewNumber {
+            get {
+                return this.NewNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NewNumberField, value) != true)) {
+                    this.NewNumberField = value;
+                    this.RaisePropertyChanged("NewNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string OldNumber {
+            get {
+                return this.OldNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.OldNumberField, value) != true)) {
+                    this.OldNumberField = value;
+                    this.RaisePropertyChanged("OldNumber");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RejectionReason {
+            get {
+                return this.RejectionReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RejectionReasonField, value) != true)) {
+                    this.RejectionReasonField = value;
+                    this.RaisePropertyChanged("RejectionReason");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool UsePortinFlag {
+            get {
+                return this.UsePortinFlagField;
+            }
+            set {
+                if ((this.UsePortinFlagField.Equals(value) != true)) {
+                    this.UsePortinFlagField = value;
+                    this.RaisePropertyChanged("UsePortinFlag");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="VideoVerificationRequest", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.WebID.Request")]
     [System.SerializableAttribute()]
     public partial class VideoVerificationRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -3851,6 +4016,192 @@ namespace LP.WSC.Core.CASService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SubmitPortInRequest", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request")]
+    [System.SerializableAttribute()]
+    public partial class SubmitPortInRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.CASService.CustomerInfo CustomerDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CustomerIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.CASService.MNPInfo MNPInfoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.CASService.CustomerInfo CustomerDetails {
+            get {
+                return this.CustomerDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomerDetailsField, value) != true)) {
+                    this.CustomerDetailsField = value;
+                    this.RaisePropertyChanged("CustomerDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CustomerID {
+            get {
+                return this.CustomerIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomerIDField, value) != true)) {
+                    this.CustomerIDField = value;
+                    this.RaisePropertyChanged("CustomerID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.CASService.MNPInfo MNPInfo {
+            get {
+                return this.MNPInfoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MNPInfoField, value) != true)) {
+                    this.MNPInfoField = value;
+                    this.RaisePropertyChanged("MNPInfo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MNPInfo", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.General")]
+    [System.SerializableAttribute()]
+    public partial class MNPInfo : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.CASService.Document> DocumentsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ExternalMSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string OperatorField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.CASService.Document> Documents {
+            get {
+                return this.DocumentsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DocumentsField, value) != true)) {
+                    this.DocumentsField = value;
+                    this.RaisePropertyChanged("Documents");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExternalMSISDN {
+            get {
+                return this.ExternalMSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExternalMSISDNField, value) != true)) {
+                    this.ExternalMSISDNField = value;
+                    this.RaisePropertyChanged("ExternalMSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Operator {
+            get {
+                return this.OperatorField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.OperatorField, value) != true)) {
+                    this.OperatorField = value;
+                    this.RaisePropertyChanged("Operator");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="CASService.IActivationSIM")]
     public interface IActivationSIM {
@@ -3933,6 +4284,12 @@ namespace LP.WSC.Core.CASService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/MNPNumberChangeCallbackEx", ReplyAction="http://tempuri.org/IActivationSIM/MNPNumberChangeCallbackExResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> MNPNumberChangeCallbackExAsync(string oldNumber, string newNumber, LP.WSC.Core.CASService.MNPEnumsOperator donor, LP.WSC.Core.CASService.CASEnumsMNPCallbackAction action, bool usePortinFlag);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/MNPSystemCallback", ReplyAction="http://tempuri.org/IActivationSIM/MNPSystemCallbackResponse")]
+        LP.WSC.Core.CASService.BusinessBaseResponse MNPSystemCallback(LP.WSC.Core.CASService.MNPCallbackRequest objMNPCallbackRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/MNPSystemCallback", ReplyAction="http://tempuri.org/IActivationSIM/MNPSystemCallbackResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> MNPSystemCallbackAsync(LP.WSC.Core.CASService.MNPCallbackRequest objMNPCallbackRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/SubmitPortInRequest", ReplyAction="http://tempuri.org/IActivationSIM/SubmitPortInRequestResponse")]
         LP.WSC.Core.CASService.BusinessBaseResponse SubmitPortInRequest(string email);
@@ -4049,6 +4406,18 @@ namespace LP.WSC.Core.CASService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetIDNumberActivatedSIMs", ReplyAction="http://tempuri.org/IActivationSIM/GetIDNumberActivatedSIMsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse> GetIDNumberActivatedSIMsAsync(string idNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/ActivateTestSIM", ReplyAction="http://tempuri.org/IActivationSIM/ActivateTestSIMResponse")]
+        LP.WSC.Core.CASService.ActivateTestResponse ActivateTestSIM(string imsi, string msisdn, string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/ActivateTestSIM", ReplyAction="http://tempuri.org/IActivationSIM/ActivateTestSIMResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.ActivateTestResponse> ActivateTestSIMAsync(string imsi, string msisdn, string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/ResubmitPortINDocuments", ReplyAction="http://tempuri.org/IActivationSIM/ResubmitPortINDocumentsResponse")]
+        LP.WSC.Core.CASService.BusinessBaseResponse ResubmitPortINDocuments(LP.WSC.Core.CASService.SubmitPortInRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/ResubmitPortINDocuments", ReplyAction="http://tempuri.org/IActivationSIM/ResubmitPortINDocumentsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> ResubmitPortINDocumentsAsync(LP.WSC.Core.CASService.SubmitPortInRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4227,6 +4596,14 @@ namespace LP.WSC.Core.CASService {
             return base.Channel.MNPNumberChangeCallbackExAsync(oldNumber, newNumber, donor, action, usePortinFlag);
         }
         
+        public LP.WSC.Core.CASService.BusinessBaseResponse MNPSystemCallback(LP.WSC.Core.CASService.MNPCallbackRequest objMNPCallbackRequest) {
+            return base.Channel.MNPSystemCallback(objMNPCallbackRequest);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> MNPSystemCallbackAsync(LP.WSC.Core.CASService.MNPCallbackRequest objMNPCallbackRequest) {
+            return base.Channel.MNPSystemCallbackAsync(objMNPCallbackRequest);
+        }
+        
         public LP.WSC.Core.CASService.BusinessBaseResponse SubmitPortInRequest(string email) {
             return base.Channel.SubmitPortInRequest(email);
         }
@@ -4377,6 +4754,22 @@ namespace LP.WSC.Core.CASService {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse> GetIDNumberActivatedSIMsAsync(string idNumber) {
             return base.Channel.GetIDNumberActivatedSIMsAsync(idNumber);
+        }
+        
+        public LP.WSC.Core.CASService.ActivateTestResponse ActivateTestSIM(string imsi, string msisdn, string email) {
+            return base.Channel.ActivateTestSIM(imsi, msisdn, email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.ActivateTestResponse> ActivateTestSIMAsync(string imsi, string msisdn, string email) {
+            return base.Channel.ActivateTestSIMAsync(imsi, msisdn, email);
+        }
+        
+        public LP.WSC.Core.CASService.BusinessBaseResponse ResubmitPortINDocuments(LP.WSC.Core.CASService.SubmitPortInRequest request) {
+            return base.Channel.ResubmitPortINDocuments(request);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> ResubmitPortINDocumentsAsync(LP.WSC.Core.CASService.SubmitPortInRequest request) {
+            return base.Channel.ResubmitPortINDocumentsAsync(request);
         }
     }
 }

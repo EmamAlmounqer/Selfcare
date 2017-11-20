@@ -16,6 +16,9 @@ namespace LP.WSC.Micro.DataContract.NBO.AvailableNumbers
     {
         [DataMember]
         public string phoneNumber { set; get; }
+        [DataMember]
+        public int VanityLevel { set; get; }
+        
     }
 
     [Serializable]

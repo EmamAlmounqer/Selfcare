@@ -9,6 +9,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.General;
 using System.Runtime.Caching;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers
 {
@@ -314,12 +315,20 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
         private int Reserve(string MSISDN, int regId, string Email, string lang, WSCEntities db, bool isUserHaveEmail, out string _bookingCode, out string ReservationDate, string DeviceId)
         {
 
-            int responseCode;
+            int responseCode = -1;
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-            responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, MSISDN);
-            if (responseCode != 0)
+            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
+            if (numberResponse.Message != Response_Code)
+            {
+                responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
+                if (responseCode != 0)
+                {
+                    return responseCode = 2;
+                }
+            }
+            else
             {
                 return responseCode = 2;
             }
@@ -349,7 +358,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = HttpContext.Current.Items["UserIP"].ToString();
-            booked_numbers.VanityLevelId = 1;
+            booked_numbers.VanityLevelId = numberResponse.Number.Category;
             booked_numbers.Language = lang;
             db.Booked_Numbers.Add(booked_numbers);
             db.SaveChanges();

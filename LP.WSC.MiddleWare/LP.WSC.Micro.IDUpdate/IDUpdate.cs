@@ -251,7 +251,131 @@ namespace LP.WSC.Micro.IDUpdate
                 db.SaveChanges();
             }
         }
+        /// <summary>
+        /// Update ID For MNP Resubmission
+        /// </summary>
+        /// <param name="firstName"></param>
+        /// <param name="surName"></param>
+        /// <param name="dateOfBirth"></param>
+        /// <param name="EIDNumber"></param>
+        /// <param name="issueDate"></param>
+        /// <param name="expriyDate"></param>
+        /// <param name="nationality"></param>
+        /// <param name="idType"></param>
+        /// <param name="Documents"></param>
+        /// <param name="regId"></param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public UpdateIDForMNPResubmissionResult UpdateIDForMNPResubmission(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, List<Documents> Documents, int regId, out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Core.CASService.Document> Document = new List<Core.CASService.Document>();
+                Core.CASService.Document Documentobj = new Core.CASService.Document();
+                BusinessBaseResponse BusinessBaseResponseobj = new BusinessBaseResponse();
+                DocumentDetails documentdetails = new DocumentDetails();
+                CheckBlackList checkblacklist = new CheckBlackList();
+                CASEnumsGender Gender = CASEnumsGender.Unknown;
+                string documentReferencesID = string.Empty;
+                DateTime ExpriyDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(expriyDate));
+                if (DateTime.Compare(ExpriyDate.Date, DateTime.Now.Date) < 0)
+                {
+                    responseCode = -6;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+                if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(surName) || string.IsNullOrWhiteSpace(EIDNumber) || string.IsNullOrWhiteSpace(nationality) || Documents.Count < 0)
+                {
+                    responseCode = -1;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+                EIDNumber = EIDNumber.Replace('<', ' ').Trim();
+                if (string.IsNullOrEmpty(EIDNumber))
+                {
+                    responseCode = -7;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+                if ((int)IdType.EID != idType && (int)IdType.Passport != idType)
+                {
+                    responseCode = -2;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+                Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                Booked_Numbers mnpNumber;
+                if (bookedNumber != null)
+                {
+                    mnpNumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == bookedNumber.ID);
+                    if(mnpNumber == null)
+                    {
+                        responseCode = -10;
+                        return new UpdateIDForMNPResubmissionResult();
+                    }
+                }
+                else
+                {
+                    responseCode = -9;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+                foreach (var item in Documents)
+                {
+                    if ((int)ScannedDocumentPageID.EIDFrontSide != item.ScannedDocumentPageID && (int)ScannedDocumentPageID.EIDBackSide != item.ScannedDocumentPageID && (int)ScannedDocumentPageID.PassportFirstPage != item.ScannedDocumentPageID && (int)ScannedDocumentPageID.PassportStampPage != item.ScannedDocumentPageID)
+                    {
+                        responseCode = -3;
+                        return new UpdateIDForMNPResubmissionResult();
+                    }
+                }
+                if (gender != 0)
+                {
+                    Gender = gender == 1 ? CASEnumsGender.Male : CASEnumsGender.Female;
+                }
+                foreach (var item in Documents)
+                {
+                    DMSContract DMSContractobj = new DMSContract() { Base64 = item.ContentBase64, Description = "", FileName = "" };
+                    documentdetails = DMSWrapper.PostDocument(DMSContractobj);
+                    if (documentdetails.Message.ToLower() == "Invalid Base-64 char array or string.".ToLower())
+                    {
+                        responseCode = -4;
+                        return new UpdateIDForMNPResubmissionResult();
+                    }
+                    if (item.ScannedDocumentPageID == (int)ScannedDocumentPageID.EIDFrontSide)
+                    {
+                        Documentobj = new Core.CASService.Document() { DocumentID = documentdetails.DocumentId, DocumentPage = CASEnumsDocumentPage.FrontSideOfEmirateID };
+                        Document.Add(Documentobj);
+                    }
+                    else if (item.ScannedDocumentPageID == (int)ScannedDocumentPageID.EIDBackSide)
+                    {
+                        Documentobj = new Core.CASService.Document() { DocumentID = documentdetails.DocumentId, DocumentPage = CASEnumsDocumentPage.BackSideOfEmirateID };
+                        Document.Add(Documentobj);
+                    }
+                    else if (item.ScannedDocumentPageID == (int)ScannedDocumentPageID.PassportFirstPage)
+                    {
+                        Documentobj = new Core.CASService.Document() { DocumentID = documentdetails.DocumentId, DocumentPage = CASEnumsDocumentPage.FirstPageOfThePassport };
+                        Document.Add(Documentobj);
+                    }
+                    else if (item.ScannedDocumentPageID == (int)ScannedDocumentPageID.PassportStampPage)
+                    {
+                        Documentobj = new Core.CASService.Document() { DocumentID = documentdetails.DocumentId, DocumentPage = CASEnumsDocumentPage.entrystamppageOfThePassport };
+                        Document.Add(Documentobj);
+                    }
+                }
 
-   
+                DateTime DateOfBirth = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(dateOfBirth));
+                DateTime IssueDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(issueDate));
+
+                CAS_ServicesIntegration CASservice = new CAS_ServicesIntegration();
+                Registration reg = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+                BusinessBaseResponseobj = CASservice.ResubmitPortINDocuments(reg.CustomerID, Document, reg.Email, firstName, ExpriyDate, IssueDate, EIDNumber, Core.CASService.CASEnumsIDType.P, surName, nationality, false, DateOfBirth, Gender, bookedNumber.BookedNumber, mnpNumber.BookedNumber,mnpNumber.OperatorId.ToString(), documentReferencesID);
+                if (BusinessBaseResponseobj.Code == "0")
+                {
+                    responseCode = 0;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+                else
+                {
+                    responseCode = -5;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+            }
+        }
+
     }
 }

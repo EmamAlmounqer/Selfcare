@@ -1,4 +1,5 @@
 ﻿
+using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContact.NBO.GetNumbersV2;
 using LP.WSC.NobillCommunicator;
 using System;
@@ -16,24 +17,11 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
         private static string STAR = ConfigurationManager.AppSettings.Get("STAR");
         private static string PATTERN_SYMBOL = ConfigurationManager.AppSettings.Get("PATTERN_SYMBOL");
         private static string First3DigitsForClosestNumber = ConfigurationManager.AppSettings.Get("First3DigitsForClosestNumber") ?? "*";
-        internal List<AvailableNumbers> GetAvailableNumbers(int pageNumber, int pageSize)
-        {
-            NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetRandomNumbers(DefaultSearchPattern, Convert.ToInt32(MaximumNumberToDisplay));
-            List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-            if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
-            {
-                foreach (NobillCommunicator.NumberManagementCalls.Number item in numberCollection.Numbers)
-                {
-                    AvailableNumberList.Add(new AvailableNumbers() { phoneNumber = item.Value });
-                }
-            }
-            return AvailableNumberList;
-        }
+        private static string LstVanityIds = ConfigurationManager.AppSettings.Get("LstVanityIds") ?? "1,2,3,4";
+
         internal SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, int pageNumber = 1, int pageSize = 10, bool containClosetNumbers = false)
         {
             bool IsRecommendedNumber = false;
-
-            Random rnd = new Random();
             NobillCommunicator.NumberManagementCalls.Response numberCollection = null;
             SearchNumbersWithVanityLevelResponse SearchResult = new SearchNumbersWithVanityLevelResponse();
             AvailableNumbers Lucky = new AvailableNumbers();
@@ -43,12 +31,12 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
                 {
                     searchPattern = STAR + searchPattern + STAR;
                 }
-                numberCollection = NumberBookingAPIs.SearchNumber(MNCCode + searchPattern, pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
             }
             else
             {
                 searchPattern = searchPattern.Replace(PATTERN_SYMBOL, ".");
-                numberCollection = NumberBookingAPIs.SearchNumber(MNCCode + searchPattern, pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
             }
             if (searchPattern.Length >= 3 && numberCollection.Numbers == null)
             {
@@ -58,14 +46,18 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
             {
                 if (searchPattern.Replace(".", "").Replace(STAR, "").Length == 6 && !IsRecommendedNumber)
                 {
-                    SearchResult.AvailableNumber.MSISDN = convertToList(numberCollection.Numbers).Select(z => z.phoneNumber).FirstOrDefault();
-                    SearchResult.AvailableNumber.VanityLevel = rnd.Next(1, 4);
+                   var number= convertToList(numberCollection.Numbers).FirstOrDefault();
+                    SearchResult.AvailableNumber = new AvailableNumbersWithVanityLevel
+                    {
+                        MSISDN= number.phoneNumber,
+                        VanityLevel= number.VanityLevel
+                    };
                 }
                 else
                 {
-                    foreach(var number in  convertToList(numberCollection.Numbers).Select(z => z.phoneNumber).ToList())
+                    foreach(var list in  convertToList(numberCollection.Numbers).ToList())
                     {
-                        SearchResult.ListResult.Add(new AvailableNumbersWithVanityLevel { MSISDN = number, VanityLevel = rnd.Next(1, 4) });
+                        SearchResult.ListResult.Add(new AvailableNumbersWithVanityLevel { MSISDN = list.phoneNumber, VanityLevel = list.VanityLevel });
                     }
                 }
             }
@@ -79,8 +71,9 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
+                
                 string num = "0" + item.Value.Substring(3);
-                AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num });
+                AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num ,VanityLevel=item.Category});
             }
             return AvailableNumbersList;
         }
@@ -93,7 +86,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
             {
                 searchPattern = Last3Digits.Remove(Last3Digits.Length - 1, 1);
                 searchPattern = First3DigitsForClosestNumber + searchPattern + STAR;
-                numberCollection = NumberBookingAPIs.SearchNumber(MNCCode + searchPattern, pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
                 if (numberCollection!=null && numberCollection.Numbers != null)
                 {
                     ClosestNumber = true;
@@ -103,7 +96,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
                 {
                     searchPattern = Last3Digits.Remove(1, 1).Insert(1, ".");
                     searchPattern = First3DigitsForClosestNumber + searchPattern + STAR;
-                    numberCollection = NumberBookingAPIs.SearchNumber(MNCCode + searchPattern, pageSize, pageNumber);
+                    numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
                     ClosestNumber = true;
                     return numberCollection;
                 }
@@ -111,7 +104,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
             else
             {
                 searchPattern = STAR + Last3Digits;
-                numberCollection = NumberBookingAPIs.SearchNumber(MNCCode + searchPattern, pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
                 ClosestNumber = true;
                 return numberCollection;
             }

@@ -17,9 +17,9 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
                 HttpClientContext.Add("ResponseCode", "9");
             }
             NumberManager NumberManagerObj = new NumberManager();
-            foreach(var number in NumberManagerObj.GetAvailableNumbers(pageSize).Select(z => z.phoneNumber).ToList())
+            foreach(var numbers in NumberManagerObj.GetAvailableNumbers(pageSize, vanityLevelIDs).ToList())
             {
-                response.AvailableNumbers.Add(new AvailableNumbersWithVanityLevel {MSISDN= number,VanityLevel= rnd.Next(1,4) });
+                response.AvailableNumbers.Add(new AvailableNumbersWithVanityLevel {MSISDN= numbers.phoneNumber,VanityLevel=numbers.VanityLevel});
             }
             if (response.AvailableNumbers == null || response.AvailableNumbers.Count == 0)
             {

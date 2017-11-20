@@ -5,6 +5,7 @@
       <xsd:import schemaLocation="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd0" namespace="http://tempuri.org/" />
       <xsd:import schemaLocation="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
       <xsd:import schemaLocation="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.NumberManagement" />
+      <xsd:import schemaLocation="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="INumberManagementCalls_ReserveSpecialNumber_InputMessage">
@@ -31,6 +32,36 @@
   <wsdl:message name="INumberManagementCalls_GetRandomNumbers_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetRandomNumbersResponse" />
   </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetAndReserveFreeNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetAndReserveFreeNumber" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetAndReserveFreeNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetAndReserveFreeNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_ReserveVanityNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReserveVanityNumber" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_ReserveVanityNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReserveVanityNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_SearchNumbersWithVanity_InputMessage">
+    <wsdl:part name="parameters" element="tns:SearchNumbersWithVanity" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_SearchNumbersWithVanity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SearchNumbersWithVanityResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetRandomNumbersWithVanity_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRandomNumbersWithVanity" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetRandomNumbersWithVanity_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRandomNumbersWithVanityResponse" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetNumberDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNumberDetails" />
+  </wsdl:message>
+  <wsdl:message name="INumberManagementCalls_GetNumberDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNumberDetailsResponse" />
+  </wsdl:message>
   <wsdl:portType name="INumberManagementCalls">
     <wsdl:operation name="ReserveSpecialNumber">
       <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/ReserveSpecialNumber" message="tns:INumberManagementCalls_ReserveSpecialNumber_InputMessage" />
@@ -47,6 +78,26 @@
     <wsdl:operation name="GetRandomNumbers">
       <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbers" message="tns:INumberManagementCalls_GetRandomNumbers_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbersResponse" message="tns:INumberManagementCalls_GetRandomNumbers_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetAndReserveFreeNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumber" message="tns:INumberManagementCalls_GetAndReserveFreeNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumberResponse" message="tns:INumberManagementCalls_GetAndReserveFreeNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReserveVanityNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/ReserveVanityNumber" message="tns:INumberManagementCalls_ReserveVanityNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/ReserveVanityNumberResponse" message="tns:INumberManagementCalls_ReserveVanityNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SearchNumbersWithVanity">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanity" message="tns:INumberManagementCalls_SearchNumbersWithVanity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityResponse" message="tns:INumberManagementCalls_SearchNumbersWithVanity_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRandomNumbersWithVanity">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbersWithVanity" message="tns:INumberManagementCalls_GetRandomNumbersWithVanity_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/GetRandomNumbersWithVanityResponse" message="tns:INumberManagementCalls_GetRandomNumbersWithVanity_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/INumberManagementCalls/GetNumberDetails" message="tns:INumberManagementCalls_GetNumberDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/INumberManagementCalls/GetNumberDetailsResponse" message="tns:INumberManagementCalls_GetNumberDetails_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_INumberManagementCalls" type="tns:INumberManagementCalls">
@@ -80,6 +131,51 @@
     </wsdl:operation>
     <wsdl:operation name="GetRandomNumbers">
       <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/GetRandomNumbers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetAndReserveFreeNumber">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/GetAndReserveFreeNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveVanityNumber">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/ReserveVanityNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SearchNumbersWithVanity">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRandomNumbersWithVanity">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/GetRandomNumbersWithVanity" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberDetails">
+      <soap:operation soapAction="http://tempuri.org/INumberManagementCalls/GetNumberDetails" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

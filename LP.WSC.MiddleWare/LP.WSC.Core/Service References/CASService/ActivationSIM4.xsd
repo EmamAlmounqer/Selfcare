@@ -6,6 +6,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ArabicName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ContactNumber" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CustomerID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="DateOfBirth" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Documents" nillable="true" type="tns:ArrayOfDocument" />
@@ -46,4 +47,12 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="BaseDocument" nillable="true" type="tns:BaseDocument" />
+  <xs:complexType name="MNPInfo">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Documents" nillable="true" type="tns:ArrayOfDocument" />
+      <xs:element minOccurs="0" name="ExternalMSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Operator" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="MNPInfo" nillable="true" type="tns:MNPInfo" />
 </xs:schema>

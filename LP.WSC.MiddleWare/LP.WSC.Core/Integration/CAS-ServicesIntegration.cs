@@ -166,6 +166,44 @@ namespace LP.WSC.Core.Integration
             }
         }
 
+        public BusinessBaseResponse ResubmitPortINDocuments(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender,string MSISDN,string externalMSISDN,string @operator, string refernceCode)
+        {
+            BusinessBaseResponse response = new BusinessBaseResponse();
+
+            try
+            {
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
+
+                    CASService.SubmitPortInRequest request = new CASService.SubmitPortInRequest()
+                    {
+                        CustomerID = customerID,
+                        MSISDN = MSISDN,
+                        MNPInfo = new MNPInfo
+                        {
+                            Documents = documents,
+                            ExternalMSISDN = externalMSISDN,
+                            Operator = @operator
+                        },
+                        Email = email,
+                        CustomerDetails = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = gender }
+
+                    };
+                    response = client.ResubmitPortINDocuments(request);
+                    if (response.Code != "0")
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CAS-ResubmitPortINDocuments", "ErrorCode: " + response.Code + " message: " + response.Message);
+
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_RequestIDVerification11, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return response;
+            }
+        }
 
         public BusinessBaseResponse NumberChange(NumberChangeRequest NumberChangeRequestobj)
         {
