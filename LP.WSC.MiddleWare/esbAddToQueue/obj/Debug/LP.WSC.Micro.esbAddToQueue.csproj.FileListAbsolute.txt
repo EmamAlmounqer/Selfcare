@@ -217,3 +217,6 @@ F:\git_Middlwware.dubai\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Net.Http.Form
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.csprojResolveAssemblyReference.cache
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.dll
 F:\git_Middlwware.dubai\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.pdb
+C:\Git\UAE\scapi\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.csprojResolveAssemblyReference.cache
+C:\Git\UAE\scapi\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.dll
+C:\Git\UAE\scapi\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.pdb

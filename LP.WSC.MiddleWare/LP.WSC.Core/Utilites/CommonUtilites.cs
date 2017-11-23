@@ -1373,22 +1373,24 @@ namespace LP.WSC.Core.Utilites
             return checkidstatus;
         }
 
-        public static void HomeNotificationStatusId(int regId, string dependNotificationIDs)
+        public static void HomeNotificationStatusId(int regId, string dependNotificationIDs,int homeScreenNotificationID)
         {
 
             using (WSCEntities db = new WSCEntities())
             {
                 if (dependNotificationIDs != null)
                 {
-                    RegistrationHomeScreenNotification registrationhomescreennotification = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegID == regId);
+                    List<RegistrationHomeScreenNotification> registrationHomeScreenNotifications = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).Where(x => x.RegID == regId && x.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
 
-                    if (registrationhomescreennotification != null && dependNotificationIDs.ToIntegerList().Any(x=>x.Equals(registrationhomescreennotification.HSNID)))
+                    foreach (RegistrationHomeScreenNotification notification in registrationHomeScreenNotifications)
                     {
-                        registrationhomescreennotification.StatusId = (int)eHomeNotificationStatusId.Invisible;
-                        db.SaveChanges();
+                        if (notification != null && notification.HomeScreenNotification.DependNotificationIDs.ToIntegerList().Any(p => p.Equals(homeScreenNotificationID)))
+                        {
+                            notification.StatusId = (int)eHomeNotificationStatusId.Invisible;
+                            db.SaveChanges();
+                        }
                     }
                 }
-
             }
         }
 
@@ -1989,6 +1991,8 @@ namespace LP.WSC.Core.Utilites
         DECLINED = 2,
     }
 
+
+
     [Serializable]
     public enum PlanType
     {
@@ -2134,6 +2138,32 @@ namespace LP.WSC.Core.Utilites
         EnableRecurringPaymentAgeCheck
 
     }
+
+    public enum ePaymentMethodServiceType
+    {
+        AutomaticRecharge,
+        Recharge,
+        Plans,
+        Booster,
+        Roaming,
+        HibernateCharge,
+    }
+    public enum ePaymentMethod
+    {
+        Voucher,
+        CreditTransfer,
+        CreditCard,
+        Balance
+    }
+
+    public static class SREPaymentActions
+    {
+        public const string DirectSubscribe = "directsubscribe";
+        public const string Subscribe = "subscribe";
+        public const string Renew = "renew";
+        public const string HibernateCharge = "hibernate charge";
+    }
+
     public static class ExtensionMethods
     {
         public static List<int> ToIntegerList(this String str)

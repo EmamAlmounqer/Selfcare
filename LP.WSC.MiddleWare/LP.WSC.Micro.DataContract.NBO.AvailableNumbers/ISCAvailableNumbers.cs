@@ -19,4 +19,21 @@ namespace LP.WSC.Micro.DataContract.NBO.AvailableNumbers
         AvailableNumbersResponse GetAvailableNumbers(int pageSize);
     }
 
+
+
+    [ServiceContract]
+    public interface ISCAvailableNumbersV2
+    {
+        [OperationContract]
+        AvailableNumbersWithVanityLevelResponse GetAvailableNumbers(int pageSize,string vanityLevelIDs);
+    }
+    [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/AvailableNumbers/V2")]
+    public interface IAvailableNumbersV2
+    {
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetAvailableNumbers?pageSize={pageSize}&vanityLevelIDs={vanityLevelIDs}")]
+        AvailableNumbersWithVanityLevelResponse GetAvailableNumbers(int pageSize, string vanityLevelIDs);
+    }
 }

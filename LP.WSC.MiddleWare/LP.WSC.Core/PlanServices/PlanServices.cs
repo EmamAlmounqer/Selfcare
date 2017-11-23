@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace LP.WSC.Core.PlanServices
 {
-   public class PlanServices
+   public class PlanServices : IDisposable
     {
         public ResultCode GetAvailableServices(List<int> serviceTypeIdList, out List<Service> Services)
         {
@@ -347,8 +347,14 @@ namespace LP.WSC.Core.PlanServices
             }
             return resultcode;
         }
+
+        public void Dispose()
+        {
+            GC.SuppressFinalize(this);
+        }
+
     }
-   public enum PlanServicesResponse
+    public enum PlanServicesResponse
     {
 
     }

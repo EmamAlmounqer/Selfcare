@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.ExternalApis
         private int ExtendInitialNumberToChangeInDays = Convert.ToInt32(ConfigurationManager.AppSettings["ExtendInitialNumberToChangeInDays"] ?? "7");
         private int goingDeliveryDataInHours = Convert.ToInt32(ConfigurationManager.AppSettings["goingDeliveryDataInHours"]);
         private static string SocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"];
-
+        private const int _zero= 0;
 
 
         APIResponse APIResultResponse = null;
@@ -1659,7 +1659,11 @@ namespace LP.WSC.Micro.ExternalApis
                 if (user != null && db.HomeScreenNotification.Any(p => p.ID == notificationId))
                 {
                     HomeScreenNotification notification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == notificationId);
-                    CommonUtilites.HomeNotificationStatusId(user.ID, notification.DependNotificationIDs);
+                    if (notification == null)
+                    {
+                        return false;
+                    }
+                    CommonUtilites.HomeNotificationStatusId(user.ID, notification.DependNotificationIDs, notification.ID);
                     RegistrationHomeScreenNotification obj = new RegistrationHomeScreenNotification
                     {
                         ActiveOn = startDate,
@@ -1672,7 +1676,7 @@ namespace LP.WSC.Micro.ExternalApis
                     db.RegistrationHomeScreenNotification.Add(obj);
                     db.SaveChanges();
                 }
-                return false;
+                return true;
             }
         }
 
@@ -1683,6 +1687,7 @@ namespace LP.WSC.Micro.ExternalApis
             data.Type = "bytes";
             return data;
         }
+
         public List<UsageHistory> GetUsageHistorySummary(string msisdn, DateTime fromDate, DateTime toDate)
         {
             List<int> DataSocialServiceIDs = SocialServiceIDs.Split(',').Select(int.Parse).ToList();
@@ -1796,6 +1801,152 @@ namespace LP.WSC.Micro.ExternalApis
             });
 
             return s1;
+        }
+
+        public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate, out ResponseCode responseCode)
+        {
+            responseCode = ResponseCode.Success;
+            PaymentHistoryLogs response = new PaymentHistoryLogs();
+            response.PaymentHistory = new List<PaymentHistory>();
+            Core.wsPaymentGateWay.PaymentTransaction[] allPaymentTransactions;
+            PaymentHistory PaymentHistoryObj = new PaymentHistory();
+            double TotalAmount = _zero;
+            string MSISDN = string.Empty;
+            List<LP.WSC.DataAccess.PlanType> plantypes = new List<DataAccess.PlanType>();
+            List<PlanServices.SubscriptionPaymentsHistory> SubscriptionHistory = new List<PlanServices.SubscriptionPaymentsHistory>();
+            List<int> creditCardIDs = new List<int>();
+            toDate = toDate.AddDays(1);
+            using (WSCEntities db = new WSCEntities())
+            {
+                plantypes = db.PlanType.ToList();
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email && p.IsActive);
+                if (user == null)
+                {
+                    responseCode = ResponseCode.YourEmailAlreadyTerminated;
+                    return response;
+                }
+                creditCardIDs = db.UserCreditCard.Where(p => p.RegID == user.ID).Select(x => x.CreditID).ToList();
+                Booked_Numbers number= user.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                MSISDN = number != null ? number.BookedNumber : string.Empty;
+                using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
+                {
+                    allPaymentTransactions = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), fromDate, toDate).Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed).ToArray();
+                }
+                #region Recharge and AutomaticRecharge
+                foreach (Core.wsPaymentGateWay.PaymentTransaction item in allPaymentTransactions)
+                {
+                    if (Convert.ToDouble(item.Amount) > _zero)
+                    {
+                        PaymentHistory paymentHistory = new PaymentHistory();
+                        paymentHistory.ServiceTypeDetails = null;
+                        paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.TransactionDateTime).ToUniversalTime().ToString()));
+                        paymentHistory.Amount = Convert.ToDouble(item.Amount);
+                        if (item.PaymentService == Core.wsPaymentGateWay.Services.OneTimeRecharge)
+                        {
+                            paymentHistory.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                            paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                            TotalAmount += Convert.ToDouble(item.Amount);
+                        }
+                        else if (item.PaymentService == Core.wsPaymentGateWay.Services.ThresholdRecharge)
+                        {
+                            paymentHistory.Amount = Convert.ToDouble(item.Amount);
+                            paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                            paymentHistory.ServiceType = ePaymentMethodServiceType.AutomaticRecharge.ToString();
+                            TotalAmount += Convert.ToDouble(item.Amount);
+                            paymentHistory.ServiceTypeDetails = null;
+                        }
+                        if (!string.IsNullOrEmpty(paymentHistory.ServiceType) && !string.IsNullOrEmpty(paymentHistory.PaymentMethod) && paymentHistory.ServiceTypeDetails?.Value != 0)
+                            response.PaymentHistory.Add(paymentHistory);
+                    }
+                }
+                #endregion
+
+                using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+                {
+                    PlanServices.ResultCode Result = client.GetSubscriptionsPaymentHistory(MSISDN, fromDate, toDate, out SubscriptionHistory);
+                    if (Result.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    {
+                        SubscriptionHistory = SubscriptionHistory.Where(p => p.BalanceConsumption > _zero || p.CreditCardConsumption > _zero).ToList();
+                        foreach (PlanServices.SubscriptionPaymentsHistory item in SubscriptionHistory)
+                        {
+                            string GroupingKey = Guid.NewGuid().ToString();
+                            PaymentHistory paymentHistory = new PaymentHistory();
+                            paymentHistory.ServiceType = ePaymentMethodServiceType.Plans.ToString();
+                            paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.PaymentDate).ToUniversalTime().ToString()));
+                            TotalAmount = TotalAmount + Convert.ToDouble(item.BalanceConsumption + item.CreditCardConsumption);
+                            if (item.Services.Count == 1 && (item.Action.ToLower() == SREPaymentActions.DirectSubscribe || item.Action.ToLower() == SREPaymentActions.Subscribe))
+                            {
+                                PlanServices.Service plan = item.Services.FirstOrDefault();
+                                if (plan.IsBooster)
+                                {
+                                    paymentHistory.ServiceType = ePaymentMethodServiceType.Booster.ToString();
+                                }
+                                else if (plan.ServiceType.ToString().ToLower().Contains("rom"))
+                                {
+                                    paymentHistory.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
+                                }
+                                paymentHistory.ServiceTypeDetails = new ServiceTypeDetails();
+                                paymentHistory.ServiceTypeDetails.Name = plan.CustomerServiceName;
+                                paymentHistory.ServiceTypeDetails.Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString();
+                                paymentHistory.ServiceTypeDetails.Value = plan.InitialValue;
+                                paymentHistory.ServiceTypeDetails.Unit = plan.MeasurementUnit.ToString();
+                                if (plan.InitialValue > _zero && plan.MeasurementUnit.ToString().ToUpper() == "BYTES")
+                                {
+                                    paymentHistory.ServiceTypeDetails.Value = GetSizeType(plan.InitialValue).Size;
+                                    paymentHistory.ServiceTypeDetails.Unit = GetSizeType(plan.InitialValue).Type;
+                                }
+
+                                if (item.BalanceConsumption > _zero)
+                                {
+                                    paymentHistory.PaymentMethod = ePaymentMethod.Balance.ToString();
+                                }
+                                if (item.CreditCardConsumption > _zero)
+                                {
+                                    paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                                }
+                            }
+                            else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew))
+                            {
+
+                                if (item.BalanceConsumption > _zero)
+                                {
+                                    paymentHistory.PaymentMethod = ePaymentMethod.Balance.ToString();
+                                }
+                                if (item.CreditCardConsumption > _zero)
+                                {
+                                    paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                                }
+                            }
+                            else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge)
+                            {
+                                paymentHistory.ServiceType = ePaymentMethodServiceType.HibernateCharge.ToString();
+                                if (item.BalanceConsumption > _zero)
+                                {
+                                    paymentHistory.PaymentMethod = ePaymentMethod.Balance.ToString();
+                                }
+                                if (item.CreditCardConsumption > _zero)
+                                {
+                                    paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                                }
+                            }
+
+                            if (item.BalanceConsumption > _zero && item.CreditCardConsumption > _zero)
+                            {
+                                response.PaymentHistory.Add(new PaymentHistory { Amount = Convert.ToDouble(item.BalanceConsumption), Datetime = paymentHistory.Datetime, PaymentMethod = ePaymentMethod.Balance.ToString(), ServiceType = paymentHistory.ServiceType, ServiceTypeDetails = paymentHistory.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                                response.PaymentHistory.Add(new PaymentHistory { Amount = Convert.ToDouble(item.CreditCardConsumption), Datetime = paymentHistory.Datetime, PaymentMethod = ePaymentMethod.CreditCard.ToString(), ServiceType = paymentHistory.ServiceType, ServiceTypeDetails = paymentHistory.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                            }
+                            else
+                            {
+                                paymentHistory.Amount = Convert.ToDouble(item.BalanceConsumption + item.CreditCardConsumption);
+                                response.PaymentHistory.Add(paymentHistory);
+                            }
+                        }
+                    }
+                }
+            }
+            response.PaymentHistory = response.PaymentHistory.OrderByDescending(p => p.Datetime).ToList();
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
         }
 
 
@@ -1976,6 +2127,7 @@ namespace LP.WSC.Micro.ExternalApis
             PlanServices.NextRenewalDetails nextrenewaldetails = null;
             using (WSCEntities db = new WSCEntities())
             {
+                PlanServices.ResultCode resultcode = null;
                 Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (registration == null)
                 {
@@ -1996,7 +2148,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            if (CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction))
+                            resultcode = CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                            if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
@@ -2010,6 +2163,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 db.SaveChanges();
                                 responseCode = ResponseCode.Success;
                                 return true;
+                            }
+                            else if (resultcode.ErrorCode == "070")
+                            {
+                                responseCode = ResponseCode.Accountnotfound;
+                                return false;
                             }
                             else
                             {
@@ -2032,8 +2190,10 @@ namespace LP.WSC.Micro.ExternalApis
                         bool IsTerminationScheduled = registration.IsTerminationScheduled ?? false;
                         if (registration.ScheduledActionDate != null && IsTerminationScheduled)
                         {
-                            if (CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction))
+                            resultcode = CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                            if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                             {
+
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
                                     Action = eScheduledActionHistory.CancelTermination.ToString(),
@@ -2047,6 +2207,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 db.SaveChanges();
                                 responseCode = ResponseCode.Success;
                                 return true;
+                            }
+                            else if (resultcode.ErrorCode == "070")
+                            {
+                                responseCode = ResponseCode.Accountnotfound;
+                                return false;
                             }
                             else
                             {
@@ -2125,6 +2290,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     if (nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.Failed || nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.FailedAndOfflinePaymentNotSupported || nextrenewaldetails.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
                                     {
                                         HttpClientContext.Add("ResponseCode", "9");
+                                        HttpClientContext.Add("uniqueDeviceId", email);
                                         ScheduleHistory schedulehistory = new ScheduleHistory()
                                         {
                                             Action = eScheduledActionHistory.RequestTermination.ToString(),
@@ -2215,7 +2381,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        private bool CancleCustomerPlansScheduleStatus(string MSISDN, eScheduledAction eAction)
+        private PlanServices.ResultCode CancleCustomerPlansScheduleStatus(string MSISDN, eScheduledAction eAction)
         {
             PlanServices.ResultCode resultcode = null;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
@@ -2233,18 +2399,18 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
-                        return true;
+                        return resultcode;
                     }
                     else
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
-                        return false;
+                        return resultcode;
                     }
                 }
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", " ex: " + ex);
-                    return false;
+                    return resultcode;
                 }
             }
         }

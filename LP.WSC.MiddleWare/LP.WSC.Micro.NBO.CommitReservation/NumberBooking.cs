@@ -8,6 +8,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
 using System.ServiceModel.Web;
 using System.Configuration;
+using LP.WSC.Core.PlanServices;
 
 namespace LP.WSC.Micro.NBO.CommitReservation
 {
@@ -44,15 +45,16 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             {
                 var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.Email == Email);
+                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x=>x.RegId == regId);  
                 if (bookednumbersisactive != null)
                 {
                     HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
                     if (registrationTbl.ChannelID.ToUpper() == "DST")
                     {
                         if (bookednumbersisactive.PromotionID != null)
-                            HttpClientContext.Add("ResponseCode", "11");
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(),true,true);
                         else
-                            HttpClientContext.Add("ResponseCode", "9");
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
                     }
                     responseCode = 13;
                     return commitResult;
@@ -95,12 +97,12 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                         if (booked_numbers.ReservationStatus == resType)
                         {
                             #region ----------------- if number is free committed directly --------------------
-                                Commit(booked_numbers, db, out MSISDN);
-                                if (booked_numbers.PromotionID != null)
-                                    HttpClientContext.Add("ResponseCode", "10");
-                                else
-                                    HttpClientContext.Add("ResponseCode", "8");
-                                responseCode = 0;
+                            Commit(booked_numbers, db, out MSISDN);
+                            if (booked_numbers.PromotionID != null)
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                            else
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                            responseCode = 0;
                             #endregion
                         }
                         #endregion
@@ -113,18 +115,31 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                                 if (registrationTbl.ChannelID.ToUpper() == "DST")
                                     if (booked_numbers.PromotionID != null)
-                                        HttpClientContext.Add("ResponseCode", "11");
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
                                     else
-                                        HttpClientContext.Add("ResponseCode", "9");
-                                else
-                                   if (booked_numbers.PromotionID != null)
-                                       HttpClientContext.Add("ResponseCode", "10");
-                                   else
-                                       HttpClientContext.Add("ResponseCode", "8");
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
+                                else {
+                                    if (booked_numbers.PromotionID != null)
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                                    else
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                                }
                                 responseCode = 13;
                             }
                             else
                             {
+                                if (registrationTbl.ChannelID.ToUpper() == "DST")
+                                    if (booked_numbers.PromotionID != null)
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
+                                    else
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
+                                else
+                                {
+                                    if (booked_numbers.PromotionID != null)
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                                    else
+                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                                }
                                 responseCode = 13;
                             }
                         }
@@ -173,14 +188,14 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                     externalNumber = COUNTRY_CODE + externalNumber;
                 booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
-
+                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 if (booked_numbers != null || ExternalNumber != null)
                 {
                     //to handling issue from front end
                     if (booked_numbers.ReservationStatus == (int)ReservationType.commit)
                     {
                         responseCode = 13;
-                        HttpClientContext.Add("ResponseCode", "14");
+                        HttpClientContext.Add("ResponseCode", "-1");
                         return commitResult;
                     }
                     if (ExternalNumber == null || booked_numbers == null || (ExternalNumber.MNPReferenceId != booked_numbers.ID))
@@ -234,7 +249,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             db.SaveChanges();
 
                             HomeScreenNotification homeNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.MNPInProgress);
-                            CommonUtilites.HomeNotificationStatusId(regId, homeNotification.DependNotificationIDs);
+                            CommonUtilites.HomeNotificationStatusId(regId, homeNotification.DependNotificationIDs, homeNotification.ID);
                             if (homeNotification != null)
                             {
                                 db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification()
@@ -250,7 +265,9 @@ namespace LP.WSC.Micro.NBO.CommitReservation
 
                             responseCode = 0;
                             if (booked_numbers.PromotionID != null)
-                                HttpClientContext.Add("ResponseCode", "9");
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                            else
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
 
                             #endregion
                         }
@@ -463,12 +480,70 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             }
             return result;
         }
-
-        private string GetNotificationResponce(string msisdn)
+        /// <summary>
+        /// to check if the customer uesed social paln or booster data 
+        /// </summary>
+        /// <param name="planIDs">user selcted plan </param>
+        /// <param name="planWithPromo">uthis uesr uesed promo or not </param>
+        /// <returns></returns>
+        private bool GetNotificationResponse(List<int> planIDs, bool planWithPromo,bool startFromDST)
         {
-            string responseCode = string.Empty;
-      
-            return responseCode;
+            bool result = false;
+            using (PlanServices planServices = new PlanServices())
+            {
+                List<Service> services;
+                planServices.GetAvailableServices(null, out services);
+                services = services.Where(x => planIDs.Contains(x.Id)).ToList();
+                if (services.Any(x => x.IsBooster) && services.Any(x => x.IsSocial))
+                {
+                    if (planWithPromo)
+                        if (startFromDST)
+                            HttpClientContext.Add("ResponseCode", "19");//Social with Booster and Promo Start From DST
+                        else
+                            HttpClientContext.Add("ResponseCode", "15");//Social with Booster and Promo 
+                    else
+                    {
+                        if (startFromDST)
+                            HttpClientContext.Add("ResponseCode", "18");//Social with Booster Start From DST
+                        else
+                            HttpClientContext.Add("ResponseCode", "14");//Social with Booster
+                    }
+                    result = true;
+                }
+                else if (services.Any(x => x.IsSocial))
+                {
+                    if (planWithPromo)
+                        if (startFromDST)
+                            HttpClientContext.Add("ResponseCode", "17");//Social with Promo Start From DST
+                        else
+                            HttpClientContext.Add("ResponseCode", "13");//Social with Promo
+                    else
+                    {
+                        if (startFromDST)
+                            HttpClientContext.Add("ResponseCode", "16");//Social Start From DST
+                        else
+                            HttpClientContext.Add("ResponseCode", "12");//Social 
+                    }
+                    result = true;
+                }
+                else
+                {
+                    if (startFromDST)
+                        if (planWithPromo)
+                            HttpClientContext.Add("ResponseCode", "11");//Ues Promo and Start From DST
+                        else
+                            HttpClientContext.Add("ResponseCode", "9"); //Start From DST
+                    else
+                    {
+                        if (planWithPromo)
+                            HttpClientContext.Add("ResponseCode", "10"); //Ues Promo
+                        else
+                            HttpClientContext.Add("ResponseCode", "8"); //default scenario  
+                    }
+
+                }
+            }
+            return result;
         }
     }
 }

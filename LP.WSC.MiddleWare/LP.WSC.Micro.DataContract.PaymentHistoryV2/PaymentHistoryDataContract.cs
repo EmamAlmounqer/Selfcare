@@ -115,29 +115,4 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public string Unit { get; set; }
     }
-
-    public static class SREPaymentActions
-    {
-        public const string DirectSubscribe = "directsubscribe";
-        public const string Subscribe= "subscribe";
-        public const string Renew= "renew";
-        public const string HibernateCharge = "hibernate charge";
-    }
-
-    public enum ServiceType
-    {
-        AutomaticRecharge,
-        Recharge,
-        Plans,
-        Booster,
-        Roaming,
-        HibernateCharge,
-    }
-    public enum PaymentMethod
-    {
-        Voucher,
-        CreditTransfer,
-        CreditCard,
-        Balance
-    }
 }

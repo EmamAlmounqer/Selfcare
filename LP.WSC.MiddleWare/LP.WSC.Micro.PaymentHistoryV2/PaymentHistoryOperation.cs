@@ -5,6 +5,8 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.PaymentHistoryV2;
+using LP.WSC.Core.Utilites;
+
 namespace LP.WSC.Micro.PaymentHistoryV2
 {
     public class PaymentHistoryOperation : OperationBase
@@ -77,15 +79,15 @@ namespace LP.WSC.Micro.PaymentHistoryV2
                     transaction.Amount = Convert.ToDouble(item.Amount);
                     if (item.PaymentService == Core.wsPaymentGateWay.Services.OneTimeRecharge)
                     {
-                        transaction.ServiceType = ServiceType.Recharge.ToString();
-                        transaction.PaymentMethod = PaymentMethod.CreditCard.ToString();
+                        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                        transaction.PaymentMethod = ePaymentMethod.CreditCard.ToString();
                         TotalAmount += Convert.ToDouble(item.Amount);
                     }
                     else if (item.PaymentService == Core.wsPaymentGateWay.Services.ThresholdRecharge)
                     {
                         transaction.Amount = Convert.ToDouble(item.Amount);
-                        transaction.PaymentMethod = PaymentMethod.CreditCard.ToString();
-                        transaction.ServiceType = ServiceType.AutomaticRecharge.ToString();
+                        transaction.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                        transaction.ServiceType = ePaymentMethodServiceType.AutomaticRecharge.ToString();
                         TotalAmount += Convert.ToDouble(item.Amount);
                         transaction.ServiceTypeDetails = null;
                     }
@@ -108,7 +110,7 @@ namespace LP.WSC.Micro.PaymentHistoryV2
                         {
                             string GroupingKey = Guid.NewGuid().ToString();
                             LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                            transaction.ServiceType = ServiceType.Plans.ToString();
+                            transaction.ServiceType = ePaymentMethodServiceType.Plans.ToString();
                             transaction.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.PaymentDate).ToUniversalTime().ToString()));
                             TotalAmount = TotalAmount + Convert.ToDouble(item.BalanceConsumption + item.CreditCardConsumption);
                             if (item.Services.Count == 1 && (item.Action.ToLower() == SREPaymentActions.DirectSubscribe || item.Action.ToLower() == SREPaymentActions.Subscribe))
@@ -116,11 +118,11 @@ namespace LP.WSC.Micro.PaymentHistoryV2
                                 PlanServices.Service plan = item.Services.FirstOrDefault();
                                 if (plan.IsBooster)
                                 {
-                                    transaction.ServiceType = ServiceType.Booster.ToString();
+                                    transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
                                 }
                                 else if (plan.ServiceType.ToString().ToLower().Contains("rom"))
                                 {
-                                    transaction.ServiceType = ServiceType.Roaming.ToString();
+                                    transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
                                 }
                                 transaction.ServiceTypeDetails = new ServiceTypeDetails();
                                 transaction.ServiceTypeDetails.Name = plan.CustomerServiceName;
@@ -135,11 +137,11 @@ namespace LP.WSC.Micro.PaymentHistoryV2
 
                                 if (item.BalanceConsumption > 0)
                                 {
-                                    transaction.PaymentMethod = PaymentMethod.Balance.ToString();
+                                    transaction.PaymentMethod = ePaymentMethod.Balance.ToString();
                                 }
                                 if (item.CreditCardConsumption > 0)
                                 {
-                                    transaction.PaymentMethod = PaymentMethod.CreditCard.ToString();
+                                    transaction.PaymentMethod = ePaymentMethod.CreditCard.ToString();
                                 }
                             }
                             else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew))
@@ -147,30 +149,30 @@ namespace LP.WSC.Micro.PaymentHistoryV2
 
                                 if (item.BalanceConsumption > 0)
                                 {
-                                    transaction.PaymentMethod = PaymentMethod.Balance.ToString();
+                                    transaction.PaymentMethod = ePaymentMethod.Balance.ToString();
                                 }
                                 if (item.CreditCardConsumption > 0)
                                 {
-                                    transaction.PaymentMethod = PaymentMethod.CreditCard.ToString();
+                                    transaction.PaymentMethod = ePaymentMethod.CreditCard.ToString();
                                 }
                             }
                             else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge)
                             {
-                                transaction.ServiceType = ServiceType.HibernateCharge.ToString();
+                                transaction.ServiceType = ePaymentMethodServiceType.HibernateCharge.ToString();
                                 if (item.BalanceConsumption > 0)
                                 {
-                                    transaction.PaymentMethod = PaymentMethod.Balance.ToString();
+                                    transaction.PaymentMethod = ePaymentMethod.Balance.ToString();
                                 }
                                 if (item.CreditCardConsumption > 0)
                                 {
-                                    transaction.PaymentMethod = PaymentMethod.CreditCard.ToString();
+                                    transaction.PaymentMethod = ePaymentMethod.CreditCard.ToString();
                                 }
                             }
 
                             if (item.BalanceConsumption > 0 && item.CreditCardConsumption > 0)
                             {
-                                Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.BalanceConsumption), Datetime = transaction.Datetime, PaymentMethod = PaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
-                                Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.CreditCardConsumption), Datetime = transaction.Datetime, PaymentMethod = PaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                                Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.BalanceConsumption), Datetime = transaction.Datetime, PaymentMethod = ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                                Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.CreditCardConsumption), Datetime = transaction.Datetime, PaymentMethod = ePaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
                             }
                             else
                             {

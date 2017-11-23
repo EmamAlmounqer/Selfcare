@@ -18,6 +18,13 @@ namespace LP.WSC.Micro.DataContract.Promotion
         public Promotion Promotion { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class ValidatePromoCode : ReturnResponse
+    {
+        [DataMember]
+        public Promotion Promotion { set; get; }
+    }
 
     [Serializable]
     [DataContract]

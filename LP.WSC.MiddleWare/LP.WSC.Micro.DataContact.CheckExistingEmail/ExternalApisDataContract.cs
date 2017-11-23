@@ -606,6 +606,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public List<UsageHistory> UsageHistory { get; set; }
+        [DataMember]
+        public string Amount { get; set; }
     }
 
     [Serializable]
@@ -697,6 +699,50 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string CancelDate { get; set; }
     }
+
+    #region PaymentHistory
+
+    [Serializable]
+    [DataContract]
+    public class PaymentHistoryLogs : ReturnResponse
+    {
+        [DataMember]
+        public List<PaymentHistory> PaymentHistory { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymentHistory
+    {
+        [DataMember]
+        public string PaymentMethod { set; get; }
+        [DataMember]
+        public double Amount { set; get; }
+        [DataMember]
+        public string Datetime { set; get; }
+        [DataMember]
+        public string ServiceType { get; set; }
+        [DataMember]
+        public ServiceTypeDetails ServiceTypeDetails { get; set; }
+        [DataMember]
+        public string TransactionGroupingKey { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ServiceTypeDetails
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    #endregion
     
     [Serializable]
     [DataContract]
