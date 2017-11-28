@@ -314,6 +314,7 @@
   <ItemGroup>
     <Compile Include="ExternalApis.cs" />
     <Compile Include="ExternalApisOperation.cs" />
+    <Compile Include="Helpers.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCExternalApis.cs" />
     <Compile Include="Service References\AddToQueue\Reference.cs">
