@@ -26,7 +26,7 @@ public partial class PromotionHistory
 
     public Nullable<int> RegID { get; set; }
 
-    public Nullable<int> CreationDate { get; set; }
+    public Nullable<System.DateTime> CreationDate { get; set; }
 
 
 

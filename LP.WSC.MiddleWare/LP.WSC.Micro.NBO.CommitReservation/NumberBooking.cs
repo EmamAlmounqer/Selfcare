@@ -56,6 +56,13 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                         else
                             GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
                     }
+                    else
+                    {
+                        if (bookednumbersisactive.PromotionID != null)
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
+                        else
+                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
+                    }
                     responseCode = 13;
                     return commitResult;
                 }

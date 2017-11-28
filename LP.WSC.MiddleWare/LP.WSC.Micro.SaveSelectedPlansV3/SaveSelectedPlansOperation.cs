@@ -51,6 +51,14 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.ThisUserPayingAndSavedAPlanFromBefore].Result;
             }
+            if (responseCode == 7)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.TheNumberVanityNotSameVanityPlan].Result;
+            }
+            if (responseCode == 8)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.ThePromoIsNotApplicableWithSocialPlan].Result;
+            }
             return Response;
         }
 

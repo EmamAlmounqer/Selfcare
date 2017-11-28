@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
+using System.Text.RegularExpressions;
 
 namespace LP.WSC.Micro.NBO.GetNumbersV2
 {
@@ -17,13 +18,17 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
         private static string STAR = ConfigurationManager.AppSettings.Get("STAR");
         private static string PATTERN_SYMBOL = ConfigurationManager.AppSettings.Get("PATTERN_SYMBOL");
         private static string First3DigitsForClosestNumber = ConfigurationManager.AppSettings.Get("First3DigitsForClosestNumber") ?? "*";
-        private static string LstVanityIds = ConfigurationManager.AppSettings.Get("LstVanityIds") ?? "1,2,3,4";
+        //private static string vanityLevelIDs = ConfigurationManager.AppSettings.Get("LstVanityIds") ?? "1,2,3,4";
 
-        internal SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, int pageNumber = 1, int pageSize = 10, bool containClosetNumbers = false)
+        internal SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, string vanityLevelIDs, int pageNumber = 1, int pageSize = 10,bool containClosetNumbers = false)
         {
             bool IsRecommendedNumber = false;
             NobillCommunicator.NumberManagementCalls.Response numberCollection = null;
             SearchNumbersWithVanityLevelResponse SearchResult = new SearchNumbersWithVanityLevelResponse();
+            if (string.IsNullOrEmpty(vanityLevelIDs) || vanityLevelIDs.StartsWith(",") || !(Regex.Match(vanityLevelIDs.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(vanityLevelIDs.Trim(), @"([0-9]){1}$").Success))
+            {
+                return SearchResult;
+            }
             AvailableNumbers Lucky = new AvailableNumbers();
             if (!searchPattern.Contains(PATTERN_SYMBOL))
             {
@@ -31,16 +36,16 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
                 {
                     searchPattern = STAR + searchPattern + STAR;
                 }
-                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern,vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
             }
             else
             {
                 searchPattern = searchPattern.Replace(PATTERN_SYMBOL, ".");
-                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
             }
             if (searchPattern.Length >= 3 && numberCollection.Numbers == null)
             {
-                numberCollection = GetClosestNumber(searchPattern, MNCCode, pageNumber, pageSize, out IsRecommendedNumber);
+                numberCollection = GetClosestNumber(searchPattern, MNCCode, pageNumber, pageSize, vanityLevelIDs, out IsRecommendedNumber);
             }
             if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
             {
@@ -73,11 +78,11 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
                 
                 string num = "0" + item.Value.Substring(3);
-                AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num ,VanityLevel=item.Category});
+                AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num ,VanityLevel=item.Category==(int)VanityLevelId.Bronze? (int)VanityLevelId.Free: item.Category});
             }
             return AvailableNumbersList;
         }
-        private NobillCommunicator.NumberManagementCalls.Response GetClosestNumber(string searchPattern, string MNCCode, int pageNumber, int pageSize, out bool ClosestNumber)
+        private NobillCommunicator.NumberManagementCalls.Response GetClosestNumber(string searchPattern, string MNCCode, int pageNumber, int pageSize,string vanityLevelIDs, out bool ClosestNumber)
         {
             searchPattern = searchPattern.Replace("*", string.Empty);
             NobillCommunicator.NumberManagementCalls.Response numberCollection = null;
@@ -86,7 +91,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
             {
                 searchPattern = Last3Digits.Remove(Last3Digits.Length - 1, 1);
                 searchPattern = First3DigitsForClosestNumber + searchPattern + STAR;
-                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
                 if (numberCollection!=null && numberCollection.Numbers != null)
                 {
                     ClosestNumber = true;
@@ -96,7 +101,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
                 {
                     searchPattern = Last3Digits.Remove(1, 1).Insert(1, ".");
                     searchPattern = First3DigitsForClosestNumber + searchPattern + STAR;
-                    numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
+                    numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
                     ClosestNumber = true;
                     return numberCollection;
                 }
@@ -104,7 +109,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
             else
             {
                 searchPattern = STAR + Last3Digits;
-                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, LstVanityIds.ToIntegerList().ToArray(), pageSize, pageNumber);
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
                 ClosestNumber = true;
                 return numberCollection;
             }

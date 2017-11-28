@@ -2082,6 +2082,22 @@ namespace LP.WSC.Core.General
         [Description("Customer Not Allowed To Subscribe Serviec.")]
         [WSCEnumAttribute("-551")]
         CustomerNotAllowedToSubscribeServiec,
+
+        [Description("Invalid vanityLevelIDs Format , please enter the vanityLevelID separated by comma(,).")]
+        [WSCEnumAttribute("-552")]
+        InvalidvanityLevelIDsFormat,
+
+        [Description("Customer reached the maximum allowed rewards for the current cycle")]
+        [WSCEnumAttribute("-553")]
+        CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle,
+
+        [Description("The Number Vanity Not the Same Vanity Plan Selected")]
+        [WSCEnumAttribute("-554")]
+        TheNumberVanityNotSameVanityPlan,
+        [Description("The Promo Is Not Applicable With Social Plan")]
+        [WSCEnumAttribute("-555")]
+        ThePromoIsNotApplicableWithSocialPlan,
+
     }
 
     public class ValidationMsg

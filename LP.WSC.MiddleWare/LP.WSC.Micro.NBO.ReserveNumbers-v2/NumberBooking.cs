@@ -57,19 +57,20 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     responseCode = 2;
                     return false;
                 }
-                List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-                NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.SearchNumber(MSISDN, 1, 1);
-                if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
-                {
-                    AvailableNumberList = convertToList(numberCollection.Numbers);
-                }
-                else
-                {
-                    responseCode = 2;
-                    return false;
-                }
-                if (AvailableNumberList.Count > 0 && AvailableNumberList.FirstOrDefault().phoneNumber == MSISDN_returnFromNobill)
-                {
+                //List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
+
+                //NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.SearchNumber(MSISDN, 1, 1);
+                //if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                //{
+                //    AvailableNumberList = convertToList(numberCollection.Numbers);
+                //}
+                //else
+                //{
+                //    responseCode = 2;
+                //    return false;
+                //}
+                //if (AvailableNumberList.Count > 0 && AvailableNumberList.FirstOrDefault().phoneNumber == MSISDN_returnFromNobill)
+                //{
                     int RegId = -1;
                     string DeviceID = null;
                     if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
@@ -127,12 +128,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         responseCode = 10;
                         return false;
                     }
-                }
-                else
-                {
-                    responseCode = 4;
-                    return false;
-                }
+                //}
+                //else
+                //{
+                //    responseCode = 4;
+                //    return false;
+                //}
             }
         }
 
@@ -320,7 +321,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             ReservationDate = string.Empty;
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
-            if (numberResponse.Message != Response_Code)
+            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus==1)
             {
                 responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
                 if (responseCode != 0)
@@ -358,7 +359,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = HttpContext.Current.Items["UserIP"].ToString();
-            booked_numbers.VanityLevelId = numberResponse.Number.Category;
+            booked_numbers.VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category;
             booked_numbers.Language = lang;
             db.Booked_Numbers.Add(booked_numbers);
             db.SaveChanges();
@@ -598,7 +599,6 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 }
             }
         }
-
 
         public BookedNumber GetUserInitialBookedNumbers(int regId)
         {

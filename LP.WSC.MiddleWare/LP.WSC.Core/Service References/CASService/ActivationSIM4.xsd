@@ -51,7 +51,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="Documents" nillable="true" type="tns:ArrayOfDocument" />
       <xs:element minOccurs="0" name="ExternalMSISDN" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Operator" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Operator" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="MNPInfo" nillable="true" type="tns:MNPInfo" />

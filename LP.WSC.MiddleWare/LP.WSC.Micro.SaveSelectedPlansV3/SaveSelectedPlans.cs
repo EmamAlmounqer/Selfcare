@@ -12,7 +12,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetPlans;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
-
+using LP.WSC.Micro.SaveSelectedPlansV3.Plan_Services;
 
 namespace LP.WSC.Micro.SaveSelectedPlansV3
 {
@@ -39,6 +39,21 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
             List<@params> param = new List<@params>();
             string Url = string.Empty;
+            //bool vanityCheckResult = false;
+            bool promoWithSocialCheckResult = false;
+
+            //vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
+            //if(vanityCheckResult != true)
+            //{
+            //    responseCode = 7;
+            //    return saveSelectedPlanResponse;
+            //}
+            promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
+            //if (promoWithSocialCheckResult != true)
+            //{
+            //    responseCode = 8;
+            //    return saveSelectedPlanResponse;
+            //}
             if (string.IsNullOrEmpty(selectedSubscriptionTypeIDs) || selectedSubscriptionTypeIDs.StartsWith(",") || !(Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = 1;
@@ -397,7 +412,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.ServiceNameEn;
                         purchasablePlan.Price = (float)service.Cost;
-                        purchasablePlan.Type = service.IsSocial ? plantypes.FirstOrDefault(x=>x.ID==(int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).Name : (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();
+                        purchasablePlan.Type = service.IsSocial ? plantypes.FirstOrDefault(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).Name : (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.MeasurementUnit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? "N/A" : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
@@ -567,10 +582,10 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
         /// </summary>
         /// <param name="equationId"></param>
         /// <returns></returns>
-        private Promotion GetPromotionEquation(int equationId)
+        private DataContract.SaveSelectedPlansV3.Promotion GetPromotionEquation(int equationId)
         {
             Plan_Services.PromotionEquation promotionequation = null;
-            Promotion promotion = new Promotion();
+            DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
             using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
             {
                 var resultCode = client.GetPromotionEquation(equationId, out promotionequation);
@@ -600,5 +615,86 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             }
             return promotion;
         }
+        //private bool ValidateTheSelectedPlanWithTheNumberVanity(string planIds, int regId)
+        //{
+        //    bool result = false;
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        List<Service> availableServices = null;
+        //        Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == regId);
+        //        if (bookedNumber != null)
+
+        //        {
+        //            using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+        //            {
+        //                var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), bookedNumber.VanityLevelId.ToString(), out availableServices);
+        //                if(resultCode.ErrorCode == "000")
+        //                {
+
+        //                    var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
+        //                    if (planResult.Count() == 0)
+        //                    {
+        //                        result = true;
+        //                    }
+
+
+        //                }
+        //            }
+        //        }
+
+        //    }
+        //    return result;
+        //}
+        /// <summary>
+        /// Validate The Selected Social Plan With Promo
+        /// </summary>
+        /// <param name="userselectedplan"></param>
+        /// <param name="regId"></param>
+        /// <returns></returns>
+        private bool ValidateTheSelectedSocialPlanWithPromo(string userselectedplan, int regId)
+        {
+            bool result = true;
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Service> availableServices;
+                List<int> planIds = new List<int>();
+                Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
+                if (userselectedplan != null)
+                {
+                    using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+                    {
+                        if (bookednumber != null && bookednumber.PromotionID != null)
+                        {
+                            var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), out availableServices);
+                            if (resultCode.ErrorCode == "000")
+                            {
+                                planIds = userselectedplan.ToIntegerList();
+                                bool IsSocial = false;
+                                foreach (int planId in planIds)
+                                {
+                                    Service service = availableServices.FirstOrDefault(p => p.Id == planId);
+                                    if (service != null && service.IsSocial)
+                                    {
+                                        IsSocial = true;
+                                        break;
+                                    }
+                                }
+                                if (IsSocial)
+                                {
+                                    bookednumber.PromotionID = null;
+                                    bookednumber.IDNumber = null;
+                                    db.SaveChanges();
+                                    result = false;
+                                }
+                            }
+
+                        }
+                    }
+                }
+            }
+            return result;
+
+        }
+
     }
 }

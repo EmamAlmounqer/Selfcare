@@ -59,13 +59,15 @@ namespace LP.WSC.Micro.GetPlansV4
         {
             AvailablePlansResponse Response = new AvailablePlansResponse();
             string Email = string.Empty;
+            int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Email = ClientContext.Instance["Email"].Trim();
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes, out responseCode);
+            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes,regId, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -76,21 +78,10 @@ namespace LP.WSC.Micro.GetPlansV4
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-
         public PackagePriceResponse GetPackagePrice(string subscriptionTypeIDs, string MSISDN)
         {
             PackagePriceResponse Response = new PackagePriceResponse();
             string Email = string.Empty;
-            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            //{
-            //    Email = ClientContext.Instance["Email"].Trim();
-            //}
-            //else
-            //{
-            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            //    return Response;
-            //}
-
             GetPlans getPlansObj = new GetPlans();
             int responseCode = -1;
             Response = getPlansObj.GetPackagePrice(MSISDN, subscriptionTypeIDs, out responseCode);
@@ -105,26 +96,20 @@ namespace LP.WSC.Micro.GetPlansV4
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-
         public AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes)
         {
             AvailablePlansWithBundlesResponse Response = new AvailablePlansWithBundlesResponse();
             string Email = string.Empty;
+            int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Email = ClientContext.Instance["Email"].Trim();
+                regId =Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-            else
-            {
-                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return Response;
-            }
-
-
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = getPlansObj.GetAvailablePlansWithBundles(MSISDN, serviceTypes, out responseCode);
+            Response = getPlansObj.GetAvailablePlansWithBundles(MSISDN, serviceTypes, Email, regId, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -135,7 +120,6 @@ namespace LP.WSC.Micro.GetPlansV4
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-
         public NextPlansRenewal GetNextPlanRewenal(string MSISDN)
         {
             NextPlansRenewal Response = new NextPlansRenewal();
@@ -177,7 +161,6 @@ namespace LP.WSC.Micro.GetPlansV4
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-
         public IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN)
         {
 

@@ -363,10 +363,22 @@ namespace LP.WSC.Micro.IDUpdate
 
                 CAS_ServicesIntegration CASservice = new CAS_ServicesIntegration();
                 Registration reg = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
-                BusinessBaseResponseobj = CASservice.ResubmitPortINDocuments(reg.CustomerID, Document, reg.Email, firstName, ExpriyDate, IssueDate, EIDNumber, Core.CASService.CASEnumsIDType.P, surName, nationality, false, DateOfBirth, Gender, bookedNumber.BookedNumber, mnpNumber.BookedNumber,mnpNumber.OperatorId.ToString(), documentReferencesID);
+                if ((int)IdType.EID == idType)
+                {
+                    BusinessBaseResponseobj = CASservice.ResubmitPortINDocuments(reg.CustomerID, Document, reg.Email, firstName, ExpriyDate, IssueDate, EIDNumber,CASEnumsIDType.I , surName, nationality, false, DateOfBirth, Gender, bookedNumber.BookedNumber, mnpNumber.BookedNumber, (int)mnpNumber.OperatorId);
+                }
+                else
+                {
+                    BusinessBaseResponseobj = CASservice.ResubmitPortINDocuments(reg.CustomerID, Document, reg.Email, firstName, ExpriyDate, IssueDate, EIDNumber, CASEnumsIDType.P, surName, nationality, false, DateOfBirth, Gender, bookedNumber.BookedNumber, mnpNumber.BookedNumber, (int)mnpNumber.OperatorId);
+                }
                 if (BusinessBaseResponseobj.Code == "0")
                 {
                     responseCode = 0;
+                    return new UpdateIDForMNPResubmissionResult();
+                }
+                if (BusinessBaseResponseobj.Code == "44")
+                {
+                    responseCode = -8;
                     return new UpdateIDForMNPResubmissionResult();
                 }
                 else
@@ -376,6 +388,5 @@ namespace LP.WSC.Micro.IDUpdate
                 }
             }
         }
-
     }
 }

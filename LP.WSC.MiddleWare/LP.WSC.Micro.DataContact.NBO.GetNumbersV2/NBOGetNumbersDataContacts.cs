@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.DataContact.NBO.GetNumbersV2
             : base()
         {
             ListResult = new List<AvailableNumbersWithVanityLevel>();
-            AvailableNumber = new AvailableNumbersWithVanityLevel();
+            AvailableNumber = new AvailableNumbersWithVanityLevel ();
         }
 
     }

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="I3qpnDAZ/R9HbaFhzCxP58NWAyk=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="kUjQSfiJ1E5eTSajRyNdEgbAUwU=">
   <bindingConfigurations>
-    <bindingConfiguration bindingType="wsHttpBinding" name="PlanServices1">
+    <bindingConfiguration bindingType="wsHttpBinding" name="PlanServices2">
       <properties>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>PlanServices1</serializedValue>
+          <serializedValue>PlanServices2</serializedValue>
         </property>
         <property path="/closeTimeout" isComplexType="false" isExplicitlyDefined="true" clrType="System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -127,10 +127,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="PlanServices" contract="PlanServices.IPlanServices" bindingType="wsHttpBinding" address="http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc" bindingConfiguration="PlanServices1">
+    <endpoint name="PlanServices" contract="PlanServices.IPlanServices" bindingType="wsHttpBinding" address="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc" bindingConfiguration="PlanServices2">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.6.1.49/UAT.Virgin.Plans.WebService/PlanServices.svc</serializedValue>
+          <serializedValue>http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -139,7 +139,7 @@
           <serializedValue>wsHttpBinding</serializedValue>
         </property>
         <property path="/bindingConfiguration" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>PlanServices1</serializedValue>
+          <serializedValue>PlanServices2</serializedValue>
         </property>
         <property path="/contract" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>PlanServices.IPlanServices</serializedValue>

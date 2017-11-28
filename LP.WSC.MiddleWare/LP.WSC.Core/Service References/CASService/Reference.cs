@@ -4141,7 +4141,7 @@ namespace LP.WSC.Core.CASService {
         private string ExternalMSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string OperatorField;
+        private int OperatorField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -4180,12 +4180,12 @@ namespace LP.WSC.Core.CASService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Operator {
+        public int Operator {
             get {
                 return this.OperatorField;
             }
             set {
-                if ((object.ReferenceEquals(this.OperatorField, value) != true)) {
+                if ((this.OperatorField.Equals(value) != true)) {
                     this.OperatorField = value;
                     this.RaisePropertyChanged("Operator");
                 }

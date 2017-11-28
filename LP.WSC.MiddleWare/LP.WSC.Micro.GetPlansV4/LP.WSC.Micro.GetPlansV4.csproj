@@ -266,6 +266,12 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetPlansV4.PlanServices.GetBoostersByIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetPlansV4.PlanServices.ValidateCustomerPromotionEquationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PlanServices\PlanServices6.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlanServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

@@ -18,13 +18,14 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
         /// <param name="pageNumber">page number</param>
         /// <param name="containClosetNumbers"></param>
         /// <returns></returns>
-        public SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode,int pageSize,int pageNumber, bool containClosetNumbers = false)
+        public SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, int pageSize, int pageNumber, string vanityLevelIDs, bool containClosetNumbers = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("searchPattern", searchPattern);
             param.Add("pageNumber", pageNumber);
             param.Add("pageSize", pageSize);
+            param.Add("vanityLevelIDs", vanityLevelIDs);
             SearchNumbersWithVanityLevelResponse returnParam = new SearchNumbersWithVanityLevelResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -32,7 +33,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
                 {
                     using (NBOGetNumbersOperation opration = new NBOGetNumbersOperation())
                     {
-                        returnParam= opration.SearchNumber(searchPattern, MNCCode, pageNumber, pageSize, containClosetNumbers);
+                        returnParam= opration.SearchNumber(searchPattern, MNCCode, pageNumber, pageSize, vanityLevelIDs, containClosetNumbers);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SearchNumber");
                         return returnParam;
@@ -72,5 +73,7 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
                 }
             }
         }
+
+     
     }
 }

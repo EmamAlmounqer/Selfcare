@@ -1317,7 +1317,7 @@ namespace LP.WSC.Core.Utilites
             {
                 numberOfDays = (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) - TodayDate).TotalDays;
                 checkidstatus.IDRenewDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
-                if (subscribtionDetails!=null &&  subscribtionDetails.blocked == blocked.chargeActivityBlocked)
+                if (subscribtionDetails!=null &&  subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
                 {
                     checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
                     checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") : null;
@@ -1348,7 +1348,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 numberOfDays = (IDRenewDate - TodayDate).TotalDays;
                 checkidstatus.IDRenewDate = IDRenewDate.ToString("dd-MM-yyyy HH:mm:ss");
-                if (subscribtionDetails.blocked == blocked.chargeActivityBlocked)
+                if (subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
                 {
                     checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
                     checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") ;
@@ -1841,6 +1841,7 @@ namespace LP.WSC.Core.Utilites
 
     }
 
+
     public class CheckIdStatus
     {
         [DataMember]
@@ -2062,6 +2063,21 @@ namespace LP.WSC.Core.Utilites
         ResumePausedPlan = 5,
     }
 
+    [Serializable]
+    [DataContract]
+    public enum VanityLevelId
+    {
+        [EnumMember]
+        Free = 1,  
+        [EnumMember]
+        Bronze = 2,
+        [EnumMember]
+        Silver = 3,
+        [EnumMember]
+        Gold = 4,
+    
+    }
+   
     [Serializable]
     [DataContract]
     public enum eAction

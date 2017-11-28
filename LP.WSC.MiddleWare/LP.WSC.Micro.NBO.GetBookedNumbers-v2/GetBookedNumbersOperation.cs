@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private bool IsCustomerAllowedFlag = Convert.ToBoolean(ConfigurationManager.AppSettings["IsCustomerAllowedFlag"]);
-        private int ShowRecentMNPStatusInDays = Convert.ToInt32(ConfigurationManager.AppSettings["ShowRecentMNPStatusInDays"]??"1");
+        private int ShowRecentMNPStatusInDays = Convert.ToInt32(ConfigurationManager.AppSettings["ShowRecentMNPStatusInDays"] ?? "1");
 
         public CommitedBookingNumbersResponse GetUserCommitedBookingNumbers()
         {
@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
             }
 
             response.ListResult = GetUserBookedNumbers(LP.WSC.Core.Utilites.ReservationType.commit, RegId);
-            
+
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
@@ -90,7 +90,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                 numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && x.ReservationStatus == (int)resType && x.BookingExpiryDate > DateTime.Now) || (x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1)).ToList<Booked_Numbers>();
                 externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
             }
-          
+
             List<BookedNumberOld> response = new List<BookedNumberOld>();
             foreach (var number in numbers)
             {
@@ -124,7 +124,9 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     BookingStatus = status,
                     SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                     Status = Numberstatus,
-                    IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId)
+                    IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
+                    VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId
+
                 };
 
                 foreach (Booked_Numbers item in externalNumbers)
@@ -153,7 +155,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                         }
                     }
                 }
-                bookedNumber.MNPRecentStatus= GetRecentMNPStatus(RegId);
+                bookedNumber.MNPRecentStatus = GetRecentMNPStatus(RegId);
                 response.Add(bookedNumber);
             }
             return response;
@@ -191,7 +193,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     BookingStatus = status,
                     SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                     Status = Numberstatus,
-                    IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId)
+                    IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
+                    VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId
                 };
 
                 foreach (Booked_Numbers item in externalNumbers)
@@ -533,7 +536,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                             BookingStatus = status,
                             SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
                             Status = Numberstatus,
-                            IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId)
+                            IsCustomerAllowedToChangeNumber = IsCustomerAllowedToChangeNumber(number.BookedNumber, RegId),
+                            VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId
                         };
                         foreach (Booked_Numbers item in externalNumbers)
                         {
@@ -575,15 +579,15 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
             using (WSCEntities context = new WSCEntities())
             {
                 Booked_Numbers MNPrequest = context.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == RegId && p.MNPReferenceId != null && (p.ReservationStatus == (int)ReservationType.MNPRejected || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1) || p.ReservationStatus == (int)ReservationType.MNPInitial));
-                if (MNPrequest != null && MNPrequest.CancelReservationTime!=null && MNPrequest.ReservationStatus==(int)ReservationType.MNPRejected &&  MNPrequest.CancelReservationTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now)
+                if (MNPrequest != null && MNPrequest.CancelReservationTime != null && MNPrequest.ReservationStatus == (int)ReservationType.MNPRejected && MNPrequest.CancelReservationTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now)
                 {
                     return (int)TransferStatus.Rejected;
                 }
-               else if (MNPrequest != null && MNPrequest.RedemptionTime!=null && MNPrequest.RedemptionTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now && MNPrequest.ReservationStatus == (int)ReservationType.commit && MNPrequest.BookingStatus == 1)
+                else if (MNPrequest != null && MNPrequest.RedemptionTime != null && MNPrequest.RedemptionTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now && MNPrequest.ReservationStatus == (int)ReservationType.commit && MNPrequest.BookingStatus == 1)
                 {
                     return (int)TransferStatus.Approved;
                 }
-                else if (MNPrequest != null && MNPrequest.ReservationStatus == (int)ReservationType.MNPInitial && MNPrequest.BookingExpiryDate>DateTime.Now)
+                else if (MNPrequest != null && MNPrequest.ReservationStatus == (int)ReservationType.MNPInitial && MNPrequest.BookingExpiryDate > DateTime.Now)
                 {
                     return (int)TransferStatus.InProgress;
                 }
@@ -594,7 +598,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
             }
         }
 
-    public bool IsCustomerAllowedToChangeNumber(string MSISDN,int regId)
+        public bool IsCustomerAllowedToChangeNumber(string MSISDN, int regId)
         {
             using (WSCEntities db = new WSCEntities())
             {

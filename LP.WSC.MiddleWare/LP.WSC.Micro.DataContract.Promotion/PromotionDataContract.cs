@@ -44,7 +44,17 @@ namespace LP.WSC.Micro.DataContract.Promotion
         AmountDiscount = 2,
         [EnumMember]
         FreePlan = 3,
-   
+
     }
 
+
+
+    public enum PlanPromotionType
+    {
+        [EnumMember]
+        DiscountEquation = 1,
+        [EnumMember]
+        FreePlan = 2,
+
+    }
 }

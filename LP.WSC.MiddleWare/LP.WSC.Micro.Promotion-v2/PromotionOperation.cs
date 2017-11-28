@@ -16,11 +16,11 @@ namespace LP.WSC.Micro.PromotionV2
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         private Promotion PromotionObj = new Promotion();
 
-        public ValidateAndReservePromoCodeResponse ValidateAndReservePromoCode(string promoCode,string idNumber)
+        public ValidateAndReservePromoCodeResponse ValidateAndReservePromoCode(string promoCode, string idNumber)
         {
             ValidateAndReservePromoCodeResponse Response = new ValidateAndReservePromoCodeResponse();
             string Email = string.Empty;
-            int code=0;
+            int code = 0;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
@@ -30,8 +30,8 @@ namespace LP.WSC.Micro.PromotionV2
                     Response.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
                     return Response;
                 }
-                string  DeviceID = DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                Response.Promotion = PromotionObj.ValidateAndReservePromoCode(promoCode,idNumber, DeviceID, Convert.ToInt32(ClientContext.Instance["RegId"]), out code);
+                string DeviceID = DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                Response.Promotion = PromotionObj.ValidateAndReservePromoCode(promoCode, idNumber, DeviceID, Convert.ToInt32(ClientContext.Instance["RegId"]), out code);
 
                 if (code == 0)
                 {
@@ -85,10 +85,13 @@ namespace LP.WSC.Micro.PromotionV2
         public ValidatePromoCode RedeemPromoCode(string promoCode)
         {
             ValidatePromoCode Response = new ValidatePromoCode();
+            Promotion promotion = new Promotion();
+            ResponseCode responseCode;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                Response.Promotion = new DataContract.Promotion.Promotion { Type = "Booster", Value = 125 };
+
+                Response.Promotion = promotion.RedeemPromoCode(promoCode, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;
             }
             else
@@ -100,10 +103,13 @@ namespace LP.WSC.Micro.PromotionV2
         public ValidatePromoCode ValidatePromoCode(string promoCode)
         {
             ValidatePromoCode Response = new ValidatePromoCode();
+            Promotion promotion = new Promotion();
+            ResponseCode responseCode;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                Response.Promotion = new DataContract.Promotion.Promotion { Type = "Booster", Value = 125 };
+
+                Response.Promotion = promotion.ValidatePromoCode(promoCode, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;
             }
             else
@@ -113,5 +119,5 @@ namespace LP.WSC.Micro.PromotionV2
             }
         }
 
-        }
+    }
 }

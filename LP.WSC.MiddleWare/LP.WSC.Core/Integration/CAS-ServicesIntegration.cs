@@ -166,7 +166,7 @@ namespace LP.WSC.Core.Integration
             }
         }
 
-        public BusinessBaseResponse ResubmitPortINDocuments(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender,string MSISDN,string externalMSISDN,string @operator, string refernceCode)
+        public BusinessBaseResponse ResubmitPortINDocuments(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender,string MSISDN,string externalMSISDN,int @operator)
         {
             BusinessBaseResponse response = new BusinessBaseResponse();
 
@@ -186,7 +186,7 @@ namespace LP.WSC.Core.Integration
                             Operator = @operator
                         },
                         Email = email,
-                        CustomerDetails = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = gender }
+                        CustomerDetails = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = gender}
 
                     };
                     response = client.ResubmitPortINDocuments(request);

@@ -88,9 +88,9 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
-    <Reference Include="Newtonsoft.Json, Version=9.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\LP.WSC.Micro.DataContact.SNS\bin\Debug\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.10.0.3\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
@@ -262,25 +262,9 @@
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.SaveSelectedPlansV3.Plan_Services.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\Plan_Services\PlanServices.wsdl" />
-    <None Include="Service References\Plan_Services\PlanServices.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\Plan_Services\PlanServices1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\Plan_Services\PlanServices2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\Plan_Services\PlanServices3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\Plan_Services\PlanServices4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\Plan_Services\PlanServices5.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.SaveSelectedPlansV3.Plan_Services.GetBoostersByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\Pricing_Services\LP.WSC.Micro.SaveSelectedPlansV3.Pricing_Services.EventPaymentDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -296,6 +280,28 @@
     <Content Include="Service References\Pricing_Services\LP.WSC.Micro.SaveSelectedPlansV3.Pricing_Services.ResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\Plan_Services\PlanServices1.wsdl" />
+    <None Include="Service References\Plan_Services\PlanServices7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Plan_Services\PlanServices71.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Plan_Services\PlanServices72.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Plan_Services\PlanServices73.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Plan_Services\PlanServices74.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Plan_Services\PlanServices75.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Plan_Services\PlanServices76.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\Pricing_Services\PricingServices1.wsdl" />
     <None Include="Service References\Pricing_Services\PricingServices5.xsd">
       <SubType>Designer</SubType>

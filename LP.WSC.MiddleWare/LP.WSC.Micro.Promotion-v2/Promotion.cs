@@ -270,38 +270,38 @@ namespace LP.WSC.Micro.PromotionV2
             return result;
         }
         /// <summary>
-        /// 
+        /// RedeemPromoCode
         /// </summary>
         /// <param name="promoCode"></param>
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public LP.WSC.Micro.DataContract.Promotion.Promotion RedeemPromoCode(string promoCode ,int regId ,ResponseCode responseCode)
+        public LP.WSC.Micro.DataContract.Promotion.Promotion RedeemPromoCode(string promoCode ,int regId ,out ResponseCode responseCode)
         {
             PromoCode promocode = null;
             Booked_Numbers bookednumber = null;
+            bool result = false;
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
             using (WSCEntities db = new WSCEntities())
             {
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus==1) );
-                PromotionHistory chechUesrResveThePromo =db.PromotionHistory.FirstOrDefault(x => x.PromoCodeID == promocode.ID && x.RegID == regId);
                 if (bookednumber != null)
                 {
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null)
                     {
-                        promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                        string promotionType;
+                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), db, out promotionType);
                         if (promotion != null) // todo check in PlanServiecs 
                         {
                             if (promocode.MaxNumberOfUses == -1)
                             {
-
-                                if (chechUesrResveThePromo != null)
-                                {
-                                    CancelPromotionEquation(Convert.ToInt32(chechUesrResveThePromo.PromoCodeID));
-                                    chechUesrResveThePromo.PromoCodeID = null;
-                                }
-                                // to do redem promo
+                                db.PromotionHistory.Add(new PromotionHistory { CreationDate = DateTime.Now, PromoCodeID = promocode.ID, PromoDiscountID = promocode.PromoDiscount.ID, RegID = regId });
+                                result = DirectSubscribeToServices(promotion, promotionType, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), bookednumber.BookedNumber, regId);
+                                if (result)
+                                    responseCode = ResponseCode.Success;
+                                else
+                                    responseCode = ResponseCode.FAILED;
                                 db.SaveChanges();
                                 return promotion;
                             }
@@ -310,32 +310,33 @@ namespace LP.WSC.Micro.PromotionV2
                                 int reservationcodecount = db.PromotionHistory.Where(x => x.PromoCodeID == promocode.ID).Count();
                                 if (reservationcodecount < promocode.MaxNumberOfUses)
                                 {
-                                    if (chechUesrResveThePromo != null)
-                                    {
-                                        CancelPromotionEquation(Convert.ToInt32(chechUesrResveThePromo.PromoCodeID));
-                                        chechUesrResveThePromo.PromoCodeID = null;
-                                    }
-                                    // to do redem promo
+                                    db.PromotionHistory.Add(new PromotionHistory { CreationDate = DateTime.Now, PromoCodeID = promocode.ID, PromoDiscountID = promocode.PromoDiscount.ID, RegID = regId });
+                                    result = DirectSubscribeToServices(promotion, promotionType, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), bookednumber.BookedNumber, regId);
+                                    if (result)
+                                        responseCode = ResponseCode.Success;
+                                    else
+                                        responseCode = ResponseCode.FAILED;
+
                                     if (promocode.MaxNumberOfUses - reservationcodecount == 1)
                                     {
                                         promocode.Status = 2;
                                     }
-                                    
                                     db.SaveChanges();
                                     return promotion;
                                 }
                                 else
                                 {
+                                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                                     return promotion;
                                 }
                             }
-
                         }
                         else
                         {
-                            responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                            responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
                             return promotion;
                         }
+
                     }
                     else
                     {
@@ -351,25 +352,36 @@ namespace LP.WSC.Micro.PromotionV2
             }
         }
         /// <summary>
-        /// 
+        /// ValidatePromoCode
         /// </summary>
         /// <param name="promoCode"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public LP.WSC.Micro.DataContract.Promotion.Promotion ValidatePromoCode(string promoCode, ResponseCode responseCode)
+        public LP.WSC.Micro.DataContract.Promotion.Promotion ValidatePromoCode(string promoCode,int regId,out ResponseCode responseCode)
         {
             PromoCode promocode = null;
+            Booked_Numbers bookednumber = null;
+            string promotionType;
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
             using (WSCEntities db = new WSCEntities())
             {
-                promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                if (promocode != null)
+                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                if (bookednumber != null)
                 {
-                    promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
-                    if (promotion != null)// todo check in PlanServiecs 
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    if (promocode != null)
                     {
-                        responseCode = ResponseCode.Success;
-                        return promotion;
+                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), db, out promotionType);
+                        if (promotion != null)// todo check in PlanServiecs 
+                        {
+                            responseCode = ResponseCode.Success;
+                            return promotion;
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
+                            return promotion;
+                        }
                     }
                     else
                     {
@@ -379,11 +391,84 @@ namespace LP.WSC.Micro.PromotionV2
                 }
                 else
                 {
-                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
+                    responseCode = ResponseCode.PhoneNumberNotFound;
                     return promotion;
                 }
             }
 
+        }
+        /// <summary>
+        /// DirectSubscribeToServices
+        /// </summary>
+        /// <param name="MSISDN"></param>
+        /// <param name="planID"></param>
+        /// <returns></returns>
+        private bool DirectSubscribeToServices(LP.WSC.Micro.DataContract.Promotion.Promotion promotionDiscount,string promotionType,int equationId, string MSISDN ,int regID)
+        {
+            PlanServices.ResultCode resultCode = new PlanServices.ResultCode();
+            decimal CrditCard = 0;
+            decimal Balance = 0;
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive);
+                using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
+                {
+                    resultCode = Client.DirectSubscribeToServices(MSISDN,new List<int> { promotionDiscount.Value} , userCreditCard.CreditID, PlanServices.eLanguage.English, new PlanServices.Promotion {Type= promotionType, Value= equationId } ,out CrditCard, out Balance);
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        db.BoostersHistory.Add(new BoostersHistory { BoostersID = promotionDiscount.Value.ToString(), DateTime = DateTime.Now, RegId = regID });
+                        db.SaveChanges();
+                        return true;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Promotion-DirectSubscribeToServices", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        return false;
+                    }
+                }
+            }
+        }
+        /// <summary>
+        /// Validate Customer Promotion Equation(PromotionType) 
+        /// </summary>
+        /// <param name="equationId"></param>
+        /// <returns></returns>
+        private LP.WSC.Micro.DataContract.Promotion.Promotion ValidateCustomerPromotionEquation(string MSISDN,int equationId, WSCEntities db ,out string promotionType)
+        {
+            bool IsValid;
+            LP.WSC.Micro.DataContract.Promotion.Promotion promotion =null;
+            PlanServices.PromotionEquation promotionEquation;
+            promotionType = string.Empty;
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                var resultCode = client.ValidateCustomerPromotionEquation(MSISDN, equationId, out IsValid,out promotionEquation);
+                if (resultCode.ErrorCode == "000" && IsValid ==true)
+                {
+                    PromoDiscount promoDiscount = db.PromoDiscount.FirstOrDefault(x => x.PricingEquationID == equationId);
+                    if (promoDiscount != null)
+                    {
+                        promotion =new DataContract.Promotion.Promotion { Type = promoDiscount.PromoDiscountType.DiscountType, Value = Convert.ToInt32(promoDiscount.PlanID) };
+                        switch (promotionEquation.Type.ToLower())
+                        {
+                            case "percentage":
+                                promotionType = DataContract.Promotion.PlanPromotionType.DiscountEquation.ToString();
+                                break;
+                            case "fixedamount":
+                                promotionType = DataContract.Promotion.PlanPromotionType.DiscountEquation.ToString();
+                                break;
+                            default:
+                                promotionType = DataContract.Promotion.PlanPromotionType.FreePlan.ToString();
+                                break;
+                        }
+                    }
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Promotion-ValidateCustomerPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails + "IsValid=" + IsValid);
+                    return promotion;
+                }
+            }
+            return promotion;
         }
     }
    

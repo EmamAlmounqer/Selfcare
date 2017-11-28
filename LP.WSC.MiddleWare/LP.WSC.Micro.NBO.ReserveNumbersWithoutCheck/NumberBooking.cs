@@ -7,6 +7,7 @@ using System.Web;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
 {
@@ -39,86 +40,96 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
                     responseCode = 3;
                     return false;
                 }
-                if (BookedNumber != null && BookedNumber.ReservationStatus == (int)ReservationType.commit)
-                {
-                    responseCode = 2;
-                    return false;
-                }
-                List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-                NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.SearchNumber(MSISDN, 1, 1);
-                if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
-                {
-                    AvailableNumberList = convertToList(numberCollection.Numbers);
-                }
-                else
-                {
-                    responseCode = 2;
-                    return false;
-                }
-                if (AvailableNumberList.Count > 0 && AvailableNumberList.FirstOrDefault().phoneNumber == MSISDN_returnFromNobill)
-                {
-                    Registration registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email);
+                //if (BookedNumber != null && BookedNumber.ReservationStatus == (int)ReservationType.commit)
+                //{
+                //    responseCode = 2;
+                //    return false;
+                //}
+                //List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
+                //NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.SearchNumber(MSISDN, 1, 1);
+                //if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                //{
+                //    AvailableNumberList = convertToList(numberCollection.Numbers);
+                //}
+                //else
+                //{
+                //    responseCode = 2;
+                //    return false;
+                //}
+                //if (AvailableNumberList.Count > 0 && AvailableNumberList.FirstOrDefault().phoneNumber == MSISDN_returnFromNobill)
+                //{
+                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email);
 
-                    if (registrationTbl != null)
+                if (registrationTbl != null)
+                {
+                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Count() == 0)
                     {
-                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Count() == 0)
-                        {
-                            responseCode = 11;
-                            return false;
-                        }
-                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.InitialToChangeNumber && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbersToChange)
-                        {
-                            responseCode = 10;// MAXIMUM NUMBER OF  Reservation
-                            return false;
-                        }
+                        responseCode = 11;
+                        return false;
                     }
-
-                    if (registrationTbl != null)
+                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.InitialToChangeNumber && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbersToChange)
                     {
-                        string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-                        responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, MSISDN); // NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, MSISDN, MSISDN);
+                        responseCode = 10;// MAXIMUM NUMBER OF  Reservation
+                        return false;
+                    }
+                }
+
+                if (registrationTbl != null)
+                {
+                    string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                    NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
+                    if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                    {
+                        responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
                         if (responseCode != 0)
                         {
                             responseCode = 2;
                             return false;
                         }
-                        _MSISDN = MSISDN;
-                        DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                        Booked_Numbers booked_numbers = new Booked_Numbers();
-                        booked_numbers.RegId = registrationTbl.ID;
-                        booked_numbers.BookedNumber = MSISDN;
-                        booked_numbers.ReservationTime = DateTime.Now;
-                        booked_numbers.ReservationStatus = (int)ReservationType.InitialToChangeNumber;
-                        booked_numbers.BookingStatus = 0;
-                        booked_numbers.NumberBookingCode = bookingCode;
-                        booked_numbers.BookingExpiryDate = InitialexpiryDate;
-                        booked_numbers.Email = Email;
-                        booked_numbers.UserIP = HttpContext.Current.Items["UserIP"].ToString();
-                        booked_numbers.VanityLevelId = 1;
-                        booked_numbers.Language = "en";
-                        db.Booked_Numbers.Add(booked_numbers);
-                        db.SaveChanges();
-                        _bookingCode = booked_numbers.NumberBookingCode;
-                        ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(booked_numbers.ReservationTime.Value.ToUniversalTime().ToString()));
-                        responseCode = 0;
-
-                        HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-                        string DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                        HttpClientContext.Add("uniqueDeviceId", DeviceID);
-
-                        return true;
                     }
                     else
                     {
-                        responseCode = 7;
+                        responseCode = 2;
                         return false;
                     }
+
+                    _MSISDN = MSISDN;
+                    DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                    Booked_Numbers booked_numbers = new Booked_Numbers();
+                    booked_numbers.RegId = registrationTbl.ID;
+                    booked_numbers.BookedNumber = MSISDN;
+                    booked_numbers.ReservationTime = DateTime.Now;
+                    booked_numbers.ReservationStatus = (int)ReservationType.InitialToChangeNumber;
+                    booked_numbers.BookingStatus = 0;
+                    booked_numbers.NumberBookingCode = bookingCode;
+                    booked_numbers.BookingExpiryDate = InitialexpiryDate;
+                    booked_numbers.Email = Email;
+                    booked_numbers.UserIP = HttpContext.Current.Items["UserIP"].ToString();
+                    booked_numbers.VanityLevelId = 1;
+                    booked_numbers.Language = "en";
+                    db.Booked_Numbers.Add(booked_numbers);
+                    db.SaveChanges();
+                    _bookingCode = booked_numbers.NumberBookingCode;
+                    ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(booked_numbers.ReservationTime.Value.ToUniversalTime().ToString()));
+                    responseCode = 0;
+
+                    HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+                    string DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    HttpClientContext.Add("uniqueDeviceId", DeviceID);
+
+                    return true;
                 }
                 else
                 {
-                    responseCode = 4;
+                    responseCode = 7;
                     return false;
                 }
+                //}
+                //else
+                //{
+                //    responseCode = 4;
+                //    return false;
+                //}
             }
         }
 
