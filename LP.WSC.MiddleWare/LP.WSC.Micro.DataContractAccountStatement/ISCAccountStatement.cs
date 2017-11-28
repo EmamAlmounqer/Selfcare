@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.DataContract.AccountStatement
     public interface ISCAccountStatement
     {
         [OperationContract]
-        booleanResult SendAccountStatement();
+        booleanResult SendAccountStatement(string date);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/AccountStatement/V1")]
@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.DataContract.AccountStatement
         [OperationContract()]
         [WebInvoke(Method = "GET",
              ResponseFormat = WebMessageFormat.Json,
-             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SendAccountStatement")]
-        booleanResult SendAccountStatement();
+             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SendAccountStatement?date={date}")]
+        booleanResult SendAccountStatement(string date);
     }
 }

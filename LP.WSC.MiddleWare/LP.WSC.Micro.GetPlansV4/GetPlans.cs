@@ -687,8 +687,10 @@ namespace LP.WSC.Micro.GetPlansV4
                                     isBooster = subscription.IsBooster
                                 }
                                 );
-
-                                subscriptionPlan.IsNextRenewalPlanSameToCurrent = subscription.IsNextRenewalPlanSameCurrentPlan;
+                                if (IsChangeBase)
+                                {
+                                    subscriptionPlan.IsNextRenewalPlanSameToCurrent = subscription.IsNextRenewalPlanSameCurrentPlan;
+                                }
                                 subscriptionPlan.ServiceType = planType.Name;
                                 if (IsChangeBase)
                                 {

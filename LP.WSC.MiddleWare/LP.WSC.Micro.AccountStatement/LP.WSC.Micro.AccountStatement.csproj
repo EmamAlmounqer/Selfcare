@@ -43,6 +43,18 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\LP.WSC.MiddleWare\LP.WSC.Micro.GetPreDefinedBundleV3\bin\EntityFramework.dll</HintPath>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\..\..\LP.WSC.MiddleWare\LP.WSC.Micro.HomeScreenNotification\bin\EntityFramework.SqlServer.dll</HintPath>
+    </Reference>
+    <Reference Include="itextsharp, Version=5.5.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\itextsharp.dll</HintPath>
+    </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=2.0.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.0.6\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
       <Private>True</Private>
@@ -76,6 +88,7 @@
       <Private>True</Private>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
@@ -101,6 +114,94 @@
     </Content>
     <Content Include="LoggingConfiguration.config" />
     <None Include="Properties\PublishProfiles\AccountStatement.pubxml" />
+    <None Include="Service References\ExternalApis\ExternalApis.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.BookedNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.CheckOperation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.CustomerAge.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.CustomerDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.CustomerPromoCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.CustomerScheduledActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.DeepLinkingGeneratorByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.DetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.FlowStatusesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.GetActiveCreditCardIDsByMSISDNsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.GetDeiveryInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.GetEmailByMsisdinResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.GetMSISDNsByCreditCardIDsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.GetOngoingDeliveryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.GetSavedRequestMNPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.NotifiDLGeneratorResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.PaymentHistoryLogs.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.RandomNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.RegisterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.SavedPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.UpdateEmailRequestResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.UsageHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\ExternalApis\SCExternalApis.wsdl" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -109,6 +210,13 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Service References\ExternalApis\ExternalApis.disco" />
+    <None Include="Service References\ExternalApis\configuration91.svcinfo" />
+    <None Include="Service References\ExternalApis\configuration.svcinfo" />
+    <None Include="Service References\ExternalApis\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -116,6 +224,11 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCAccountStatement.cs" />
     <Compile Include="AccountStatementOperation.cs" />
+    <Compile Include="Service References\ExternalApis\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
@@ -138,6 +251,12 @@
       <Project>{edfa4e7c-9bd8-4300-acbb-e03a1c4b0787}</Project>
       <Name>LP.WSC.Micro.DataContract.AccountStatement</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Service References\ExternalApis\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

@@ -11,6 +11,7 @@ using LP.WSC.Core.SessionsManagement;
 using VMSA.Common.ErrorHandling;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.BoostersV2
 {
@@ -25,7 +26,7 @@ namespace LP.WSC.Micro.BoostersV2
         /// <param name="serviceType"></param>
         /// <param name="code"></param>
         /// <returns></returns>
-        public List<PurchasablePlan> GetBoosters(string MSISDN, string serviceType,out int code)
+        public List<PurchasablePlan> GetBoosters(string MSISDN, string serviceType, out int code)
         {
             List<PurchasablePlan> listpurchasableplan = new List<PurchasablePlan>();
             PurchasablePlan purchasablePlanObj = new PurchasablePlan();
@@ -45,7 +46,7 @@ namespace LP.WSC.Micro.BoostersV2
             {
                 if (Convert.ToInt32(serviceType) == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                 {
-                     Type = PlanServices.eServiceType.DATA;
+                    Type = PlanServices.eServiceType.DATA;
                     IsSocial = true;
                 }
                 else
@@ -59,7 +60,7 @@ namespace LP.WSC.Micro.BoostersV2
                 }
                 if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                 {
-                    foreach (var item in Service.Where(p=>p.IsSocial== IsSocial))
+                    foreach (var item in Service.Where(p => p.IsSocial == IsSocial))
                     {
                         SizeType sizetype = ConverterByUnit(item.MeasurementUnit, item.InitialValue);
                         purchasablePlanObj = new PurchasablePlan()
@@ -67,7 +68,7 @@ namespace LP.WSC.Micro.BoostersV2
                             ID = item.Id,
                             Name = item.ServiceNameEn,
                             Price = (int)item.Cost,
-                            Type = item.IsSocial? plantypes.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name: ((int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString()),
+                            Type = item.IsSocial ? plantypes.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name : ((int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString()),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),
                             Value = sizetype.Size
@@ -88,7 +89,55 @@ namespace LP.WSC.Micro.BoostersV2
                 }
 
             }
+        }
+        /// <summary>
+        /// GetBoosterByID
+        /// </summary>
+        /// <param name="planIds">list of plan IDs separated by commas</param>
+        /// <returns></returns>
+        public List<PurchasablePlan> GetBoosterByIDs(string planIds, out ResponseCode response)
+        {
+            List<PurchasablePlan> listpurchasableplan = new List<PurchasablePlan>();
+            PurchasablePlan purchasablePlanObj = new PurchasablePlan();
+            List<PlanServices.Service> Service = null;
+            PlanServices.ResultCode resultCode;
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
+                List<int> listPlanIDs = planIds.ToIntegerList();
+                using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
+                {
+                    resultCode = Client.GetBoostersById(string.Empty, listPlanIDs, out Service);
+                }
+                if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                {
+                    foreach (var item in Service)
+                    {
+                        SizeType sizetype = ConverterByUnit(item.MeasurementUnit, item.InitialValue);
+                        purchasablePlanObj = new PurchasablePlan()
+                        {
+                            ID = item.Id,
+                            Name = item.ServiceNameEn,
+                            Price = (int)item.Cost,
+                            Type = item.IsSocial ? plantypes.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name : ((int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString()),
+                            Unit = sizetype.Type,
+                            Validity = item.DurationInDays.ToString(),
+                            Value = sizetype.Size
 
+                        };
+                        listpurchasableplan.Add(purchasablePlanObj);
+
+                    }
+                    response = ResponseCode.Success;
+                    return listpurchasableplan;
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetBoosterByIDs", "MSISDN=" + string.Empty + ",Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                    response = ResponseCode.FAILED;
+                    return listpurchasableplan;
+                }
+            }
         }
         /// <summary>
         /// Get Recommended Booster

@@ -117,6 +117,12 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("MNPExternalNumber")))
                         postEventData.EventParam.Add(new EventParam() { Name = "MNPExternalNumber", Value = HttpClientContext.Get("MNPExternalNumber") });
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("DMSId")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "DMSId", Value = HttpClientContext.Get("DMSId") });
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Attachment_Filename")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Attachment_Filename", Value = HttpClientContext.Get("Attachment_Filename") });
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("OldEmail")))
                     {
                         postEventData.EventParam.Add(new EventParam() { Name = "OldEmail", Value = HttpClientContext.Get("OldEmail") });

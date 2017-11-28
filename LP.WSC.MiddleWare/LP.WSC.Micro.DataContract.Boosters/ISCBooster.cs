@@ -68,7 +68,8 @@ namespace LP.WSC.Micro.DataContract.Boosters
         ServiceTypesLowBalanceLevelsResponse ServiceTypesLowBalanceLevels(string MSISDN);
         [OperationContract]
         GetUpSellingBoosterResponse GetUpSellingBooster(string MSISDN);
-
+        [OperationContract]
+        GetBoostersResponse GetBoosterByIDs(string planIds);
 
     }
 
@@ -105,5 +106,11 @@ namespace LP.WSC.Micro.DataContract.Boosters
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUpSellingBooster?MSISDN={MSISDN}")]
         GetUpSellingBoosterResponse GetUpSellingBooster(string MSISDN);
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+              ResponseFormat = WebMessageFormat.Json,
+              BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetBoosterByIDs?planIds={planIds}")]
+        GetBoostersResponse GetBoosterByIDs(string planIds);
     }
 }

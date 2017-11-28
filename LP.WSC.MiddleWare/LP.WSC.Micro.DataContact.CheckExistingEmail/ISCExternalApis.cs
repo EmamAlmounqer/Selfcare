@@ -89,5 +89,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction);
         [OperationContract]
         PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate);
+        [OperationContract]
+        UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate);
     }
 }

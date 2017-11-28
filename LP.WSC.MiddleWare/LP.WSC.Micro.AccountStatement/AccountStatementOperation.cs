@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.AccountStatement
 {
     public class AccountStatementOperation : OperationBase
     {
-        public booleanResult SendAccountStatement()
+        public booleanResult SendAccountStatement(string date)
         {
             booleanResult Response = new booleanResult();
             string Email = string.Empty;
@@ -26,9 +26,10 @@ namespace LP.WSC.Micro.AccountStatement
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
-         
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-           
+            ResponseCode responseCode = new ResponseCode();
+            AccountStatement accountStatement = new AccountStatement();
+            accountStatement.SendAccountStatement(date, regId,out responseCode);
+            Response.Response = (new ValidationMsg())[responseCode].Result;
             return Response;
         }
     }

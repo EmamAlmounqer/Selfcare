@@ -42,6 +42,23 @@ namespace LP.WSC.Micro.BoostersV2
 
         }
 
+        public GetBoostersResponse GetBoosterByIDs(string planIds)
+        {
+            GetBoostersResponse Response = new GetBoostersResponse();
+            ResponseCode response;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Response.Plans = boosterObj.GetBoosterByIDs(planIds, out response);
+                Response.Response = (new ValidationMsg())[response].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
         public GetRecommendedBoosterResponse GetRecommendedBooster(string MSISDN, string serviceTypes)
         {
             GetRecommendedBoosterResponse Response = new GetRecommendedBoosterResponse();
