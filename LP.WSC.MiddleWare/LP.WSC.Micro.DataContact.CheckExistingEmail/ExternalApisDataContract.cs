@@ -743,4 +743,21 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     }
 
     #endregion
+    
+    [Serializable]
+    [DataContract]
+    public class GetCreditCardIDsByEmailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<CreditCardIDAndEmail> CreditCardIDs { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class CreditCardIDAndEmail
+    {
+        [DataMember]
+        public int CreditCardID { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+    }
 }
