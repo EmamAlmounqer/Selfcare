@@ -21,17 +21,17 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?wsdl" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="PlanServices1.wsdl" MetadataType="Wsdl" ID="ca933fe6-9d06-4174-a750-7d2f9e9e7703" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?wsdl" />
-    <MetadataFile FileName="PlanServices7.xsd" MetadataType="Schema" ID="ecfa4d66-cd65-41aa-85a3-5ab7fac3f7dc" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd1" />
-    <MetadataFile FileName="PlanServices71.xsd" MetadataType="Schema" ID="0890f64d-758c-45a7-adaa-1068dc8a1b60" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" />
-    <MetadataFile FileName="PlanServices72.xsd" MetadataType="Schema" ID="f6b0be15-2ecc-4f8a-8dc4-65ca23cc5ba8" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" />
-    <MetadataFile FileName="PlanServices73.xsd" MetadataType="Schema" ID="34caa70e-1ee3-4776-be87-9dbfb57d41c1" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" />
-    <MetadataFile FileName="PlanServices74.xsd" MetadataType="Schema" ID="e119196e-9407-4324-9515-e2ceb6c48daf" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd0" />
-    <MetadataFile FileName="PlanServices75.xsd" MetadataType="Schema" ID="c5ef2360-10f9-40b3-8e18-deddb5c2a3e7" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" />
-    <MetadataFile FileName="PlanServices76.xsd" MetadataType="Schema" ID="026b0e51-c039-4bd7-ae2c-43f5ef9f2689" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" />
+    <MetadataFile FileName="PlanServices.wsdl" MetadataType="Wsdl" ID="eebb0fec-e5f5-4092-9fa2-e7beb706e776" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?wsdl" />
+    <MetadataFile FileName="PlanServices.xsd" MetadataType="Schema" ID="f931fe05-aedf-4335-ac38-c06f67f02861" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" />
+    <MetadataFile FileName="PlanServices1.xsd" MetadataType="Schema" ID="191eea1c-74ab-4096-8960-aaa419ccdf7f" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" />
+    <MetadataFile FileName="PlanServices2.xsd" MetadataType="Schema" ID="aaf15bd6-f5e2-4c54-bd22-176f0e670dd0" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" />
+    <MetadataFile FileName="PlanServices3.xsd" MetadataType="Schema" ID="8e616081-208a-4fd8-8d03-e20dd3f27a85" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd0" />
+    <MetadataFile FileName="PlanServices4.xsd" MetadataType="Schema" ID="23cebb7c-e83f-49cb-86ef-556d9ceedfa4" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd1" />
+    <MetadataFile FileName="PlanServices5.xsd" MetadataType="Schema" ID="921fc0b4-87a8-4220-bf25-1ae5b3f7e004" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" />
+    <MetadataFile FileName="PlanServices6.xsd" MetadataType="Schema" ID="4c150360-4adf-4846-a1d5-2a0b19a261a4" SourceId="1" SourceUrl="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

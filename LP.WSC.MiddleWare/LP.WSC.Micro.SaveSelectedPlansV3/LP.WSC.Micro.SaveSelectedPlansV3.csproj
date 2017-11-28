@@ -280,26 +280,29 @@
     <Content Include="Service References\Pricing_Services\LP.WSC.Micro.SaveSelectedPlansV3.Pricing_Services.ResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\Plan_Services\PlanServices1.wsdl" />
-    <None Include="Service References\Plan_Services\PlanServices7.xsd">
+    <Content Include="Service References\Plan_Services\LP.WSC.Micro.SaveSelectedPlansV3.Plan_Services.ValidateCustomerPromotionEquationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\Plan_Services\PlanServices.wsdl" />
+    <None Include="Service References\Plan_Services\PlanServices.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\PlanServices71.xsd">
+    <None Include="Service References\Plan_Services\PlanServices1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\PlanServices72.xsd">
+    <None Include="Service References\Plan_Services\PlanServices2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\PlanServices73.xsd">
+    <None Include="Service References\Plan_Services\PlanServices3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\PlanServices74.xsd">
+    <None Include="Service References\Plan_Services\PlanServices4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\PlanServices75.xsd">
+    <None Include="Service References\Plan_Services\PlanServices5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\Plan_Services\PlanServices76.xsd">
+    <None Include="Service References\Plan_Services\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\Pricing_Services\PricingServices1.wsdl" />

@@ -5,7 +5,6 @@ using System.Text.RegularExpressions;
 using System.Web;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
-
 using System.ServiceModel.Web;
 using System.Configuration;
 using LP.WSC.Core.SessionsManagement;
@@ -39,15 +38,15 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
             List<@params> param = new List<@params>();
             string Url = string.Empty;
-            //bool vanityCheckResult = false;
+            bool vanityCheckResult = false;
             bool promoWithSocialCheckResult = false;
 
-            //vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
-            //if(vanityCheckResult != true)
-            //{
-            //    responseCode = 7;
-            //    return saveSelectedPlanResponse;
-            //}
+            vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
+            if (vanityCheckResult != true)
+            {
+                responseCode = 7;
+                return saveSelectedPlanResponse;
+            }
             promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
             //if (promoWithSocialCheckResult != true)
             //{
@@ -391,7 +390,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                 using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
                 {
 
-                    resultCode = client.GetAvailableServices(ListIDs, out AvailableService);
+                    resultCode = client.GetAvailableServices(ListIDs, null, out AvailableService);
                     responseCode = resultCode.ErrorCode;
 
                 }
@@ -453,12 +452,12 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
 
                     if (free_balance_flag == true)
                     {
-                        resultCode = client.GetAvailablePredefinedPlans(null, int.Parse(DiscountIdfreebalance), out PredefinedPlanService);
+                        resultCode = client.GetAvailablePredefinedPlans(null, int.Parse(DiscountIdfreebalance), null, out PredefinedPlanService);
 
                     }
                     else
                     {
-                        resultCode = client.GetAvailablePredefinedPlans(null, null, out PredefinedPlanService);
+                        resultCode = client.GetAvailablePredefinedPlans(null, null, null, out PredefinedPlanService);
 
                     }
                 }
@@ -615,36 +614,39 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             }
             return promotion;
         }
-        //private bool ValidateTheSelectedPlanWithTheNumberVanity(string planIds, int regId)
-        //{
-        //    bool result = false;
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        List<Service> availableServices = null;
-        //        Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == regId);
-        //        if (bookedNumber != null)
 
-        //        {
-        //            using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
-        //            {
-        //                var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), bookedNumber.VanityLevelId.ToString(), out availableServices);
-        //                if(resultCode.ErrorCode == "000")
-        //                {
+        private bool ValidateTheSelectedPlanWithTheNumberVanity(string planIds, int regId)
+        {
+            bool result = false;
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Service> availableServices = null;
+                Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == regId);
+                if (bookedNumber != null)
 
-        //                    var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
-        //                    if (planResult.Count() == 0)
-        //                    {
-        //                        result = true;
-        //                    }
+                {
+                    using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+                    {
+                        var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), bookedNumber.VanityLevelId.ToString(), out availableServices);
+                        if (resultCode.ErrorCode == "000")
+                        {
+
+                            var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
+                            if (planResult.Count() == 0 || (planResult.Count() == 1 && planResult.Any(x => x.Equals(123))))
+                            {
+                                result = true;
+                            }
 
 
-        //                }
-        //            }
-        //        }
+                        }
+                    }
+                }
 
-        //    }
-        //    return result;
-        //}
+            }
+            return result;
+        }
+
+
         /// <summary>
         /// Validate The Selected Social Plan With Promo
         /// </summary>
@@ -665,7 +667,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                     {
                         if (bookednumber != null && bookednumber.PromotionID != null)
                         {
-                            var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), out availableServices);
+                            var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), null, out availableServices);
                             if (resultCode.ErrorCode == "000")
                             {
                                 planIds = userselectedplan.ToIntegerList();
