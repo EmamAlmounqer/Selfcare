@@ -723,7 +723,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string ServiceType { get; set; }
         [DataMember]
-        public ServiceTypeDetails ServiceTypeDetails { get; set; }
+        public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
         [DataMember]
         public string TransactionGroupingKey { get; set; }
     }

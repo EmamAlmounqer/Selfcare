@@ -65,6 +65,8 @@ public partial class Registration
 
         this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
 
+        this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
+
     }
 
 
@@ -157,6 +159,8 @@ public partial class Registration
     public virtual ICollection<CustomerIdUpdate> CustomerIdUpdate { get; set; }
 
     public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
+
+    public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
 
 }
 

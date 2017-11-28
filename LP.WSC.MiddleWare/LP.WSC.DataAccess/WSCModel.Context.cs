@@ -294,6 +294,10 @@ public partial class WSCEntities : DbContext
 
     public DbSet<PromotionHistory> PromotionHistory { get; set; }
 
+    public DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
+
+    public DbSet<NPSLogs> NPSLogs { get; set; }
+
 }
 
 }

@@ -622,6 +622,18 @@ namespace LP.WSC.Micro.ExternalApis
             return UsageHistoryResponseobj;
         }
 
+        public UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate)
+        {
+            UsageHistoryResponse UsageHistoryResponseobj = new UsageHistoryResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            UsageHistoryResponseobj.UsageHistory = ExternalApisObj.GetUsageHistorySummaryForPayAsYouGo(msisdn, fromDate, toDate);
+
+            UsageHistoryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return UsageHistoryResponseobj;
+        }
+
+
         public PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate)
         {
             PaymentHistoryLogs getPaymentTransactionsHistoryeobj = new PaymentHistoryLogs();
