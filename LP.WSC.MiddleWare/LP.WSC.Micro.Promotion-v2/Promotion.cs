@@ -49,7 +49,7 @@ namespace LP.WSC.Micro.PromotionV2
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null && bookednumber.PromotionID == promocode.ID)
                     {
-                        promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                        promotion = GetPromotionEquation(promocode.PromoDiscount);
                         code = 0;
                         return promotion;
                     }
@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.PromotionV2
                             bookednumber.PromotionID = promocode.ID;
                             bookednumber.IDNumber = idNumber;
                             db.SaveChanges();
-                            promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                            promotion = GetPromotionEquation(promocode.PromoDiscount);
                             code = 0;
                             return promotion;
                         }
@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.PromotionV2
                                 {
                                     promocode.Status = 2;
                                 }
-                                promotion = GetPromotionEquation(Convert.ToInt32(promocode.PromoDiscount.PricingEquationID));
+                                promotion = GetPromotionEquation(promocode.PromoDiscount);
                                 db.SaveChanges();
                                 code = 0;
                                 return promotion;
@@ -130,29 +130,18 @@ namespace LP.WSC.Micro.PromotionV2
         /// </summary>
         /// <param name="equationId"></param>
         /// <returns></returns>
-        private LP.WSC.Micro.DataContract.Promotion.Promotion GetPromotionEquation(int equationId)
+        private LP.WSC.Micro.DataContract.Promotion.Promotion GetPromotionEquation(PromoDiscount promoDiscount)
         {
             PlanServices.PromotionEquation promotionequation = null;
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
-                var resultCode = client.GetPromotionEquation(equationId, out promotionequation);
+                var resultCode = client.GetPromotionEquation((int)promoDiscount.PricingEquationID, out promotionequation);
                 if (promotionequation != null)
                 {
                     if (resultCode.ErrorCode == "000")
                     {
-                        switch (promotionequation.Type.ToLower())
-                        {
-                            case "percentage":
-                                promotion.Type = DataContract.Promotion.PromotionType.PercentDiscount.ToString();
-                                break;
-                            case "fixedamount":
-                                promotion.Type = DataContract.Promotion.PromotionType.AmountDiscount.ToString();
-                                break;
-                            default:
-                                promotion.Type = DataContract.Promotion.PromotionType.FreePlan.ToString();
-                                break;
-                        }
+                        promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
                         promotion.Value = Convert.ToInt32(promotionequation.Value);
                     }
                 }

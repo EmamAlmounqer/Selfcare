@@ -50,7 +50,10 @@ namespace LP.WSC.Core.Utilites
         private static int SuspensionDateAddDays = Convert.ToInt32(ConfigurationManager.AppSettings["SuspensionDate"] ?? "30");
         private static int IDRenewDateAddDays = Convert.ToInt32(ConfigurationManager.AppSettings["SuspensionDate"] ?? "90");
         private static bool AccountSuspendedFlag = Convert.ToBoolean(ConfigurationManager.AppSettings["AccountSuspendedFlag"]);
-        
+
+        private static int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
+        private static int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
+        private static int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -1108,6 +1111,44 @@ namespace LP.WSC.Core.Utilites
                 businesssettings = db.BusinessSettings.FirstOrDefault(x => x.ID == id);
                 return businesssettings;
             }
+        }
+
+        public static string GenerateRefererCodeAndSave(string customerFullName, int regId)
+        {
+            Random rand = new Random();
+            string refererCode = string.Empty;
+            string randomCode = string.Empty;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                for (int retry = 1; retry <= 20; retry++)
+                {
+                    for (int item = 1; item <= 5; item++)
+                    {
+                        randomCode = randomCode + rand.Next(1, 9);
+                    }
+                    refererCode = customerFullName.Substring(0, 5).ToUpper() + randomCode;
+                    PromoCode promoCode = db.PromoCode.FirstOrDefault(x => x.Code == refererCode);
+                    if (promoCode == null && registration != null)
+                    {
+                        db.PromoCode.Add(new PromoCode
+                        {
+                            Code = refererCode,
+                            MaxNumberOfUses = MaxNumberOfUses,
+                            ExpiryDate = DateTime.Now.AddYears(ExpiryDateYear),
+                            PromoDiscountID = PromoDiscountID,
+                            Status = 1,
+                        });
+                        db.SaveChanges();
+                        PromoCode refererPromoCode = db.PromoCode.FirstOrDefault(x => x.Code == refererCode);
+                        registration.RefererCode = refererPromoCode.ID;
+                        db.SaveChanges();
+                        break;
+                    }
+                }
+                return refererCode;
+            }
+
         }
         public static string exceptionToString(Exception exception)
         {

@@ -769,6 +769,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string ScheduledActionDate { get; set; }
         [DataMember]
         public bool IsUnderRecurringPaymentAge { get; set; }
+        [DataMember]
+        public string RefererCode { get; set; }
 
         public UserProfileData()
             : base()

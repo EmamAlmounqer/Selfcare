@@ -15,6 +15,10 @@ namespace LP.WSC.Micro.GetUserProfile
     public class GetUserProfileOperation : OperationBase
     {
         private string Force_3ds = System.Configuration.ConfigurationManager.AppSettings["Force_3ds"];
+        private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
+        private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
+        private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+
         private ValidationMsg validationMsg;
         public LoginData GetUserProfile()
         {
@@ -56,6 +60,7 @@ namespace LP.WSC.Micro.GetUserProfile
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID,out customerData),
                         };
+
                         if (LoginProvider != null)
                         {
 
@@ -91,6 +96,14 @@ namespace LP.WSC.Micro.GetUserProfile
                                     userdata.SuspensionDate = checkidstatus.SuspensionDate;
                                     userdata.INTerminationDate  = checkidstatus.INTerminationDate;
                                     
+                                }
+                                if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
+                                {
+                                    userdata.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((customerData.Data.firstname + customerData.Data.lastname).Replace(" ", ""), user.ID);
+                                }
+                                else
+                                {
+                                    userdata.RefererCode = user?.PromoCode?.Code;
                                 }
                                 if (user.ScheduledActionDate != null)
                                 {
@@ -259,6 +272,9 @@ namespace LP.WSC.Micro.GetUserProfile
             }
 
         }
+
+
+      
 
 
     }

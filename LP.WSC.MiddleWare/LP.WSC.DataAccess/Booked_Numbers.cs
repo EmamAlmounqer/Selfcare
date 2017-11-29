@@ -138,11 +138,11 @@ public partial class Booked_Numbers
 
     public virtual Booked_Numbers Booked_Numbers2 { get; set; }
 
-    public virtual Registration Registration { get; set; }
-
     public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
 
     public virtual ServicePayment ServicePayment { get; set; }
+
+    public virtual Registration Registration { get; set; }
 
 }
 
