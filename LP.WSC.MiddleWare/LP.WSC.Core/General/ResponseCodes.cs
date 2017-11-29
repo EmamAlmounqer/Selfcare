@@ -292,7 +292,7 @@ namespace LP.WSC.Core.General
         [Description("Payment is already confirmed")]
         [WSCEnumAttribute("-55")]
         PaymentIsAlreadyConfirmed,
-
+       
 
 
         #region CustomerDetails
@@ -2097,6 +2097,9 @@ namespace LP.WSC.Core.General
         [Description("The Promo Is Not Applicable With Social Plan")]
         [WSCEnumAttribute("-555")]
         ThePromoIsNotApplicableWithSocialPlan,
+        [Description("you can't select the current month.")]
+        [WSCEnumAttribute("-556")]
+        YouCanNotSelectCurrentMonth,
 
     }
 

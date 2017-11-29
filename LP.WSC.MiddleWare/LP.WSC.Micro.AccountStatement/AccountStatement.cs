@@ -60,6 +60,11 @@ namespace LP.WSC.Micro.AccountStatement
             DateTime dateTime = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(date));
             var startDate = new DateTime(dateTime.Year, dateTime.Month, 1);
             var endDate = startDate.AddMonths(1).AddDays(-1);
+            if (startDate.Month == DateTime.Now.Month)
+            {
+                responseCode = ResponseCode.YouCanNotSelectCurrentMonth;
+                return response;
+            }
             using (WSCEntities db = new WSCEntities())
             {
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();

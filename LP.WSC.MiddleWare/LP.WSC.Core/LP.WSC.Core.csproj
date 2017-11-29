@@ -175,6 +175,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\ExtendedService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\PlanServices\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -426,6 +431,25 @@
     <None Include="Service References\DeliveryCommunicator\LP.WSC.Core.DeliveryCommunicator.TripInformationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ExtendedService\ExtendedService.wsdl" />
+    <None Include="Service References\ExtendedService\ExtendedService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\ExtendedService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExtendedService\LP.WSC.Core.ExtendedService.CustomerRequest.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.CalculatePlanRecommendationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -669,6 +693,7 @@
     <WCFMetadataStorage Include="Service References\CASService\" />
     <WCFMetadataStorage Include="Service References\CommitReservation\" />
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
+    <WCFMetadataStorage Include="Service References\ExtendedService\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
     <WCFMetadataStorage Include="Service References\PricingServices\" />
     <WCFMetadataStorage Include="Service References\SendEmailPRTGAndCriticalError\" />
@@ -750,6 +775,13 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\ExtendedService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ExtendedService\configuration.svcinfo" />
+    <None Include="Service References\ExtendedService\configuration91.svcinfo" />
+    <None Include="Service References\ExtendedService\ExtendedService.disco" />
     <None Include="Service References\CommitReservation\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

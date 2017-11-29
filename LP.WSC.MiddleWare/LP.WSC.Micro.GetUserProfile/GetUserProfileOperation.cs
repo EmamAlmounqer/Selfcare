@@ -85,7 +85,7 @@ namespace LP.WSC.Micro.GetUserProfile
                                     userdata.nationality = customerData.Data.nationality;
                                 if (userdata.IDExpiryDate != null && customerData.Data.verificationdate != null)
                                 {
-                                    var checkidstatus = CommonUtilites.CheckIdStatus(msisdn, customerData.Data.verificationdate, customerData.Data.expirydate, userdata.IDType);
+                                    var checkidstatus = CommonUtilites.CheckIdStatus(msisdn, customerData.Data.verificationdate, customerData.Data.expirydate, userdata.IDType, customerData.Data.contactid);
                                     userdata.IDStatus = checkidstatus.IDStatus;
                                     userdata.IDRenewDate = checkidstatus.IDRenewDate;
                                     userdata.SuspensionDate = checkidstatus.SuspensionDate;

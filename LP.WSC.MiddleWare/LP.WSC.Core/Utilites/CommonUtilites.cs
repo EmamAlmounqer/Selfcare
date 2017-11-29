@@ -1302,7 +1302,7 @@ namespace LP.WSC.Core.Utilites
             return AccountStatus;
         }
 
-        public static CheckIdStatus CheckIdStatus(string msisdn, string verificationdate, string idExpiryDate, int idType)
+        public static CheckIdStatus CheckIdStatus(string msisdn, string verificationdate, string idExpiryDate, int idType,string customerId)
         {
             CheckIdStatus checkidstatus = new CheckIdStatus();
             DateTime TodayDate = DateTime.Now;
@@ -1313,62 +1313,71 @@ namespace LP.WSC.Core.Utilites
             {
                 NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
             }
+
+            using (ExtendedService.ExtendedServiceClient client = new ExtendedService.ExtendedServiceClient())
+            {
+                if (client.GetCustomerRequests(customerId, null).Any(p => p.Status == 2))
+                {
+                    return checkidstatus;
+                }
+            }
+
             if (idType == (int)IdType.EID)
-            {
-                numberOfDays = (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) - TodayDate).TotalDays;
-                checkidstatus.IDRenewDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
-                if (subscribtionDetails!=null &&  subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
-                    checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") : null;
-                    checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString("dd-MM-yyyy HH:mm:ss");
-                }
-                else if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(1) <= DateTime.Now)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
-                    checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") : null;
-                }
-                else if (numberOfDays <= 1)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
-                }
-                else if (numberOfDays <= 30)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
-                }
+                    {
+                        numberOfDays = (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) - TodayDate).TotalDays;
+                        checkidstatus.IDRenewDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                        if (subscribtionDetails != null && subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
+                            checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                            checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString("dd-MM-yyyy HH:mm:ss");
+                        }
+                        else if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(1) <= DateTime.Now)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
+                            checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                        }
+                        else if (numberOfDays <= 1)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
+                        }
+                        else if (numberOfDays <= 30)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
+                        }
 
-            }
-            else
-            {
+                    }
+                    else
+                    {
 
-                DateTime IDRenewDate = DateTime.ParseExact(verificationdate, "dd/MM/yyyy HH:mm:ss", null).Date.AddDays(IDRenewDateAddDays);
-                if(DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null)  < IDRenewDate)
-                {
-                    IDRenewDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null);
-                }
-                numberOfDays = (IDRenewDate - TodayDate).TotalDays;
-                checkidstatus.IDRenewDate = IDRenewDate.ToString("dd-MM-yyyy HH:mm:ss");
-                if (subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
-                    checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") ;
-                    checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString("dd-MM-yyyy HH:mm:ss") ;
-                }
-                else if (IDRenewDate.AddDays(1) <= DateTime.Now)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
-                    checkidstatus.SuspensionDate= IDRenewDate.AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss") ;
-                }
-                else if (numberOfDays <= 1)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
-                }
-                else if (numberOfDays <= 30)
-                {
-                    checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
-                }
+                        DateTime IDRenewDate = DateTime.ParseExact(verificationdate, "dd/MM/yyyy HH:mm:ss", null).Date.AddDays(IDRenewDateAddDays);
+                        if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) < IDRenewDate)
+                        {
+                            IDRenewDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null);
+                        }
+                        numberOfDays = (IDRenewDate - TodayDate).TotalDays;
+                        checkidstatus.IDRenewDate = IDRenewDate.ToString("dd-MM-yyyy HH:mm:ss");
+                        if (subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
+                            checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss");
+                            checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString("dd-MM-yyyy HH:mm:ss");
+                        }
+                        else if (IDRenewDate.AddDays(1) <= DateTime.Now)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
+                            checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString("dd-MM-yyyy HH:mm:ss");
+                        }
+                        else if (numberOfDays <= 1)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
+                        }
+                        else if (numberOfDays <= 30)
+                        {
+                            checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
+                        }
 
-            }
+                    }
 
             return checkidstatus;
         }
