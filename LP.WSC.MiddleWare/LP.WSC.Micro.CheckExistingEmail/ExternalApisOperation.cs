@@ -374,6 +374,23 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+        /// <summary>
+        /// Getting a credit cards ids by emails
+        /// </summary>
+        /// <param name="emails">Emails for searching</param>
+        /// <returns></returns>
+        public GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(List<string> emails)
+        {
+            var externalApis = new ExternalApis();
+            var creditCardIDsWithEmails = externalApis.GetCreditCardIDsByEmails(emails);
+            var response = new GetCreditCardIDsByEmailsResponse()
+            {
+                CreditCardIDs = creditCardIDsWithEmails,
+                Response = new ValidationMsg()[ResponseCode.Success].Result
+            };
+            return response;
+        }
+
         public DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorById(int operationId, string email)
         {
             DeepLinkingGeneratorByIdResponse DeepLinkingGeneratorByIdResponseobj = new DeepLinkingGeneratorByIdResponse();
@@ -699,9 +716,9 @@ namespace LP.WSC.Micro.ExternalApis
             booleanResult booleanResultObj = new booleanResult();
             ResponseCode responseCode = new ResponseCode();
             ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, out responseCode);
-                booleanResultObj.Response = (new ValidationMsg())[responseCode].Result;
-            
-         
+            booleanResultObj.Response = (new ValidationMsg())[responseCode].Result;
+
+
             return booleanResultObj;
         }
     }
