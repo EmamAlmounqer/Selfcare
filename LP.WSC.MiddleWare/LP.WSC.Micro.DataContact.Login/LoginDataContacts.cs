@@ -798,6 +798,9 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public bool IsUnderRecurringPaymentAge { get; set; }
 
+        [DataMember]
+        public string RefererCode { get; set; }
+
         public UserProfileData()
             : base()
         {

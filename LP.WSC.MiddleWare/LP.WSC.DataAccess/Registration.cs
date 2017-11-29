@@ -21,17 +21,29 @@ public partial class Registration
     public Registration()
     {
 
+        this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
+
         this.Booked_Numbers = new HashSet<Booked_Numbers>();
 
         this.BoostersHistory = new HashSet<BoostersHistory>();
 
+        this.ChangeNumberLog = new HashSet<ChangeNumberLog>();
+
         this.CreditCardRegistration = new HashSet<CreditCardRegistration>();
 
+        this.CustomerIdUpdate = new HashSet<CustomerIdUpdate>();
+
+        this.DeliveryRequest = new HashSet<DeliveryRequest>();
+
         this.MNPChangeNumberLog = new HashSet<MNPChangeNumberLog>();
+
+        this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
 
         this.Recurrent = new HashSet<Recurrent>();
 
         this.UserDevices = new HashSet<UserDevices>();
+
+        this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
 
         this.RegistrationLoginProvider = new HashSet<RegistrationLoginProvider>();
 
@@ -54,18 +66,6 @@ public partial class Registration
         this.Verification = new HashSet<Verification>();
 
         this.VerifyEmail = new HashSet<VerifyEmail>();
-
-        this.DeliveryRequest = new HashSet<DeliveryRequest>();
-
-        this.ChangeNumberLog = new HashSet<ChangeNumberLog>();
-
-        this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
-
-        this.CustomerIdUpdate = new HashSet<CustomerIdUpdate>();
-
-        this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
-
-        this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
 
     }
 
@@ -114,19 +114,35 @@ public partial class Registration
 
     public Nullable<bool> IsPlanPaused { get; set; }
 
+    public Nullable<int> RefererCode { get; set; }
 
+
+
+    public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
 
     public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
 
     public virtual ICollection<BoostersHistory> BoostersHistory { get; set; }
 
+    public virtual ICollection<ChangeNumberLog> ChangeNumberLog { get; set; }
+
     public virtual ICollection<CreditCardRegistration> CreditCardRegistration { get; set; }
 
+    public virtual ICollection<CustomerIdUpdate> CustomerIdUpdate { get; set; }
+
+    public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
+
     public virtual ICollection<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
+
+    public virtual ICollection<PlanTransactionHistory> PlanTransactionHistory { get; set; }
+
+    public virtual PromoCode PromoCode { get; set; }
 
     public virtual ICollection<Recurrent> Recurrent { get; set; }
 
     public virtual ICollection<UserDevices> UserDevices { get; set; }
+
+    public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
 
     public virtual ICollection<RegistrationLoginProvider> RegistrationLoginProvider { get; set; }
 
@@ -149,18 +165,6 @@ public partial class Registration
     public virtual ICollection<Verification> Verification { get; set; }
 
     public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
-
-    public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
-
-    public virtual ICollection<ChangeNumberLog> ChangeNumberLog { get; set; }
-
-    public virtual ICollection<PlanTransactionHistory> PlanTransactionHistory { get; set; }
-
-    public virtual ICollection<CustomerIdUpdate> CustomerIdUpdate { get; set; }
-
-    public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
-
-    public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
 
 }
 

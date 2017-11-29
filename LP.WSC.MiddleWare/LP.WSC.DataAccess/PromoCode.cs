@@ -25,6 +25,8 @@ public partial class PromoCode
 
         this.PromotionHistory = new HashSet<PromotionHistory>();
 
+        this.Registration = new HashSet<Registration>();
+
     }
 
 
@@ -47,6 +49,8 @@ public partial class PromoCode
     public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
 
     public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
+
+    public virtual ICollection<Registration> Registration { get; set; }
 
 }
 

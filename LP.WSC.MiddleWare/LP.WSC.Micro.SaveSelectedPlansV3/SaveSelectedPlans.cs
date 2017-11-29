@@ -23,7 +23,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
         private string IsProductB = System.Configuration.ConfigurationManager.AppSettings["IsProductB"];
         private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
-        /// <summary>
+        private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -632,7 +632,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                         {
 
                             var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
-                            if (planResult.Count() == 0 || (planResult.Count() == 1 && planResult.Any(x => x.Equals(123))))
+                            if (planResult.Count() == 0 || (planResult.Count() == 1 && planResult.Any(x => x.Equals(UpSellingBoosterIds))))
                             {
                                 result = true;
                             }

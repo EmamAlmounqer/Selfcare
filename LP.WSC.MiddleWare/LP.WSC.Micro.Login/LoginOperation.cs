@@ -25,6 +25,9 @@ namespace LP.WSC.Micro.Login
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
         private int MaximumCountOfReservedNumbers = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumCountOfReservedNumbers"]);
         private string Force_3ds = System.Configuration.ConfigurationManager.AppSettings["Force_3ds"];
+        private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
+        private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
+        private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -201,7 +204,14 @@ namespace LP.WSC.Micro.Login
                                 Response.loginStatus = LoginStatus.Faild;
                             }
                         }
-
+                        if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
+                        {
+                            UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
+                        }
+                        else
+                        {
+                            UserProfileData.RefererCode = user?.PromoCode?.Code;
+                        }
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)

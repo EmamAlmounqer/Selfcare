@@ -270,8 +270,6 @@ public partial class WSCEntities : DbContext
 
     public DbSet<ScheduleHistory> ScheduleHistory { get; set; }
 
-    public DbSet<Registration> Registration { get; set; }
-
     public DbSet<DeliveryRequest> DeliveryRequest { get; set; }
 
     public DbSet<ChangeNumberLog> ChangeNumberLog { get; set; }
@@ -297,6 +295,8 @@ public partial class WSCEntities : DbContext
     public DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
 
     public DbSet<NPSLogs> NPSLogs { get; set; }
+
+    public DbSet<Registration> Registration { get; set; }
 
 }
 
