@@ -2151,7 +2151,7 @@ namespace LP.WSC.Micro.ExternalApis
             CustomerScheduledActionObj.ScheduledActionHistory = new List<ScheduledActionHistory>();
             using (WSCEntities db = new WSCEntities())
             {
-                Registration user = db.Registration.FirstOrDefault(p => p.Email == email && p.IsActive);
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
                 if (user != null)
                 {
                     if (user.ScheduledActionDate != null)
@@ -2172,26 +2172,26 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                         }
                     }
-                }
-                ScheduledActionHistory scheduledActionHistory = null;
-                foreach (ScheduleHistory action in db.ScheduleHistory.OrderBy(p => p.DateTime).Where(p => p.RegId == user.ID).ToList())
-                {
-                    if (action.Action.Contains("Request"))
+                    ScheduledActionHistory scheduledActionHistory = null;
+                    foreach (ScheduleHistory action in db.ScheduleHistory.Where(p => p.RegId == user.ID).OrderBy(p => p.DateTime))
                     {
-                        scheduledActionHistory = new ScheduledActionHistory();
-                        scheduledActionHistory.Name = (action.Action == eScheduledActionHistory.RequestHibernation.ToString() || action.Action == eScheduledActionHistory.CancelHibernation.ToString()) ? eScheduledAction.Hibernation.ToString() : eScheduledAction.Termination.ToString();
-                        scheduledActionHistory.RequestDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(action.DateTime.Value.ToString()));
-                    }
-                    else
-                    {
-                        if (scheduledActionHistory != null && action.Action.Contains(scheduledActionHistory.Name))
+                        if (action.Action.Contains("Request"))
                         {
-                            scheduledActionHistory.CancelDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(action.DateTime.Value.ToString()));
-                            CustomerScheduledActionObj.ScheduledActionHistory.Add(scheduledActionHistory);
+                            scheduledActionHistory = new ScheduledActionHistory();
+                            scheduledActionHistory.Name = (action.Action == eScheduledActionHistory.RequestHibernation.ToString() || action.Action == eScheduledActionHistory.CancelHibernation.ToString()) ? eScheduledAction.Hibernation.ToString() : eScheduledAction.Termination.ToString();
+                            scheduledActionHistory.RequestDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(action.DateTime.Value.ToString()));
                         }
                         else
                         {
-                            CustomerScheduledActionObj.ScheduledActionHistory.Add(scheduledActionHistory);
+                            if (scheduledActionHistory != null && action.Action.Contains(scheduledActionHistory.Name))
+                            {
+                                scheduledActionHistory.CancelDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(action.DateTime.Value.ToString()));
+                                CustomerScheduledActionObj.ScheduledActionHistory.Add(scheduledActionHistory);
+                            }
+                            else
+                            {
+                                CustomerScheduledActionObj.ScheduledActionHistory.Add(scheduledActionHistory);
+                            }
                         }
                     }
                 }

@@ -12,7 +12,7 @@ namespace LP.WSC.Micro.DataContract.Survey
     public interface ISCSurvey
     {
         [OperationContract]
-        SubmitRespondentAnswerResponse SubmitRespondentAnswer(string email, string surveyType, string answer);
+        SubmitRespondentAnswerResponse SubmitRespondentAnswer(string email, string surveyType, string answer,string comment);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/AutoRechargeDetails/V2")]
@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.DataContract.Survey
         [OperationContract()]
         [WebInvoke(Method = "GET",
              ResponseFormat = WebMessageFormat.Json,
-             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SubmitRespondentAnswer?email={email}&surveyType={surveyType}&answer={answer}")]
-        SubmitRespondentAnswerResponse SubmitRespondentAnswer(string email,string surveyType,string answer);
+             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SubmitRespondentAnswer?email={email}&surveyType={surveyType}&answer={answer}&comment={comment}")]
+        SubmitRespondentAnswerResponse SubmitRespondentAnswer(string email,string surveyType,string answer,string comment);
     }
 }

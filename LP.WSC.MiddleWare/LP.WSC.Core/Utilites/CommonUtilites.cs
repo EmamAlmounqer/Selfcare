@@ -54,6 +54,7 @@ namespace LP.WSC.Core.Utilites
         private static int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private static int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private static int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+        private static int _idStatusForPending = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["IdStatusForPending"]??"2");
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -1357,7 +1358,7 @@ namespace LP.WSC.Core.Utilites
 
             using (ExtendedService.ExtendedServiceClient client = new ExtendedService.ExtendedServiceClient())
             {
-                if (client.GetCustomerRequests(customerId, null).Any(p => p.Status == 2))
+                if (client.GetCustomerRequests(customerId, null).Any(p => p.Status == _idStatusForPending))
                 {
                     return checkidstatus;
                 }

@@ -17,9 +17,9 @@ namespace LP.WSC.Micro.Survey
         /// <param name="surveyType"></param>
         /// <param name="answer"></param>
         /// <returns></returns>
-        public SubmitRespondentAnswerResponse SubmitRespondentAnswer(string email, string surveyType, string answer)
+        public SubmitRespondentAnswerResponse SubmitRespondentAnswer(string email, string surveyType, string answer, string comment)
         {
-            var param = new Dictionary<string, object> { { "email", email }, { "surveyType", surveyType }, { "answer", answer } };
+            var param = new Dictionary<string, object> { { "email", email }, { "surveyType", surveyType }, { "answer", answer }, {"comment", comment } };
             var outParam = new Dictionary<string, object>();
             SubmitRespondentAnswerResponse boolResult = new SubmitRespondentAnswerResponse();
             using (Audit audit = new Audit(param, () => boolResult))
@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.Survey
                     {
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "SubmitRespondentAnswer");
-                        return surveyOperation.SubmitRespondentAnswer(email, surveyType, answer);
+                        return surveyOperation.SubmitRespondentAnswer(email, surveyType, answer, comment);
                     }
                 }
                 catch (SessionTimeOutException stoe)
