@@ -148,6 +148,17 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int Value { set; get; }
     }
 
+
+    [Serializable]
+    [DataContract]
+    public class RefererCustomer
+    {
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string MSISDN { set; get; }
+    }
+
     public enum PromotionType
     {
         [EnumMember]
@@ -187,7 +198,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string NumberToChange { set; get; }
         [DataMember]
         public int ?PaymentTransactionId { set; get; }
-
+        [DataMember]
+        public RefererCustomer RefererCustomer { set; get; }
     }
 
     [Serializable]
