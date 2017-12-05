@@ -188,6 +188,8 @@ namespace LP.WSC.Micro.ExternalApis
         public SavedPlanResponse GetSavesdPlan(string MSISDN, out int responseCode)
         {
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
+            Booked_Numbers bookednumberwithpromo = null;
+            Booked_Numbers promoCode = null;
             if (string.IsNullOrEmpty(MSISDN))
             {
                 responseCode = -2;//phone number is empty
@@ -217,15 +219,31 @@ namespace LP.WSC.Micro.ExternalApis
                             if (bookednumbers.PromotionID != null)
                             {
                                 SavedPlanResponseObj.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumbers.PromoCode.PromoDiscount.PricingEquationID));
+                                promoCode = bookednumbers;
                             }
                             else
                             {
-                                var bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);
-                                if (bookednumberwithpromo != null && bookednumbers.ReservationTime > usercard.CreationDate)
+                                bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);
+                                if (bookednumberwithpromo != null)
                                 {
                                     SavedPlanResponseObj.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumberwithpromo.PromoCode.PromoDiscount.PricingEquationID));
                                     bookednumbers.PromotionID = bookednumberwithpromo.PromotionID;
+                                    bookednumbers.IDNumber = bookednumberwithpromo.IDNumber;
+                                    promoCode = bookednumberwithpromo;
                                     db.SaveChanges();
+                                }
+                            }
+                            if (promoCode != null && promoCode.PromoCode.Code.Count() == 10)
+                            {
+                                Registration refererCustomerDetails = db.Registration.FirstOrDefault(x => x.RefererCode == promoCode.PromotionID && x.IsActive);
+                                if (refererCustomerDetails != null)
+                                {
+                                    SavedPlanResponseObj.RefererCustomer = new RefererCustomer
+                                    {
+                                        Email = refererCustomerDetails.Email,
+                                        MSISDN = refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber
+                                    };
+                                        
                                 }
                             }
 
@@ -249,6 +267,7 @@ namespace LP.WSC.Micro.ExternalApis
                             if (paymentresponse != null)
                                 SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
                             SavedPlanResponseObj.CreditID = usercard.CreditID;
+
                         }
                         if (numbertochange != null)
                         {
@@ -693,8 +712,7 @@ namespace LP.WSC.Micro.ExternalApis
                             OldNumber.TerminationTime = DateTime.Now;
                         }
 
-                        number.PromotionID = OldNumber.PromotionID;
-
+                        //number.PromotionID = OldNumber.PromotionID;
                         db.ChangeNumberLog.Add(obj);
                         db.SaveChanges();
 
@@ -715,13 +733,16 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                         }
                     }
-                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.ID == number.MNPReferenceId && number.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-                    if (MNPNumber != null)
+                    Booked_Numbers MNPTampNumber = db.Booked_Numbers.FirstOrDefault(p => p.ID == number.MNPReferenceId && number.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (MNPTampNumber != null)
                     {
                         HttpClientContext.Add("ResponseCode", "1000");//MNP-Change Occurred
-                        MNPNumber.ReservationStatus = (int)ReservationType.Termination;
-                        MNPNumber.TerminationTime = DateTime.Now;
-                        MNPNumber.PromotionID = number.PromotionID;
+                        MNPTampNumber.ReservationStatus = (int)ReservationType.Termination;
+                        MNPTampNumber.TerminationTime = DateTime.Now;
+                        //number.PromotionID = MNPTampNumber.PromotionID;
+                        //number.IDNumber = MNPTampNumber.IDNumber;
+                        //MNPTampNumber.IDNumber = null;
+                        //MNPTampNumber.PromotionID = null;
                         db.SaveChanges();
                     }
                     return true;
