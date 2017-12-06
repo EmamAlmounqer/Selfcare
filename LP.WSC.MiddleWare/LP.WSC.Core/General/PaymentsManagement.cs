@@ -19,7 +19,8 @@ namespace LP.WSC.Core.General
         #region ................................Members ..............................
         private static string Credit_Card_Currency = ConfigurationManager.AppSettings.Get("Currency");
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-
+        private static int PendingPaymentWatingCheck =Convert.ToInt32(ConfigurationManager.AppSettings.Get("PendingPaymentWatingCheck"));
+        
         #endregion ................................Members ..............................
 
 
@@ -269,15 +270,15 @@ namespace LP.WSC.Core.General
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    ServicePayment servicepayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.ServiceId == paymentServiceType && x.RegId == regId && x.Status != (int)ServiceStatus.Success && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed);
-                    if (servicepayment != null && skipPendingPaymentCheck)
+                    ServicePayment servicepayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.ServiceId == paymentServiceType && x.RegId == regId && x.Status != (int)ServiceStatus.Success && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed );
+                    if (servicepayment != null && skipPendingPaymentCheck && servicepayment.CreationDate.AddMinutes(PendingPaymentWatingCheck) >= DateTime.Now)
                     {
                         if (skipPendingPaymentCheck == servicepayment.Services.ApplicableToSkipPendingPaymentCheck)
                             result = false;
                         else
                             result = true;
                     }
-                    else if (servicepayment != null)
+                    else if (servicepayment != null && servicepayment.CreationDate.AddMinutes(PendingPaymentWatingCheck) >= DateTime.Now)
                     {
                         result = true;
                     }
