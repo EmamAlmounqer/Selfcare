@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.PromotionV2
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private int LimitPromoCodeToEID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LimitPromoCodeToEID"));
         private bool ValidatePromoWithDevicesIdFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ValidatePromoWithDevicesIdFlag"));
+        private int UnderAge = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UnderAge"));
         /// <summary>
         /// Validate And Reserve Promo Code
         /// </summary>
@@ -191,7 +192,7 @@ namespace LP.WSC.Micro.PromotionV2
                     {
                         DOB = idNumber.Substring(3, 4);
                         age = DateTime.Now.Year - Convert.ToInt32(DOB);
-                        if (age >= 21)//to do config
+                        if (age >= UnderAge)
                         {
                             Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
@@ -402,7 +403,7 @@ namespace LP.WSC.Micro.PromotionV2
                 UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive);
                 using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
                 {
-                    resultCode = Client.DirectSubscribeToServices(MSISDN,new List<int> { promotionDiscount.Value} , userCreditCard.CreditID, PlanServices.eLanguage.English, new PlanServices.Promotion {Type= promotionType, Value= equationId } ,out CrditCard, out Balance);
+                    resultCode = Client.DirectSubscribeToServices(MSISDN, new List<int> { promotionDiscount.Value }, userCreditCard.CreditID, PlanServices.eLanguage.English, new PlanServices.Promotion { Type = promotionType, Value = equationId }, out CrditCard, out Balance);
                     if (resultCode.ErrorCode == "000")
                     {
                         db.BoostersHistory.Add(new BoostersHistory { BoostersID = promotionDiscount.Value.ToString(), DateTime = DateTime.Now, RegId = regID });
@@ -414,6 +415,7 @@ namespace LP.WSC.Micro.PromotionV2
                         LP.WSC.Core.Logs.Logs.IntegrationError("Promotion-DirectSubscribeToServices", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
                         return false;
                     }
+
                 }
             }
         }
@@ -430,13 +432,13 @@ namespace LP.WSC.Micro.PromotionV2
             promotionType = string.Empty;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
-                var resultCode = client.ValidateCustomerPromotionEquation(MSISDN, equationId, out IsValid,out promotionEquation);
-                if (resultCode.ErrorCode == "000" && IsValid ==true)
+                var resultCode = client.ValidateCustomerPromotionEquation(MSISDN, equationId, out IsValid, out promotionEquation);
+                if (resultCode.ErrorCode == "000" && IsValid == true)
                 {
                     PromoDiscount promoDiscount = db.PromoDiscount.FirstOrDefault(x => x.PricingEquationID == equationId);
                     if (promoDiscount != null)
                     {
-                        promotion =new DataContract.Promotion.Promotion { Type = promoDiscount.PromoDiscountType.DiscountType, Value = Convert.ToInt32(promoDiscount.PlanID) };
+                        promotion = new DataContract.Promotion.Promotion { Type = promoDiscount.PromoDiscountType.DiscountType, Value = Convert.ToInt32(promoDiscount.PlanID) };
                         switch (promotionEquation.Type.ToLower())
                         {
                             case "percentage":

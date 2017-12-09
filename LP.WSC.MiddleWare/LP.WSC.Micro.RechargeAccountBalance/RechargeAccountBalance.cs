@@ -595,6 +595,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                 paymentTransaction.IsServiceDelivered = true;
                 paymentTransaction.Status = paymentOnlineStatus;
                 paymentTransaction.UpdateStatusDate = DateTime.Now;
+                paymentTransaction.PaymentStatus= (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
                 paymentTransaction.IsConfirmed = true;
                 result = true;
             }
