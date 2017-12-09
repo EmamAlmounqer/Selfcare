@@ -25,6 +25,8 @@ public partial class SCChannels
 
         this.WSCAPIUsers = new HashSet<WSCAPIUsers>();
 
+        this.NPSLogs = new HashSet<NPSLogs>();
+
     }
 
 
@@ -45,6 +47,8 @@ public partial class SCChannels
     public virtual ICollection<ScUsersAccessInfo> ScUsersAccessInfo { get; set; }
 
     public virtual ICollection<WSCAPIUsers> WSCAPIUsers { get; set; }
+
+    public virtual ICollection<NPSLogs> NPSLogs { get; set; }
 
 }
 

@@ -38,6 +38,12 @@ public partial class NPSLogs
 
     public string Card { get; set; }
 
+
+
+    public virtual Registration Registration { get; set; }
+
+    public virtual SCChannels SCChannels { get; set; }
+
 }
 
 }

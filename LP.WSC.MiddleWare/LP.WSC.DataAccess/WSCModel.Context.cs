@@ -298,6 +298,8 @@ public partial class WSCEntities : DbContext
 
     public DbSet<Registration> Registration { get; set; }
 
+    public DbSet<CustomerSurvey> CustomerSurvey { get; set; }
+
 }
 
 }

@@ -67,6 +67,8 @@ public partial class Registration
 
         this.VerifyEmail = new HashSet<VerifyEmail>();
 
+        this.NPSLogs = new HashSet<NPSLogs>();
+
     }
 
 
@@ -165,6 +167,8 @@ public partial class Registration
     public virtual ICollection<Verification> Verification { get; set; }
 
     public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
+
+    public virtual ICollection<NPSLogs> NPSLogs { get; set; }
 
 }
 
