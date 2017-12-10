@@ -135,6 +135,9 @@
     <Compile Include="CustomerPreferencesLogs.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerSurvey.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="DeepLinkingParams.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -531,7 +534,9 @@
     </EntityDeploy>
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.Config" />
+    <None Include="App.Config">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="packages.config" />
     <None Include="WSCModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
