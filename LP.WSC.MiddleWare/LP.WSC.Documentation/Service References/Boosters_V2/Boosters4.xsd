@@ -96,4 +96,14 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ServiceTypesLowBalanceLevels" nillable="true" type="tns:ServiceTypesLowBalanceLevels" />
+  <xs:complexType name="GetUpSellingBoosterResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q5:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="UpSellingBooster" nillable="true" type="tns:PurchasablePlan" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetUpSellingBoosterResponse" nillable="true" type="tns:GetUpSellingBoosterResponse" />
 </xs:schema>

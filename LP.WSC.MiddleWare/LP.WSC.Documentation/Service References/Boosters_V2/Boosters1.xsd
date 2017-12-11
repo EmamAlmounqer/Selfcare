@@ -60,4 +60,32 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetUpSellingBooster">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUpSellingBoosterResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters" minOccurs="0" name="GetUpSellingBoosterResult" nillable="true" type="q5:GetUpSellingBoosterResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBoosterByIDs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="planIds" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetBoosterByIDsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters" minOccurs="0" name="GetBoosterByIDsResult" nillable="true" type="q6:GetBoostersResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

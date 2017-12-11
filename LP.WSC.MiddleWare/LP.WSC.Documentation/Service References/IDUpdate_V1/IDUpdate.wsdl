@@ -15,10 +15,20 @@
   <wsdl:message name="IIDUpdate_UpdateCustomerId_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateCustomerIdResponse" />
   </wsdl:message>
+  <wsdl:message name="IIDUpdate_UpdateIDForMNPResubmission_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateIDForMNPResubmission" />
+  </wsdl:message>
+  <wsdl:message name="IIDUpdate_UpdateIDForMNPResubmission_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateIDForMNPResubmissionResponse" />
+  </wsdl:message>
   <wsdl:portType name="IIDUpdate">
     <wsdl:operation name="UpdateCustomerId">
       <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateCustomerId" message="tns:IIDUpdate_UpdateCustomerId_InputMessage" />
       <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateCustomerIdResponse" message="tns:IIDUpdate_UpdateCustomerId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIDForMNPResubmission">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateIDForMNPResubmission" message="tns:IIDUpdate_UpdateIDForMNPResubmission_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateIDForMNPResubmissionResponse" message="tns:IIDUpdate_UpdateIDForMNPResubmission_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
 </wsdl:definitions>

@@ -7,6 +7,7 @@
       <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
       <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans" />
       <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="ISCGetPlansV4_GetCurrentPlans_InputMessage">

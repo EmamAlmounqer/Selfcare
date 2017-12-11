@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a2d72a4a-eddf-45b4-9ab5-0b613d5992e5" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="Survey.xsd" MetadataType="Schema" ID="3bbd3135-f223-4c6c-b266-3b99e027dc27" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?xsd=xsd2" />
+    <MetadataFile FileName="Survey1.xsd" MetadataType="Schema" ID="772a6823-1c00-488e-bf70-17f375ee1b2e" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?xsd=xsd4" />
+    <MetadataFile FileName="SCSurvey.wsdl" MetadataType="Wsdl" ID="85d02235-700f-4f40-9884-f6cbf57278fe" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?wsdl" />
+    <MetadataFile FileName="Survey2.xsd" MetadataType="Schema" ID="3694c2db-86f2-4ed4-add9-19baca426549" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?xsd=xsd1" />
+    <MetadataFile FileName="Survey.disco" MetadataType="Disco" ID="b1674834-169c-4c2e-b5ff-d11ce3de7542" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?disco" />
+    <MetadataFile FileName="Survey3.xsd" MetadataType="Schema" ID="e4025d3f-3f1a-4495-84a4-a2bc12284ecb" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?xsd=xsd3" />
+    <MetadataFile FileName="Survey4.xsd" MetadataType="Schema" ID="28a1c7a9-9bd8-4435-abd0-9a88ea98fc50" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?xsd=xsd0" />
+    <MetadataFile FileName="Survey.wsdl" MetadataType="Wsdl" ID="93f6efa9-edbc-44a9-a01e-53b629441ab3" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Survey/v1/Survey.svc?wsdl=wsdl0" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

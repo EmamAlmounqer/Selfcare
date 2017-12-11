@@ -27,6 +27,12 @@
   <wsdl:message name="ISCPaymentManagement_ConfirmOnlinePaymentTransaction_OutputMessage">
     <wsdl:part name="parameters" element="tns:ConfirmOnlinePaymentTransactionResponse" />
   </wsdl:message>
+  <wsdl:message name="ISCPaymentManagement_GetPendingPayments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPendingPayments" />
+  </wsdl:message>
+  <wsdl:message name="ISCPaymentManagement_GetPendingPayments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPendingPaymentsResponse" />
+  </wsdl:message>
   <wsdl:portType name="ISCPaymentManagement">
     <wsdl:operation name="RetryPayment">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCPaymentManagement/RetryPayment" message="tns:ISCPaymentManagement_RetryPayment_InputMessage" />
@@ -39,6 +45,10 @@
     <wsdl:operation name="ConfirmOnlinePaymentTransaction">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCPaymentManagement/ConfirmOnlinePaymentTransaction" message="tns:ISCPaymentManagement_ConfirmOnlinePaymentTransaction_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCPaymentManagement/ConfirmOnlinePaymentTransactionResponse" message="tns:ISCPaymentManagement_ConfirmOnlinePaymentTransaction_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPendingPayments">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCPaymentManagement/GetPendingPayments" message="tns:ISCPaymentManagement_GetPendingPayments_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCPaymentManagement/GetPendingPaymentsResponse" message="tns:ISCPaymentManagement_GetPendingPayments_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_ISCPaymentManagement" type="tns:ISCPaymentManagement">
@@ -63,6 +73,15 @@
     </wsdl:operation>
     <wsdl:operation name="ConfirmOnlinePaymentTransaction">
       <soap:operation soapAction="http://tempuri.org/ISCPaymentManagement/ConfirmOnlinePaymentTransaction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPendingPayments">
+      <soap:operation soapAction="http://tempuri.org/ISCPaymentManagement/GetPendingPayments" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

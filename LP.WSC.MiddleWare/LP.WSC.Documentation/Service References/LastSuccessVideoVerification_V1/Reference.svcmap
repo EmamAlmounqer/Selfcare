@@ -19,15 +19,15 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.223/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="SCLastSuccessVideoVerification.wsdl" MetadataType="Wsdl" ID="26f10a2e-3cde-4c34-9b7a-876b3fbf2d56" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?wsdl" />
-    <MetadataFile FileName="LastSuccessVideoVerification.xsd" MetadataType="Schema" ID="9f0e6bd4-e3a1-43ec-aa5f-141708c77d87" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd3" />
-    <MetadataFile FileName="LastSuccessVideoVerification1.xsd" MetadataType="Schema" ID="33f12c03-e92a-4bda-b4e7-052889d59378" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd2" />
-    <MetadataFile FileName="LastSuccessVideoVerification.disco" MetadataType="Disco" ID="8c53978a-1116-41ea-97aa-35696816cdb8" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?disco" />
-    <MetadataFile FileName="LastSuccessVideoVerification2.xsd" MetadataType="Schema" ID="895eca16-3262-4ab7-8fc9-709e38b50ad1" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd0" />
-    <MetadataFile FileName="LastSuccessVideoVerification3.xsd" MetadataType="Schema" ID="721b38ff-23b5-48e6-846c-5f71704ec210" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd1" />
+    <MetadataFile FileName="LastSuccessVideoVerification4.xsd" MetadataType="Schema" ID="9118413e-726d-47be-86cd-1f37beec7943" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd0" />
+    <MetadataFile FileName="LastSuccessVideoVerification41.xsd" MetadataType="Schema" ID="685e6a42-7110-48c6-8d17-733943a44b77" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd2" />
+    <MetadataFile FileName="SCLastSuccessVideoVerification1.wsdl" MetadataType="Wsdl" ID="1a0cf438-4963-4b8e-8bba-7a2390bd3a87" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?wsdl" />
+    <MetadataFile FileName="LastSuccessVideoVerification42.xsd" MetadataType="Schema" ID="0d9a9df7-f9b9-40a6-989b-805b848e69e0" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd1" />
+    <MetadataFile FileName="LastSuccessVideoVerification43.xsd" MetadataType="Schema" ID="dbba4cc6-faf5-41f8-8e16-baf22c30fb0f" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?xsd=xsd3" />
+    <MetadataFile FileName="LastSuccessVideoVerification1.disco" MetadataType="Disco" ID="5a5a5c5e-1e03-4a06-ad53-b1026dcfc2b0" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/LastSuccessVideoVerification/v1/LastSuccessVideoVerification.svc?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

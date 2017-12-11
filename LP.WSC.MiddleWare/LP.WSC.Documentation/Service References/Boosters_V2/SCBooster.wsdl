@@ -33,6 +33,18 @@
   <wsdl:message name="ISCBoosterV2_ServiceTypesLowBalanceLevels_OutputMessage">
     <wsdl:part name="parameters" element="tns:ServiceTypesLowBalanceLevelsResponse" />
   </wsdl:message>
+  <wsdl:message name="ISCBoosterV2_GetUpSellingBooster_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUpSellingBooster" />
+  </wsdl:message>
+  <wsdl:message name="ISCBoosterV2_GetUpSellingBooster_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUpSellingBoosterResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCBoosterV2_GetBoosterByIDs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoosterByIDs" />
+  </wsdl:message>
+  <wsdl:message name="ISCBoosterV2_GetBoosterByIDs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoosterByIDsResponse" />
+  </wsdl:message>
   <wsdl:portType name="ISCBoosterV2">
     <wsdl:operation name="GetBoosters">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCBoosterV2/GetBoosters" message="tns:ISCBoosterV2_GetBoosters_InputMessage" />
@@ -49,6 +61,14 @@
     <wsdl:operation name="ServiceTypesLowBalanceLevels">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCBoosterV2/ServiceTypesLowBalanceLevels" message="tns:ISCBoosterV2_ServiceTypesLowBalanceLevels_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCBoosterV2/ServiceTypesLowBalanceLevelsResponse" message="tns:ISCBoosterV2_ServiceTypesLowBalanceLevels_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUpSellingBooster">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCBoosterV2/GetUpSellingBooster" message="tns:ISCBoosterV2_GetUpSellingBooster_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCBoosterV2/GetUpSellingBoosterResponse" message="tns:ISCBoosterV2_GetUpSellingBooster_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetBoosterByIDs">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCBoosterV2/GetBoosterByIDs" message="tns:ISCBoosterV2_GetBoosterByIDs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCBoosterV2/GetBoosterByIDsResponse" message="tns:ISCBoosterV2_GetBoosterByIDs_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_ISCBoosterV2" type="tns:ISCBoosterV2">
@@ -82,6 +102,24 @@
     </wsdl:operation>
     <wsdl:operation name="ServiceTypesLowBalanceLevels">
       <soap:operation soapAction="http://tempuri.org/ISCBoosterV2/ServiceTypesLowBalanceLevels" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUpSellingBooster">
+      <soap:operation soapAction="http://tempuri.org/ISCBoosterV2/GetUpSellingBooster" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetBoosterByIDs">
+      <soap:operation soapAction="http://tempuri.org/ISCBoosterV2/GetBoosterByIDs" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

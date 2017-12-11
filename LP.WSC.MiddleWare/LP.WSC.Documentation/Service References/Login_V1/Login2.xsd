@@ -37,6 +37,7 @@
           <xs:element minOccurs="0" name="FirstName" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="FlowStatus" type="xs:int" />
           <xs:element minOccurs="0" name="IncludeInDirectoryListings" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IsUnderRecurringPaymentAge" type="xs:boolean" />
           <xs:element minOccurs="0" name="JoiningDate" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="LastName" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="MaximumCreditTransferAmount" type="xs:decimal" />
@@ -44,6 +45,7 @@
           <xs:element minOccurs="0" name="MissedCallNotificationStatus" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="PUK1Code" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="PhotoURL" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="RefererCode" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="ScheduledAction" type="xs:int" />
           <xs:element minOccurs="0" name="ScheduledActionDate" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="SpokenLanguage" nillable="true" type="xs:string" />

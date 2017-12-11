@@ -50,4 +50,12 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="ConfirmOnlinePaymentTransactionResult" nillable="true" type="tns:ConfirmOnlinePaymentTransactionResult" />
+  <xs:complexType name="PaymentTransactionResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q4:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PaymentTransactionResult" nillable="true" type="tns:PaymentTransactionResult" />
 </xs:schema>

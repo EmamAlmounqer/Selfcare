@@ -30,7 +30,7 @@ namespace LP.WSC.Documentation.Controllers
             {
                 using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
                 {
-                    
+
                     Utility.SetWSCRequestHeader(sessionID, loginId);
                     ObjResponse = client.GetBoosters(MSISDN, serviceType);
                 }
@@ -214,6 +214,52 @@ namespace LP.WSC.Documentation.Controllers
                 }
             }
             return ObjCheckEmailResponse;
+        }
+
+        /// <summary>
+        /// To get booster by plan ids
+        /// </summary>
+        /// <param name="planIds">list of plans Ids separated by commas</param>
+        /// <param name="sessionID"></param>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("GetBoosterByIDs_V2")]
+        public Boosters_V2.GetBoostersResponse GetBoosterByIDs_V2(string planIds, string sessionID, string loginId)
+        {
+            Boosters_V2.GetBoostersResponse ObjGetBoostersResponse = null;
+            using (Boosters_V2.SCBoosterV2Client client = new Boosters_V2.SCBoosterV2Client())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    ObjGetBoostersResponse = client.GetBoosterByIDs(planIds);
+                }
+            }
+            return ObjGetBoostersResponse;
+        }
+
+        /// <summary>
+        /// To get upselling booster
+        /// </summary>
+        /// <param name="msisdn"></param>
+        /// <param name="sessionID"></param>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("GetUpSellingBooster_V2_V2")]
+        public Boosters_V2.GetUpSellingBoosterResponse GetUpSellingBooster_V2(string msisdn, string sessionID, string loginId)
+        {
+            Boosters_V2.GetUpSellingBoosterResponse objGetUpSellingBoosterResponse = null;
+            using (Boosters_V2.SCBoosterV2Client client = new Boosters_V2.SCBoosterV2Client())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    objGetUpSellingBoosterResponse = client.GetUpSellingBooster(msisdn);
+                }
+            }
+            return objGetUpSellingBoosterResponse;
         }
     }
 }

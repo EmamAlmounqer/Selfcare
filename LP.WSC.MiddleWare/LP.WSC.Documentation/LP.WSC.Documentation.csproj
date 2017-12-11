@@ -225,7 +225,11 @@
     <Compile Include="Areas\HelpPage\SampleGeneration\SampleDirection.cs" />
     <Compile Include="Areas\HelpPage\SampleGeneration\TextSample.cs" />
     <Compile Include="Areas\HelpPage\XmlDocumentationProvider.cs" />
+    <Compile Include="Controllers\HomeNotificationsController.cs" />
+    <Compile Include="Controllers\SurveyController.cs" />
     <Compile Include="Controllers\CustomerPreferencesController.cs" />
+    <Compile Include="Controllers\AccountStatementController.cs" />
+    <Compile Include="Controllers\NPSController.cs" />
     <Compile Include="Controllers\IDUpdateController.cs" />
     <Compile Include="Controllers\GetScheduledActionsController.cs" />
     <Compile Include="Controllers\ActivationController.cs" />
@@ -296,6 +300,11 @@
     </Compile>
     <Compile Include="Providers\ApplicationOAuthProvider.cs" />
     <Compile Include="Results\ChallengeResult.cs" />
+    <Compile Include="Service References\AccountStatement_V1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\Activation_V1\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -307,6 +316,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\AutoRechargeDetail_V1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\AvailableNumbers_V2\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -401,6 +415,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\GetNumbers_V2\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\GetPackagesPricing_V1\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -432,6 +451,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\GetPreDefinedBundles_v1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\GetPreDefinedBundle_V3\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -477,6 +501,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\GetUserProfile_V1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\HomeNotifications_V1\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -571,6 +600,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\NPS_V1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\PasswordMGMT_V1\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -597,6 +631,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\Promotion_V1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\Promotion_V2\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -652,6 +691,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\SubscribePreDefinedBundle_V1\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\Survey_V1\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -733,7 +777,31 @@
     <Content Include="Scripts\modernizr-2.6.2.js" />
     <Content Include="Scripts\respond.js" />
     <Content Include="Scripts\respond.min.js" />
+    <None Include="Service References\AccountStatement_V1\AccountStatement.wsdl" />
+    <None Include="Service References\AccountStatement_V1\AccountStatement.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountStatement_V1\AccountStatement1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountStatement_V1\AccountStatement2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AccountStatement_V1\AccountStatement3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\AccountStatement_V1\LP.WSC.Documentation.AccountStatement_V1.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\AccountStatement_V1\SCAccountStatement.wsdl" />
     <None Include="Service References\Activation_V1\Activation.disco" />
+    <None Include="Service References\AccountStatement_V1\AccountStatement.disco" />
+    <None Include="Service References\AccountStatement_V1\configuration91.svcinfo" />
+    <None Include="Service References\AccountStatement_V1\configuration.svcinfo" />
+    <None Include="Service References\AccountStatement_V1\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Service References\Activation_V1\LP.WSC.Documentation.Activation_V1.ActivationResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -817,7 +885,34 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\AutoRechargeDetail_V1\SCAutoRechargeDetails.wsdl" />
+    <None Include="Service References\AvailableNumbers_V2\AvailableNumbers.wsdl" />
+    <None Include="Service References\AvailableNumbers_V2\AvailableNumbers.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AvailableNumbers_V2\AvailableNumbers1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AvailableNumbers_V2\AvailableNumbers2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AvailableNumbers_V2\AvailableNumbers3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\AvailableNumbers_V2\AvailableNumbers4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\AvailableNumbers_V2\LP.WSC.Documentation.AvailableNumbers_V2.AvailableNumbersWithVanityLevelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\AvailableNumbers_V2\SCAvailableNumbers.wsdl" />
     <None Include="Service References\Boosters_V1\Boosters.disco" />
+    <None Include="Service References\AvailableNumbers_V2\AvailableNumbers.disco" />
+    <None Include="Service References\AvailableNumbers_V2\configuration91.svcinfo" />
+    <None Include="Service References\AvailableNumbers_V2\configuration.svcinfo" />
+    <None Include="Service References\AvailableNumbers_V2\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Service References\Boosters_V1\LP.WSC.Documentation.Boosters_V1.GetBoostersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -873,6 +968,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\Boosters_V2\LP.WSC.Documentation.Boosters_V2.SubscribeBoosterResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Boosters_V2\LP.WSC.Documentation.Boosters_V2.GetUpSellingBoosterResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\Boosters_V2\SCBooster.wsdl" />
@@ -1291,6 +1389,26 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\GetLookUps\SCGetLookUps.wsdl" />
+    <None Include="Service References\GetNumbers_V2\GetNumbers.wsdl" />
+    <None Include="Service References\GetNumbers_V2\GetNumbers.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetNumbers_V2\GetNumbers1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetNumbers_V2\GetNumbers2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetNumbers_V2\GetNumbers3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetNumbers_V2\GetNumbers4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\GetNumbers_V2\LP.WSC.Documentation.GetNumbers_V2.SearchNumbersWithVanityLevelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\GetNumbers_V2\SCNBOGetNumbers.wsdl" />
     <None Include="Service References\GetPackagesPricing_V1\GetPackagesPricing.wsdl" />
     <None Include="Service References\GetPackagesPricing_V1\GetPackagesPricing.xsd">
       <SubType>Designer</SubType>
@@ -1309,6 +1427,13 @@
     </None>
     <None Include="Service References\GetPackagesPricing_V1\GetPackagesPricing5.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetNumbers_V2\GetNumbers.disco" />
+    <None Include="Service References\GetNumbers_V2\configuration91.svcinfo" />
+    <None Include="Service References\GetNumbers_V2\configuration.svcinfo" />
+    <None Include="Service References\GetNumbers_V2\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <Content Include="Service References\GetPackagesPricing_V1\LP.WSC.Documentation.GetPackagesPricing_V1.GetPackagesData.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -1452,6 +1577,9 @@
     <Content Include="Service References\GetPlans_V4\LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\GetPlans_V4\GetPlans5.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\GetPlans_V4\SCGetPlans.wsdl" />
     <None Include="Service References\GetPositionInQueueV1\GetPositionInQueue.disco" />
     <None Include="Service References\GetPositionInQueueV1\configuration91.svcinfo" />
@@ -1506,6 +1634,26 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\GetPreDefinedBundles_v1\SCGetPreDefinedBundle.wsdl" />
+    <None Include="Service References\GetPreDefinedBundle_V3\GetPreDefinedBundle.wsdl" />
+    <None Include="Service References\GetPreDefinedBundle_V3\GetPreDefinedBundle.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetPreDefinedBundle_V3\GetPreDefinedBundle1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetPreDefinedBundle_V3\GetPreDefinedBundle2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetPreDefinedBundle_V3\GetPreDefinedBundle3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetPreDefinedBundle_V3\GetPreDefinedBundle4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\GetPreDefinedBundle_V3\LP.WSC.Documentation.GetPreDefinedBundle_V3.GetPreDefinedBundlesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\GetPreDefinedBundle_V3\SCGetPreDefinedBundle.wsdl" />
     <None Include="Service References\GetRoamingPlans_V1\GetRoamingPlans.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -1523,6 +1671,13 @@
     </None>
     <None Include="Service References\GetRoamingPlans_V1\GetRoamingPlans5.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\GetPreDefinedBundle_V3\GetPreDefinedBundle.disco" />
+    <None Include="Service References\GetPreDefinedBundle_V3\configuration91.svcinfo" />
+    <None Include="Service References\GetPreDefinedBundle_V3\configuration.svcinfo" />
+    <None Include="Service References\GetPreDefinedBundle_V3\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <Content Include="Service References\GetRoamingPlans_V1\LP.WSC.Documentation.GetRoamingPlans_V1.CurrentPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -1736,6 +1891,29 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\GetUserProfile_V1\SCGetUserProfile1.wsdl" />
+    <None Include="Service References\HomeNotifications_V1\HomeNotifications.wsdl" />
+    <None Include="Service References\HomeNotifications_V1\HomeNotifications.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\HomeNotifications_V1\HomeNotifications1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\HomeNotifications_V1\HomeNotifications2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\HomeNotifications_V1\HomeNotifications3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\HomeNotifications_V1\HomeNotifications4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\HomeNotifications_V1\LP.WSC.Documentation.HomeNotifications_V1.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\HomeNotifications_V1\LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\HomeNotifications_V1\SCHomeNotifications.wsdl" />
     <None Include="Service References\IDUpdate_V1\IDUpdate.wsdl" />
     <None Include="Service References\IDUpdate_V1\IDUpdate.xsd">
       <SubType>Designer</SubType>
@@ -1752,7 +1930,17 @@
     <None Include="Service References\IDUpdate_V1\IDUpdate4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <Content Include="Service References\IDUpdate_V1\LP.WSC.Documentation.IDUpdate_V1.booleanResult.datasource">
+    <None Include="Service References\HomeNotifications_V1\HomeNotifications.disco" />
+    <None Include="Service References\HomeNotifications_V1\configuration91.svcinfo" />
+    <None Include="Service References\HomeNotifications_V1\configuration.svcinfo" />
+    <None Include="Service References\HomeNotifications_V1\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Service References\IDUpdate_V1\LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\IDUpdate_V1\LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\IDUpdate_V1\SCIDUpdate.wsdl" />
@@ -1780,35 +1968,35 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\IsCustomerVerified_V1\SCIsCustomerVerified1.wsdl" />
-    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification3.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\IsCustomerVerified_V1\configuration91.svcinfo" />
     <None Include="Service References\IsCustomerVerified_V1\configuration.svcinfo" />
     <None Include="Service References\IsCustomerVerified_V1\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification1.disco" />
     <Content Include="Service References\LastSuccessVideoVerification_V1\LP.WSC.Documentation.LastSuccessVideoVerification_V1.LastSuccessVideoVerificationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\LastSuccessVideoVerification_V1\SCLastSuccessVideoVerification.wsdl" />
-    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification.disco" />
     <None Include="Service References\LastSuccessVideoVerification_V1\configuration91.svcinfo" />
     <None Include="Service References\LastSuccessVideoVerification_V1\configuration.svcinfo" />
+    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\LastSuccessVideoVerification_V1\LastSuccessVideoVerification43.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\LastSuccessVideoVerification_V1\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\LastSuccessVideoVerification_V1\SCLastSuccessVideoVerification1.wsdl" />
     <None Include="Service References\Login_V1\configuration91.svcinfo" />
     <None Include="Service References\Login_V1\configuration.svcinfo" />
     <None Include="Service References\Login_V1\Login.disco" />
@@ -2040,6 +2228,7 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers.disco" />
     <Content Include="Service References\NBOGetBookedNumbers_V2\LP.WSC.Documentation.NBOGetBookedNumbers_V2.CommitedBookingNumbersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -2055,10 +2244,25 @@
     <Content Include="Service References\NBOGetBookedNumbers_V2\LP.WSC.Documentation.NBOGetBookedNumbers_V2.GetMyNumbersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\NBOGetBookedNumbers_V2\NBOGetBookedNumbers.disco" />
     <None Include="Service References\NBOGetBookedNumbers_V2\configuration91.svcinfo" />
     <None Include="Service References\NBOGetBookedNumbers_V2\configuration.svcinfo" />
-    <None Include="Service References\NBOGetBookedNumbers_V2\NBOGetBookedNumbers4.xsd">
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers.wsdl" />
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NBOGetBookedNumbers_V2\GetBookedNumbers5.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\NBOGetBookedNumbers_V2\Reference.svcmap">
@@ -2071,6 +2275,7 @@
     <Content Include="Service References\NBOGetNumbers_V1\LP.WSC.Documentation.NBOGetNumbers_V1.SearchNumbersResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\NBOGetBookedNumbers_V2\SCGetBookedNumbers1.wsdl" />
     <None Include="Service References\NBOGetNumbers_V1\NBOGetNumbers.disco" />
     <None Include="Service References\NBOGetNumbers_V1\configuration91.svcinfo" />
     <None Include="Service References\NBOGetNumbers_V1\configuration.svcinfo" />
@@ -2123,19 +2328,6 @@
     <Content Include="Service References\NBOReserveNumbers_V2\LP.WSC.Documentation.NBOReserveNumbers_V2.ReservationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\NBOGetBookedNumbers_V2\NBOGetBookedNumbers.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\NBOGetBookedNumbers_V2\NBOGetBookedNumbers1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\NBOGetBookedNumbers_V2\NBOGetBookedNumbers2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\NBOGetBookedNumbers_V2\NBOGetBookedNumbers3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\NBOGetBookedNumbers_V2\SCGetBookedNumbers.wsdl" />
     <Content Include="Service References\NBOReserveNumbers_V2\LP.WSC.Documentation.NBOReserveNumbers_V2.ReservationRandomResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -2154,6 +2346,16 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <Content Include="Service References\NPS_V1\LP.WSC.Documentation.NPS_V1.SubmitNPSResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\NPS_V1\NPS.disco" />
+    <None Include="Service References\NPS_V1\configuration91.svcinfo" />
+    <None Include="Service References\NPS_V1\configuration.svcinfo" />
+    <None Include="Service References\NPS_V1\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Service References\PasswordMGMT_V1\LP.WSC.Documentation.PasswordMGMT_V1.booleanResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -2168,6 +2370,23 @@
     <None Include="Service References\NBOReserveNumbers_V2\V2.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\NPS_V1\NPS.wsdl" />
+    <None Include="Service References\NPS_V1\NPS.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NPS_V1\NPS1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NPS_V1\NPS2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NPS_V1\NPS3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NPS_V1\NPS4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\NPS_V1\SCNPS.wsdl" />
     <None Include="Service References\PasswordMGMT_V1\PasswordMGMT.disco" />
     <None Include="Service References\PasswordMGMT_V1\configuration91.svcinfo" />
     <None Include="Service References\PasswordMGMT_V1\configuration.svcinfo" />
@@ -2222,6 +2441,9 @@
     <Content Include="Service References\PaymentManagement_V1\LP.WSC.Documentation.PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PaymentManagement_V1\LP.WSC.Documentation.PaymentManagement_V1.PaymentTransactionResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\PaymentManagement_V1\PaymentManagement.disco" />
     <None Include="Service References\PaymentManagement_V1\configuration91.svcinfo" />
     <None Include="Service References\PaymentManagement_V1\configuration.svcinfo" />
@@ -2266,6 +2488,19 @@
     <None Include="Service References\Promotion_V1\configuration91.svcinfo" />
     <None Include="Service References\Promotion_V1\configuration.svcinfo" />
     <None Include="Service References\Promotion_V1\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <Content Include="Service References\Promotion_V2\LP.WSC.Documentation.Promotion_V2.ValidateAndReservePromoCodeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\Promotion_V2\LP.WSC.Documentation.Promotion_V2.ValidatePromoCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\Promotion_V2\Promotion.disco" />
+    <None Include="Service References\Promotion_V2\configuration91.svcinfo" />
+    <None Include="Service References\Promotion_V2\configuration.svcinfo" />
+    <None Include="Service References\Promotion_V2\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -2323,6 +2558,23 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\Promotion_V1\SCPromotion.wsdl" />
+    <None Include="Service References\Promotion_V2\Promotion.wsdl" />
+    <None Include="Service References\Promotion_V2\Promotion.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Promotion_V2\Promotion1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Promotion_V2\Promotion2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Promotion_V2\Promotion3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Promotion_V2\Promotion4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Promotion_V2\SCPromotion.wsdl" />
     <None Include="Service References\RechargeAccountBalance_V1\RechargeAccountBalance.disco" />
     <None Include="Service References\RechargeAccountBalance_V1\configuration91.svcinfo" />
     <None Include="Service References\RechargeAccountBalance_V1\configuration.svcinfo" />
@@ -2568,9 +2820,36 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <Content Include="Service References\Survey_V1\LP.WSC.Documentation.Survey_V1.SubmitRespondentAnswerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\Survey_V1\Survey.disco" />
+    <None Include="Service References\Survey_V1\configuration91.svcinfo" />
+    <None Include="Service References\Survey_V1\configuration.svcinfo" />
+    <None Include="Service References\Survey_V1\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Service References\Termination_V1\LP.WSC.Documentation.Termination_V1.booleanResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\Survey_V1\SCSurvey.wsdl" />
+    <None Include="Service References\Survey_V1\Survey.wsdl" />
+    <None Include="Service References\Survey_V1\Survey.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Survey_V1\Survey1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Survey_V1\Survey2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Survey_V1\Survey3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\Survey_V1\Survey4.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\Termination_V1\Termination.disco" />
     <None Include="Service References\Termination_V1\configuration91.svcinfo" />
     <None Include="Service References\Termination_V1\configuration.svcinfo" />
@@ -2963,9 +3242,11 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <WCFMetadataStorage Include="Service References\AccountStatement_V1\" />
     <WCFMetadataStorage Include="Service References\Activation_V1\" />
     <WCFMetadataStorage Include="Service References\AutoRechargeDetails_V2\" />
     <WCFMetadataStorage Include="Service References\AutoRechargeDetail_V1\" />
+    <WCFMetadataStorage Include="Service References\AvailableNumbers_V2\" />
     <WCFMetadataStorage Include="Service References\Boosters_V1\" />
     <WCFMetadataStorage Include="Service References\Boosters_V2\" />
     <WCFMetadataStorage Include="Service References\BumpUpUsingSocialSharingV1\" />
@@ -2984,6 +3265,7 @@
     <WCFMetadataStorage Include="Service References\GetCountryRates_V1\" />
     <WCFMetadataStorage Include="Service References\GetCurrentBalance_V1\" />
     <WCFMetadataStorage Include="Service References\GetLookUps\" />
+    <WCFMetadataStorage Include="Service References\GetNumbers_V2\" />
     <WCFMetadataStorage Include="Service References\GetPackagesPricing_V1\" />
     <WCFMetadataStorage Include="Service References\GetPlansV1\" />
     <WCFMetadataStorage Include="Service References\GetPlans_V2\" />
@@ -2991,6 +3273,7 @@
     <WCFMetadataStorage Include="Service References\GetPlans_V4\" />
     <WCFMetadataStorage Include="Service References\GetPositionInQueueV1\" />
     <WCFMetadataStorage Include="Service References\GetPreDefinedBundles_v1\" />
+    <WCFMetadataStorage Include="Service References\GetPreDefinedBundle_V3\" />
     <WCFMetadataStorage Include="Service References\GetRoamingPlans_V1\" />
     <WCFMetadataStorage Include="Service References\GetRoamingPlans_V2\" />
     <WCFMetadataStorage Include="Service References\GetRoamingPlans_V3\" />
@@ -3000,6 +3283,7 @@
     <WCFMetadataStorage Include="Service References\GetUsageHistory_V2\" />
     <WCFMetadataStorage Include="Service References\GetUsageHistory_V3\" />
     <WCFMetadataStorage Include="Service References\GetUserProfile_V1\" />
+    <WCFMetadataStorage Include="Service References\HomeNotifications_V1\" />
     <WCFMetadataStorage Include="Service References\IDUpdate_V1\" />
     <WCFMetadataStorage Include="Service References\IsCustomerVerified_V1\" />
     <WCFMetadataStorage Include="Service References\LastSuccessVideoVerification_V1\" />
@@ -3018,12 +3302,14 @@
     <WCFMetadataStorage Include="Service References\NBOReserveNumbersWithoutLimitation_V1\" />
     <WCFMetadataStorage Include="Service References\NBOReserveNumbers_V1\" />
     <WCFMetadataStorage Include="Service References\NBOReserveNumbers_V2\" />
+    <WCFMetadataStorage Include="Service References\NPS_V1\" />
     <WCFMetadataStorage Include="Service References\PasswordMGMT_V1\" />
     <WCFMetadataStorage Include="Service References\PaymentHistory_V1\" />
     <WCFMetadataStorage Include="Service References\PaymentHistory_V2\" />
     <WCFMetadataStorage Include="Service References\PaymentManagement_V1\" />
     <WCFMetadataStorage Include="Service References\PlanPause_V1\" />
     <WCFMetadataStorage Include="Service References\Promotion_V1\" />
+    <WCFMetadataStorage Include="Service References\Promotion_V2\" />
     <WCFMetadataStorage Include="Service References\RechargeAccountBalance_V1\" />
     <WCFMetadataStorage Include="Service References\RechargeAccountBalance_V2\" />
     <WCFMetadataStorage Include="Service References\RechargeByVoucher_V1\" />
@@ -3035,6 +3321,7 @@
     <WCFMetadataStorage Include="Service References\SubscribePlansV1\" />
     <WCFMetadataStorage Include="Service References\SubscribePlansV2\" />
     <WCFMetadataStorage Include="Service References\SubscribePreDefinedBundle_V1\" />
+    <WCFMetadataStorage Include="Service References\Survey_V1\" />
     <WCFMetadataStorage Include="Service References\Termination_V1\" />
     <WCFMetadataStorage Include="Service References\UnFreezeAccount_V1\" />
     <WCFMetadataStorage Include="Service References\UpdateEmail_V1\" />

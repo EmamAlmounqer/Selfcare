@@ -20,12 +20,13 @@ namespace LP.WSC.Documentation.Controllers
         /// <param name="MSISDN"></param>
         /// <param name="CVV"></param>
         /// <param name="transactionType">transactionType :Booster = 1,Roaming = 2,ResumePlan = 3, RetryRenewal = 4</param>
+        /// <param name="skipPendingPaymentCheck">to skip pending payment</param>
         /// <param name="sessionID"></param>
         /// <param name="loginId"></param>
         /// <returns></returns>
         [System.Web.Http.HttpGet]
         [System.Web.Http.Route("SubmitPlanTransactionOnlinePayment_v1")]
-        public PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV,int transactionType, string sessionID, string loginId)
+        public PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV,int transactionType,bool skipPendingPaymentCheck, string sessionID, string loginId)
         {
             PaymentManagement_V1.SubmitPlanTransactionOnlinePaymentResult ObjbooleanResult = null;
             using (PaymentManagement_V1.SCPaymentManagementClient client = new PaymentManagement_V1.SCPaymentManagementClient())
@@ -33,7 +34,7 @@ namespace LP.WSC.Documentation.Controllers
                 using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
                 {
                     Utility.SetWSCRequestHeader(sessionID, loginId);
-                    ObjbooleanResult = client.SubmitPlanTransactionOnlinePayment(planIds, MSISDN,CVV,transactionType);
+                    ObjbooleanResult = client.SubmitPlanTransactionOnlinePayment(planIds, MSISDN,CVV,transactionType, skipPendingPaymentCheck);
                 }
             }
             return ObjbooleanResult;
@@ -62,5 +63,53 @@ namespace LP.WSC.Documentation.Controllers
             }
             return ObjbooleanResult;
         }
+
+        /// <summary>
+        /// To retry failed payment
+        /// </summary>
+        /// <param name="msisdn">customer phone number</param>
+        /// <param name="sessionID"></param>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("RetryPayment_v1")]
+        public PaymentManagement_V1.RetryPaymentResponse RetryPayment(string msisdn, string sessionID, string loginId)
+        {
+            PaymentManagement_V1.RetryPaymentResponse ObjRetryPaymentResponse = null;
+            using (PaymentManagement_V1.SCPaymentManagementClient client = new PaymentManagement_V1.SCPaymentManagementClient())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    ObjRetryPaymentResponse = client.RetryPayment(msisdn);
+                }
+            }
+            return ObjRetryPaymentResponse;
+        }
+
+        /// <summary>
+        /// To get pending payments
+        /// </summary>
+        /// <param name="serviceType">serviceType : PlanRenewal = 20,RetryRenewal = 19,SubscribeResumePlan = 18, PlanSubscription = 11, SubscribeBooster = 17, OneTimeRecharge = 2, SubscribeRoaming = 17</param>
+        /// <param name="sessionID"></param>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("GetPendingPayments_v1")]
+        public PaymentManagement_V1.PaymentTransactionResult GetPendingPayments(int serviceType, string sessionID, string loginId)
+        {
+            PaymentManagement_V1.PaymentTransactionResult ObjPaymentTransactionResult = null;
+            using (PaymentManagement_V1.SCPaymentManagementClient client = new PaymentManagement_V1.SCPaymentManagementClient())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    ObjPaymentTransactionResult = client.GetPendingPayments(serviceType);
+                }
+            }
+            return ObjPaymentTransactionResult;
+        }
+
+
     }
 }
