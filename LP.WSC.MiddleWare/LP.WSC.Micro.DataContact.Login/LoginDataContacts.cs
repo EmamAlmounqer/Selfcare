@@ -801,9 +801,23 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public string RefererCode { get; set; }
 
+        [DataMember]
+        public VATDetails VATDetails { get; set; }
+
         public UserProfileData()
             : base()
         {
         }
+    }
+
+
+    public class VATDetails
+    {
+        [DataMember]
+        public string CompanyName { set; get; }
+        [DataMember]
+        public string CompanyAddress { set; get; }
+        [DataMember]
+        public string TaxRegistrationNumber { set; get; }
     }
 }

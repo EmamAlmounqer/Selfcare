@@ -52,13 +52,14 @@ namespace LP.WSC.Micro.GetUserProfile
                         userdata = new UserProfileData()
                         {
                             EmailAddress = email,
-                            force_3ds= Convert.ToBoolean(Force_3ds),
+                            force_3ds = Convert.ToBoolean(Force_3ds),
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
-                            FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID,out customerData),
+                            FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
+                            VATDetails = new VATDetails { CompanyAddress = "Jordan", CompanyName = "Start-Point", TaxRegistrationNumber = "32154678" }
                         };
 
                         if (LoginProvider != null)

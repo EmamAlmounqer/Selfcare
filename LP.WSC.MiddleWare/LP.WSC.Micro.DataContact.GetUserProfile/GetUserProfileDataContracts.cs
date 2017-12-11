@@ -772,6 +772,9 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public string RefererCode { get; set; }
 
+        [DataMember]
+        public VATDetails VATDetails { get; set; }
+
         public UserProfileData()
             : base()
         {
@@ -788,4 +791,16 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public bool force_3ds { get; set; }
     }
+
+
+    public class VATDetails
+    {
+        [DataMember]
+        public string CompanyName { set; get; }
+        [DataMember]
+        public string CompanyAddress { set; get; }
+        [DataMember]
+        public string TaxRegistrationNumber { set; get; }
+    }
+
 }

@@ -19,7 +19,8 @@ namespace LP.WSC.Documentation.Controllers
         /// <param name="bookingcode">booked number reference code</param>
         /// <param name="SIMnumber">The SIM Number </param>
         /// <param name="loginId">header data: Login Id (need to be generated first)</param>
-        /// <returns></returns>
+        /// <returns>
+        /// </returns>
         // GET: Activation_v1
         [System.Web.Http.HttpGet]
         [System.Web.Http.Route("ActivationSIM_v1")]
@@ -86,8 +87,7 @@ namespace LP.WSC.Documentation.Controllers
 
         }
 
-                /// <summary>
-        /// 
+        /// <summary>
         /// </summary>
         /// <param name="loginId"></param>
         /// <param name="sessionID"></param>

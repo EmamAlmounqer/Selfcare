@@ -13,12 +13,13 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Threading.Tasks;
 
-
 namespace LP.WSC.Micro.RechargeAccountBalance
 {
     public class RechargeAccountBalance
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private int MaximumAllowedWalletAmount =Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
+        
         /// <summary>
         /// One Time Recharge By Card In the wallet
         /// </summary>
@@ -33,6 +34,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             string ChannelID = "Web";
             string comment = null;
             SubscribtionData subscribtionDetails = null;
+            AccountData accountDetails = null;
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
@@ -75,6 +77,22 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             result = false;
                             return result;
                         }
+                        
+                        int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
+                        if (Code == CreditManagementAPIs.NobillSuccessCode)
+                        {
+                            if(Convert.ToDecimal(accountDetails.Balance) + amount > MaximumAllowedWalletAmount)
+                            {
+                                responseCode = 31;
+                                result = false;
+                                return result;
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + Code);
+                        }
+
                         var oneTimeRechargeByCardLog = new OneTimeRechargeByCardLog()
                         {
                             CreationDate = DateTime.Now,
@@ -207,6 +225,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             string ChannelID = "Web";
             string comment = null;
             string userIp = "10.10.10.10";
+            AccountData accountDetails = null;
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             string emailAddresss = ClientContext.Instance["Email"];
             SubscribtionData subscribtionDetails = null;
@@ -245,6 +264,20 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
                             responseCode = 29;
                             return paymentonetimeresults;
+                        }
+
+                        int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
+                        if (Code == CreditManagementAPIs.NobillSuccessCode)
+                        {
+                            if (Convert.ToDecimal(accountDetails.Balance) + amount > MaximumAllowedWalletAmount)
+                            {
+                                responseCode = 32;
+                                return paymentonetimeresults;
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + Code);
                         }
                         var oneTimeRechargeByCardLog = new OneTimeRechargeByCardLog()
                         {

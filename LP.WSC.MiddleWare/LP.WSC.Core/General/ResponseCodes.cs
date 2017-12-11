@@ -2101,6 +2101,13 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-556")]
         YouCanNotSelectCurrentMonth,
 
+        [Description("Customer reached the Maximum Allowed Wallet Amount.")]
+        [WSCEnumAttribute("-556")]
+        CustomerReachedTheMaximumAllowedWalletAmount,
+
+
+        // 600 to 650 resreved to ahmmad m 
+
     }
 
     public class ValidationMsg
