@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPlans" xmlns:xs="http://www.w3.org/2001/XMLSchema">
   <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:complexType name="CurrentPlansResponse">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
         <xs:sequence>
+          <xs:element minOccurs="0" name="AutoResumePlanDate" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="IsLimitedSpeed" type="xs:boolean" />
           <xs:element minOccurs="0" name="IsPlanPaused" type="xs:boolean" />
           <xs:element minOccurs="0" name="LimitedSpeedBalance" type="xs:int" />
           <xs:element minOccurs="0" name="PackagePrice" type="xs:decimal" />
+          <xs:element minOccurs="0" name="PlanPauseStartDate" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="SubscriptionPlans" nillable="true" type="tns:ArrayOfSubscriptionPlan" />
         </xs:sequence>
       </xs:extension>
@@ -85,6 +88,8 @@
       <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="AvailablePlans" nillable="true" type="tns:ArrayOfPurchasablePlan" />
+          <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RecommendedPlans" nillable="true" type="q3:ArrayOfint" />
+          <xs:element minOccurs="0" name="UpSellingBooster" nillable="true" type="tns:PurchasablePlan" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -98,7 +103,7 @@
   <xs:element name="ArrayOfPurchasablePlan" nillable="true" type="tns:ArrayOfPurchasablePlan" />
   <xs:complexType name="PackagePriceResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q3:ReturnResponse">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q4:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="DiscountPercentage" type="xs:float" />
           <xs:element minOccurs="0" name="DiscountValue" type="xs:float" />
@@ -111,7 +116,7 @@
   <xs:element name="PackagePriceResponse" nillable="true" type="tns:PackagePriceResponse" />
   <xs:complexType name="AvailablePlansWithBundlesResponse">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q4:ReturnResponse">
+      <xs:extension xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q5:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="AvailablePlans" nillable="true" type="tns:ArrayOfPurchasablePlan" />
           <xs:element minOccurs="0" name="Bundles" nillable="true" type="tns:ArrayOfBundle" />
@@ -148,11 +153,13 @@
   <xs:element name="Plans" nillable="true" type="tns:Plans" />
   <xs:complexType name="NextPlansRenewal">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q5:ReturnResponse">
+      <xs:extension xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q6:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="Date" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="IsLastRenewalFailed" type="xs:boolean" />
           <xs:element minOccurs="0" name="IsPlanPaused" type="xs:boolean" />
+          <xs:element minOccurs="0" name="RenewalPaymentPending" type="xs:boolean" />
+          <xs:element minOccurs="0" name="isLastPaymentFailedDueToNonRecurringCard" type="xs:boolean" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>
@@ -160,7 +167,7 @@
   <xs:element name="NextPlansRenewal" nillable="true" type="tns:NextPlansRenewal" />
   <xs:complexType name="IsEligibleForDoublingDataOffer">
     <xs:complexContent mixed="false">
-      <xs:extension xmlns:q6="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q6:ReturnResponse">
+      <xs:extension xmlns:q7="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q7:ReturnResponse">
         <xs:sequence>
           <xs:element minOccurs="0" name="IsEligible" type="xs:boolean" />
           <xs:element minOccurs="0" name="IsEligibleForBoosterDataDoubling" type="xs:boolean" />

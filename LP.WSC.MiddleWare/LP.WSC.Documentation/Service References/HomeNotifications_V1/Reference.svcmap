@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a89cc43f-27d2-4e05-8914-f2bb60c0aba7" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="HomeNotifications.xsd" MetadataType="Schema" ID="c3387c85-e571-494b-a3fb-5695a0afbeb3" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd4" />
+    <MetadataFile FileName="HomeNotifications1.xsd" MetadataType="Schema" ID="a8e1bce1-55d1-42b3-86c3-5b14f662e0b5" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd3" />
+    <MetadataFile FileName="HomeNotifications2.xsd" MetadataType="Schema" ID="fcc7b305-3bb3-4b88-8ed8-b0c8ec036417" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd2" />
+    <MetadataFile FileName="HomeNotifications3.xsd" MetadataType="Schema" ID="fedd31cf-6219-42ed-a9fc-ee45410c72d2" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd1" />
+    <MetadataFile FileName="HomeNotifications4.xsd" MetadataType="Schema" ID="962cb6ad-0a6b-44ee-9698-9900e19c306a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd0" />
+    <MetadataFile FileName="HomeNotifications.wsdl" MetadataType="Wsdl" ID="d61edcc8-8c65-4e32-82e9-74bfe00c8976" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="HomeNotifications.disco" MetadataType="Disco" ID="663e9ac0-e388-4b60-a38b-3279374dd74e" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?disco" />
+    <MetadataFile FileName="SCHomeNotifications.wsdl" MetadataType="Wsdl" ID="9ca5f33b-6fe5-4c19-8cc4-cd60ce7ef3ab" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

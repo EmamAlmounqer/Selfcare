@@ -17,9 +17,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Documents", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.IDUpdate")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class Documents : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -31,9 +29,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         private int ScannedDocumentPageIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -43,9 +39,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ContentBase64 {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ContentBase64Field;
             }
@@ -58,9 +52,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int ScannedDocumentPageID {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ScannedDocumentPageIDField;
             }
@@ -72,13 +64,9 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
             }
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -90,10 +78,9 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
-    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.IDUpdate_V1.booleanResult))]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -102,9 +89,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         private LP.WSC.Documentation.IDUpdate_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -114,9 +99,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.IDUpdate_V1.ResponseResult Response {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -128,13 +111,9 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
             }
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -146,9 +125,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -166,9 +143,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -178,9 +153,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -193,9 +166,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -208,9 +179,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -223,9 +192,7 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -237,13 +204,9 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
             }
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -253,154 +216,159 @@ namespace LP.WSC.Documentation.IDUpdate_V1 {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.IDUpdate")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="UpdateIDForMNPResubmissionResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.IDUpdate")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-    public partial class booleanResult : LP.WSC.Documentation.IDUpdate_V1.ReturnResponse {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+    public partial class UpdateIDForMNPResubmissionResult : LP.WSC.Documentation.IDUpdate_V1.ReturnResponse {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="UpdateCustomerIdResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.IDUpdate")]
+    [System.SerializableAttribute()]
+    public partial class UpdateCustomerIdResult : LP.WSC.Documentation.IDUpdate_V1.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ReviewTypeField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ReviewType {
+            get {
+                return this.ReviewTypeField;
+            }
+            set {
+                if ((this.ReviewTypeField.Equals(value) != true)) {
+                    this.ReviewTypeField = value;
+                    this.RaisePropertyChanged("ReviewType");
+                }
+            }
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="IDUpdate_V1.ISCIDUpdate")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCIDUpdate {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCIDUpdate/UpdateCustomerId", ReplyAction="http://tempuri.org/ISCIDUpdate/UpdateCustomerIdResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        LP.WSC.Documentation.IDUpdate_V1.booleanResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+        LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCIDUpdate/UpdateCustomerId", ReplyAction="http://tempuri.org/ISCIDUpdate/UpdateCustomerIdResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.booleanResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+        System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCIDUpdate/UpdateIDForMNPResubmission", ReplyAction="http://tempuri.org/ISCIDUpdate/UpdateIDForMNPResubmissionResponse")]
+        LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult UpdateIDForMNPResubmission(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCIDUpdate/UpdateIDForMNPResubmission", ReplyAction="http://tempuri.org/ISCIDUpdate/UpdateIDForMNPResubmissionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult> UpdateIDForMNPResubmissionAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCIDUpdateChannel : LP.WSC.Documentation.IDUpdate_V1.ISCIDUpdate, System.ServiceModel.IClientChannel {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCIDUpdateClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.IDUpdate_V1.ISCIDUpdate>, LP.WSC.Documentation.IDUpdate_V1.ISCIDUpdate {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCIDUpdateClient() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCIDUpdateClient(string endpointConfigurationName) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCIDUpdateClient(string endpointConfigurationName, string remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCIDUpdateClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCIDUpdateClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        public LP.WSC.Documentation.IDUpdate_V1.booleanResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
-            return base.Channel.UpdateCustomerId(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, Documents);
+        public LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
+            return base.Channel.UpdateCustomerId(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, Documents);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.booleanResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
-            return base.Channel.UpdateCustomerIdAsync(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, Documents);
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
+            return base.Channel.UpdateCustomerIdAsync(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, Documents);
+        }
+        
+        public LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult UpdateIDForMNPResubmission(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
+            return base.Channel.UpdateIDForMNPResubmission(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, Documents);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult> UpdateIDForMNPResubmissionAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
+            return base.Channel.UpdateIDForMNPResubmissionAsync(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, Documents);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1", ConfigurationName="IDUpdate_V1.IIDUpdate")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IIDUpdate {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateCustomerId", ReplyAction="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateCustomerIdResp" +
             "onse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        LP.WSC.Documentation.IDUpdate_V1.booleanResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+        LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateCustomerId", ReplyAction="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateCustomerIdResp" +
             "onse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.booleanResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+        System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateIDForMNPResubm" +
+            "ission", ReplyAction="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateIDForMNPResubm" +
+            "issionResponse")]
+        LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult UpdateIDForMNPResubmission(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> documents);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateIDForMNPResubm" +
+            "ission", ReplyAction="http://www.leading-point.com/WSCWebAPI/IDUpdate/V1/IIDUpdate/UpdateIDForMNPResubm" +
+            "issionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult> UpdateIDForMNPResubmissionAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> documents);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IIDUpdateChannel : LP.WSC.Documentation.IDUpdate_V1.IIDUpdate, System.ServiceModel.IClientChannel {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class IDUpdateClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.IDUpdate_V1.IIDUpdate>, LP.WSC.Documentation.IDUpdate_V1.IIDUpdate {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public IDUpdateClient() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public IDUpdateClient(string endpointConfigurationName) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public IDUpdateClient(string endpointConfigurationName, string remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public IDUpdateClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public IDUpdateClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        public LP.WSC.Documentation.IDUpdate_V1.booleanResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
-            return base.Channel.UpdateCustomerId(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, Documents);
+        public LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult UpdateCustomerId(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
+            return base.Channel.UpdateCustomerId(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, Documents);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.booleanResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
-            return base.Channel.UpdateCustomerIdAsync(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, Documents);
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateCustomerIdResult> UpdateCustomerIdAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> Documents) {
+            return base.Channel.UpdateCustomerIdAsync(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, Documents);
+        }
+        
+        public LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult UpdateIDForMNPResubmission(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> documents) {
+            return base.Channel.UpdateIDForMNPResubmission(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, documents);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.IDUpdate_V1.UpdateIDForMNPResubmissionResult> UpdateIDForMNPResubmissionAsync(string firstName, string surName, int dateOfBirth, string EIDNumber, int issueDate, int expriyDate, string nationality, int idType, int gender, System.Collections.Generic.List<LP.WSC.Documentation.IDUpdate_V1.Documents> documents) {
+            return base.Channel.UpdateIDForMNPResubmissionAsync(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, gender, documents);
         }
     }
 }

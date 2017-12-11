@@ -27,6 +27,12 @@
   <wsdl:message name="IPaymentManagement_ConfirmOnlinePaymentTransaction_OutputMessage">
     <wsdl:part name="parameters" element="tns:ConfirmOnlinePaymentTransactionResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentManagement_GetPendingPayments_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPendingPayments" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentManagement_GetPendingPayments_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPendingPaymentsResponse" />
+  </wsdl:message>
   <wsdl:portType name="IPaymentManagement">
     <wsdl:operation name="RetryPayment">
       <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/RetryPayment" message="tns:IPaymentManagement_RetryPayment_InputMessage" />
@@ -39,6 +45,10 @@
     <wsdl:operation name="ConfirmOnlinePaymentTransaction">
       <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/ConfirmOnlinePaymentTransaction" message="tns:IPaymentManagement_ConfirmOnlinePaymentTransaction_InputMessage" />
       <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/ConfirmOnlinePaymentTransactionResponse" message="tns:IPaymentManagement_ConfirmOnlinePaymentTransaction_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPendingPayments">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/GetPendingPayments" message="tns:IPaymentManagement_GetPendingPayments_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1/IPaymentManagement/GetPendingPaymentsResponse" message="tns:IPaymentManagement_GetPendingPayments_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
 </wsdl:definitions>

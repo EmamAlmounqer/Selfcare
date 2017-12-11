@@ -19,16 +19,18 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="NBOGetBookedNumbers4.xsd" MetadataType="Schema" ID="0bf3bd23-2cf0-418e-9976-272d152ac127" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd4" />
-    <MetadataFile FileName="NBOGetBookedNumbers.xsd" MetadataType="Schema" ID="b319e9c6-ea1b-4f5c-9335-f43c5e8b2f99" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd3" />
-    <MetadataFile FileName="NBOGetBookedNumbers1.xsd" MetadataType="Schema" ID="e5fa02c7-12bf-4c03-89cf-856cad7660d5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd0" />
-    <MetadataFile FileName="NBOGetBookedNumbers.disco" MetadataType="Disco" ID="4914ee0f-e314-42af-8f12-fa0cc5883110" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?disco" />
-    <MetadataFile FileName="NBOGetBookedNumbers2.xsd" MetadataType="Schema" ID="f144bbe9-df4c-48a6-9811-f8309e0313bb" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd1" />
-    <MetadataFile FileName="NBOGetBookedNumbers3.xsd" MetadataType="Schema" ID="3e9e9a80-8fcb-462a-afa4-f8d97e5a19cc" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?xsd=xsd2" />
-    <MetadataFile FileName="SCGetBookedNumbers.wsdl" MetadataType="Wsdl" ID="d867ede8-9f2f-41d6-bb20-0586346e62c5" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetBookedNumbers/v2/NBOGetBookedNumbers.svc?wsdl" />
+    <MetadataFile FileName="SCGetBookedNumbers1.wsdl" MetadataType="Wsdl" ID="2988cc05-083f-4131-8304-efaf01f52cfb" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?wsdl" />
+    <MetadataFile FileName="GetBookedNumbers.disco" MetadataType="Disco" ID="2374b922-baba-4530-a653-618beb589b6d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?disco" />
+    <MetadataFile FileName="GetBookedNumbers.xsd" MetadataType="Schema" ID="5da67d75-215b-4e75-accf-92b30d582aef" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd5" />
+    <MetadataFile FileName="GetBookedNumbers1.xsd" MetadataType="Schema" ID="bd3bf7f0-ea38-42e8-a643-09b157764828" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd2" />
+    <MetadataFile FileName="GetBookedNumbers.wsdl" MetadataType="Wsdl" ID="c9dcd385-8634-4d94-af22-9b5dd58541ca" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="GetBookedNumbers2.xsd" MetadataType="Schema" ID="1f8ba2c3-1c31-41bd-8433-1a8103667832" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd0" />
+    <MetadataFile FileName="GetBookedNumbers3.xsd" MetadataType="Schema" ID="a11931e5-9aaa-42f4-9c4d-2f1498ac050c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd1" />
+    <MetadataFile FileName="GetBookedNumbers4.xsd" MetadataType="Schema" ID="a9cfa8c4-049e-4aca-89c3-337f7534a233" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd4" />
+    <MetadataFile FileName="GetBookedNumbers5.xsd" MetadataType="Schema" ID="002a2422-d2d9-4290-a40d-a17a8d9ede63" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd3" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

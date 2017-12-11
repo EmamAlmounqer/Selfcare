@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.HomeNotifications" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.HomeNotifications" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="HomeNotificationsList">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="HomeNotifications" nillable="true" type="tns:ArrayOfHomeNotification" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="HomeNotificationsList" nillable="true" type="tns:HomeNotificationsList" />
+  <xs:complexType name="ArrayOfHomeNotification">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="HomeNotification" nillable="true" type="tns:HomeNotification" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfHomeNotification" nillable="true" type="tns:ArrayOfHomeNotification" />
+  <xs:complexType name="HomeNotification">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Buttons" nillable="true" type="tns:ArrayOfHomeNotificationButtons" />
+      <xs:element minOccurs="0" name="NotificationID" type="xs:int" />
+      <xs:element minOccurs="0" name="Priority" type="xs:int" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="HomeNotification" nillable="true" type="tns:HomeNotification" />
+  <xs:complexType name="ArrayOfHomeNotificationButtons">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="HomeNotificationButtons" nillable="true" type="tns:HomeNotificationButtons" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfHomeNotificationButtons" nillable="true" type="tns:ArrayOfHomeNotificationButtons" />
+  <xs:complexType name="HomeNotificationButtons">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Action" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Screen" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Text" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="HomeNotificationButtons" nillable="true" type="tns:HomeNotificationButtons" />
+  <xs:complexType name="booleanResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="booleanResult" nillable="true" type="tns:booleanResult" />
+</xs:schema>

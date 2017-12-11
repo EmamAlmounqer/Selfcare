@@ -15,16 +15,35 @@
   <wsdl:message name="ISCIDUpdate_UpdateCustomerId_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateCustomerIdResponse" />
   </wsdl:message>
+  <wsdl:message name="ISCIDUpdate_UpdateIDForMNPResubmission_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateIDForMNPResubmission" />
+  </wsdl:message>
+  <wsdl:message name="ISCIDUpdate_UpdateIDForMNPResubmission_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateIDForMNPResubmissionResponse" />
+  </wsdl:message>
   <wsdl:portType name="ISCIDUpdate">
     <wsdl:operation name="UpdateCustomerId">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCIDUpdate/UpdateCustomerId" message="tns:ISCIDUpdate_UpdateCustomerId_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCIDUpdate/UpdateCustomerIdResponse" message="tns:ISCIDUpdate_UpdateCustomerId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIDForMNPResubmission">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCIDUpdate/UpdateIDForMNPResubmission" message="tns:ISCIDUpdate_UpdateIDForMNPResubmission_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCIDUpdate/UpdateIDForMNPResubmissionResponse" message="tns:ISCIDUpdate_UpdateIDForMNPResubmission_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_ISCIDUpdate" type="tns:ISCIDUpdate">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <wsdl:operation name="UpdateCustomerId">
       <soap:operation soapAction="http://tempuri.org/ISCIDUpdate/UpdateCustomerId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateIDForMNPResubmission">
+      <soap:operation soapAction="http://tempuri.org/ISCIDUpdate/UpdateIDForMNPResubmission" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

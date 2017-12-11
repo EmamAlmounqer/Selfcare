@@ -14,12 +14,22 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Documents" nillable="true" type="tns:Documents" />
-  <xs:complexType name="booleanResult">
+  <xs:complexType name="UpdateCustomerIdResult">
     <xs:complexContent mixed="false">
       <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ReviewType" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UpdateCustomerIdResult" nillable="true" type="tns:UpdateCustomerIdResult" />
+  <xs:complexType name="UpdateIDForMNPResubmissionResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
         <xs:sequence />
       </xs:extension>
     </xs:complexContent>
   </xs:complexType>
-  <xs:element name="booleanResult" nillable="true" type="tns:booleanResult" />
+  <xs:element name="UpdateIDForMNPResubmissionResult" nillable="true" type="tns:UpdateIDForMNPResubmissionResult" />
 </xs:schema>

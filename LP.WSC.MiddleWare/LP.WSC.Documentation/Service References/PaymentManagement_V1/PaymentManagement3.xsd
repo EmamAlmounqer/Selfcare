@@ -22,6 +22,7 @@
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="CVV" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="transactionType" type="xs:int" />
+        <xs:element minOccurs="0" name="skipPendingPaymentCheck" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -44,6 +45,20 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManagement" minOccurs="0" name="ConfirmOnlinePaymentTransactionResult" nillable="true" type="q3:ConfirmOnlinePaymentTransactionResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPendingPayments">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="serviceType" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPendingPaymentsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentManagement" minOccurs="0" name="GetPendingPaymentsResult" nillable="true" type="q4:PaymentTransactionResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

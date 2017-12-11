@@ -24,6 +24,7 @@
   <Metadata>
     <MetadataFile FileName="GetPlans.wsdl" MetadataType="Wsdl" ID="4ba44932-05bc-4bfa-964c-2f04d97e8a31" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?wsdl=wsdl0" />
     <MetadataFile FileName="GetPlans.xsd" MetadataType="Schema" ID="17ce10b5-e467-4bdd-834d-bcc054973ac2" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd4" />
+    <MetadataFile FileName="GetPlans5.xsd" MetadataType="Schema" ID="7d074496-dce8-43e5-8512-2ae90261fa2c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd5" />
     <MetadataFile FileName="GetPlans.disco" MetadataType="Disco" ID="b50a4a7f-6dac-49a0-a1e2-7b3e03be263e" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?disco" />
     <MetadataFile FileName="SCGetPlans.wsdl" MetadataType="Wsdl" ID="ae0e6292-f122-42cc-915b-583ca7163a45" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?wsdl" />
     <MetadataFile FileName="GetPlans1.xsd" MetadataType="Schema" ID="2c9a83ac-321b-4fd0-835e-86df21ee9c43" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd2" />
