@@ -300,6 +300,8 @@ public partial class WSCEntities : DbContext
 
     public DbSet<CustomerSurvey> CustomerSurvey { get; set; }
 
+    public DbSet<CustomerVATDetails> CustomerVATDetails { get; set; }
+
 }
 
 }

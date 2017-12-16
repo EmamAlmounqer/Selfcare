@@ -30,6 +30,7 @@ using System.Linq.Expressions;
 using System.Web.Script.Serialization;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.Core.PlanServices;
 
 namespace LP.WSC.Core.Utilites
 {
@@ -55,6 +56,8 @@ namespace LP.WSC.Core.Utilites
         private static int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private static int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
         private static int _idStatusForPending = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["IdStatusForPending"]??"2");
+        private static int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
+        private static string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -173,7 +176,40 @@ namespace LP.WSC.Core.Utilites
             }
         }
 
+        public static bool ValidateTheSelectedPlanWithTheNumberVanity(string planIds, int regId)
+        {
+            bool result = false;
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Service> availableServices = null;
+                Booked_Numbers bookedNumber;
+                if (db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                else
+                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
 
+                if (bookedNumber != null)
+
+                {
+                    using (PlanServices.PlanServices planServices = new PlanServices.PlanServices())
+                    {
+                        var resultCode = planServices.GetEnabledServices(Plan_Type.ToIntegerList(), bookedNumber.VanityLevelId.ToString(), out availableServices);
+                        if (resultCode.ErrorCode == "000")
+                        {
+
+                            var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
+                            if (planResult.Count() == 0 || (planResult.Count() == 1 && planResult.Any(x => x.Equals(UpSellingBoosterIds))))
+                            {
+                                result = true;
+                            }
+                        }
+                    }
+                    
+                }
+
+            }
+            return result;
+        }
 
         public static async Task SaveBlocked(int regId, BusinessProcess businessProcessID)
         {

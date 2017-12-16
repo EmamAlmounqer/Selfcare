@@ -10,16 +10,24 @@ namespace LP.WSC.Micro.Customer
 {
     public class CustomerOperation : OperationBase
     {
+        private static Customer _customerObj;
 
+        static CustomerOperation()
+        {
+            _customerObj = new Customer();
+        }
 
         public SaveVATDetailsResponse SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber)
         {
             SaveVATDetailsResponse Response = new SaveVATDetailsResponse();
             string Email = string.Empty;
-            int regId;
+            ResponseCode responseCode;
+            int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                _customerObj.SaveVATDetails(companyName, companyAddress, taxRegistrationNumber, regId, out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;
             }
             else

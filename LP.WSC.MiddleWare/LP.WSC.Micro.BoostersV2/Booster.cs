@@ -67,7 +67,7 @@ namespace LP.WSC.Micro.BoostersV2
                         {
                             ID = item.Id,
                             Name = item.ServiceNameEn,
-                            Price = (int)item.Cost,
+                            Price = (float)item.Cost,
                             Type = item.IsSocial ? plantypes.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name : ((int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString()),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),
@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.BoostersV2
                         {
                             ID = item.Id,
                             Name = item.ServiceNameEn,
-                            Price = (int)item.Cost,
+                            Price = (float)item.Cost,
                             Type = item.IsSocial ? plantypes.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name : ((int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString()),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),
@@ -181,7 +181,7 @@ namespace LP.WSC.Micro.BoostersV2
                         {
                             ID = Service.Id,
                             Name = Service.ServiceNameEn,
-                            Price = (int)Service.Cost,
+                            Price = (float)Service.Cost,
                             Type = Service.IsSocial ? plantypes.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name : (int)Service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)Service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)Service.ServiceType).Name.ToString() : Service.ServiceType.ToString(),
                             Unit = sizetype.Type,
                             Validity = Service.DurationInDays.ToString(),
@@ -375,7 +375,7 @@ namespace LP.WSC.Micro.BoostersV2
                         {
                             ID = service.Id,
                             Name = service.ServiceNameEn,
-                            Price = (int)service.Cost,
+                            Price = (float)service.Cost,
                             Type = service.IsSocial ? plantypes.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name : ((int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString()),
                             Unit = sizetype.Type,
                             Validity = service.DurationInDays.ToString(),

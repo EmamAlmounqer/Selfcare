@@ -11,6 +11,8 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.wsPaymentGateWay;
 using CallDeliveryAPIs.CarryDataContracts;
 using LP.WSC.Micro.NBO.ConfirmDelivery.PlanServices;
+using LP.WSC.Core.TaxInvoiceSystem;
+using LP.WSC.Core.TaxInvoiceSystemIntegration;
 
 namespace LP.WSC.Micro.NBO.ConfirmDelivery
 {
@@ -21,7 +23,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
         private string NoDeliveryFoundWaitInMin = System.Configuration.ConfigurationManager.AppSettings["NoDeliveryFoundWaitInMin"] ?? "10";
         private static int EventId = Convert.ToInt32(ConfigurationManager.AppSettings["NobillEventNumber_DeliveryCancelFee"]);
-
+        private static decimal VATAmount = Convert.ToDecimal(ConfigurationManager.AppSettings["VATAmount"]);
+        private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private int NumberOfCancelDeliveryWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfCancelDeliveryWithoutFee"] ?? "5");
 
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, out string Response_Code)
@@ -296,7 +299,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                                 using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                                 {
                                     resultCode = client.PayForEvent(bookednumber.BookedNumber, userreg.Email, usercredit.CreditID, EventId, PlanServices.eServiceTypes.CancellationDeliveryFees.ToString(), PlanServices.eServiceTypes.CancellationDeliveryFees, out CreditCard, out Balance);
-
+                                    CustomerInvoiceResponse customerInvoiceResponse = TaxInvoiceSystemWrapper.CustomerInvoice(new Core.TaxInvoiceSystemIntegration.CustomerInvoiceRequest { VATAmount = VATAmount, Quantity = 1, GrossAmount = CreditCard + Balance ,NetAmount=(CreditCard + Balance)/VATAmount,Description= PlanServices.eServiceTypes.CancellationDeliveryFees.ToString() ,InvoiceDate=DateTime.Now.ToString("yyyy-MM-dd"),Recipient=new Core.TaxInvoiceSystemIntegration.Recipient { Email=userreg.Email,CRMCustomerID=userreg.CustomerID,MSISDN=bookednumber.BookedNumber} });
+                                    HttpClientContext.Add("InvoiceNumber", customerInvoiceResponse.Number);
+                                    HttpClientContext.Add("VATApplied", VATApplied);
                                     if (resultCode.ErrorCode == "000")
                                     {
 

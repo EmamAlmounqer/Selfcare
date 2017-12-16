@@ -59,9 +59,8 @@ namespace LP.WSC.Micro.GetUserProfile
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
-                            VATDetails = new VATDetails { CompanyAddress = "Jordan", CompanyName = "Start-Point", TaxRegistrationNumber = "32154678" }
+                            
                         };
-
                         if (LoginProvider != null)
                         {
 
@@ -83,6 +82,10 @@ namespace LP.WSC.Micro.GetUserProfile
                                 userdata.FirstName = customerData.Data.firstname;
                                 userdata.LastName = customerData.Data.lastname;
                                 userdata.gender = customerData.Data.gender;
+                                if (customerData?.Data?.VATDetails?.TRN != null)
+                                {
+                                    userdata.VATDetails = new VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
+                                }
                                 userdata.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate): false;
                                 userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss"): null;
                                 if (customerData.Data.idtype != null)

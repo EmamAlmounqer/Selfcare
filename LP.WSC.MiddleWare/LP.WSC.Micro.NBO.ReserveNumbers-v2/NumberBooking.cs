@@ -57,83 +57,64 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     responseCode = 2;
                     return false;
                 }
-                //List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
 
-                //NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.SearchNumber(MSISDN, 1, 1);
-                //if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
-                //{
-                //    AvailableNumberList = convertToList(numberCollection.Numbers);
-                //}
-                //else
-                //{
-                //    responseCode = 2;
-                //    return false;
-                //}
-                //if (AvailableNumberList.Count > 0 && AvailableNumberList.FirstOrDefault().phoneNumber == MSISDN_returnFromNobill)
-                //{
-                    int RegId = -1;
-                    string DeviceID = null;
-                    if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
-                    {
-                        RegId = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
-                    }
+                int RegId = -1;
+                string DeviceID = null;
+                if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
+                {
+                    RegId = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
+                }
 
-                    Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId);
-                    if (registrationTbl != null)
-                    {
-                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbers)
-                        {// MAXIMUM NUMBER OF  Reservation
-                            responseCode = 6;
-                            return false;
-                        }
-                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
-                        {// MAXIMUM NUMBER OF  Commit Reservation
-                            responseCode = 9;
-                            return false;
-                        }
-                        responseCode = Reserve(MSISDN, registrationTbl.ID, Email, lang, db, true, out _bookingCode, out reservationDate, registrationTbl.DeviceId);
-                        return true;
-                    }
-                    else if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                    {
-                        DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                        registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
-                        if (registrationTbl == null)
-                        {
-                            registrationTbl = new Registration
-                            {
-                                DeviceId = DeviceID,
-                                Email = "DC58BCCFFAE04B1DA89E76E05BAA54A2",
-                                IsActive = true,
-                            };
-                            db.Registration.Add(registrationTbl);
-                            db.SaveChanges();
-                        }
-                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
-                        {// MAXIMUM NUMBER OF  Commit Reservation
-                            responseCode = 9;
-                            return false;
-                        }
-                        if (string.IsNullOrEmpty(Email))
-                        {
-                            Email = "DC58BCCFFAE04B1DA89E76E05BAA54A2";
-                        }
-                        responseCode = Reserve(MSISDN, registrationTbl.ID, Email, lang, db, false, out _bookingCode, out reservationDate, registrationTbl.DeviceId);
-                        HttpClientContext.Add("BookingCode", _bookingCode);
-
-                        return true;
-                    }
-                    else
-                    {
-                        responseCode = 10;
+                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId);
+                if (registrationTbl != null)
+                {
+                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbers)
+                    {// MAXIMUM NUMBER OF  Reservation
+                        responseCode = 6;
                         return false;
                     }
-                //}
-                //else
-                //{
-                //    responseCode = 4;
-                //    return false;
-                //}
+                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
+                    {// MAXIMUM NUMBER OF  Commit Reservation
+                        responseCode = 9;
+                        return false;
+                    }
+                    responseCode = Reserve(MSISDN, registrationTbl.ID, Email, lang, db, true, out _bookingCode, out reservationDate, registrationTbl.DeviceId);
+                    return true;
+                }
+                else if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                {
+                    DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    if (registrationTbl == null)
+                    {
+                        registrationTbl = new Registration
+                        {
+                            DeviceId = DeviceID,
+                            Email = "DC58BCCFFAE04B1DA89E76E05BAA54A2",
+                            IsActive = true,
+                        };
+                        db.Registration.Add(registrationTbl);
+                        db.SaveChanges();
+                    }
+                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
+                    {
+                        responseCode = 9;
+                        return false;
+                    }
+                    if (string.IsNullOrEmpty(Email))
+                    {
+                        Email = "DC58BCCFFAE04B1DA89E76E05BAA54A2";
+                    }
+                    responseCode = Reserve(MSISDN, registrationTbl.ID, Email, lang, db, false, out _bookingCode, out reservationDate, registrationTbl.DeviceId);
+                    HttpClientContext.Add("BookingCode", _bookingCode);
+
+                    return true;
+                }
+                else
+                {
+                    responseCode = 10;
+                    return false;
+                }
             }
         }
 

@@ -72,6 +72,10 @@
       <HintPath>..\packages\Newtonsoft.Json.9.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="RestSharp, Version=106.1.0.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.1.0\lib\net452\RestSharp.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="SocialMediaProxy">
       <HintPath>..\External\SocialMediaProxy.dll</HintPath>
     </Reference>
@@ -210,6 +214,8 @@
     <Compile Include="SessionsManagement\NotificationContract.cs" />
     <Compile Include="SessionsManagement\ParameterInspection.cs" />
     <Compile Include="SessionsManagement\VMKSAAuthentication.cs" />
+    <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemContract.cs" />
+    <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemWrapper.cs" />
     <Compile Include="Utilites\CommonUtilites.cs" />
     <Compile Include="Utilites\DeepLinkingGeneration.cs" />
   </ItemGroup>
@@ -595,6 +601,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.ValidateCustomerPromotionEquationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\PlanServices.wsdl" />

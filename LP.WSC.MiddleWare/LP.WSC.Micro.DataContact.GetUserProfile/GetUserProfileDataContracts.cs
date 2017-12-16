@@ -778,6 +778,12 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public UserProfileData()
             : base()
         {
+            VATDetails = new VATDetails
+            {
+                TaxRegistrationNumber = string.Empty,
+                CompanyName = string.Empty,
+                CompanyAddress = string.Empty
+            };
         }
     }
     [Serializable]

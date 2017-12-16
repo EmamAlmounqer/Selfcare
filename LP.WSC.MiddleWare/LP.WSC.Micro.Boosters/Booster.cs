@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.Boosters
                         {
                             ID = item.Id,
                             Name = item.ServiceNameEn,
-                            Price = (int)item.Cost,
+                            Price = (float)item.Cost ,
                             Type = (int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString(),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),

@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
         private int autCancelResID = (int)ReservationType.autoCancel;
         private int refunded = (int)ReservationType.Return;
         private int Termination = (int)ReservationType.Termination;
-        
+        private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
             #region ----------- members ----------
@@ -499,6 +499,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             using (PlanServices planServices = new PlanServices())
             {
                 List<Service> services;
+                HttpClientContext.Add("VATApplied", VATApplied);
                 planServices.GetAvailableServices(null, out services);
                 services = services.Where(x => planIDs.Contains(x.Id)).ToList();
                 if (services.Any(x => x.IsBooster) && services.Any(x => x.IsSocial))

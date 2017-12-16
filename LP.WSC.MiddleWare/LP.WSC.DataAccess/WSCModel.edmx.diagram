@@ -238,6 +238,7 @@
         <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="26.375" PointY="15.75" />
         <AssociationConnector Association="VMWSCModel.FK_NPSLogs_Registration1" />
         <AssociationConnector Association="VMWSCModel.FK_NPSLogs_SCChannels" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerVATDetails" Width="1.5" PointX="15.375" PointY="26.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

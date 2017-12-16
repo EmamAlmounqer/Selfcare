@@ -134,27 +134,6 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         HttpClientContext.Add("BookedNumber", MSISDN);
                         HttpClientContext.Add("uniqueDeviceId", registrationTbl.DeviceId);
                         HttpClientContext.Add("InitialReservePeriod", InitialReservePeriod);
-                        //for (int i = 0; i < 9; i++)
-                        //{
-                        //    if (flag == false)
-                        //    {
-                        //        try
-                        //        {
-                        //            Url = deepLinkingGeneration.GetDeepLinking("abc", "abc", param);
-                        //            flag = true;
-                        //        }
-                        //        catch
-                        //        {
-                        //            flag = false;
-                        //        }
-                        //    }
-                        //    else
-                        //    {
-                        //        break;
-                        //    }
-                        //}
-                        //HttpClientContext.Add("DP_BuilsYourPlan_URL", Url);
-
                         return true;
                     }
                     else
