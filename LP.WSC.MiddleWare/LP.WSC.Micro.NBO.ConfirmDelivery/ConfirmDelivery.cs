@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
         private static decimal VATAmount = Convert.ToDecimal(ConfigurationManager.AppSettings["VATAmount"]);
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private int NumberOfCancelDeliveryWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfCancelDeliveryWithoutFee"] ?? "5");
-
+        private string InvoiceDescription = System.Configuration.ConfigurationManager.AppSettings["InvoiceDescription"];
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, out string Response_Code)
         {
             ConfirmDeliveryResponse ConfirmDeliveryResponseobj = new ConfirmDeliveryResponse();
@@ -299,14 +299,13 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                                 using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                                 {
                                     resultCode = client.PayForEvent(bookednumber.BookedNumber, userreg.Email, usercredit.CreditID, EventId, PlanServices.eServiceTypes.CancellationDeliveryFees.ToString(), PlanServices.eServiceTypes.CancellationDeliveryFees, out CreditCard, out Balance);
-                                    CustomerInvoiceResponse customerInvoiceResponse = TaxInvoiceSystemWrapper.CustomerInvoice(new Core.TaxInvoiceSystemIntegration.CustomerInvoiceRequest { VATAmount = VATAmount, Quantity = 1, GrossAmount = CreditCard + Balance ,NetAmount=(CreditCard + Balance)/VATAmount,Description= PlanServices.eServiceTypes.CancellationDeliveryFees.ToString() ,InvoiceDate=DateTime.Now.ToString("yyyy-MM-dd"),Recipient=new Core.TaxInvoiceSystemIntegration.Recipient { Email=userreg.Email,CRMCustomerID=userreg.CustomerID,MSISDN=bookednumber.BookedNumber} });
-                                    HttpClientContext.Add("InvoiceNumber", customerInvoiceResponse.Number);
-                                    HttpClientContext.Add("VATApplied", VATApplied);
                                     if (resultCode.ErrorCode == "000")
                                     {
-
+                                        CustomerInvoiceResponse customerInvoiceResponse = TaxInvoiceSystemWrapper.CustomerInvoice(new Core.TaxInvoiceSystemIntegration.CustomerInvoiceRequest { VATAmount = (CreditCard + Balance)-((CreditCard + Balance) / VATAmount), Quantity = 1, GrossAmount = CreditCard + Balance, NetAmount = (CreditCard + Balance) / VATAmount, Description = InvoiceDescription, InvoiceDate = DateTime.Now.ToString("yyyy-MM-dd"), Recipient = new Core.TaxInvoiceSystemIntegration.Recipient { Email = userreg.Email, CRMCustomerID = userreg.CustomerID, MSISDN = bookednumber.BookedNumber } });
+                                        HttpClientContext.Add("InvoiceNumber", customerInvoiceResponse?.Number??"");
+                                        HttpClientContext.Add("VATApplied", VATApplied);
+                                        HttpClientContext.Add("ResponseCode", "9");
                                         System.Diagnostics.Stopwatch sw_BookingCancellation = System.Diagnostics.Stopwatch.StartNew();
-
                                         responseresultobj = Client.BookingCancellation(deliverybookingID, regId, reason);
                                         sw_BookingCancellation.Stop();
                                         if (string.IsNullOrEmpty(responseresultobj.code))

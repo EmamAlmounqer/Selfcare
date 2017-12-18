@@ -1,5 +1,6 @@
 ﻿using LP.WSC.Core.General;
 using System;
+using System.Collections.Generic;
 using System.Runtime.Serialization;
 
 namespace LP.WSC.Micro.DataContract.GetUserProfile
@@ -671,6 +672,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public DateTime ReleaseTime;
     }
+
     [Serializable]
     [DataContract]
     public class UserProfileData
@@ -709,11 +711,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string MessagingLanguagePreference { get; set; }
         [DataMember]
         public string SpokenLanguage { get; set; }
-
         public string CreditTransferPassword { get; set; }
-
         public eBalanceInfoNotification eBalanceInformation { get; set; }
-
         public eMissedCallNotification eMissedCallNotificationStatus { get; set; }
         [DataMember]
         public string BalanceInformation { get; set; }
@@ -725,7 +724,6 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string LastName { get; set; }
         [DataMember]
         public string BirthDate { get; set; }
-
         [DataMember]
         public string AccountNumber { get; set; }
         [DataMember]
@@ -734,11 +732,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public bool isSocialLogin { get; set; }
         [DataMember]
         public bool isPasswordSet { get; set; }
-
         [DataMember]
         public bool isSubscribed { get; set; }
-
-
         [DataMember]
         public string JoiningDate { get; set; }
         [DataMember]
@@ -771,9 +766,10 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public bool IsUnderRecurringPaymentAge { get; set; }
         [DataMember]
         public string RefererCode { get; set; }
-
         [DataMember]
         public VATDetails VATDetails { get; set; }
+        [DataMember]
+        public List<Flage> Flages { get; set; }
 
         public UserProfileData()
             : base()
@@ -796,6 +792,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public bool IsCustomerAssisted { set; get; }
         [DataMember]
         public bool force_3ds { get; set; }
+        [DataMember]
+        public List<Flage> Flages { get; set;}
     }
 
 
@@ -807,6 +805,18 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string CompanyAddress { set; get; }
         [DataMember]
         public string TaxRegistrationNumber { set; get; }
+    }
+
+
+
+    [DataContract]
+    [Serializable]
+    public class Flage
+    {
+        [DataMember]
+        public string Key { get; set; }
+        [DataMember]
+        public string Value { get; set; }
     }
 
 }

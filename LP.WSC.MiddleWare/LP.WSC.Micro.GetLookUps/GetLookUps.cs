@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.GetLookUps
                 if (ChangeNumberLog > NumberOfChangeNumberWithoutFee)
                 {
                     Result = true;
-                    return GetEventPaymentDetails(eventidnumberchangefee).ToString();
+                    return GetEventPaymentDetails(eventidnumberchangefee);
                 }
                 else
                 {
@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.GetLookUps
                 if (deliveryrequest >= NumberOfCancelDeliveryWithoutFee)
                 {
                     Result = true;
-                    return GetEventPaymentDetails(eventiddeliverycancelfee).ToString();
+                    return GetEventPaymentDetails(eventiddeliverycancelfee);
                 }
                 else
                 {
@@ -96,7 +96,7 @@ namespace LP.WSC.Micro.GetLookUps
                 return new GetCurrentDateTimeResponse() { LocalDateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now), UTCDateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.ToUniversalTime()) };
         }
 
-        private int GetEventPaymentDetails(int eventId)
+        private string GetEventPaymentDetails(int eventId)
         {
             PricingServices.EventPaymentDetails eventpaymentdetails = null;
             using (PricingServices.PricingServiceClient client = new PricingServices.PricingServiceClient())
@@ -104,12 +104,12 @@ namespace LP.WSC.Micro.GetLookUps
                 var price = client.GetEventPaymentDetails(eventId, out eventpaymentdetails);
                 if (price.ErrorCode == "000")
                 {
-                    return Convert.ToInt32(eventpaymentdetails.Price);
+                    return eventpaymentdetails.Price.ToString();
                 }
                 else
                 {
                     LP.WSC.Core.Logs.Logs.CourierErrorLogs("GetLookUps-GetEventPaymentDetails", "Code=" + price.ErrorCode + ",Message=" + price.Message );
-                    return 0;
+                    return "0";
                 }
             }
         }

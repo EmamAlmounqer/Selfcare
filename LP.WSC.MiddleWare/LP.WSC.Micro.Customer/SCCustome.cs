@@ -15,7 +15,7 @@ namespace LP.WSC.Micro.Customer
         public SaveVATDetailsResponse SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> {  };
             param.Add("companyName", companyName);
             param.Add("companyAddress", companyAddress);
             param.Add("taxRegistrationNumber", taxRegistrationNumber);
