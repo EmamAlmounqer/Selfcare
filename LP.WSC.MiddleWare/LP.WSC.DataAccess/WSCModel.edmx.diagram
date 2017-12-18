@@ -233,9 +233,9 @@
         <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoCode" />
         <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoDiscount" />
         <EntityTypeShape EntityType="VMWSCModel.AccountStatementHistory" Width="1.5" PointX="3" PointY="97.625" />
-        <EntityTypeShape EntityType="VMWSCModel.NPSLogs" Width="1.5" PointX="7.375" PointY="26.75" />
         <AssociationConnector Association="VMWSCModel.FK_AccountStatementHistory_Registration" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="26.375" PointY="15.75" />
+        <EntityTypeShape EntityType="VMWSCModel.NPSLogs" Width="1.5" PointX="16" PointY="26.75" />
         <AssociationConnector Association="VMWSCModel.FK_NPSLogs_Registration1" />
         <AssociationConnector Association="VMWSCModel.FK_NPSLogs_SCChannels" />
         </Diagram>

@@ -41,6 +41,7 @@ namespace LP.WSC.Micro.NPS
                 }
             }
             string referer = string.Empty;
+            string OS = ClientContext.Instance[_channelID];
             if (ClientContext.Instance[_channelID].ToLower() == _ios)
             {
                 referer = _url_IOS;
@@ -49,9 +50,9 @@ namespace LP.WSC.Micro.NPS
             {
                 referer = _url_Android;
             }
-            string customVars = "{Journey :" + "'"+ _journey+"'"+ "}";
+            string customVars = "{Journey :" + "'"+ _journey+"'"+ ", UserID :" + "'" + regId + "'" + ", OS :" + "'" + OS + "'"+"}";
 
-            WebRequest request = WebRequest.Create(_baseAddress + $"?ccid={regId}&referer={referer}&comment_card={_commentCard}&thank_you={_thankYou}&comments={comment}&overall={rating}&submit={_submit}&customVars={customVars}");
+            WebRequest request = WebRequest.Create(_baseAddress + $"?ccid={_card}&referer={referer}&comment_card={_commentCard}&thank_you={_thankYou}&comments={comment}&overall={rating}&submit={_submit}&customVars={customVars}");
             request.Method = "POST";
             request.ContentType = "application/x-www-form-urlencoded";
             request.ContentLength = data.Length;
@@ -80,7 +81,7 @@ namespace LP.WSC.Micro.NPS
         {
             using (WSCEntities db = new WSCEntities())
             {
-                db.NPSLogs.Add(new NPSLogs() { Card = card, ChannelId = channelId, Datetime = DateTime.Now, Email = email, Feedback = feedback, Journey = journey, PhoneNumber = msisdn, RegId = regId, URL = url });
+                db.NPSLogs.Add(new NPSLogs() { Card = card, ChannelId = channelId, Datetime = DateTime.Now, Email = email, Feedback = feedback, Journey = journey, PhoneNumber = msisdn, RegId = regId, URL = url,UserIP=userIP });
                 db.SaveChanges();
             }
         }
