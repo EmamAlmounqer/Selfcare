@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.Login
                             isPasswordSet = false;
                         }
 
-
+                     
                        
                         UserProfileData = new UserProfileData()
                         {
@@ -148,9 +148,11 @@ namespace LP.WSC.Micro.Login
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out CustomerData, true),
-                            force_3ds = Convert.ToBoolean(Force_3ds)
+                            force_3ds = Convert.ToBoolean(Force_3ds),
+                            
                             #endregion UpdateProfile
                         };
+
                         if (user.ScheduledActionDate != null)
                         {
                             if (user.IsTerminationScheduled == true)
@@ -196,6 +198,10 @@ namespace LP.WSC.Micro.Login
                                 if (CustomerData.Data.nationality != null)
                                 {
                                     UserProfileData.nationality = CustomerData.Data.nationality;
+                                }
+                                if (CustomerData?.Data?.VATDetails?.TRN != null)
+                                {
+                                    UserProfileData.VATDetails = new DataContact.Login.VATDetails { CompanyAddress = CustomerData?.Data?.VATDetails?.Address1, CompanyName = CustomerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = CustomerData?.Data?.VATDetails?.TRN };
                                 }
                             }
                             else

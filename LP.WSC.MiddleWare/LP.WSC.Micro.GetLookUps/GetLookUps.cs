@@ -12,7 +12,7 @@ namespace LP.WSC.Micro.GetLookUps
         private static int eventiddeliverycancelfee = Convert.ToInt32(ConfigurationManager.AppSettings["NobillEventNumber_DeliveryCancelFee"]);
         private static int eventidnumberchangefee = Convert.ToInt32(ConfigurationManager.AppSettings["NobillEventId_NumberChangeFee"]);
         private static int NumberOfCancelDeliveryWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfCancelDeliveryWithoutFee"] ?? "5");
-
+        private static int NumberOfChangeNumberWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfChangeNumberWithoutFee"] ?? "10");
         public List<GetCountry> GetCountry(string lang, out bool Result)
         {
             using (WSCEntities db = new WSCEntities())
@@ -60,7 +60,7 @@ namespace LP.WSC.Micro.GetLookUps
             using (WSCEntities db = new WSCEntities())
             {
                 int ChangeNumberLog = db.ChangeNumberLog.Where(x => x.RegId == regID).Count();
-                if (ChangeNumberLog > 0)
+                if (ChangeNumberLog > NumberOfChangeNumberWithoutFee)
                 {
                     Result = true;
                     return GetEventPaymentDetails(eventidnumberchangefee).ToString();

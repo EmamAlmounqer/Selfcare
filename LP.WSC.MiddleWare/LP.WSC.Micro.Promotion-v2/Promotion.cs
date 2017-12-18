@@ -79,7 +79,7 @@ namespace LP.WSC.Micro.PromotionV2
                         }
                         else
                         {
-                            int reservationcodecount = db.Booked_Numbers.Where(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && (x.PromotionID == promocode.ID)).Count();
+                            int reservationcodecount = db.Booked_Numbers.Where(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit|| (x.ReservationStatus == (int)ReservationType.Termination && x.BookingStatus==1)) && (x.PromotionID == promocode.ID)).Count();
                             if (reservationcodecount < promocode.MaxNumberOfUses)
                             {
                                 if (bookednumber.PromotionID != null)

@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
                     booked_numbers.BookingExpiryDate = InitialexpiryDate;
                     booked_numbers.Email = Email;
                     booked_numbers.UserIP = HttpContext.Current.Items["UserIP"].ToString();
-                    booked_numbers.VanityLevelId = 1;
+                    booked_numbers.VanityLevelId = numberResponse.Number.Category;
                     booked_numbers.Language = "en";
                     db.Booked_Numbers.Add(booked_numbers);
                     db.SaveChanges();

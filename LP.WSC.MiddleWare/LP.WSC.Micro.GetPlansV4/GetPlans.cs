@@ -111,34 +111,39 @@ namespace LP.WSC.Micro.GetPlansV4
                 using (GetPlansV4.PlanServices.PlanServicesClient client = new GetPlansV4.PlanServices.PlanServicesClient())
                 {
 
-                        Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                        if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated)
+                    Booked_Numbers bookedNumber = null;
+                    if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    else
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+
+                    if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber != null)
+                    {
+                        if (!string.IsNullOrEmpty(MSISDN))
                         {
-                            if (!string.IsNullOrEmpty(MSISDN))
-                            {
-                                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                                resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, bookedNumber.VanityLevelId.ToString(), out AvailableService);
-                            }
-                            else
-                            {
-                                resultCode = client.GetAvailableServices(ListIDs, bookedNumber.VanityLevelId.ToString(), out AvailableService);
-                                responseCode = resultCode.ErrorCode;
-                            }
+                            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                            resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, bookedNumber.VanityLevelId.ToString(), out AvailableService);
                         }
                         else
                         {
-                            if (!string.IsNullOrEmpty(MSISDN))
-                            {
-                                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                                resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, null, out AvailableService);
-                            }
-                            else
-                            {
-                                resultCode = client.GetAvailableServices(ListIDs, null, out AvailableService);
-                                responseCode = resultCode.ErrorCode;
-
-                            }
+                            resultCode = client.GetAvailableServices(ListIDs, bookedNumber.VanityLevelId.ToString(), out AvailableService);
+                            responseCode = resultCode.ErrorCode;
                         }
+                    }
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(MSISDN))
+                        {
+                            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                            resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, null, out AvailableService);
+                        }
+                        else
+                        {
+                            resultCode = client.GetAvailableServices(ListIDs, null, out AvailableService);
+                            responseCode = resultCode.ErrorCode;
+
+                        }
+                    }
                 }
                 if (resultCode.ResultStatus == ResultCodeStatus.Success)
                 {
@@ -269,8 +274,6 @@ namespace LP.WSC.Micro.GetPlansV4
                 ListIDs.Add((int)LP.WSC.Core.Utilites.PlanType.DATA);
 
             }
-
-
             ListIDs = ListIDs.Distinct().ToList();
             using (WSCEntities db = new WSCEntities())
             {
@@ -278,10 +281,14 @@ namespace LP.WSC.Micro.GetPlansV4
                 using (GetPlansV4.PlanServices.PlanServicesClient client = new GetPlansV4.PlanServices.PlanServicesClient())
                 {
                     MSISDN = string.Empty;
+                    Booked_Numbers bookedNumber = null;
                     ReadCustomerResponse response;
-                    if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated)
+                    if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    else
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                    if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber !=null)
                     {
-                        Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                         if (!string.IsNullOrEmpty(MSISDN))
                         {
                             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;

@@ -177,5 +177,7 @@ namespace LP.WSC.Micro.VerificationDetails
                 }
             }
         }
+
+
     }
 }

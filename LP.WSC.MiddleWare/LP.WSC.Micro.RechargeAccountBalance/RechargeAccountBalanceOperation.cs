@@ -71,8 +71,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
                 else if (responseCode == 30)
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                else if (responseCode == 31)
+                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 else
-                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
             }
             else
             {
@@ -146,6 +148,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 else if (responseCode == 31)
                     result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+                else if (responseCode == 32)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             }

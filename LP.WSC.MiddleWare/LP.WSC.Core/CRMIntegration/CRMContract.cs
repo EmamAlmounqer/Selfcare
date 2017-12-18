@@ -79,6 +79,16 @@ namespace LP.WSC.Core.CRMIntegration
         public string contactid { get; set; }
     }
 
+    public class VATDetails
+    {
+        public string CompanyName { get; set; }
+        public string TRN { get; set; }
+        public string Address1 { get; set; }
+        public string Address2 { get; set; }
+        public string POBox { get; set; }
+        public string City { get; set; }
+        public string UpdateDate { get; set; }
+    }
     public class UpdateSubscriptionRequest
     {
         public string msisdn { get; set; }
@@ -131,6 +141,7 @@ namespace LP.WSC.Core.CRMIntegration
         public string expirydate { get; set; }
         public string verificationstatus { get; set; }
         public string verificationdate { get; set; }
+        public VATDetails VATDetails { get; set; }
         public List<ReadCustomerResponseAccount> Accounts { get; set; }
         public List<ReadCustomerResponseDocument> Documents { get; set; }
     }
@@ -342,6 +353,7 @@ namespace LP.WSC.Core.CRMIntegration
         public string emailaddress { get; set; }
         public string mobilephone { get; set; }
         public string verificationstatus { get; set; }
+        public VATDetails VATDetails { get; set; }
     }
 
 

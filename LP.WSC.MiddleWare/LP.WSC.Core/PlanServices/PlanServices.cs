@@ -16,7 +16,7 @@ namespace LP.WSC.Core.PlanServices
             {
                 using (PlanServicesClient client = new PlanServicesClient())
                 {
-                    resultCode = client.GetAvailableServices(serviceTypeIdList, out availableServices);
+                    resultCode = client.GetAvailableServices(serviceTypeIdList, null,out availableServices);
                 }
             }
             catch (Exception ex)
@@ -27,7 +27,7 @@ namespace LP.WSC.Core.PlanServices
             return resultCode;
         }
 
-        public ResultCode GetEnabledServices(List<int> serviceTypeIdList, out List<Service> Services)
+        public ResultCode GetEnabledServices(List<int> serviceTypeIdList, string vanityLevel, out List<Service> Services)
         {
             ResultCode resultCode = new ResultCode();
             List<Service> availableServices = new List<Service>();
@@ -35,7 +35,7 @@ namespace LP.WSC.Core.PlanServices
             {
                 using (PlanServicesClient client = new PlanServicesClient())
                 {
-                    resultCode = client.GetEnabledServices(serviceTypeIdList, out availableServices);
+                    resultCode = client.GetEnabledServices(serviceTypeIdList,vanityLevel, out availableServices);
                 }
             }
             catch (Exception ex)
@@ -170,7 +170,7 @@ namespace LP.WSC.Core.PlanServices
             {
                 using (PlanServicesClient client = new PlanServicesClient())
                 {
-                    resultCode = client.GetBoosters(msisdn, eServiceType, out availableServices);
+                    resultCode = client.GetBoosters(msisdn, eServiceType, null,out availableServices);
                 }
             }
             catch (Exception ex)
@@ -208,7 +208,7 @@ namespace LP.WSC.Core.PlanServices
             {
                 using (PlanServicesClient client = new PlanServicesClient())
                 {
-                    resultCode = client.GetRecommendedBooster(msisdn, eServiceType, out recommendedService);
+                    resultCode = client.GetRecommendedBooster(msisdn, eServiceType,null, out recommendedService);
                 }
             }
             catch (Exception ex)

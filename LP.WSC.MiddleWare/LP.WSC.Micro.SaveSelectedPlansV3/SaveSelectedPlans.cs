@@ -621,9 +621,12 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             using (WSCEntities db = new WSCEntities())
             {
                 List<Service> availableServices = null;
-                Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.RegId == regId);
+                Booked_Numbers bookedNumber;
+                if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                else
+                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                 if (bookedNumber != null)
-
                 {
                     using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
                     {
