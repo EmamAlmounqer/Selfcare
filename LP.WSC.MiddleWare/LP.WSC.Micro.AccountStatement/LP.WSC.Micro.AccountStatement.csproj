@@ -51,10 +51,6 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\..\LP.WSC.MiddleWare\LP.WSC.Micro.HomeScreenNotification\bin\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
-    <Reference Include="itextsharp, Version=5.5.0.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
-      <HintPath>..\packages\iTextSharp.5.5.0\lib\itextsharp.dll</HintPath>
-      <Private>True</Private>
-    </Reference>
     <Reference Include="Microsoft.AI.Agent.Intercept, Version=2.0.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.ApplicationInsights.Agent.Intercept.2.0.6\lib\net45\Microsoft.AI.Agent.Intercept.dll</HintPath>
       <Private>True</Private>
@@ -114,6 +110,19 @@
     </Content>
     <Content Include="LoggingConfiguration.config" />
     <None Include="Properties\PublishProfiles\AccountStatement.pubxml" />
+    <None Include="Service References\DocumentsGeneratorService\DocumentsGeneratorService.wsdl" />
+    <None Include="Service References\DocumentsGeneratorService\DocumentsGeneratorService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DocumentsGeneratorService\DocumentsGeneratorService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DocumentsGeneratorService\DocumentsGeneratorService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\DocumentsGeneratorService\LP.WSC.Micro.AccountStatement.DocumentsGeneratorService.AccountStatementResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\ExternalApis\ExternalApis.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -131,6 +140,12 @@
     </None>
     <None Include="Service References\ExternalApis\ExternalApis5.xsd">
       <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DocumentsGeneratorService\configuration91.svcinfo" />
+    <None Include="Service References\DocumentsGeneratorService\configuration.svcinfo" />
+    <None Include="Service References\DocumentsGeneratorService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <Content Include="Service References\ExternalApis\LP.WSC.Micro.AccountStatement.ExternalApis.BookedNumberResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -224,6 +239,11 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCAccountStatement.cs" />
     <Compile Include="AccountStatementOperation.cs" />
+    <Compile Include="Service References\DocumentsGeneratorService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\ExternalApis\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -231,10 +251,6 @@
     </Compile>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
-      <Project>{9c09dca5-682f-4dd2-a18a-9d8daf98a76c}</Project>
-      <Name>LP.Core.Utilities</Name>
-    </ProjectReference>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
       <Project>{7409e0bf-8328-41e6-977d-e2e9d87ec980}</Project>
       <Name>VMSA.Common</Name>
@@ -256,6 +272,7 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
+    <WCFMetadataStorage Include="Service References\DocumentsGeneratorService\" />
     <WCFMetadataStorage Include="Service References\ExternalApis\" />
   </ItemGroup>
   <PropertyGroup>

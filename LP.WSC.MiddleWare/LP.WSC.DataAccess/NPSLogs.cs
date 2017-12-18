@@ -38,6 +38,8 @@ public partial class NPSLogs
 
     public string Card { get; set; }
 
+    public string UserIP { get; set; }
+
 
 
     public virtual Registration Registration { get; set; }

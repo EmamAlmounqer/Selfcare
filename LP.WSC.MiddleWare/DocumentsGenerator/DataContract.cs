@@ -1,0 +1,151 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Serialization;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace DocumentsGenerator
+{
+    [Serializable]
+    public class paymentHistoryData
+    {
+        public string ServiceType { get; set; }
+        public double Amount { get; set; }
+        public double VAT { get; set; }
+        public List<ExternalApis.ServiceTypeDetails> ServiceTypeDetails { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanTypes
+    {
+        [DataMember]
+        public int ID { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AccountStatementRequest
+    {
+        [DataMember]
+        public DateTime StartDate { get; set; }
+        [DataMember]
+        public DateTime EndDate { get; set; }
+        [DataMember]
+        public string PhoneNumber { get; set; }
+        [DataMember]
+        public string Email { get; set; }
+        [DataMember]
+        public string FirstName { get; set; }
+        [DataMember]
+        public string LastName { get; set; }
+        [DataMember]
+        public List<PlanTypes> PlanTypes { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AccountStatementResponse: ReturnResponse
+    {
+        [DataMember]
+        public string DocumentId { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TaxInvoiceRequest
+    {
+        [DataMember]
+        public string CRMCustomerId { get; set; }
+        [DataMember]
+        public string InvoiceNo { get; set; }
+        [DataMember]
+        public DateTime InvoiceDate { get; set; }
+        [DataMember]
+        public string Email { get; set; }
+        [DataMember]
+        public string PhoneNumber { get; set; }
+        [DataMember]
+        public string TRN { get; set; }
+        [DataMember]
+        public string CompanyName { get; set; }
+        [DataMember]
+        public string CompanyAddress { get; set; }
+
+        [DataMember]
+        public List<TaxInvoiceDetails> InvoiceDetails { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TaxInvoiceDetails
+    {
+        [DataMember]
+        public string No { get; set; }
+        [DataMember]
+        public string Description { get; set; }
+        [DataMember]
+        public decimal? Quantity { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public decimal DiscountPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountAmount { get; set; }
+        [DataMember]
+        public decimal SubTotal { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal VatAmount { get; set; }
+        [DataMember]
+        public decimal Total { get; set; }
+
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class TaxInvoiceResponse : ReturnResponse
+    {
+        [DataMember]
+        public string DocumentId { get; set; }
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public abstract class ReturnResponse
+    {
+        [DataMember]
+        public ResponseResult Response { get; set; }
+
+        public ReturnResponse()
+        {
+            Response = new ResponseResult();
+        }
+
+    }
+
+
+
+    [Serializable]
+    [DataContract]
+    public enum PlanType
+    {
+        VOICE_LCL = 1,
+        SMS_LCL = 2,
+        DATA = 3,
+        VOICE_INT = 4,
+        SMS_INT = 5,
+        DATA_ROM = 6,
+        SMS_ROM = 7,
+        VOICE_IN_ROM = 8,
+        VOICE_OUT_ROM = 9,
+        DATA_SOCIAL = 10
+    }
+}
