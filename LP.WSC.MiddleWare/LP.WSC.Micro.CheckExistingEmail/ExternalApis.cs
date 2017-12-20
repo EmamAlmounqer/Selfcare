@@ -308,27 +308,30 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
 
-            }
-            List<BookedNumber> response = new List<BookedNumber>();
-            foreach (var number in numbers)
-            {
 
-                LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
-                string reservationDate = string.Empty;
-                reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : "";
-                BookedNumber bookedNumber = new BookedNumber()
+                List<BookedNumber> response = new List<BookedNumber>();
+                foreach (var number in numbers)
                 {
-                    MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
-                    BookingCode = number.NumberBookingCode,
-                    ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToString())) : "",
-                    ReservationDate = reservationDate,
-                    StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
-                    StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
-                };
-                response.Add(bookedNumber);
+
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
+                    string reservationDate = string.Empty;
+                    reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : "";
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
+                        BookingCode = number.NumberBookingCode,
+                        ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToString())) : "",
+                        ReservationDate = reservationDate,
+                        StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = number?.PromoCode?.Code
+                    };
+                    response.Add(bookedNumber);
+                }
+
+                result = 0;
+                return response;
             }
-            result = 0;
-            return response;
         }
 
         public List<int> GetSubscriptionId(string Id)
@@ -2658,7 +2661,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
+      
     }
 
 
