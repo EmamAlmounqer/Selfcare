@@ -35,6 +35,7 @@ namespace LP.WSC.Micro.ExternalApis
         private int NumberOfDeliveryRequest = Convert.ToInt32(ConfigurationManager.AppSettings["NumberOfDeliveryRequest"] ?? "25");
         private int ExtendInitialNumberToChangeInDays = Convert.ToInt32(ConfigurationManager.AppSettings["ExtendInitialNumberToChangeInDays"] ?? "7");
         private int goingDeliveryDataInHours = Convert.ToInt32(ConfigurationManager.AppSettings["goingDeliveryDataInHours"]);
+        private int PremiumNumbersReservationPeriodDays = Convert.ToInt32(ConfigurationManager.AppSettings["PremiumNumbersReservationPeriodDays"]);
         private static string SocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"];
         private const int _zero = 0;
 
@@ -2689,16 +2690,16 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 response.Email = registration.Email;
                 response.RegisterDate = registration.DateTime.HasValue ? registration.DateTime.Value : DateTime.Now;
-                var activeBookedNumber = db.Booked_Numbers
+                var bookedNumber = db.Booked_Numbers
                     .FirstOrDefault(x => x.RegId == registration.ID &&
                         (x.ReservationStatus == (int)ReservationType.commit ||
                          x.ReservationStatus == (int)ReservationType.initial ||
                          x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-                if(activeBookedNumber != null)
+                if (bookedNumber != null)
                 {
-                    response.CurrentReservedPhone = activeBookedNumber.BookedNumber;
-                    response.IsCurrentPhoneIsActivated = activeBookedNumber.BookingStatus == 1
-                        && activeBookedNumber.ReservationStatus == (int)ReservationType.commit;
+                    response.CurrentReservedPhone = bookedNumber.BookedNumber;
+                    response.IsCurrentPhoneIsActivated = bookedNumber.BookingStatus == 1
+                        && bookedNumber.ReservationStatus == (int)ReservationType.commit;
                 }
             }
             responseCode = ResponseCode.Success;
@@ -2767,6 +2768,16 @@ namespace LP.WSC.Micro.ExternalApis
             }
             try
             {
+                var numberDetailsResponse = NumberBookingAPIs.GetNumberDetails(getNumberInfoResponse.Phone);
+                if (numberDetailsResponse != null && numberDetailsResponse.Number != null && numberDetailsResponse.Number.BookingStatus == 1)
+                {
+                    var reserveNumberResponse = NumberBookingAPIs.ReserveSpecialNumber("0", getNumberInfoResponse.Phone);
+                    if (reserveNumberResponse != 0)
+                    {
+                        responseCode = ResponseCode.ThisNumberIsNotReserved;
+                        return;
+                    }
+                }
                 using (var db = new WSCEntities())
                 {
                     var bookingCode = BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
@@ -2778,7 +2789,7 @@ namespace LP.WSC.Micro.ExternalApis
                         ReservationStatus = (int)ReservationType.initial,
                         BookingStatus = 0,
                         NumberBookingCode = bookingCode,
-                        BookingExpiryDate = DateTime.Now.AddMonths(1),
+                        BookingExpiryDate = DateTime.Now.AddDays(PremiumNumbersReservationPeriodDays),
                         Email = email,
                         UserIP = "10.10.10.10",
                         VanityLevelId = getNumberInfoResponse.VanityLevel,
@@ -2786,11 +2797,6 @@ namespace LP.WSC.Micro.ExternalApis
                     };
                     db.Booked_Numbers.Add(bookedNumber);
                     db.SaveChanges();
-                }
-                var numberDetailsResponse = NumberBookingAPIs.GetNumberDetails(getNumberInfoResponse.Phone);
-                if (numberDetailsResponse != null && numberDetailsResponse.Number != null && numberDetailsResponse.Number.BookingStatus == 1)
-                {
-                    var reserveNumberResponse = NumberBookingAPIs.ReserveSpecialNumber("0", getNumberInfoResponse.Phone);
                 }
             }
             catch (Exception ex)
@@ -2818,22 +2824,22 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = ResponseCode.NotRegisteredInWSC;
                     return 0;
                 }
-                var activeBookedNumber = db.Booked_Numbers
+                var currentBookedNumber = db.Booked_Numbers
                     .FirstOrDefault(x => x.RegId == registration.ID &&
                         (x.ReservationStatus == (int)ReservationType.commit ||
                          x.ReservationStatus == (int)ReservationType.initial ||
                          x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-                if (activeBookedNumber != null)// Try to cancel reservation
+                if (currentBookedNumber != null)// Try to cancel reservation
                 {
-                    if (activeBookedNumber.BookingStatus == 1 && activeBookedNumber.ReservationStatus == (int)ReservationType.commit)
+                    if (currentBookedNumber.BookingStatus == 1 && currentBookedNumber.ReservationStatus == (int)ReservationType.commit)
                     {
                         responseCode = ResponseCode.CustomerHasActivatedNumber;
                         return 0;
                     }
-                    var numberDetailsResponse = NumberBookingAPIs.GetNumberDetails(activeBookedNumber.BookedNumber);
+                    var numberDetailsResponse = NumberBookingAPIs.GetNumberDetails(currentBookedNumber.BookedNumber);
                     if (numberDetailsResponse != null && numberDetailsResponse.Number != null && numberDetailsResponse.Number.BookingStatus != 1)
                     {
-                        var unReserveNumberResponse = NumberBookingAPIs.UnReserveNumber(activeBookedNumber.BookedNumber);
+                        var unReserveNumberResponse = NumberBookingAPIs.UnReserveNumber(currentBookedNumber.BookedNumber);
                         if (unReserveNumberResponse != 0)
                         {
                             responseCode = ResponseCode.SelectedPhoneNumberCanNotBeUnreserved;
@@ -2842,14 +2848,15 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     try
                     {
-                        var mnpNumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == activeBookedNumber.ID);
+                        var mnpNumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == currentBookedNumber.ID);
                         if (mnpNumber != null)
                         {
                             mnpNumber.ReservationStatus = (int)ReservationType.autoCancel;
+                            mnpNumber.CancelReservationTime = DateTime.Now;
                         }
-                        activeBookedNumber.ReservationStatus = (int)ReservationType.autoCancel;
-                        activeBookedNumber.CancelReservationTime = DateTime.Now;
-                        UpdatePromoCode(activeBookedNumber.PromotionID ?? 0);
+                        currentBookedNumber.ReservationStatus = (int)ReservationType.autoCancel;
+                        currentBookedNumber.CancelReservationTime = DateTime.Now;
+                        UpdatePromoCode(currentBookedNumber.PromotionID ?? 0);
                         db.SaveChanges();
                     }
                     catch (Exception ex)
