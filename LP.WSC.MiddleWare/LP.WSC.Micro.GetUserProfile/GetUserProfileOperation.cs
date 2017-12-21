@@ -43,6 +43,7 @@ namespace LP.WSC.Micro.GetUserProfile
                 using (WSCEntities db = new WSCEntities())
                 {
                     var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                    List<FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
                         msisdn = GetActivatedNumber(user.ID);
@@ -59,8 +60,14 @@ namespace LP.WSC.Micro.GetUserProfile
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
+                           
                             
                         };
+                        foreach (var item in flowStatusFlags)
+                        {
+                            userdata.FlowStatusFlages.Add(item.FlagsName, false);
+                        }
+
                         if (LoginProvider != null)
                         {
 
@@ -181,13 +188,21 @@ namespace LP.WSC.Micro.GetUserProfile
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
                 Response.Status = (int)CommonUtilites.GetFlowStatus(regid,out customerData);
-                Response.force_3ds = Convert.ToBoolean(Force_3ds);
+
                 using (WSCEntities db = new WSCEntities())
                 {
+                    List<FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
+                    Response.force_3ds = Convert.ToBoolean(Force_3ds);
+                    foreach (var item in flowStatusFlags)
+                    {
+                        Response.FlowStatusFlages.Add( item.FlagsName, false );
+                    }
+
+
                     Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
                     if (reg != null)
                     {
-                        if (!db.UserCreditCard.Any(p =>p.RegID==regid&& p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
+                        if (!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
                         {
                             Response.IsCustomerAssisted = true;
                         }
