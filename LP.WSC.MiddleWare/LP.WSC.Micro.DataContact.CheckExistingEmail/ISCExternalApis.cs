@@ -93,5 +93,32 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate);
         [OperationContract]
         UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, DateTime fromDate, DateTime toDate);
+
+        /// <summary>
+        /// Get registration info
+        /// If registration is not exist - register
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <returns>Registered customer info</returns>
+        [OperationContract(Name = "GetRegistrationInfo")]
+        GetRegistrationInfoResponse GetRegistrationInfo(string email);
+
+        /// <summary>
+        /// Get number info
+        /// </summary>
+        /// <param name="msisdn">Phone number</param>
+        /// <returns>Phone number info</returns>
+        [OperationContract(Name = "GetNumberInfo")]
+        GetNumberInfoResponse GetNumberInfo(string msisdn);
+
+        /// <summary>
+        /// Reserve special number for customer
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <param name="msisdn">Phone number</param>
+        /// <param name="vanityLevel">Vanity level</param>
+        /// <returns>Reservation response</returns>
+        [OperationContract(Name = "ReserveNumber")]
+        ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel);
     }
 }

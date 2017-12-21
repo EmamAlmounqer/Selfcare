@@ -199,7 +199,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string NumberToChange { set; get; }
         [DataMember]
-        public int ?PaymentTransactionId { set; get; }
+        public int? PaymentTransactionId { set; get; }
         [DataMember]
         public RefererCustomer RefererCustomer { set; get; }
     }
@@ -584,7 +584,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string CustomerID { set; get; }
         [DataMember]
         public string Email { set; get; }
-        
+
         public OngoingCustomerDetails()
         {
             RequestLocation = new Location();
@@ -607,7 +607,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class UpdateIDRequest
     {
         [DataMember]
-        public eReviewType Action{ set; get; }
+        public eReviewType Action { set; get; }
         [DataMember]
         public DateTime ActionDate { set; get; }
         [DataMember]
@@ -616,7 +616,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
-    public class UsageHistoryResponse: ReturnResponse
+    public class UsageHistoryResponse : ReturnResponse
     {
         [DataMember]
         public List<UsageHistory> UsageHistory { get; set; }
@@ -685,7 +685,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     }
     [Serializable]
     [DataContract]
-    public class CustomerScheduledActionResponse: ReturnResponse
+    public class CustomerScheduledActionResponse : ReturnResponse
     {
         [DataMember]
         public CurrentScheduledAction currentScheduledAction { get; set; }
@@ -757,7 +757,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     }
 
     #endregion
-    
+
     [Serializable]
     [DataContract]
     public class GetCreditCardIDsByEmailsResponse : ReturnResponse
@@ -773,5 +773,73 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int CreditCardID { set; get; }
         [DataMember]
         public string Email { set; get; }
+    }
+
+    /// <summary>
+    /// Get registration info
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class GetRegistrationInfoResponse : ReturnResponse
+    {
+        /// <summary>
+        /// Registration email
+        /// </summary>
+        [DataMember]
+        public string Email { set; get; }
+
+        /// <summary>
+        /// Register date
+        /// </summary>
+        [DataMember]
+        public DateTime RegisterDate { set; get; }
+
+        /// <summary>
+        /// Current reserved phone number
+        /// </summary>
+        [DataMember]
+        public string CurrentReservedPhone { set; get; }
+
+        /// <summary>
+        /// Is current reserved phone already activated
+        /// </summary>
+        [DataMember]
+        public bool IsCurrentPhoneIsActivated { set; get; }
+    }
+
+    /// <summary>
+    /// Get number info
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class GetNumberInfoResponse : ReturnResponse
+    {
+        /// <summary>
+        /// Phone number
+        /// </summary>
+        [DataMember]
+        public string Phone { set; get; }
+
+        /// <summary>
+        /// Vanity level
+        /// </summary>
+        [DataMember]
+        public int VanityLevel { set; get; }
+
+        /// <summary>
+        /// Is current phone number available for reservation
+        /// </summary>
+        [DataMember]
+        public bool IsAvailableForReservation { set; get; }
+    }
+
+    /// <summary>
+    /// Reservation special number for customer result
+    /// </summary>
+    [Serializable]
+    [DataContract]
+    public class ReserveNumberResponse : ReturnResponse
+    {
+
     }
 }
