@@ -17,7 +17,6 @@ namespace DocumentsGenerator
         private static string _vatPercentage = ConfigurationManager.AppSettings["VATPercentage"];
 
 
-        private const string _tabSpace = "      ";
         private const string _invoiceTitle = "Tax Invoice";
         private const string _dateFormat = "dd-MMM-yyyy";
         private const string _invoiceNote = "Note : This is an electronic document and it does not require signature";
@@ -203,24 +202,24 @@ namespace DocumentsGenerator
                 AddDetailsCell(table, InvoiceDetails.Description, true, true, PdfPCell.ALIGN_LEFT);
                 AddDetailsCell(table, InvoiceDetails.Unit, true, true, PdfPCell.ALIGN_CENTER); //Piece
                 AddDetailsCell(table, InvoiceDetails.Quantity == null ? "1" : InvoiceDetails.Quantity.ToString(), true, true, PdfPCell.ALIGN_RIGHT);//1
-                AddDetailsCell(table, String.Format("{0:0.00}",InvoiceDetails.SubTotal), true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, InvoiceDetails.DiscountPercentage.ToString(), true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.DiscountAmount), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}",InvoiceDetails.SubTotal), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.DiscountPercentage), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}", InvoiceDetails.DiscountAmount), true, true, PdfPCell.ALIGN_RIGHT);
                 //AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.NetAmount), true, true, PdfPCell.ALIGN_RIGHT);
                 AddDetailsCell(table, _vatPercentage, true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.VatAmount), true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.Total), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}", InvoiceDetails.VatAmount), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}", InvoiceDetails.Total), true, true, PdfPCell.ALIGN_RIGHT);
             }
 
             AddFooterCell(table, string.Empty, false, false, 1, PdfPCell.ALIGN_LEFT);
             AddFooterCell(table, string.Empty, true, true,3, PdfPCell.ALIGN_LEFT);
             AddFooterCell(table, "Total AED", true, true, 2, PdfPCell.ALIGN_RIGHT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.SubTotal)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.SubTotal)), true, true, 1, PdfPCell.ALIGN_RIGHT);
             AddFooterCell(table, string.Empty, true, true, 1, PdfPCell.ALIGN_LEFT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p=>p.DiscountAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p=>p.DiscountAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
             AddFooterCell(table, string.Empty, true, true, 1, PdfPCell.ALIGN_LEFT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.VatAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.Total)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.VatAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.Total)), true, true, 1, PdfPCell.ALIGN_RIGHT);
 
 
 
