@@ -218,6 +218,7 @@
     <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemWrapper.cs" />
     <Compile Include="Utilites\CommonUtilites.cs" />
     <Compile Include="Utilites\DeepLinkingGeneration.cs" />
+    <Compile Include="ValidateVanityNumberWithPlans.cs" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">

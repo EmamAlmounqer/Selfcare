@@ -216,6 +216,10 @@ namespace LP.WSC.WindowsHost
                         number.ReservationStatus = (int)ReservationType.autoCancel;
                         number.CancelReservationTime = DateTime.Now;
                         UpdatePromoCode(number.PromotionID ?? 0);
+                        if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2"&& number.RegId!=0)
+                        {
+                            CancelUserSelectedPlan(number.RegId??0);
+                        }
                         context.SaveChanges();
                         using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
                         {
@@ -258,6 +262,20 @@ namespace LP.WSC.WindowsHost
         }
 
         #endregion Method :: UpdatePromoCode
+
+        public bool CancelUserSelectedPlan(int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == regId);
+                if (userOldPlan.ServicePaymentId != null)
+                {
+                    userOldPlan.RegId = -1;
+                    db.SaveChanges();
+                }
+                return true;
+            }
+        }
 
         protected override void OnBadFileException(LP.Core.Utilities.IO.BadFileException bfEx)
         {

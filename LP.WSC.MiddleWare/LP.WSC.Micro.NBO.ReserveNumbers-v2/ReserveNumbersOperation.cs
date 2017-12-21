@@ -81,6 +81,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 Result.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
                 return Result;
             }
+            else if (result == 11)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.TheVanityNumberIsNotMatchWithThePaidPlan].Result;
+                return Result;
+            }
 
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;
             return Result;

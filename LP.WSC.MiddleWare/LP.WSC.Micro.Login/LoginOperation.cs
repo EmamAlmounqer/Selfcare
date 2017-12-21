@@ -756,7 +756,7 @@ namespace LP.WSC.Micro.Login
                 List<Booked_Numbers> countOfCommitedBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit).ToList();
                 List<Booked_Numbers> MNPNumbers = Reg.Booked_Numbers.Where(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.MNPInitial).ToList();
 
-                if (MaximumCountOfReservedNumbers < (countOfInitialBooking.Count+countOfCommitedBooking.Count))
+                if (MaximumCountOfReservedNumbers < (countOfInitialBooking.Count + countOfCommitedBooking.Count))
                 {
                     if (MaximumCountOfReservedNumbers < countOfCommitedBooking.Count)
                     {
@@ -776,6 +776,23 @@ namespace LP.WSC.Micro.Login
                         }
                     }
                 }
+
+                List<Booked_Numbers> numberWithPaidPlan = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(p => p.ID).ToList();
+                foreach (Booked_Numbers item in numberWithPaidPlan)
+                {
+                    int responseCode = -1;
+                    if (!Core.ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(item.RegId ?? 0, item.BookedNumber))
+                    {
+                        responseCode = NumberBookingAPIs.UnReserveNumber(item.BookedNumber);
+                        if (responseCode == 0)
+                        {
+                            Core.ValidateVanityNumberWithPlans.CancelUserSelectedPlan(item.RegId ?? 0);
+                            item.ReservationStatus = (int)ReservationType.autoCancel;
+                            item.CancelReservationTime = DateTime.Now;
+                            db.SaveChanges();
+                        }
+                    }
+                }
             }
         }
         private void CancelReserveExtraNumber(string MSISDN, int regId, List<Booked_Numbers> NMPlist)
@@ -792,17 +809,22 @@ namespace LP.WSC.Micro.Login
                     {
                         try
                         {
-                            number.ReservationStatus = (int)ReservationType.autoCancel;
-                            number.CancelReservationTime = DateTime.Now;
-
-                            Booked_Numbers MNP = NMPlist.FirstOrDefault(p => p.MNPReferenceId == number.ID);
-                            if (MNP != null)
+                            if (!Core.ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(regId, MSISDN))
                             {
-                                Booked_Numbers MNPnumber = db.Booked_Numbers.FirstOrDefault(p => p.ID == MNP.ID);
-                                MNPnumber.ReservationStatus = (int)ReservationType.autoCancel;
-                                MNPnumber.CancelReservationTime = DateTime.Now;
+                                Core.ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                             }
-                            db.SaveChanges();
+                                number.ReservationStatus = (int)ReservationType.autoCancel;
+                                number.CancelReservationTime = DateTime.Now;
+
+                                Booked_Numbers MNP = NMPlist.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                                if (MNP != null)
+                                {
+                                    Booked_Numbers MNPnumber = db.Booked_Numbers.FirstOrDefault(p => p.ID == MNP.ID);
+                                    MNPnumber.ReservationStatus = (int)ReservationType.autoCancel;
+                                    MNPnumber.CancelReservationTime = DateTime.Now;
+                                }
+                                db.SaveChanges();
+                            
                         }
                         catch (Exception ex)
                         {

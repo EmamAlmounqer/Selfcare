@@ -2105,6 +2105,11 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-556")]
         CustomerReachedTheMaximumAllowedWalletAmount,
 
+        [Description("the vanity number is not match with the paid plan.")]
+        [WSCEnumAttribute("-557")]
+        TheVanityNumberIsNotMatchWithThePaidPlan,
+
+
 
         // 600 to 650 resreved to ahmmad m 
 

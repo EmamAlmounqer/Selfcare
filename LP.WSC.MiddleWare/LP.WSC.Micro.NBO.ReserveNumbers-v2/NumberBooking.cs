@@ -10,6 +10,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.General;
 using System.Runtime.Caching;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using LP.WSC.Core;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers
 {
@@ -24,6 +25,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
         private static string Response_Code = System.Configuration.ConfigurationManager.AppSettings["NOBILL_Response_Code"];
         private string DefaultSearchPattern = System.Configuration.ConfigurationManager.AppSettings["DEFAULT_SEARCH_PATTERN"];
         private static string DeliveryFees = System.Configuration.ConfigurationManager.AppSettings["DELIVERY_FEES"];
+        private static int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
+        private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -78,6 +81,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         responseCode = 9;
                         return false;
                     }
+
+                    if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId,MSISDN))
+                    {
+                        responseCode = 11;
+                        return false;
+                    }
+
                     responseCode = Reserve(MSISDN, registrationTbl.ID, Email, lang, db, true, out _bookingCode, out reservationDate, registrationTbl.DeviceId);
                     return true;
                 }
