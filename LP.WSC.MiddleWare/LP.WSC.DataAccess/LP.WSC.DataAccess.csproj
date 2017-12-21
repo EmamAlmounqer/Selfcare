@@ -168,6 +168,9 @@
     <Compile Include="ExchangePricePlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="FlowStatusFlags.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="GetDataUsage_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>

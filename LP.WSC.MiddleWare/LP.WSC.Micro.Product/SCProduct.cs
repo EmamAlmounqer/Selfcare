@@ -12,10 +12,10 @@ namespace LP.WSC.Micro.Product
     public class SCProduct : ISCProduct, IProduct
     {
   
-        public GetProductResponse GetProduct(int ProductId, string Token)
+        public GetProductResponse GetProduct(int ProductId)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "ProductId", ProductId }, { "Token", Token } };
+            var param = new Dictionary<string, object> { { "ProductId", ProductId } };
 
             GetProductResponse returnParam = new GetProductResponse();
 
@@ -25,7 +25,7 @@ namespace LP.WSC.Micro.Product
                 {
                     using (ProductOperation opration = new ProductOperation())
                     {
-                        returnParam = opration.GetProduct(ProductId, Token);
+                        returnParam = opration.GetProduct(ProductId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetProduct");
                         return returnParam;
@@ -64,10 +64,10 @@ namespace LP.WSC.Micro.Product
             }
         }
 
-        public GetProductListResponse GetProductList(string Token)
+        public GetProductListResponse GetProductList()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Token", Token } };
+            var param = new Dictionary<string, object> {  };
 
             GetProductListResponse returnParam = new GetProductListResponse();
 
@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.Product
                 {
                     using (ProductOperation opration = new ProductOperation())
                     {
-                        returnParam = opration.GetProductList(Token);
+                        returnParam = opration.GetProductList();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetProductList");
                         return returnParam;

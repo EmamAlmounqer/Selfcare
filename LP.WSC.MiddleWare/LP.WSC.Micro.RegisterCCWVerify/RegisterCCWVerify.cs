@@ -26,6 +26,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
         private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
         private string ServiceType = ConfigurationManager.AppSettings.Get("ServiceType");
         private string IsEligibileFlag = ConfigurationManager.AppSettings.Get("IsEligibileFlag");
+        private string VATApplied = ConfigurationManager.AppSettings.Get("VATApplied");
         private int NumberofCreditCard = Convert.ToInt16(ConfigurationManager.AppSettings.Get("NumberofCreditCard"));
         private string WhiteListedEmailCreditCard = ConfigurationManager.AppSettings.Get("WhiteListedEmailCreditCard");
         private int ConfirmSleep = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ConfirmSleep"));
@@ -469,6 +470,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             {
                 if (Response?.ID != 0)
                 {
+                    HttpClientContext.Add("VATApplied", VATApplied);
                     HttpClientContext.Add("Last4DigitCreditCard", Response.CARDNO.Substring(Math.Max(0, Response.CARDNO.Length - 4)));
                     bool IsEligibileCheck = IsEligibile(Response.CARDNO, DateTime.Parse(Response.ExpiryDate));
                     if (IsEligibileCheck)
@@ -881,9 +883,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                 // to handling issue from front end
                                 CommonUtilites.commitReservation(bookednumber);
                             }
-                            else if (channelID.ToUpper() == "DST" && bookednumber.ReservationStatus == (int)ReservationType.commit && bookednumber.BookingStatus == 1 && ActivationCompletion)
+                            else if (bookednumber.ReservationStatus == (int)ReservationType.commit && bookednumber.BookingStatus == 1 && ActivationCompletion)
                             {
-                                if (bookednumber.RedemptionTime.Value.AddDays(ActivationCompletionTime) < DateTime.Now)
+                                if (bookednumber.RedemptionTime.Value.AddDays(ActivationCompletionTime) < DateTime.Now || channelID != "DST")
                                 {
                                     cas_servicesintegration.NotifyOfActivationCompletion(bookednumber.BookedNumber);
                                 }

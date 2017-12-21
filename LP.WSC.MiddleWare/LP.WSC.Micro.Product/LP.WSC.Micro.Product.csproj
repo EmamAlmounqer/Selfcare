@@ -76,6 +76,7 @@
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <None Include="Properties\PublishProfiles\Boosters.pubxml" />
+    <None Include="Properties\PublishProfiles\Product.pubxml" />
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
     <Content Include="Service References\PlanServices\LP.WSC.Micro.Boosters.PlanServices.ChangeCustomerSubscriptionResponse.datasource">

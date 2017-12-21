@@ -499,6 +499,13 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.AuditLogBackUp' does not have a prim
           <Property Name="CRMPaymentLogId" Type="int" />
           <Property Name="CRMExchangePPLogId" Type="int" />
         </EntityType>
+        <EntityType Name="FlowStatusFlags">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="FlagsName" Type="nvarchar" MaxLength="150" />
+        </EntityType>
         <EntityType Name="HomeScreenNotification">
           <Key>
             <PropertyRef Name="ID" />
@@ -2845,6 +2852,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="DenominationLog" EntityType="Self.DenominationLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeviceRegistration" EntityType="Self.DeviceRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HomeScreenNotification" EntityType="Self.HomeScreenNotification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HomeScreenNotificationButton" EntityType="Self.HomeScreenNotificationButton" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IDType" EntityType="Self.IDType" Schema="dbo" store:Type="Tables" />
@@ -3927,6 +3935,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="NPSLogs" EntitySet="NPSLogs" />
           </AssociationSet>
           <EntitySet Name="CustomerVATDetails" EntityType="VMWSCModel.CustomerVATDetails" />
+          <EntitySet Name="FlowStatusFlags" EntityType="VMWSCModel.FlowStatusFlags" />
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -6916,6 +6925,13 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="RegId" Type="Int32" />
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="FlowStatusFlags">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="FlagsName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -8640,6 +8656,14 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
                 <ScalarProperty Name="TaxRegistrationNumber" ColumnName="TaxRegistrationNumber" />
                 <ScalarProperty Name="CompanyAddress" ColumnName="CompanyAddress" />
                 <ScalarProperty Name="CompanyName" ColumnName="CompanyName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FlowStatusFlags">
+            <EntityTypeMapping TypeName="VMWSCModel.FlowStatusFlags">
+              <MappingFragment StoreEntitySet="FlowStatusFlags">
+                <ScalarProperty Name="FlagsName" ColumnName="FlagsName" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
