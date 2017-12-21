@@ -107,6 +107,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string StatusDesc { set; get; }
         [DataMember]
         public LP.WSC.Core.Utilites.ReservationType StatusID { set; get; }
+        [DataMember]
+        public string PromoCode { set; get; }
     }
 
 
