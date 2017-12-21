@@ -13,7 +13,7 @@ namespace LP.WSC.Micro.Product
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
-        public GetProductResponse GetProduct(int ProductId, string Token)
+        public GetProductResponse GetProduct(int ProductId)
         {
             return new GetProductResponse
             {
@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.Product
             };
         }
 
-        public GetProductListResponse GetProductList(string Token)
+        public GetProductListResponse GetProductList()
         {
             return new GetProductListResponse
             {

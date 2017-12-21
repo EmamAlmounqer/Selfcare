@@ -302,6 +302,8 @@ public partial class WSCEntities : DbContext
 
     public DbSet<CustomerVATDetails> CustomerVATDetails { get; set; }
 
+    public DbSet<FlowStatusFlags> FlowStatusFlags { get; set; }
+
 }
 
 }

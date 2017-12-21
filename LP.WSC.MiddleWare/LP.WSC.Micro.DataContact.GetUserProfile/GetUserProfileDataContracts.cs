@@ -769,7 +769,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public VATDetails VATDetails { get; set; }
         [DataMember]
-        public List<Flage> Flages { get; set; }
+        public Dictionary<string, bool> FlowStatusFlages { get; set; }
 
         public UserProfileData()
             : base()
@@ -780,6 +780,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
                 CompanyName = string.Empty,
                 CompanyAddress = string.Empty
             };
+            FlowStatusFlages = new Dictionary<string, bool>();
         }
     }
     [Serializable]
@@ -793,7 +794,11 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public bool force_3ds { get; set; }
         [DataMember]
-        public List<Flage> Flages { get; set;}
+        public Dictionary<string, bool> FlowStatusFlages { get; set;}
+        public GetFlowStatusResponse() : base()
+        {
+            FlowStatusFlages = new Dictionary<string, bool>();
+        }
     }
 
 
@@ -816,7 +821,7 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         [DataMember]
         public string Key { get; set; }
         [DataMember]
-        public string Value { get; set; }
+        public bool Value { get; set; }
     }
 
 }

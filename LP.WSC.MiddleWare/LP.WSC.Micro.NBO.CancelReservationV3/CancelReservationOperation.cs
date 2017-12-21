@@ -7,6 +7,7 @@ using System.Linq;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using System.ServiceModel.Web;
+using LP.WSC.Core;
 
 namespace LP.WSC.Micro.NBO.CancelReservationV3
 {
@@ -76,7 +77,7 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
                                 isNumberReserved = true;
                                 number.ReservationStatus = (int)ReservationType.cancel;
                                 number.CancelReservationTime = DateTime.Now;
-
+                                ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
                                 if (MNPNumber != null)
                                 {
                                     MNPNumber.ReservationStatus = (int)ReservationType.cancel;
@@ -95,16 +96,16 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
                         }
                     }
                 }
-                if (isNumberReserved)
-                {
+                //if (isNumberReserved)
+                //{
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
-                }
-                else
-                {
-                    Result.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNotReserved].Result;
-                    return Result;
-                }
+                //}
+                //else
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNotReserved].Result;
+                //    return Result;
+                //}
             }
         }
 

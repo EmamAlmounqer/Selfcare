@@ -2105,6 +2105,11 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-556")]
         CustomerReachedTheMaximumAllowedWalletAmount,
 
+        [Description("the vanity number is not match with the paid plan.")]
+        [WSCEnumAttribute("-557")]
+        TheVanityNumberIsNotMatchWithThePaidPlan,
+
+
         [Description("Customer has already activated phone number")]
         [WSCEnumAttribute("-558")]
         CustomerHasActivatedNumber,

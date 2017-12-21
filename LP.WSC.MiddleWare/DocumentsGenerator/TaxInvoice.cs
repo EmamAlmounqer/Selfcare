@@ -14,11 +14,9 @@ namespace DocumentsGenerator
         private static string _imgTaxInvoiceHeader = ConfigurationManager.AppSettings["ImgTaxInvoiceHeader"];
         private static string _filename = ConfigurationManager.AppSettings["TaxInvoiceFilename"];
         private static string _imgArabicTitle = ConfigurationManager.AppSettings["ImgArabicTitle"];
-
         private static string _vatPercentage = ConfigurationManager.AppSettings["VATPercentage"];
 
 
-        private const string _tabSpace = "      ";
         private const string _invoiceTitle = "Tax Invoice";
         private const string _dateFormat = "dd-MMM-yyyy";
         private const string _invoiceNote = "Note : This is an electronic document and it does not require signature";
@@ -43,10 +41,9 @@ namespace DocumentsGenerator
             #region ---------Fonts----------
 
             iTextSharp.text.Font titleFont = iTextSharp.text.FontFactory.GetFont("Arial", 15, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
-            iTextSharp.text.Font invoiceDetailsHeader = iTextSharp.text.FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
+            iTextSharp.text.Font invoiceDetailsHeaderFont = iTextSharp.text.FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
             iTextSharp.text.Font logoTitleFont = iTextSharp.text.FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.NORMAL, BaseColor.BLACK);
-            iTextSharp.text.Font invoiceDetailsInfo = iTextSharp.text.FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.NORMAL, BaseColor.BLACK);
-            iTextSharp.text.Font invoiceHeader = iTextSharp.text.FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
+            iTextSharp.text.Font invoiceDetailsInfoFont = iTextSharp.text.FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.NORMAL, BaseColor.BLACK);
 
             #endregion ---------Fonts----------
 
@@ -91,33 +88,25 @@ namespace DocumentsGenerator
             infoTBL.SpacingBefore = 15f;
 
             Paragraph custInfo = new Paragraph();
-            custInfo.Add(new Chunk("Email:", invoiceDetailsHeader));
-            custInfo.Add(glue);
-            custInfo.Add(new Chunk(taxInvoiceRequest.Email, invoiceDetailsHeader));
+            if ((!string.IsNullOrEmpty(taxInvoiceRequest.Email) || !string.IsNullOrEmpty(taxInvoiceRequest.PhoneNumber)) && !string.IsNullOrEmpty(taxInvoiceRequest.Code))
+            {
+                AddChunkToInvoiceInfoParagraph(custInfo, "Email:", taxInvoiceRequest.Email, invoiceDetailsHeaderFont);
+                AddChunkToInvoiceInfoParagraph(custInfo, "Phone number:", taxInvoiceRequest.PhoneNumber, invoiceDetailsInfoFont);
+                AddChunkToInvoiceInfoParagraph(custInfo, "Code:", taxInvoiceRequest.Code, invoiceDetailsInfoFont);
+            }
+            else if (!string.IsNullOrEmpty(taxInvoiceRequest.Email) || !string.IsNullOrEmpty(taxInvoiceRequest.PhoneNumber))
+            {
+                AddChunkToInvoiceInfoParagraph(custInfo, "Email:", taxInvoiceRequest.Email, invoiceDetailsHeaderFont);
+                AddChunkToInvoiceInfoParagraph(custInfo, "Phone number:", taxInvoiceRequest.PhoneNumber, invoiceDetailsInfoFont);
+            }
+            else
+            {
+                AddChunkToInvoiceInfoParagraph(custInfo, "Code:", taxInvoiceRequest.Code, invoiceDetailsHeaderFont);
+            }
 
-            custInfo.Add(Chunk.NEWLINE);
-
-            custInfo.Add(new Chunk("Phone number:", invoiceDetailsInfo));
-            custInfo.Add(glue);
-            custInfo.Add(new Chunk(taxInvoiceRequest.PhoneNumber, invoiceDetailsInfo));
-
-            custInfo.Add(Chunk.NEWLINE);
-
-            custInfo.Add(new Chunk("TRN:", invoiceDetailsInfo));
-            custInfo.Add(glue);
-            custInfo.Add(new Chunk(taxInvoiceRequest.TRN, invoiceDetailsInfo));
-            custInfo.Add(Chunk.NEWLINE);
-
-            custInfo.Add(new Chunk("Company name:", invoiceDetailsInfo));
-            custInfo.Add(glue);
-            custInfo.Add(new Chunk(taxInvoiceRequest.CompanyName, invoiceDetailsInfo));
-            custInfo.Add(Chunk.NEWLINE);
-
-            custInfo.Add(new Chunk("Company Address:", invoiceDetailsInfo));
-            custInfo.Add(glue);
-            custInfo.Add(new Chunk(taxInvoiceRequest.CompanyAddress, invoiceDetailsInfo));
-            custInfo.Add(Chunk.NEWLINE);
-
+            AddChunkToInvoiceInfoParagraph(custInfo, "TRN:", taxInvoiceRequest.TRN, invoiceDetailsInfoFont);
+            AddChunkToInvoiceInfoParagraph(custInfo, "Company name:", taxInvoiceRequest.CompanyName, invoiceDetailsInfoFont);
+            AddChunkToInvoiceInfoParagraph(custInfo, "Company Address:", taxInvoiceRequest.CompanyAddress, invoiceDetailsInfoFont);
 
             custInfo.IndentationLeft = 52f;
 
@@ -128,13 +117,9 @@ namespace DocumentsGenerator
 
             Paragraph invoiceInfo = new Paragraph();
 
-            AddChunkToInvoiceInfoParagraph(invoiceInfo, "Invoice No.", taxInvoiceRequest.InvoiceNo, invoiceDetailsHeader);
-
-            AddChunkToInvoiceInfoParagraph(invoiceInfo, "Invoice Date", taxInvoiceRequest.InvoiceDate.ToString(_dateFormat), invoiceDetailsInfo);
-
-            //AddChunkToInvoiceInfoParagraph(invoiceInfo, "Due Date", taxInvoiceRequest.DueDate.ToString(_dateFormat), invoiceDetailsInfo);
-
-            AddChunkToInvoiceInfoParagraph(invoiceInfo, "Currency", "AED", invoiceDetailsInfo);
+            AddChunkToInvoiceInfoParagraph(invoiceInfo, "Invoice No.:", taxInvoiceRequest.InvoiceNo, invoiceDetailsHeaderFont);
+            AddChunkToInvoiceInfoParagraph(invoiceInfo, "Invoice Date:", taxInvoiceRequest.InvoiceDate.ToString(_dateFormat), invoiceDetailsInfoFont);
+            AddChunkToInvoiceInfoParagraph(invoiceInfo, "Currency:", "AED", invoiceDetailsInfoFont);
 
             PdfPCell invoiceInfoCell = new PdfPCell(invoiceInfo);
             invoiceInfoCell.PaddingLeft = 65;
@@ -217,24 +202,24 @@ namespace DocumentsGenerator
                 AddDetailsCell(table, InvoiceDetails.Description, true, true, PdfPCell.ALIGN_LEFT);
                 AddDetailsCell(table, InvoiceDetails.Unit, true, true, PdfPCell.ALIGN_CENTER); //Piece
                 AddDetailsCell(table, InvoiceDetails.Quantity == null ? "1" : InvoiceDetails.Quantity.ToString(), true, true, PdfPCell.ALIGN_RIGHT);//1
-                AddDetailsCell(table, String.Format("{0:0.00}",InvoiceDetails.SubTotal), true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, InvoiceDetails.DiscountPercentage.ToString(), true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.DiscountAmount), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}",InvoiceDetails.SubTotal), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.DiscountPercentage), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}", InvoiceDetails.DiscountAmount), true, true, PdfPCell.ALIGN_RIGHT);
                 //AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.NetAmount), true, true, PdfPCell.ALIGN_RIGHT);
                 AddDetailsCell(table, _vatPercentage, true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.VatAmount), true, true, PdfPCell.ALIGN_RIGHT);
-                AddDetailsCell(table, String.Format("{0:0.00}", InvoiceDetails.Total), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}", InvoiceDetails.VatAmount), true, true, PdfPCell.ALIGN_RIGHT);
+                AddDetailsCell(table, String.Format("{0:0.000}", InvoiceDetails.Total), true, true, PdfPCell.ALIGN_RIGHT);
             }
 
             AddFooterCell(table, string.Empty, false, false, 1, PdfPCell.ALIGN_LEFT);
             AddFooterCell(table, string.Empty, true, true,3, PdfPCell.ALIGN_LEFT);
             AddFooterCell(table, "Total AED", true, true, 2, PdfPCell.ALIGN_RIGHT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.SubTotal)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.SubTotal)), true, true, 1, PdfPCell.ALIGN_RIGHT);
             AddFooterCell(table, string.Empty, true, true, 1, PdfPCell.ALIGN_LEFT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p=>p.DiscountAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p=>p.DiscountAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
             AddFooterCell(table, string.Empty, true, true, 1, PdfPCell.ALIGN_LEFT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.VatAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
-            AddFooterCell(table, String.Format("{0:0.00}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.Total)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.VatAmount)), true, true, 1, PdfPCell.ALIGN_RIGHT);
+            AddFooterCell(table, String.Format("{0:0.000}", taxInvoiceRequest.InvoiceDetails.Sum(p => p.Total)), true, true, 1, PdfPCell.ALIGN_RIGHT);
 
 
 
@@ -315,8 +300,8 @@ namespace DocumentsGenerator
 
         private static void AddHeaderCell(PdfPTable table, string text, bool topBorder, bool bottomBorder, int horizontalAlignment)
         {
-            iTextSharp.text.Font invoiceHeader = iTextSharp.text.FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
-            PdfPCell cell = new PdfPCell(new Phrase(text, invoiceHeader));
+            iTextSharp.text.Font invoiceHeaderFont = iTextSharp.text.FontFactory.GetFont("Arial", 8, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
+            PdfPCell cell = new PdfPCell(new Phrase(text, invoiceHeaderFont));
 
             cell.VerticalAlignment = PdfPCell.ALIGN_MIDDLE;
             cell.Border = iTextSharp.text.Rectangle.NO_BORDER;
@@ -336,8 +321,8 @@ namespace DocumentsGenerator
 
         private static void AddFooterCell(PdfPTable table, string text, bool topBorder, bool bottomBorder, int colspan, int horizontalAlignment)
         {
-            iTextSharp.text.Font invoiceHeader = iTextSharp.text.FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
-            PdfPCell cell = new PdfPCell(new Phrase(text, invoiceHeader));
+            iTextSharp.text.Font invoiceHeaderFont = iTextSharp.text.FontFactory.GetFont("Arial", 9, iTextSharp.text.Font.BOLD, BaseColor.BLACK);
+            PdfPCell cell = new PdfPCell(new Phrase(text, invoiceHeaderFont));
             cell.HorizontalAlignment = horizontalAlignment;
             cell.VerticalAlignment = PdfPCell.ALIGN_MIDDLE;
             cell.Border = iTextSharp.text.Rectangle.NO_BORDER;
