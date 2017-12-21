@@ -74,6 +74,8 @@ namespace DocumentsGenerator
         public string CompanyName { get; set; }
         [DataMember]
         public string CompanyAddress { get; set; }
+        [DataMember]
+        public string Code { get; set; }
 
         [DataMember]
         public List<TaxInvoiceDetails> InvoiceDetails { get; set; }
