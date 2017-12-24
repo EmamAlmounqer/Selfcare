@@ -104,6 +104,7 @@ namespace DocumentsGenerator
                 AddChunkToInvoiceInfoParagraph(custInfo, "Code:", taxInvoiceRequest.Code, invoiceDetailsHeaderFont);
             }
 
+
             AddChunkToInvoiceInfoParagraph(custInfo, "TRN:", taxInvoiceRequest.TRN, invoiceDetailsInfoFont);
             AddChunkToInvoiceInfoParagraph(custInfo, "Company name:", taxInvoiceRequest.CompanyName, invoiceDetailsInfoFont);
             AddChunkToInvoiceInfoParagraph(custInfo, "Company Address:", taxInvoiceRequest.CompanyAddress, invoiceDetailsInfoFont);
