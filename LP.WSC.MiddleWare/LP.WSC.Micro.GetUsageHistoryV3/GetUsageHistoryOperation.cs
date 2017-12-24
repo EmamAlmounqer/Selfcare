@@ -19,7 +19,8 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
         private const string DATE_TIME_FORMAT = "yyyy-MM-dd HH:mm:ss";
         private static string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private static string FetchDataFromNobillInMin = System.Configuration.ConfigurationManager.AppSettings["FetchDataFromNobillInMin"] ?? "60";
-        private static string PlanSuccessRenewal = System.Configuration.ConfigurationManager.AppSettings["PlanSuccessRenewal"] ;
+        private static string _planSuccessRenewal = System.Configuration.ConfigurationManager.AppSettings["PlanSuccessRenewal"];
+        private static string _planRenewalActions = System.Configuration.ConfigurationManager.AppSettings["PlanRenewalActions"];
         private static List<int> DataSocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"].Split(',').Select(int.Parse).ToList();
 
         public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN,int filterId)
@@ -51,17 +52,18 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
                 DateTime FromDate = user.DateTime??DateTime.Now;
                 DateTime ToDate = DateTime.Now;
-                VMSA.Common.ErrorHandling.ResultCode resultCode;
-                PlanServices.RenewalHistory[] renewalHistory;
+                PlanServices.ResultCode resultCode;
+               List<PlanServices.RenewalHistory> renewalHistory=new List<PlanServices.RenewalHistory>();
                 List<PlanServices.RenewalHistory> renewalHistoryList;
                 using (PlanServices.PlanServicesClient client= new PlanServices.PlanServicesClient())
                 {
-                    resultCode = client.GetRenewalsHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, out renewalHistory);
+                     resultCode = client.GetRenewalsHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, out renewalHistory);
                 }
-                List<string> PlanSuccessRenewalList = PlanSuccessRenewal.Split(',').ToList();
-                if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                List<string> planSuccessRenewalList = _planSuccessRenewal.Split(',').ToList();
+                List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
+                if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                 {
-                    renewalHistoryList = renewalHistory.OrderByDescending(p => p.RenewalDate).Where(p => (PlanSuccessRenewalList.Contains(p.Status))).ToList();
+                    renewalHistoryList = renewalHistory.Where(p => planSuccessRenewalList.Contains(p.Status) && planRenewalActionsList.Contains(p.Action)).OrderByDescending(p => p.RenewalDate).ToList();
                     if (filterId == (int)FilterIdType.CurrentMonth && renewalHistoryList.Count >= 1)
                     {
                         FromDate = renewalHistoryList.FirstOrDefault().RenewalDate;
