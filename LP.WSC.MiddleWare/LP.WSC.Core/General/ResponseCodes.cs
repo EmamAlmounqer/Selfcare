@@ -2110,6 +2110,14 @@ namespace LP.WSC.Core.General
         TheVanityNumberIsNotMatchWithThePaidPlan,
 
 
+        [Description("Customer has already activated phone number")]
+        [WSCEnumAttribute("-558")]
+        CustomerHasActivatedNumber,
+
+        [Description("Selected phone number can not be unreserved")]
+        [WSCEnumAttribute("-559")]
+        SelectedPhoneNumberCanNotBeUnreserved,
+
 
         // 600 to 650 resreved to ahmmad m 
 

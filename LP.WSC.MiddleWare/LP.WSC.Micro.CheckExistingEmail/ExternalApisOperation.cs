@@ -721,5 +721,53 @@ namespace LP.WSC.Micro.ExternalApis
 
             return booleanResultObj;
         }
+
+        /// <summary>
+        /// Get registration info
+        /// If registration is not exist - register
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <returns>Registered customer info</returns>
+        public GetRegistrationInfoResponse GetRegistrationInfo(string email)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            var response = externalApi.GetRegistrationInfo(email, out responseCode);
+            response.Response = (new ValidationMsg())[responseCode].Result;
+            return response;
+        }
+
+        /// <summary>
+        /// Get number info
+        /// </summary>
+        /// <param name="msisdn">Phone number</param>
+        /// <returns>Phone number info</returns>
+        public GetNumberInfoResponse GetNumberInfo(string msisdn)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            var response = externalApi.GetNumberInfo(msisdn, out responseCode);
+            response.Response = (new ValidationMsg())[responseCode].Result;
+            return response;
+        }
+
+        /// <summary>
+        /// Reserve special number for customer
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <param name="msisdn">Phone number</param>
+        /// <param name="vanityLevel">Vanity level</param>
+        /// <returns>Reservation response</returns>
+        public ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.ReserveNumber(email, msisdn, vanityLevel, out responseCode);
+            var response = new ReserveNumberResponse
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
+        }
     }
 }

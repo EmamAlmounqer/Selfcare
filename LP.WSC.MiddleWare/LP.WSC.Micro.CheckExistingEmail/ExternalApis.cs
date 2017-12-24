@@ -35,6 +35,7 @@ namespace LP.WSC.Micro.ExternalApis
         private int NumberOfDeliveryRequest = Convert.ToInt32(ConfigurationManager.AppSettings["NumberOfDeliveryRequest"] ?? "25");
         private int ExtendInitialNumberToChangeInDays = Convert.ToInt32(ConfigurationManager.AppSettings["ExtendInitialNumberToChangeInDays"] ?? "7");
         private int goingDeliveryDataInHours = Convert.ToInt32(ConfigurationManager.AppSettings["goingDeliveryDataInHours"]);
+        private int PremiumNumbersReservationPeriodDays = Convert.ToInt32(ConfigurationManager.AppSettings["PremiumNumbersReservationPeriodDays"]);
         private static string SocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"];
         private const int _zero = 0;
 
@@ -243,7 +244,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         Email = refererCustomerDetails.Email,
                                         MSISDN = refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber
                                     };
-                                        
+
                                 }
                             }
 
@@ -625,7 +626,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public string Register(string email, string password, string lang, out int responseCode)
+        public string Register(string email, string password, string lang, out int responseCode, string channelId = "DST")
         {
             string CustomerId = string.Empty;
             bool verifiEmail = VerifiEmailAddress(email);
@@ -641,7 +642,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     using (Register_Service.SCRegisterClient Client = new Register_Service.SCRegisterClient())
                     {
-                        var result = Client.Register(email, string.Empty, string.Empty, "DST", string.Empty, false);
+                        var result = Client.Register(email, string.Empty, string.Empty, channelId, string.Empty, false);
 
                         if (result.Response.IsSuccess == true)
                         {
@@ -1874,7 +1875,7 @@ namespace LP.WSC.Micro.ExternalApis
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                 Unit = "milliseconds",
-                Value = GetDWHData.LocalCalls.Where(p=>p.amount>0).Sum(p => p.duration).Value,
+                Value = GetDWHData.LocalCalls.Where(p => p.amount > 0).Sum(p => p.duration).Value,
                 Amount = GetDWHData.LocalCalls.Sum(p => p.amount).Value
             });
             usageHistory.Add(new UsageHistory()
@@ -1947,7 +1948,7 @@ namespace LP.WSC.Micro.ExternalApis
                 Value = dataSocial.Size,
                 Amount = GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.amount).Value
             });
-            SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Where(p=>p.amount>0).Sum(p => p.usedquota)));
+            SizeType dataRoam = GetSizeType(Convert.ToDouble(GetDWHData.RoamData.Where(p => p.amount > 0).Sum(p => p.usedquota)));
             usageHistory.Add(new UsageHistory
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
@@ -1983,7 +1984,7 @@ namespace LP.WSC.Micro.ExternalApis
                     return response;
                 }
                 creditCardIDs = db.UserCreditCard.Where(p => p.RegID == user.ID).Select(x => x.CreditID).ToList();
-                Booked_Numbers number= user.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                Booked_Numbers number = user.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                 MSISDN = number != null ? number.BookedNumber : string.Empty;
                 using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
                 {
@@ -2661,7 +2662,214 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-      
+
+        /// <summary>
+        /// Get registration info
+        /// If registration is not exist - register
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <param name="responseCode">Response code</param>
+        /// <returns>Registered customer info</returns>
+        public GetRegistrationInfoResponse GetRegistrationInfo(string email, out ResponseCode responseCode)
+        {
+            var responseCodeInt = 0;
+            Register(email, string.Empty, string.Empty, out responseCodeInt, "SupportTools");
+            if (responseCodeInt == -1)
+            {
+                responseCode = ResponseCode.NotRegisteredInWSC;
+                return null;
+            }
+            var response = new GetRegistrationInfoResponse();
+            using (var db = new WSCEntities())
+            {
+                var registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (registration == null)
+                {
+                    responseCode = ResponseCode.NotRegisteredInWSC;
+                    return null;
+                }
+                response.Email = registration.Email;
+                response.RegisterDate = registration.DateTime.HasValue ? registration.DateTime.Value : DateTime.Now;
+                var bookedNumber = db.Booked_Numbers
+                    .FirstOrDefault(x => x.RegId == registration.ID &&
+                        (x.ReservationStatus == (int)ReservationType.commit ||
+                         x.ReservationStatus == (int)ReservationType.initial ||
+                         x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                if (bookedNumber != null)
+                {
+                    response.CurrentReservedPhone = bookedNumber.BookedNumber;
+                    response.IsCurrentPhoneIsActivated = bookedNumber.BookingStatus == 1
+                        && bookedNumber.ReservationStatus == (int)ReservationType.commit;
+                }
+            }
+            responseCode = ResponseCode.Success;
+            return response;
+        }
+
+        /// <summary>
+        /// Get number info
+        /// </summary>
+        /// <param name="msisdn">Phone number</param>
+        /// <param name="responseCode">Response code</param>
+        /// <returns>Phone number info</returns>
+        public GetNumberInfoResponse GetNumberInfo(string msisdn, out ResponseCode responseCode)
+        {
+            msisdn = msisdn.StartsWith(COUNTRY_CODE) ? msisdn : COUNTRY_CODE + msisdn;
+            if (msisdn.Length != 12)
+            {
+                responseCode = ResponseCode.InvalidMSISDN;
+                return null;
+            }
+            var response = new GetNumberInfoResponse() { Phone = msisdn, IsAvailableForReservation = true };
+            using (var db = new WSCEntities())
+            {
+                var alreadyBooked = db.Booked_Numbers
+                    .Any(x => x.BookedNumber == msisdn &&
+                        (x.ReservationStatus == (int)ReservationType.commit ||
+                         x.ReservationStatus == (int)ReservationType.initial ||
+                         x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                response.IsAvailableForReservation = !alreadyBooked;
+            }
+            var numberDetailsResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
+            if (numberDetailsResponse != null && numberDetailsResponse.Number != null)
+            {
+                response.IsAvailableForReservation = numberDetailsResponse.Number.BookingStatus == 1;
+                response.VanityLevel = numberDetailsResponse.Number.Category;
+            }
+            responseCode = ResponseCode.Success;
+            return response;
+        }
+
+        /// <summary>
+        /// Reserve special number for customer
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <param name="msisdn">Phone number</param>
+        /// <param name="vanityLevel">Vanity level</param>
+        /// <param name="responseCode">Response code</param>
+        /// <returns>Reservation response</returns>
+        public void ReserveNumber(string email, string msisdn, int vanityLevel, out ResponseCode responseCode)
+        {
+            var getNumberInfoResponse = GetNumberInfo(msisdn, out responseCode);
+            if (responseCode != ResponseCode.Success)
+            {
+                return;
+            }
+            getNumberInfoResponse.VanityLevel = getNumberInfoResponse.VanityLevel > 0 ? getNumberInfoResponse.VanityLevel : vanityLevel;
+            if (getNumberInfoResponse == null || getNumberInfoResponse.IsAvailableForReservation == false)
+            {
+                responseCode = ResponseCode.MsisdnAlreadyRegistered;
+                return;
+            }
+            var registrationId = PrepareCustomerForSettingBookedNumber(email, out responseCode);
+            if (registrationId <= 0)
+            {
+                return;
+            }
+            try
+            {
+                var numberDetailsResponse = NumberBookingAPIs.GetNumberDetails(getNumberInfoResponse.Phone);
+                if (numberDetailsResponse != null && numberDetailsResponse.Number != null && numberDetailsResponse.Number.BookingStatus == 1)
+                {
+                    var reserveNumberResponse = NumberBookingAPIs.ReserveSpecialNumber("0", getNumberInfoResponse.Phone);
+                    if (reserveNumberResponse != 0)
+                    {
+                        responseCode = ResponseCode.ThisNumberIsNotReserved;
+                        return;
+                    }
+                }
+                using (var db = new WSCEntities())
+                {
+                    var bookingCode = BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+                    var bookedNumber = new Booked_Numbers()
+                    {
+                        RegId = registrationId,
+                        BookedNumber = getNumberInfoResponse.Phone,
+                        ReservationTime = DateTime.Now,
+                        ReservationStatus = (int)ReservationType.initial,
+                        BookingStatus = 0,
+                        NumberBookingCode = bookingCode,
+                        BookingExpiryDate = DateTime.Now.AddDays(PremiumNumbersReservationPeriodDays),
+                        Email = email,
+                        UserIP = "10.10.10.10",
+                        VanityLevelId = getNumberInfoResponse.VanityLevel,
+                        Language = "en"
+                    };
+                    db.Booked_Numbers.Add(bookedNumber);
+                    db.SaveChanges();
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                responseCode = ResponseCode.FAILED;
+                return;
+            }
+            responseCode = ResponseCode.Success;
+        }
+
+        /// <summary>
+        /// Checking if customer available for setting a booked number
+        /// </summary>
+        /// <param name="email">Customer email</param>
+        /// <param name="responseCode">Response code</param>
+        /// <returns>Registration id</returns>
+        private int PrepareCustomerForSettingBookedNumber(string email, out ResponseCode responseCode)
+        {
+            using (var db = new WSCEntities())
+            {
+                var registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (registration == null)
+                {
+                    responseCode = ResponseCode.NotRegisteredInWSC;
+                    return 0;
+                }
+                var currentBookedNumber = db.Booked_Numbers
+                    .FirstOrDefault(x => x.RegId == registration.ID &&
+                        (x.ReservationStatus == (int)ReservationType.commit ||
+                         x.ReservationStatus == (int)ReservationType.initial ||
+                         x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                if (currentBookedNumber != null)// Try to cancel reservation
+                {
+                    if (currentBookedNumber.BookingStatus == 1 && currentBookedNumber.ReservationStatus == (int)ReservationType.commit)
+                    {
+                        responseCode = ResponseCode.CustomerHasActivatedNumber;
+                        return 0;
+                    }
+                    var numberDetailsResponse = NumberBookingAPIs.GetNumberDetails(currentBookedNumber.BookedNumber);
+                    if (numberDetailsResponse != null && numberDetailsResponse.Number != null && numberDetailsResponse.Number.BookingStatus != 1)
+                    {
+                        var unReserveNumberResponse = NumberBookingAPIs.UnReserveNumber(currentBookedNumber.BookedNumber);
+                        if (unReserveNumberResponse != 0)
+                        {
+                            responseCode = ResponseCode.SelectedPhoneNumberCanNotBeUnreserved;
+                            return 0;
+                        }
+                    }
+                    try
+                    {
+                        var mnpNumber = db.Booked_Numbers.FirstOrDefault(x => x.MNPReferenceId == currentBookedNumber.ID);
+                        if (mnpNumber != null)
+                        {
+                            mnpNumber.ReservationStatus = (int)ReservationType.autoCancel;
+                            mnpNumber.CancelReservationTime = DateTime.Now;
+                        }
+                        currentBookedNumber.ReservationStatus = (int)ReservationType.autoCancel;
+                        currentBookedNumber.CancelReservationTime = DateTime.Now;
+                        UpdatePromoCode(currentBookedNumber.PromotionID ?? 0);
+                        db.SaveChanges();
+                    }
+                    catch (Exception ex)
+                    {
+                        LP.WSC.Core.Logs.Logs.Error(ex, null);
+                        responseCode = ResponseCode.FAILED;
+                        return 0;
+                    }
+                }
+                responseCode = ResponseCode.Success;
+                return registration.ID;
+            }
+        }
     }
 
 
