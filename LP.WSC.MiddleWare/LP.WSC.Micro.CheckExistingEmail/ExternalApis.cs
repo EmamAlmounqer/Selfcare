@@ -2691,20 +2691,20 @@ namespace LP.WSC.Micro.ExternalApis
         public GetRegistrationInfoResponse GetRegistrationInfo(string email, out ResponseCode responseCode)
         {
             var responseCodeInt = 0;
-            Register(email, string.Empty, string.Empty, out responseCodeInt, "SupportTools");
+            var response = new GetRegistrationInfoResponse();
+            Register(email, string.Empty, string.Empty, out responseCodeInt);
             if (responseCodeInt == -1)
             {
                 responseCode = ResponseCode.NotRegisteredInWSC;
-                return null;
+                return response;
             }
-            var response = new GetRegistrationInfoResponse();
             using (var db = new WSCEntities())
             {
                 var registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (registration == null)
                 {
                     responseCode = ResponseCode.NotRegisteredInWSC;
-                    return null;
+                    return response;
                 }
                 response.Email = registration.Email;
                 response.RegisterDate = registration.DateTime.HasValue ? registration.DateTime.Value : DateTime.Now;
@@ -2732,13 +2732,13 @@ namespace LP.WSC.Micro.ExternalApis
         /// <returns>Phone number info</returns>
         public GetNumberInfoResponse GetNumberInfo(string msisdn, out ResponseCode responseCode)
         {
+            var response = new GetNumberInfoResponse() { Phone = msisdn, IsAvailableForReservation = true };
             msisdn = msisdn.StartsWith(COUNTRY_CODE) ? msisdn : COUNTRY_CODE + msisdn;
             if (msisdn.Length != 12)
             {
                 responseCode = ResponseCode.InvalidMSISDN;
-                return null;
+                return response;
             }
-            var response = new GetNumberInfoResponse() { Phone = msisdn, IsAvailableForReservation = true };
             using (var db = new WSCEntities())
             {
                 var alreadyBooked = db.Booked_Numbers
