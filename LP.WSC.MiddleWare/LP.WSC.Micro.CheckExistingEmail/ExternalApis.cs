@@ -2173,6 +2173,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             CustomerScheduledActionResponse CustomerScheduledActionObj = new CustomerScheduledActionResponse();
             CustomerScheduledActionObj.currentScheduledAction = new CurrentScheduledAction();
+            CustomerScheduledActionObj.CurrentStatus = new CurrentStatus();
             CustomerScheduledActionObj.ScheduledActionHistory = new List<ScheduledActionHistory>();
             using (WSCEntities db = new WSCEntities())
             {
@@ -2183,17 +2184,34 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (user.IsTerminationScheduled == true)
                         {
-                            CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Termination.ToString();
-                            CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                            if (user.ScheduledActionDate > DateTime.Now)
+                            {
+                                CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Termination.ToString();
+                                CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                            }
+                            if (!user.IsActive)
+                            {
+                                CustomerScheduledActionObj.CurrentStatus.Name = eScheduledAction.Termination.ToString();
+                                CustomerScheduledActionObj.CurrentStatus.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.TerminationDate));
+                            }
                         }
                         else if (user.IsPlanPaused == true)
                         {
                             string nextRenewalDate = string.Empty;
                             string bookednumber = user.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1).BookedNumber;
-                            if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber, out nextRenewalDate) == false)
+                            if (user.ScheduledActionDate > DateTime.Now)
                             {
                                 CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Hibernation.ToString();
                                 CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                            }
+                            else
+                            {
+                                PlanServices.NextRenewalDetails renewalDetail = GetNextPlanRenewalDetail(bookednumber);
+                                if(renewalDetail.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
+                                {
+                                    CustomerScheduledActionObj.CurrentStatus.Name = eScheduledAction.Hibernation.ToString();
+                                    CustomerScheduledActionObj.CurrentStatus.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(renewalDetail.HibernateStartDate));
+                                }
                             }
                         }
                     }
