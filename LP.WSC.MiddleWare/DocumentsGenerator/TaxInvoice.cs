@@ -157,7 +157,7 @@ namespace DocumentsGenerator
             AddHeaderCell(table, "Disc. Amount", true, false, PdfPCell.ALIGN_RIGHT);
             //addHeaderCell(table, "Net Amount", true, false, PdfPCell.ALIGN_RIGHT);
             AddHeaderCell(table, "VAT (%)", true, false, PdfPCell.ALIGN_RIGHT);
-            AddHeaderCell(table, "Vat Amount", true, false, PdfPCell.ALIGN_RIGHT);
+            AddHeaderCell(table, "VAT Amount", true, false, PdfPCell.ALIGN_RIGHT);
             AddHeaderCell(table, "Total", true, false, PdfPCell.ALIGN_RIGHT);
 
             foreach (TaxInvoiceDetails InvoiceDetails in taxInvoiceRequest.InvoiceDetails)
