@@ -202,16 +202,7 @@ namespace LP.WSC.Micro.PasswordManagement
                                     },
                           () =>
                           {
-                              if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
-                              {
-                                  Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                                  if (bookedNumber != null)
-                                      HttpClientContext.Add("ResponseCode", "9");
-                                  if (bookedNumber != null)
-                                      HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
-                                  else
-                                      HttpClientContext.Add("BookedNumber", string.Empty);
-                              }
+                            
                               verficationTbl.Registration.Password = CommonSecurity.EncryptPassword(newPassword);
                               verficationTbl.Registration.IsEmailVerified = true;
                               verficationTbl.Status = 2;
@@ -220,6 +211,16 @@ namespace LP.WSC.Micro.PasswordManagement
                             
 
                           });
+                                    if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
+                                    {
+                                        Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                        if (bookedNumber != null)
+                                            HttpClientContext.Add("ResponseCode", "9");
+                                        if (bookedNumber != null)
+                                            HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                                        else
+                                            HttpClientContext.Add("BookedNumber", string.Empty);
+                                    }
                                     if (ChannelID.ToLower() != "web")
                                     {
                                         CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId());
