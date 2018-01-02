@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.ChangePlans
             {
                 int regId =Convert.ToInt32( ClientContext.Instance["RegId"]);
                 ChangePlans changePlans = new ChangePlans();
-                ResultCode resultCode = new ResultCode();
+                PlanServices.ResultCode resultCode = new PlanServices.ResultCode();
                 int code =-1;
 
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
