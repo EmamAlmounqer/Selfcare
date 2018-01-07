@@ -34,7 +34,8 @@ namespace LP.WSC.Micro.LastSuccessVideoVerification
                             TimeSpan Time = DateTime.ParseExact(CustomerData.Data.verificationdate, "dd/MM/yyyy HH:mm:ss", null).AddHours(Convert.ToInt32(AddHours)).Subtract(DateTime.Now);
                             string TimeElapsed = Time.TotalHours <= 0 ? "0" : (Time.TotalHours).ToString();
                             responseCode = 0;
-                            return new LastSuccessVideoVerificationResponse() { DateTime = CustomerData.Data.verificationdate, TimeElapsed = String.Format("{0:0.00}", Convert.ToDouble(TimeElapsed)) };
+                            //return new LastSuccessVideoVerificationResponse() { DateTime = CustomerData.Data.verificationdate, TimeElapsed = String.Format("{0:0.00}", Convert.ToDouble(TimeElapsed)) };
+                            return new LastSuccessVideoVerificationResponse() { DateTime = CustomerData.Data.verificationdate, TimeElapsed = $"{Time.Hours}:{Time.Minutes}" };
                         }
                     }
                 }

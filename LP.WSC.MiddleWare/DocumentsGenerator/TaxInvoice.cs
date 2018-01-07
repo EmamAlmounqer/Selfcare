@@ -87,7 +87,9 @@ namespace DocumentsGenerator
             infoTBL.WidthPercentage = 95;
             infoTBL.SpacingBefore = 15f;
 
-            Paragraph custInfo = new Paragraph();
+            PdfPTable custInfo = new PdfPTable(2);
+            custInfo.SetWidths(new float[] { 180, 380 });
+
             if ((!string.IsNullOrEmpty(taxInvoiceRequest.Email) || !string.IsNullOrEmpty(taxInvoiceRequest.PhoneNumber)) && !string.IsNullOrEmpty(taxInvoiceRequest.Code))
             {
                 AddChunkToInvoiceInfoParagraph(custInfo, "Email:", taxInvoiceRequest.Email, invoiceDetailsHeaderFont);
@@ -109,14 +111,15 @@ namespace DocumentsGenerator
             AddChunkToInvoiceInfoParagraph(custInfo, "Company name:", taxInvoiceRequest.CompanyName, invoiceDetailsInfoFont);
             AddChunkToInvoiceInfoParagraph(custInfo, "Company Address:", taxInvoiceRequest.CompanyAddress, invoiceDetailsInfoFont);
 
-            custInfo.IndentationLeft = 52f;
+           // custInfo.IndentationLeft = 52f;
 
             PdfPCell infoCell1 = new PdfPCell(custInfo);
             infoCell1.Border = iTextSharp.text.Rectangle.NO_BORDER;
             infoCell1.PaddingRight = 40;
             infoTBL.AddCell(infoCell1);
 
-            Paragraph invoiceInfo = new Paragraph();
+            PdfPTable invoiceInfo = new PdfPTable(2);
+            invoiceInfo.SetWidths(new float[] { 180, 380 });
 
             AddChunkToInvoiceInfoParagraph(invoiceInfo, "Invoice No.:", taxInvoiceRequest.InvoiceNo, invoiceDetailsHeaderFont);
             AddChunkToInvoiceInfoParagraph(invoiceInfo, "Invoice Date:", taxInvoiceRequest.InvoiceDate.ToString(_dateFormat), invoiceDetailsInfoFont);
@@ -236,7 +239,7 @@ namespace DocumentsGenerator
             document.Close();
 
             byte[] returnDataBytes = memory.ToArray();
-            //SaveData("test", returnDataBytes);
+         //   SaveData("test", returnDataBytes);
 
             DMSContract DMSContractobj = new DMSContract()
             {
@@ -339,13 +342,22 @@ namespace DocumentsGenerator
             table.AddCell(cell);
         }
 
-        private static void AddChunkToInvoiceInfoParagraph(Paragraph paragraph, string text, string value, Font font)
+        private static void AddChunkToInvoiceInfoParagraph(PdfPTable table, string text, string value, Font font)
         {
-            Chunk glue = new Chunk(new iTextSharp.text.pdf.draw.VerticalPositionMark());
-            paragraph.Add(new Chunk(text, font));
-            paragraph.Add(glue);
-            paragraph.Add(new Chunk(value, font));
-            paragraph.Add(Chunk.NEWLINE);
+            //Chunk glue = new Chunk(new iTextSharp.text.pdf.draw.VerticalPositionMark());
+            //paragraph.Add(new Chunk(text, font));
+            //paragraph.Add(glue);
+            //paragraph.Add(new Chunk(value, font));
+            //paragraph.Add(Chunk.NEWLINE);
+
+            PdfPCell cellText = new PdfPCell(new Phrase(text, font));
+            cellText.Border = iTextSharp.text.Rectangle.NO_BORDER;
+            cellText.HorizontalAlignment = PdfPCell.ALIGN_LEFT;
+            table.AddCell(cellText);
+            PdfPCell cellValue = new PdfPCell(new Phrase(value, font));
+            cellValue.Border = iTextSharp.text.Rectangle.NO_BORDER;
+            cellValue.HorizontalAlignment = PdfPCell.ALIGN_RIGHT;
+            table.AddCell(cellValue);
         }
 
     }

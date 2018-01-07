@@ -218,7 +218,7 @@ namespace LP.WSC.WindowsHost
                         UpdatePromoCode(number.PromotionID ?? 0);
                         if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2"&& number.RegId!=0)
                         {
-                            CancelUserSelectedPlan(number.RegId??0);
+                            CancelUserSelectedPlan(number.Registration);
                         }
                         context.SaveChanges();
                         using (VMKSAWSCWindowsHost.NotificationIntegration notification = new VMKSAWSCWindowsHost.NotificationIntegration())
@@ -263,12 +263,12 @@ namespace LP.WSC.WindowsHost
 
         #endregion Method :: UpdatePromoCode
 
-        public bool CancelUserSelectedPlan(int regId)
+        public bool CancelUserSelectedPlan(Registration registration)
         {
             using (WSCEntities db = new WSCEntities())
             {
-                UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == regId);
-                if (userOldPlan.ServicePaymentId != null)
+                UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == registration.ID);
+                if (userOldPlan != null && userOldPlan.ServicePaymentId != null)
                 {
                     userOldPlan.RegId = -1;
                     db.SaveChanges();

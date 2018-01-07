@@ -41,7 +41,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
             }
-
             else if (responseCode == 2)
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.Thecardisalreadyinuse].Result;
@@ -68,7 +67,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
             }
             else if (responseCode == 16)
+            {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result;
+            }
 
             else
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
@@ -132,6 +133,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             else if (responseCode == 8)
             {
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+            }
+            else if (responseCode == 9)
+            {
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.YouAreAlreadyHaveCreditCard].Result;
             }
             else if (responseCode == 16)
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result;

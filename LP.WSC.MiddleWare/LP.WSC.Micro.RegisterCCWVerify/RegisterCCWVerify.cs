@@ -233,6 +233,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             {
                 try
                 {
+                    if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
+                    {
+                        responseCode = 9;
+                        return CreditCard;
+                    }
                     List<int> PlanIDs = new List<int>();
                     List<Service> Services = null;
                     string plansList = string.Empty;
