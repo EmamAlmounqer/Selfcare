@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.IDUpdate
                     responseCode = -6;
                     return new UpdateCustomerIdResult();
                 }
-                if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(surName) || string.IsNullOrWhiteSpace(EIDNumber) || string.IsNullOrWhiteSpace(nationality) || Documents.Count < 0)
+                if (string.IsNullOrWhiteSpace(firstName) || string.IsNullOrWhiteSpace(EIDNumber) || string.IsNullOrWhiteSpace(nationality) || Documents.Count < 0)
                 {
                     responseCode = -1;
                     return new UpdateCustomerIdResult();
