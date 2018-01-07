@@ -26,18 +26,18 @@ namespace LP.WSC.Micro.ChangePlans
         /// <param name="result"></param>
         /// <param name="code"></param>
         /// <returns></returns>
-        public List<PaymentMethod> ChangePlan(string MSISDN, string newID, int regID, out ResultCode result, out int code)
+        public List<PaymentMethod> ChangePlan(string MSISDN, string newID, int regID, out PlanServices.ResultCode result, out int code)
         {
             if (string.IsNullOrEmpty(newID) || newID.StartsWith(",") || !(Regex.Match(newID.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(newID.Trim(), @"([0-9]){1}$").Success))
             {
-                result = new ResultCode();
+                result = new PlanServices.ResultCode();
                 code = -1;
                 return new List<PaymentMethod>();
             }
             List<int> ListIDs = newID.ToIntegerList();
             ListIDs = ListIDs.Distinct().ToList();
             ListIDs = ListIDs.Where(p => p != -1 && p != 0).ToList();
-            ResultCode resultCode = new ResultCode();
+            PlanServices.ResultCode resultCode = new PlanServices.ResultCode();
             List<PlanServices.ChangePlan> lChangePlan = new List<PlanServices.ChangePlan>();
             foreach (int item in ListIDs)
             {
@@ -69,7 +69,7 @@ namespace LP.WSC.Micro.ChangePlans
                     }
                     result = resultCode;
                     code = 0;
-                    if (resultCode.ResultStatus == ResultCodeStatus.Success)
+                    if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
                         code = 0;
                         result = resultCode;
@@ -105,22 +105,31 @@ namespace LP.WSC.Micro.ChangePlans
         public bool isEligibleChangePlan(int CreditID, string planId, string MSISDN)
         {
             var paymentgateway = new PaymentGateWayAPIs();
-            var CardLimit = paymentgateway.GetCardLimit(CreditID);
             List<int> ListIDs = planId.ToIntegerList();
             ListIDs = ListIDs.Distinct().ToList();
+            ListIDs = ListIDs.OrderBy(p => p).ToList();
             List<PlanServices.PackagePrice> PackagePrices = null;
             List<PlanServices.Service> availableServices = null;
+            LP.WSC.Core.wsPaymentGateWay.CardLimit cardLimit = null;
+            List<PlanServices.PackagePrice> getPackagesPricing = new List<PlanServices.PackagePrice>();
             decimal planPrice = 0;
-            VMSA.Common.ErrorHandling.ResultCode resultCode = new ResultCode();
-            resultCode.ResultStatus = VMSA.Common.ErrorHandling.ResultCodeStatus.Failure;
+            PlanServices.ResultCode resultCode = new PlanServices.ResultCode();
+            resultCode.ResultStatus = PlanServices.ResultCodeStatus.Failure;
             using (WSCEntities db = new WSCEntities())
             {
                 using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                 {
-                    resultCode = client.GetPackagePrices(string.Empty, out PackagePrices);
-                    foreach (var plan in GetPackagesPricing())
+                    System.Threading.Tasks.Parallel.Invoke(() => { cardLimit = paymentgateway.GetCardLimit(CreditID); },
+                   () =>
+                   {
+                       resultCode = client.GetPackagePrices(string.Empty, out PackagePrices);
+                       resultCode = client.GetAvailableServices(new List<int>() { 1, 2, 3, 4, 5, 6, 7, 8, 9 }, null, out availableServices);
+                       getPackagesPricing = GetPackagesPricing();
+                   });
+
+                    foreach (var plan in getPackagesPricing)
                     {
-                        ListIDs = ListIDs.OrderBy(p => p).ToList();
+                    
                         List<int> PlanIds = plan.PlanIds.OrderBy(p => p).ToList();
                         if (PlanIds.SequenceEqual(ListIDs) && ListIDs.Count > 0)
                         {
@@ -131,7 +140,7 @@ namespace LP.WSC.Micro.ChangePlans
 
                     if (planPrice <= 0)
                     {
-                        resultCode = client.GetAvailableServices(new List<int>() { 1, 2, 3, 4, 5, 6, 7, 8, 9 }, out availableServices);
+                        availableServices= availableServices.Where(p => ListIDs.Contains(p.Id)).ToList();
                         foreach (PlanServices.Service item in availableServices)
                         {
                             if (ListIDs.Any(p => p == item.Id))
@@ -142,11 +151,11 @@ namespace LP.WSC.Micro.ChangePlans
                         }
                     }
 
-                    if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                    if (resultCode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
-                        if (CardLimit != null && CardLimit.Limit > 0)
+                        if (cardLimit != null && cardLimit.Limit > 0)
                         {
-                            int limt = Convert.ToInt32(CardLimit.Limit);
+                            int limt = Convert.ToInt32(cardLimit.Limit);
 
                             if (limt < planPrice)
                             {
@@ -168,8 +177,8 @@ namespace LP.WSC.Micro.ChangePlans
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
                 List<PlanServices.PackagePrice> packagePriceTables;
-                VMSA.Common.ErrorHandling.ResultCode Result = client.GetPackagePrices(string.Empty, out packagePriceTables);
-                if (Result.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                PlanServices.ResultCode Result = client.GetPackagePrices(string.Empty, out packagePriceTables);
+                if (Result.ResultStatus == PlanServices.ResultCodeStatus.Success)
                 {
                     return packagePriceTables;
                 }

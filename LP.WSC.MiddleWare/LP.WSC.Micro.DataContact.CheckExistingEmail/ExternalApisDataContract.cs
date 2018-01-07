@@ -691,11 +691,22 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public CurrentScheduledAction currentScheduledAction { get; set; }
         [DataMember]
         public List<ScheduledActionHistory> ScheduledActionHistory { get; set; }
+        [DataMember]
+        public CurrentStatus CurrentStatus { get; set; }
     }
 
     [Serializable]
     [DataContract]
     public class CurrentScheduledAction
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string EffectiveDate { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class CurrentStatus
     {
         [DataMember]
         public string Name { get; set; }

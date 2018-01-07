@@ -182,80 +182,78 @@ namespace LP.WSC.Micro.PasswordManagement
             }
             using (var db = new WSCEntities())
             {
-                var verficationTbl = db.Verification.OrderByDescending(z => z.ID).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
-                if (verficationTbl != null)
+                Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
+                if (registration != null)
                 {
-                    if (verficationTbl.Code == code)
+                    Verification verficationTbl = registration.Verification.OrderByDescending(p => p.ID).FirstOrDefault();
+                    if (verficationTbl != null)
                     {
-                        HttpClientContext.Add("uniqueDeviceId", email);
-
-                        if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
+                        if (verficationTbl.Code == code)
                         {
-                            if (CommonUtilites.ValidPassword(newPassword))
+                            HttpClientContext.Add("uniqueDeviceId", email);
+
+                            if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
                             {
-                              
-                                if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
+                                if (CommonUtilites.ValidPassword(newPassword))
                                 {
-                                    Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                                    if (bookedNumber != null)
-                                    HttpClientContext.Add("ResponseCode", "9");
-                                    if (bookedNumber != null)
-                                        HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
-                                    else
-                                        HttpClientContext.Add("BookedNumber", string.Empty);
-                                }
-                                verficationTbl.Registration.Password = CommonSecurity.EncryptPassword(newPassword);
-                                verficationTbl.Registration.IsEmailVerified = true;
-                                verficationTbl.Status = 2;
-                                verficationTbl.UpdateTime = DateTime.Now;
-                                db.SaveChanges();
-                                if (ChannelID.ToLower() != "web")
-                                {
-                                    CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId());
-                                }
-                                for (int i = 0; i < 9; i++)
-                                {
-                                    if (flag == false)
+                                    System.Threading.Tasks.Parallel.Invoke(() =>
                                     {
-                                        try
-                                        {
-                                            Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
-                                            flag = true;
-                                        }
-                                        catch
-                                        {
-                                            flag = false;
-                                        }
-                                    }
-                                    else
+                                        Url = deepLinkingGeneration.GetDeepLinking(string.Empty, "flow_status", param);
+                                    },
+                          () =>
+                          {
+                            
+                              verficationTbl.Registration.Password = CommonSecurity.EncryptPassword(newPassword);
+                              verficationTbl.Registration.IsEmailVerified = true;
+                              verficationTbl.Status = 2;
+                              verficationTbl.UpdateTime = DateTime.Now;
+                              db.SaveChanges();
+                            
+
+                          });
+                                    if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
                                     {
-                                        break;
+                                        Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                                        if (bookedNumber != null)
+                                            HttpClientContext.Add("ResponseCode", "9");
+                                        if (bookedNumber != null)
+                                            HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                                        else
+                                            HttpClientContext.Add("BookedNumber", string.Empty);
                                     }
+                                    if (ChannelID.ToLower() != "web")
+                                    {
+                                        CommonSession.ClearSessionsDBExceptSessionID(verficationTbl.Registration.Email, ClientContext.APISessionId());
+                                    }
+                                    HttpClientContext.Add("DP_AddPaymentDetails_URL", Url);
                                 }
-                                HttpClientContext.Add("DP_AddPaymentDetails_URL", Url);
+                                else
+                                {
+                                    return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                                }
                             }
                             else
                             {
-                                return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
+                                return (new ValidationMsg())[ResponseCode.ExpiredReservationCode].Result;
                             }
                         }
                         else
                         {
-                            return (new ValidationMsg())[ResponseCode.ExpiredReservationCode].Result;
+                            return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
                         }
-
                     }
-                    else {
-                        return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
-                    }
+                    else
+                    {
 
+                        return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+                    }
                 }
-                else {
-
+                else
+                {
                     return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
                 }
+                return (new ValidationMsg())[ResponseCode.Success].Result;
             }
-            return (new ValidationMsg())[ResponseCode.Success].Result;
         }
 
         private ResponseResult SendCodeToEmail(string Email, string code, string BookedNumber,out int responseCode)

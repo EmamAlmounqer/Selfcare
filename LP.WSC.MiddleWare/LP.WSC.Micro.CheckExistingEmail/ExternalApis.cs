@@ -2173,6 +2173,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             CustomerScheduledActionResponse CustomerScheduledActionObj = new CustomerScheduledActionResponse();
             CustomerScheduledActionObj.currentScheduledAction = new CurrentScheduledAction();
+            CustomerScheduledActionObj.CurrentStatus = new CurrentStatus();
             CustomerScheduledActionObj.ScheduledActionHistory = new List<ScheduledActionHistory>();
             using (WSCEntities db = new WSCEntities())
             {
@@ -2183,17 +2184,34 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (user.IsTerminationScheduled == true)
                         {
-                            CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Termination.ToString();
-                            CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                            if (user.ScheduledActionDate > DateTime.Now)
+                            {
+                                CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Termination.ToString();
+                                CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                            }
+                            if (!user.IsActive)
+                            {
+                                CustomerScheduledActionObj.CurrentStatus.Name = eScheduledAction.Termination.ToString();
+                                CustomerScheduledActionObj.CurrentStatus.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.TerminationDate));
+                            }
                         }
                         else if (user.IsPlanPaused == true)
                         {
                             string nextRenewalDate = string.Empty;
                             string bookednumber = user.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1).BookedNumber;
-                            if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber, out nextRenewalDate) == false)
+                            if (user.ScheduledActionDate > DateTime.Now)
                             {
                                 CustomerScheduledActionObj.currentScheduledAction.Name = eScheduledAction.Hibernation.ToString();
                                 CustomerScheduledActionObj.currentScheduledAction.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToString()));
+                            }
+                            else
+                            {
+                                PlanServices.NextRenewalDetails renewalDetail = GetNextPlanRenewalDetail(bookednumber);
+                                if(renewalDetail.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
+                                {
+                                    CustomerScheduledActionObj.CurrentStatus.Name = eScheduledAction.Hibernation.ToString();
+                                    CustomerScheduledActionObj.CurrentStatus.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(renewalDetail.HibernateStartDate));
+                                }
                             }
                         }
                     }
@@ -2673,20 +2691,20 @@ namespace LP.WSC.Micro.ExternalApis
         public GetRegistrationInfoResponse GetRegistrationInfo(string email, out ResponseCode responseCode)
         {
             var responseCodeInt = 0;
-            Register(email, string.Empty, string.Empty, out responseCodeInt, "SupportTools");
+            var response = new GetRegistrationInfoResponse();
+            Register(email, string.Empty, string.Empty, out responseCodeInt);
             if (responseCodeInt == -1)
             {
                 responseCode = ResponseCode.NotRegisteredInWSC;
-                return null;
+                return response;
             }
-            var response = new GetRegistrationInfoResponse();
             using (var db = new WSCEntities())
             {
                 var registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (registration == null)
                 {
                     responseCode = ResponseCode.NotRegisteredInWSC;
-                    return null;
+                    return response;
                 }
                 response.Email = registration.Email;
                 response.RegisterDate = registration.DateTime.HasValue ? registration.DateTime.Value : DateTime.Now;
@@ -2714,13 +2732,13 @@ namespace LP.WSC.Micro.ExternalApis
         /// <returns>Phone number info</returns>
         public GetNumberInfoResponse GetNumberInfo(string msisdn, out ResponseCode responseCode)
         {
+            var response = new GetNumberInfoResponse() { Phone = msisdn, IsAvailableForReservation = true };
             msisdn = msisdn.StartsWith(COUNTRY_CODE) ? msisdn : COUNTRY_CODE + msisdn;
             if (msisdn.Length != 12)
             {
                 responseCode = ResponseCode.InvalidMSISDN;
-                return null;
+                return response;
             }
-            var response = new GetNumberInfoResponse() { Phone = msisdn, IsAvailableForReservation = true };
             using (var db = new WSCEntities())
             {
                 var alreadyBooked = db.Booked_Numbers

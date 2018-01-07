@@ -116,6 +116,12 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
     <None Include="Properties\PublishProfiles\GetUsageHistoryV3.pubxml" />
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.CalculatePlanRecommendationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.CardLimit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.ChangeCustomerSubscriptionPlanResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -126,6 +132,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.CustomerService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.CustomerSubscription.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.DirectSubscribeToServicesResponse.datasource">
@@ -141,6 +150,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetAvailableServicesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetBoostersByIdResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetBoostersResponse.datasource">
@@ -164,7 +176,16 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetLowBalanceFlagsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetNextRenewablePlansPriceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetNextRenewalDateResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetNextRenewalDateV2Response.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetNextRenewalDetailsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetPackagePriceResponse.datasource">
@@ -173,10 +194,19 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetPackagePricesResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetPromotionEquationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetRecommendedBoosterResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetRenewalsHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetSubscriptionPlansResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetSubscriptionRecommendedPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.GetSubscriptionsPaymentHistoryResponse.datasource">
@@ -191,6 +221,9 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.LowBalanceService.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.PackagePrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -200,10 +233,16 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.PredefinedPlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.PromotionEquation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.RenewalHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.RenewServicesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.ResultCode.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.Service.datasource">
@@ -215,26 +254,38 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.SubscribeToPredefinedPlansResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.SubscribeWithoutRetriesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.SubscriptionPaymentsHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\PlanServices\PlanServices.wsdl" />
-    <None Include="Service References\PlanServices\PlanServices.xsd">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetUsageHistoryV3.PlanServices.ValidateCustomerPromotionEquationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PlanServices\PlanServices1.wsdl" />
+    <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices1.xsd">
+    <None Include="Service References\PlanServices\PlanServices61.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices2.xsd">
+    <None Include="Service References\PlanServices\PlanServices62.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices3.xsd">
+    <None Include="Service References\PlanServices\PlanServices63.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices4.xsd">
+    <None Include="Service References\PlanServices\PlanServices64.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\PlanServices\PlanServices5.xsd">
+    <None Include="Service References\PlanServices\PlanServices65.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices66.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Web.Debug.config">
@@ -245,7 +296,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\PlanServices\PlanServices.disco" />
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
     <None Include="Service References\PlanServices\Reference.svcmap">

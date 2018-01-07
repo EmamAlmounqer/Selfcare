@@ -587,23 +587,23 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
         {
             using (WSCEntities context = new WSCEntities())
             {
-                Booked_Numbers MNPrequest = context.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == regId && p.MNPReferenceId != null && (p.ReservationStatus == (int)ReservationType.MNPRejected || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1) || p.ReservationStatus == (int)ReservationType.MNPInitial));
-                if (MNPrequest != null && MNPrequest.CancelReservationTime != null && MNPrequest.ReservationStatus == (int)ReservationType.MNPRejected && MNPrequest.CancelReservationTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now)
+                Booked_Numbers mnpRequest = context.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == regId && p.MNPReferenceId != null && (p.ReservationStatus == (int)ReservationType.MNPRejected || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1) || p.ReservationStatus == (int)ReservationType.MNPInitial));
+                if (mnpRequest != null && mnpRequest.CancelReservationTime != null && mnpRequest.ReservationStatus == (int)ReservationType.MNPRejected && mnpRequest.CancelReservationTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now)
                 {
-                    mnpNumber = MNPrequest.BookedNumber;
-                    operatorId = MNPrequest.OperatorId;
+                    mnpNumber = mnpRequest.BookedNumber;
+                    operatorId = mnpRequest.OperatorId;
                     return (int)TransferStatus.Rejected;
                 }
-                else if (MNPrequest != null && MNPrequest.RedemptionTime != null && MNPrequest.RedemptionTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now && MNPrequest.ReservationStatus == (int)ReservationType.commit && MNPrequest.BookingStatus == 1)
+                else if (mnpRequest != null && mnpRequest.RedemptionTime != null && mnpRequest.RedemptionTime.Value.AddDays(ShowRecentMNPStatusInDays) > DateTime.Now && mnpRequest.ReservationStatus == (int)ReservationType.commit && mnpRequest.BookingStatus == 1)
                 {
-                    mnpNumber = MNPrequest.BookedNumber;
-                    operatorId = MNPrequest.OperatorId;
+                    mnpNumber = mnpRequest.BookedNumber;
+                    operatorId = mnpRequest.OperatorId;
                     return (int)TransferStatus.Approved;
                 }
-                else if (MNPrequest != null && MNPrequest.ReservationStatus == (int)ReservationType.MNPInitial && MNPrequest.BookingExpiryDate > DateTime.Now)
+                else if (mnpRequest != null && mnpRequest.ReservationStatus == (int)ReservationType.MNPInitial && mnpRequest.BookingExpiryDate > DateTime.Now)
                 {
-                    mnpNumber = MNPrequest.BookedNumber;
-                    operatorId = MNPrequest.OperatorId;
+                    mnpNumber = mnpRequest.BookedNumber;
+                    operatorId = mnpRequest.OperatorId;
                     return (int)TransferStatus.InProgress;
                 }
                 else
