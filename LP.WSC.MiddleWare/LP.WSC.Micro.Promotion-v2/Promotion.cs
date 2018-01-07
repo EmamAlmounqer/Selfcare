@@ -281,7 +281,7 @@ namespace LP.WSC.Micro.PromotionV2
                     if (promocode != null)
                     {
                         string promotionType;
-                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), db, out promotionType);
+                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, db, out promotionType);
                         if (promotion != null) // todo check in PlanServiecs 
                         {
                             if (promocode.MaxNumberOfUses == -1)
@@ -361,7 +361,7 @@ namespace LP.WSC.Micro.PromotionV2
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
                     if (promocode != null)
                     {
-                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, Convert.ToInt32(promocode.PromoDiscount.PricingEquationID), db, out promotionType);
+                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, db, out promotionType);
                         if (promotion != null)// todo check in PlanServiecs 
                         {
                             responseCode = ResponseCode.Success;
@@ -424,7 +424,7 @@ namespace LP.WSC.Micro.PromotionV2
         /// </summary>
         /// <param name="equationId"></param>
         /// <returns></returns>
-        private LP.WSC.Micro.DataContract.Promotion.Promotion ValidateCustomerPromotionEquation(string MSISDN,int equationId, WSCEntities db ,out string promotionType)
+        private LP.WSC.Micro.DataContract.Promotion.Promotion ValidateCustomerPromotionEquation(string MSISDN,PromoDiscount promoDiscount, WSCEntities db ,out string promotionType)
         {
             bool IsValid;
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion =null;
@@ -432,10 +432,9 @@ namespace LP.WSC.Micro.PromotionV2
             promotionType = string.Empty;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
-                var resultCode = client.ValidateCustomerPromotionEquation(MSISDN, equationId, out IsValid, out promotionEquation);
+                var resultCode = client.ValidateCustomerPromotionEquation(MSISDN, (int)promoDiscount.PricingEquationID, out IsValid, out promotionEquation);
                 if (resultCode.ErrorCode == "000" && IsValid == true)
                 {
-                    PromoDiscount promoDiscount = db.PromoDiscount.FirstOrDefault(x => x.PricingEquationID == equationId);
                     if (promoDiscount != null)
                     {
                         promotion = new DataContract.Promotion.Promotion { Type = promoDiscount.PromoDiscountType.DiscountType, Value = Convert.ToInt32(promoDiscount.PlanID) };

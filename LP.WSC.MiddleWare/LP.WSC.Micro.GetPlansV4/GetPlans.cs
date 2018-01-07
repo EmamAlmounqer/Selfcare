@@ -11,6 +11,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.GetPlansV4.PlanServices;
 using LP.WSC.Core.General;
 using LP.WSC.Core.CRMIntegration;
+using System.Threading.Tasks;
 
 namespace LP.WSC.Micro.GetPlansV4
 {
@@ -25,7 +26,7 @@ namespace LP.WSC.Micro.GetPlansV4
         private int ShowRecommendedPlansInDays = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ShowRecommendedPlansInDays") ?? "3");
         private List<int> ServiceIdToExcluded = ConfigurationManager.AppSettings.Get("ServiceIdToExcluded").Split(',').Select(Int32.Parse).ToList();
         private int[] UpSellingBoosterIds = Array.ConvertAll(ConfigurationManager.AppSettings.Get("UpSellingBoosterIds").Split(','), int.Parse).ToArray();
-
+        private string ServiceTypeID = ConfigurationManager.AppSettings.Get("ServiceTypeID");
 
         /// <summary>
         /// Get Package Price
@@ -388,7 +389,7 @@ namespace LP.WSC.Micro.GetPlansV4
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansResponse GetAvailableAllPlans(string MSISDN, string serviceTypes, out string responseCode)
+        public AvailablePlansResponse GetAvailableAllPlans(string MSISDN,string planVanity, string serviceTypes, out string responseCode)
         {
             responseCode = "0";
             AvailablePlansResponse result = new AvailablePlansResponse();
@@ -411,11 +412,11 @@ namespace LP.WSC.Micro.GetPlansV4
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        resultCode = client.GetAvailableServices(ListIDs,null, out AvailableService);
+                        resultCode = client.GetAvailableServices(ListIDs, planVanity, out AvailableService);
                     }
                     else
                     {
-                        resultCode = client.GetAvailableServices(ListIDs, null,out AvailableService);
+                        resultCode = client.GetAvailableServices(ListIDs, planVanity, out AvailableService);
                         responseCode = resultCode.ErrorCode;
                     }
                 }
@@ -546,12 +547,15 @@ namespace LP.WSC.Micro.GetPlansV4
             SubscribedPlan SubscribedPlanObj = new SubscribedPlan();
             PurchasablePlan NextRenew = new PurchasablePlan();
             GetPlansV4.PricingServices.PlanPrice planPrice = null;
-            ResultCode resultCode;
+            ResultCode resultCode=new ResultCode();
             CustomerSubscription currents = null;
             List<int> IsChangeBaseList = new List<int>();
             List<int> terminatedlist = new List<int>();
+            AvailablePlansResponse availableAllPlans = new AvailablePlansResponse();
+            AvailablePlansResponse availableAllPlansVanity = new AvailablePlansResponse();
             bool IsChangeBase = false;
             bool IsPlanPaused = false;
+            string Code=string.Empty;
             try
             {
                 using (GetPlansV4.PlanServices.PlanServicesClient client = new GetPlansV4.PlanServices.PlanServicesClient())
@@ -559,7 +563,15 @@ namespace LP.WSC.Micro.GetPlansV4
                     if (!string.IsNullOrWhiteSpace(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        resultCode = client.GetSubscriptionPlans(MSISDN, out currents);
+                        Parallel.Invoke(() =>
+                        {
+                            availableAllPlans = GetAvailableAllPlans(MSISDN, VanityLevelId.Free.ToString(), ServiceTypeID, out Code);
+
+                        },
+                        () =>
+                        {
+                            resultCode = client.GetSubscriptionPlans(MSISDN, out currents);
+                        });
                         responseCode = resultCode.ErrorCode;
                     }
                     else
@@ -573,8 +585,25 @@ namespace LP.WSC.Micro.GetPlansV4
                     using (WSCEntities db = new WSCEntities())
                     {
                         List<CustomerService> CustomerServices = new List<CustomerService>();
+                         Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
+                        if (bookedNumber != null && bookedNumber.VanityLevelId >= (int)VanityLevelId.Bronze)
+                        {
+                          
+                            availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, out Code);
+                            List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
+                            List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
+                            if (!currentsListIDs.Except(plansVanityListIDs).Any())
+                                CurrentPlansResponseobj.PlanVanity = (int)bookedNumber.VanityLevelId;
+                            else
+                                CurrentPlansResponseobj.PlanVanity = (int)VanityLevelId.Free;
+                        }
+                        else
+                        {
+                            CurrentPlansResponseobj.PlanVanity = (int)VanityLevelId.Free;
+                        }
                         var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
                         IsPlanPaused = currents.IsHibernateRequested;
+              
                         if (currents.FUPDetails != null)
                         {
                             CurrentPlansResponseobj.IsLimitedSpeed = currents.FUPDetails.IsFUPUsageStarted;
@@ -662,7 +691,7 @@ namespace LP.WSC.Micro.GetPlansV4
                                         if (subscription.CurrentServiceID != subscription.FutureServiceID)
                                         {
                                             subscriptionPlan.NextRenew.ID = subscription.FutureServiceID;
-                                            var AvailablePlans = GetAvailableAllPlans(MSISDN, "1,2,3,4,5,6,7,8,9,10", out responseCode).AvailablePlans.First(p => p.ID == subscription.FutureServiceID);
+                                            var AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.FutureServiceID);
                                             subscriptionPlan.NextRenew.Name = AvailablePlans.Name;
                                             subscriptionPlan.NextRenew.Price = (float)AvailablePlans.Price;
                                             subscriptionPlan.NextRenew.Type = AvailablePlans.Type;

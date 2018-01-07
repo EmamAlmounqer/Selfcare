@@ -298,7 +298,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                             {
                                 using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                                 {
-                                    resultCode = client.PayForEvent(bookednumber.BookedNumber, userreg.Email, usercredit.CreditID, EventId, PlanServices.eServiceTypes.CancellationDeliveryFees.ToString(), PlanServices.eServiceTypes.CancellationDeliveryFees, out CreditCard, out Balance);
+                                    resultCode = client.PayForEvent(bookednumber?.BookedNumber, userreg.Email, usercredit.CreditID, EventId, PlanServices.eServiceTypes.CancellationDeliveryFees.ToString(), PlanServices.eServiceTypes.CancellationDeliveryFees, out CreditCard, out Balance);
                                     if (resultCode.ErrorCode == "000")
                                     {
                                         CustomerInvoiceResponse customerInvoiceResponse = TaxInvoiceSystemWrapper.CustomerInvoice(new Core.TaxInvoiceSystemIntegration.CustomerInvoiceRequest { VATAmount = (CreditCard + Balance)-((CreditCard + Balance) / VATAmount), Quantity = 1, GrossAmount = CreditCard + Balance, NetAmount = (CreditCard + Balance) / VATAmount, Description = InvoiceDescription, InvoiceDate = DateTime.Now.ToString("yyyy-MM-dd"), Recipient = new Core.TaxInvoiceSystemIntegration.Recipient { Email = userreg.Email, CRMCustomerID = userreg.CustomerID, MSISDN = bookednumber.BookedNumber } });

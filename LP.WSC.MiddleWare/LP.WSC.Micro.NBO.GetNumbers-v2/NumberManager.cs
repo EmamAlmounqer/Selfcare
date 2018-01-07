@@ -85,8 +85,12 @@ namespace LP.WSC.Micro.NBO.GetNumbersV2
         private NobillCommunicator.NumberManagementCalls.Response GetClosestNumber(string searchPattern, string MNCCode, int pageNumber, int pageSize,string vanityLevelIDs, out bool ClosestNumber)
         {
             searchPattern = searchPattern.Replace("*", string.Empty);
+            string Last3Digits = string.Empty;
             NobillCommunicator.NumberManagementCalls.Response numberCollection = null;
-            string Last3Digits = searchPattern.Substring(searchPattern.Length - 3);
+            if (searchPattern.Count() >= 3)
+                Last3Digits = searchPattern.Substring(searchPattern.Length - 3);
+            else
+                Last3Digits = searchPattern;
             if (Last3Digits.Distinct().Count() == 1)
             {
                 searchPattern = Last3Digits.Remove(Last3Digits.Length - 1, 1);

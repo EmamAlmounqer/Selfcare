@@ -194,6 +194,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\SaveSelectedPlans\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\SendEmailPRTGAndCriticalError\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -657,6 +662,29 @@
     <None Include="Service References\PricingServices\PricingServices4.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\SaveSelectedPlans\LP.WSC.Core.SaveSelectedPlans.SavedPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\LP.WSC.Core.SaveSelectedPlans.SaveSelectedPlanResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans.wsdl" />
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\SCSaveSelectedPlans.wsdl" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError.wsdl" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError.xsd">
       <SubType>Designer</SubType>
@@ -706,6 +734,7 @@
     <WCFMetadataStorage Include="Service References\ExtendedService\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
     <WCFMetadataStorage Include="Service References\PricingServices\" />
+    <WCFMetadataStorage Include="Service References\SaveSelectedPlans\" />
     <WCFMetadataStorage Include="Service References\SendEmailPRTGAndCriticalError\" />
     <WCFMetadataStorage Include="Service References\wsPaymentGateWay\" />
   </ItemGroup>
@@ -785,6 +814,13 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\SaveSelectedPlans\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\SaveSelectedPlans\configuration.svcinfo" />
+    <None Include="Service References\SaveSelectedPlans\configuration91.svcinfo" />
+    <None Include="Service References\SaveSelectedPlans\SaveSelectedPlans.disco" />
     <None Include="Service References\ExtendedService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

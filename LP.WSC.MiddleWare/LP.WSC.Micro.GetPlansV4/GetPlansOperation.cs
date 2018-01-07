@@ -16,7 +16,6 @@ namespace LP.WSC.Micro.GetPlansV4
         public CurrentPlansResponse GetCurrentPlans(string MSISDN)
         {
             CurrentPlansResponse Response = new CurrentPlansResponse();
-
             string Email = string.Empty;
             int regId=-1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)

@@ -17,6 +17,13 @@ namespace LP.WSC.Micro.DataContract.ActivationSIM
         public string MSISDN { set; get; }
     }
 
+    public enum IDType
+    {
+        emiratesid = 1,
+        passport = 2,
+        gccid = 3
+    }
+
     [Serializable]
     [DataContract]
     public class IsActivated : ReturnResponse

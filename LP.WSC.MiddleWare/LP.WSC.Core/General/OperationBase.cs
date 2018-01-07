@@ -49,17 +49,9 @@ namespace LP.WSC.Core.General
                 throw new UnAuthorizedException(ResponseCode.UserIPMissingError);
             }
             GloAPISessionID = ClientContext.APISessionId();
-
-
             ClientContext.FinishGetSession(false);
             ClientContext.Dirty(false);
-
             GetSessionsFromDb();
-
-
-
-
-
         }
 
         private void AuditUserAccess(object auth)

@@ -8,6 +8,7 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using LP.WSC.Core;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
 {
@@ -112,7 +113,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
                     _bookingCode = booked_numbers.NumberBookingCode;
                     ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(booked_numbers.ReservationTime.Value.ToUniversalTime().ToString()));
                     responseCode = 0;
-
+                    if (numberResponse.Number.Category != (int)VanityLevelId.Free && numberResponse.Number.Category != (int)VanityLevelId.Bronze)
+                    {
+                        ValidateVanityNumberWithPlans.SavePlanForTheVanityNumber(numberResponse.Number.Category);
+                    }
                     HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                     string DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
                     HttpClientContext.Add("uniqueDeviceId", DeviceID);
