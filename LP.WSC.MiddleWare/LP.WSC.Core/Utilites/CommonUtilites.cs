@@ -863,7 +863,7 @@ namespace LP.WSC.Core.Utilites
 
 
     
-        public static Dictionary<string,bool> GetFlowStatusFlags(int RegId, out ReadCustomerResponse Response,out status subscribtionStatus, bool isLogin = false)
+        public static Dictionary<string,bool> GetFlowStatusFlags(int RegId, out ReadCustomerResponse Response, bool isLogin = false)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -873,7 +873,7 @@ namespace LP.WSC.Core.Utilites
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId);
                 DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 CRMWrapper CRMIntegration = new CRMWrapper();
-                subscribtionStatus = new status();
+                //subscribtionStatus = new status();
                 LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
                 bool enableuploaddocument = false;
@@ -1049,7 +1049,7 @@ namespace LP.WSC.Core.Utilites
                         case (int)FlowStatusFlags.AccountSuspended:
 
                             status status=  GetSubscribtionStatus(number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty);
-                            subscribtionStatus = status;
+                            //subscribtionStatus = status;
                             if (status == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
                                 flowStatusFlags.Add(item.FlagsName, true);
                             else
