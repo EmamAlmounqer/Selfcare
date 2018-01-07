@@ -750,6 +750,40 @@ namespace LP.WSC.Micro.Login
                 {
                     db.Registration.Remove(item);
                 }
+                UserSelectedPlan userSelectedPlanBefore = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.DeviceId == deviceID && x.RegId ==regId && x.ServicePaymentId != null);
+                if(userSelectedPlanBefore != null)
+                {
+                    var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1).ToList();
+                    if (planWithVanityList != null)
+                    {
+                        db.UserSelectedPlan.RemoveRange(planWithVanityList);
+                    }
+                }
+                else
+                {
+                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.DeviceId == deviceID && x.RegId == -1);
+                    if (userSelectedPlan != null)
+                    {
+                        if (db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                        {
+                            var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1).ToList();
+                            if (planWithVanityList != null)
+                            {
+                                db.UserSelectedPlan.RemoveRange(planWithVanityList);
+                            }
+                        }
+                        else
+                        {
+                            var planWithVanity = db.UserSelectedPlan.FirstOrDefault(x => x.DeviceId == deviceID && x.RegId == regId);
+                            if (planWithVanity != null)
+                            {
+                                db.UserSelectedPlan.Remove(planWithVanity);
+                            }
+                            userSelectedPlan.RegId = Reg.ID;
+                        }
+                    }
+
+                }
                 db.SaveChanges();
 
                 List<Booked_Numbers> countOfInitialBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.initial).ToList();

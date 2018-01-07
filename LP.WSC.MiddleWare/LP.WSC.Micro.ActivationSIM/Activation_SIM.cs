@@ -12,6 +12,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using System.Configuration;
 using LP.WSC.Core.Integration;
 using LP.WSC.Core.CASService;
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.ActivationSIM
 {
@@ -40,48 +41,49 @@ namespace LP.WSC.Micro.ActivationSIM
                 if (number != null)
                 {
                     CAS_ServicesIntegration CASService = new CAS_ServicesIntegration();
-                    CASService.ActivateSIM(new Core.CASService.ActivationSIMRequest()
+                    var ReadCustomer = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = number.Registration.CustomerID });
+                    if (!string.IsNullOrEmpty(ReadCustomer?.Data.gender))
                     {
-
-                        MSISDN = number.BookedNumber,
-                        Source = LP.WSC.Core.CASService.CASEnumsSource.SelfCareApp,
-                        KitID = simNumber,
-
-                        RequestAppHost = HttpContext.Current.Items["UserIP"].ToString(),
-                        RequestAppName = "SC",
-                        IsNewCustomer = true,
-                        Latitude = string.Empty,
-                        Longitude = string.Empty,
-                        AddToExistingAccount = false,
-                        ExistingAccountNumber = string.Empty,
-                        Process = CASEnumsProcess.SelfNewSIMActivation,
-                        Customer = new Core.CASService.CustomerInfo()
+                        var gender = ReadCustomer.Data.gender == CRMEnums.Gender.Male.ToString() ? CASEnumsGender.Male : CASEnumsGender.Female;
+                        var idType = ReadCustomer.Data.idtype == DataContract.ActivationSIM.IDType.emiratesid.ToString() ? CASEnumsIDType.I : CASEnumsIDType.P;
+                        var result = CASService.ActivateSIM(new Core.CASService.ActivationSIMRequest()
                         {
-                            Email = number.Email,
-                            AccountNo = number.Registration.AccountNumber,
-                            CustomerID = number.Registration.CustomerID,
-                            Gender = CASEnumsGender.Unknown,
-                            IDType = CASEnumsIDType.G,
-                        }
-                    });
 
-                    if (number.ReservationStatus == (int)ReservationType.commit)
-                    {
-                        number.BookingStatus = 1;
-                        db.SaveChanges();
-                        responseCode = ResponseCode.Success;
+                            MSISDN = number.BookedNumber,
+                            Source = LP.WSC.Core.CASService.CASEnumsSource.SelfCareApp,
+                            KitID = simNumber,
+                            RequestAppHost = HttpContext.Current.Items["UserIP"].ToString(),
+                            RequestAppName = "SC",
+                            IsNewCustomer = true,
+                            Latitude = string.Empty,
+                            Longitude = string.Empty,
+                            AddToExistingAccount = false,
+                            ExistingAccountNumber = string.Empty,
+                            Process = CASEnumsProcess.SelfNewSIMActivation,
+                            Customer = new Core.CASService.CustomerInfo()
+                            {
+                                Email = number.Email,
+                                AccountNo = number.Registration.AccountNumber,
+                                CustomerID = number.Registration.CustomerID,
+                                Gender = gender,
+                                IDType = idType,
+                            }
+                        });
+                        if (result.Code == "0")
+                        {
+                            responseCode = ResponseCode.Success;
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.FailedtoaddaccountCASservice;
+                            return new ActivationResult();
+
+                        }
                     }
-                    else if (number.ReservationStatus == (int)ReservationType.initial)
+                    else
                     {
-                        responseCode = ResponseCode.youCanNottRedeemInitialNumber;//you can't redeem initial number
-                    }
-                    else if (number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1)
-                    {
-                        responseCode = ResponseCode.thisNumberAlreadyActivated;//this Number already activated
-                    }
-                    else if (number.ReservationStatus == (int)ReservationType.cancel || number.ReservationStatus == (int)ReservationType.autoCancel)
-                    {
-                        responseCode = ResponseCode.youCanNotRedeemCanceledNumber;//you can't redeem canceled number
+                        responseCode = ResponseCode.CRMGeneralError;
+                        return new ActivationResult();
                     }
                 }
                 else

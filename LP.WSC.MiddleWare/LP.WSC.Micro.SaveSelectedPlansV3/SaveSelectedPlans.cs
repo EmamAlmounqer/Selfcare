@@ -115,7 +115,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                     {
                         if (!string.IsNullOrEmpty(deviceId))
                         {
-                            UserSelectedPlan userOldPlanBydeviceId = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == -1);
+                            UserSelectedPlan userOldPlanBydeviceId = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == 0);
                             if (userOldPlanBydeviceId != null)
                             {
                                 userOldPlanBydeviceId.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
@@ -614,42 +614,50 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             }
             return promotion;
         }
-
+        /// <summary>
+        /// Validate The Selected Plan With The Number Vanity
+        /// </summary>
+        /// <param name="planIds"></param>
+        /// <param name="regId"></param>
+        /// <returns></returns>
         private bool ValidateTheSelectedPlanWithTheNumberVanity(string planIds, int regId)
         {
             bool result = false;
             using (WSCEntities db = new WSCEntities())
-            {
-                List<Service> availableServices = null;
-                Booked_Numbers bookedNumber;
-                if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
-                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                else
-                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-                if (bookedNumber != null)
+            {if (regId == 0)
                 {
-                    using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+                    return true;
+                }
+                else
+                {
+                    List<Service> availableServices = null;
+                    Booked_Numbers bookedNumber;
+                    if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    else
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                    if (bookedNumber != null)
                     {
-                        var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), bookedNumber.VanityLevelId.ToString(), out availableServices);
-                        if (resultCode.ErrorCode == "000")
+                        using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
                         {
-
-                            var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
-                            if (planResult.Count() == 0 || (planResult.Count() == 1 && planResult.Any(x => x.Equals(UpSellingBoosterIds))))
+                            var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), bookedNumber.VanityLevelId.ToString(), out availableServices);
+                            if (resultCode.ErrorCode == "000")
                             {
-                                result = true;
+
+                                var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
+                                if (planResult.Count() == 0 || (planResult.Count() == 1 && planResult.Any(x => x.Equals(UpSellingBoosterIds))))
+                                {
+                                    result = true;
+                                }
+
+
                             }
-
-
                         }
                     }
                 }
-
             }
             return result;
         }
-
-
         /// <summary>
         /// Validate The Selected Social Plan With Promo
         /// </summary>

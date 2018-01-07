@@ -103,6 +103,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string AutoResumePlanDate { get; set; }
         [DataMember]
         public string PlanPauseStartDate { get; set; }
+        [DataMember]
+        public int PlanVanity { get; set; }
 
 
     }

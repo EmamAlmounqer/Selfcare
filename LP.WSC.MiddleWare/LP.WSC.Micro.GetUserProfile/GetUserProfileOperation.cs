@@ -43,7 +43,7 @@ namespace LP.WSC.Micro.GetUserProfile
                 using (WSCEntities db = new WSCEntities())
                 {
                     var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
-                    List<FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
+                    List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
                         msisdn = GetActivatedNumber(user.ID);
@@ -60,13 +60,9 @@ namespace LP.WSC.Micro.GetUserProfile
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
-                           
-                            
+                            FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
+
                         };
-                        foreach (var item in flowStatusFlags)
-                        {
-                            userdata.FlowStatusFlages.Add(item.FlagsName, false);
-                        }
 
                         if (LoginProvider != null)
                         {
@@ -93,8 +89,8 @@ namespace LP.WSC.Micro.GetUserProfile
                                 {
                                     userdata.VATDetails = new VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
                                 }
-                                userdata.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate): false;
-                                userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss"): null;
+                                userdata.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate) : false;
+                                userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
                                 if (customerData.Data.idtype != null)
                                     userdata.IDType = customerData.Data.idtype.ToLower() == IdType.Passport.ToString().ToLower() ? (int)IdType.Passport : (int)IdType.EID;
                                 if (customerData.Data.nationality != null)
@@ -105,8 +101,8 @@ namespace LP.WSC.Micro.GetUserProfile
                                     userdata.IDStatus = checkidstatus.IDStatus;
                                     userdata.IDRenewDate = checkidstatus.IDRenewDate;
                                     userdata.SuspensionDate = checkidstatus.SuspensionDate;
-                                    userdata.INTerminationDate  = checkidstatus.INTerminationDate;
-                                    
+                                    userdata.INTerminationDate = checkidstatus.INTerminationDate;
+
                                 }
                                 if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
                                 {
@@ -191,11 +187,16 @@ namespace LP.WSC.Micro.GetUserProfile
 
                 using (WSCEntities db = new WSCEntities())
                 {
-                    List<FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
+                    List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     Response.force_3ds = Convert.ToBoolean(Force_3ds);
                     foreach (var item in flowStatusFlags)
                     {
-                        Response.FlowStatusFlages.Add( item.FlagsName, false );
+                        if(item.ID < Response.Status)
+                            Response.FlowStatusFlages.Add( item.FlagsName, true);
+                        else if(item.ID == Response.Status)
+                            Response.FlowStatusFlages.Add(item.FlagsName, true);
+                        else
+                            Response.FlowStatusFlages.Add(item.FlagsName, false);
                     }
 
 

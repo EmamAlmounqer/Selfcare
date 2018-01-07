@@ -11,6 +11,7 @@ using LP.WSC.Core.General;
 using System.Runtime.Caching;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using LP.WSC.Core;
+using System.ServiceModel;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers
 {
@@ -27,6 +28,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
         private static string DeliveryFees = System.Configuration.ConfigurationManager.AppSettings["DELIVERY_FEES"];
         private static int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
+        private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
+        private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -82,7 +85,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         return false;
                     }
 
-                    if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId,MSISDN))
+                    if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId, MSISDN))
                     {
                         responseCode = 11;
                         return false;
@@ -310,9 +313,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             int responseCode = -1;
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
+            DateTime InitialexpiryDate;
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
-            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus==1)
+            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
             {
                 responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
                 if (responseCode != 0)
@@ -324,7 +328,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             {
                 return responseCode = 2;
             }
-            DateTime InitialexpiryDate;
+
             if (!isUserHaveEmail)
             {
                 InitialexpiryDate = Intervalfun(InitialReserveUsingdeviceIdPeriod);
@@ -354,6 +358,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             booked_numbers.Language = lang;
             db.Booked_Numbers.Add(booked_numbers);
             db.SaveChanges();
+            if (numberResponse.Number.Category != (int)VanityLevelId.Free && numberResponse.Number.Category != (int)VanityLevelId.Bronze)
+            {
+               ValidateVanityNumberWithPlans.SavePlanForTheVanityNumber(numberResponse.Number.Category);
+            }
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(booked_numbers.ReservationTime.Value.ToUniversalTime().ToString()));
             return 0;
@@ -593,11 +601,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
 
         public BookedNumber GetUserInitialBookedNumbers(int regId)
         {
-            
+
             BookedNumber bookednumber = new BookedNumber();
             using (WSCEntities db = new WSCEntities())
             {
-                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x=>x.RegId==regId && x.ReservationStatus==(int)ReservationType.initial&& x.BookingExpiryDate >= DateTime.Now);
+                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now);
                 if (bookednumbers != null)
                 {
                     bookednumber = new BookedNumber
@@ -618,6 +626,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             }
             return bookednumber;
         }
+
+
 
     }
 }
