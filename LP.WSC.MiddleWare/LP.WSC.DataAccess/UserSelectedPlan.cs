@@ -36,6 +36,8 @@ public partial class UserSelectedPlan
 
     public Nullable<int> ServicePaymentId { get; set; }
 
+    public string ProductCode { get; set; }
+
 
 
     public virtual ServicePayment ServicePayment { get; set; }

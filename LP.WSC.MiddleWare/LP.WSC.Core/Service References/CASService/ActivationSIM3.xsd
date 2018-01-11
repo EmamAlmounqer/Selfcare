@@ -395,4 +395,11 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="CASEnums.VerificationStatus" nillable="true" type="tns:CASEnums.VerificationStatus" />
+  <xs:simpleType name="CASEnums.IDUpdateDealerAction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Approved" />
+      <xs:enumeration value="Rejected" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="CASEnums.IDUpdateDealerAction" nillable="true" type="tns:CASEnums.IDUpdateDealerAction" />
 </xs:schema>

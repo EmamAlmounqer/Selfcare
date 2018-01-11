@@ -36,5 +36,75 @@ namespace LP.WSC.Micro.Customer
                 return Response;
             }
         }
+
+
+        public SaveCustomerProductResponse SaveCustomerProduct(string productCode)
+        {
+
+            SaveCustomerProductResponse Response = new SaveCustomerProductResponse();
+            string Email = string.Empty;
+            ResponseCode responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                _customerObj.SaveCustomerProduct(productCode,regId, out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+        }
+        public CustomerPromotionsResponse GetCustomerPromotions(string MSISDN)
+        {
+            CustomerPromotionsResponse Response = new CustomerPromotionsResponse();
+            string Email = string.Empty;
+            ResponseCode responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response.Promotions= _customerObj.GetCustomerPromotions(MSISDN, regId, out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+        public CustomerNumbersResponse GetCustomerNumbers()
+        {
+            CustomerNumbersResponse Response = new CustomerNumbersResponse();
+            string Email = string.Empty;
+            ResponseCode responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response.Numbers = _customerObj.GetCustomerNumbers(regId, out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
+
+        public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
+        {
+            TerminatedAccountMSISDNResponse Response = new TerminatedAccountMSISDNResponse();
+            Response = _customerObj.GetTerminatedAccountMSISDN(email);
+            return Response;
+        }
     }
 }

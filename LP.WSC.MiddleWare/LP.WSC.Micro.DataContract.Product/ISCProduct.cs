@@ -13,10 +13,12 @@ namespace LP.WSC.Micro.DataContract.Product
     [ServiceContract]
     public interface ISCProduct
     {
-      [OperationContract]
-      GetProductListResponse GetProductList();
-      [OperationContract]
-      GetProductResponse GetProduct(int ProductId);
+        [OperationContract]
+        GetProductListResponse GetProductList();
+        [OperationContract]
+        GetProductListResponse SelectProduct(string customerDetails);
+        [OperationContract]
+        GetProductResponse GetProduct(int ProductId);
 
     }
 
@@ -28,6 +30,12 @@ namespace LP.WSC.Micro.DataContract.Product
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetProductList")]
         GetProductListResponse GetProductList();
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SelectProduct?customerDetails={customerDetails}")]
+        GetProductListResponse SelectProduct(string customerDetails);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",

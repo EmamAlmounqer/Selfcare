@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="453024b8-b825-4e9f-afc3-6215e08b9af9" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings>
+      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
+    </CollectionMappings>
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="ExternalProductAPIs.xsd" MetadataType="Schema" ID="fed0ad19-2185-43ec-a744-74a5fc29312b" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd0" />
+    <MetadataFile FileName="ExternalProductAPIs1.xsd" MetadataType="Schema" ID="f8ba7cec-9165-4d0c-97a2-7652a80dce11" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" />
+    <MetadataFile FileName="ExternalProductAPIs2.xsd" MetadataType="Schema" ID="2de974c7-b8b7-40bb-b69c-801d97397604" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" />
+    <MetadataFile FileName="ExternalProductAPIs3.xsd" MetadataType="Schema" ID="450940da-32db-4a00-b385-b6193269cbd9" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" />
+    <MetadataFile FileName="ExternalProductAPIs4.xsd" MetadataType="Schema" ID="c72b04c0-9e87-4bdb-8fdc-ac52ea31fbd5" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" />
+    <MetadataFile FileName="ExternalProductAPIs.wsdl" MetadataType="Wsdl" ID="811a8f3c-155d-4359-9e41-00d9e97e051d" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

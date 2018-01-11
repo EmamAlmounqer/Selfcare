@@ -118,6 +118,8 @@ public partial class Registration
 
     public Nullable<int> RefererCode { get; set; }
 
+    public Nullable<int> AccountStatus { get; set; }
+
 
 
     public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }

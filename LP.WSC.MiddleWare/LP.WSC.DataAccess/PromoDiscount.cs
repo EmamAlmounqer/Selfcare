@@ -38,6 +38,8 @@ public partial class PromoDiscount
 
     public string PlanID { get; set; }
 
+    public string PromotionPackID { get; set; }
+
 
 
     public virtual ICollection<PromoCode> PromoCode { get; set; }

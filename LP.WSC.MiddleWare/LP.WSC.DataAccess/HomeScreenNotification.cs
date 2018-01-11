@@ -48,6 +48,10 @@ public partial class HomeScreenNotification
 
     public string DependNotificationIDs { get; set; }
 
+    public string Category { get; set; }
+
+    public string TemplateID { get; set; }
+
 
 
     public virtual ICollection<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }

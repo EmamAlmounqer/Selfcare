@@ -2119,6 +2119,10 @@ namespace LP.WSC.Core.General
         SelectedPhoneNumberCanNotBeUnreserved,
 
 
+        [Description("General Error From CAS.")]
+        [WSCEnumAttribute("560")]
+        GeneralErrorFromCAS,
+
         // 600 to 650 resreved to ahmmad m 
 
     }

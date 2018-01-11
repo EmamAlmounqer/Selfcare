@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.ExternalApis
                             SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
                             if (bookednumbers.PromotionID != null)
                             {
-                                SavedPlanResponseObj.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumbers.PromoCode.PromoDiscount.PricingEquationID));
+                                SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount);
                                 promoCode = bookednumbers;
                             }
                             else
@@ -227,7 +227,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);
                                 if (bookednumberwithpromo != null)
                                 {
-                                    SavedPlanResponseObj.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumberwithpromo.PromoCode.PromoDiscount.PricingEquationID));
+                                    SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumberwithpromo.PromoCode.PromoDiscount);
                                     bookednumbers.PromotionID = bookednumberwithpromo.PromotionID;
                                     bookednumbers.IDNumber = bookednumberwithpromo.IDNumber;
                                     promoCode = bookednumberwithpromo;
@@ -1333,36 +1333,45 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-        private Promotion GetPromotionEquation(int equationId)
+        private Promotion GetPromotionEquation(PromoDiscount promoDiscount)
         {
             PlanServices.PromotionEquation promotionequation = null;
             Promotion promotion = new Promotion();
-            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            switch (promoDiscount.DiscountTypeID)
             {
-                var resultCode = client.GetPromotionEquation(equationId, out promotionequation);
-                if (promotionequation != null)
-                {
-                    if (resultCode.ErrorCode == "000")
+                case (int)DataContact.ExternalApis.PromoDiscountType.RefererCode:
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
+                    break;
+                case (int)DataContact.ExternalApis.PromoDiscountType.AmountDiscount:
+                    using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                     {
-                        switch (promotionequation.Type.ToLower())
+                        var resultCode = client.GetPromotionEquation((int)promoDiscount.PricingEquationID, out promotionequation);
+                        if (promotionequation != null)
                         {
-                            case "percentage":
-                                promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
-                                break;
-                            case "fixedamount":
-                                promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
-                                break;
-                            default:
-                                promotion.Type = DataContact.ExternalApis.PromotionType.FreePlan.ToString();
-                                break;
+                            if (resultCode.ErrorCode == "000")
+                            {
+                                switch (promotionequation.Type.ToLower())
+                                {
+                                    case "percentage":
+                                        promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
+                                        break;
+                                    case "fixedamount":
+                                        promotion.Type = DataContact.ExternalApis.PromotionType.DiscountEquation.ToString();
+                                        break;
+                                    default:
+                                        promotion.Type = DataContact.ExternalApis.PromotionType.FreePlan.ToString();
+                                        break;
+                                }
+                                promotion.Value = (int)promoDiscount.PricingEquationID;
+                            }
                         }
-                        promotion.Value = equationId;
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        }
                     }
-                }
-                else
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-                }
+                    break;
             }
             return promotion;
         }

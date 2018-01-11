@@ -63,11 +63,11 @@ namespace LP.WSC.Micro.GetPlansV4
             }
         }
 
-        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes)
+        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes,bool includeVanityPlan)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "serviceTypes", serviceTypes } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "serviceTypes", serviceTypes } , { "includeVanityPlan" , includeVanityPlan } };
 
 
             AvailablePlansResponse returnParam = new AvailablePlansResponse();
@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.GetPlansV4
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlans(MSISDN,serviceTypes);
+                        returnParam = opration.GetAvailablePlans(MSISDN,serviceTypes, includeVanityPlan);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlans");
                         return returnParam;

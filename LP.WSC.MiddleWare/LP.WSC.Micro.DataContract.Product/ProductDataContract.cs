@@ -54,6 +54,11 @@ namespace LP.WSC.Micro.DataContract.Product
         public string CurrencyDesc { get; set; }
         [DataMember]
         public List<ProductPaymentMethod> ProductPaymentMethods { get; set; }
+
+        public Product() :base()
+            {
+            ProductPaymentMethods = new List<ProductPaymentMethod>();
+            }
     }
     [DataContract]
     [Serializable]
@@ -66,5 +71,7 @@ namespace LP.WSC.Micro.DataContract.Product
         [DataMember]
         public int Priority { get; set; }
     }
+
+
 
 }

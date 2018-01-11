@@ -111,6 +111,19 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string PromoCode { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        Booster = 3,
+        [EnumMember]
+        RefererCode = 4
+    }
 
     [Serializable]
     [DataContract]

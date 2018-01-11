@@ -175,4 +175,13 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SubmitPortInRequest" nillable="true" type="tns:SubmitPortInRequest" />
+  <xs:complexType name="NotifyIDUpdateDealerAction">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DealerCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts" minOccurs="0" name="IDUpdateDealerAction" type="q24:CASEnums.IDUpdateDealerAction" />
+      <xs:element minOccurs="0" name="RejectionReason" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NotifyIDUpdateDealerAction" nillable="true" type="tns:NotifyIDUpdateDealerAction" />
 </xs:schema>

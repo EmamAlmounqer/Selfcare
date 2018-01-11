@@ -353,6 +353,9 @@
     <None Include="Service References\CASService\LP.WSC.Core.CASService.CustomerInformationResponse1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.CustomerMSISDNResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\CASService\LP.WSC.Core.CASService.DealerActivationListResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -363,6 +366,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CASService\LP.WSC.Core.CASService.NumberChangeResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\CASService\LP.WSC.Core.CASService.SIMActivation.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\CASService\LP.WSC.Core.CASService.TerminateCASSubscriptionResponse.datasource">

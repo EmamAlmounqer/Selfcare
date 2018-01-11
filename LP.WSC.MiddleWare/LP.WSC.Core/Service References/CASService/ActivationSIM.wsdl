@@ -223,6 +223,36 @@
   <wsdl:message name="IActivationSIM_ResubmitPortINDocuments_OutputMessage">
     <wsdl:part name="parameters" element="tns:ResubmitPortINDocumentsResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationSIM_NotifyIDUpdateDealerAction_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyIDUpdateDealerAction" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_NotifyIDUpdateDealerAction_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyIDUpdateDealerActionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_FreezeCustomerForIDExpiry_InputMessage">
+    <wsdl:part name="parameters" element="tns:FreezeCustomerForIDExpiry" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_FreezeCustomerForIDExpiry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:FreezeCustomerForIDExpiryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_TerminateCustomerForIDExpiry_InputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateCustomerForIDExpiry" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_TerminateCustomerForIDExpiry_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateCustomerForIDExpiryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetActivationDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDetails" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetActivationDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDetailsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetCustomerNumberStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerNumberStatus" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetCustomerNumberStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerNumberStatusResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationSIM">
     <wsdl:operation name="ActivateSIM">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/ActivateSIM" message="tns:IActivationSIM_ActivateSIM_InputMessage" />
@@ -363,6 +393,26 @@
     <wsdl:operation name="ResubmitPortINDocuments">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/ResubmitPortINDocuments" message="tns:IActivationSIM_ResubmitPortINDocuments_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/ResubmitPortINDocumentsResponse" message="tns:IActivationSIM_ResubmitPortINDocuments_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyIDUpdateDealerAction">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/NotifyIDUpdateDealerAction" message="tns:IActivationSIM_NotifyIDUpdateDealerAction_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/NotifyIDUpdateDealerActionResponse" message="tns:IActivationSIM_NotifyIDUpdateDealerAction_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="FreezeCustomerForIDExpiry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/FreezeCustomerForIDExpiry" message="tns:IActivationSIM_FreezeCustomerForIDExpiry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/FreezeCustomerForIDExpiryResponse" message="tns:IActivationSIM_FreezeCustomerForIDExpiry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TerminateCustomerForIDExpiry">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/TerminateCustomerForIDExpiry" message="tns:IActivationSIM_TerminateCustomerForIDExpiry_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/TerminateCustomerForIDExpiryResponse" message="tns:IActivationSIM_TerminateCustomerForIDExpiry_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/GetActivationDetails" message="tns:IActivationSIM_GetActivationDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/GetActivationDetailsResponse" message="tns:IActivationSIM_GetActivationDetails_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerNumberStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/GetCustomerNumberStatus" message="tns:IActivationSIM_GetCustomerNumberStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/GetCustomerNumberStatusResponse" message="tns:IActivationSIM_GetCustomerNumberStatus_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IActivationSIM" type="tns:IActivationSIM">
@@ -675,6 +725,51 @@
     </wsdl:operation>
     <wsdl:operation name="ResubmitPortINDocuments">
       <soap:operation soapAction="http://tempuri.org/IActivationSIM/ResubmitPortINDocuments" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyIDUpdateDealerAction">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/NotifyIDUpdateDealerAction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="FreezeCustomerForIDExpiry">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/FreezeCustomerForIDExpiry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateCustomerForIDExpiry">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/TerminateCustomerForIDExpiry" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDetails">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/GetActivationDetails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerNumberStatus">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/GetCustomerNumberStatus" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
