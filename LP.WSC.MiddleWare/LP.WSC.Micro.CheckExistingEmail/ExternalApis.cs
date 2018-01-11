@@ -483,31 +483,11 @@ namespace LP.WSC.Micro.ExternalApis
                 Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
                 if (user != null)
                 {
-                    DataAccess.DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == user.ID);
-                    LostSIMsLogs lostsim = db.LostSIMsLogs.FirstOrDefault(x => x.Booked_Numbers.RegId == user.ID);
-                    LP.WSC.Core.DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new LP.WSC.Core.DeliveryCommunicator.TrackInformationResponse();
-                    using (LP.WSC.Core.DeliveryCommunicator.DeliveryCommunicatorClient Client = new LP.WSC.Core.DeliveryCommunicator.DeliveryCommunicatorClient())
+                    opreation = new CheckOperation();
+                    if (user.AccountStatus == (int)AccountStatus.ReActive)
                     {
-                        if (delivery != null && delivery.CareemBookingID != null)
-                            TrackInformationResponseobj = Client.GetTrackInformation(delivery.CareemBookingID, user.ID);
-                    }
-                    int Opreation = 5;
-                    if (delivery != null)
-                    {
-                        if (lostsim != null)
-                        {
-                            Opreation = DateTime.Compare(lostsim.CreationDate, delivery.RequestDateTime) == 1 ? (int)OperationType.LostSIM : delivery.OperationType ?? 5;
-                        }
-                        else
-                        {
-                            Opreation = delivery.OperationType ?? 5;
-                        }
-                    }
-                    if (TrackInformationResponseobj != null && TrackInformationResponseobj.status != null && (TrackInformationResponseobj.status.ToLower() != "trip_ended" || TrackInformationResponseobj.status.ToLower() != "canceled" || TrackInformationResponseobj.status.ToLower() != "rejected_due_to_capacity" || TrackInformationResponseobj.status.ToLower() != "rejected_due_to_black_out" || TrackInformationResponseobj.status.ToLower() != "rejected_due_to_no_drivers"))
-                    {
-                        opreation = new CheckOperation();
-                        opreation.Opreation = Opreation;
-                        opreation.OpreationDescription = Enum.GetName(typeof(OperationType), Opreation);
+                        opreation.Opreation = (int)OperationType.ReactivateSIM;
+                        opreation.OpreationDescription = OperationType.ReactivateSIM.ToString();
                         responseCode = 0;
                         return opreation;
                     }
@@ -518,14 +498,12 @@ namespace LP.WSC.Micro.ExternalApis
                         result = NobillCustomerDetails.GetSubscribtionData(item.BookedNumber, out subscribtionDetails);
                         if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked))
                         {
-                            opreation = new CheckOperation();
                             opreation.Opreation = (int)OperationType.LostSIM;
                             opreation.OpreationDescription = OperationType.LostSIM.ToString();
                             responseCode = 0;
                             return opreation;
                         }
                     }
-                    opreation = new CheckOperation();
                     opreation.Opreation = (int)OperationType.ActivationSIM;
                     opreation.OpreationDescription = OperationType.ActivationSIM.ToString();
                     responseCode = 0;
@@ -699,6 +677,11 @@ namespace LP.WSC.Micro.ExternalApis
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
+                    if (number.Registration.AccountStatus == (int)AccountStatus.ReActive)
+                    {
+                        number.Registration.AccountStatus = (int)AccountStatus.Active;
+                        number.Registration.IsActive = true;
+                    }
                     bool InitialToChangeNumber = number.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? true : false;
                     if (InitialToChangeNumber)
                     {
@@ -1466,6 +1449,7 @@ namespace LP.WSC.Micro.ExternalApis
                             UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive && x.PaymentType == 1);
                             registration.IsActive = false;
                             registration.TerminationDate = DateTime.Now;
+                            registration.AccountStatus = (int)AccountStatus.Terminated;
                             usercreditcard.IsActive = false;
                             CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
                             db.SaveChanges();

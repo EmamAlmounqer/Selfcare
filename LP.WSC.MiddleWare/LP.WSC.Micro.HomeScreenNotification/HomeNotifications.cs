@@ -59,12 +59,13 @@ namespace LP.WSC.Micro.HomeNotifications
                                         NotificationID = userNotification.ID,
                                         Text = NotificationText,
                                         Type = userNotification.HomeScreenNotification.Type,
+                                        Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID },
                                         Priority = userNotification.HomeScreenNotification.Priority ?? 1
                                     });
                                 }
                                 else
                                 {
-                                    HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, Text = userNotification.HomeScreenNotification.TextEn, Type = userNotification.HomeScreenNotification.Type, Priority = userNotification.HomeScreenNotification.Priority ?? 1 });
+                                    HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, Text = userNotification.HomeScreenNotification.TextEn, Type = userNotification.HomeScreenNotification.Type, Priority = userNotification.HomeScreenNotification.Priority ?? 1, Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID }, });
                                 }
                             }
                         }

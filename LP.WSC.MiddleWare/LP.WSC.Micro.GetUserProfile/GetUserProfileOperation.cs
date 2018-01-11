@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.GetUserProfile
                 string email = ClientContext.Instance["Email"].ToString();
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                    var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && (z.AccountStatus==(int)AccountStatus.Active || z.AccountStatus == (int)AccountStatus.ReActive)).FirstOrDefault();
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {

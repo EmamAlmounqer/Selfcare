@@ -636,7 +636,11 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     else
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-                    if (bookedNumber != null)
+                    if (bookedNumber == null)
+                    {
+                        return true;
+                    }
+                   else
                     {
                         using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
                         {

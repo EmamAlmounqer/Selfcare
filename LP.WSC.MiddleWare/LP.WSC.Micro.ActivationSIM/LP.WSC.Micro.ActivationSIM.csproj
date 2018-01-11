@@ -217,6 +217,10 @@
       <Project>{c7cd0973-d8c4-4bde-9710-0d2634f34870}</Project>
       <Name>LP.WSC.Micro.DataContract.ActivationSIM</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.NBO.ReserveNumbers-v2\LP.WSC.Micro.NBO.ReserveNumbers.csproj">
+      <Project>{A5F01782-CBB8-498D-A048-6312A2FA2C78}</Project>
+      <Name>LP.WSC.Micro.NBO.ReserveNumbers</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>

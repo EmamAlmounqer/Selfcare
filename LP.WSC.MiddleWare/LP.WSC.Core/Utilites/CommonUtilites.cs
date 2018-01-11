@@ -2422,6 +2422,8 @@ namespace LP.WSC.Core.Utilites
         LostSIM = 4,
         [EnumMember]
         ActivationSIM = 5,
+        [EnumMember]
+        ReactivateSIM = 6,
     }
 
     [Serializable]
@@ -2547,6 +2549,13 @@ namespace LP.WSC.Core.Utilites
         CreditTransfer,
         CreditCard,
         Balance
+    }
+
+    public enum AccountStatus
+    {
+        Active = 1,
+        Terminated = 2,
+        ReActive=3,
     }
 
     public static class SREPaymentActions

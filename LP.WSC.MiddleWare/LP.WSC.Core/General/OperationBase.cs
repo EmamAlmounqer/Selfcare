@@ -5,6 +5,8 @@ using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Net;
+using System.Runtime;
+using System.Runtime.Remoting.Messaging;
 using System.ServiceModel.Web;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -295,8 +297,14 @@ namespace LP.WSC.Core.General
             {
                 LP.WSC.Core.Logs.Logs.Error(ex, null);
             }
+            finally
+            {
+                GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+                GC.Collect();
+            }
             ClientContext.ClearSession(APISessionId);
-            GC.SuppressFinalize(this);
+            //CallContext.FreeNamedDataSlot(APISessionId);
+            // GC.SuppressFinalize(this);
         }
 
         private void SaveSessiontoDb(object obj)

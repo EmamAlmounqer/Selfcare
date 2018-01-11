@@ -13,15 +13,16 @@ using System.Configuration;
 using LP.WSC.Core.Integration;
 using LP.WSC.Core.CASService;
 using LP.WSC.Core.CRMIntegration;
+using LP.WSC.Micro.NBO.ReserveNumbers;
 
 namespace LP.WSC.Micro.ActivationSIM
 {
     public class Activation_SIM
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-        private string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
-        private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
-
+        private static string Response_Code = System.Configuration.ConfigurationManager.AppSettings["NOBILL_Response_Code"]??"ok";
+        private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
+        private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string CRMBlockedReason = System.Configuration.ConfigurationManager.AppSettings["CRMBlockedReason"];
 
         /// <summary>
@@ -115,22 +116,6 @@ namespace LP.WSC.Micro.ActivationSIM
                 booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                 if (booked_numbers != null)
                 {
-                    List<string> strList = WhiteListNumber.Split(',').ToList();
-                    if (strList != null)
-                    {
-                        string items = strList.Find(item => item == MSISDN);
-                        if (items == null)
-                        {
-                            if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
-                            {
-                                MSISDN = TestPhoneNumber;
-                            }
-                            else
-                            {
-                                MSISDN = booked_numbers.BookedNumber;
-                            }
-                        }
-                    }
                     int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
                     if (result == 0)
                     {
@@ -252,6 +237,132 @@ namespace LP.WSC.Micro.ActivationSIM
                 }
             }
             return status.ToString();
+        }
+
+        public ResponseCode ReactivateAccount(string email, string msisdn)
+        {
+            ResponseCode responseCode;
+            using (WSCEntities db = new WSCEntities())
+            {
+                var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+                if (user != null && user.AccountStatus == (int)AccountStatus.Terminated)
+                {
+                    #region **********************************************Reserve Number for Terminated Account*************************************************
+
+                    if (!string.IsNullOrEmpty(msisdn))
+                    {
+                        msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
+                        DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                        string bookingCode = BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+                        NobillCommunicator.NumberManagementCalls.NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
+                        Booked_Numbers userNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == msisdn && p.RegId == user.ID);
+                        CAS_ServicesIntegration.INNumberStatus numberStatus = CAS_ServicesIntegration.INNumberStatus.Terminated;
+                        if (userNumber != null && (numberStatus == CAS_ServicesIntegration.INNumberStatus.ActiveWitSameAccount || numberStatus == CAS_ServicesIntegration.INNumberStatus.FrozenWitSameAccount))
+                        {
+                            db.Booked_Numbers.Add(new Booked_Numbers()
+                            {
+                                RegId = user.ID,
+                                BookedNumber = msisdn,
+                                ReservationTime = DateTime.Now,
+                                ReservationStatus = (int)ReservationType.initial,
+                                BookingStatus = 0,
+                                NumberBookingCode = bookingCode,
+                                BookingExpiryDate = InitialexpiryDate,
+                                Email = email,
+                                UserIP = HttpContext.Current.Items["UserIP"].ToString(),
+                                VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
+                            });
+                        }
+                        else if (userNumber != null && numberStatus == CAS_ServicesIntegration.INNumberStatus.Terminated)
+                        {
+                            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                            {
+                                int reserveNumberResponseCode = NumberBookingAPIs.ReserveVanityNumber(msisdn, numberResponse.Number.Category);
+                                if (reserveNumberResponseCode != 0)
+                                {
+                                    responseCode = ResponseCode.PhoneNumberAlreadyReserved;
+                                    return responseCode;
+                                }
+                                db.Booked_Numbers.Add(new Booked_Numbers()
+                                {
+                                    RegId = user.ID,
+                                    BookedNumber = msisdn,
+                                    ReservationTime = DateTime.Now,
+                                    ReservationStatus = (int)ReservationType.initial,
+                                    BookingStatus = 0,
+                                    NumberBookingCode = bookingCode,
+                                    BookingExpiryDate = InitialexpiryDate,
+                                    Email = email,
+                                    UserIP = HttpContext.Current.Items["UserIP"].ToString(),
+                                    VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
+                                });
+
+                                db.SaveChanges();
+                            }
+                            else
+                            {
+                                responseCode = ResponseCode.NoAvailablePhoneNumbersFound;
+                                return responseCode;
+                            }
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.NoAvailablePhoneNumbersFound;
+                            return responseCode;
+                        }
+                    }
+
+                    #endregion **********************************************Reserve Number for Terminated Account*************************************************
+
+
+                    user.AccountStatus = (int)AccountStatus.ReActive;
+                    user.Password = null;
+                    user.IsEmailVerified = false;
+                    user.IsSubscribed = false;
+                    List<UserSelectedPlan> userSelectedPlans = db.UserSelectedPlan.Where(p => p.RegId == user.ID).ToList();
+                    foreach (UserSelectedPlan plan in userSelectedPlans)
+                    {
+                        db.UserSelectedPlan.Remove(plan);
+                    }
+                    db.SaveChanges();
+                    responseCode = ResponseCode.Success;
+                }
+                else if (user != null && user.AccountStatus != (int)AccountStatus.Active)
+                {
+                    responseCode = ResponseCode.ThisEmailAlreadyActivated;
+                }
+                else if (user != null && user.AccountStatus != (int)AccountStatus.ReActive)
+                {
+                    responseCode = ResponseCode.ThisEmailAlreadyInReactivateProcess;
+                }
+                else
+                {
+                    responseCode = ResponseCode.InvalidEmail;
+                }
+            }
+            return responseCode;
+        }
+
+        public DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
         }
 
     }

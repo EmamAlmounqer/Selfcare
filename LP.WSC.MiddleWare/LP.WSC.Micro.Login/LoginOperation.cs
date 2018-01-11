@@ -103,212 +103,275 @@ namespace LP.WSC.Micro.Login
             string NewSessionId = HttpContext.Current.Items["APISessionId"].ToString();
             using (WSCEntities db = new WSCEntities())
             {
-                var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                #region **********************************************Login using DeviceId*************************************************
 
-
-                if (user != null)
+                if (string.IsNullOrEmpty(Email))
                 {
-                    int blockDurationInMin = 0;
-                    if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.Login, out blockDurationInMin))
+                    ClientContext.APISessionId(NewSessionId);
+                    if (ClientContext.Instance == null)
+                        ClientContext.Instance = new APISession();
+                    string ChannelID = string.Empty;
+
+                    ChannelID = string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]) ? "Web" : System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"];
+                    string deviceId = string.Empty;
+                    if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
                     {
-                        if (ClientContext.Instance["ReleaseBlockedTime"] == null)
-                            ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
-                        Response.Email = null;
-                        Response.loginStatus = LoginStatus.NumberBlockedDueToFailureRetry;
-                        Response.Email = null;
+                        ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
+                        deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    }
+                    else
+                    {
+                        Response.SessionID = string.Empty;
+                        Response.loginStatus = LoginStatus.Faild;
                         return Response;
                     }
-                }
-
-                if (user != null)
-                {
-                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && string.IsNullOrWhiteSpace(user.Password))))
+                    var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                    if (user != null && !string.IsNullOrEmpty(user.Email))
                     {
-
-                        Core.CRMIntegration.ReadCustomerResponse CustomerData;
-                        var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
-                        bool isPasswordSet = true;
-
-                        if (string.IsNullOrEmpty(user.Password))
+                        Response.SessionID = string.Empty;
+                        Response.loginStatus = LoginStatus.WrongUserNameOrPassword;
+                        return Response;
+                    }
+                    if (user == null)
+                    {
+                        user = new Registration()
                         {
-                            Response.loginStatus = LoginStatus.yourPasswordIsNotSet;
-                            isPasswordSet = false;
-                        }
-
-                     
-                       
-                        UserProfileData = new UserProfileData()
-                        {
-
-                            EmailAddress = Email,
-                            isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
-                            isPasswordSet = isPasswordSet,
-                            UID = user.ID,
-                            #region UpdateProfile
-                            JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
-                            AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
-                            FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out CustomerData, true),
-                            force_3ds = Convert.ToBoolean(Force_3ds),
-                            
-                            #endregion UpdateProfile
+                            Email = Email,
+                            AcountStatus = (int)StatusCode.RegisteredInWSC,
+                            DateTime = DateTime.Now,
+                            IsActive = true,
+                            ChannelID = ChannelID,
+                            DeviceId = deviceId,
                         };
+                        db.Registration.Add(user);
+                        db.SaveChanges();
+                    }
 
-                        if (user.ScheduledActionDate != null)
+                    Response.SessionID = NewSessionId;
+                    ClientContext.Instance.Add("RegId", user.ID.ToString());
+                    ClientContext.Instance.Add("ChannelID", ChannelID);
+                    ClientContext.Instance.Add("IsConnected", "True");
+                    ClientContext.Instance.Add("DeviceID", deviceId);
+
+                    if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]))
+                    {
+                        ClientContext.Instance.Add("AppVersion", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]);
+                    }
+                }
+                #endregion **********************************************Login using DeviceId*************************************************
+                else
+                {
+                    var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) && (z.AccountStatus == (int)AccountStatus.Active || z.AccountStatus == (int)AccountStatus.ReActive)).FirstOrDefault();
+
+                    if (user != null)
+                    {
+                        int blockDurationInMin = 0;
+                        if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.Login, out blockDurationInMin))
                         {
-                            if (user.IsTerminationScheduled == true)
+                            if (ClientContext.Instance["ReleaseBlockedTime"] == null)
+                                ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
+                            Response.Email = null;
+                            Response.loginStatus = LoginStatus.NumberBlockedDueToFailureRetry;
+                            Response.Email = null;
+                            return Response;
+                        }
+                    }
+
+                    if (user != null)
+                    {
+                        SkipPassword = user.AccountStatus == (int)AccountStatus.ReActive ? true : false;
+                        if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && string.IsNullOrWhiteSpace(user.Password))))
+                        {
+
+                            Core.CRMIntegration.ReadCustomerResponse CustomerData;
+                            var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
+                            bool isPasswordSet = true;
+
+                            if (string.IsNullOrEmpty(user.Password) || SkipPassword)
                             {
-                                scheduledaction = (int)eScheduledAction.Termination;
-                                UserProfileData.ScheduledAction = scheduledaction;
-                                UserProfileData.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                                Response.loginStatus = LoginStatus.yourPasswordIsNotSet;
+                                isPasswordSet = false;
                             }
-                            else if (user.IsPlanPaused == true)
+
+                            if (user.AccountStatus == (int)AccountStatus.ReActive)
                             {
-                                string bookednumber = GetActivatedNumber(user.ID);
-                                if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber) == false)
+                                user.CustomerID = "CUAT - 00218082";
+                                //TODO : CRM ReadCustomer 
+                            }
+
+                            UserProfileData = new UserProfileData()
+                            {
+
+                                EmailAddress = Email,
+                                isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
+                                isPasswordSet = isPasswordSet,
+                                UID = user.ID,
+                                #region UpdateProfile
+                                JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
+                                AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
+                                FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out CustomerData, true),
+                                force_3ds = Convert.ToBoolean(Force_3ds),
+
+                                #endregion UpdateProfile
+                            };
+
+                            if (user.ScheduledActionDate != null)
+                            {
+                                if (user.IsTerminationScheduled == true && user.AccountStatus != (int)AccountStatus.Active)
                                 {
-                                    scheduledaction = (int)eScheduledAction.Hibernation;
+                                    scheduledaction = (int)eScheduledAction.Termination;
                                     UserProfileData.ScheduledAction = scheduledaction;
                                     UserProfileData.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
                                 }
-                            }
-                        }
-                        if (LoginProvider != null)
-                        {
-
-                            var LoginProviderDetails = LoginProvider.RegistrationLoginProviderDetails.LastOrDefault();
-                            if (LoginProviderDetails != null)
-                            {
-                                UserProfileData.FirstName = LoginProviderDetails.FirstName;
-                                UserProfileData.LastName = LoginProviderDetails.LastName;
-                                UserProfileData.PhotoURL = LoginProviderDetails.AvatarURL;
-                            }
-                        }
-
-                        if (!string.IsNullOrWhiteSpace(user.CustomerID))
-                        {
-                            if (CustomerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
-                            {
-                                
-                                UserProfileData.BirthDate = CustomerData.Data.birthdate;
-                                UserProfileData.SpokenLanguage = CustomerData.Data.languagepreference;
-                                UserProfileData.FirstName = CustomerData.Data.firstname;
-                                UserProfileData.LastName = CustomerData.Data.lastname;
-                                UserProfileData.gender = CustomerData.Data.gender;
-                                UserProfileData.IsUnderRecurringPaymentAge= !string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
-                                if (CustomerData.Data.nationality != null)
+                                else if (user.IsPlanPaused == true && user.AccountStatus == (int)AccountStatus.Active)
                                 {
-                                    UserProfileData.nationality = CustomerData.Data.nationality;
+                                    string bookednumber = GetActivatedNumber(user.ID);
+                                    if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber) == false)
+                                    {
+                                        scheduledaction = (int)eScheduledAction.Hibernation;
+                                        UserProfileData.ScheduledAction = scheduledaction;
+                                        UserProfileData.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                                    }
                                 }
-                                if (CustomerData?.Data?.VATDetails?.TRN != null)
+                            }
+                            if (LoginProvider != null)
+                            {
+
+                                var LoginProviderDetails = LoginProvider.RegistrationLoginProviderDetails.LastOrDefault();
+                                if (LoginProviderDetails != null)
                                 {
-                                    UserProfileData.VATDetails = new DataContact.Login.VATDetails { CompanyAddress = CustomerData?.Data?.VATDetails?.Address1, CompanyName = CustomerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = CustomerData?.Data?.VATDetails?.TRN };
+                                    UserProfileData.FirstName = LoginProviderDetails.FirstName;
+                                    UserProfileData.LastName = LoginProviderDetails.LastName;
+                                    UserProfileData.PhotoURL = LoginProviderDetails.AvatarURL;
                                 }
+                            }
+
+                            if (!string.IsNullOrWhiteSpace(user.CustomerID))
+                            {
+                                if (CustomerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                                {
+
+                                    UserProfileData.BirthDate = CustomerData.Data.birthdate;
+                                    UserProfileData.SpokenLanguage = CustomerData.Data.languagepreference;
+                                    UserProfileData.FirstName = CustomerData.Data.firstname;
+                                    UserProfileData.LastName = CustomerData.Data.lastname;
+                                    UserProfileData.gender = CustomerData.Data.gender;
+                                    UserProfileData.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
+                                    if (CustomerData.Data.nationality != null)
+                                    {
+                                        UserProfileData.nationality = CustomerData.Data.nationality;
+                                    }
+                                    if (CustomerData?.Data?.VATDetails?.TRN != null)
+                                    {
+                                        UserProfileData.VATDetails = new DataContact.Login.VATDetails { CompanyAddress = CustomerData?.Data?.VATDetails?.Address1, CompanyName = CustomerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = CustomerData?.Data?.VATDetails?.TRN };
+                                    }
+                                }
+                                else
+                                {
+                                    Response.SessionID = string.Empty;
+                                    Response.loginStatus = LoginStatus.Faild;
+                                }
+                            }
+                            if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
+                            {
+                                UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
                             }
                             else
                             {
-                                Response.SessionID = string.Empty;
-                                Response.loginStatus = LoginStatus.Faild;
+                                UserProfileData.RefererCode = user?.PromoCode?.Code;
                             }
-                        }
-                        if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
-                        {
-                            UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
+                            Response.SessionID = NewSessionId;
+                            ClientContext.APISessionId(NewSessionId);
+                            if (ClientContext.Instance == null)
+                                ClientContext.Instance = new APISession();
+                            ClientContext.Instance.Add("RegId", user.ID.ToString());
+
+                            if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]))
+                            {
+                                ClientContext.Instance.Add("ChannelID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]);
+                            }
+                            else
+                            {
+                                ClientContext.Instance.Add("ChannelID", "Web");
+                            }
+
+                            ClientContext.Instance.Add("Email", Email);
+                            ClientContext.Instance.Add("IsConnected", "True");
+                            if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]))
+                            {
+                                ClientContext.Instance.Add("AppVersion", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]);
+                            }
+                            string BookedNumber = string.Empty;
+                            Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.initial);
+                            if (number != null)
+                                BookedNumber = number.BookedNumber;
+
+                            HttpClientContext.Add("BookedNumber", BookedNumber);
+
+                            if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                            {
+                                ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
+
+                                string deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+
+                                new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
+                                new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login")).Start();
+                                try
+                                {
+                                    AssignInitialBookingToUserUsingDeviceId(user.ID, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
+                                }
+                                catch (Exception ex)
+                                {
+
+                                    db.CRM_LogTransaction.Add(new CRM_LogTransaction() { Request = ex.ToString() });
+                                    db.SaveChanges();
+                                }
+                            }
+                            return Response;
                         }
                         else
                         {
-                            UserProfileData.RefererCode = user?.PromoCode?.Code;
-                        }
-                        Response.SessionID = NewSessionId;
-                        ClientContext.APISessionId(NewSessionId);
-                        if (ClientContext.Instance == null)
-                            ClientContext.Instance = new APISession();
-                        ClientContext.Instance.Add("RegId", user.ID.ToString());
-
-                        if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]))
-                        {
-                            ClientContext.Instance.Add("ChannelID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]);
-                        }
-                        else
-                        {
-                            ClientContext.Instance.Add("ChannelID", "Web");
-                        }
-
-                        ClientContext.Instance.Add("Email", Email);
-                        ClientContext.Instance.Add("IsConnected", "True");
-                        if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]))
-                        {
-                            ClientContext.Instance.Add("AppVersion", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]);
-                        }
-                        string BookedNumber = string.Empty;
-                        Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.initial);
-                        if (number != null)
-                            BookedNumber = number.BookedNumber;
-
-                        HttpClientContext.Add("BookedNumber", BookedNumber);
-
-                        if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                        {
-                            ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
-
-                            string deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-
-                            new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
-                            new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login")).Start();
-                            try
-                            {
-                                AssignInitialBookingToUserUsingDeviceId(user.ID, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
-                            }
-                            catch(Exception ex){
-
-                                db.CRM_LogTransaction.Add(new CRM_LogTransaction() { Request = ex.ToString() });
-                                db.SaveChanges();
-                            }
-                        }
-                        return Response;
-                    }
-                    else
-                    {
-                        Response.Email = null;
-                        Response.loginStatus = LoginStatus.WrongUserNameOrPassword;
-                        return Response;
-                    }
-                }
-                else
-                {
-                    if (string.IsNullOrWhiteSpace(Password))
-                    {
-
-                        using (ServRegister.SCRegisterClient Client = new ServRegister.SCRegisterClient())
-                        {
-                            string ChannelID = "Android";
-                            if (HttpContext.Current != null && HttpContext.Current.Items != null &&
-                                HttpContext.Current.Items["ChannelID"] != null)
-                            {
-                                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
-                            }
-                            string DeviceID=string.Empty;
-                            if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                            {
-                                DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                            }
-                            ServRegister.booleanResult regresult = Client.Register(Email, null, Lang, ChannelID, DeviceID, isSocial);
-                            Response.loginStatus = LoginStatus.NewlyRegistered;
-                            if (regresult.Response.IsSuccess)
-                            {
-                                HttpClientContext.Add("ResponseCode", "9");
-                                UserProfileData userdata = null;
-                                return CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
-                            }
+                            Response.Email = null;
+                            Response.loginStatus = LoginStatus.WrongUserNameOrPassword;
+                            return Response;
                         }
                     }
                     else
                     {
-                        Response.Email = null;
-                        Response.loginStatus = LoginStatus.WrongUserNameOrPassword;
-                        return Response;
+                        if (string.IsNullOrWhiteSpace(Password))
+                        {
+
+                            using (ServRegister.SCRegisterClient Client = new ServRegister.SCRegisterClient())
+                            {
+                                string ChannelID = "Android";
+                                if (HttpContext.Current != null && HttpContext.Current.Items != null &&
+                                    HttpContext.Current.Items["ChannelID"] != null)
+                                {
+                                    ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
+                                }
+                                string DeviceID = string.Empty;
+                                if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                                {
+                                    DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                                }
+                                ServRegister.booleanResult regresult = Client.Register(Email, null, Lang, ChannelID, DeviceID, isSocial);
+                                Response.loginStatus = LoginStatus.NewlyRegistered;
+                                if (regresult.Response.IsSuccess)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "9");
+                                    UserProfileData userdata = null;
+                                    return CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
+                                }
+                            }
+                        }
+                        else
+                        {
+                            Response.Email = null;
+                            Response.loginStatus = LoginStatus.WrongUserNameOrPassword;
+                            return Response;
+                        }
                     }
                 }
-
             }
             Response.Email = null;
             return Response;
@@ -910,7 +973,7 @@ namespace LP.WSC.Micro.Login
         {
             using(WSCEntities db =new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && (x.AccountStatus==(int)AccountStatus.Active || x.AccountStatus == (int)AccountStatus.ReActive));
                 if(userreg != null)
                 {
                     return userreg.ID;
