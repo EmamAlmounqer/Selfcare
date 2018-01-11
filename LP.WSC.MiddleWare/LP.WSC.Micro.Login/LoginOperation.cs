@@ -103,64 +103,64 @@ namespace LP.WSC.Micro.Login
             string NewSessionId = HttpContext.Current.Items["APISessionId"].ToString();
             using (WSCEntities db = new WSCEntities())
             {
-                #region **********************************************Login using DeviceId*************************************************
+                //#region **********************************************Login using DeviceId*************************************************
 
-                if (string.IsNullOrEmpty(Email))
-                {
-                    ClientContext.APISessionId(NewSessionId);
-                    if (ClientContext.Instance == null)
-                        ClientContext.Instance = new APISession();
-                    string ChannelID = string.Empty;
+                //if (string.IsNullOrEmpty(Email))
+                //{
+                //    ClientContext.APISessionId(NewSessionId);
+                //    if (ClientContext.Instance == null)
+                //        ClientContext.Instance = new APISession();
+                //    string ChannelID = string.Empty;
 
-                    ChannelID = string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]) ? "Web" : System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"];
-                    string deviceId = string.Empty;
-                    if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                    {
-                        ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
-                        deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                    }
-                    else
-                    {
-                        Response.SessionID = string.Empty;
-                        Response.loginStatus = LoginStatus.Faild;
-                        return Response;
-                    }
-                    var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
-                    if (user != null && !string.IsNullOrEmpty(user.Email))
-                    {
-                        Response.SessionID = string.Empty;
-                        Response.loginStatus = LoginStatus.WrongUserNameOrPassword;
-                        return Response;
-                    }
-                    if (user == null)
-                    {
-                        user = new Registration()
-                        {
-                            Email = Email,
-                            AcountStatus = (int)StatusCode.RegisteredInWSC,
-                            DateTime = DateTime.Now,
-                            IsActive = true,
-                            ChannelID = ChannelID,
-                            DeviceId = deviceId,
-                        };
-                        db.Registration.Add(user);
-                        db.SaveChanges();
-                    }
+                //    ChannelID = string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]) ? "Web" : System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"];
+                //    string deviceId = string.Empty;
+                //    if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                //    {
+                //        ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
+                //        deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                //    }
+                //    else
+                //    {
+                //        Response.SessionID = string.Empty;
+                //        Response.loginStatus = LoginStatus.Faild;
+                //        return Response;
+                //    }
+                //    var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                //    if (user != null && !string.IsNullOrEmpty(user.Email))
+                //    {
+                //        Response.SessionID = string.Empty;
+                //        Response.loginStatus = LoginStatus.WrongUserNameOrPassword;
+                //        return Response;
+                //    }
+                //    if (user == null)
+                //    {
+                //        user = new Registration()
+                //        {
+                //            Email = Email,
+                //            AcountStatus = (int)StatusCode.RegisteredInWSC,
+                //            DateTime = DateTime.Now,
+                //            IsActive = true,
+                //            ChannelID = ChannelID,
+                //            DeviceId = deviceId,
+                //        };
+                //        db.Registration.Add(user);
+                //        db.SaveChanges();
+                //    }
 
-                    Response.SessionID = NewSessionId;
-                    ClientContext.Instance.Add("RegId", user.ID.ToString());
-                    ClientContext.Instance.Add("ChannelID", ChannelID);
-                    ClientContext.Instance.Add("IsConnected", "True");
-                    ClientContext.Instance.Add("DeviceID", deviceId);
+                //    Response.SessionID = NewSessionId;
+                //    ClientContext.Instance.Add("RegId", user.ID.ToString());
+                //    ClientContext.Instance.Add("ChannelID", ChannelID);
+                //    ClientContext.Instance.Add("IsConnected", "True");
+                //    ClientContext.Instance.Add("DeviceID", deviceId);
 
-                    if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]))
-                    {
-                        ClientContext.Instance.Add("AppVersion", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]);
-                    }
-                }
-                #endregion **********************************************Login using DeviceId*************************************************
-                else
-                {
+                //    if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]))
+                //    {
+                //        ClientContext.Instance.Add("AppVersion", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]);
+                //    }
+                //}
+                //#endregion **********************************************Login using DeviceId*************************************************
+                //else
+                //{
                     var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) && (z.AccountStatus == (int)AccountStatus.Active || z.AccountStatus == (int)AccountStatus.ReActive)).FirstOrDefault();
 
                     if (user != null)
@@ -192,13 +192,6 @@ namespace LP.WSC.Micro.Login
                                 Response.loginStatus = LoginStatus.yourPasswordIsNotSet;
                                 isPasswordSet = false;
                             }
-
-                            if (user.AccountStatus == (int)AccountStatus.ReActive)
-                            {
-                                user.CustomerID = "CUAT - 00218082";
-                                //TODO : CRM ReadCustomer 
-                            }
-
                             UserProfileData = new UserProfileData()
                             {
 
@@ -371,7 +364,7 @@ namespace LP.WSC.Micro.Login
                             return Response;
                         }
                     }
-                }
+               // }
             }
             Response.Email = null;
             return Response;
