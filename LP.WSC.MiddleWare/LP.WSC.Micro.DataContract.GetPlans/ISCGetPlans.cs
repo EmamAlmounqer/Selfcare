@@ -147,7 +147,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [OperationContract]
         CurrentPlansResponse GetCurrentPlans(string MSISDN);
         [OperationContract]
-        AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
+        AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool IncludeVanityPlan);
         [OperationContract]
         PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs);
         [OperationContract]
@@ -171,8 +171,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [OperationContract()]
         [WebInvoke(Method = "GET",
          ResponseFormat = WebMessageFormat.Json,
-        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetAvailablePlans?MSISDN={MSISDN}&serviceTypes={serviceTypes}")]
-        AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetAvailablePlans?MSISDN={MSISDN}&serviceTypes={serviceTypes}&IncludeVanityPlan={IncludeVanityPlan}")]
+        AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool IncludeVanityPlan);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",

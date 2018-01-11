@@ -60,10 +60,18 @@ namespace LP.WSC.Micro.GetUserProfile
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
-                            FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
+                           // FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
 
                         };
-
+                        foreach (var item in flowStatusFlags)
+                        {
+                            if (item.ID < userdata.FlowStatus)
+                                userdata.FlowStatusFlages.Add(item.FlagsName, true);
+                            else if (item.ID == userdata.FlowStatus)
+                                userdata.FlowStatusFlages.Add(item.FlagsName, true);
+                            else
+                                userdata.FlowStatusFlages.Add(item.FlagsName, false);
+                        }
                         if (LoginProvider != null)
                         {
 

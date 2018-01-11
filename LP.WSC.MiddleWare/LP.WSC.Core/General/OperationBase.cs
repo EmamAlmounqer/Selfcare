@@ -297,14 +297,13 @@ namespace LP.WSC.Core.General
             {
                 LP.WSC.Core.Logs.Logs.Error(ex, null);
             }
-            finally
-            {
-                GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
-                GC.Collect();
-            }
+            //finally
+            //{
+            //    GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+            //    GC.Collect();
+            //}
             ClientContext.ClearSession(APISessionId);
-            //CallContext.FreeNamedDataSlot(APISessionId);
-            // GC.SuppressFinalize(this);
+            GC.SuppressFinalize(this);
         }
 
         private void SaveSessiontoDb(object obj)

@@ -44,13 +44,13 @@ public partial class PromoCode
 
 
 
-    public virtual PromoDiscount PromoDiscount { get; set; }
-
     public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
 
     public virtual ICollection<PromotionHistory> PromotionHistory { get; set; }
 
     public virtual ICollection<Registration> Registration { get; set; }
+
+    public virtual PromoDiscount PromoDiscount { get; set; }
 
 }
 

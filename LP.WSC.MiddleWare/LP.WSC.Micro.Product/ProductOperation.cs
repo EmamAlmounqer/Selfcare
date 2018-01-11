@@ -15,105 +15,33 @@ namespace LP.WSC.Micro.Product
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
         public GetProductResponse GetProduct(int ProductId)
         {
+            Product Product = new Product();
             return new GetProductResponse
             {
-                Product = new DataContract.Product.Product
-                {
-                    CurrencyDesc = "AED",
-                    CustomerProfile = "Profile1",
-                    EndDateTime = string.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddYears(1).ToString()),
-                    Name = "Product B",
-                    ProductCode = 1,
-                    ProductId = 2,
-                    StartDateTime = string.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.ToString()),
-                    StatusDesc = "Active",
-                    StatusId = 2,
-                    VanityLevel = "1",
-                    WithdrawalDateTime = string.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddYears(1).ToString()),
-                    ProductPaymentMethods = new List<ProductPaymentMethod>
-                    {
-                        new ProductPaymentMethod {
-                            Id=3,
-                            Name="Card",
-                            Priority=1
-                        },
-                        new ProductPaymentMethod {
-                            Id=2,
-                            Name="Balance",
-                            Priority=2
-                        },
-                    }
-                },
-                Response = (new ValidationMsg())[ResponseCode.Success].Result
-
+                Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                Product = Product.GetProduct(ProductId)
             };
 
         }
         public GetProductListResponse GetProductList()
         {
+            Product Product = new Product();
             return new GetProductListResponse
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result,
-                ListProduct = new List<DataContract.Product.Product>
-                {
-                    new DataContract.Product.Product
-                    {
-                        CurrencyDesc = "AED",
-                        CustomerProfile = "Profile1",
-                        EndDateTime = DateTime.Now.AddYears(1).ToString(),
-                        Name = "Product B",
-                        ProductCode = 1,
-                        ProductId = 2,
-                        StartDateTime = string.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.ToString()),
-                        StatusDesc = "Active",
-                        StatusId = 2,
-                        VanityLevel = "1",
-                        WithdrawalDateTime = DateTime.Now.AddYears(1).ToString(),
-                        ProductPaymentMethods = new List<ProductPaymentMethod>
-                    {
-                        new ProductPaymentMethod {
-                            Id=3,
-                            Name="Card",
-                            Priority=1
-                        },
-                        new ProductPaymentMethod {
-                            Id=2,
-                            Name="Balance",
-                            Priority=2
-                        },
-                    }
-                    },
-
-                    new DataContract.Product.Product
-                    {
-                        CurrencyDesc = "AED",
-                        CustomerProfile = "Profile2",
-                        EndDateTime = string.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddYears(1).ToString()),
-                        Name = "Product C",
-                        ProductCode = 2,
-                        ProductId = 3,
-                        StartDateTime = string.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.ToString()),
-                        StatusDesc = "Active",
-                        StatusId = 2,
-                        VanityLevel = "1",
-                        WithdrawalDateTime = string.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddYears(1).ToString()),
-                        ProductPaymentMethods = new List<ProductPaymentMethod>
-                    {
-                        new ProductPaymentMethod {
-                            Id=3,
-                            Name="Card",
-                            Priority=1
-                        },
-                        new ProductPaymentMethod {
-                            Id=2,
-                            Name="Balance",
-                            Priority=2
-                        },
-                    }
-                    }
-                }
+                ListProduct = Product.GetProductList()
             };
         }
 
-    }
+
+        public GetProductListResponse SelectProduct(string customerDetails)
+        {
+            Product Product = new Product();
+            return new GetProductListResponse
+            {
+                Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                ListProduct = Product.SelectProduct(customerDetails)
+            };
+        }
+     }
 }

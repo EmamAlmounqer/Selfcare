@@ -250,8 +250,6 @@ public partial class WSCEntities : DbContext
 
     public DbSet<PromoCode> PromoCode { get; set; }
 
-    public DbSet<PromoDiscount> PromoDiscount { get; set; }
-
     public DbSet<PromoDiscountType> PromoDiscountType { get; set; }
 
     public DbSet<PromoStatus> PromoStatus { get; set; }
@@ -275,8 +273,6 @@ public partial class WSCEntities : DbContext
     public DbSet<ChangeNumberLog> ChangeNumberLog { get; set; }
 
     public DbSet<PlanTransactionHistory> PlanTransactionHistory { get; set; }
-
-    public DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
 
     public DbSet<Preference> Preference { get; set; }
 
@@ -303,6 +299,12 @@ public partial class WSCEntities : DbContext
     public DbSet<CustomerVATDetails> CustomerVATDetails { get; set; }
 
     public DbSet<FlowStatusFlags> FlowStatusFlags { get; set; }
+
+    public DbSet<PromoDiscount> PromoDiscount { get; set; }
+
+    public DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
+
+    public DbSet<UserSelectedProduct> UserSelectedProduct { get; set; }
 
 }
 

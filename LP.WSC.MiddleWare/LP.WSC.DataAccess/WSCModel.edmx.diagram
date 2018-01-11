@@ -157,11 +157,8 @@
         <EntityTypeShape EntityType="VMWSCModel.DeepLinkingParams" Width="1.5" PointX="20.75" PointY="25.375" />
         <EntityTypeShape EntityType="VMWSCModel.SevereErrorNotification" Width="1.5" PointX="22.75" PointY="25.375" />
         <EntityTypeShape EntityType="VMWSCModel.PromoCode" Width="1.5" PointX="5.75" PointY="80.625" />
-        <EntityTypeShape EntityType="VMWSCModel.PromoDiscount" Width="1.5" PointX="3.5" PointY="80.75" />
         <EntityTypeShape EntityType="VMWSCModel.PromoDiscountType" Width="1.5" PointX="1.25" PointY="81.125" />
         <EntityTypeShape EntityType="VMWSCModel.PromoStatus" Width="1.5" PointX="24.75" PointY="25.375" />
-        <AssociationConnector Association="VMWSCModel.FK_PromoCodes_PromoDiscount" />
-        <AssociationConnector Association="VMWSCModel.FK_PromoDiscount_PromoDiscount" />
         <EntityTypeShape EntityType="VMWSCModel.DeliveryCancellationReason" Width="1.5" PointX="25.75" PointY="1.375" />
         <EntityTypeShape EntityType="VMWSCModel.Booked_Numbers" Width="1.5" PointX="8" PointY="39.5" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_BookingStatus" />
@@ -211,7 +208,6 @@
         <AssociationConnector Association="VMWSCModel.FK_ChangeNumberLog_Registration" />
         <EntityTypeShape EntityType="VMWSCModel.PlanTransactionHistory" Width="1.5" PointX="3" PointY="89" />
         <AssociationConnector Association="VMWSCModel.FK_PlanTransactionHistory_Registration" />
-        <EntityTypeShape EntityType="VMWSCModel.UserSelectedPlan" Width="1.5" PointX="28.625" PointY="11.875" />
         <EntityTypeShape EntityType="VMWSCModel.Preference" Width="1.5" PointX="25.375" PointY="21.75" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerIdUpdate" Width="1.5" PointX="3" PointY="93" />
         <AssociationConnector Association="VMWSCModel.FK_CustomerIdUpdate_Registration" />
@@ -228,10 +224,8 @@
         <AssociationConnector Association="VMWSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" />
         <AssociationConnector Association="VMWSCModel.FK_ServicePayment_PaymentStatus" />
         <AssociationConnector Association="VMWSCModel.FK_ServicePayment_Services" />
-        <AssociationConnector Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment" />
         <EntityTypeShape EntityType="VMWSCModel.PromotionHistory" Width="1.5" PointX="8" PointY="80.875" />
         <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoCode" />
-        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoDiscount" />
         <EntityTypeShape EntityType="VMWSCModel.AccountStatementHistory" Width="1.5" PointX="3" PointY="97.625" />
         <AssociationConnector Association="VMWSCModel.FK_AccountStatementHistory_Registration" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="26.375" PointY="15.75" />
@@ -240,6 +234,13 @@
         <AssociationConnector Association="VMWSCModel.FK_NPSLogs_SCChannels" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerVATDetails" Width="1.5" PointX="15.375" PointY="26.75" />
         <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="7.375" PointY="26.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PromoDiscount" Width="1.5" PointX="3.5" PointY="80.5" />
+        <AssociationConnector Association="VMWSCModel.FK_PromoCodes_PromoDiscount" />
+        <AssociationConnector Association="VMWSCModel.FK_PromoDiscount_PromoDiscount" />
+        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoDiscount" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSelectedPlan" Width="1.5" PointX="15.25" PointY="31.5" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSelectedProduct" Width="1.5" PointX="26.375" PointY="10.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

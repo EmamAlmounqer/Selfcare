@@ -252,11 +252,15 @@
   </xs:complexType>
   <xs:element name="ArrayOfSIMActivation" nillable="true" type="tns:ArrayOfSIMActivation" />
   <xs:complexType name="SIMActivation">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
-    </xs:sequence>
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
   </xs:complexType>
   <xs:element name="SIMActivation" nillable="true" type="tns:SIMActivation" />
   <xs:complexType name="IDNumberActivatedSIMsResponse">
@@ -294,4 +298,26 @@
     </xs:complexContent>
   </xs:complexType>
   <xs:element name="ActivateTestResponse" nillable="true" type="tns:ActivateTestResponse" />
+  <xs:complexType name="CustomerMSISDNResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:BusinessBaseResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="INNumberStatus" type="tns:INNumberStatus" />
+          <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="CustomerMSISDNResponse" nillable="true" type="tns:CustomerMSISDNResponse" />
+  <xs:simpleType name="INNumberStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="ActiveWitSameAccount" />
+      <xs:enumeration value="FrozenWitSameAccount" />
+      <xs:enumeration value="Terminated" />
+      <xs:enumeration value="ActivatedWithDifferentAccount" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="INNumberStatus" nillable="true" type="tns:INNumberStatus" />
 </xs:schema>

@@ -920,8 +920,10 @@ namespace LP.WSC.Core.CASService {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.TerminateSubscriptionResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.NumberChangeResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.ActivateIMSIRangeForDummyIDResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.SIMActivation))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.ActivateTestResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.CustomerMSISDNResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.CASService.ActivationSIMResponse))]
     public partial class BusinessBaseResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1324,6 +1326,61 @@ namespace LP.WSC.Core.CASService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SIMActivation", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response")]
+    [System.SerializableAttribute()]
+    public partial class SIMActivation : LP.WSC.Core.CASService.BusinessBaseResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IMSIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string Message1Field;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IMSI {
+            get {
+                return this.IMSIField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IMSIField, value) != true)) {
+                    this.IMSIField = value;
+                    this.RaisePropertyChanged("IMSI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(Name="Message")]
+        public string Message1 {
+            get {
+                return this.Message1Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.Message1Field, value) != true)) {
+                    this.Message1Field = value;
+                    this.RaisePropertyChanged("Message1");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="IDNumberActivatedSIMsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response")]
     [System.SerializableAttribute()]
     public partial class IDNumberActivatedSIMsResponse : LP.WSC.Core.CASService.BusinessBaseResponse {
@@ -1363,6 +1420,77 @@ namespace LP.WSC.Core.CASService {
                 if ((object.ReferenceEquals(this.SIMActivationField, value) != true)) {
                     this.SIMActivationField = value;
                     this.RaisePropertyChanged("SIMActivation");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerMSISDNResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response")]
+    [System.SerializableAttribute()]
+    public partial class CustomerMSISDNResponse : LP.WSC.Core.CASService.BusinessBaseResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IMSIField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.CASService.INNumberStatus INNumberStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountNo {
+            get {
+                return this.AccountNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountNoField, value) != true)) {
+                    this.AccountNoField = value;
+                    this.RaisePropertyChanged("AccountNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IMSI {
+            get {
+                return this.IMSIField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IMSIField, value) != true)) {
+                    this.IMSIField = value;
+                    this.RaisePropertyChanged("IMSI");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.CASService.INNumberStatus INNumberStatus {
+            get {
+                return this.INNumberStatusField;
+            }
+            set {
+                if ((this.INNumberStatusField.Equals(value) != true)) {
+                    this.INNumberStatusField = value;
+                    this.RaisePropertyChanged("INNumberStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
                 }
             }
         }
@@ -2137,83 +2265,6 @@ namespace LP.WSC.Core.CASService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="SIMActivation", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response")]
-    [System.SerializableAttribute()]
-    public partial class SIMActivation : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string IMSIField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MSISDNField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string MessageField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string IMSI {
-            get {
-                return this.IMSIField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.IMSIField, value) != true)) {
-                    this.IMSIField = value;
-                    this.RaisePropertyChanged("IMSI");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string MSISDN {
-            get {
-                return this.MSISDNField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
-                    this.MSISDNField = value;
-                    this.RaisePropertyChanged("MSISDN");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Message {
-            get {
-                return this.MessageField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
-                    this.MessageField = value;
-                    this.RaisePropertyChanged("Message");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActivatedSIM", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response")]
     [System.SerializableAttribute()]
     public partial class ActivatedSIM : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -2303,6 +2354,23 @@ namespace LP.WSC.Core.CASService {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="INNumberStatus", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response")]
+    public enum INNumberStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActiveWitSameAccount = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FrozenWitSameAccount = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Terminated = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ActivatedWithDifferentAccount = 3,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4202,6 +4270,110 @@ namespace LP.WSC.Core.CASService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NotifyIDUpdateDealerAction", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Request")]
+    [System.SerializableAttribute()]
+    public partial class NotifyIDUpdateDealerAction : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DealerCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.CASService.CASEnumsIDUpdateDealerAction IDUpdateDealerActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RejectionReasonField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DealerCode {
+            get {
+                return this.DealerCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DealerCodeField, value) != true)) {
+                    this.DealerCodeField = value;
+                    this.RaisePropertyChanged("DealerCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.CASService.CASEnumsIDUpdateDealerAction IDUpdateDealerAction {
+            get {
+                return this.IDUpdateDealerActionField;
+            }
+            set {
+                if ((this.IDUpdateDealerActionField.Equals(value) != true)) {
+                    this.IDUpdateDealerActionField = value;
+                    this.RaisePropertyChanged("IDUpdateDealerAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RejectionReason {
+            get {
+                return this.RejectionReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RejectionReasonField, value) != true)) {
+                    this.RejectionReasonField = value;
+                    this.RaisePropertyChanged("RejectionReason");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CASEnums.IDUpdateDealerAction", Namespace="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts")]
+    public enum CASEnumsIDUpdateDealerAction : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Approved = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Rejected = 1,
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="CASService.IActivationSIM")]
     public interface IActivationSIM {
@@ -4418,6 +4590,36 @@ namespace LP.WSC.Core.CASService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/ResubmitPortINDocuments", ReplyAction="http://tempuri.org/IActivationSIM/ResubmitPortINDocumentsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> ResubmitPortINDocumentsAsync(LP.WSC.Core.CASService.SubmitPortInRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/NotifyIDUpdateDealerAction", ReplyAction="http://tempuri.org/IActivationSIM/NotifyIDUpdateDealerActionResponse")]
+        LP.WSC.Core.CASService.BusinessBaseResponse NotifyIDUpdateDealerAction([System.ServiceModel.MessageParameterAttribute(Name="notifyIDUpdateDealerAction")] LP.WSC.Core.CASService.NotifyIDUpdateDealerAction notifyIDUpdateDealerAction1);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/NotifyIDUpdateDealerAction", ReplyAction="http://tempuri.org/IActivationSIM/NotifyIDUpdateDealerActionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> NotifyIDUpdateDealerActionAsync(LP.WSC.Core.CASService.NotifyIDUpdateDealerAction notifyIDUpdateDealerAction);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/FreezeCustomerForIDExpiry", ReplyAction="http://tempuri.org/IActivationSIM/FreezeCustomerForIDExpiryResponse")]
+        LP.WSC.Core.CASService.BusinessBaseResponse FreezeCustomerForIDExpiry(string IDType, string IDNumber, bool doFreeze);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/FreezeCustomerForIDExpiry", ReplyAction="http://tempuri.org/IActivationSIM/FreezeCustomerForIDExpiryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> FreezeCustomerForIDExpiryAsync(string IDType, string IDNumber, bool doFreeze);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/TerminateCustomerForIDExpiry", ReplyAction="http://tempuri.org/IActivationSIM/TerminateCustomerForIDExpiryResponse")]
+        LP.WSC.Core.CASService.BusinessBaseResponse TerminateCustomerForIDExpiry(string IDType, string IDNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/TerminateCustomerForIDExpiry", ReplyAction="http://tempuri.org/IActivationSIM/TerminateCustomerForIDExpiryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> TerminateCustomerForIDExpiryAsync(string IDType, string IDNumber);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationSIM/GetActivationDetailsResponse")]
+        LP.WSC.Core.CASService.SIMActivation GetActivationDetails(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationSIM/GetActivationDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.SIMActivation> GetActivationDetailsAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetCustomerNumberStatus", ReplyAction="http://tempuri.org/IActivationSIM/GetCustomerNumberStatusResponse")]
+        LP.WSC.Core.CASService.CustomerMSISDNResponse GetCustomerNumberStatus(string msisdn, string crmCustomerID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetCustomerNumberStatus", ReplyAction="http://tempuri.org/IActivationSIM/GetCustomerNumberStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.CustomerMSISDNResponse> GetCustomerNumberStatusAsync(string msisdn, string crmCustomerID);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4770,6 +4972,46 @@ namespace LP.WSC.Core.CASService {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> ResubmitPortINDocumentsAsync(LP.WSC.Core.CASService.SubmitPortInRequest request) {
             return base.Channel.ResubmitPortINDocumentsAsync(request);
+        }
+        
+        public LP.WSC.Core.CASService.BusinessBaseResponse NotifyIDUpdateDealerAction(LP.WSC.Core.CASService.NotifyIDUpdateDealerAction notifyIDUpdateDealerAction1) {
+            return base.Channel.NotifyIDUpdateDealerAction(notifyIDUpdateDealerAction1);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> NotifyIDUpdateDealerActionAsync(LP.WSC.Core.CASService.NotifyIDUpdateDealerAction notifyIDUpdateDealerAction) {
+            return base.Channel.NotifyIDUpdateDealerActionAsync(notifyIDUpdateDealerAction);
+        }
+        
+        public LP.WSC.Core.CASService.BusinessBaseResponse FreezeCustomerForIDExpiry(string IDType, string IDNumber, bool doFreeze) {
+            return base.Channel.FreezeCustomerForIDExpiry(IDType, IDNumber, doFreeze);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> FreezeCustomerForIDExpiryAsync(string IDType, string IDNumber, bool doFreeze) {
+            return base.Channel.FreezeCustomerForIDExpiryAsync(IDType, IDNumber, doFreeze);
+        }
+        
+        public LP.WSC.Core.CASService.BusinessBaseResponse TerminateCustomerForIDExpiry(string IDType, string IDNumber) {
+            return base.Channel.TerminateCustomerForIDExpiry(IDType, IDNumber);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.BusinessBaseResponse> TerminateCustomerForIDExpiryAsync(string IDType, string IDNumber) {
+            return base.Channel.TerminateCustomerForIDExpiryAsync(IDType, IDNumber);
+        }
+        
+        public LP.WSC.Core.CASService.SIMActivation GetActivationDetails(string msisdn) {
+            return base.Channel.GetActivationDetails(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.SIMActivation> GetActivationDetailsAsync(string msisdn) {
+            return base.Channel.GetActivationDetailsAsync(msisdn);
+        }
+        
+        public LP.WSC.Core.CASService.CustomerMSISDNResponse GetCustomerNumberStatus(string msisdn, string crmCustomerID) {
+            return base.Channel.GetCustomerNumberStatus(msisdn, crmCustomerID);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.CustomerMSISDNResponse> GetCustomerNumberStatusAsync(string msisdn, string crmCustomerID) {
+            return base.Channel.GetCustomerNumberStatusAsync(msisdn, crmCustomerID);
         }
     }
 }

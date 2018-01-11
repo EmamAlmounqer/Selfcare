@@ -54,7 +54,7 @@ namespace LP.WSC.Micro.GetPlansV4
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes)
+        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes,bool includeVanityPlan)
         {
             AvailablePlansResponse Response = new AvailablePlansResponse();
             string Email = string.Empty;
@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.GetPlansV4
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes,regId, out responseCode);
+            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes,regId, includeVanityPlan, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

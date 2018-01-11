@@ -35,7 +35,8 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [DataMember]
         public int Value { set; get; }
     }
-
+    [Serializable]
+    [DataContract]
     public enum PromotionType
     {
         [EnumMember]
@@ -48,7 +49,8 @@ namespace LP.WSC.Micro.DataContract.Promotion
     }
 
 
-
+    [Serializable]
+    [DataContract]
     public enum PlanPromotionType
     {
         [EnumMember]
@@ -56,5 +58,20 @@ namespace LP.WSC.Micro.DataContract.Promotion
         [EnumMember]
         FreePlan = 2,
 
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        Booster = 3,
+        [EnumMember]
+        RefererCode = 4
     }
 }

@@ -27,6 +27,9 @@ namespace LP.WSC.Micro.GetPlansV4
         private List<int> ServiceIdToExcluded = ConfigurationManager.AppSettings.Get("ServiceIdToExcluded").Split(',').Select(Int32.Parse).ToList();
         private int[] UpSellingBoosterIds = Array.ConvertAll(ConfigurationManager.AppSettings.Get("UpSellingBoosterIds").Split(','), int.Parse).ToArray();
         private string ServiceTypeID = ConfigurationManager.AppSettings.Get("ServiceTypeID");
+        private string PlanVanityIDs = ConfigurationManager.AppSettings.Get("PlanVanityIDs");
+        private List<int> ServiceIdToExcludedPlanVanityIDs = ConfigurationManager.AppSettings.Get("ServiceIdToExcludedPlanVanityIDs").ToIntegerList();
+        
 
         /// <summary>
         /// Get Package Price
@@ -98,6 +101,7 @@ namespace LP.WSC.Micro.GetPlansV4
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             ResultCode resultCode = null;
             List<GetPlansV4.PlanServices.Service> AvailableService = null;
+            bool RemoveServiceIdToExcludedPlanVanityIDsFlag = false;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -117,7 +121,7 @@ namespace LP.WSC.Micro.GetPlansV4
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     else
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-
+                    
                     if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber != null)
                     {
                         if (!string.IsNullOrEmpty(MSISDN))
@@ -131,16 +135,33 @@ namespace LP.WSC.Micro.GetPlansV4
                             responseCode = resultCode.ErrorCode;
                         }
                     }
+                    else if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) == (int)FlowStatus.SIMActivated && bookedNumber != null)
+                    {
+                        if (!string.IsNullOrEmpty(MSISDN))
+                        {
+                            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                            resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, PlanVanityIDs, out AvailableService);
+                            responseCode = resultCode.ErrorCode;
+                            RemoveServiceIdToExcludedPlanVanityIDsFlag = true;
+                        }
+                        else
+                        {
+                            resultCode = client.GetAvailableServices(ListIDs, PlanVanityIDs, out AvailableService);
+                            RemoveServiceIdToExcludedPlanVanityIDsFlag = true;
+                            responseCode = resultCode.ErrorCode;
+
+                        }
+                    }
                     else
                     {
                         if (!string.IsNullOrEmpty(MSISDN))
                         {
                             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                            resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, null, out AvailableService);
+                            resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, PlanVanityIDs, out AvailableService);
                         }
                         else
                         {
-                            resultCode = client.GetAvailableServices(ListIDs, null, out AvailableService);
+                            resultCode = client.GetAvailableServices(ListIDs, PlanVanityIDs, out AvailableService);
                             responseCode = resultCode.ErrorCode;
 
                         }
@@ -150,7 +171,11 @@ namespace LP.WSC.Micro.GetPlansV4
                 {
                     List<GetPlansV4.PlanServices.Service> lstExcludedPlans = AvailableService.Where(p => ServiceIdToExcluded.Any(c => c == p.Id)).ToList();
                     lstExcludedPlans.ForEach(p => AvailableService.Remove(p));
-
+                    if (RemoveServiceIdToExcludedPlanVanityIDsFlag)
+                    {
+                        List<GetPlansV4.PlanServices.Service> lstExcludedVanityPlans = AvailableService.Where(p => ServiceIdToExcludedPlanVanityIDs.Any(c => c == p.Id)).ToList();
+                        lstExcludedVanityPlans.ForEach(p => AvailableService.Remove(p));
+                    }
                     foreach (GetPlansV4.PlanServices.Service service in AvailableService)
                     {
                         double orignalSize = 0;
@@ -250,7 +275,7 @@ namespace LP.WSC.Micro.GetPlansV4
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansResponse GetEnabledServices(string MSISDN, string serviceTypes, int regId , out string responseCode)
+        public AvailablePlansResponse GetEnabledServices(string MSISDN, string serviceTypes , int regId,bool includeVanityPlan, out string responseCode)
         {
             responseCode = "0";
             string phoneNumber = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -259,7 +284,6 @@ namespace LP.WSC.Micro.GetPlansV4
             List<int> RecommendedPlans = new List<int>();
             DateTime PlanRecommendationDate = DateTime.MinValue;
             SubscriptionRecommendedPlans subscriptionRecommendedPlans = null;
-
             ResultCode resultCode;
             ResultCode RecommendedPlansresultCode;
             List<GetPlansV4.PlanServices.Service> AvailableService = null;
@@ -288,6 +312,7 @@ namespace LP.WSC.Micro.GetPlansV4
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     else
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                   
                     if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber !=null)
                     {
                         if (!string.IsNullOrEmpty(MSISDN))
@@ -301,9 +326,14 @@ namespace LP.WSC.Micro.GetPlansV4
                             responseCode = resultCode.ErrorCode;
                         }
                     }
+                    else if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) == (int)FlowStatus.SIMActivated && bookedNumber != null)
+                    {
+                        resultCode = client.GetEnabledServices(ListIDs, PlanVanityIDs, out AvailableService);
+                        responseCode = resultCode.ErrorCode;
+                    }
                     else
                     {
-                        resultCode = client.GetEnabledServices(ListIDs, null, out AvailableService);
+                        resultCode = client.GetEnabledServices(ListIDs, PlanVanityIDs, out AvailableService);
                         responseCode = resultCode.ErrorCode;
                     }
 
@@ -326,6 +356,12 @@ namespace LP.WSC.Micro.GetPlansV4
                 }
                 if (resultCode.ResultStatus == ResultCodeStatus.Success)
                 {
+                    if (!includeVanityPlan)
+                    {
+                        List<GetPlansV4.PlanServices.Service> lstExcludedVanityPlans = AvailableService.Where(p => ServiceIdToExcludedPlanVanityIDs.Any(c => c == p.Id)).ToList();
+                        lstExcludedVanityPlans.ForEach(p => AvailableService.Remove(p));
+                    }
+
                     if (serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && !serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
                     {
                         AvailableService = AvailableService.Where(p => !p.IsSocial).ToList();
@@ -565,7 +601,7 @@ namespace LP.WSC.Micro.GetPlansV4
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                         Parallel.Invoke(() =>
                         {
-                            availableAllPlans = GetAvailableAllPlans(MSISDN, VanityLevelId.Free.ToString(), ServiceTypeID, out Code);
+                            availableAllPlans = GetAvailableAllPlans(MSISDN, "1", ServiceTypeID, out Code);
 
                         },
                         () =>

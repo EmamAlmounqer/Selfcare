@@ -378,6 +378,25 @@ namespace LP.WSC.Core.Integration
 
         }
 
+
+
+        public CustomerMSISDNResponse GetCustomerNumberStatus(string msisdn,string crmCustomerID)
+        {
+            try
+            {
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
+                    return client.GetCustomerNumberStatus(msisdn,crmCustomerID);
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-GetIDNumberActivatedSIMs", "msisdn: " + msisdn, ex);
+                return new CustomerMSISDNResponse();
+            }
+
+        }
+
         private void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {
             using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())

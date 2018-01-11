@@ -15,6 +15,124 @@ namespace LP.WSC.Micro.Product
     public class Product
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-        
+
+        public DataContract.Product.Product GetProduct(int productId)
+        {
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                ExternalProductAPIs.Product product = client.GetProductById(productId);
+                if (product != null)
+                {
+                    ProductResult = new DataContract.Product.Product()
+                    {
+                        CustomerProfile = product?.INProfile?.CustomerProfile,
+                        CurrencyDesc = "AED",
+                        EndDateTime = product?.EndDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product?.EndDate.ToString())): string.Empty,
+                        Name = product.Name,
+                        ProductCode = product.ProductCode,
+                        ProductId = product.ProductId,
+                        StartDateTime = product?.StartDate != null ?  String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.StartDate.ToString())): string.Empty,
+                        StatusDesc = product.StatusId.ToString(),
+                        StatusId = (int)product.StatusId,
+                        VanityLevel = product.INProfile.VanityLevel,
+                        WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) :string.Empty
+
+                    };
+                    foreach (var item in product.ProductPaymentMethods)
+                    {
+                        ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                    }
+                }
+            }
+            return ProductResult;
+
+        }
+
+
+
+
+        public List<DataContract.Product.Product> GetProductList()
+        {
+            List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                List<ExternalProductAPIs.Product> productList = client.GetProducts(new ExternalProductAPIs.CustomerParameters());
+                if (productList != null && productList.Count > 0)
+                {
+                    foreach (var product in productList)
+                    {
+                        ProductResult = new DataContract.Product.Product()
+                        {
+                            CustomerProfile = product?.INProfile?.CustomerProfile,
+                            CurrencyDesc = "AED",
+                            EndDateTime = product?.EndDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product?.EndDate.ToString())) : string.Empty,
+                            Name = product.Name,
+                            ProductCode = product.ProductCode,
+                            ProductId = product.ProductId,
+                            StartDateTime = product?.StartDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.StartDate.ToString())) : string.Empty,
+                            StatusDesc = product.StatusId.ToString(),
+                            StatusId = (int)product.StatusId,
+                            VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
+                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
+
+                        };
+                        foreach (var item in product.ProductPaymentMethods)
+                        {
+                            ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                        }
+                        productListResult.Add(ProductResult);
+                    }
+                }
+            }
+            return productListResult;
+        }
+
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3;"</param>
+        /// <returns></returns>
+        public List<DataContract.Product.Product> SelectProduct(string customerDetails)
+        {
+            List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            Dictionary<string, string> customerDetailsDic= customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
+            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                List<ExternalProductAPIs.Product> productList = client.GetProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetailsDic});
+                if (productList != null && productList.Count > 0)
+                {
+                    foreach (var product in productList)
+                    {
+                        ProductResult = new DataContract.Product.Product()
+                        {
+                            CustomerProfile = product?.INProfile?.CustomerProfile,
+                            CurrencyDesc = "AED",
+                            EndDateTime = product?.EndDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product?.EndDate.ToString())) : string.Empty,
+                            Name = product.Name,
+                            ProductCode = product.ProductCode,
+                            ProductId = product.ProductId,
+                            StartDateTime = product?.StartDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.StartDate.ToString())) : string.Empty,
+                            StatusDesc = product.StatusId.ToString(),
+                            StatusId = (int)product.StatusId,
+                            VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
+                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
+
+                        };
+                        foreach (var item in product.ProductPaymentMethods)
+                        {
+                            ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                        }
+                        productListResult.Add(ProductResult);
+                        break;
+                    }
+                }
+            }
+            return productListResult;
+        }
     }
 }

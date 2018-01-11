@@ -213,12 +213,12 @@ namespace LP.WSC.ServiceAPIHost.RestWrapper.GetPlans
             return returnData;
         }
 
-        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes)
+        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes,bool includeVanityPlan)
         {
             AvailablePlansResponse returnData = null;
             service.Use(client =>
             {
-                returnData = client.GetAvailablePlans(MSISDN, serviceTypes);
+                returnData = client.GetAvailablePlans(MSISDN, serviceTypes, includeVanityPlan);
             });
             return returnData;
         }
@@ -261,6 +261,11 @@ namespace LP.WSC.ServiceAPIHost.RestWrapper.GetPlans
                 returnData = client.IsEligibleForDoublingDataOffer(MSISDN);
             });
             return returnData;
+        }
+
+        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes)
+        {
+            throw new NotImplementedException();
         }
     }
 
