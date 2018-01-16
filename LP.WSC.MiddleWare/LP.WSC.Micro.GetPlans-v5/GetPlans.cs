@@ -101,7 +101,6 @@ namespace LP.WSC.Micro.GetPlansV5
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             ResultCode resultCode = null;
             List<Service> AvailableService = null;
-            bool RemoveServiceIdToExcludedPlanVanityIDsFlag = false;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -111,50 +110,9 @@ namespace LP.WSC.Micro.GetPlansV5
             ListIDs = ListIDs.Distinct().ToList();
             using (WSCEntities db = new WSCEntities())
             {
-                ReadCustomerResponse response;
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
-
-                    Booked_Numbers bookedNumber = null;
-                    if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
-                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                    else
-                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
-                    
-                    if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber != null)
-                    {
-                        if (!string.IsNullOrEmpty(MSISDN))
-                        {
-                            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                            AvailableService = client.GetServices(new ServiceRequest { MSISDN=MSISDN}, out resultCode);
-                            responseCode = resultCode.ErrorCode;
-                        }
-                        else
-                        {
-                            AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN }, out resultCode);
-                            responseCode = resultCode.ErrorCode;
-                        }
-                    }
-                    else if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) == (int)FlowStatus.SIMActivated && bookedNumber != null)
-                    {
-                        if (!string.IsNullOrEmpty(MSISDN))
-                        {
-                            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                            AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN ,ServiceTypes = {} }, out resultCode);
-                            responseCode = resultCode.ErrorCode;
-                            RemoveServiceIdToExcludedPlanVanityIDsFlag = true;
-                        }
-                        else
-                        {
-                            AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN }, out resultCode);
-                            RemoveServiceIdToExcludedPlanVanityIDsFlag = true;
-                            responseCode = resultCode.ErrorCode;
-
-                        }
-                    }
-                    else
-                    {
                         if (!string.IsNullOrEmpty(MSISDN))
                         {
                             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
@@ -162,21 +120,15 @@ namespace LP.WSC.Micro.GetPlansV5
                         }
                         else
                         {
-                            AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN }, out resultCode);
+                            AvailableService = client.GetServices(new ServiceRequest { }, out resultCode);
                             responseCode = resultCode.ErrorCode;
 
                         }
-                    }
                 }
-                if (resultCode.Message == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                if (resultCode == null)
                 {
                     List<Service> lstExcludedPlans = AvailableService.Where(p => ServiceIdToExcluded.Any(c => c == p.Id)).ToList();
                     lstExcludedPlans.ForEach(p => AvailableService.Remove(p));
-                    if (RemoveServiceIdToExcludedPlanVanityIDsFlag)
-                    {
-                        List<Service> lstExcludedVanityPlans = AvailableService.Where(p => ServiceIdToExcludedPlanVanityIDs.Any(c => c == p.Id)).ToList();
-                        lstExcludedVanityPlans.ForEach(p => AvailableService.Remove(p));
-                    }
                     foreach (Service service in AvailableService)
                     {
                         double orignalSize = 0;
@@ -186,7 +138,6 @@ namespace LP.WSC.Micro.GetPlansV5
                             orignalSize = GetSizeType(service.InitialValue).Size;
                             orignalUnit = GetSizeType(service.InitialValue).Type;
                         }
-
                         PurchasablePlan purchasablePlan = new PurchasablePlan();
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.Name;
@@ -202,10 +153,6 @@ namespace LP.WSC.Micro.GetPlansV5
                         }
                         plans.Add(purchasablePlan);
                     }
-                }
-                else
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetAvailableServicesForExistingCustomer", "MSISDN=" + MSISDN + ",serviceTypes=" + serviceTypes + ", Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
                 }
                 result.AvailablePlans = plans;
                 result.Bundles = new List<Bundle>(); //GetBundles();

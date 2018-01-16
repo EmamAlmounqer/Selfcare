@@ -127,4 +127,19 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         FreePlan = 3,
 
     }
+
+
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        Booster = 3,
+        [EnumMember]
+        RefererCode = 4
+    }
 }
