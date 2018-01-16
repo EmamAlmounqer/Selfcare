@@ -152,6 +152,8 @@
     <Compile Include="NotificationIntegration\NotificationContract.cs" />
     <Compile Include="NotificationIntegration\NotificationWrapper.cs" />
     <Compile Include="PlanServices\PlanServices.cs" />
+    <Compile Include="POPlanServices\POPlanServices.cs" />
+    <Compile Include="POPlanServices\POPlanServicesDataContract.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SecurityManagement\BasicAuthenticationHostFactory.cs" />
     <Compile Include="SecurityManagement\DeviceWithSessionBinding .cs" />
@@ -185,6 +187,11 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
     <Compile Include="Service References\PlanServices\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\POPlanServices\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -640,6 +647,49 @@
     <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanPrice.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PredefinedPlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService.wsdl" />
+    <None Include="Service References\POPlanServices\PlanService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -739,6 +789,7 @@
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
     <WCFMetadataStorage Include="Service References\ExtendedService\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
+    <WCFMetadataStorage Include="Service References\POPlanServices\" />
     <WCFMetadataStorage Include="Service References\PricingServices\" />
     <WCFMetadataStorage Include="Service References\SaveSelectedPlans\" />
     <WCFMetadataStorage Include="Service References\SendEmailPRTGAndCriticalError\" />
@@ -820,6 +871,12 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\POPlanServices\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\POPlanServices\configuration.svcinfo" />
+    <None Include="Service References\POPlanServices\configuration91.svcinfo" />
     <None Include="Service References\SaveSelectedPlans\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

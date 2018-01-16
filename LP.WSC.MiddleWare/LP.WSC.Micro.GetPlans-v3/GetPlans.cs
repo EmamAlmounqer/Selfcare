@@ -9,7 +9,6 @@ using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.GetPlansV3.PlanServices;
-
 namespace LP.WSC.Micro.GetPlansV3
 {
     public class GetPlans
@@ -30,7 +29,7 @@ namespace LP.WSC.Micro.GetPlansV3
             List<SubscribedPlan> CurrentPlans = new List<SubscribedPlan>();
             List<GetPlansV3.PlanServices.CustomerService> currents = null;
             GetPlansV3.PricingServices.PlanPrice planPrice = null;
-            VMSA.Common.ErrorHandling.ResultCode resultCode;
+            ResultCode resultCode;
             bool IsChangeBase = false;
             using (GetPlansV3.PlanServices.PlanServicesClient client = new GetPlansV3.PlanServices.PlanServicesClient())
             {
@@ -46,7 +45,7 @@ namespace LP.WSC.Micro.GetPlansV3
                     return new CurrentPlansResponse();
                 }
             }
-            if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+            if (resultCode.ResultStatus == ResultCodeStatus.Success)
             {
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -303,7 +302,7 @@ namespace LP.WSC.Micro.GetPlansV3
             List<int> ListIDs = subscriptionTypeIDs.ToIntegerList();
             ListIDs = ListIDs.Distinct().ToList();
             GetPlansV3.PricingServices.PlanPrice planPrice = null;
-            VMSA.Common.ErrorHandling.ResultCode resultCode;
+            GetPlansV3.PricingServices.ResultCode resultCode;
             using (WSCEntities db = new WSCEntities())
             {
                 using (GetPlansV3.PricingServices.PricingServiceClient client = new GetPlansV3.PricingServices.PricingServiceClient())
@@ -316,14 +315,14 @@ namespace LP.WSC.Micro.GetPlansV3
 
                     if (free_balance_flag == "True")
                     {
-                        resultCode = client.GetPlanPrice(ListIDs, int.Parse(DiscountIdfreebalance), out planPrice);
+                        resultCode = client.GetPlanPrice(ListIDs,new PricingServices.Promotion(), int.Parse(DiscountIdfreebalance), out planPrice);
                     }
                     else
                     {
-                        resultCode = client.GetPlanPrice(ListIDs, null, out planPrice);
+                        resultCode =client.GetPlanPrice(ListIDs, new PricingServices.Promotion(), out planPrice);
                     }
                 }
-                if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                if (resultCode.ResultStatus == GetPlansV3.PricingServices.ResultCodeStatus.Success)
                 {
                     result.OriginalPrice = (float)planPrice.TotalCost;
                     result.DiscountPercentage = (float)planPrice.DiscountPercent;
@@ -353,7 +352,7 @@ namespace LP.WSC.Micro.GetPlansV3
             responseCode = "0";
             AvailablePlansWithBundlesResponse result = new AvailablePlansWithBundlesResponse();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
-            VMSA.Common.ErrorHandling.ResultCode resultCode;
+            ResultCode resultCode;
             List<GetPlansV3.PlanServices.Service> AvailableService = null;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -372,15 +371,15 @@ namespace LP.WSC.Micro.GetPlansV3
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, out AvailableService);
+                        resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN,ListIDs,null, out AvailableService);
                     }
                     else
                     {
-                        resultCode = client.GetAvailableServices(ListIDs, out AvailableService);
+                        resultCode = client.GetAvailableServices(ListIDs,null, out AvailableService);
                         responseCode = resultCode.ErrorCode;
                     }
                 }
-                if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                if (resultCode.ResultStatus == ResultCodeStatus.Success)
                 {
                     List<GetPlansV3.PlanServices.Service> lstExcludedPlans = AvailableService.Where(p => ServiceIdToExcluded.Any(c => c == p.Id)).ToList();
                     lstExcludedPlans.ForEach(p => AvailableService.Remove(p));
@@ -457,8 +456,8 @@ namespace LP.WSC.Micro.GetPlansV3
             string response;
             using (GetPlansV3.PlanServices.PlanServicesClient client = new GetPlansV3.PlanServices.PlanServicesClient())
             {
-                var resultCode = client.GetAvailablePredefinedPlans(null, null, out PredefinedPlanService);
-                if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                var resultCode = client.GetAvailablePredefinedPlans(null, null, null,out PredefinedPlanService);
+                if (resultCode.ResultStatus == ResultCodeStatus.Success)
                 {
                     foreach (var item in PredefinedPlanService)
                     {
@@ -519,9 +518,9 @@ namespace LP.WSC.Micro.GetPlansV3
                     bool IsLastRenewalFailed;
                     responseCode = "1000";
 
-                    VMSA.Common.ErrorHandling.ResultCode Result = client.GetNextRenewalDate(MSISDN, out IsLastRenewalFailed, out NextRenewalDate);
+                    ResultCode Result = client.GetNextRenewalDate(MSISDN, out IsLastRenewalFailed, out NextRenewalDate);
                     responseCode = Result.ErrorCode;
-                    if (Result.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                    if (Result.ResultStatus ==ResultCodeStatus.Success)
                     {
 
                         result.Date = String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(NextRenewalDate.ToUniversalTime().ToString()));
@@ -545,7 +544,7 @@ namespace LP.WSC.Micro.GetPlansV3
             responseCode = "0";
             AvailablePlansResponse result = new AvailablePlansResponse();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
-            VMSA.Common.ErrorHandling.ResultCode resultCode;
+            ResultCode resultCode;
             List<PlanServices.Service> AvailableService = null;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -563,15 +562,15 @@ namespace LP.WSC.Micro.GetPlansV3
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs, out AvailableService);
+                        resultCode = client.GetAvailableServicesForExistingCustomer(MSISDN, ListIDs,null, out AvailableService);
                     }
                     else
                     {
-                        resultCode = client.GetEnabledServices(ListIDs, out AvailableService);
+                        resultCode = client.GetEnabledServices(ListIDs, null,out AvailableService);
                         responseCode = resultCode.ErrorCode;
                     }
                 }
-                if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                if (resultCode.ResultStatus == ResultCodeStatus.Success)
                 {
                     foreach (PlanServices.Service service in AvailableService)
                     {
@@ -617,7 +616,7 @@ namespace LP.WSC.Micro.GetPlansV3
             responseCode = "0";
             AvailablePlansResponse result = new AvailablePlansResponse();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
-            VMSA.Common.ErrorHandling.ResultCode resultCode;
+            ResultCode resultCode;
             List<PlanServices.Service> AvailableService = null;
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
@@ -635,15 +634,15 @@ namespace LP.WSC.Micro.GetPlansV3
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        resultCode = client.GetAvailableServices(ListIDs, out AvailableService);
+                        resultCode = client.GetAvailableServices(ListIDs,null, out AvailableService);
                     }
                     else
                     {
-                        resultCode = client.GetAvailableServices(ListIDs, out AvailableService);
+                        resultCode = client.GetAvailableServices(ListIDs, null,out AvailableService);
                         responseCode = resultCode.ErrorCode;
                     }
                 }
-                if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                if (resultCode.ResultStatus == ResultCodeStatus.Success)
                 {
                     foreach (PlanServices.Service service in AvailableService)
                     {
@@ -689,8 +688,8 @@ namespace LP.WSC.Micro.GetPlansV3
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
                 List<PlanServices.PackagePrice> packagePriceTables;
-                VMSA.Common.ErrorHandling.ResultCode Result = client.GetPackagePrices(string.Empty, out packagePriceTables);
-                if (Result.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                ResultCode Result = client.GetPackagePrices(string.Empty, out packagePriceTables);
+                if (Result.ResultStatus == ResultCodeStatus.Success)
                 {
                     return packagePriceTables;
                 }
@@ -702,9 +701,10 @@ namespace LP.WSC.Micro.GetPlansV3
         {
 
             bool isapplicable;
+            bool isBoosterapplicable;
             List<GetPlansV3.PlanServices.CustomerService> currents = null;
             IsEligibleForDoublingDataOffer DataOffer = new DataContract.GetPlans.IsEligibleForDoublingDataOffer();
-            VMSA.Common.ErrorHandling.ResultCode resultCode;
+            ResultCode resultCode;
             if (!string.IsNullOrEmpty(MSISDN))
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             using (WSCEntities db = new WSCEntities())
@@ -717,9 +717,9 @@ namespace LP.WSC.Micro.GetPlansV3
                 }
                 using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                 {
-                    resultCode = client.IsApplicableForSignupDoubleData(MSISDN, out isapplicable);
+                    resultCode = client.IsApplicableForSignupDoubleData(MSISDN, out isapplicable,out isBoosterapplicable);
                     client.GetCustomerSubscriptions(MSISDN, out currents);
-                    if (resultCode.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                    if (resultCode.ResultStatus == ResultCodeStatus.Success)
                     {
                         responseCode = resultCode.ErrorCode;
                         DataOffer.IsEligible = isapplicable;

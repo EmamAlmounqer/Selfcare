@@ -1427,11 +1427,10 @@ namespace LP.WSC.Micro.ExternalApis
         /// </summary>
         /// <param name="email">email address</param>
         /// <returns></returns>
-        public booleanResult TerminationAccount(string email)
+        public booleanResult TerminationAccount(string email, string terminationReason = "")
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {
-            { "email", email }};
+            var param = new Dictionary<string, object> { { "email", email }, { "terminationReason", terminationReason } };
             booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -1439,7 +1438,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.TerminationAccount(email);
+                    returnParam = opration.TerminationAccount(email, terminationReason);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "TerminationAccount-ExternalApis");
                     return returnParam;

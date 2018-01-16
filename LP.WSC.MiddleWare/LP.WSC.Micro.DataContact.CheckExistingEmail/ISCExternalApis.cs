@@ -60,7 +60,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult ExtendInitialNumberToChange(string email);
         [OperationContract]
-        booleanResult TerminationAccount(string email);
+        booleanResult TerminationAccount(string email, string terminationReason = "");
         [OperationContract]
         GetOngoingDeliveryResponse GetOngoingDeliveryData();
         [OperationContract(Name = "RegisterWithContact")]

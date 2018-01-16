@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.GetUserProfile
                             UID = user.ID,
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
-                            FlowStatus = 0,//(int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
+                            FlowStatus =(int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
                             FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
 
                         };
@@ -183,7 +183,7 @@ namespace LP.WSC.Micro.GetUserProfile
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
-                Response.Status = 0;//(int)CommonUtilites.GetFlowStatus(regid,out customerData);
+                Response.Status = (int)CommonUtilites.GetFlowStatus(regid,out customerData);
                 Response.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(regid, out customerData);
                 using (WSCEntities db = new WSCEntities())
                 {

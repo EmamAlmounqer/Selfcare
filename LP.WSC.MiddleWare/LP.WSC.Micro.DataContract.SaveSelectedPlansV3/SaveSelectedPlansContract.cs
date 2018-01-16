@@ -23,6 +23,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public string ID { set; get; }
         [DataMember]
+        public string ProductCode { set; get; }
+        [DataMember]
         public bool IsBundle { set; get; }
         [DataMember]
         public float OriginalPrice { set; get; }
@@ -124,5 +126,20 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [EnumMember]
         FreePlan = 3,
 
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        Booster = 3,
+        [EnumMember]
+        RefererCode = 4
     }
 }

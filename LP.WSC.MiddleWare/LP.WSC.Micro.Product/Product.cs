@@ -94,16 +94,18 @@ namespace LP.WSC.Micro.Product
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3;"</param>
+        /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3"</param>
         /// <returns></returns>
-        public List<DataContract.Product.Product> SelectProduct(string customerDetails)
+        public List<DataContract.Product.Product> SelectProduct(Dictionary<string, string> customerDetails)
         {
             List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
             DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-            Dictionary<string, string> customerDetailsDic= customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
+            //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
+            //if (customerDetails != null)
+            //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
             using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                List<ExternalProductAPIs.Product> productList = client.GetProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetailsDic});
+                List<ExternalProductAPIs.Product> productList = client.GetProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
                 if (productList != null && productList.Count > 0)
                 {
                     foreach (var product in productList)

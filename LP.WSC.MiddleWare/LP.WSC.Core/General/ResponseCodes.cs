@@ -1217,7 +1217,7 @@ namespace LP.WSC.Core.General
         YoureachedthemaxofResendOfEmailAndSms,
         [Description("This user is not in queue or doesn't reserved any number.")]
         [WSCEnumAttribute("-2034")]
-        ThisUserIsNotInQueueOrDoesnotReservedAnyNumber ,
+        ThisUserIsNotInQueueOrDoesnotReservedAnyNumber,
         [Description("Invalid social sharing type.")]
         [WSCEnumAttribute("-2035")]
         InvalidSocialSharingType,
@@ -2133,10 +2133,18 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-561")]
         ThisEmailAlreadyInReactivateProcess,
 
+        [Description("Active number was not terminated successfully")]
+        [WSCEnumAttribute("-562")]
+        ActiveNumberWasNotTerminated,
+
         [Description("General Error From CAS.")]
         [WSCEnumAttribute("560")]
         GeneralErrorFromCAS,
 
+
+        [Description("This Account Is Not Terminated.")]
+        [WSCEnumAttribute("-561")]
+        ThisAccountIsNotTerminated,
         // 600 to 650 resreved to ahmmad m 
 
     }

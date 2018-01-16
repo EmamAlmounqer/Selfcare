@@ -508,12 +508,12 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult TerminationAccount(string email)
+        public booleanResult TerminationAccount(string email, string terminationReason = "")
         {
             booleanResult Response = new booleanResult();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            bool result = ExternalApisObj.TerminationAccount(email, out responseCode);
+            bool result = ExternalApisObj.TerminationAccount(email, out responseCode, terminationReason);
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -524,7 +524,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
             else if (responseCode == -2)
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                Response.Response = (new ValidationMsg())[ResponseCode.ActiveNumberWasNotTerminated].Result;
             }
             else
             {

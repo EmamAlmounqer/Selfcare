@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
+  <xs:complexType name="PlanPrice">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DeliveryCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NetCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PromotionDiscountAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalCost" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanPrice" nillable="true" type="tns:PlanPrice" />
+  <xs:simpleType name="eChannel">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="SRE" />
+      <xs:enumeration value="SelfCare" />
+      <xs:enumeration value="CAS" />
+      <xs:enumeration value="Loyalty" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eChannel" nillable="true" type="tns:eChannel" />
+  <xs:simpleType name="eAutoRenewalScheduledActions">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Suspend">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Hibernate">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="CancelHibernate">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eAutoRenewalScheduledActions" nillable="true" type="tns:eAutoRenewalScheduledActions" />
+  <xs:complexType name="SubscriptionRecommendedPlans">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CycleRenewalDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="PlanRecommendationDate" type="xs:dateTime" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RecommendedPlansIDs" nillable="true" type="q1:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SubscriptionRecommendedPlans" nillable="true" type="tns:SubscriptionRecommendedPlans" />
+  <xs:complexType name="ArrayOfCustomerService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="CustomerService" nillable="true" type="tns:CustomerService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCustomerService" nillable="true" type="tns:ArrayOfCustomerService" />
+  <xs:complexType name="CustomerService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CounterID" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="CurrentAccountNumber" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CurrentServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="ExhaustDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="ExpiresOn" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="FutureServiceID" type="xs:int" />
+      <xs:element minOccurs="0" name="InitialBalance" type="xs:long" />
+      <xs:element minOccurs="0" name="IsBonus" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsBooster" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsNextRenewalPlanSameCurrentPlan" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LastRenewalDate" type="xs:dateTime" />
+      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="MeasurementUnit" type="q2:eMeasurementUnit" />
+      <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
+      <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceNameAr" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceNameEn" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceStatus" type="tns:eCustomerPlanSubscriptionStatus" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q3:eServiceType" />
+      <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
+      <xs:element minOccurs="0" name="SubscriptionServiceId" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CustomerService" nillable="true" type="tns:CustomerService" />
+  <xs:simpleType name="eCustomerPlanSubscriptionStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="UNDEFINED" />
+      <xs:enumeration value="PENDING" />
+      <xs:enumeration value="ACTIVE" />
+      <xs:enumeration value="TERMINATED">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eCustomerPlanSubscriptionStatus" nillable="true" type="tns:eCustomerPlanSubscriptionStatus" />
+  <xs:complexType name="NextRenewalDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CurrentPlansStatus" type="tns:PlansStatus" />
+      <xs:element minOccurs="0" name="HibernateStartDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="LastRenewalStatus" type="tns:RenewalStatus" />
+      <xs:element minOccurs="0" name="NextRenewalDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q4:ArrayOfint" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="NextRenewalDetails" nillable="true" type="tns:NextRenewalDetails" />
+  <xs:simpleType name="PlansStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Active" />
+      <xs:enumeration value="Hibernated" />
+      <xs:enumeration value="Terminated" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="PlansStatus" nillable="true" type="tns:PlansStatus" />
+  <xs:simpleType name="RenewalStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Success" />
+      <xs:enumeration value="Failed" />
+      <xs:enumeration value="FailedAndOfflinePaymentNotSupported" />
+      <xs:enumeration value="FailedAndNoPaymentSupported" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="RenewalStatus" nillable="true" type="tns:RenewalStatus" />
+  <xs:complexType name="ArrayOfLowBalanceService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="LowBalanceService" nillable="true" type="tns:LowBalanceService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLowBalanceService" nillable="true" type="tns:ArrayOfLowBalanceService" />
+  <xs:complexType name="LowBalanceService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LowBalanceReached" type="xs:boolean" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q5:eServiceType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="LowBalanceService" nillable="true" type="tns:LowBalanceService" />
+  <xs:complexType name="ServiceRequest">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IncludeDisabledServices" type="xs:boolean" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceChargingType" nillable="true" type="q6:ArrayOfeServiceChargingType" />
+      <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q7:ArrayOfint" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceTypes" nillable="true" type="q8:ArrayOfeServiceType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceRequest" nillable="true" type="tns:ServiceRequest" />
+</xs:schema>
