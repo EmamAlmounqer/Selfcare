@@ -23,6 +23,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public string ID { set; get; }
         [DataMember]
+        public string ProductCode { set; get; }
+        [DataMember]
         public bool IsBundle { set; get; }
         [DataMember]
         public float OriginalPrice { set; get; }

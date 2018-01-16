@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="453024b8-b825-4e9f-afc3-6215e08b9af9" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="a37557e6-d528-41b3-b05e-b1b42d618c12" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -24,12 +24,12 @@
     <MetadataSource Address="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="ExternalProductAPIs.xsd" MetadataType="Schema" ID="fed0ad19-2185-43ec-a744-74a5fc29312b" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd0" />
-    <MetadataFile FileName="ExternalProductAPIs1.xsd" MetadataType="Schema" ID="f8ba7cec-9165-4d0c-97a2-7652a80dce11" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" />
-    <MetadataFile FileName="ExternalProductAPIs2.xsd" MetadataType="Schema" ID="2de974c7-b8b7-40bb-b69c-801d97397604" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" />
-    <MetadataFile FileName="ExternalProductAPIs3.xsd" MetadataType="Schema" ID="450940da-32db-4a00-b385-b6193269cbd9" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" />
-    <MetadataFile FileName="ExternalProductAPIs4.xsd" MetadataType="Schema" ID="c72b04c0-9e87-4bdb-8fdc-ac52ea31fbd5" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" />
-    <MetadataFile FileName="ExternalProductAPIs.wsdl" MetadataType="Wsdl" ID="811a8f3c-155d-4359-9e41-00d9e97e051d" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" />
+    <MetadataFile FileName="ExternalProductAPIs.xsd" MetadataType="Schema" ID="5aacadf1-8e97-4c31-8971-f77e36fe73a9" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd0" />
+    <MetadataFile FileName="ExternalProductAPIs1.xsd" MetadataType="Schema" ID="881e4285-bfff-401c-97b4-c3e0a9f0b10d" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" />
+    <MetadataFile FileName="ExternalProductAPIs2.xsd" MetadataType="Schema" ID="e524ebaf-e128-43b1-a074-164b4039567d" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd2" />
+    <MetadataFile FileName="ExternalProductAPIs3.xsd" MetadataType="Schema" ID="b54e4eb4-5e3d-43b4-a824-c0957ccdf912" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" />
+    <MetadataFile FileName="ExternalProductAPIs4.xsd" MetadataType="Schema" ID="9d1688c2-1420-4acc-8301-35ddff166584" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" />
+    <MetadataFile FileName="ExternalProductAPIs.wsdl" MetadataType="Wsdl" ID="181ef4df-6e81-4d05-a09e-073434bf6bc4" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

@@ -870,7 +870,7 @@ namespace LP.WSC.Core.Utilites
                 ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.ToList();
-                Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId);
+                Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
                 DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 CRMWrapper CRMIntegration = new CRMWrapper();
                 //subscribtionStatus = new status();
@@ -920,9 +920,23 @@ namespace LP.WSC.Core.Utilites
                                 flowStatusFlags.Add(item.FlagsName, false);
 
                             break;
+                        case (int)FlowStatusFlags.IsCustomerAssisted:
+                            if (user?.ChannelID == "DST")
+                                flowStatusFlags.Add(item.FlagsName, true);
+                            else
+                                flowStatusFlags.Add(item.FlagsName, false);
+                            break;
                         case (int)FlowStatusFlags.PlanSelected:
 
                             if (db.UserSelectedPlan.Any(p => p.RegId == RegId))
+                                flowStatusFlags.Add(item.FlagsName, true);
+                            else
+                                flowStatusFlags.Add(item.FlagsName, false);
+
+                            break;
+                        case (int)FlowStatusFlags.IsProductSelected:
+
+                            if (db.UserSelectedProduct.Any(p => p.RegID == RegId))
                                 flowStatusFlags.Add(item.FlagsName, true);
                             else
                                 flowStatusFlags.Add(item.FlagsName, false);
@@ -982,15 +996,15 @@ namespace LP.WSC.Core.Utilites
                             string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs??string.Empty;
                             if (!string.IsNullOrEmpty(bookedNumber))
                             {
-                                using (PlanServices.PlanServices planServices=new PlanServices.PlanServices())
-                                {
-                                    CustomerSubscription customerService =new CustomerSubscription();
-                                    planServices.GetCustomerSubscriptionsV2(bookedNumber, out customerService);
-                                    if(customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
+                                //using (PlanServices.PlanServices planServices=new PlanServices.PlanServices())
+                                //{
+                                //    CustomerSubscription customerService =new CustomerSubscription();
+                                //    planServices.GetCustomerSubscriptionsV2(bookedNumber, out customerService);
+                                //    if(customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
+                                //        flowStatusFlags.Add(item.FlagsName, true);
+                                //    else
                                         flowStatusFlags.Add(item.FlagsName, false);
-                                }
+                                //}
                             }
                             else if(!string.IsNullOrEmpty(userSelectedPlan))
                             {
@@ -1904,6 +1918,8 @@ namespace LP.WSC.Core.Utilites
         IsLoggedIn = 18,
         [EnumMember]
         HasSocialPlan = 19,
+        [EnumMember]
+        NoProductSelected=20,
 
 
     }
@@ -1949,8 +1965,10 @@ namespace LP.WSC.Core.Utilites
         IsLoggedIn,
         [EnumMember]
         HasSocialPlan,
-
-
+        [EnumMember]
+        IsProductSelected,
+        [EnumMember]
+        IsCustomerAssisted,
     }
     public enum ScannedDocumentPageID
     {

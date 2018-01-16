@@ -34,15 +34,15 @@ namespace LP.WSC.Micro.VerifyMNPNumbers
                     Booked_Numbers ExternalNumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.BookedNumber == externalNumber);
                     if (ExternalNumber != null )
                     {
-                        if ((ExternalNumber.ReservationStatus != (int)ReservationType.commit || ExternalNumber.ReservationStatus != (int)ReservationType.initial || ExternalNumber.ReservationStatus != (int)ReservationType.MNPInitial || ExternalNumber.ReservationStatus != (int)ReservationType.InitialToChangeNumber))
-                        {
-                            responseCode = 0;
-                            return true;
-                        }
-                        else
+                        if ((ExternalNumber.ReservationStatus == (int)ReservationType.commit || ExternalNumber.ReservationStatus == (int)ReservationType.initial || ExternalNumber.ReservationStatus == (int)ReservationType.MNPInitial || ExternalNumber.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
                         {
                             responseCode = -1;
                             return false;
+                        }
+                        else
+                        {
+                            responseCode = 0;
+                            return true;
                         }
                     }
                     else

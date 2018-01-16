@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.Product
         }
 
 
-        public GetProductListResponse SelectProduct(string customerDetails)
+        public GetProductListResponse SelectProduct(Dictionary<string, string> customerDetails)
         {
             Product Product = new Product();
             return new GetProductListResponse

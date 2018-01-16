@@ -108,20 +108,20 @@ namespace LP.WSC.Core.PlanServices {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResultCodeStatus", Namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling")]
-    public enum ResultCodeStatus : int {
+        public enum ResultCodeStatus : int {
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Success = 1,
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            Success = 1,
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Failure = 2,
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            Failure = 2,
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        RetryLater = 3,
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            RetryLater = 3,
         
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SevereFailure = 4,
-    }
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            SevereFailure = 4,
+        }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

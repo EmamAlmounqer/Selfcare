@@ -210,14 +210,14 @@ namespace LP.WSC.Micro.Login
                                 Response.loginStatus = LoginStatus.Faild;
                             }
                         }
-                        if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
-                        {
-                            UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
-                        }
-                        else
-                        {
-                            UserProfileData.RefererCode = user?.PromoCode?.Code;
-                        }
+                        //if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
+                        //{
+                        //    UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
+                        //}
+                        //else
+                        //{
+                        //    UserProfileData.RefererCode = user?.PromoCode?.Code;
+                        //}
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)

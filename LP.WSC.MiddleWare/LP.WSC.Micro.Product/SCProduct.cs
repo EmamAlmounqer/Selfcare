@@ -116,7 +116,7 @@ namespace LP.WSC.Micro.Product
             }
         }
 
-        public GetProductListResponse SelectProduct(string customerDetails)
+        public GetProductListResponse SelectProduct(Dictionary<string, string> customerDetails)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "customerDetails", customerDetails } };

@@ -122,7 +122,7 @@ namespace LP.WSC.Micro.GetPlansV4
                     else
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                     
-                    if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber != null)
+                    if (regId > 0 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber != null)
                     {
                         if (!string.IsNullOrEmpty(MSISDN))
                         {
@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.GetPlansV4
                             responseCode = resultCode.ErrorCode;
                         }
                     }
-                    else if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) == (int)FlowStatus.SIMActivated && bookedNumber != null)
+                    else if (regId > 0 && CommonUtilites.GetFlowStatusLight(regId, out response) == (int)FlowStatus.SIMActivated && bookedNumber != null)
                     {
                         if (!string.IsNullOrEmpty(MSISDN))
                         {
@@ -313,7 +313,7 @@ namespace LP.WSC.Micro.GetPlansV4
                     else
                         bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                    
-                    if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber !=null)
+                    if (regId > 0 && CommonUtilites.GetFlowStatusLight(regId, out response) != (int)FlowStatus.SIMActivated && bookedNumber !=null)
                     {
                         if (!string.IsNullOrEmpty(MSISDN))
                         {
@@ -326,7 +326,7 @@ namespace LP.WSC.Micro.GetPlansV4
                             responseCode = resultCode.ErrorCode;
                         }
                     }
-                    else if (regId != -1 && CommonUtilites.GetFlowStatusLight(regId, out response) == (int)FlowStatus.SIMActivated && bookedNumber != null)
+                    else if (regId > 0 && CommonUtilites.GetFlowStatusLight(regId, out response) == (int)FlowStatus.SIMActivated && bookedNumber != null)
                     {
                         resultCode = client.GetEnabledServices(ListIDs, PlanVanityIDs, out AvailableService);
                         responseCode = resultCode.ErrorCode;

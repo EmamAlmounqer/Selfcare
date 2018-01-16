@@ -69,6 +69,9 @@ namespace LP.WSC.Micro.Product.ExternalProductAPIs {
         private System.Collections.Generic.List<LP.WSC.Micro.Product.ExternalProductAPIs.Service> ProductServiceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> ProductServiceIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.Product.ExternalProductAPIs.RenewalPolicy RenewalPolicyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -281,6 +284,19 @@ namespace LP.WSC.Micro.Product.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.ProductServiceField, value) != true)) {
                     this.ProductServiceField = value;
                     this.RaisePropertyChanged("ProductService");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> ProductServiceIds {
+            get {
+                return this.ProductServiceIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductServiceIdsField, value) != true)) {
+                    this.ProductServiceIdsField = value;
+                    this.RaisePropertyChanged("ProductServiceIds");
                 }
             }
         }
@@ -1210,6 +1226,9 @@ namespace LP.WSC.Micro.Product.ExternalProductAPIs {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AdjustmentReasonField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CounterIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1297,6 +1316,19 @@ namespace LP.WSC.Micro.Product.ExternalProductAPIs {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AdjustmentReason {
+            get {
+                return this.AdjustmentReasonField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AdjustmentReasonField, value) != true)) {
+                    this.AdjustmentReasonField = value;
+                    this.RaisePropertyChanged("AdjustmentReason");
+                }
             }
         }
         
@@ -2584,13 +2616,16 @@ namespace LP.WSC.Micro.Product.ExternalProductAPIs {
     public enum eServiceCategory : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOICE = 1,
+        VoiceLocal = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        SMS = 2,
+        Data = 2,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        DATA = 3,
+        VoiceInternational = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Roaming = 4,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2615,6 +2650,9 @@ namespace LP.WSC.Micro.Product.ExternalProductAPIs {
     [System.Runtime.Serialization.DataContractAttribute(Name="eServiceINStructure", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
         "Models")]
     public enum eServiceINStructure : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        None = 0,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AccountLevel = 1,

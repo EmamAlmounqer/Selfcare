@@ -2123,6 +2123,10 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("560")]
         GeneralErrorFromCAS,
 
+
+        [Description("This Account Is Not Terminated.")]
+        [WSCEnumAttribute("-561")]
+        ThisAccountIsNotTerminated,
         // 600 to 650 resreved to ahmmad m 
 
     }

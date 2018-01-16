@@ -155,7 +155,7 @@ namespace LP.WSC.Micro.Customer
                 }
                 else
                 {
-                    response.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                    response.Response = (new ValidationMsg())[ResponseCode.ThisAccountIsNotTerminated].Result;
                     return response;
                 }
 
