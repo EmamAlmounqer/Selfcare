@@ -1439,7 +1439,7 @@ namespace LP.WSC.Micro.ExternalApis
             return false;
         }
 
-        public bool TerminationAccount(string email, out int responseCode)
+        public bool TerminationAccount(string email, out int responseCode, string terminationReason = "")
         {
             using (var db = new WSCEntities())
             {
@@ -1464,24 +1464,26 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = -2;
                                 return false;
                             }
-                            else
-                            {
-                                CancelCommitedNumber(bookedNumber.BookedNumber, out responseCode);
-                            }
+                        }
+                        else
+                        {
+                            CancelCommitedNumber(bookedNumber.BookedNumber, out responseCode);
                         }
                     }
                 }
                 registration.IsActive = false;
                 registration.TerminationDate = DateTime.Now;
                 registration.AccountStatus = (int)AccountStatus.Terminated;
+                registration.TerminationReason = terminationReason;
 
-                var userCreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive && x.PaymentType == 1);
+                var userCreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive);
                 if (userCreditcard != null)
                 {
                     userCreditcard.IsActive = false;
                 }
                 db.SaveChanges();
                 CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
                 responseCode = 0;
                 return true;
             }
