@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
             if (ClientContext.Instance["Email"] != null)
                 param.Add(new @params { key = "email", value = ClientContext.Instance["Email"] });
 
-            if (operation != (int)OperationType.ActivationSIM && operation != (int)OperationType.VerificationOnly && operation != (int)OperationType.LostSIM && operation != (int)OperationType.ReactivateSIM)
+            if (operation != (int)OperationType.ActivationSIM && operation != (int)OperationType.VerificationOnly && operation != (int)OperationType.LostSIM)
             {
                 LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
                 Response_Code = "-3";
@@ -50,9 +50,16 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
-                if (user != null && user.AccountStatus==(int)AccountStatus.ReActive)
+                if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
                 {
-                    operation = (int)OperationType.ReactivateSIM;
+                    operation = (int)OperationType.ActivationSIM;
+                }
+                else
+                {
+                    if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecovery)
+                    {
+                        operation = (int)OperationType.LostSIM;
+                    }
                 }
             }
 
@@ -183,9 +190,6 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                                             break;
                                         case (int)OperationType.LostSIM:
                                             HttpClientContext.Add("ResponseCode", "3000");
-                                            break;
-                                        case (int)OperationType.ReactivateSIM:
-                                            HttpClientContext.Add("ResponseCode", "4000");
                                             break;
                                     }
                                 }
