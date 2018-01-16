@@ -1441,52 +1441,50 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool TerminationAccount(string email, out int responseCode)
         {
-            LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
-            Core.CASService.BusinessBaseResponse NumberChangeResult = null;
-            using (WSCEntities db = new WSCEntities())
+            using (var db = new WSCEntities())
             {
-                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
-
-                if (registration != null)
-                {
-                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    if (bookednumber != null)
-                    {
-                        NumberChangeResult = CAS_ServicesIntegrationobj.TerminateCustomer(bookednumber.BookedNumber);
-                        if (NumberChangeResult.Code == "0")
-                        {
-                            UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive && x.PaymentType == 1);
-                            registration.IsActive = false;
-                            registration.TerminationDate = DateTime.Now;
-                            registration.AccountStatus = (int)AccountStatus.Terminated;
-                            usercreditcard.IsActive = false;
-                            CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                            db.SaveChanges();
-                            responseCode = 0;
-                            return true;
-                        }
-                        else
-                        {
-                            responseCode = -1;
-                            return false;
-                        }
-                    }
-                    else
-                    {
-
-                        responseCode = -2;
-                        return false;
-                    }
-
-                }
-                else
+                var registration = db.Registration.FirstOrDefault(x => x.Email == email);
+                if (registration == null)
                 {
                     responseCode = -1;
                     return false;
-
                 }
-            }
+                var bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.commit).ToList();
+                if (bookedNumbers != null && bookedNumbers.Any())
+                {
+                    foreach (var bookedNumber in bookedNumbers)
+                    {
+                        if (bookedNumber.BookingStatus == 1)
+                        {
+                            var casService = new Core.Integration.CAS_ServicesIntegration();
+                            var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
+                            if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) ||
+                                terminateCustomerResponse.Code != "0")
+                            {
+                                responseCode = -2;
+                                return false;
+                            }
+                            else
+                            {
+                                CancelCommitedNumber(bookedNumber.BookedNumber, out responseCode);
+                            }
+                        }
+                    }
+                }
+                registration.IsActive = false;
+                registration.TerminationDate = DateTime.Now;
+                registration.AccountStatus = (int)AccountStatus.Terminated;
 
+                var userCreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive && x.PaymentType == 1);
+                if (userCreditcard != null)
+                {
+                    userCreditcard.IsActive = false;
+                }
+                db.SaveChanges();
+                CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                responseCode = 0;
+                return true;
+            }
         }
 
 
@@ -2200,7 +2198,7 @@ namespace LP.WSC.Micro.ExternalApis
                             else
                             {
                                 PlanServices.NextRenewalDetails renewalDetail = GetNextPlanRenewalDetail(bookednumber);
-                                if(renewalDetail.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
+                                if (renewalDetail.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
                                 {
                                     CustomerScheduledActionObj.CurrentStatus.Name = eScheduledAction.Hibernation.ToString();
                                     CustomerScheduledActionObj.CurrentStatus.EffectiveDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(renewalDetail.HibernateStartDate));

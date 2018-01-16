@@ -524,7 +524,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
             else if (responseCode == -2)
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                Response.Response = (new ValidationMsg())[ResponseCode.ActiveNumberWasNotTerminated].Result;
             }
             else
             {
