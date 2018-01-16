@@ -54,6 +54,7 @@ namespace LP.WSC.Micro.CallBackService
                                 UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive && x.PaymentType == 1);
                                 registration.IsActive = false;
                                 registration.TerminationDate = DateTime.Now;
+                                registration.AccountStatus = (int)AccountStatus.Terminated;
                                 usercreditcard.IsActive = false;
                                 db.WSCAPISession.RemoveRange(db.WSCAPISession.Where(x => x.APIValue == registration.ID.ToString()).ToList());
                                 db.SaveChanges();

@@ -6,6 +6,7 @@ using System.Configuration;
 using System.Linq;
 using System.Net;
 using System.Runtime;
+using System.Runtime.Remoting.Messaging;
 using System.ServiceModel.Web;
 using System.Text;
 using System.Text.RegularExpressions;

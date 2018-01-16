@@ -24,7 +24,10 @@ namespace LP.WSC.Micro.DataContract.ActivationSIM
         GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus();
 
         [OperationContract]
-        LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN,string CVV, string reason);
+        LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason);
+
+        [OperationContract]
+        booleanResult ReactivateAccount(string email,string msisdn);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Activation/V1")]
@@ -42,7 +45,6 @@ namespace LP.WSC.Micro.DataContract.ActivationSIM
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "DeactivateSIM?MSISDN={MSISDN}&reason={reason}")]
         booleanResult DeactivateSIM(string MSISDN, string reason);
 
-
         [OperationContract]
         [WebInvoke(Method = "GET",
         ResponseFormat = WebMessageFormat.Json,
@@ -55,11 +57,16 @@ namespace LP.WSC.Micro.DataContract.ActivationSIM
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPostSignupProcessingStatus")]
         GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus();
 
-
         [OperationContract]
         [WebInvoke(Method = "GET",
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "LostSimOnlinePayment?MSISDN={MSISDN}&CVV={CVV}&reason={reason}")]
         LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason);
+
+        [OperationContract]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ReactivateAccount?email={email}&msisdn={msisdn}")]
+        booleanResult ReactivateAccount(string email, string msisdn);
     }
 }

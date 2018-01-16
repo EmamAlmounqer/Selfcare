@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.ActivationSIM;
@@ -119,5 +116,15 @@ namespace LP.WSC.Micro.ActivationSIM
                 return result;
             }
         }
+
+        public booleanResult ReactivateAccount(string email, string msisdn)
+        {
+            booleanResult result = new booleanResult();
+            Activation_SIM objActivation_SIM = new Activation_SIM();
+            ResponseCode responseCode = objActivation_SIM.ReactivateAccount(email,msisdn);
+            result.Response = (new ValidationMsg())[responseCode].Result;
+            return result;
+        }
+
     }
 }

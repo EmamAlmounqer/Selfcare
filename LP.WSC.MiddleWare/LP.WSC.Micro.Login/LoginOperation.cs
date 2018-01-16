@@ -122,6 +122,7 @@ namespace LP.WSC.Micro.Login
 
                 if (user != null)
                 {
+                        SkipPassword = user.AccountStatus == (int)AccountStatus.ReActive ? true : false;
                     if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && string.IsNullOrWhiteSpace(user.Password))))
                     {
 
@@ -129,14 +130,11 @@ namespace LP.WSC.Micro.Login
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
 
-                        if (string.IsNullOrEmpty(user.Password))
+                            if (string.IsNullOrEmpty(user.Password) || SkipPassword)
                         {
                             Response.loginStatus = LoginStatus.yourPasswordIsNotSet;
                             isPasswordSet = false;
                         }
-
-                     
-                       
                         UserProfileData = new UserProfileData()
                         {
 
@@ -155,13 +153,13 @@ namespace LP.WSC.Micro.Login
 
                         if (user.ScheduledActionDate != null)
                         {
-                            if (user.IsTerminationScheduled == true)
+                                if (user.IsTerminationScheduled == true && user.AccountStatus != (int)AccountStatus.Active)
                             {
                                 scheduledaction = (int)eScheduledAction.Termination;
                                 UserProfileData.ScheduledAction = scheduledaction;
                                 UserProfileData.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
                             }
-                            else if (user.IsPlanPaused == true)
+                                else if (user.IsPlanPaused == true && user.AccountStatus == (int)AccountStatus.Active)
                             {
                                 string bookednumber = GetActivatedNumber(user.ID);
                                 if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber) == false)
@@ -194,7 +192,7 @@ namespace LP.WSC.Micro.Login
                                 UserProfileData.FirstName = CustomerData.Data.firstname;
                                 UserProfileData.LastName = CustomerData.Data.lastname;
                                 UserProfileData.gender = CustomerData.Data.gender;
-                                UserProfileData.IsUnderRecurringPaymentAge= !string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
+                                    UserProfileData.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(CustomerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(CustomerData.Data?.birthdate) : false;
                                 if (CustomerData.Data.nationality != null)
                                 {
                                     UserProfileData.nationality = CustomerData.Data.nationality;
@@ -258,7 +256,8 @@ namespace LP.WSC.Micro.Login
                             {
                                 AssignInitialBookingToUserUsingDeviceId(user.ID, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
                             }
-                            catch(Exception ex){
+                                catch (Exception ex)
+                                {
 
                                 db.CRM_LogTransaction.Add(new CRM_LogTransaction() { Request = ex.ToString() });
                                 db.SaveChanges();
@@ -286,7 +285,7 @@ namespace LP.WSC.Micro.Login
                             {
                                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
                             }
-                            string DeviceID=string.Empty;
+                                string DeviceID = string.Empty;
                             if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
                             {
                                 DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
@@ -308,7 +307,7 @@ namespace LP.WSC.Micro.Login
                         return Response;
                     }
                 }
-
+               // }
             }
             Response.Email = null;
             return Response;
@@ -910,7 +909,7 @@ namespace LP.WSC.Micro.Login
         {
             using(WSCEntities db =new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && (x.AccountStatus==(int)AccountStatus.Active || x.AccountStatus == (int)AccountStatus.ReActive));
                 if(userreg != null)
                 {
                     return userreg.ID;

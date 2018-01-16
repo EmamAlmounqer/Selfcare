@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
 using System.ServiceModel;
-using System.Web;
 using LP.WSC.Core.General;
 
 using VMSA.Common.AuditLog;
@@ -16,7 +14,7 @@ namespace LP.WSC.Micro.ActivationSIM
         public ActivationResult ActivationSIM(string bookingcode, string SIMnumber)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "bookingcode", bookingcode } , { "SIMnumber", SIMnumber } };
+            var param = new Dictionary<string, object> { { "bookingcode", bookingcode }, { "SIMnumber", SIMnumber } };
 
             ActivationResult returnParam = new ActivationResult();
             using (Audit audit = new Audit(param, () => returnParam))
@@ -26,7 +24,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     using (ActivationSIMOperation opration = new ActivationSIMOperation())
                     {
 
-                        returnParam = opration.ActivationSIM(bookingcode,SIMnumber);
+                        returnParam = opration.ActivationSIM(bookingcode, SIMnumber);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ActivationSIM");
                         return returnParam;
@@ -49,7 +47,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     return returnParam;
                 }
-                catch (LoginIdExpireException )
+                catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     return returnParam;
@@ -101,7 +99,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     return returnParam;
                 }
-                catch (LoginIdExpireException )
+                catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     return returnParam;
@@ -153,7 +151,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     return returnParam;
                 }
-                catch (LoginIdExpireException )
+                catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     return returnParam;
@@ -161,7 +159,6 @@ namespace LP.WSC.Micro.ActivationSIM
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return returnParam;
                 }
@@ -171,7 +168,7 @@ namespace LP.WSC.Micro.ActivationSIM
         public GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {};
+            var param = new Dictionary<string, object> { };
 
             GetPostSignupProcessingStatusResult returnParam = new GetPostSignupProcessingStatusResult();
             using (Audit audit = new Audit(param, () => returnParam))
@@ -204,7 +201,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     return returnParam;
                 }
-                catch (LoginIdExpireException )
+                catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     return returnParam;
@@ -232,7 +229,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     using (ActivationSIMOperation opration = new ActivationSIMOperation())
                     {
 
-                        returnParam = opration.LostSimOnlinePayment(MSISDN,CVV, reason);
+                        returnParam = opration.LostSimOnlinePayment(MSISDN, CVV, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LostSimOnlinePayment");
                         return returnParam;
@@ -265,6 +262,56 @@ namespace LP.WSC.Micro.ActivationSIM
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public booleanResult ReactivateAccount(string email, string msisdn)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "email", email } };
+
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (ActivationSIMOperation opration = new ActivationSIMOperation())
+                    {
+                        returnParam = opration.ReactivateAccount(email, msisdn);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "ReactivateAccount");
+                        return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return returnParam;
                 }

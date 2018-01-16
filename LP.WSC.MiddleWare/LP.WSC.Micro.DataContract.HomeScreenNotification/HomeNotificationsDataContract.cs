@@ -35,8 +35,22 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         [DataMember]
         public string Text { set; get; }
         [DataMember]
+        public PresentationType Presentation { set; get; }
+        [DataMember]
         public List<HomeNotificationButtons> Buttons { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class PresentationType
+    {
+        [DataMember]
+        public string Category { set; get; }
+        [DataMember]
+        public string TemplateID { set; get; }
+    }
+
+
     [Serializable]
     [DataContract]
     public class HomeNotificationButtons

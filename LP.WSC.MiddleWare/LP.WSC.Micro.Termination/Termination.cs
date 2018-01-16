@@ -40,6 +40,7 @@ namespace LP.WSC.Micro.Termination
                             UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
                             registration.IsActive = false;
                             registration.TerminationDate = DateTime.Now;
+                            registration.AccountStatus = (int)AccountStatus.Terminated;
                             usercreditcard.IsActive = false;
                             CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
                             CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");

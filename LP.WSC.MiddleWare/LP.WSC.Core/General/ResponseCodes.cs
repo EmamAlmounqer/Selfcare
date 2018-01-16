@@ -185,7 +185,7 @@ namespace LP.WSC.Core.General
         [Description("Update Data Failed.")]
         [WSCEnumAttribute("-40")]
         UpdateDataFailed,
- [Description("id verified is expired.")]
+        [Description("id verified is expired.")]
         [WSCEnumAttribute("-41")]
         IdVerifiedIsExpired,
 
@@ -252,7 +252,7 @@ namespace LP.WSC.Core.General
         NewPasswordFormatInvalid,
 
 
-      
+
 
         [Description("Please select your call balance.")]
         [WSCEnumAttribute("-42")]
@@ -292,7 +292,7 @@ namespace LP.WSC.Core.General
         [Description("Payment is already confirmed")]
         [WSCEnumAttribute("-55")]
         PaymentIsAlreadyConfirmed,
-       
+
 
 
         #region CustomerDetails
@@ -1332,7 +1332,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-110")]
         InvalidParameter,
 
-  
+
 
         [Description("Invalid OperationType.")]
         [WSCEnumAttribute("-112")]
@@ -1476,18 +1476,18 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-5022")]
         thisNumberAlreadyActivated,
 
-[Description("you can't redeem canceled number")]
+        [Description("you can't redeem canceled number")]
         [WSCEnumAttribute("-5023")]
         youCanNotRedeemCanceledNumber,
 
-       [Description("failed to unfreeze, Id expired.")]
-[WSCEnumAttribute("-5024")]
+        [Description("failed to unfreeze, Id expired.")]
+        [WSCEnumAttribute("-5024")]
         FailedToUnfreezeIdExpired,
-[Description("failed to unfreeze, CC expired.")]
-[WSCEnumAttribute("-5025")]
+        [Description("failed to unfreeze, CC expired.")]
+        [WSCEnumAttribute("-5025")]
         FailedToUnfreezeCCExpired,
-[Description("failed to unfreeze, Id expired and CC expired.")]
-[WSCEnumAttribute("-5026")]
+        [Description("failed to unfreeze, Id expired and CC expired.")]
+        [WSCEnumAttribute("-5026")]
         FailedToUnfreezeIdExpiredAndCCExpired,
 
 
@@ -1509,7 +1509,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-8000")]
         ThereisnoBundleYouareSubscribedIn,
 
-       
+
         [Description("This user already exist in the queue.")]
         [WSCEnumAttribute("-8001")]
         RegExistInQ,
@@ -1590,7 +1590,7 @@ namespace LP.WSC.Core.General
         [Description("Invalid ID Format , please enter the ID separated by comma(,).")]
         [WSCEnumAttribute("-207")]
         InvalidForamtId,
-        
+
         [Description("Invalid planTypes Format , please enter the planTypes separated by comma(,).")]
         [WSCEnumAttribute("-208")]
         InvalidPlanTypesFormat,
@@ -1604,7 +1604,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-211")]
         Nosavedplanforthisuser,
 
- [Description("the Difference between FromDate and ToDate more than 90 day.")]
+        [Description("the Difference between FromDate and ToDate more than 90 day.")]
         [WSCEnumAttribute("-212")]
         theDifferenceBetweenFromDateAndToDateMoreThan90Day,
 
@@ -1811,7 +1811,7 @@ namespace LP.WSC.Core.General
         [Description("No free captains found to serve this booking.")]
         [WSCEnumAttribute("-357")]
         NoFreeCaptainsFoundToServeThisBooking,
-        
+
         [Description("Invalid Input Value ContentBase64")]
         [WSCEnumAttribute("-358")]
         InvalidInputValueContentBase64,
@@ -2118,6 +2118,13 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-559")]
         SelectedPhoneNumberCanNotBeUnreserved,
 
+        [Description("This email already activated.")]
+        [WSCEnumAttribute("-560")]
+        ThisEmailAlreadyActivated,
+
+        [Description("This email already in reactivate process.")]
+        [WSCEnumAttribute("-561")]
+        ThisEmailAlreadyInReactivateProcess,
 
         [Description("General Error From CAS.")]
         [WSCEnumAttribute("560")]
