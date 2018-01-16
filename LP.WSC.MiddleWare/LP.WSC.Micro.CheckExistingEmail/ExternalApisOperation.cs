@@ -769,5 +769,25 @@ namespace LP.WSC.Micro.ExternalApis
             };
             return response;
         }
+
+        /// <summary>
+        /// check is the Account Recovery in mode
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <param name="msisdn">Phone number</param>
+        /// <param name="vanityLevel">Vanity level</param>
+        /// <returns>Reservation response</returns>
+        public booleanResult IsAccountRecovery(string email)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.IsAccountRecovery(email, out responseCode);
+            booleanResult response = new booleanResult
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
+            return response;
+        }
+
     }
 }

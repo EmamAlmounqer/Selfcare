@@ -465,6 +465,7 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = 0;
                     CustomerDetailsResponseobj.RegistrationDate = UserReg.DateTime;
                     CustomerDetailsResponseobj.DeviceId = UserReg.DeviceId;
+                    CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     return CustomerDetailsResponseobj;
                 }
                 else
@@ -483,11 +484,19 @@ namespace LP.WSC.Micro.ExternalApis
                 Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
                 if (user != null)
                 {
+                  
                     opreation = new CheckOperation();
-                    if (user.AccountStatus == (int)AccountStatus.ReActive)
+                    if (user.AccountStatus == (int)AccountStatus.AccountRecovery)
                     {
-                        opreation.Opreation = (int)OperationType.ReactivateSIM;
-                        opreation.OpreationDescription = OperationType.ReactivateSIM.ToString();
+                        opreation.Opreation = (int)OperationType.LostSIM;
+                        opreation.OpreationDescription = OperationType.LostSIM.ToString();
+                        responseCode = 0;
+                        return opreation;
+                    }
+                    if (user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
+                    {
+                        opreation.Opreation = (int)OperationType.ActivationSIM;
+                        opreation.OpreationDescription = OperationType.ActivationSIM.ToString();
                         responseCode = 0;
                         return opreation;
                     }
@@ -677,11 +686,9 @@ namespace LP.WSC.Micro.ExternalApis
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
-                    if (number.Registration.AccountStatus == (int)AccountStatus.ReActive)
-                    {
-                        number.Registration.AccountStatus = (int)AccountStatus.Active;
-                        number.Registration.IsActive = true;
-                    }
+                    number.Registration.AccountStatus = (int)AccountStatus.Active;
+                    number.Registration.IsActive = true;
+
                     bool InitialToChangeNumber = number.ReservationStatus == (int)ReservationType.InitialToChangeNumber ? true : false;
                     if (InitialToChangeNumber)
                     {
@@ -2881,7 +2888,28 @@ namespace LP.WSC.Micro.ExternalApis
                 return registration.ID;
             }
         }
+        public bool IsAccountRecovery(string email, out ResponseCode responseCode)
+        {
+            using (var db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
+                if (user == null)
+                {
+                    responseCode = ResponseCode.InvalidEmail;
+                    return false;
+                }
+                if (user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || user.AccountStatus == (int)AccountStatus.AccountRecovery)
+                {
+                    responseCode = ResponseCode.Success;
+                    return true;
+                }
+                else
+                {
+                    responseCode = ResponseCode.FAILED;
+                    return false;
+                }
+            }
+        }
     }
-
 
 }

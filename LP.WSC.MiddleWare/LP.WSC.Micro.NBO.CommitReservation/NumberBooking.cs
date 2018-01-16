@@ -26,6 +26,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
         private int autCancelResID = (int)ReservationType.autoCancel;
         private int refunded = (int)ReservationType.Return;
         private int Termination = (int)ReservationType.Termination;
+        private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
@@ -66,7 +67,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                     responseCode = 13;
                     return commitResult;
                 }
-                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 if (booked_numbers != null)
                 {
                     bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);

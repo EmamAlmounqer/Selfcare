@@ -74,6 +74,10 @@ namespace LP.WSC.Micro.LoginV2
             }
         }
 
+        public LoginData LoginByDeviceID()
+        {
+            throw new NotImplementedException();
+        }
 
         public booleanResult LogOut(bool AllSessions)
         {

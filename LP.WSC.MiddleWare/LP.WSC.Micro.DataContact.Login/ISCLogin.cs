@@ -20,6 +20,9 @@ namespace LP.WSC.Micro.DataContact.Login
 
         [OperationContract]
         booleanResult UnRegistr(string Email,string Password);
+
+        [OperationContract]
+        LoginData LoginByDeviceID();
     }
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Login/V1")]
     public interface ILogin
@@ -53,6 +56,11 @@ namespace LP.WSC.Micro.DataContact.Login
         [WebInvoke(Method = "GET", ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Bare,
          UriTemplate = "UnRegistr?Email={Email}&Password={Password}")]
         booleanResult UnRegistr(string Email, string Password);
+
+        [OperationContract]
+        [WebInvoke(Method = "GET", ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Bare,
+        UriTemplate = "LoginByDeviceID")]
+        LoginData LoginByDeviceID();
 
     }
 }

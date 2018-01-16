@@ -241,8 +241,8 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             using (WSCEntities db = new WSCEntities())
             {
 
-                userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID || (x.DeviceId == deviceId && x.RegId == -1));
-                UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString() || (x.DeviceId == deviceId && x.RegId == "-1"));
+                userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
+                UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString());
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 if (bookednumber != null && bookednumber.PromotionID != null)
                     result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));

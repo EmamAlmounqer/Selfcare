@@ -224,5 +224,55 @@ namespace LP.WSC.Micro.Login
                 }
             }
         }
+
+        public LoginData LoginByDeviceID()
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {};
+            LoginData returnParam = new LoginData();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (LoginOperation wscOperation = new LoginOperation())
+                    {
+                        returnParam = wscOperation.LoginByDeviceID();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "LoginByDeviceID");
+                        return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    returnParam.Response.ErrorMessage = ex.Message;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    return returnParam;
+                }
+            }
+        }
     }
 }

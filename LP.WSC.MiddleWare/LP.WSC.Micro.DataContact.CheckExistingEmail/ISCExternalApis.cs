@@ -120,5 +120,15 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         /// <returns>Reservation response</returns>
         [OperationContract(Name = "ReserveNumber")]
         ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel);
+
+        /// <summary>
+        /// check is the Account Recovery in mode
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <param name="msisdn">Phone number</param>
+        /// <param name="vanityLevel">Vanity level</param>
+        /// <returns>Reservation response</returns>
+        [OperationContract(Name = "IsAccountRecovery")]
+        booleanResult IsAccountRecovery(string email);
     }
 }

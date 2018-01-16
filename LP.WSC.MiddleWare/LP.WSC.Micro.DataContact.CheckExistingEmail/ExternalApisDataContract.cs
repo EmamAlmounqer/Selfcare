@@ -88,6 +88,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int FlowStatus { set; get; }
         [DataMember]
         public string DeviceId { set; get; }
+        [DataMember]
+        public bool IsAccountRecovery { set; get; }
 
 
     }

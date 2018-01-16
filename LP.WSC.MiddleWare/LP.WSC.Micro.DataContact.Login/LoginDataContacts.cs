@@ -154,6 +154,9 @@ namespace LP.WSC.Micro.DataContact.Login
         yourPasswordIsNotSet,
         [EnumMember]
         NewlyRegistered,
+        [EnumMember]
+        Terminated,
+
     }
     [Serializable]
     [DataContract]

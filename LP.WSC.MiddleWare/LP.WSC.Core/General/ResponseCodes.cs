@@ -770,6 +770,9 @@ namespace LP.WSC.Core.General
         [Description("Transaction blocked by fraud check.")]
         [WSCEnumAttribute("-7103")]
         TransactionBlockedByFraud,
+        [Description("your credit card already registered.")]
+        [WSCEnumAttribute("-7104")]
+        YourCreditCardAlreadyRegistered,
 
         #endregion CreditManagement
 
@@ -1251,6 +1254,10 @@ namespace LP.WSC.Core.General
         [Description("Invalid number of plans.")]
         [WSCEnumAttribute("-2043")]
         InvalidNumberOfPlans,
+
+        [Description("You can't cancel your own number.")]
+        [WSCEnumAttribute("-2043")]
+        YouCanNotCancelYourOwnNumber,
 
         #endregion BookingNumber
 

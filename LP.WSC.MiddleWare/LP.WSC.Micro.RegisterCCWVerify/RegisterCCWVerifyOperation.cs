@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             }
             else if (responseCode == 9)
             {
-                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.YouAreAlreadyHaveCreditCard].Result;
+                RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.YourCreditCardAlreadyRegistered].Result;
             }
             else if (responseCode == 16)
                 RegisterCreditCardWithVerificationResults.Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result;

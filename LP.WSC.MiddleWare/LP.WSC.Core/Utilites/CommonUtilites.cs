@@ -1108,7 +1108,11 @@ namespace LP.WSC.Core.Utilites
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId);
                 DeliveryRequest delivery = null;
                 CRMWrapper CRMIntegration = new CRMWrapper();
-                Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
+                Response = null;
+                if (!string.IsNullOrEmpty(user.CustomerID))
+                {
+                    Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
+                }
                 #region CheckDeliveryInfo
                 bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
                 bool IsTripEnded = false;
@@ -1779,6 +1783,8 @@ namespace LP.WSC.Core.Utilites
         MNPInitial = 11,
         [EnumMember]
         MNPRejected = 12,
+        [EnumMember]
+        Recovery = 13,
     }
 
         [Serializable]
@@ -2423,7 +2429,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         ActivationSIM = 5,
         [EnumMember]
-        ReactivateSIM = 6,
+        LostSIMAndReactivate = 6,
     }
 
     [Serializable]
@@ -2555,7 +2561,8 @@ namespace LP.WSC.Core.Utilites
     {
         Active = 1,
         Terminated = 2,
-        ReActive=3,
+        AccountRecovery = 3,
+        AccountRecoveryWithNewSIMActivation = 4,
     }
 
     public static class SREPaymentActions

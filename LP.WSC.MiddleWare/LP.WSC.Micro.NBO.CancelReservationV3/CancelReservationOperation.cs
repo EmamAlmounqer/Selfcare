@@ -22,17 +22,19 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
             int regId = 0;
             string DeviceID = null;
             string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            Registration user = null;
+            using (WSCEntities db = new WSCEntities())
             {
-                Email = ClientContext.Instance["Email"].Trim();
-                regId = int.Parse(ClientContext.Instance["RegId"]);
-            }
-            else if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-            {
-                DeviceID = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                using (WSCEntities db = new WSCEntities())
+                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
                 {
-                    var user = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    Email = ClientContext.Instance["Email"].Trim();
+                    regId = int.Parse(ClientContext.Instance["RegId"]);
+                    user = db.Registration.FirstOrDefault(x => x.ID==regId);
+                }
+                else if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                {
+                    DeviceID = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    user = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     if (user != null)
                     {
                         regId = user.ID;
@@ -43,17 +45,19 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
                         return Result;
                     }
                 }
-            }
-            else
-            {
-                Result.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
-                return Result;
-            }
-            using (WSCEntities db = new WSCEntities())
-            {
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                    return Result;
+                }
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
                 {
                     MSISDN = COUNTRY_CODE + MSISDN;
+                }
+                if (user.AccountStatus == (int)AccountStatus.AccountRecovery && user.Booked_Numbers.Any(p=>p.BookedNumber==MSISDN && p.BookingStatus==2 && (p.ReservationStatus==(int)ReservationType.initial|| p.ReservationStatus == (int)ReservationType.commit)))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
+                    return Result;
                 }
                 Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                 var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();

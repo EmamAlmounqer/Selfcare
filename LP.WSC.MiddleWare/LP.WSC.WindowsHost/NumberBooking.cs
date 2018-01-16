@@ -56,7 +56,7 @@ namespace LP.WSC.WindowsHost
                                x.ReservationStatus == (int)ReservationType.MNPInitial
                               || x.ReservationStatus == (int)ReservationType.commit
                ) &&
-                x.BookingStatus == 0).Take(500).ToList();
+               (x.BookingStatus == 0||x.BookingStatus==2)).Take(500).ToList();
 
                     foreach (Booked_Numbers number in reservedNumbers)
                     {
@@ -216,7 +216,7 @@ namespace LP.WSC.WindowsHost
                         number.ReservationStatus = (int)ReservationType.autoCancel;
                         number.CancelReservationTime = DateTime.Now;
                         UpdatePromoCode(number.PromotionID ?? 0);
-                        if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2"&& number.RegId!=0)
+                        if (number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2")
                         {
                             CancelUserSelectedPlan(number.Registration);
                         }
@@ -268,7 +268,8 @@ namespace LP.WSC.WindowsHost
             using (WSCEntities db = new WSCEntities())
             {
                 UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == registration.ID);
-                if (userOldPlan != null && userOldPlan.ServicePaymentId != null)
+                UserCreditCard usercreditcard= db.UserCreditCard.FirstOrDefault(p => p.RegID == registration.ID && p.IsActive);
+                if (userOldPlan != null && usercreditcard==null)
                 {
                     userOldPlan.RegId = -1;
                     db.SaveChanges();

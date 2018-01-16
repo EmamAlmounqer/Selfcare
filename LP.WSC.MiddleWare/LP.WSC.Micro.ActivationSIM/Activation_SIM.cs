@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.ActivationSIM
         private static string Response_Code = System.Configuration.ConfigurationManager.AppSettings["NOBILL_Response_Code"]??"ok";
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
+        private string InitialReserveForOwnedNumberPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveForOwnedNumberPeriod"];
         private string CRMBlockedReason = System.Configuration.ConfigurationManager.AppSettings["CRMBlockedReason"];
 
         /// <summary>
@@ -245,59 +246,80 @@ namespace LP.WSC.Micro.ActivationSIM
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-                if (user != null && user.AccountStatus == (int)AccountStatus.Terminated)
+                if ((user != null && user.AccountStatus==null && !user.IsActive) || (user != null && user.AccountStatus != null && user.AccountStatus == (int)AccountStatus.Terminated))
                 {
+                    LP.WSC.Core.CRMIntegration.ReactivateCustomerResponse reactivateCustomerResponse = new Core.CRMIntegration.ReactivateCustomerResponse();
+                    reactivateCustomerResponse = LP.WSC.Core.CRMIntegration.CRMWrapper.ReactivateCustomer(new LP.WSC.Core.CRMIntegration.ReactivateCustomerRequest() { contactid = user.CustomerID, email = user.Email });
+                    if (reactivateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                    {
+                        responseCode = ResponseCode.CRMGeneralError;
+                        return responseCode;
+                    }
                     #region **********************************************Reserve Number for Terminated Account*************************************************
-
                     if (!string.IsNullOrEmpty(msisdn))
                     {
+                        CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                         msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-                        DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
                         string bookingCode = BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
                         NobillCommunicator.NumberManagementCalls.NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
                         Booked_Numbers userNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == msisdn && p.RegId == user.ID);
-                        CAS_ServicesIntegration.INNumberStatus numberStatus = CAS_ServicesIntegration.INNumberStatus.Terminated;
-                        if (userNumber != null && (numberStatus == CAS_ServicesIntegration.INNumberStatus.ActiveWitSameAccount || numberStatus == CAS_ServicesIntegration.INNumberStatus.FrozenWitSameAccount))
+                        var customerNumberStatus = cas_ServicesIntegration.GetCustomerNumberStatus(userNumber.BookedNumber, userNumber.Registration.CustomerID);
+                        if (customerNumberStatus != null)
                         {
-                            db.Booked_Numbers.Add(new Booked_Numbers()
+                            if (userNumber != null && (customerNumberStatus.INNumberStatus == INNumberStatus.ActiveWitSameAccount || customerNumberStatus.INNumberStatus == INNumberStatus.FrozenWitSameAccount))
                             {
-                                RegId = user.ID,
-                                BookedNumber = msisdn,
-                                ReservationTime = DateTime.Now,
-                                ReservationStatus = (int)ReservationType.initial,
-                                BookingStatus = 0,
-                                NumberBookingCode = bookingCode,
-                                BookingExpiryDate = InitialexpiryDate,
-                                Email = email,
-                                UserIP = HttpContext.Current.Items["UserIP"].ToString(),
-                                VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
-                            });
-                        }
-                        else if (userNumber != null && numberStatus == CAS_ServicesIntegration.INNumberStatus.Terminated)
-                        {
-                            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
-                            {
-                                int reserveNumberResponseCode = NumberBookingAPIs.ReserveVanityNumber(msisdn, numberResponse.Number.Category);
-                                if (reserveNumberResponseCode != 0)
+                                DateTime InitialexpiryDate = Intervalfun(InitialReserveForOwnedNumberPeriod);
+                                if (!user.Booked_Numbers.Any(p => p.BookedNumber == msisdn && p.BookingExpiryDate>DateTime.Now && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
                                 {
-                                    responseCode = ResponseCode.PhoneNumberAlreadyReserved;
+                                    db.Booked_Numbers.Add(new Booked_Numbers()
+                                    {
+                                        RegId = user.ID,
+                                        BookedNumber = msisdn,
+                                        ReservationTime = DateTime.Now,
+                                        ReservationStatus = (int)ReservationType.initial,
+                                        BookingStatus = 2,
+                                        NumberBookingCode = bookingCode,
+                                        BookingExpiryDate = InitialexpiryDate,
+                                        Email = email,
+                                        UserIP = HttpContext.Current.Items["UserIP"].ToString(),
+                                        VanityLevelId = userNumber.VanityLevelId
+                                    });
+                                    user.AccountStatus = (int)AccountStatus.AccountRecovery;
+                                    db.SaveChanges();
+                                }
+                            }
+                            else if (userNumber != null && customerNumberStatus.INNumberStatus == INNumberStatus.Terminated)
+                            {
+                                if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+                                {
+                                    int reserveNumberResponseCode = NumberBookingAPIs.ReserveVanityNumber(msisdn, numberResponse.Number.Category);
+                                    if (reserveNumberResponseCode != 0)
+                                    {
+                                        responseCode = ResponseCode.PhoneNumberAlreadyReserved;
+                                        return responseCode;
+                                    }
+                                    DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                                    db.Booked_Numbers.Add(new Booked_Numbers()
+                                    {
+                                        RegId = user.ID,
+                                        BookedNumber = msisdn,
+                                        ReservationTime = DateTime.Now,
+                                        ReservationStatus = (int)ReservationType.initial,
+                                        BookingStatus = 0,
+                                        NumberBookingCode = bookingCode,
+                                        BookingExpiryDate = InitialexpiryDate,
+                                        Email = email,
+                                        UserIP = HttpContext.Current.Items["UserIP"].ToString(),
+                                        VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
+                                    });
+                                    db.SaveChanges();
+                                    user.AccountStatus = (int)AccountStatus.AccountRecoveryWithNewSIMActivation;
+                                }
+                                else
+                                {
+                                    responseCode = ResponseCode.NoAvailablePhoneNumbersFound;
                                     return responseCode;
                                 }
-                                db.Booked_Numbers.Add(new Booked_Numbers()
-                                {
-                                    RegId = user.ID,
-                                    BookedNumber = msisdn,
-                                    ReservationTime = DateTime.Now,
-                                    ReservationStatus = (int)ReservationType.initial,
-                                    BookingStatus = 0,
-                                    NumberBookingCode = bookingCode,
-                                    BookingExpiryDate = InitialexpiryDate,
-                                    Email = email,
-                                    UserIP = HttpContext.Current.Items["UserIP"].ToString(),
-                                    VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
-                                });
-
-                                db.SaveChanges();
                             }
                             else
                             {
@@ -307,18 +329,19 @@ namespace LP.WSC.Micro.ActivationSIM
                         }
                         else
                         {
-                            responseCode = ResponseCode.NoAvailablePhoneNumbersFound;
+                            responseCode = ResponseCode.GeneralErrorFromCAS;
                             return responseCode;
                         }
                     }
 
                     #endregion **********************************************Reserve Number for Terminated Account*************************************************
 
-
-                    user.AccountStatus = (int)AccountStatus.ReActive;
                     user.Password = null;
-                    user.IsEmailVerified = false;
                     user.IsSubscribed = false;
+                    user.IsActive = true;
+                    user.IsTerminationScheduled = false;
+                    user.IsPlanPaused = false;
+                    user.TerminationDate = null;
                     List<UserSelectedPlan> userSelectedPlans = db.UserSelectedPlan.Where(p => p.RegId == user.ID).ToList();
                     foreach (UserSelectedPlan plan in userSelectedPlans)
                     {
@@ -327,11 +350,11 @@ namespace LP.WSC.Micro.ActivationSIM
                     db.SaveChanges();
                     responseCode = ResponseCode.Success;
                 }
-                else if (user != null && user.AccountStatus != (int)AccountStatus.Active)
+                else if (user != null && user.AccountStatus == (int)AccountStatus.Active)
                 {
                     responseCode = ResponseCode.ThisEmailAlreadyActivated;
                 }
-                else if (user != null && user.AccountStatus != (int)AccountStatus.ReActive)
+                else if (user != null && (user.AccountStatus == (int)AccountStatus.AccountRecovery || user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation))
                 {
                     responseCode = ResponseCode.ThisEmailAlreadyInReactivateProcess;
                 }

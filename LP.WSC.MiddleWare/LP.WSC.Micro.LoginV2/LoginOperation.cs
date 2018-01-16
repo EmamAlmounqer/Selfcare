@@ -105,7 +105,6 @@ namespace LP.WSC.Micro.LoginV2
             using (WSCEntities db = new WSCEntities())
             {
                 #region **********************************************Login using DeviceId*************************************************
-
                 if (string.IsNullOrEmpty(Email))
                 {
                     ClientContext.APISessionId(NewSessionId);
@@ -137,7 +136,7 @@ namespace LP.WSC.Micro.LoginV2
                     {
                         user = new Registration()
                         {
-                            Email = Email,
+                            Email = string.Empty,
                             AcountStatus = (int)StatusCode.RegisteredInWSC,
                             DateTime = DateTime.Now,
                             IsActive = true,
@@ -162,8 +161,13 @@ namespace LP.WSC.Micro.LoginV2
                 #endregion **********************************************Login using DeviceId*************************************************
                 else
                 {
-                    var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) && (z.AccountStatus == (int)AccountStatus.Active || z.AccountStatus == (int)AccountStatus.ReActive)).FirstOrDefault();
-
+                    var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+                    if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
+                    {
+                        Response.loginStatus = LoginStatus.Terminated;
+                        Response.Email = null;
+                        return Response;
+                    }
                     if (user != null)
                     {
                         int blockDurationInMin = 0;
@@ -180,7 +184,7 @@ namespace LP.WSC.Micro.LoginV2
                   
                     if (user != null)
                     {
-                        SkipPassword = user.AccountStatus == (int)AccountStatus.ReActive ? true : false;
+                        SkipPassword = user.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                         if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && string.IsNullOrWhiteSpace(user.Password))))
                         {
 
@@ -194,7 +198,7 @@ namespace LP.WSC.Micro.LoginV2
                                 isPasswordSet = false;
                             }
 
-                            if (user.AccountStatus == (int)AccountStatus.ReActive) 
+                            if (user.AccountStatus == (int)AccountStatus.AccountRecovery) 
                             {
                                 user.CustomerID = "CUAT - 00218082";
                                 //TODO : CRM ReadCustomer 
@@ -493,6 +497,11 @@ namespace LP.WSC.Micro.LoginV2
                 logindata.Response.ErrorMessage = string.Format(logindata.Response.ErrorMessage, "your account will be released after " + ClientContext.Instance["ReleaseBlockedTime"] + " minutes");
                 logindata.ReleaseBlockedTime = ClientContext.Instance["ReleaseBlockedTime"];
 
+                return logindata;
+            }
+            if (logindata.ValidationResponse.loginStatus == LoginStatus.Terminated)
+            {
+                logindata.Response = validationMsg[ResponseCode.YourEmailAlreadyTerminated].Result;
                 return logindata;
             }
             logindata.Response = validationMsg[ResponseCode.Failure].Result;
@@ -973,7 +982,7 @@ namespace LP.WSC.Micro.LoginV2
         {
             using(WSCEntities db =new WSCEntities())
             {
-                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && (x.AccountStatus==(int)AccountStatus.Active || x.AccountStatus == (int)AccountStatus.ReActive));
+                var userreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if(userreg != null)
                 {
                     return userreg.ID;

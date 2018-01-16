@@ -103,6 +103,12 @@ namespace LP.WSC.Core.CRMIntegration
         public string endofcallbalancenotification { get; set; }
         public string missedcallnotification { get; set; }
     }
+ public class ReactivateCustomerRequest
+    {
+        public string contactid { get; set; }
+        public string email { get; set; }
+    }
+
 
     public class ReadCustomerResponse
     {
@@ -110,6 +116,14 @@ namespace LP.WSC.Core.CRMIntegration
         public string Status { get; set; }
         public CustomerDetails Data { get; set; }
     }
+
+    public class ReactivateCustomerResponse
+    {
+        public int StatusCode { get; set; }
+        public string Status { get; set; }
+        public CustomerDetails Data { get; set; }
+    }
+
     public class CustomerDetails
     {
         public string contactid { get; set; }
