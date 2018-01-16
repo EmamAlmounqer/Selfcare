@@ -81,6 +81,10 @@ namespace LP.WSC.Micro.Login_SNS
             }
         }
 
+        public LoginData LoginByDeviceID()
+        {
+            return new LoginData();
+        }
 
         public booleanResult LogOut(bool AllSessions)
         {
