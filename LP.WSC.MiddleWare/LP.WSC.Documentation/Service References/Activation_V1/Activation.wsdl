@@ -33,6 +33,12 @@
   <wsdl:message name="IActivationSIM_GetPostSignupProcessingStatus_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetPostSignupProcessingStatusResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationSIM_LostSimOnlinePayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:LostSimOnlinePayment" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_LostSimOnlinePayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LostSimOnlinePaymentResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationSIM">
     <wsdl:operation name="ActivationSIM">
       <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIM" message="tns:IActivationSIM_ActivationSIM_InputMessage" />
@@ -49,6 +55,10 @@
     <wsdl:operation name="GetPostSignupProcessingStatus">
       <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignupProcessingStatus" message="tns:IActivationSIM_GetPostSignupProcessingStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignupProcessingStatusResponse" message="tns:IActivationSIM_GetPostSignupProcessingStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LostSimOnlinePayment">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnlinePayment" message="tns:IActivationSIM_LostSimOnlinePayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnlinePaymentResponse" message="tns:IActivationSIM_LostSimOnlinePayment_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
 </wsdl:definitions>

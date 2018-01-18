@@ -2145,6 +2145,9 @@ namespace LP.WSC.Core.General
         [Description("This Account Is Not Terminated.")]
         [WSCEnumAttribute("-561")]
         ThisAccountIsNotTerminated,
+        [Description("No Plans Selected")]
+        [WSCEnumAttribute("-563")]
+        NoPlansSelected,
         // 600 to 650 resreved to ahmmad m 
 
     }

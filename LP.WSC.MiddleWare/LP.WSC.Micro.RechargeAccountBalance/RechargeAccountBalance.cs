@@ -686,7 +686,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             planPrice = GetPackagesPricing(planList);
                             if (planPrice == 0)
                             {
-                                resultCode = Client.GetAvailableServices(new List<int>() { 1, 3, 4 }, out availableServices);
+                                resultCode = Client.GetAvailableServices(new List<int>() { 1, 3, 4 },null, out availableServices);
                                 foreach (PlanServices.Service item in availableServices)
                                 {
                                     if (planList.Any(p => p == item.Id))

@@ -202,6 +202,9 @@ namespace LP.WSC.Documentation.HomeNotifications_V1 {
         private int NotificationIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Documentation.HomeNotifications_V1.PresentationType PresentationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PriorityField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -247,6 +250,19 @@ namespace LP.WSC.Documentation.HomeNotifications_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Documentation.HomeNotifications_V1.PresentationType Presentation {
+            get {
+                return this.PresentationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PresentationField, value) != true)) {
+                    this.PresentationField = value;
+                    this.RaisePropertyChanged("Presentation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int Priority {
             get {
                 return this.PriorityField;
@@ -281,6 +297,68 @@ namespace LP.WSC.Documentation.HomeNotifications_V1 {
                 if ((object.ReferenceEquals(this.TypeField, value) != true)) {
                     this.TypeField = value;
                     this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PresentationType", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.HomeNotificatio" +
+        "ns")]
+    [System.SerializableAttribute()]
+    public partial class PresentationType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TemplateIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Category {
+            get {
+                return this.CategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CategoryField, value) != true)) {
+                    this.CategoryField = value;
+                    this.RaisePropertyChanged("Category");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TemplateID {
+            get {
+                return this.TemplateIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TemplateIDField, value) != true)) {
+                    this.TemplateIDField = value;
+                    this.RaisePropertyChanged("TemplateID");
                 }
             }
         }
@@ -374,6 +452,67 @@ namespace LP.WSC.Documentation.HomeNotifications_V1 {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="HomeNotifications_V1.ISCHomeNotifications")]
+    public interface ISCHomeNotifications {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/GetHomeNotifications", ReplyAction="http://tempuri.org/ISCHomeNotifications/GetHomeNotificationsResponse")]
+        LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList GetHomeNotifications();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/GetHomeNotifications", ReplyAction="http://tempuri.org/ISCHomeNotifications/GetHomeNotificationsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList> GetHomeNotificationsAsync();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/DismissNotification", ReplyAction="http://tempuri.org/ISCHomeNotifications/DismissNotificationResponse")]
+        LP.WSC.Documentation.HomeNotifications_V1.booleanResult DismissNotification(int stripeID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/DismissNotification", ReplyAction="http://tempuri.org/ISCHomeNotifications/DismissNotificationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.booleanResult> DismissNotificationAsync(int stripeID);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface ISCHomeNotificationsChannel : LP.WSC.Documentation.HomeNotifications_V1.ISCHomeNotifications, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class SCHomeNotificationsClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.HomeNotifications_V1.ISCHomeNotifications>, LP.WSC.Documentation.HomeNotifications_V1.ISCHomeNotifications {
+        
+        public SCHomeNotificationsClient() {
+        }
+        
+        public SCHomeNotificationsClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public SCHomeNotificationsClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCHomeNotificationsClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCHomeNotificationsClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList GetHomeNotifications() {
+            return base.Channel.GetHomeNotifications();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList> GetHomeNotificationsAsync() {
+            return base.Channel.GetHomeNotificationsAsync();
+        }
+        
+        public LP.WSC.Documentation.HomeNotifications_V1.booleanResult DismissNotification(int stripeID) {
+            return base.Channel.DismissNotification(stripeID);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.booleanResult> DismissNotificationAsync(int stripeID) {
+            return base.Channel.DismissNotificationAsync(stripeID);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/HomeNotification/V1", ConfigurationName="HomeNotifications_V1.IHomeScreenNotifications")]
     public interface IHomeScreenNotifications {
         
@@ -439,67 +578,6 @@ namespace LP.WSC.Documentation.HomeNotifications_V1 {
         
         public System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.booleanResult> DismissNotificationAsync(int notificationID) {
             return base.Channel.DismissNotificationAsync(notificationID);
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="HomeNotifications_V1.ISCHomeNotifications")]
-    public interface ISCHomeNotifications {
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/GetHomeNotifications", ReplyAction="http://tempuri.org/ISCHomeNotifications/GetHomeNotificationsResponse")]
-        LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList GetHomeNotifications();
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/GetHomeNotifications", ReplyAction="http://tempuri.org/ISCHomeNotifications/GetHomeNotificationsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList> GetHomeNotificationsAsync();
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/DismissNotification", ReplyAction="http://tempuri.org/ISCHomeNotifications/DismissNotificationResponse")]
-        LP.WSC.Documentation.HomeNotifications_V1.booleanResult DismissNotification(int stripeID);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCHomeNotifications/DismissNotification", ReplyAction="http://tempuri.org/ISCHomeNotifications/DismissNotificationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.booleanResult> DismissNotificationAsync(int stripeID);
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface ISCHomeNotificationsChannel : LP.WSC.Documentation.HomeNotifications_V1.ISCHomeNotifications, System.ServiceModel.IClientChannel {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class SCHomeNotificationsClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.HomeNotifications_V1.ISCHomeNotifications>, LP.WSC.Documentation.HomeNotifications_V1.ISCHomeNotifications {
-        
-        public SCHomeNotificationsClient() {
-        }
-        
-        public SCHomeNotificationsClient(string endpointConfigurationName) : 
-                base(endpointConfigurationName) {
-        }
-        
-        public SCHomeNotificationsClient(string endpointConfigurationName, string remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
-        }
-        
-        public SCHomeNotificationsClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
-        }
-        
-        public SCHomeNotificationsClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
-                base(binding, remoteAddress) {
-        }
-        
-        public LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList GetHomeNotifications() {
-            return base.Channel.GetHomeNotifications();
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.HomeNotificationsList> GetHomeNotificationsAsync() {
-            return base.Channel.GetHomeNotificationsAsync();
-        }
-        
-        public LP.WSC.Documentation.HomeNotifications_V1.booleanResult DismissNotification(int stripeID) {
-            return base.Channel.DismissNotification(stripeID);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.HomeNotifications_V1.booleanResult> DismissNotificationAsync(int stripeID) {
-            return base.Channel.DismissNotificationAsync(stripeID);
         }
     }
 }

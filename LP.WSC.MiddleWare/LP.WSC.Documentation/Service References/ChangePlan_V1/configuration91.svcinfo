@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="fXNKHhyvKWCGcG+ohICeZ6JBkR0=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="nAG9TvYjcwtkSyugSntZE5SmwGg=">
   <bindingConfigurations>
-    <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_ISCChangePlans">
+    <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_ISCChangePlans1">
       <properties>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_ISCChangePlans</serializedValue>
+          <serializedValue>BasicHttpBinding_ISCChangePlans1</serializedValue>
         </property>
         <property path="/closeTimeout" isComplexType="false" isExplicitlyDefined="true" clrType="System.TimeSpan, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -112,10 +112,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_ISCChangePlans" contract="ChangePlan_V1.ISCChangePlans" bindingType="basicHttpBinding" address="http://10.6.1.223/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/soap" bindingConfiguration="BasicHttpBinding_ISCChangePlans">
+    <endpoint name="BasicHttpBinding_ISCChangePlans1" contract="ChangePlan_V1.ISCChangePlans" bindingType="basicHttpBinding" address="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/soap" bindingConfiguration="BasicHttpBinding_ISCChangePlans1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.6.1.223/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/soap</serializedValue>
+          <serializedValue>http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/soap</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
@@ -124,7 +124,7 @@
           <serializedValue>basicHttpBinding</serializedValue>
         </property>
         <property path="/bindingConfiguration" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_ISCChangePlans</serializedValue>
+          <serializedValue>BasicHttpBinding_ISCChangePlans1</serializedValue>
         </property>
         <property path="/contract" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue>ChangePlan_V1.ISCChangePlans</serializedValue>
@@ -187,7 +187,7 @@
           <serializedValue>False</serializedValue>
         </property>
         <property path="/name" isComplexType="false" isExplicitlyDefined="true" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>BasicHttpBinding_ISCChangePlans</serializedValue>
+          <serializedValue>BasicHttpBinding_ISCChangePlans1</serializedValue>
         </property>
         <property path="/kind" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

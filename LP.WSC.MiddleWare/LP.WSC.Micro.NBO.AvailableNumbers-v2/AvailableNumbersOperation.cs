@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return response;
             }
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 HttpClientContext.Add("ResponseCode", "9");
             }

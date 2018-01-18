@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             int result = 0;
             string bookingCode = string.Empty;
             string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Email = ClientContext.Instance["Email"].Trim();
             }
@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             int result = 0;
             string bookingCode = string.Empty;
             string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Email = ClientContext.Instance["Email"].Trim();
             }
@@ -180,7 +180,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             NumberBooking numberBookingObj = new NumberBooking();
             int result = 0;
             string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Email = ClientContext.Instance["Email"].Trim();
             }

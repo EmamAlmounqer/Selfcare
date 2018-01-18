@@ -25,7 +25,7 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
             Registration user = null;
             using (WSCEntities db = new WSCEntities())
             {
-                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+                if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null|| ClientContext.Instance["RegId"] != null))
                 {
                     Email = ClientContext.Instance["Email"].Trim();
                     regId = int.Parse(ClientContext.Instance["RegId"]);

@@ -266,6 +266,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                         responseCode = 8;
                         return CreditCard;
                     }
+                    if(PlanIDs.Count == 0 || PlanIDs == null)
+                    {
+                        responseCode = 10;
+                        return CreditCard;
+                    }
                     var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
