@@ -3,9 +3,11 @@ using LP.WSC.DataAccess;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
+using System.Diagnostics;
 using System.Linq;
 using System.Net;
 using System.Runtime;
+using System.Runtime.InteropServices;
 using System.Runtime.Remoting.Messaging;
 using System.ServiceModel.Web;
 using System.Text;
@@ -84,8 +86,120 @@ namespace LP.WSC.Core.General
             {
                 LP.WSC.Core.Logs.Logs.Error(e, null);
             }
+            //finally
+            //{
 
 
+            //    if (System.Configuration.ConfigurationManager.AppSettings["GlobalMemoryRestriction"] != null)
+            //    {
+            //        System.Diagnostics.Process proc = Process.GetCurrentProcess();
+            //        int memsize = 0; // memsize in Megabyte
+            //        PerformanceCounter PC = new PerformanceCounter();
+            //        PC.CategoryName = "Process";
+            //        PC.CounterName = "Working Set - Private";
+            //        PC.InstanceName = GetProcessInstanceName(proc.Id) ?? "w3wp";
+            //        memsize = (Convert.ToInt32(PC.NextValue()) / (int)(1024)) / (int)(1024);
+            //        PC.Close();
+            //        PC.Dispose();
+            //        var ConfigMemoryRestriction = System.Configuration.ConfigurationManager.AppSettings["MemoryRestriction-" + ModuleName] ?? "0";
+            //        int MemoryRestriction = int.Parse(ConfigMemoryRestriction);
+            //        if (int.Parse(ConfigMemoryRestriction) <= 0)
+            //        {
+            //            var GlobalMemoryRestriction = int.Parse(System.Configuration.ConfigurationManager.AppSettings["GlobalMemoryRestriction"]);
+            //            MemoryRestriction = GlobalMemoryRestriction;
+            //        }
+            //        if (memsize > MemoryRestriction)
+            //        {
+            //            GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
+            //            GC.Collect();
+
+            //            //GC.Collect(GC.MaxGeneration);
+            //            //GC.WaitForPendingFinalizers();
+            //            //SetProcessWorkingSetSize(Process.GetCurrentProcess().Handle,
+            //            //    (UIntPtr)0xFFFFFFFF, (UIntPtr)0xFFFFFFFF);
+
+            //            SaveMemoryExecute(ModuleName, memsize, true);
+            //        }
+            //        else
+            //        {
+            //            SaveMemoryExecute(ModuleName, memsize, false);
+            //        }
+            //    }
+            //}
+
+
+        }
+        //[DllImport("kernel32.dll")]
+        //[return: MarshalAs(UnmanagedType.Bool)]
+        //private static extern bool SetProcessWorkingSetSize(IntPtr process,
+        //UIntPtr minimumWorkingSetSize, UIntPtr maximumWorkingSetSize);
+
+        private static void SaveMemoryExecute(string ModuleName,int Memsize, bool IsExecuted)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Latency latency = db.Latency.FirstOrDefault(x => x.ModuleName == ModuleName);
+                if (latency != null)
+                {
+                    if (IsExecuted)
+                    {
+                        latency.ExecuteCount += 1;
+                        latency.TotalTime = Memsize;
+                    }
+                    else
+                    {
+                        latency.NonExecuteCount += 1;
+                        latency.TotalTime = Memsize;
+                    }
+                }
+                else
+                {
+                    if (IsExecuted)
+                        latency = new Latency
+                        {
+                            ExecuteCount = 1,
+                            NonExecuteCount = 0,
+                            ModuleName = ModuleName,
+                            TotalTime = Memsize,
+                            MethodName = ModuleName
+                        };
+                    else
+                        latency = new Latency
+                        {
+                            ExecuteCount = 0,
+                            NonExecuteCount = 1,
+                            ModuleName = ModuleName,
+                            TotalTime = Memsize,
+                            MethodName = ModuleName
+                        };
+                    db.Latency.Add(latency);
+                }
+                db.SaveChanges();
+            }
+        }
+
+
+        private static string GetProcessInstanceName(int pid, string InstanceName = "w3wp")
+        {
+            PerformanceCounterCategory cat = new PerformanceCounterCategory("Process");
+
+            string[] instances = cat.GetInstanceNames().Where(z => z == InstanceName || z.StartsWith(InstanceName + "#")).ToArray();
+            foreach (string instance in instances)
+            {
+
+                using (PerformanceCounter cnt = new PerformanceCounter("Process",
+                "ID Process", instance, true))
+                {
+                    int val = (int)cnt.RawValue;
+
+                    if (val == pid)
+                    {
+                        return instance;
+                    }
+                }
+            }
+
+            return null;
         }
         internal static bool IsGuid(string candidate)
         {
@@ -299,8 +413,10 @@ namespace LP.WSC.Core.General
             }
             //finally
             //{
-            //    GCSettings.LargeObjectHeapCompactionMode = GCLargeObjectHeapCompactionMode.CompactOnce;
-            //    GC.Collect();
+
+            //    GC.Collect(GC.MaxGeneration);
+            //    GC.WaitForPendingFinalizers();
+            //    SetProcessWorkingSetSize(Process.GetCurrentProcess().Handle,(UIntPtr)0xFFFFFFFF, (UIntPtr)0xFFFFFFFF);
             //}
             ClientContext.ClearSession(APISessionId);
             GC.SuppressFinalize(this);

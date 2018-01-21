@@ -26,6 +26,9 @@ namespace LP.WSC.Micro.DataContract.Customer
 
         [OperationContract]
         SaveCustomerProductResponse SaveCustomerProduct(string productCode);
+
+        [OperationContract]
+        GetCustomerSavedProductResponse GetCustomerSavedProduct();
     }
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/CustomerVerified/V1")]
     public interface ICustomer
@@ -62,6 +65,13 @@ namespace LP.WSC.Micro.DataContract.Customer
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SaveCustomerProduct?productCode={productCode}")]
         SaveCustomerProductResponse SaveCustomerProduct(string productCode);
+
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetCustomerSavedProduct")]
+        GetCustomerSavedProductResponse GetCustomerSavedProduct();
 
     }
 

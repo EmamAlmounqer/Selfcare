@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 using System;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers
 {
+    [CustomInspectorBehavior]
     public class SCReserveNumbers : ISCReserveNumbersV2,IReserveNumbersV2
     {
         /// <summary>

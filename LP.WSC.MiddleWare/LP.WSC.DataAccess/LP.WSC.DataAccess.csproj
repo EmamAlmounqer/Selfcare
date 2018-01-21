@@ -216,6 +216,9 @@
     <Compile Include="IncreaseCreditLimitByCardLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="Latency.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="LoginProvider.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

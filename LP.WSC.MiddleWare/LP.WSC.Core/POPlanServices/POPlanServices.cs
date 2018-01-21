@@ -1,5 +1,7 @@
-﻿using System;
+﻿using LP.WSC.DataAccess;
+using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Linq;
 using System.ServiceModel;
 using System.Text;
@@ -9,9 +11,19 @@ namespace LP.WSC.Core.POPlanServices
 {
     public class POPlanServices : IDisposable
     {
+        private static ResultCode _resultCode;
+        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct")?? "1" ) ;
+        static POPlanServices()
+        {
+            _resultCode = new ResultCode
+            {
+                ErrorCode="000",
+                MessageDetails= "Success"
+            };
+        }
         public List<PredefinedPlan> GetPredefinedPlans(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
-            resultCode = new ResultCode();
+            resultCode = _resultCode;
             List<PredefinedPlan> predefinedPlan = new List<PredefinedPlan>();
             try
             {
@@ -34,7 +46,7 @@ namespace LP.WSC.Core.POPlanServices
 
         public List<Service> GetServices(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
-            resultCode = new ResultCode();
+            resultCode = _resultCode;
             List<Service> availableServices = new List<Service>();
             try
             {
@@ -57,7 +69,7 @@ namespace LP.WSC.Core.POPlanServices
 
         public List<LowBalanceService> GetLowBalanceFlags(string msisdn, out ResultCode resultCode)
         {
-            resultCode = new ResultCode();
+            resultCode = _resultCode;
             List<LowBalanceService> lowBalanceService = new List<LowBalanceService>();
             try
             {
@@ -79,15 +91,15 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-        public NextRenewalDetails GetNextRenewablePlansPrice(string msisdn, out ResultCode resultCode)
+        public PlanPrice GetNextRenewablePlansPrice(string msisdn, out ResultCode resultCode)
         {
-            resultCode = new ResultCode();
-            NextRenewalDetails nextRenewalDetails = new NextRenewalDetails();
+            resultCode = _resultCode;
+            PlanPrice planPrice = new PlanPrice();
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    nextRenewalDetails = client.GetNextRenewablePlansPrice(msisdn);
+                    planPrice = client.GetNextRenewablePlansPrice(msisdn);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -99,13 +111,13 @@ namespace LP.WSC.Core.POPlanServices
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewablePlansPrice", msisdn, ex);
             }
-            return nextRenewalDetails;
+            return planPrice;
         }
 
 
         public SubscriptionRecommendedPlans GetSubscriptionRecommendedPlans(string msisdn, out ResultCode resultCode)
         {
-            resultCode = new ResultCode();
+            resultCode = _resultCode;
             SubscriptionRecommendedPlans subscriptionRecommendedPlans = new SubscriptionRecommendedPlans();
             try
             {
@@ -127,9 +139,9 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-        public void GetNextRenewablePlansPrice(string msisdn, bool isTesting, out ResultCode resultCode)
+        public void CalculateAndNotifyPlanRecommendation(string msisdn, bool isTesting, out ResultCode resultCode)
         {
-            resultCode = new ResultCode();
+            resultCode = _resultCode;
 
             try
             {
@@ -148,6 +160,210 @@ namespace LP.WSC.Core.POPlanServices
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CalculateAndNotifyPlanRecommendation", "", ex);
             }
 
+        }
+
+        public void ApplyCustomerPlansScheduleStatus(string msisdn, eAutoRenewalScheduledActions RenewalScheduledActions,DateTime? effectiveDate,int subscriptionId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.ApplyCustomerPlansScheduleStatus(msisdn, RenewalScheduledActions,effectiveDate,subscriptionId );
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ApplyCustomerPlansScheduleStatus", msisdn, ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ApplyCustomerPlansScheduleStatus", "", ex);
+            }
+
+        }
+
+        public CustomerSubscriptionInfo GetCustomerSubscriptionInfo(string msisdn, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            CustomerSubscriptionInfo customerSubscriptionInfo = new CustomerSubscriptionInfo();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    customerSubscriptionInfo = client.GetCustomerSubscriptionInfo(msisdn);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetCustomerSubscriptionInfo", msisdn, ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetCustomerSubscriptionInfo", msisdn, ex);
+            }
+            return customerSubscriptionInfo;
+        }
+
+
+
+        public PlanPrice GetPackagePrice(List<int> serviceIds, int productCode, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            PlanPrice planPrice = new PlanPrice();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    planPrice = client.GetPackagePrice(serviceIds,productCode);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePrice", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePrice", "", ex);
+            }
+            return planPrice;
+        }
+
+
+        public NextRenewalDetails GetNextRenewalDetails(string MSISDN, int subscriptionId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            NextRenewalDetails nextRenewalDetails = new NextRenewalDetails();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    nextRenewalDetails = client.GetNextRenewalDetails(MSISDN, subscriptionId);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewalDetails", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewalDetails", "", ex);
+            }
+            return nextRenewalDetails;
+        }
+
+
+
+        public List<PaymentHistory> Subscribe(SubscribeRequest subscribeRequest, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PaymentHistory> paymentHistory = new List<PaymentHistory>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    paymentHistory= client.Subscribe(subscribeRequest);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-Subscribe", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-Subscribe", "", ex);
+            }
+            return paymentHistory;
+        }
+
+        public List<PlanPrice> GetPackagePriceList(int ProductCode, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PlanPrice> planPrice = new List<PlanPrice>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    planPrice = client.GetPackagePriceList(ProductCode);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
+            }
+            return planPrice;
+        }
+
+
+        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate,int subscriptionId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PlanPrice> planPrice = new List<PlanPrice>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.ChangeNextPlans(MSISDN,serviceIds ,changeDate,subscriptionId);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeNextPlans", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeNextPlans", "", ex);
+            }
+
+        }
+
+
+        public Service GetRecommendedBooster(string MSISDN, eServiceType serviceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            Service service = new Service();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    service= client.GetRecommendedBooster(MSISDN, serviceType);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetRecommendedBooster", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetRecommendedBooster", "", ex);
+            }
+            return service;
+        }
+
+        public int GetProductCode(int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserSelectedProduct userSelectedProduct = db.UserSelectedProduct.FirstOrDefault(x => x.RegID == regId);
+                if (userSelectedProduct != null)
+                    return Convert.ToInt32(userSelectedProduct.ProductCode);
+                else
+                    return DefaultProduct;
+
+            }
         }
 
         public void Dispose()

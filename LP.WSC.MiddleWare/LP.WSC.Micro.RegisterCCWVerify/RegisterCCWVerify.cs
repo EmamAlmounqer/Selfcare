@@ -794,7 +794,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             using (WSCEntities db = new WSCEntities())
             {
                 planIds = new List<int>();
-                Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
+                Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 if (userselectedplan != null)
                 {

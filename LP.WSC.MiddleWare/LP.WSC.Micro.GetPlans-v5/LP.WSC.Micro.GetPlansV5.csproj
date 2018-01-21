@@ -117,22 +117,6 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
     <None Include="Properties\PublishProfiles\GetPlans-v4.pubxml" />
-    <None Include="Service References\PricingServices\PricingServices1.wsdl" />
-    <None Include="Service References\PricingServices\PricingServices5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices51.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices52.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices53.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices54.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -141,13 +125,6 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\PricingServices\configuration91.svcinfo" />
-    <None Include="Service References\PricingServices\configuration.svcinfo" />
-    <None Include="Service References\PricingServices\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices1.disco" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -155,17 +132,9 @@
     <Compile Include="GetPlansOperation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCGetPlans.cs" />
-    <Compile Include="Service References\PricingServices\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\PricingServices\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
@@ -204,7 +173,7 @@
           <AutoAssignPort>True</AutoAssignPort>
           <DevelopmentServerPort>56790</DevelopmentServerPort>
           <DevelopmentServerVPath>/</DevelopmentServerVPath>
-          <IISUrl>http://localhost/LP.WSC.Micro.GetPlansV4</IISUrl>
+          <IISUrl>http://localhost/LP.WSC.Micro.GetPlansV5</IISUrl>
           <NTLMAuthentication>False</NTLMAuthentication>
           <UseCustomServer>False</UseCustomServer>
           <CustomServerUrl>

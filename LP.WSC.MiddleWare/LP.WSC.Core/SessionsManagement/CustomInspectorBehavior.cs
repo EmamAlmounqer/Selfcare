@@ -1,11 +1,14 @@
-﻿using System;
+﻿using LP.WSC.DataAccess;
+using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using System.Runtime.Remoting.Messaging;
 using System.ServiceModel;
 using System.ServiceModel.Channels;
 using System.ServiceModel.Description;
 using System.ServiceModel.Dispatcher;
 using System.ServiceModel.Web;
+using System.Threading.Tasks;
 using System.Web;
 using WCF.Validation.Engine;
 
@@ -19,6 +22,20 @@ namespace LP.WSC.Core.SessionsManagement
 
         public object AfterReceiveRequest(ref Message request, IClientChannel channel, InstanceContext instanceContext)
         {
+            //long ticks = DateTime.Now.Ticks;
+
+
+            //HttpApplication httpApps = HttpContext.Current.ApplicationInstance;
+            ////Get List of modules in module collections
+            //HttpModuleCollection httpModuleCollections = httpApps.Modules;
+            ////Response.Write("Total Number Active HttpModule : " + httpModuleCollections.Count.ToString() + "</br>");
+            ////Response.Write("<b>List of Active Modules</b>" + "</br>");
+            //string x = string.Empty;
+            //foreach (string activeModule in httpModuleCollections.AllKeys)
+            //{
+            //    x = x + activeModule + ";";
+            //}
+
             //#region
             //MessageBuffer buffer = request.CreateBufferedCopy(Int32.MaxValue);
             //Message msgCopy = buffer.CreateMessage();
@@ -106,8 +123,26 @@ namespace LP.WSC.Core.SessionsManagement
             return null;
         }
 
+        //public async Task CalcTime(object correlationState, string MethodName)
+        //{
+        //    long startime = (long)correlationState;
+
+        //    TimeSpan timetaken = new TimeSpan(DateTime.Now.Ticks - startime);
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        Latency lat = new Latency();
+        //        lat.Hosting = "IIS";
+        //        lat.TotalTime = (int)timetaken.TotalMilliseconds;
+        //        lat.MethodName = MethodName;
+        //        db.Latency.Add(lat);
+        //        db.SaveChanges();
+        //    }
+
+        //}
+
         public void BeforeSendReply(ref Message reply, object correlationState)
         {
+            //CalcTime(correlationState, WebOperationContext.Current.IncomingRequest.UriTemplateMatch.RelativePathSegments[0]);
             //MessageBuffer buffer = reply.CreateBufferedCopy(Int32.MaxValue);
             //reply = buffer.CreateMessage();
 

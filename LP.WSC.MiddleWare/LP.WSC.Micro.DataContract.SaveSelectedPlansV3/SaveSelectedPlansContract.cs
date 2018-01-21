@@ -114,7 +114,9 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public string Type { set; get; }
         [DataMember]
-        public int Value { set; get; }
+        public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { get; set; }
     }
 
     public enum PromotionType

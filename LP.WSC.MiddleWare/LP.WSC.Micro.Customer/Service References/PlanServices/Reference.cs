@@ -2756,6 +2756,9 @@ namespace LP.WSC.Micro.Customer.PlanServices {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.Customer.PlanServices.ScheduledCustomerPromotionType ScheduledCustomerPromotionTypeField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -2801,6 +2804,19 @@ namespace LP.WSC.Micro.Customer.PlanServices {
                 if ((this.ScheduledCustomerPromotionTypeField.Equals(value) != true)) {
                     this.ScheduledCustomerPromotionTypeField = value;
                     this.RaisePropertyChanged("ScheduledCustomerPromotionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
                 }
             }
         }

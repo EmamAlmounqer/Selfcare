@@ -584,4 +584,18 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetRelatedMSISDNs">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="crmCustomerID" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRelatedMSISDNsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/LP.CAS.DataContracts.Response" minOccurs="0" name="GetRelatedMSISDNsResult" nillable="true" type="q57:IDNumberActivatedSIMsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.GetPlansV5
             int regId=-1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.GetPlansV5
             }
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = new AvailablePlansResponse();// getPlansObj.GetEnabledServices(MSISDN, serviceTypes,regId, includeVanityPlan, out responseCode);
+            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes,regId, includeVanityPlan, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -82,8 +82,14 @@ namespace LP.WSC.Micro.GetPlansV5
             PackagePriceResponse Response = new PackagePriceResponse();
             string Email = string.Empty;
             GetPlans getPlansObj = new GetPlans();
+            int regId = -1;
             int responseCode = -1;
-            Response = new PackagePriceResponse();// getPlansObj.GetPackagePrice(MSISDN, subscriptionTypeIDs, out responseCode);
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            Response =  getPlansObj.GetPackagePrice(subscriptionTypeIDs,regId, out responseCode);
             if (responseCode == -1)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidSubscriptionTypeIDsFormat].Result;
@@ -100,9 +106,9 @@ namespace LP.WSC.Micro.GetPlansV5
             AvailablePlansWithBundlesResponse Response = new AvailablePlansWithBundlesResponse();
             string Email = string.Empty;
             int regId = -1;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId =Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
 
@@ -125,9 +131,9 @@ namespace LP.WSC.Micro.GetPlansV5
 
             string Email = string.Empty;
             int regId;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
@@ -167,9 +173,9 @@ namespace LP.WSC.Micro.GetPlansV5
 
             string Email = string.Empty;
             int regId;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
