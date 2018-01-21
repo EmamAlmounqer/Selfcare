@@ -28,10 +28,15 @@ namespace LP.WSC.Micro.GetUserProfile
             string msisdn = string.Empty;
             try
             {
-                string Email = string.Empty;
+                string Email = null;
+                int regId = -1;
                 if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
                 {
                     Email = ClientContext.Instance["Email"].Trim();
+                }
+                else if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 }
                 else
                 {
@@ -39,23 +44,22 @@ namespace LP.WSC.Micro.GetUserProfile
                     return logindata;
                 }
 
-                string email = ClientContext.Instance["Email"].ToString();
+                string email = Email;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive).FirstOrDefault();
+                    var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)||z.ID==regId) && z.IsActive).FirstOrDefault();
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
                         msisdn = GetActivatedNumber(user.ID);
                         Core.CRMIntegration.ReadCustomerResponse customerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
-                        bool isPasswordSet = true;
                         userdata = new UserProfileData()
                         {
                             EmailAddress = email,
                             force_3ds = Convert.ToBoolean(Force_3ds),
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
-                            isPasswordSet = isPasswordSet,
+                            isPasswordSet = !string.IsNullOrEmpty(user.Password) ? true : false,
                             UID = user.ID,
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
@@ -143,12 +147,8 @@ namespace LP.WSC.Micro.GetUserProfile
                         }
                         if (string.IsNullOrEmpty(user.Password))
                         {
-                            isPasswordSet = false;
-
-                            userdata.isPasswordSet = isPasswordSet;
                             validationMsg = new ValidationMsg();
                             logindata.Profile = userdata;
-
                             logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
                             return logindata;
                         }
@@ -185,7 +185,6 @@ namespace LP.WSC.Micro.GetUserProfile
         public GetFlowStatusResponse GetFlowStatus()
         {
             GetFlowStatusResponse Response = new GetFlowStatusResponse();
-            string Email = string.Empty;
             Response.IsCustomerAssisted = false;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {

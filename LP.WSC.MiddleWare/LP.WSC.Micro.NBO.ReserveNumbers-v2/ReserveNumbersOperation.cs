@@ -2,6 +2,7 @@
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
+using System;
 using System.Configuration;
 using System.Linq;
 
@@ -16,10 +17,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             NumberBooking numberBookingObj = new NumberBooking();
             int result = 0;
             string bookingCode = string.Empty;
-            string Email = string.Empty;
+            string Email = null;
+            int regId = -1;
             if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             string _bookingCode = string.Empty;
             string ReservationDate = string.Empty;
@@ -98,10 +101,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
 
             int result = 0;
             string bookingCode = string.Empty;
-            string Email = string.Empty;
+            string Email = null;
             if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
             }
             string _bookingCode = string.Empty;
             string ReservationDate = string.Empty;
@@ -179,10 +182,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             ReservationRandomDetailsResponse Result = new ReservationRandomDetailsResponse();
             NumberBooking numberBookingObj = new NumberBooking();
             int result = 0;
-            string Email = string.Empty;
+            string Email =null;
+            int regId = -1;
             if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
             }
 
             BookedNumber bookingnumber=new BookedNumber();

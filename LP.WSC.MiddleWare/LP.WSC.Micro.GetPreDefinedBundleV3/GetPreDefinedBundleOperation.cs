@@ -14,9 +14,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV3
         {
             GetPreDefinedBundlesResponse Response = new GetPreDefinedBundlesResponse();
             string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
             }
             else
             {

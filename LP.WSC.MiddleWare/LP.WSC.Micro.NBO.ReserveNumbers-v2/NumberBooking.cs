@@ -140,7 +140,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             bookedNumber = new BookedNumber();
             bookedNumber.BookingStatus = LP.WSC.Core.Utilites.ReservationType.initial;
             int RegId = 0;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
@@ -505,7 +505,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 {
                     regId = Convert.ToInt32(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
-                if (!string.IsNullOrEmpty(Email))
+                if (!string.IsNullOrEmpty(Email)|| regId!=-1)
                 {
                     var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
                     if (booked_numbers != null)

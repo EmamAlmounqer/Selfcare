@@ -205,7 +205,7 @@ namespace LP.WSC.Core.Utilites
                             }
                         }
                     }
-                    
+
                 }
 
             }
@@ -665,18 +665,33 @@ namespace LP.WSC.Core.Utilites
             {
                 int status =(int)FlowStatus.StatusNotSet;
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId);
-                DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId&&(p.RequestStatus==2||p.RequestStatus==3)&&!string.IsNullOrEmpty(p.CareemBookingID));
-                CRMWrapper CRMIntegration = new CRMWrapper();
-                Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
-                #region CheckDeliveryInfo
-                bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
-                bool IsTripEnded = false;
+                DeliveryRequest delivery = null;
+                bool IsCustomerBlacklisted = false;
                 bool isSocialLogin = false;
+                Response = null;
+                bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
 
                 if (ClientContext.Instance !=null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean( ClientContext.Instance["IsSocialLogin"]))
                 {
                     isSocialLogin = true;
                 }
+                if (!string.IsNullOrEmpty(user.CustomerID))
+                {
+                    CRMWrapper CRMIntegration = new CRMWrapper();
+                    Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
+
+                    string message = string.Empty;
+                    CheckBlackList checkBlackList = new CheckBlackList();
+                    bool result = checkBlackList.BlackListChecking(user.CustomerID, out message);
+                    if (!result)
+                    {
+                        IsCustomerBlacklisted = true;
+                    }
+                    delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
+
+                }
+                #region CheckDeliveryInfo
+                bool IsTripEnded = false;
 
                 using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
                 {
@@ -697,14 +712,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 #endregion
 
-                bool IsCustomerBlacklisted = false;
-                string message = string.Empty;
-                CheckBlackList checkBlackList = new CheckBlackList();
-                bool result = checkBlackList.BlackListChecking(user.CustomerID, out message);
-                if (!result)
-                {
-                    IsCustomerBlacklisted = true;
-                }
+
                 Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit);
                 if(number==null)
                     number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial);
@@ -733,7 +741,7 @@ namespace LP.WSC.Core.Utilites
                 {
                     if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && number.ReservationStatus == (int)ReservationType.initial)
                     {
-                        if (commitReservation(number) && !isLogin) 
+                        if (commitReservation(number) && !isLogin)
                             status = GetFlowStatus(RegId, out Response);
                         else if (enableuploaddocument)
                             status = (int)FlowStatus.IDDetailsNotUploaded;
@@ -862,7 +870,7 @@ namespace LP.WSC.Core.Utilites
         }
 
 
-    
+
         public static Dictionary<string,bool> GetFlowStatusFlags(int RegId, out ReadCustomerResponse Response, bool isLogin = false)
         {
             using (WSCEntities db = new WSCEntities())
@@ -883,29 +891,32 @@ namespace LP.WSC.Core.Utilites
                 {
                     isSocialLogin = true;
                 }
-                Parallel.Invoke(() =>
+                if (!string.IsNullOrEmpty(user.CustomerID))
                 {
-                    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                    Parallel.Invoke(() =>
                     {
-                        if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
-                            delivery = null;
-                        if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                        using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
                         {
-                            try
-                            {
-                                IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, RegId);
-                            }
-                            catch (Exception ex)
-                            {
+                            if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
                                 delivery = null;
-                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
+                            {
+                                try
+                                {
+                                    IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, RegId);
+                                }
+                                catch (Exception ex)
+                                {
+                                    delivery = null;
+                                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                }
                             }
                         }
                     }
+                    ,() => { readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID }); }
+                    ,()=> { enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value); }
+                    );
                 }
-                ,() => { readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID }); }
-                ,()=> { enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value); }
-                );
                 Response = readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
@@ -1003,7 +1014,7 @@ namespace LP.WSC.Core.Utilites
                                 //    if(customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
                                 //        flowStatusFlags.Add(item.FlagsName, true);
                                 //    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
+                                flowStatusFlags.Add(item.FlagsName, false);
                                 //}
                             }
                             else if(!string.IsNullOrEmpty(userSelectedPlan))
@@ -1656,61 +1667,61 @@ namespace LP.WSC.Core.Utilites
             }
 
             if (idType == (int)IdType.EID)
-                    {
-                        numberOfDays = (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) - TodayDate).TotalDays;
-                        checkidstatus.IDRenewDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).ToString(DateFormat) : null;
-                        if (subscribtionDetails != null && subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
-                            checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString(DateFormat) : null;
-                            checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString(DateFormat);
-                        }
-                        else if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(1) <= DateTime.Now)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
-                            checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString(DateFormat) : null;
-                        }
-                        else if (numberOfDays <= 1)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
-                        }
-                        else if (numberOfDays <= 30)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
-                        }
+            {
+                numberOfDays = (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) - TodayDate).TotalDays;
+                checkidstatus.IDRenewDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).ToString(DateFormat) : null;
+                if (subscribtionDetails != null && subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
+                    checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString(DateFormat) : null;
+                    checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString(DateFormat);
+                }
+                else if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(1) <= DateTime.Now)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
+                    checkidstatus.SuspensionDate = idExpiryDate != null ? DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null).AddDays(SuspensionDateAddDays).ToString(DateFormat) : null;
+                }
+                else if (numberOfDays <= 1)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
+                }
+                else if (numberOfDays <= 30)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
+                }
 
-                    }
-                    else
-                    {
+            }
+            else
+            {
 
-                        DateTime IDRenewDate = DateTime.ParseExact(verificationdate, "dd/MM/yyyy HH:mm:ss", null).Date.AddDays(IDRenewDateAddDays);
-                        if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) < IDRenewDate)
-                        {
-                            IDRenewDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null);
-                        }
-                        numberOfDays = (IDRenewDate - TodayDate).TotalDays;
-                        checkidstatus.IDRenewDate = IDRenewDate.ToString(DateFormat);
-                        if (subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
-                            checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString(DateFormat);
-                            checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString(DateFormat);
-                        }
-                        else if (IDRenewDate.AddDays(1) <= DateTime.Now)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
-                            checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString(DateFormat);
-                        }
-                        else if (numberOfDays <= 1)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
-                        }
-                        else if (numberOfDays <= 30)
-                        {
-                            checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
-                        }
+                DateTime IDRenewDate = DateTime.ParseExact(verificationdate, "dd/MM/yyyy HH:mm:ss", null).Date.AddDays(IDRenewDateAddDays);
+                if (DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null) < IDRenewDate)
+                {
+                    IDRenewDate = DateTime.ParseExact(idExpiryDate, "dd/MM/yyyy HH:mm:ss", null);
+                }
+                numberOfDays = (IDRenewDate - TodayDate).TotalDays;
+                checkidstatus.IDRenewDate = IDRenewDate.ToString(DateFormat);
+                if (subscribtionDetails?.blocked == blocked.chargeActivityBlocked)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.CustomerIsSuspended;
+                    checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString(DateFormat);
+                    checkidstatus.INTerminationDate = subscribtionDetails.expiry_date.ToString(DateFormat);
+                }
+                else if (IDRenewDate.AddDays(1) <= DateTime.Now)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.IDExpiredAndWaitSuspension;
+                    checkidstatus.SuspensionDate = IDRenewDate.AddDays(SuspensionDateAddDays).ToString(DateFormat);
+                }
+                else if (numberOfDays <= 1)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.DayForExpiry;
+                }
+                else if (numberOfDays <= 30)
+                {
+                    checkidstatus.IDStatus = (int)eIDStatus.LessThan30DaysForExpiry;
+                }
 
-                    }
+            }
 
             return checkidstatus;
         }
@@ -1744,16 +1755,16 @@ namespace LP.WSC.Core.Utilites
         ValidateAndReservePromoCode = 3
     }
 
-   public enum MonitoringType
-   {
-       Failed = 1,
-       Success = 2,
-       FailedAndSuccess = 3
-   }
+    public enum MonitoringType
+    {
+        Failed = 1,
+        Success = 2,
+        FailedAndSuccess = 3
+    }
 
 
-   #region SystemTypesAndStatuses
-   [Serializable]
+    #region SystemTypesAndStatuses
+    [Serializable]
     [DataContract]
     public enum VanityLevel
     {
@@ -1801,7 +1812,7 @@ namespace LP.WSC.Core.Utilites
         Recovery = 13,
     }
 
-        [Serializable]
+    [Serializable]
     public enum MNPStatus
     {
         [EnumMember]
@@ -1817,7 +1828,7 @@ namespace LP.WSC.Core.Utilites
 
     }
 
-        [Serializable]
+    [Serializable]
     public enum TransferStatus
     {
         [EnumMember]
@@ -2008,7 +2019,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         CustomerIsSuspended = 4
     }
-        
+
     [Serializable]
     [DataContract]
     public enum BookingQueueStatus
@@ -2215,7 +2226,7 @@ namespace LP.WSC.Core.Utilites
 
 
 
-    
+
 
     }
 
@@ -2326,7 +2337,7 @@ namespace LP.WSC.Core.Utilites
         OneDayForSuspension = 10,
     }
 
-   
+
 
     public enum eMNPstatus
     {
@@ -2352,16 +2363,16 @@ namespace LP.WSC.Core.Utilites
         GoogleSharingWeight=2,
         QueueStartFrom=3,
         CountOfHaveTopPositionInQueue=4,
-        ResetQueuePositionWhenCancelReservationAllBookedNumbers=5,
-        IsEnableQueuing=6,
-        InstagramSharingWeight=7,
-        TwitterSharingWeight=8,
-        WhatsAppSharingWeight=9,
-        ViberSharingWeight=10,
-        EmailSharingWeight=11,
-        SMSSharingWeight=12,
-        FacebookMessengerSharingWeight=13,
-        SnapChatSharingWeight=14,
+        ResetQueuePositionWhenCancelReservationAllBookedNumbers = 5,
+        IsEnableQueuing = 6,
+        InstagramSharingWeight = 7,
+        TwitterSharingWeight = 8,
+        WhatsAppSharingWeight = 9,
+        ViberSharingWeight = 10,
+        EmailSharingWeight = 11,
+        SMSSharingWeight = 12,
+        FacebookMessengerSharingWeight = 13,
+        SnapChatSharingWeight = 14,
         StarterPlan_Name = 15,
         StarterPlan_Type = 16,
         StarterPlan_Value = 17,
@@ -2408,9 +2419,9 @@ namespace LP.WSC.Core.Utilites
         VOICE_IN_ROM = 8,
         VOICE_OUT_ROM = 9,
         DATA_SOCIAL=10
-    }   
+    }
 
-  [Serializable]
+    [Serializable]
     public enum RewnewalPlanType
     {
         [EnumMember]
@@ -2471,16 +2482,16 @@ namespace LP.WSC.Core.Utilites
     public enum VanityLevelId
     {
         [EnumMember]
-        Free = 1,  
+        Free = 1,
         [EnumMember]
         Bronze = 2,
         [EnumMember]
         Silver = 3,
         [EnumMember]
         Gold = 4,
-    
+
     }
-   
+
     [Serializable]
     [DataContract]
     public enum eAction
@@ -2488,7 +2499,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         Cancel = 1,
         [EnumMember]
-        Schedule = 2,     
+        Schedule = 2,
     }
     [Serializable]
     [DataContract]

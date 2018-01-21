@@ -63,7 +63,7 @@ namespace LP.WSC.Core
                 UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == regId);
                 if (userOldPlan!=null&&userOldPlan.ServicePaymentId == null)
                 {
-                    userOldPlan.RegId = -1;
+                    db.UserSelectedPlan.Remove(userOldPlan);
                     db.SaveChanges();
                 }
                 return true;

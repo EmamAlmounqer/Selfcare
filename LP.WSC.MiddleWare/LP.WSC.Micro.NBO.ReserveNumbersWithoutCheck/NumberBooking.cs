@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
         private int autCancelResID = (int)ReservationType.autoCancel;
         private int refunded = (int)ReservationType.Return;
         private int Termination = (int)ReservationType.Termination;
-        public bool initialReservation(string Email, string MSISDN, out string _MSISDN, out string _bookingCode, out string ReservationDate, out int responseCode)
+        public bool initialReservation(int regId,string Email, string MSISDN, out string _MSISDN, out string _bookingCode, out string ReservationDate, out int responseCode)
         {
             _MSISDN = string.Empty;
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
                 //}
                 //if (AvailableNumberList.Count > 0 && AvailableNumberList.FirstOrDefault().phoneNumber == MSISDN_returnFromNobill)
                 //{
-                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email);
+                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.Email == Email || x.ID == regId);
 
                 if (registrationTbl != null)
                 {

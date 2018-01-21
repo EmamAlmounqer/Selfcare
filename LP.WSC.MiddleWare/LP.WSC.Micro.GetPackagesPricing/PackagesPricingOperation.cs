@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.GetPackagesPricing
         {
             GetPackagesData Response = new GetPackagesData();
 
-            string Email = string.Empty;
+            string Email = null;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Email = ClientContext.Instance["Email"].Trim();

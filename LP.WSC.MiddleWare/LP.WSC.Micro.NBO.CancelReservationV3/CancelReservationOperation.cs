@@ -21,13 +21,13 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
             booleanResult Result = new booleanResult();
             int regId = 0;
             string DeviceID = null;
-            string Email = string.Empty;
+            string Email = null;
             Registration user = null;
             using (WSCEntities db = new WSCEntities())
             {
                 if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null|| ClientContext.Instance["RegId"] != null))
                 {
-                    Email = ClientContext.Instance["Email"].Trim();
+                    Email = ClientContext.Instance["Email"];
                     regId = int.Parse(ClientContext.Instance["RegId"]);
                     user = db.Registration.FirstOrDefault(x => x.ID==regId);
                 }
@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
                 foreach (var number in bookedNumber)
                 {
                     Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
-                    if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (number.Registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || number.Registration.DeviceId == DeviceID))
+                    if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (number.Registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || number.Registration.DeviceId == DeviceID || number.RegId==regId))
                     {
                         responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
                         if (responseCode == 0)

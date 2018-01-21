@@ -2,6 +2,7 @@
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbersWithoutCheck;
+using System;
 using System.Configuration;
 using System.Linq;
 
@@ -15,10 +16,15 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
             NumberBooking numberBookingObj = new NumberBooking();   
             int result = 0;
             string bookingCode = string.Empty;
-            string Email = string.Empty;
+            string Email =null;
+            int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Email = ClientContext.Instance["Email"].Trim();
+            }
+            else if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
             {
@@ -28,7 +34,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
             string _bookingCode=string.Empty;
             string ReservationDate = string.Empty;
             string _MSISDN = string.Empty;
-            bool initialreservation = numberBookingObj.initialReservation(Email, MSISDN, out _MSISDN, out _bookingCode, out ReservationDate, out result);
+            bool initialreservation = numberBookingObj.initialReservation(regId, Email, MSISDN, out _MSISDN, out _bookingCode, out ReservationDate, out result);
             Result.bookingCode = _bookingCode;
             Result.ReservationDate = ReservationDate;
             Result.MSISDN = _MSISDN;

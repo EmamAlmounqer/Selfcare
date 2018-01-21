@@ -22,11 +22,9 @@ namespace LP.WSC.Micro.HomeNotifications
         {
             HomeNotificationsList Result = new HomeNotificationsList();
             HomeNotifications HomeNotificationsObj = new HomeNotifications();
-            string Email = string.Empty;
             int regId = 0;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
                 regId = int.Parse(ClientContext.Instance["RegId"]);
                 int responseCode = -1;
                 Result = HomeNotificationsObj.GetHomeNotifications(regId,out responseCode);
@@ -57,14 +55,10 @@ namespace LP.WSC.Micro.HomeNotifications
         {
             booleanResult Result = new booleanResult();
             HomeNotifications HomeNotificationsObj = new HomeNotifications();
-            string Email = string.Empty;
             int regId = 0;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
                 regId = int.Parse(ClientContext.Instance["RegId"]);
-
-
                 if (HomeNotificationsObj.DismissNotification(notificationID, regId))
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

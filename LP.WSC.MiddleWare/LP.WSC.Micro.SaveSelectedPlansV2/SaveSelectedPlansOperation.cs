@@ -14,7 +14,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV2
         {
             SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
 
-            string Email = string.Empty;
+            string Email = null;
             int RegID = 0;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {

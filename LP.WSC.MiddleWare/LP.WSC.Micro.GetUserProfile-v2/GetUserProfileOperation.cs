@@ -26,12 +26,17 @@ namespace LP.WSC.Micro.GetUserProfile
             int scheduledaction = 0;
             LoginData logindata = new LoginData();
             string msisdn = string.Empty;
+            int regId=-1;
             try
             {
-                string Email = string.Empty;
+                string Email = null;
                 if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
                 {
-                    Email = ClientContext.Instance["Email"].Trim();
+                    Email = ClientContext.Instance["Email"];
+                }
+                else if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 }
                 else
                 {
@@ -39,10 +44,10 @@ namespace LP.WSC.Micro.GetUserProfile
                     return logindata;
                 }
 
-                string email = ClientContext.Instance["Email"].ToString();
+                string email = Email;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                    var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)|| z.ID==regId) && z.IsActive == true).FirstOrDefault();
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
@@ -177,7 +182,6 @@ namespace LP.WSC.Micro.GetUserProfile
         public GetFlowStatusResponse GetFlowStatus()
         {
             GetFlowStatusResponse Response = new GetFlowStatusResponse();
-            string Email = string.Empty;
             Response.IsCustomerAssisted = false;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
