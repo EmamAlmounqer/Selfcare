@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.Customer
                     var CRMResult = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
                     if (CRMResult?.Data != null && !string.IsNullOrEmpty(CRMResult.Data.idnumber))
                     {
-                        var numberList = cas_ServicesIntegration.GetIDNumberActivatedSIMs(CRMResult.Data.idnumber);
+                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(CRMResult.Data?.idnumber);
                         if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
                             foreach (var item in numberList.ActivatedSIMs)
@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.Customer
                                 {
                                     foreach (var item in scheduledCustomerPromotion)
                                     {
-                                        promotions.Add(new DataContract.Customer.Promotion { Category = "", Description = item.Name, Priority = item.Priority, Type = item.ScheduledCustomerPromotionType.ToString(), Value = "" });
+                                        promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.Name, Priority = item.Priority, Type = item.ScheduledCustomerPromotionType.ToString(), Value = item.Value });
                                     }
                                 }
                             }
@@ -225,5 +225,52 @@ namespace LP.WSC.Micro.Customer
                 responseCode = ResponseCode.Success;
             }
         }
+
+
+
+        public Product GetCustomerSavedProduct(int regID,out ResponseCode responseCode)
+        {
+            Product ProductResult = new Product();
+            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    UserSelectedProduct userSelectedProduct = db.UserSelectedProduct.FirstOrDefault(x => x.RegID == regID);
+                    if (userSelectedProduct != null)
+                    {
+                        ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(userSelectedProduct.ProductCode));
+                        if (product != null)
+                        {
+                            ProductResult = new Product()
+                            {
+                                CustomerProfile = product?.INProfile?.CustomerProfile,
+                                CurrencyDesc = "AED",
+                                EndDateTime = product?.EndDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product?.EndDate.ToString())) : string.Empty,
+                                Name = product.Name,
+                                ProductCode = product.ProductCode,
+                                ProductId = product.ProductId,
+                                StartDateTime = product?.StartDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.StartDate.ToString())) : string.Empty,
+                                StatusDesc = product.StatusId.ToString(),
+                                StatusId = (int)product.StatusId,
+                                VanityLevel = product.INProfile.VanityLevel,
+                                WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
+
+                            };
+                            foreach (var item in product.ProductPaymentMethods)
+                            {
+                                ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                            }
+                        }
+                    }
+                }
+            }
+            responseCode = ResponseCode.Success;
+            return ProductResult;
+
+        }
+
+
+
+
     }
 }

@@ -39,6 +39,24 @@
   <PropertyGroup>
     <SignAssembly>true</SignAssembly>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
+    <DebugSymbols>true</DebugSymbols>
+    <OutputPath>bin\x86\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <DebugType>full</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Release|x86'">
+    <OutputPath>bin\x86\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <Optimize>true</Optimize>
+    <DebugType>pdbonly</DebugType>
+    <PlatformTarget>x86</PlatformTarget>
+    <ErrorReport>prompt</ErrorReport>
+    <CodeAnalysisRuleSet>MinimumRecommendedRules.ruleset</CodeAnalysisRuleSet>
+  </PropertyGroup>
   <ItemGroup>
     <Reference Include="aspsnippets.facebookapi">
       <HintPath>..\External\aspsnippets.facebookapi.dll</HintPath>
@@ -647,13 +665,16 @@
     <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerService.datasource">
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.LowBalanceService.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PaymentHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanPrice.datasource">
@@ -688,6 +709,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\PlanService6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\PlanService7.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">

@@ -24,6 +24,8 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
         private string IsProductB = System.Configuration.ConfigurationManager.AppSettings["IsProductB"];
         private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
+        private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
+        private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -589,7 +591,8 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                 {
                     case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.RefererCode:
                         promotion.Type = promoDiscount.Name;
-                        promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
+                        promotion.Value = MGMInitialValue;
+                        promotion.Unit = MGMUnit;
                         break;
                     case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:
 

@@ -31,7 +31,7 @@ using System.Web.Script.Serialization;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.PlanServices;
-
+using LP.WSC.Core.POPlanServices;
 namespace LP.WSC.Core.Utilites
 {
     public class CommonUtilites
@@ -182,7 +182,7 @@ namespace LP.WSC.Core.Utilites
             bool result = false;
             using (WSCEntities db = new WSCEntities())
             {
-                List<Service> availableServices = null;
+                List<PlanServices.Service> availableServices = null;
                 Booked_Numbers bookedNumber;
                 if (db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
                     bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
@@ -1003,23 +1003,32 @@ namespace LP.WSC.Core.Utilites
 
                             break;
                         case (int)FlowStatusFlags.HasSocialPlan:
-                            string bookedNumber = number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber??string.Empty;
-                            string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs??string.Empty;
+                            string bookedNumber = number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty;
+                            string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs ?? string.Empty;
+                            POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
                             if (!string.IsNullOrEmpty(bookedNumber))
                             {
-                                //using (PlanServices.PlanServices planServices=new PlanServices.PlanServices())
-                                //{
-                                //    CustomerSubscription customerService =new CustomerSubscription();
-                                //    planServices.GetCustomerSubscriptionsV2(bookedNumber, out customerService);
-                                //    if(customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
-                                //        flowStatusFlags.Add(item.FlagsName, true);
-                                //    else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                                //}
+                                using (POPlanServices.POPlanServices planServices = new POPlanServices.POPlanServices())
+                                {
+
+                                    CustomerSubscriptionInfo customerService = new CustomerSubscriptionInfo();
+                                    customerService = planServices.GetCustomerSubscriptionInfo(bookedNumber, out resultCode);
+                                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
                             }
-                            else if(!string.IsNullOrEmpty(userSelectedPlan))
+                            else if (!string.IsNullOrEmpty(userSelectedPlan))
                             {
-                                flowStatusFlags.Add(item.FlagsName, false);
+                                using (POPlanServices.POPlanServices client = new POPlanServices.POPlanServices())
+                                {
+                                    List<POPlanServices.Service> Service = client.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = client.GetProductCode(RegId) }, out resultCode);
+                                    if (Service.Any(x => x.ServiceTypeId == POPlanServices.eServiceType.DATA_SOCIAL))
+                                    {
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    }
+                                }
                             }
                             else
                                 flowStatusFlags.Add(item.FlagsName, false);
@@ -1073,7 +1082,7 @@ namespace LP.WSC.Core.Utilites
                             break;
                         case (int)FlowStatusFlags.AccountSuspended:
 
-                            status status=  GetSubscribtionStatus(number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty);
+                            status status = GetSubscribtionStatus(number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty);
                             //subscribtionStatus = status;
                             if (status == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
                                 flowStatusFlags.Add(item.FlagsName, true);

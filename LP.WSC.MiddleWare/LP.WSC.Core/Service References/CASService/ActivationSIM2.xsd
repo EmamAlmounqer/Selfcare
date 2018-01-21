@@ -255,9 +255,9 @@
     <xs:complexContent mixed="false">
       <xs:extension base="tns:BusinessBaseResponse">
         <xs:sequence>
+          <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
           <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-          <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
         </xs:sequence>
       </xs:extension>
     </xs:complexContent>

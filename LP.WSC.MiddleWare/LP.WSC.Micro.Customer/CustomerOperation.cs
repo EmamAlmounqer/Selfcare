@@ -59,6 +59,30 @@ namespace LP.WSC.Micro.Customer
             }
 
         }
+
+
+        public GetCustomerSavedProductResponse GetCustomerSavedProduct()
+        {
+
+
+            GetCustomerSavedProductResponse Response = new GetCustomerSavedProductResponse();
+            string Email = string.Empty;
+            ResponseCode responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response.Product =_customerObj.GetCustomerSavedProduct(regId,out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
+
         public CustomerPromotionsResponse GetCustomerPromotions(string MSISDN)
         {
             CustomerPromotionsResponse Response = new CustomerPromotionsResponse();

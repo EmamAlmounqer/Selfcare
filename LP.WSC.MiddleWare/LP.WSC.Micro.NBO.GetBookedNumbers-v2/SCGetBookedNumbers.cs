@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.NBO.GetBookedNumbers;
 using System;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.NBO.GetBookedNumbers
 {
+    [CustomInspectorBehavior]
     public class SCGetBookedNumbers : ISCGetBookedNumbersV2, IGetBookedNumbersV2
     {
         /// <summary>

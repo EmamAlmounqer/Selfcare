@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.AutoRechargeDetails;
 using System;
 using System.Collections.Generic;
@@ -9,6 +10,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.AutoRechargeDetails
 {
+    [CustomInspectorBehavior]
     public class SCAutoRechargeDetails : ISCAutoRechargeDetails, IAutoRechargeDetailsV2
     {
         public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN)

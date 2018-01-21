@@ -306,6 +306,8 @@ public partial class WSCEntities : DbContext
 
     public DbSet<UserSelectedProduct> UserSelectedProduct { get; set; }
 
+    public DbSet<Latency> Latency { get; set; }
+
 }
 
 }

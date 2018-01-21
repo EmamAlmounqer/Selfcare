@@ -253,6 +253,12 @@
   <wsdl:message name="IActivationSIM_GetCustomerNumberStatus_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetCustomerNumberStatusResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetRelatedMSISDNs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRelatedMSISDNs" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetRelatedMSISDNs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRelatedMSISDNsResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationSIM">
     <wsdl:operation name="ActivateSIM">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/ActivateSIM" message="tns:IActivationSIM_ActivateSIM_InputMessage" />
@@ -413,6 +419,10 @@
     <wsdl:operation name="GetCustomerNumberStatus">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/GetCustomerNumberStatus" message="tns:IActivationSIM_GetCustomerNumberStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/GetCustomerNumberStatusResponse" message="tns:IActivationSIM_GetCustomerNumberStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRelatedMSISDNs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationSIM/GetRelatedMSISDNs" message="tns:IActivationSIM_GetRelatedMSISDNs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationSIM/GetRelatedMSISDNsResponse" message="tns:IActivationSIM_GetRelatedMSISDNs_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IActivationSIM" type="tns:IActivationSIM">
@@ -770,6 +780,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetCustomerNumberStatus">
       <soap:operation soapAction="http://tempuri.org/IActivationSIM/GetCustomerNumberStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRelatedMSISDNs">
+      <soap:operation soapAction="http://tempuri.org/IActivationSIM/GetRelatedMSISDNs" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

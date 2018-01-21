@@ -553,6 +553,18 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.AuditLogBackUp' does not have a prim
           <Property Name="PaymentTransactionID" Type="int" />
           <Property Name="CheckPaymentDate" Type="datetime" />
         </EntityType>
+        <EntityType Name="Latency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TotalTime" Type="int" />
+          <Property Name="MethodName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Hosting" Type="nvarchar" MaxLength="50" />
+          <Property Name="ModuleName" Type="nvarchar" MaxLength="50" />
+          <Property Name="ExecuteCount" Type="int" />
+          <Property Name="NonExecuteCount" Type="int" />
+        </EntityType>
         <EntityType Name="LoginProvider">
           <Key>
             <PropertyRef Name="Id" />
@@ -2872,6 +2884,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="HomeScreenNotificationButton" EntityType="Self.HomeScreenNotificationButton" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IDType" EntityType="Self.IDType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="Self.IncreaseCreditLimitByCardLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Latency" EntityType="Self.Latency" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LoginProvider" EntityType="Self.LoginProvider" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LookUps" EntityType="Self.LookUps" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LookUpsTypes" EntityType="Self.LookUpsTypes" Schema="dbo" store:Type="Tables" />
@@ -3953,6 +3966,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
           </AssociationSet>
           <EntitySet Name="UserSelectedProduct" EntityType="VMWSCModel.UserSelectedProduct" />
+          <EntitySet Name="Latency" EntityType="VMWSCModel.Latency" />
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -6964,6 +6978,18 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
           <Property Name="DeviceId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="Latency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TotalTime" Type="Int32" />
+          <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Hosting" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ModuleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ExecuteCount" Type="Int32" />
+          <Property Name="NonExecuteCount" Type="Int32" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -8712,6 +8738,19 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="RegID" ColumnName="RegID" />
                 <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Latency">
+            <EntityTypeMapping TypeName="VMWSCModel.Latency">
+              <MappingFragment StoreEntitySet="Latency">
+                <ScalarProperty Name="NonExecuteCount" ColumnName="NonExecuteCount" />
+                <ScalarProperty Name="ExecuteCount" ColumnName="ExecuteCount" />
+                <ScalarProperty Name="ModuleName" ColumnName="ModuleName" />
+                <ScalarProperty Name="Hosting" ColumnName="Hosting" />
+                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+                <ScalarProperty Name="TotalTime" ColumnName="TotalTime" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

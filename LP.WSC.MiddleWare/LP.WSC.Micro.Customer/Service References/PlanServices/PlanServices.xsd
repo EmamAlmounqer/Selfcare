@@ -503,6 +503,7 @@
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Priority" type="xs:int" />
       <xs:element minOccurs="0" name="ScheduledCustomerPromotionType" type="tns:ScheduledCustomerPromotionType" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ScheduledCustomerPromotion" nillable="true" type="tns:ScheduledCustomerPromotion" />

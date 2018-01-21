@@ -380,6 +380,24 @@ namespace LP.WSC.Core.Integration
 
 
 
+        public IDNumberActivatedSIMsResponse GetRelatedMSISDNs(string idNumber)
+        {
+            try
+            {
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
+                    return client.GetRelatedMSISDNs(idNumber);
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-GetIDNumberActivatedSIMs", " idNumber: " + idNumber, ex);
+                return new IDNumberActivatedSIMsResponse();
+            }
+
+        }
+
+
         public CustomerMSISDNResponse GetCustomerNumberStatus(string msisdn,string crmCustomerID)
         {
             try

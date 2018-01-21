@@ -20,6 +20,8 @@ namespace LP.WSC.Micro.PromotionV3
         private int LimitPromoCodeToEID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("LimitPromoCodeToEID"));
         private bool ValidatePromoWithDevicesIdFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ValidatePromoWithDevicesIdFlag"));
         private int UnderAge = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UnderAge"));
+        private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
+        private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         /// <summary>
         /// Validate And Reserve Promo Code
         /// </summary>
@@ -139,7 +141,8 @@ namespace LP.WSC.Micro.PromotionV3
             {
                 case (int)DataContract.Promotion.PromoDiscountType.RefererCode:
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
+                    promotion.Value = MGMInitialValue;
+                    promotion.Unit = MGMUnit;
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.AmountDiscount:
 
@@ -414,7 +417,7 @@ namespace LP.WSC.Micro.PromotionV3
                 UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive);
                 using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
                 {
-                    resultCode = Client.DirectSubscribeToServices(MSISDN, new List<int> { promotionDiscount.Value }, userCreditCard.CreditID, PlanServices.eLanguage.English, new PlanServices.Promotion { Type = promotionType, Value = equationId }, out CrditCard, out Balance);
+                    resultCode = Client.DirectSubscribeToServices(MSISDN, new List<int> { (int)promotionDiscount.Value }, userCreditCard.CreditID, PlanServices.eLanguage.English, new PlanServices.Promotion { Type = promotionType, Value = equationId }, out CrditCard, out Balance);
                     if (resultCode.ErrorCode == "000")
                     {
                         db.BoostersHistory.Add(new BoostersHistory { BoostersID = promotionDiscount.Value.ToString(), DateTime = DateTime.Now, RegId = regID });

@@ -1331,13 +1331,26 @@ namespace LP.WSC.Core.CASService {
     public partial class SIMActivation : LP.WSC.Core.CASService.BusinessBaseResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string IMSIField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string Message1Field;
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountNo {
+            get {
+                return this.AccountNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountNoField, value) != true)) {
+                    this.AccountNoField = value;
+                    this.RaisePropertyChanged("AccountNo");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string IMSI {
@@ -1361,19 +1374,6 @@ namespace LP.WSC.Core.CASService {
                 if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
                     this.MSISDNField = value;
                     this.RaisePropertyChanged("MSISDN");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(Name="Message")]
-        public string Message1 {
-            get {
-                return this.Message1Field;
-            }
-            set {
-                if ((object.ReferenceEquals(this.Message1Field, value) != true)) {
-                    this.Message1Field = value;
-                    this.RaisePropertyChanged("Message1");
                 }
             }
         }
@@ -4620,6 +4620,12 @@ namespace LP.WSC.Core.CASService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetCustomerNumberStatus", ReplyAction="http://tempuri.org/IActivationSIM/GetCustomerNumberStatusResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.CASService.CustomerMSISDNResponse> GetCustomerNumberStatusAsync(string msisdn, string crmCustomerID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetRelatedMSISDNs", ReplyAction="http://tempuri.org/IActivationSIM/GetRelatedMSISDNsResponse")]
+        LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse GetRelatedMSISDNs(string crmCustomerID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationSIM/GetRelatedMSISDNs", ReplyAction="http://tempuri.org/IActivationSIM/GetRelatedMSISDNsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse> GetRelatedMSISDNsAsync(string crmCustomerID);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -5012,6 +5018,14 @@ namespace LP.WSC.Core.CASService {
         
         public System.Threading.Tasks.Task<LP.WSC.Core.CASService.CustomerMSISDNResponse> GetCustomerNumberStatusAsync(string msisdn, string crmCustomerID) {
             return base.Channel.GetCustomerNumberStatusAsync(msisdn, crmCustomerID);
+        }
+        
+        public LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse GetRelatedMSISDNs(string crmCustomerID) {
+            return base.Channel.GetRelatedMSISDNs(crmCustomerID);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.CASService.IDNumberActivatedSIMsResponse> GetRelatedMSISDNsAsync(string crmCustomerID) {
+            return base.Channel.GetRelatedMSISDNsAsync(crmCustomerID);
         }
     }
 }

@@ -6,9 +6,11 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetPlans;
 using VMSA.Common.AuditLog;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.GetPlansV4
 {
+    [CustomInspectorBehavior]
     public class SCGetPlans : ISCGetPlansV4, IGetPlansV4
     {
         public CurrentPlansResponse GetCurrentPlans(string MSISDN)

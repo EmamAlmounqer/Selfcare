@@ -822,7 +822,8 @@ namespace LP.WSC.Micro.LoginV2
                 {
                     db.Registration.Remove(item);
                 }
-                UserSelectedPlan userSelectedPlanBefore = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.DeviceId == deviceID && x.RegId ==regId && x.ServicePaymentId != null);
+
+                UserSelectedPlan userSelectedPlanBefore = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x =>x.RegId ==regId && x.ServicePaymentId != null);
                 if(userSelectedPlanBefore != null)
                 {
                     var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1).ToList();

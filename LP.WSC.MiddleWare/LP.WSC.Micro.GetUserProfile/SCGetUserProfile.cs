@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetUserProfile;
 using System;
 using System.Collections.Generic;
@@ -7,6 +8,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.GetUserProfile
 {
+    [CustomInspectorBehavior]
     public class SCGetUserProfile : ISCGetUserProfile,IGetUserProfile
     {
         /// <summary>

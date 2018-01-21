@@ -1,0 +1,46 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+using LP.WSC.Core.Utilites;
+using System.Text.RegularExpressions;
+using LP.WSC.DataAccess;
+using System.Configuration;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.GetPackagesPricing;
+using LP.WSC.Core.POPlanServices;
+
+namespace LP.WSC.Micro.GetPackagesPricingV2
+{
+    public class PackagesPricing
+    {
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        /// <summary>
+        /// Get Packages Pricing Table
+        /// </summary>
+        /// <param name="MSISDN">971585003220</param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public GetPackagesData GetPackagesPricing(string MSISDN,int regId, out string responseCode)
+        {
+            GetPackagesData result = new GetPackagesData();
+            responseCode = "-1";
+            using (POPlanServices client = new POPlanServices())
+            {
+                List<PlanPrice> packagePriceTables;
+                ResultCode Result;
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
+                if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                {
+                    result.PackagesPricingTable = new List<PackagesPricingTable>();
+                    responseCode = "0";
+                    foreach (PlanPrice item in packagePriceTables)
+                    {
+                        result.PackagesPricingTable.Add(new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost });
+                    }
+                }
+            }
+            return result;
+        }  
+    }
+}

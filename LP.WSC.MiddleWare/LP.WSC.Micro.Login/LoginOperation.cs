@@ -211,14 +211,14 @@ namespace LP.WSC.Micro.Login
                                 Response.loginStatus = LoginStatus.Faild;
                             }
                         }
-                        if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
-                        {
-                            UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
-                        }
-                        else
-                        {
-                            UserProfileData.RefererCode = user?.PromoCode?.Code;
-                        }
+                        //if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
+                        //{
+                        //    UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
+                        //}
+                        //else
+                        //{
+                        //    UserProfileData.RefererCode = user?.PromoCode?.Code;
+                        //}
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
@@ -756,10 +756,10 @@ namespace LP.WSC.Micro.Login
                 {
                     db.Registration.Remove(item);
                 }
-                UserSelectedPlan userSelectedPlanBefore = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.DeviceId == deviceID && x.RegId == regId && x.ServicePaymentId != null);
+                UserSelectedPlan userSelectedPlanBefore = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x =>x.RegId == regId && x.ServicePaymentId != null);
                 if (userSelectedPlanBefore != null)
                 {
-                    var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1).ToList();
+                    var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1 || (x.ServicePaymentId == null && x.RegId == regId)).ToList();
                     if (planWithVanityList != null)
                     {
                         db.UserSelectedPlan.RemoveRange(planWithVanityList);

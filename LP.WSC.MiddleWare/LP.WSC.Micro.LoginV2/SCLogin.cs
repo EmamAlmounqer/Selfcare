@@ -76,6 +76,11 @@ namespace LP.WSC.Micro.LoginV2
 
         public LoginData LoginByDeviceID()
         {
+            return new LoginData();
+        }
+
+        public LoginData LoginByDeviceID(string password)
+        {
             throw new NotImplementedException();
         }
 

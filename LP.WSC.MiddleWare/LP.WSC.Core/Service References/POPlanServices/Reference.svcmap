@@ -28,6 +28,7 @@
     <MetadataFile FileName="PlanService.xsd" MetadataType="Schema" ID="d9d2d7b2-4dd0-4be5-86da-1d6ac2a32552" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd4" />
     <MetadataFile FileName="PlanService1.xsd" MetadataType="Schema" ID="f2d42801-8455-438e-bc40-9a40db5b37bf" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd5" />
     <MetadataFile FileName="PlanService2.xsd" MetadataType="Schema" ID="470a6810-12be-423a-82ca-c0aff2ed37fb" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd6" />
+    <MetadataFile FileName="PlanService7.xsd" MetadataType="Schema" ID="ab421320-d145-479c-aa4f-6cbf3db21303" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd7" />
     <MetadataFile FileName="PlanService3.xsd" MetadataType="Schema" ID="98714ab8-436e-45be-9103-f242d171246e" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd0" />
     <MetadataFile FileName="PlanService4.xsd" MetadataType="Schema" ID="86543490-73fa-474a-94ad-00875a6091d5" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd1" />
     <MetadataFile FileName="PlanService5.xsd" MetadataType="Schema" ID="5094e3d5-1b05-4902-932d-6b43554f908b" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd2" />

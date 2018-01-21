@@ -403,7 +403,7 @@ namespace LP.WSC.Micro.PromotionV2
                 UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive);
                 using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
                 {
-                    resultCode = Client.DirectSubscribeToServices(MSISDN, new List<int> { promotionDiscount.Value }, userCreditCard.CreditID, PlanServices.eLanguage.English, new PlanServices.Promotion { Type = promotionType, Value = equationId }, out CrditCard, out Balance);
+                    resultCode = Client.DirectSubscribeToServices(MSISDN, new List<int> {Convert.ToInt32(promotionDiscount.Value)}, userCreditCard.CreditID, PlanServices.eLanguage.English, new PlanServices.Promotion { Type = promotionType, Value = equationId }, out CrditCard, out Balance);
                     if (resultCode.ErrorCode == "000")
                     {
                         db.BoostersHistory.Add(new BoostersHistory { BoostersID = promotionDiscount.Value.ToString(), DateTime = DateTime.Now, RegId = regID });
