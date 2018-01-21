@@ -225,19 +225,18 @@ namespace LP.WSC.Micro.Login
             }
         }
 
-        public LoginData LoginByDeviceID()
+        public LoginData LoginByDeviceID(string password)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {};
+            var param = new Dictionary<string, object> {{ "Password", (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)) } };
             LoginData returnParam = new LoginData();
-
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
                     using (LoginOperation wscOperation = new LoginOperation())
                     {
-                        returnParam = wscOperation.LoginByDeviceID();
+                        returnParam = wscOperation.LoginByDeviceID(password);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LoginByDeviceID");
                         return returnParam;

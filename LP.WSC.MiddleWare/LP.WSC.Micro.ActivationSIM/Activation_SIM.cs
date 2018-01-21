@@ -243,6 +243,7 @@ namespace LP.WSC.Micro.ActivationSIM
         public ResponseCode ReactivateAccount(string email, string msisdn)
         {
             ResponseCode responseCode;
+            AccountStatus accountStatus = AccountStatus.AccountRecoveryWithNewSIMActivation;
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
@@ -284,7 +285,7 @@ namespace LP.WSC.Micro.ActivationSIM
                                         UserIP = HttpContext.Current.Items["UserIP"].ToString(),
                                         VanityLevelId = userNumber.VanityLevelId
                                     });
-                                    user.AccountStatus = (int)AccountStatus.AccountRecovery;
+                                    accountStatus = AccountStatus.AccountRecovery;
                                     db.SaveChanges();
                                 }
                             }
@@ -313,7 +314,7 @@ namespace LP.WSC.Micro.ActivationSIM
                                         VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
                                     });
                                     db.SaveChanges();
-                                    user.AccountStatus = (int)AccountStatus.AccountRecoveryWithNewSIMActivation;
+                                    accountStatus = AccountStatus.AccountRecoveryWithNewSIMActivation;
                                 }
                                 else
                                 {
@@ -335,7 +336,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     }
 
                     #endregion **********************************************Reserve Number for Terminated Account*************************************************
-
+                    user.AccountStatus = (int)accountStatus;
                     user.Password = null;
                     user.IsSubscribed = false;
                     user.IsActive = true;

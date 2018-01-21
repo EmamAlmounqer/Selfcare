@@ -13,23 +13,22 @@
     <GenerateSerializableTypes>true</GenerateSerializableTypes>
     <Serializer>Auto</Serializer>
     <UseSerializerForFaults>true</UseSerializerForFaults>
-    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
     <ReferencedAssemblies />
     <ReferencedDataContractTypes />
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="HomeNotifications.xsd" MetadataType="Schema" ID="c3387c85-e571-494b-a3fb-5695a0afbeb3" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd4" />
-    <MetadataFile FileName="HomeNotifications1.xsd" MetadataType="Schema" ID="a8e1bce1-55d1-42b3-86c3-5b14f662e0b5" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd3" />
-    <MetadataFile FileName="HomeNotifications2.xsd" MetadataType="Schema" ID="fcc7b305-3bb3-4b88-8ed8-b0c8ec036417" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd2" />
-    <MetadataFile FileName="HomeNotifications3.xsd" MetadataType="Schema" ID="fedd31cf-6219-42ed-a9fc-ee45410c72d2" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd1" />
-    <MetadataFile FileName="HomeNotifications4.xsd" MetadataType="Schema" ID="962cb6ad-0a6b-44ee-9698-9900e19c306a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?xsd=xsd0" />
-    <MetadataFile FileName="HomeNotifications.wsdl" MetadataType="Wsdl" ID="d61edcc8-8c65-4e32-82e9-74bfe00c8976" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?wsdl=wsdl0" />
-    <MetadataFile FileName="HomeNotifications.disco" MetadataType="Disco" ID="663e9ac0-e388-4b60-a38b-3279374dd74e" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?disco" />
-    <MetadataFile FileName="SCHomeNotifications.wsdl" MetadataType="Wsdl" ID="9ca5f33b-6fe5-4c19-8cc4-cd60ce7ef3ab" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc?wsdl" />
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="85de5849-60cf-4426-9f88-c520a47e292a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
+    <MetadataFile FileName="V1.wsdl" MetadataType="Wsdl" ID="71cee189-ab20-4aef-9005-80a9b287a878" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="0bb620e3-df4c-43bb-b655-df9d0d71b154" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="8353bfa9-a2c7-43b8-99ac-70c577bc8350" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Micro.DataContract.HomeNotifications.xsd" MetadataType="Schema" ID="7c1e7516-fd76-4acc-9845-66cd8a6c8bf0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Core.General.xsd" MetadataType="Schema" ID="e6350ca9-cd44-4887-a240-a2afbdc77302" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
+    <MetadataFile FileName="V1.xsd" MetadataType="Schema" ID="d9c99fd1-26e5-4aee-be44-9d3d96d66c6c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

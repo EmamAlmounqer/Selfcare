@@ -20,10 +20,9 @@ namespace LP.WSC.Documentation.Activation_V1 {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Activation_V1.booleanResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Activation_V1.IsActivated))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Activation_V1.ActivationResult))]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -32,9 +31,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
         private LP.WSC.Documentation.Activation_V1.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -44,9 +41,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.ResponseResult Response {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ResponseField;
             }
@@ -58,13 +53,9 @@ namespace LP.WSC.Documentation.Activation_V1 {
             }
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -76,9 +67,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
@@ -96,9 +85,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
         private string SuccessMessageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.extensionDataField;
             }
@@ -108,9 +95,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public int Code {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.CodeField;
             }
@@ -123,9 +108,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string ErrorMessage {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.ErrorMessageField;
             }
@@ -138,9 +121,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsSuccess {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsSuccessField;
             }
@@ -153,9 +134,7 @@ namespace LP.WSC.Documentation.Activation_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string SuccessMessage {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.SuccessMessageField;
             }
@@ -167,13 +146,9 @@ namespace LP.WSC.Documentation.Activation_V1 {
             }
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         protected void RaisePropertyChanged(string propertyName) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
             if ((propertyChanged != null)) {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
@@ -185,26 +160,20 @@ namespace LP.WSC.Documentation.Activation_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.ActivationSIM")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class booleanResult : LP.WSC.Documentation.Activation_V1.ReturnResponse {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="IsActivated", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.ActivationSIM")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class IsActivated : LP.WSC.Documentation.Activation_V1.ReturnResponse {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsActivateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public bool IsActivate {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.IsActivateField;
             }
@@ -221,17 +190,68 @@ namespace LP.WSC.Documentation.Activation_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetPostSignupProcessingStatusResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.ActivationSIM")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class GetPostSignupProcessingStatusResult : LP.WSC.Documentation.Activation_V1.ReturnResponse {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string StatusField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string Status {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.StatusField, value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LostSimOnlinePaymentResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.ActivationSIM")]
+    [System.SerializableAttribute()]
+    public partial class LostSimOnlinePaymentResult : LP.WSC.Documentation.Activation_V1.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string HTML_ANSWERField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string OrderIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string StatusField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string HTML_ANSWER {
+            get {
+                return this.HTML_ANSWERField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.HTML_ANSWERField, value) != true)) {
+                    this.HTML_ANSWERField = value;
+                    this.RaisePropertyChanged("HTML_ANSWER");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string OrderID {
+            get {
+                return this.OrderIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.OrderIDField, value) != true)) {
+                    this.OrderIDField = value;
+                    this.RaisePropertyChanged("OrderID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Status {
             get {
                 return this.StatusField;
             }
@@ -248,17 +268,13 @@ namespace LP.WSC.Documentation.Activation_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="ActivationResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.ActivationSIM")]
     [System.SerializableAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ActivationResult : LP.WSC.Documentation.Activation_V1.ReturnResponse {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public string MSISDN {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             get {
                 return this.MSISDNField;
             }
@@ -273,289 +289,225 @@ namespace LP.WSC.Documentation.Activation_V1 {
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/Activation/V1", ConfigurationName="Activation_V1.IActivationSIM")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IActivationSIM {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIM" +
             "", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIM" +
             "Response")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.ActivationResult ActivationSIM(string bookingcode, string SIMnumber);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIM" +
             "", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIM" +
             "Response")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.ActivationResult> ActivationSIMAsync(string bookingcode, string SIMnumber);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/DeactivateSIM" +
             "", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/DeactivateSIM" +
             "Response")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.booleanResult DeactivateSIM(string MSISDN, string reason);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/DeactivateSIM" +
             "", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/DeactivateSIM" +
             "Response")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> DeactivateSIMAsync(string MSISDN, string reason);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/IsActivated", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/IsActivatedRe" +
             "sponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.IsActivated IsActivated(string bookingcode);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/IsActivated", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/IsActivatedRe" +
             "sponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.IsActivated> IsActivatedAsync(string bookingcode);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignup" +
             "ProcessingStatus", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignup" +
             "ProcessingStatusResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus();
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignup" +
             "ProcessingStatus", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignup" +
             "ProcessingStatusResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult> GetPostSignupProcessingStatusAsync();
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnline" +
+            "Payment", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnline" +
+            "PaymentResponse")]
+        LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnline" +
+            "Payment", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnline" +
+            "PaymentResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface IActivationSIMChannel : LP.WSC.Documentation.Activation_V1.IActivationSIM, System.ServiceModel.IClientChannel {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class ActivationSIMClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Activation_V1.IActivationSIM>, LP.WSC.Documentation.Activation_V1.IActivationSIM {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public ActivationSIMClient() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public ActivationSIMClient(string endpointConfigurationName) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public ActivationSIMClient(string endpointConfigurationName, string remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public ActivationSIMClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public ActivationSIMClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.ActivationResult ActivationSIM(string bookingcode, string SIMnumber) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ActivationSIM(bookingcode, SIMnumber);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.ActivationResult> ActivationSIMAsync(string bookingcode, string SIMnumber) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ActivationSIMAsync(bookingcode, SIMnumber);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.booleanResult DeactivateSIM(string MSISDN, string reason) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.DeactivateSIM(MSISDN, reason);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> DeactivateSIMAsync(string MSISDN, string reason) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.DeactivateSIMAsync(MSISDN, reason);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.IsActivated IsActivated(string bookingcode) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.IsActivated(bookingcode);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.IsActivated> IsActivatedAsync(string bookingcode) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.IsActivatedAsync(bookingcode);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPostSignupProcessingStatus();
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult> GetPostSignupProcessingStatusAsync() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPostSignupProcessingStatusAsync();
+        }
+        
+        public LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason) {
+            return base.Channel.LostSimOnlinePayment(MSISDN, CVV, reason);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason) {
+            return base.Channel.LostSimOnlinePaymentAsync(MSISDN, CVV, reason);
         }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Activation_V1.ISCActivationSIM")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCActivationSIM {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/ActivationSIM", ReplyAction="http://tempuri.org/ISCActivationSIM/ActivationSIMResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.ActivationResult ActivationSIM(string bookingcode, string SIMnumber);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/ActivationSIM", ReplyAction="http://tempuri.org/ISCActivationSIM/ActivationSIMResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.ActivationResult> ActivationSIMAsync(string bookingcode, string SIMnumber);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/DeactivateSIM", ReplyAction="http://tempuri.org/ISCActivationSIM/DeactivateSIMResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.booleanResult DeactivateSIM(string MSISDN, string reason);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/DeactivateSIM", ReplyAction="http://tempuri.org/ISCActivationSIM/DeactivateSIMResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> DeactivateSIMAsync(string MSISDN, string reason);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/IsActivated", ReplyAction="http://tempuri.org/ISCActivationSIM/IsActivatedResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.IsActivated IsActivated(string bookingcode);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/IsActivated", ReplyAction="http://tempuri.org/ISCActivationSIM/IsActivatedResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.IsActivated> IsActivatedAsync(string bookingcode);
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/GetPostSignupProcessingStatus", ReplyAction="http://tempuri.org/ISCActivationSIM/GetPostSignupProcessingStatusResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus();
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/GetPostSignupProcessingStatus", ReplyAction="http://tempuri.org/ISCActivationSIM/GetPostSignupProcessingStatusResponse")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult> GetPostSignupProcessingStatusAsync();
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/LostSimOnlinePayment", ReplyAction="http://tempuri.org/ISCActivationSIM/LostSimOnlinePaymentResponse")]
+        LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/LostSimOnlinePayment", ReplyAction="http://tempuri.org/ISCActivationSIM/LostSimOnlinePaymentResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public interface ISCActivationSIMChannel : LP.WSC.Documentation.Activation_V1.ISCActivationSIM, System.ServiceModel.IClientChannel {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public partial class SCActivationSIMClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Activation_V1.ISCActivationSIM>, LP.WSC.Documentation.Activation_V1.ISCActivationSIM {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCActivationSIMClient() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCActivationSIMClient(string endpointConfigurationName) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCActivationSIMClient(string endpointConfigurationName, string remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCActivationSIMClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(endpointConfigurationName, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public SCActivationSIMClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
                 base(binding, remoteAddress) {
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.ActivationResult ActivationSIM(string bookingcode, string SIMnumber) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ActivationSIM(bookingcode, SIMnumber);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.ActivationResult> ActivationSIMAsync(string bookingcode, string SIMnumber) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.ActivationSIMAsync(bookingcode, SIMnumber);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.booleanResult DeactivateSIM(string MSISDN, string reason) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.DeactivateSIM(MSISDN, reason);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> DeactivateSIMAsync(string MSISDN, string reason) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.DeactivateSIMAsync(MSISDN, reason);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.IsActivated IsActivated(string bookingcode) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.IsActivated(bookingcode);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.IsActivated> IsActivatedAsync(string bookingcode) {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.IsActivatedAsync(bookingcode);
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPostSignupProcessingStatus();
         }
         
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.GetPostSignupProcessingStatusResult> GetPostSignupProcessingStatusAsync() {
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
             return base.Channel.GetPostSignupProcessingStatusAsync();
+        }
+        
+        public LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult LostSimOnlinePayment(string MSISDN, string CVV, string reason) {
+            return base.Channel.LostSimOnlinePayment(MSISDN, CVV, reason);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason) {
+            return base.Channel.LostSimOnlinePaymentAsync(MSISDN, CVV, reason);
         }
     }
 }

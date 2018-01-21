@@ -126,7 +126,7 @@ namespace LP.WSC.Micro.Login
 
                 if (user != null)
                 {
-                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && string.IsNullOrWhiteSpace(user.Password))))
+                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || string.IsNullOrWhiteSpace(Password)))
                     {
 
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
@@ -986,7 +986,7 @@ namespace LP.WSC.Micro.Login
 
         }
 
-        public LoginData LoginByDeviceID()
+        public LoginData LoginByDeviceID(string password)
         {
             string NewSessionId = HttpContext.Current.Items["APISessionId"].ToString();
             UserProfileData userdata = new UserProfileData();
@@ -1012,7 +1012,7 @@ namespace LP.WSC.Micro.Login
               
              
                 var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
-                if (user != null && !string.IsNullOrEmpty(user.Email))
+                if (!string.IsNullOrWhiteSpace(password))
                 {
                     logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
                     return logindata;
