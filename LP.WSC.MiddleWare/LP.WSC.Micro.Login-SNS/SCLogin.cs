@@ -86,6 +86,11 @@ namespace LP.WSC.Micro.Login_SNS
             return new LoginData();
         }
 
+        public LoginData LoginByDeviceID(string password)
+        {
+            return new LoginData();
+        }
+
         public booleanResult LogOut(bool AllSessions)
         {
             var param = new Dictionary<string, object>();
