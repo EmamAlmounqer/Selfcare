@@ -683,7 +683,13 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PredefinedPlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SubscriptionActionHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans.datasource">

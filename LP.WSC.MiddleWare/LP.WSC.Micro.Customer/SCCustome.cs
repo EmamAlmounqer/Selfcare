@@ -64,6 +64,7 @@ namespace LP.WSC.Micro.Customer
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
+            param.Add("MSISDN", MSISDN);
             CustomerPromotionsResponse returnParam = new CustomerPromotionsResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {

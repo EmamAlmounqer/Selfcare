@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.Customer
 {
     public class Customer
     {
+        private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
         public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
         {
 
@@ -169,6 +170,7 @@ namespace LP.WSC.Micro.Customer
             using (WSCEntities db = new WSCEntities())
             {
                 ResultCode resultCode;
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 if (registration != null)
                 {
@@ -185,7 +187,10 @@ namespace LP.WSC.Micro.Customer
                                 {
                                     foreach (var item in scheduledCustomerPromotion)
                                     {
-                                        promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.Name, Priority = item.Priority, Type = item.ScheduledCustomerPromotionType.ToString(), Value = item.Value });
+                                        if (item.Name.ToUpper() != "MGM")
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = item.Value });
+                                        else
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = MGMInitialValue.ToString() });
                                     }
                                 }
                             }

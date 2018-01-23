@@ -1,0 +1,649 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text.RegularExpressions;
+using System.Web;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.Utilites;
+using System.ServiceModel.Web;
+using System.Configuration;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.General;
+using LP.WSC.Micro.DataContract.GetPlans;
+using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
+using LP.WSC.Core.POPlanServices;
+
+namespace LP.WSC.Micro.SaveSelectedPlansV4
+{
+    public class SaveSelectedPlans
+    {
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
+        private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
+        private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
+        private string IsProductB = System.Configuration.ConfigurationManager.AppSettings["IsProductB"];
+        private int NumberPlansCanBeSelectedFromUser = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberPlansCanBeSelectedFromUser"]);
+        private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
+        /// Save User Selected Plans
+        /// </summary>
+        /// <param name="RegID"></param>
+        /// <param name="selectedSubscriptionTypeIDs"></param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, out int responseCode)
+        {
+            bool DiscountFlag = false;
+            SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
+            string deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            List<@params> param = new List<@params>();
+            string Url = string.Empty;
+            bool vanityCheckResult = false;
+            bool promoWithSocialCheckResult = false;
+
+            vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
+            if (vanityCheckResult != true)
+            {
+                responseCode = 7;
+                return saveSelectedPlanResponse;
+            }
+            promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
+            //if (promoWithSocialCheckResult != true)
+            //{
+            //    responseCode = 8;
+            //    return saveSelectedPlanResponse;
+            //}
+            if (string.IsNullOrEmpty(selectedSubscriptionTypeIDs) || selectedSubscriptionTypeIDs.StartsWith(",") || !(Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(selectedSubscriptionTypeIDs.Trim(), @"([0-9]){1}$").Success))
+            {
+                responseCode = 1;
+                return saveSelectedPlanResponse;
+            }
+
+            if (selectedSubscriptionTypeIDs.Split(',').Count() < NumberPlansCanBeSelectedFromUser)
+            {
+                responseCode = 5;
+                LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
+                return saveSelectedPlanResponse;
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (RegID != 0)
+                {
+                    var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == RegID.ToString());
+                    if (saveBundle != null)
+                    {
+                        db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.RegId == RegID.ToString()).ToList());
+                    }
+                }
+                else
+                {
+                    var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == "0");
+                    if (saveBundle != null)
+                    {
+                        db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.DeviceId == deviceId).ToList());
+                    }
+                }
+                string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
+                if (free_balance_flag == "True")
+                {
+                    DiscountFlag = true;
+                }
+                if (RegID != 0)
+                {
+                    UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegID);
+                    if (userOldPlan != null)
+                    {
+                        if (userOldPlan.ServicePaymentId == null)
+                        {
+                            userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
+                            userOldPlan.IsDiscounted = DiscountFlag;
+                            userOldPlan.CreationDate = DateTime.Now;
+                            if (!string.IsNullOrEmpty(deviceId))
+                            {
+                                userOldPlan.DeviceId = deviceId;
+                            }
+                            userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
+                        }
+                        else
+                        {
+                            responseCode = 6;
+                            return saveSelectedPlanResponse;
+                        }
+                    }
+                    else
+                    {
+                        if (!string.IsNullOrEmpty(deviceId))
+                        {
+                            UserSelectedPlan userOldPlanBydeviceId = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == 0);
+                            if (userOldPlanBydeviceId != null)
+                            {
+                                userOldPlanBydeviceId.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
+                                userOldPlanBydeviceId.IsDiscounted = DiscountFlag;
+                                userOldPlanBydeviceId.CreationDate = DateTime.Now;
+                                userOldPlanBydeviceId.RegId = RegID;
+                                userOldPlanBydeviceId.IsProductB = Convert.ToBoolean(IsProductB);
+                            }
+                            else
+                            {
+                                UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
+                                {
+                                    CreationDate = DateTime.Now,
+                                    IsDiscounted = DiscountFlag,
+                                    SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                    RegId = RegID,
+                                    IsProductB = Convert.ToBoolean(IsProductB),
+
+                                };
+                                if (!string.IsNullOrEmpty(deviceId))
+                                {
+                                    UserSelectedPlanobj.DeviceId = deviceId;
+                                }
+                                db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                            }
+
+                        }
+                        else
+                        {
+                            UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
+                            {
+                                CreationDate = DateTime.Now,
+                                IsDiscounted = DiscountFlag,
+                                SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                                RegId = RegID,
+                                IsProductB = Convert.ToBoolean(IsProductB),
+                            };
+                            if (!string.IsNullOrEmpty(deviceId))
+                            {
+                                UserSelectedPlanobj.DeviceId = deviceId;
+                            }
+                            db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                        }
+                    }
+                    db.SaveChanges();
+                    responseCode = 0;
+                }
+                else if (!string.IsNullOrEmpty(deviceId))
+                {
+                    UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == -1);
+                    if (userOldPlan != null)
+                    {
+                        userOldPlan.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
+                        userOldPlan.IsDiscounted = DiscountFlag;
+                        userOldPlan.CreationDate = DateTime.Now;
+                        userOldPlan.IsProductB = Convert.ToBoolean(IsProductB);
+
+                    }
+                    else
+                    {
+                        UserSelectedPlan UserSelectedPlanobj = new UserSelectedPlan
+                        {
+                            CreationDate = DateTime.Now,
+                            IsDiscounted = DiscountFlag,
+                            SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
+                            RegId = -1,
+                            DeviceId = deviceId,
+                            IsProductB = Convert.ToBoolean(IsProductB)
+
+                        };
+
+                        db.UserSelectedPlan.Add(UserSelectedPlanobj);
+                    }
+                    db.SaveChanges();
+                    responseCode = 0;
+                }
+                else
+                {
+                    responseCode = 3;
+                    return saveSelectedPlanResponse;
+                }
+                if (responseCode == 0)
+                {
+                    string BookedNumber = string.Empty;
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    if (number != null)
+                    {
+                        BookedNumber = number.BookedNumber;
+                        HttpClientContext.Add("BookedNumber", BookedNumber);
+                        LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
+                        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = number.Registration.CustomerID, description = CRMFlowStatusSavePlan(RegID), customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                    }
+                }
+                if (!string.IsNullOrEmpty(deviceId))
+                    HttpClientContext.Add("uniqueDeviceId", deviceId);
+                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+                    param.Add(new @params { key = "email", value = ClientContext.Instance["Email"] });
+                return saveSelectedPlanResponse;
+            }
+        }
+        /// <summary>
+        /// Get Saved Plans
+        /// </summary>
+        /// <param name="RegID"></param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public List<SavedPlan> GetSavedPlans(int RegID, out int responseCode)
+        {
+            List<int> planID;
+            var userSelectedPlan = new UserSelectedPlan();
+            var UserSelectedBundle = new UserSelectedBundle();
+            SubscriptionType SubscriptionTypeobj = new SubscriptionType();
+            SavedPlan result = new SavedPlan();
+            result.Promotion = null;
+            PlanPrice planprice = null;
+            List<SavedPlan> SavedPlans = new List<SavedPlan>();
+            string deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+            if (string.IsNullOrWhiteSpace(deviceId))
+            {
+                deviceId = "Virgin-Device-Id";
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                UserSelectedProduct userSelectedProduct = db.UserSelectedProduct.FirstOrDefault(x => x.RegID == RegID);
+                if (userSelectedProduct != null)
+                    result.ProductCode = userSelectedProduct.ProductCode;
+                userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID );
+                UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString() );
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                if (bookednumber != null && bookednumber.PromotionID != null)
+                    result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
+                if (userSelectedPlan != null)
+                {
+                    result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
+
+                    using (POPlanServices Client = new POPlanServices())
+                    {
+                        ResultCode priceResultCode;
+                        planprice = Client.GetPackagePrice(planID, Client.GetProductCode(RegID), out priceResultCode);
+                        if (priceResultCode.ErrorCode == "000")
+                        {
+                            result.DiscountedPrice = (float)planprice.NetCost;
+                            result.DiscountPercentage = (float)planprice.DiscountPercent;
+                            result.DiscountValue = (float)planprice.DiscountAmount;
+                            result.OriginalPrice = (float)planprice.TotalCost;
+                        }
+
+                    }
+                    result.ID = "0";
+                    result.IsBundle = false;
+                    SavedPlans.Add(result);
+                    responseCode = 0;
+                    return SavedPlans;
+
+
+                }
+                else if (UserSelectedBundle != null)
+                {
+                    var savebundle = GetPreDefinedBundles(null, UserSelectedBundle.IsDiscounted);
+                    var selectedBundle = savebundle.FirstOrDefault(x => x.ID == int.Parse(UserSelectedBundle.BundleID));
+                    result.Plans = new List<SubscriptionType>();
+                    string response = string.Empty;
+                    foreach (var item in selectedBundle.Plan)
+                    {
+                        var AvailablePlans = GetAvailablePlans(Plan_Type, out response).AvailablePlans.First(p => p.Name == item.Name);
+                        SubscriptionTypeobj = new SubscriptionType();
+                        SubscriptionTypeobj.Name = item.Name;
+                        SubscriptionTypeobj.Type = item.Type;
+                        SubscriptionTypeobj.Value = item.Value;
+                        SubscriptionTypeobj.Unit = item.Unit;
+                        SubscriptionTypeobj.Validity = "N/A";
+                        SubscriptionTypeobj.Price = AvailablePlans.Price;
+                        SubscriptionTypeobj.ID = AvailablePlans.ID;
+                        result.Plans.Add(SubscriptionTypeobj);
+                    }
+                    result.OriginalPrice = float.Parse(selectedBundle.OriginalPrice.ToString());
+                    result.DiscountValue = float.Parse(selectedBundle.DiscountValue.ToString());
+                    result.DiscountPercentage = float.Parse(selectedBundle.DiscountPercentage.ToString());
+                    result.DiscountedPrice = float.Parse(selectedBundle.DiscountedPrice.ToString());
+                    result.ID = selectedBundle.ID.ToString();
+                    result.IsBundle = true;
+
+                    if (bookednumber != null && bookednumber.PromotionID != null)
+                        result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
+                    SavedPlans.Add(result);
+                    responseCode = 0;
+                    return SavedPlans;
+                }
+                else if (RegID == 0 && deviceId == "Virgin-Device-Id")
+                {
+                    responseCode = 3;
+                    return new List<SavedPlan>();
+                }
+                else
+                {
+                    responseCode = 0;
+                    SavedPlans.Add(result);
+                    return SavedPlans;
+                }
+            }
+
+        }
+        #region-----------------AvailablePlans----------------------
+        /// <summary>
+        /// Get Available
+        /// </summary>
+        /// <param name="serviceTypes"></param>
+        /// <param name="planID"></param>
+        /// <returns></returns>
+        public List<SubscriptionType> GetAvailable(string serviceTypes, out List<int> planID)
+        {
+            string responseCode = null;
+            List<int> ListIDs = serviceTypes.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            planID = new List<int>();
+            List<SubscriptionType> plans = new List<SubscriptionType>();
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                var AvailablePlans = GetAvailablePlans(Plan_Type, out responseCode);
+                foreach (int planTypeID in ListIDs)
+                {
+                    foreach (var item in AvailablePlans.AvailablePlans)
+                    {
+                        if (item.ID == planTypeID)
+                        {
+                            planID.Add(item.ID);
+                            plans.Add(new SubscriptionType
+                            {
+                                Name = item.Name,
+                                Type = item.Type,
+                                Unit = item.Unit,
+                                ID = item.ID,
+                                Price = item.Price,
+                                Validity = item.Validity,
+                                Value = item.Value
+                            });
+                        }
+
+                    }
+                }
+
+            }
+
+            return plans;
+        }
+        /// <summary>
+        /// GetAvailablePlans
+        /// </summary>
+        /// <param name="serviceTypes"></param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public AvailablePlansResponse GetAvailablePlans(string serviceTypes, out string responseCode)
+        {
+            responseCode = "0";
+            AvailablePlansResponse result = new AvailablePlansResponse();
+            List<PurchasablePlan> plans = new List<PurchasablePlan>();
+            ResultCode resultCode = null;
+            List<Service> AvailableService = null;
+            if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
+            {
+                responseCode = "-1";
+                return result;
+            }
+            List<int> ListIDs = serviceTypes.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
+                using (POPlanServices client = new POPlanServices())
+                {
+
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs }, out resultCode);
+                        responseCode = resultCode.ErrorCode;
+
+                }
+                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                {
+                    foreach (Service service in AvailableService)
+                    {
+                        double orignalSize = 0;
+                        string orignalUnit = string.Empty;
+                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                        {
+                            orignalSize = GetSizeType(service.InitialValue).Size;
+                            orignalUnit = GetSizeType(service.InitialValue).Type;
+                        }
+                        PurchasablePlan purchasablePlan = new PurchasablePlan();
+                        purchasablePlan.ID = service.Id;
+                        purchasablePlan.Name = service.Name;
+                        purchasablePlan.Price = (float)service.ServiceCost;
+                        purchasablePlan.Type = (int)service.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).Name.ToString() : service.ServiceTypeId.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                        purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
+                        purchasablePlan.Validity =  service.DurationInDays.ToString();
+                        purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        {
+                            purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
+                            purchasablePlan.Unit = "milliseconds";
+                        }
+                        plans.Add(purchasablePlan);
+                    }
+                }
+                result.AvailablePlans = plans;
+                return result;
+            }
+        }
+        #endregion
+        /// <summary>
+        /// Get PreDefined Bundles
+        /// </summary>
+        /// <param name="MSISDN"></param>
+        /// <param name="free_balance_flag"></param>
+        /// <returns></returns>
+        public List<PreDefinedBundle> GetPreDefinedBundles(string MSISDN, bool? free_balance_flag)
+        {
+            return new List<PreDefinedBundle>();
+        }
+        /// <summary>
+        /// CRMFlowStatusSavePlan: update CRM status
+        /// </summary>
+        /// <param name="RegID"></param>
+        /// <returns></returns>
+        public string CRMFlowStatusSavePlan(int RegID)
+        {
+            int code = 0;
+            string packagedetails = "";
+            var saveplan = GetSavedPlans(RegID, out code);
+            if (saveplan != null)
+            {
+                foreach (var items in saveplan)
+                {
+                    foreach (var item in items.Plans)
+                    {
+                        packagedetails = packagedetails + "ID:" + item.ID + " Name:" + item.Name + " Price:" + item.Price + " Type:" + item.Type + Environment.NewLine;
+                    }
+                }
+            }
+            return packagedetails;
+        }
+        /// <summary>
+        /// Get Packages Pricing
+        /// </summary>
+        /// <returns></returns>
+        public List<PlanPrice> GetPackagesPricing(int regId)
+        {
+            using (POPlanServices client = new POPlanServices())
+            {
+                Core.POPlanServices.ResultCode Result;
+                List<PlanPrice> packagePriceTables;
+
+                packagePriceTables = client.GetPackagePriceList(client.GetProductCode(regId), out Result);
+                if (Result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                {
+                    return packagePriceTables;
+                }
+                return null;
+            }
+        }
+        #region-------------------Converter-------------------------------
+        private long ConvertMillisecondsToMinutes(double milliseconds)
+        {
+            return Convert.ToInt64(milliseconds);
+        }
+        private SizeType GetSizeType(double byteCount)
+        {
+            SizeType data = new SizeType() { Type = "GB", Size = 0 };
+            data.Size = byteCount;
+            data.Type = "bytes";
+            return data;
+        }
+        private string UnitMaping(eMeasurementUnit unit)
+        {
+            if (unit ==eMeasurementUnit.MilliSeconds)
+            {
+                return "milliseconds";
+            }
+            else if (unit == eMeasurementUnit.SMSs)
+            {
+                return "sms";
+            }
+            else if (unit == eMeasurementUnit.BYTES)
+            {
+                return "bytes";
+            }
+            return string.Empty;
+        }
+        #endregion
+        /// <summary>
+        /// Get Promotion Equation(Type,Value)
+        /// </summary>
+        /// <param name="equationId"></param>
+        /// <returns></returns>
+        private DataContract.SaveSelectedPlansV3.Promotion GetPromotionEquation(int equationId)
+        {
+            //Plan_Services.PromotionEquation promotionequation = null;
+            DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
+            //using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+            //{
+            //    var resultCode = client.GetPromotionEquation(equationId, out promotionequation);
+            //    if (promotionequation != null)
+            //    {
+            //        if (resultCode.ErrorCode == "000")
+            //        {
+            //            switch (promotionequation.Type.ToLower())
+            //            {
+            //                case "percentage":
+            //                    promotion.Type = DataContract.SaveSelectedPlansV3.PromotionType.PercentDiscount.ToString();
+            //                    break;
+            //                case "fixedamount":
+            //                    promotion.Type = DataContract.SaveSelectedPlansV3.PromotionType.AmountDiscount.ToString();
+            //                    break;
+            //                default:
+            //                    promotion.Type = DataContract.SaveSelectedPlansV3.PromotionType.FreePlan.ToString();
+            //                    break;
+            //            }
+            //            promotion.Value = Convert.ToInt32(promotionequation.Value);
+            //        }
+            //    }
+            //    else
+            //    {
+            //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+            //    }
+            //}
+            return promotion;
+        }
+        /// <summary>
+        /// Validate The Selected Plan With The Number Vanity
+        /// </summary>
+        /// <param name="planIds"></param>
+        /// <param name="regId"></param>
+        /// <returns></returns>
+        private bool ValidateTheSelectedPlanWithTheNumberVanity(string planIds, int regId)
+        {
+            bool result = false;
+            ResultCode resultCode = new ResultCode();
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (regId == 0)
+                {
+                    return true;
+                }
+                else
+                {
+                    List<Service> availableServices = null;
+                    Booked_Numbers bookedNumber;
+                    if (!db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    else
+                        bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                    if (bookedNumber == null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        using (POPlanServices client = new POPlanServices())
+                        {
+                             availableServices = client.GetServices(new ServiceRequest { ProductCode=client.GetProductCode(regId)}, out resultCode);
+                            if (resultCode.ErrorCode == "000")
+                            {
+
+                                var planResult = planIds.ToIntegerList().Except(availableServices.Select(x => x.Id).ToList());
+                                if (planResult.Count() == 0 || (planResult.Count() == 1 && planResult.Any(x => x.Equals(UpSellingBoosterIds))))
+                                {
+                                    result = true;
+                                }
+
+
+                            }
+                        }
+                    }
+                }
+            }
+            return result;
+        }
+        /// <summary>
+        /// Validate The Selected Social Plan With Promo
+        /// </summary>
+        /// <param name="userselectedplan"></param>
+        /// <param name="regId"></param>
+        /// <returns></returns>
+        private bool ValidateTheSelectedSocialPlanWithPromo(string userselectedplan, int regId)
+        {
+            bool result = true;
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Service> availableServices;
+                ResultCode resultCode = new ResultCode();
+                List<int> planIds = new List<int>();
+                Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.BookingExpiryDate >= DateTime.Now);
+                if (userselectedplan != null)
+                {
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        if (bookednumber != null && bookednumber.PromotionID != null)
+                        {
+                            availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+                            if (resultCode.ErrorCode == "000")
+                            {
+                                planIds = userselectedplan.ToIntegerList();
+                                bool IsSocial = false;
+                                foreach (int planId in planIds)
+                                {
+                                    Service service = availableServices.FirstOrDefault(p => p.Id == planId);
+                                    if (service != null && service.ServiceTypeId ==eServiceType.DATA_SOCIAL)
+                                    {
+                                        IsSocial = true;
+                                        break;
+                                    }
+                                }
+                                if (IsSocial)
+                                {
+                                    bookednumber.PromotionID = null;
+                                    bookednumber.IDNumber = null;
+                                    db.SaveChanges();
+                                    result = false;
+                                }
+                            }
+
+                        }
+                    }
+                }
+            }
+            return result;
+
+        }
+
+    }
+}

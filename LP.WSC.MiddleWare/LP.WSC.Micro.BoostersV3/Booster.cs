@@ -14,7 +14,7 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
 
-namespace LP.WSC.Micro.BoostersV2
+namespace LP.WSC.Micro.BoostersV3
 {
     public class Booster
     {

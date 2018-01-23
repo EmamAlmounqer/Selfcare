@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.GetPlansV5
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = new CurrentPlansResponse();// getPlansObj.GetCurrentPlans(MSISDN,regId, out responseCode);
+            Response = getPlansObj.GetCurrentPlans(MSISDN,regId, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             if (responseCode == "-1")

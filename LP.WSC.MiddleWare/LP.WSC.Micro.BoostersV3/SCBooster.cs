@@ -8,9 +8,9 @@ using LP.WSC.Micro.DataContract.Boosters;
 using VMSA.Common.AuditLog;
 using LP.WSC.Core.SessionsManagement;
 
-namespace LP.WSC.Micro.BoostersV2
+namespace LP.WSC.Micro.BoostersV3
 {
-    [CustomInspectorBehavior]
+
     public class SCBooster : ISCBoosterV2, IBoosterV2
     {
         public GetBoostersResponse GetBoosters(string MSISDN, string serviceType)

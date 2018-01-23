@@ -353,6 +353,58 @@ namespace LP.WSC.Core.POPlanServices
             return service;
         }
 
+
+
+
+        public bool CheckAbilityToPurchaseService(string MSISDN, eServiceTypes serviceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            Service service = new Service();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                   return client.CheckAbilityToPurchaseService(MSISDN, serviceType,new Dictionary<string, string>());
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityToPurchaseService", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityToPurchaseService", "", ex);
+            }
+            return true;
+        }
+
+
+
+
+
+        public void NotifyOnlinePaymentSREProcessStartAsync(string MSISDN, eServiceTypes serviceType, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, serviceType);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-NotifyOnlinePaymentSREProcessStartAsync", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-NotifyOnlinePaymentSREProcessStartAsync", "", ex);
+            }
+        }
+
+
         public int GetProductCode(int regId)
         {
             using (WSCEntities db = new WSCEntities())

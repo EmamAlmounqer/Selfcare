@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
                     {
                         returnParam = opration.GetCurrentRoamingDataPlans(MSISDN);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetRoamingDataPlans");
+                        audit.NotifyOutputParameters(outParam, "", "GetCurrentRoamingDataPlans");
                         return returnParam;
                     }
                 }
