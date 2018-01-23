@@ -245,11 +245,11 @@ namespace LP.WSC.Micro.GetPlansV5
                     if (!string.IsNullOrEmpty(MSISDN))
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId) }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle }}, out resultCode);
                     }
                     else
                     {
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId) }, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId) ,ServiceChargingType=new List<eServiceChargingType> {eServiceChargingType.RenewableBundle}}, out resultCode);
                         responseCode = resultCode.ErrorCode;
 
                     }
@@ -387,60 +387,18 @@ namespace LP.WSC.Micro.GetPlansV5
             }
         }
 
-        ///// <summary>
-        ///// Is Eligible For Doubling Data Offer
-        ///// </summary>
-        ///// <param name="MSISDN"></param>
-        ///// <param name="regId"></param>
-        ///// <param name="responseCode"></param>
-        ///// <returns></returns>
-        //public IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN, int regId, out string responseCode)
-        //{
-
-        //    bool isapplicable = false;
-        //    bool isboosterApplicable = false;
-        //    GetPlansV4.PlanServices.CustomerSubscription currents = null;
-        //    IsEligibleForDoublingDataOffer DataOffer = new DataContract.GetPlans.IsEligibleForDoublingDataOffer();
-        //    ResultCode resultCode = new ResultCode();
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        if (!string.IsNullOrEmpty(MSISDN))
-        //            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-        //        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
-
-        //        if (bookednumber == null)
-        //        {
-        //            responseCode = "-2";
-        //            return DataOffer;
-        //        }
-        //        using (POPlanServices client = new POPlanServices())
-        //        {
-        //            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() =>
-        //            {
-        //                resultCode = client.IsApplicableForSignupDoubleData(MSISDN, out isapplicable, out isboosterApplicable);
-        //            });
-        //            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() =>
-        //            {
-        //                currents= client.GetCustomerSubscriptionInfo(MSISDN, out resultCode );
-        //            });
-        //            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2 });
-        //            if (resultCode.ResultStatus == ResultCodeStatus.Success)
-        //            {
-        //                responseCode = resultCode.ErrorCode;
-        //                DataOffer.IsEligible = isapplicable;
-        //                DataOffer.IsLastRenewalWithDataDoubling = currents.CustomerServices.Any(x => x.IsBonus == true && x.ServiceType == GetPlansV4.PlanServices.eServiceType.DATA);
-        //                DataOffer.IsEligibleForBoosterDataDoubling = isboosterApplicable;
-        //                return DataOffer;
-        //            }
-        //            else
-        //            {
-        //                LP.WSC.Core.Logs.Logs.IntegrationError("IsEligibleForDoublingDataOffer", "MSISDN=" + MSISDN + ",Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-        //                responseCode = resultCode.ErrorCode;
-        //                return DataOffer;
-        //            }
-        //        }
-        //    }
-        //}
+        /// <summary>
+        /// Is Eligible For Doubling Data Offer
+        /// </summary>
+        /// <param name="MSISDN"></param>
+        /// <param name="regId"></param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN, int regId, out string responseCode)
+        {
+            responseCode = "000";
+            return new DataContract.GetPlans.IsEligibleForDoublingDataOffer { IsEligible = false, IsEligibleForBoosterDataDoubling = false, IsLastRenewalWithDataDoubling = false };
+        }
         /// <summary>
         /// Get Current Plans 
         /// </summary>

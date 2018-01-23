@@ -6,7 +6,7 @@ using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 using System.Configuration;
 using LP.WSC.Core.POPlanServices;
 
-namespace LP.WSC.Micro.GetPreDefinedBundleV3
+namespace LP.WSC.Micro.GetPreDefinedBundleV4
 {
     public class GetPreDefinedBundle
     {

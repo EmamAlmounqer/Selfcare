@@ -6,7 +6,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 
-namespace LP.WSC.Micro.GetPreDefinedBundleV3
+namespace LP.WSC.Micro.GetPreDefinedBundleV4
 {
     public class GetPreDefinedBundleOperation : OperationBase
     {

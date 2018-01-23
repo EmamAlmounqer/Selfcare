@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.GetCurrentBalance
             MSISDN = Core.Utilites.CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             using (WSCEntities db = new WSCEntities())
             {
-                if (db.Booked_Numbers.Any(x => x.BookedNumber == MSISDN && x.RegId == RegID))
+                if (!db.Booked_Numbers.Any(x=>x.BookedNumber == MSISDN && x.RegId ==RegID))
                 {
                     responseCode = -2;// phone number not found
                     return result;

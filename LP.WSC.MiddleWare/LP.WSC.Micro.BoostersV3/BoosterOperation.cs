@@ -7,7 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.Boosters;
 using VMSA.Common.ErrorHandling;
 
-namespace LP.WSC.Micro.BoostersV2
+namespace LP.WSC.Micro.BoostersV3
 {
     public class BoosterOperation : OperationBase
     {

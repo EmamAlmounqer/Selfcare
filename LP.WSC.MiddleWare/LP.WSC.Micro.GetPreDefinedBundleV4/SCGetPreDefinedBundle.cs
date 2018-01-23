@@ -6,7 +6,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.GetPreDefinedBundleV3
+namespace LP.WSC.Micro.GetPreDefinedBundleV4
 {
     public class SCGetPreDefinedBundle : ISCGetPreDefinedBundleV3, IGetPreDefinedBundleV3
     {

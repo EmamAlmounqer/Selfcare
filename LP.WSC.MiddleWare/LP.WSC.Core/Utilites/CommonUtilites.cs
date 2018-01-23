@@ -1003,34 +1003,34 @@ namespace LP.WSC.Core.Utilites
 
                             break;
                         case (int)FlowStatusFlags.HasSocialPlan:
-                            string bookedNumber = number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty;
-                            string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs ?? string.Empty;
-                            POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
-                            if (!string.IsNullOrEmpty(bookedNumber))
-                            {
-                                using (POPlanServices.POPlanServices planServices = new POPlanServices.POPlanServices())
-                                {
+                            //string bookedNumber = number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty;
+                            //string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs ?? string.Empty;
+                            //POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
+                            //if (!string.IsNullOrEmpty(bookedNumber))
+                            //{
+                            //    using (POPlanServices.POPlanServices planServices = new POPlanServices.POPlanServices())
+                            //    {
 
-                                    CustomerSubscriptionInfo customerService = new CustomerSubscriptionInfo();
-                                    customerService = planServices.GetCustomerSubscriptionInfo(bookedNumber, out resultCode);
-                                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                            }
-                            else if (!string.IsNullOrEmpty(userSelectedPlan))
-                            {
-                                using (POPlanServices.POPlanServices client = new POPlanServices.POPlanServices())
-                                {
-                                    List<POPlanServices.Service> Service = client.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = client.GetProductCode(RegId) }, out resultCode);
-                                    if (Service.Any(x => x.ServiceTypeId == POPlanServices.eServiceType.DATA_SOCIAL))
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    }
-                                }
-                            }
-                            else
+                            //        CustomerSubscriptionInfo customerService = new CustomerSubscriptionInfo();
+                            //        customerService = planServices.GetCustomerSubscriptionInfo(bookedNumber, out resultCode);
+                            //        if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
+                            //            flowStatusFlags.Add(item.FlagsName, true);
+                            //        else
+                            //            flowStatusFlags.Add(item.FlagsName, false);
+                            //    }
+                            //}
+                            //else if (!string.IsNullOrEmpty(userSelectedPlan))
+                            //{
+                            //    using (POPlanServices.POPlanServices client = new POPlanServices.POPlanServices())
+                            //    {
+                            //        List<POPlanServices.Service> Service = client.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = client.GetProductCode(RegId) }, out resultCode);
+                            //        if (Service.Any(x => x.ServiceTypeId == POPlanServices.eServiceType.DATA_SOCIAL))
+                            //        {
+                            //            flowStatusFlags.Add(item.FlagsName, true);
+                            //    //    }
+                            //    //}
+                            //}
+                            //else
                                 flowStatusFlags.Add(item.FlagsName, false);
                             break;
                         case (int)FlowStatusFlags.IsLoggedIn:

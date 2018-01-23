@@ -88,8 +88,6 @@ namespace LP.WSC.Core.General
             }
             //finally
             //{
-
-
             //    if (System.Configuration.ConfigurationManager.AppSettings["GlobalMemoryRestriction"] != null)
             //    {
             //        System.Diagnostics.Process proc = Process.GetCurrentProcess();
