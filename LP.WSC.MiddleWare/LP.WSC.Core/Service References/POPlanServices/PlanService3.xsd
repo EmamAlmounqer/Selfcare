@@ -268,4 +268,63 @@
       <xs:sequence />
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetSubscriptionActionHistory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="IncludePaymentHistory" type="xs:boolean" />
+        <xs:element minOccurs="0" name="IncludeServices" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetSubscriptionActionHistoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" minOccurs="0" name="GetSubscriptionActionHistoryResult" nillable="true" type="q22:ArrayOfSubscriptionActionHistory" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyOnlinePaymentSREProcessStart">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q23="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="serviceType" type="q23:eServiceTypes" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToPurchaseService">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element xmlns:q24="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="serviceType" type="q24:eServiceTypes" />
+        <xs:element xmlns:q25="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="data" nillable="true" type="q25:ArrayOfKeyValueOfstringstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityToPurchaseServiceResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="CheckAbilityToPurchaseServiceResult" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityForPromotion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
+        <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q26:ArrayOfint" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CheckAbilityForPromotionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q27="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" minOccurs="0" name="CheckAbilityForPromotionResult" nillable="true" type="q27:PromotionBenefit" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
 </xs:schema>

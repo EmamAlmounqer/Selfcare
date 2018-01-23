@@ -39,6 +39,12 @@
   <wsdl:message name="ISCLogin_UnRegistr_OutputMessage">
     <wsdl:part name="parameters" element="tns:UnRegistrResponse" />
   </wsdl:message>
+  <wsdl:message name="ISCLogin_LoginByDeviceID_InputMessage">
+    <wsdl:part name="parameters" element="tns:LoginByDeviceID" />
+  </wsdl:message>
+  <wsdl:message name="ISCLogin_LoginByDeviceID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginByDeviceIDResponse" />
+  </wsdl:message>
   <wsdl:portType name="ISCLogin">
     <wsdl:operation name="LogOut">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/LogOut" message="tns:ISCLogin_LogOut_InputMessage" />
@@ -59,6 +65,10 @@
     <wsdl:operation name="UnRegistr">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/UnRegistr" message="tns:ISCLogin_UnRegistr_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/UnRegistrResponse" message="tns:ISCLogin_UnRegistr_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LoginByDeviceID">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCLogin/LoginByDeviceID" message="tns:ISCLogin_LoginByDeviceID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCLogin/LoginByDeviceIDResponse" message="tns:ISCLogin_LoginByDeviceID_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_ISCLogin" type="tns:ISCLogin">
@@ -101,6 +111,15 @@
     </wsdl:operation>
     <wsdl:operation name="UnRegistr">
       <soap:operation soapAction="http://tempuri.org/ISCLogin/UnRegistr" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LoginByDeviceID">
+      <soap:operation soapAction="http://tempuri.org/ISCLogin/LoginByDeviceID" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

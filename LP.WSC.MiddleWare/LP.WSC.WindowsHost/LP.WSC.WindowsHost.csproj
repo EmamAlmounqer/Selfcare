@@ -131,11 +131,6 @@
   <ItemGroup>
     <Compile Include="NotificationIntegration.cs" />
     <Compile Include="NumberBooking.cs" />
-    <Compile Include="Properties\Settings.Designer.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTimeSharedInput>True</DesignTimeSharedInput>
-      <DependentUpon>Settings.settings</DependentUpon>
-    </Compile>
     <Compile Include="Service References\ConnectService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -161,11 +156,6 @@
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SocialUpdate.cs" />
-    <Compile Include="Web References\EskadeniaPaymentWSC\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.map</DependentUpon>
-    </Compile>
     <Compile Include="WSCWebAPI.cs">
       <SubType>Component</SubType>
     </Compile>
@@ -208,83 +198,20 @@
     <None Include="LoggingConfiguration.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
-    <None Include="packages.config" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.AccountBalance.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.AccountBalance1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.AccountBalance2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.AvailableNumbersResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.AvailableNumbersResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.AvailableNumbersResponse2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.BillingPaymentDetailResult.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.BillingPaymentDetailResult1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.BillingPaymentDetailResult2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.booleanResult.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.booleanResult1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.booleanResult11.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.booleanResult12.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.booleanResult2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.CommitResult.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.CommitResult1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.CommitResult2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.CreditCardResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.CreditCardResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.CreditCardResponse2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.CRM_USSD_YouSaveResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.CRM_USSD_YouSaveResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.CRM_USSD_YouSaveResponse2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.DenominationRespons.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.DenominationRespons1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.DenominationRespons2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.DenominationRespons_creditmng.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.DenominationRespons_creditmng1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.DenominationRespons_creditmng2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.IncreaseCreditLimitResults.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.IncreaseCreditLimitResults1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.IncreaseCreditLimitResults2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.LoginData.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.LookUpResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.LookUpResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.LookUpResponse2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.MsisdnDenomnationInfoResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.MsisdnDenomnationInfoResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.MsisdnDenomnationInfoResponse2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.OneTimeRechargeResults.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.OneTimeRechargeResults1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.OneTimeRechargeResults2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.PayPostPaidBillResults.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.PayPostPaidBillResults1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.PayPostPaidBillResults2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.PostpaidBillHisoryResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.PostpaidBillHisoryResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.PostpaidBillHisoryResponse2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.RegisterCreditCardRespinse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.RegisterCreditCardRespinse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.RegisterCreditCardRespinse2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationByBookingCode.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationByBookingCode1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationByBookingCode2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationInfoResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationInfoResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationInfoResponse2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationResponse2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ResponseResult.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.SearchNumbersResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.SearchNumbersResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.SearchNumbersResponse2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.ServicesLoginData.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.stringResult.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.stringResult1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.stringResult2.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.VoucherRefillDataResponse.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.VoucherRefillDataResponse1.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.VoucherRefillDataResponse2.datasource" />
-    <None Include="Properties\DataSources\LP.WSC.DataContracts.WSCMSISDNValidityResponse.datasource" />
-    <None Include="Properties\Settings.settings">
-      <Generator>SettingsSingleFileGenerator</Generator>
-      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
-    </None>
     <None Include="Service References\ConnectService\Connect.wsdl" />
     <None Include="Service References\ConnectService\Connect4.xsd">
       <SubType>Designer</SubType>
@@ -329,11 +256,6 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\LoginService\SCLogin.wsdl" />
-    <None Include="Web References\EskadeniaPaymentWSC\PaymentsWS.wsdl" />
-    <None Include="Web References\EskadeniaPaymentWSC\Reference.map">
-      <Generator>MSDiscoCodeGenerator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
@@ -361,23 +283,7 @@
     <WCFMetadataStorage Include="Service References\LoginService\" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Web References\EskadeniaPaymentWSC\PaymentsWS.disco" />
-  </ItemGroup>
-  <ItemGroup>
     <WebReferences Include="Web References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WebReferenceUrl Include="http://10.4.1.60/Services/VMKSAServices/WebSelfCare/PaymentsWS.asmx">
-      <UrlBehavior>Dynamic</UrlBehavior>
-      <RelPath>Web References\EskadeniaPaymentWSC\</RelPath>
-      <UpdateFromURL>http://10.4.1.60/Services/VMKSAServices/WebSelfCare/PaymentsWS.asmx</UpdateFromURL>
-      <ServiceLocationURL>
-      </ServiceLocationURL>
-      <CachedDynamicPropName>
-      </CachedDynamicPropName>
-      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>LP_WSC_WindowsHost_EskadeniaPaymentWSC_PaymentsWS</CachedSettingsPropName>
-    </WebReferenceUrl>
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\CreditManagementService\configuration91.svcinfo" />
@@ -419,8 +325,10 @@
     <None Include="Service References\LoginService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </None>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

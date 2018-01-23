@@ -271,7 +271,7 @@ namespace LP.WSC.WindowsHost
                 UserCreditCard usercreditcard= db.UserCreditCard.FirstOrDefault(p => p.RegID == registration.ID && p.IsActive);
                 if (userOldPlan != null && usercreditcard==null)
                 {
-                    userOldPlan.RegId = -1;
+                    db.UserSelectedPlan.Remove(userOldPlan);
                     db.SaveChanges();
                 }
                 return true;

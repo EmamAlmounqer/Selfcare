@@ -43,10 +43,10 @@
   <xs:element name="ArrayOfPaymentHistory" nillable="true" type="tns:ArrayOfPaymentHistory" />
   <xs:complexType name="PaymentHistory">
     <xs:sequence>
-      <xs:element minOccurs="0" name="CardId" type="xs:int" />
+      <xs:element minOccurs="0" name="CardId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="PaidAmount" type="xs:decimal" />
       <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="PaymentMethod" type="q3:ePaymentMethod" />
-      <xs:element minOccurs="0" name="TransactionId" type="xs:int" />
+      <xs:element minOccurs="0" name="TransactionId" nillable="true" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PaymentHistory" nillable="true" type="tns:PaymentHistory" />
@@ -257,4 +257,29 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ArrayOfPlanPrice" nillable="true" type="tns:ArrayOfPlanPrice" />
+  <xs:complexType name="ArrayOfSubscriptionActionHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="SubscriptionActionHistory" nillable="true" type="tns:SubscriptionActionHistory" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfSubscriptionActionHistory" nillable="true" type="tns:ArrayOfSubscriptionActionHistory" />
+  <xs:complexType name="SubscriptionActionHistory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Action" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ActionDateTime" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PaymentHistory" nillable="true" type="tns:ArrayOfPaymentHistory" />
+      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="Services" nillable="true" type="q15:ArrayOfService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="SubscriptionActionHistory" nillable="true" type="tns:SubscriptionActionHistory" />
+  <xs:complexType name="PromotionBenefit">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
 </xs:schema>

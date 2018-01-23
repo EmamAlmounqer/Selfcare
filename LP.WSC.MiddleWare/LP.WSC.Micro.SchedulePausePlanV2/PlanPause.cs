@@ -157,11 +157,11 @@ namespace LP.WSC.Micro.PlanPauseV2
                         List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo {  CardId = usercrdit.CreditID, MSISDN = MSISDN,ProductCode=Client.GetProductCode(regId) }, ServiceIds =planIDs.ToIntegerList() }, out resultCode);
                         foreach (var item in paymentHistory)
                         {
-                            if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CREDIT_CARD)
+                            if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)
                             {
                                 PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "CrditCard" });
                             }
-                            else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CREDIT_CARD)
+                            else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.Balance)
                             {
                                 PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "Balance" });
                             }

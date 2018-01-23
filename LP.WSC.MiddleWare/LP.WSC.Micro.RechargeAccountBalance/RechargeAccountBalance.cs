@@ -56,10 +56,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                         responseCode = 30;
                         return false;
                     }
-
+                  
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
                     if (amount > 0)
                     {
+                        if (amount >= 200)
+                        {
+                            responseCode = 6;
+                            result = false;
+                            return result;
+                        }
                         int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
                         if (NumberDetails == 0)
                         {

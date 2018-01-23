@@ -15,12 +15,18 @@ namespace LP.WSC.WindowsHost.LoginService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReturnResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
     [System.SerializableAttribute()]
-    public partial class booleanResult : LP.WSC.Core.General.ReturnResponse, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.WindowsHost.LoginService.LoginData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.WindowsHost.LoginService.UserProfileData))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.WindowsHost.LoginService.booleanResult))]
+    public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.WindowsHost.LoginService.ResponseResult ResponseField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -29,6 +35,112 @@ namespace LP.WSC.WindowsHost.LoginService {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.WindowsHost.LoginService.ResponseResult Response {
+            get {
+                return this.ResponseField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ResponseField, value) != true)) {
+                    this.ResponseField = value;
+                    this.RaisePropertyChanged("Response");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResponseResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General")]
+    [System.SerializableAttribute()]
+    public partial class ResponseResult : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorMessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSuccessField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SuccessMessageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Code {
+            get {
+                return this.CodeField;
+            }
+            set {
+                if ((this.CodeField.Equals(value) != true)) {
+                    this.CodeField = value;
+                    this.RaisePropertyChanged("Code");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorMessage {
+            get {
+                return this.ErrorMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorMessageField, value) != true)) {
+                    this.ErrorMessageField = value;
+                    this.RaisePropertyChanged("ErrorMessage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSuccess {
+            get {
+                return this.IsSuccessField;
+            }
+            set {
+                if ((this.IsSuccessField.Equals(value) != true)) {
+                    this.IsSuccessField = value;
+                    this.RaisePropertyChanged("IsSuccess");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SuccessMessage {
+            get {
+                return this.SuccessMessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SuccessMessageField, value) != true)) {
+                    this.SuccessMessageField = value;
+                    this.RaisePropertyChanged("SuccessMessage");
+                }
             }
         }
         
@@ -46,10 +158,7 @@ namespace LP.WSC.WindowsHost.LoginService {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="LoginData", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
     [System.SerializableAttribute()]
-    public partial class LoginData : LP.WSC.Core.General.ReturnResponse, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class LoginData : LP.WSC.WindowsHost.LoginService.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.WindowsHost.LoginService.UserProfileData ProfileField;
@@ -59,16 +168,6 @@ namespace LP.WSC.WindowsHost.LoginService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SessionIDField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.WindowsHost.LoginService.UserProfileData Profile {
@@ -108,25 +207,13 @@ namespace LP.WSC.WindowsHost.LoginService {
                 }
             }
         }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="UserProfileData", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
     [System.SerializableAttribute()]
-    public partial class UserProfileData : LP.WSC.Core.General.ReturnResponse, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+    public partial class UserProfileData : LP.WSC.WindowsHost.LoginService.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AcceptPromotionalEmailField;
@@ -162,6 +249,9 @@ namespace LP.WSC.WindowsHost.LoginService {
         private string IncludeInDirectoryListingsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsUnderRecurringPaymentAgeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string JoiningDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -183,10 +273,25 @@ namespace LP.WSC.WindowsHost.LoginService {
         private string PhotoURLField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RefererCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ScheduledActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ScheduledActionDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string SpokenLanguageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int UIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.WindowsHost.LoginService.VATDetails VATDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool force_3dsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string genderField;
@@ -202,16 +307,6 @@ namespace LP.WSC.WindowsHost.LoginService {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string nationalityField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string AcceptPromotionalEmail {
@@ -357,6 +452,19 @@ namespace LP.WSC.WindowsHost.LoginService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsUnderRecurringPaymentAge {
+            get {
+                return this.IsUnderRecurringPaymentAgeField;
+            }
+            set {
+                if ((this.IsUnderRecurringPaymentAgeField.Equals(value) != true)) {
+                    this.IsUnderRecurringPaymentAgeField = value;
+                    this.RaisePropertyChanged("IsUnderRecurringPaymentAge");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string JoiningDate {
             get {
                 return this.JoiningDateField;
@@ -448,6 +556,45 @@ namespace LP.WSC.WindowsHost.LoginService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RefererCode {
+            get {
+                return this.RefererCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefererCodeField, value) != true)) {
+                    this.RefererCodeField = value;
+                    this.RaisePropertyChanged("RefererCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ScheduledAction {
+            get {
+                return this.ScheduledActionField;
+            }
+            set {
+                if ((this.ScheduledActionField.Equals(value) != true)) {
+                    this.ScheduledActionField = value;
+                    this.RaisePropertyChanged("ScheduledAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ScheduledActionDate {
+            get {
+                return this.ScheduledActionDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ScheduledActionDateField, value) != true)) {
+                    this.ScheduledActionDateField = value;
+                    this.RaisePropertyChanged("ScheduledActionDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string SpokenLanguage {
             get {
                 return this.SpokenLanguageField;
@@ -469,6 +616,32 @@ namespace LP.WSC.WindowsHost.LoginService {
                 if ((this.UIDField.Equals(value) != true)) {
                     this.UIDField = value;
                     this.RaisePropertyChanged("UID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.WindowsHost.LoginService.VATDetails VATDetails {
+            get {
+                return this.VATDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VATDetailsField, value) != true)) {
+                    this.VATDetailsField = value;
+                    this.RaisePropertyChanged("VATDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool force_3ds {
+            get {
+                return this.force_3dsField;
+            }
+            set {
+                if ((this.force_3dsField.Equals(value) != true)) {
+                    this.force_3dsField = value;
+                    this.RaisePropertyChanged("force_3ds");
                 }
             }
         }
@@ -537,6 +710,81 @@ namespace LP.WSC.WindowsHost.LoginService {
                 }
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
+    [System.SerializableAttribute()]
+    public partial class booleanResult : LP.WSC.WindowsHost.LoginService.ReturnResponse {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="VATDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
+    [System.SerializableAttribute()]
+    public partial class VATDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CompanyAddressField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CompanyNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TaxRegistrationNumberField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CompanyAddress {
+            get {
+                return this.CompanyAddressField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CompanyAddressField, value) != true)) {
+                    this.CompanyAddressField = value;
+                    this.RaisePropertyChanged("CompanyAddress");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CompanyName {
+            get {
+                return this.CompanyNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CompanyNameField, value) != true)) {
+                    this.CompanyNameField = value;
+                    this.RaisePropertyChanged("CompanyName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TaxRegistrationNumber {
+            get {
+                return this.TaxRegistrationNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TaxRegistrationNumberField, value) != true)) {
+                    this.TaxRegistrationNumberField = value;
+                    this.RaisePropertyChanged("TaxRegistrationNumber");
+                }
+            }
+        }
         
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
@@ -595,6 +843,12 @@ namespace LP.WSC.WindowsHost.LoginService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/UnRegistr", ReplyAction="http://tempuri.org/ISCLogin/UnRegistrResponse")]
         System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.booleanResult> UnRegistrAsync(string Email, string Password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LoginByDeviceID", ReplyAction="http://tempuri.org/ISCLogin/LoginByDeviceIDResponse")]
+        LP.WSC.WindowsHost.LoginService.LoginData LoginByDeviceID();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LoginByDeviceID", ReplyAction="http://tempuri.org/ISCLogin/LoginByDeviceIDResponse")]
+        System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.LoginData> LoginByDeviceIDAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -663,6 +917,14 @@ namespace LP.WSC.WindowsHost.LoginService {
         public System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.booleanResult> UnRegistrAsync(string Email, string Password) {
             return base.Channel.UnRegistrAsync(Email, Password);
         }
+        
+        public LP.WSC.WindowsHost.LoginService.LoginData LoginByDeviceID() {
+            return base.Channel.LoginByDeviceID();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.LoginData> LoginByDeviceIDAsync() {
+            return base.Channel.LoginByDeviceIDAsync();
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -698,6 +960,12 @@ namespace LP.WSC.WindowsHost.LoginService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/UnRegistr", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/UnRegistrResponse")]
         System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.booleanResult> UnRegistrAsync(string Email, string Password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceID", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceIDResponse")]
+        LP.WSC.WindowsHost.LoginService.LoginData LoginByDeviceID();
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceID", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceIDResponse")]
+        System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.LoginData> LoginByDeviceIDAsync();
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -765,6 +1033,14 @@ namespace LP.WSC.WindowsHost.LoginService {
         
         public System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.booleanResult> UnRegistrAsync(string Email, string Password) {
             return base.Channel.UnRegistrAsync(Email, Password);
+        }
+        
+        public LP.WSC.WindowsHost.LoginService.LoginData LoginByDeviceID() {
+            return base.Channel.LoginByDeviceID();
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.WindowsHost.LoginService.LoginData> LoginByDeviceIDAsync() {
+            return base.Channel.LoginByDeviceIDAsync();
         }
     }
 }

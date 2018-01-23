@@ -4,12 +4,13 @@
   <xs:simpleType name="ePaymentMethod">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Unknown" />
-      <xs:enumeration value="PAY_IN_STORE" />
-      <xs:enumeration value="CREDIT_CARD" />
-      <xs:enumeration value="BALANCE" />
-      <xs:enumeration value="VOUCHER" />
-      <xs:enumeration value="ONLINE_PAYMENT" />
+      <xs:enumeration value="PayInStore" />
+      <xs:enumeration value="CreditCard" />
+      <xs:enumeration value="Balance" />
+      <xs:enumeration value="Voucher" />
+      <xs:enumeration value="OnlinePayment" />
       <xs:enumeration value="MonetaryCounter" />
+      <xs:enumeration value="CreditTransfer" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />

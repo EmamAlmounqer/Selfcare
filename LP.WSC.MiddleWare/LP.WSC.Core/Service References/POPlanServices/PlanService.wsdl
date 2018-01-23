@@ -178,6 +178,36 @@
   <wsdl:message name="IPlanService_UpdateCustomerInfo_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q17:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionActionHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionActionHistory" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionActionHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetSubscriptionActionHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetSubscriptionActionHistory_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q18:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_NotifyOnlinePaymentSREProcessStart_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentSREProcessStart" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToPurchaseService_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseService" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToPurchaseService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseServiceResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityToPurchaseService_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q19:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityForPromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityForPromotion" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityForPromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityForPromotionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_CheckAbilityForPromotion_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q20:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -267,6 +297,24 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/UpdateCustomerInfo" message="tns:IPlanService_UpdateCustomerInfo_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/UpdateCustomerInfoResponse" message="tns:IPlanService_UpdateCustomerInfo_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/UpdateCustomerInfoResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_UpdateCustomerInfo_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionActionHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistory" message="tns:IPlanService_GetSubscriptionActionHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResponse" message="tns:IPlanService_GetSubscriptionActionHistory_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetSubscriptionActionHistory_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentSREProcessStart" message="tns:IPlanService_NotifyOnlinePaymentSREProcessStart_InputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService" message="tns:IPlanService_CheckAbilityToPurchaseService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResponse" message="tns:IPlanService_CheckAbilityToPurchaseService_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityToPurchaseService_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityForPromotion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityForPromotion" message="tns:IPlanService_CheckAbilityForPromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityForPromotionResponse" message="tns:IPlanService_CheckAbilityForPromotion_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/CheckAbilityForPromotionResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_CheckAbilityForPromotion_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -475,6 +523,48 @@
     </wsdl:operation>
     <wsdl:operation name="UpdateCustomerInfo">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/UpdateCustomerInfo" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetSubscriptionActionHistory">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionActionHistory" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentSREProcessStart" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityForPromotion">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityForPromotion" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

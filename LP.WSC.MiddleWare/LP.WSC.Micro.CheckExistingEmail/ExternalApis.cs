@@ -2081,7 +2081,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
                                 }
                             }
-                            else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge)
+                            else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge || item.Action.ToLower() == SREPaymentActions.PauseCharging)
                             {
                                 paymentHistory.ServiceType = ePaymentMethodServiceType.HibernateCharge.ToString();
                                 if (item.BalanceConsumption > _zero)

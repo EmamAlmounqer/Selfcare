@@ -353,6 +353,30 @@ namespace LP.WSC.Core.POPlanServices
             return service;
         }
 
+        public List<SubscriptionActionHistory> GetSubscriptionActionHistory(string msisdn, DateTime fromDate, DateTime toDate, bool includePaymentHistory, bool includeServices, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+           List<SubscriptionActionHistory> SubscriptionsActionHistory = new List<SubscriptionActionHistory>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    SubscriptionsActionHistory = client.GetSubscriptionActionHistory(msisdn, fromDate, toDate, includePaymentHistory, includeServices);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetSubscriptionActionHistory", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetSubscriptionActionHistory", "", ex);
+            }
+            return SubscriptionsActionHistory;
+        }
+
+
         public int GetProductCode(int regId)
         {
             using (WSCEntities db = new WSCEntities())

@@ -13,7 +13,9 @@ namespace CallDeliveryAPIs
         private string key_Province = System.Configuration.ConfigurationManager.AppSettings["key_Province"];
         private string URL_Province = System.Configuration.ConfigurationManager.AppSettings["URL_Province"];
 
-        public int GetProvinceID(string lat, string lng)
+
+     
+public int GetProvinceID(string lat, string lng)
         {
             using (DeliveryServiceEntities db = new DeliveryServiceEntities())
             {
@@ -30,10 +32,21 @@ namespace CallDeliveryAPIs
                     string shortname = string.Empty;
                     foreach (var item in oProvinceObject.results)
                     {
-                        var address_components = item.address_components.FirstOrDefault(z => z.types.Contains("administrative_area_level_1"));
-                        if (address_components != null)
-                            shortname = address_components.short_name;
-                        break;
+
+                        var address = item.address_components.FirstOrDefault(z => z.short_name.ToLower().Contains("al ain"));
+                        if (address == null)
+                        {
+                            var address_components = item.address_components.FirstOrDefault(z => z.types.Contains("administrative_area_level_1"));
+                            if (address_components != null)
+                                shortname = address_components.short_name;
+                            break;
+                        }
+
+                        else
+                        {
+                            shortname = address.short_name;
+                            break;
+                        }
                     }
                     var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == shortname.ToLower());
                     if (Province_id != null)

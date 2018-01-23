@@ -156,7 +156,7 @@ namespace LP.WSC.Micro.PaymentHistoryV2
                                     transaction.PaymentMethod = ePaymentMethod.CreditCard.ToString();
                                 }
                             }
-                            else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge)
+                            else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge || item.Action.ToLower() == SREPaymentActions.PauseCharging)
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.HibernateCharge.ToString();
                                 if (item.BalanceConsumption > 0)

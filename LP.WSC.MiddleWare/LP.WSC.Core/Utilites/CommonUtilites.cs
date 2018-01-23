@@ -2609,6 +2609,8 @@ namespace LP.WSC.Core.Utilites
         public const string Subscribe = "subscribe";
         public const string Renew = "renew";
         public const string HibernateCharge = "hibernate charge";
+        public const string PauseCharging = "pausecharging";
+
     }
 
     public static class ExtensionMethods

@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             using (WSCEntities db = new WSCEntities())
             {
                 var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.Email == Email);
+                Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x=>x.RegId == regId);  
                 if (bookednumbersisactive != null)
                 {
@@ -67,6 +67,18 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                     responseCode = 13;
                     return commitResult;
                 }
+
+                #region ************************ fix change number error ************************
+
+                if(registrationTbl.ChannelID.ToUpper() == "DST" && registrationTbl.Booked_Numbers.Any(p=>p.NumberBookingCode==bookingCode && p.ReservationStatus==(int)ReservationType.Termination) && registrationTbl.Booked_Numbers.Any(p=>p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus==1))
+                {
+                    responseCode = 0;
+                    HttpClientContext.Add("ResponseCode", "-1");
+                    return commitResult;
+                }
+
+                #endregion ************************ fix change number error ************************
+
                 booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 if (booked_numbers != null)
                 {
