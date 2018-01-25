@@ -342,7 +342,7 @@ namespace LP.WSC.Micro.PasswordManagement
         internal ResponseResult ValidateVerificationCode(string code,string Email)
         {
             ResponseResult responseResult = new ResponseResult();
-            string email = string.Empty;
+            string email = null;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 email = ClientContext.Instance["Email"].Trim();

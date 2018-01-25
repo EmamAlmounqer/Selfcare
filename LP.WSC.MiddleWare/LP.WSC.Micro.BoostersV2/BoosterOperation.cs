@@ -20,9 +20,9 @@ namespace LP.WSC.Micro.BoostersV2
             GetBoostersResponse Response = new GetBoostersResponse();
             string Email = string.Empty;
             int code;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {            
-                Response.Plans = boosterObj.GetBoosters(MSISDN, serviceType,out code);
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                Response.Plans = boosterObj.GetBoosters(MSISDN, serviceType, out code);
                 if (code == 0)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -39,14 +39,13 @@ namespace LP.WSC.Micro.BoostersV2
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
-
         }
 
         public GetBoostersResponse GetBoosterByIDs(string planIds)
         {
             GetBoostersResponse Response = new GetBoostersResponse();
             ResponseCode response;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Response.Plans = boosterObj.GetBoosterByIDs(planIds, out response);
                 Response.Response = (new ValidationMsg())[response].Result;
@@ -68,7 +67,7 @@ namespace LP.WSC.Micro.BoostersV2
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
 
-                Response.Plan = boosterObj.GetRecommendedBooster(MSISDN, Convert.ToInt32(ClientContext.Instance["RegID"]), serviceTypes,out code);
+                Response.Plan = boosterObj.GetRecommendedBooster(MSISDN, Convert.ToInt32(ClientContext.Instance["RegID"]), serviceTypes, out code);
                 if (code == 0)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -103,12 +102,12 @@ namespace LP.WSC.Micro.BoostersV2
             SubscribeBoosterResponse Response = new SubscribeBoosterResponse();
             string Email = string.Empty;
             int code;
-            PlanServices.ResultCode  resultCode = new PlanServices.ResultCode();
+            PlanServices.ResultCode resultCode = new PlanServices.ResultCode();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Email = ClientContext.Instance["Email"].Trim();
                 int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
-                 Response.PaymentMethod = boosterObj.SubscribeBooster(MSISDN, planID, RegID, Email, out resultCode, out code);
+                Response.PaymentMethod = boosterObj.SubscribeBooster(MSISDN, planID, RegID, Email, out resultCode, out code);
                 if (resultCode.ErrorCode == "000")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -243,7 +242,7 @@ namespace LP.WSC.Micro.BoostersV2
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Response;
                 }
-                else if(code == -2)
+                else if (code == -2)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceType].Result;
                     return Response;
@@ -272,7 +271,7 @@ namespace LP.WSC.Micro.BoostersV2
             GetUpSellingBoosterResponse Response = new GetUpSellingBoosterResponse();
             string Email = string.Empty;
             int code;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Response.UpSellingBooster = boosterObj.GetUpSellingBooster(MSISDN, out code);
                 if (code == 0)

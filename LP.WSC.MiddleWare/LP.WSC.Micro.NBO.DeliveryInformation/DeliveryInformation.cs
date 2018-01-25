@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                             }
                             return GetDeliverSIMTripTrackingobj;
                         }
-                       else if (TrackInformationResponseobj != null && ((TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower()) && (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Confirmed || deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.OldData)))
+                        else if (TrackInformationResponseobj != null && ((TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower()) && (deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.Confirmed || deliveryRequest.RequestStatus == (int)DeliveryRequestStatus.OldData)))
                         {
                             if (!IsDeliveryWorkingHours)
                             {
@@ -279,7 +279,11 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                         else
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DeliveryInProgress.ToString();
-                          if (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower()|| TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower()|| TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED.ToString().ToLower())
+                            if ((deliveryRequest.CourierID == (int)CourierType.Careem && (GetDeliverSIMTripTrackingobj.Status.ToLower() == TRIP_ENDED || GetDeliverSIMTripTrackingobj.Status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (GetDeliverSIMTripTrackingobj.Status.ToLower() == TRIP_ENDED || GetDeliverSIMTripTrackingobj.Status.ToLower() == DRIVER_HERE)))
+                            {
+                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();
+                            }
+                            if (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower()|| TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower()|| TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED.ToString().ToLower())
                             {
                                 GetDeliverSIMTripTrackingobj.DisableCancelDelivery = true;
                             }

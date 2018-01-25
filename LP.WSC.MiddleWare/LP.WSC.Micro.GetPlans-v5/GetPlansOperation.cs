@@ -57,11 +57,11 @@ namespace LP.WSC.Micro.GetPlansV5
         public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes,bool includeVanityPlan)
         {
             AvailablePlansResponse Response = new AvailablePlansResponse();
-            string Email = string.Empty;
+            string Email = null;
             int regId = -1;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             GetPlans getPlansObj = new GetPlans();
@@ -80,13 +80,13 @@ namespace LP.WSC.Micro.GetPlansV5
         public PackagePriceResponse GetPackagePrice(string subscriptionTypeIDs, string MSISDN)
         {
             PackagePriceResponse Response = new PackagePriceResponse();
-            string Email = string.Empty;
+            string Email = null;
             GetPlans getPlansObj = new GetPlans();
             int regId = -1;
             int responseCode = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             Response =  getPlansObj.GetPackagePrice(subscriptionTypeIDs,regId, out responseCode);
@@ -104,7 +104,7 @@ namespace LP.WSC.Micro.GetPlansV5
         public AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes)
         {
             AvailablePlansWithBundlesResponse Response = new AvailablePlansWithBundlesResponse();
-            string Email = string.Empty;
+            string Email = null;
             int regId = -1;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {

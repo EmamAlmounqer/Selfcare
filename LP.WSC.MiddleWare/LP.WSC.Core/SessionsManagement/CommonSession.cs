@@ -60,6 +60,7 @@ namespace LP.WSC.Core.SessionsManagement
             using (WSCEntities db = new WSCEntities())
             {
                 db.Database.ExecuteSqlCommand("delete from [VMWSC].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
+                db.Database.ExecuteSqlCommand("delete from [VMWSC_uat].[dbo].[WSCAPISession]  where WSCAPISessionID='" + SessionID.ToString() + "'");
             }
             return true;
         }

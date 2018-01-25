@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.GetLookUps
             GetChangeNumberFeesResponse GetChangeNumberFeesResponseobj = new GetChangeNumberFeesResponse();
             bool Result;
             GetLookUps GetLookUpsobj = new GetLookUps();
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
 
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.GetLookUps
             GetdeliveryCancellationFeesResponse GetdeliveryCancellationFeesResponseobj = new GetdeliveryCancellationFeesResponse();
             bool Result;
             GetLookUps GetLookUpsobj = new GetLookUps();
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null|| ClientContext.Instance["RegId"] != null))
             {
 
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);

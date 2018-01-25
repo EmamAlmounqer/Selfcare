@@ -57,11 +57,11 @@ namespace LP.WSC.Micro.GetPlansV4
         public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes,bool includeVanityPlan)
         {
             AvailablePlansResponse Response = new AvailablePlansResponse();
-            string Email = string.Empty;
+            string Email = null;
             int regId = -1;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             GetPlans getPlansObj = new GetPlans();
@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.GetPlansV4
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
-        public PackagePriceResponse GetPackagePrice(string subscriptionTypeIDs, string MSISDN)
+        public PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs)
         {
             PackagePriceResponse Response = new PackagePriceResponse();
             string Email = string.Empty;
@@ -98,9 +98,9 @@ namespace LP.WSC.Micro.GetPlansV4
         public AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes)
         {
             AvailablePlansWithBundlesResponse Response = new AvailablePlansWithBundlesResponse();
-            string Email = string.Empty;
+            string Email = null;
             int regId = -1;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Email = ClientContext.Instance["Email"].Trim();
                 regId =Convert.ToInt32(ClientContext.Instance["RegId"]);

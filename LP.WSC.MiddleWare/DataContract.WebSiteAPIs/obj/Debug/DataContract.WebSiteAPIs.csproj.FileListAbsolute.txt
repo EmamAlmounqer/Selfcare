@@ -130,3 +130,4 @@ F:\git_Middlwware.dubai\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\Dat
 C:\Git\UAE\scapi\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojResolveAssemblyReference.cache
 C:\Git\UAE\scapi\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.dll
 C:\Git\UAE\scapi\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.pdb
+D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\bin\Debug\RestSharp.dll

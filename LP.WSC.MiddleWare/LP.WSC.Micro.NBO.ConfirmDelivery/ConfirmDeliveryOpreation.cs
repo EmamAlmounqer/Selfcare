@@ -13,8 +13,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
         {
             ConfirmDeliveryResponse Response = new ConfirmDeliveryResponse();
             ConfirmDelivery confirmdelivery = new ConfirmDelivery();
-            string Email = string.Empty;
-            int regId;
+            string Email = null;
+            int regId=-1;
             string Response_Code;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
