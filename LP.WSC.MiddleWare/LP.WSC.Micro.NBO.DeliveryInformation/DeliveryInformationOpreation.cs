@@ -11,10 +11,10 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
         {
             GetDeliveryTripInformationResponse Response = new GetDeliveryTripInformationResponse();
             DeliveryInformation DeliveryInformationobj = new DeliveryInformation();
-            string Email = string.Empty;
+            string Email = null;
             string Response_Code;
-            int regId;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            int regId=-1;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Email = ClientContext.Instance["Email"].Trim();
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -83,12 +83,12 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
             GetDeliveryTripTrackingResponse Response = new GetDeliveryTripTrackingResponse();
             DeliveryInformation DeliveryInformationobj = new DeliveryInformation();
 
-            string Email = string.Empty;
-            int regId;
+            string Email = null;
+            int regId=-1;
             string Response_Code;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
@@ -183,18 +183,17 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
 
         }
 
-
         public GetnearestdriverfordelivernowResponse GetETAforDeliverSIMNow(double longitude, double latitude)
         {
             GetnearestdriverfordelivernowResponse Response = new GetnearestdriverfordelivernowResponse();
             DeliveryInformation DeliveryInformationobj = new DeliveryInformation();
 
-            string Email = string.Empty;
-            int regId;
+            string Email = null;
+            int regId=-1;
             string Response_Code;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else

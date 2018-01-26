@@ -14,10 +14,10 @@ namespace LP.WSC.Micro.GetRoamingPlansV2
         {
             RomaingRatingResponse Response = new RomaingRatingResponse();
 
-            string Email = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            int RegId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
-                Email = ClientContext.Instance["Email"].Trim();
+                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             else
             {

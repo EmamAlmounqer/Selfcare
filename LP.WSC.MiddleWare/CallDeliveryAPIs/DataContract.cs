@@ -405,7 +405,8 @@ namespace CallDeliveryAPIs.CarryDataContracts
         CanceledByDriver = 4,
         NotOperatingInThisArea = 5,
         DeliveryInProgress=6,
-        OutsideDeliveryTime=7
+        OutsideDeliveryTime=7,
+        DriverArrived = 8
     }
 
 

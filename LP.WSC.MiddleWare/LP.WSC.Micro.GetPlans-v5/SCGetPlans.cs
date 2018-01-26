@@ -116,9 +116,8 @@ namespace LP.WSC.Micro.GetPlansV5
             }
         }
 
-        public PackagePriceResponse GetPackagePrice(string subscriptionTypeIDs, string MSISDN)
+        public PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs)
         {
-
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } , {"subscriptionTypeIDs",subscriptionTypeIDs } };
 
@@ -327,6 +326,6 @@ namespace LP.WSC.Micro.GetPlansV5
                 }
             }
         }
-    
+
     }
 }

@@ -95,19 +95,21 @@ namespace LP.WSC.Micro.GetUserProfile
                                     userdata.VATDetails = new VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
                                 }
                                 userdata.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate) : false;
-                                userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
                                 if (customerData.Data.idtype != null)
                                     userdata.IDType = customerData.Data.idtype.ToLower() == IdType.Passport.ToString().ToLower() ? (int)IdType.Passport : (int)IdType.EID;
                                 if (customerData.Data.nationality != null)
                                     userdata.nationality = customerData.Data.nationality;
-                                if (userdata.IDExpiryDate != null && customerData.Data.verificationdate != null)
+                                if (!(user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || user.AccountStatus == (int)AccountStatus.AccountRecovery))
                                 {
-                                    var checkidstatus = CommonUtilites.CheckIdStatus(msisdn, customerData.Data.verificationdate, customerData.Data.expirydate, userdata.IDType, customerData.Data.contactid);
-                                    userdata.IDStatus = checkidstatus.IDStatus;
-                                    userdata.IDRenewDate = checkidstatus.IDRenewDate;
-                                    userdata.SuspensionDate = checkidstatus.SuspensionDate;
-                                    userdata.INTerminationDate = checkidstatus.INTerminationDate;
-
+                                    userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                                    if (userdata.IDExpiryDate != null && customerData.Data.verificationdate != null)
+                                    {
+                                        var checkidstatus = CommonUtilites.CheckIdStatus(msisdn, customerData.Data.verificationdate, customerData.Data.expirydate, userdata.IDType, customerData.Data.contactid);
+                                        userdata.IDStatus = checkidstatus.IDStatus;
+                                        userdata.IDRenewDate = checkidstatus.IDRenewDate;
+                                        userdata.SuspensionDate = checkidstatus.SuspensionDate;
+                                        userdata.INTerminationDate = checkidstatus.INTerminationDate;
+                                    }
                                 }
                                 if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
                                 {

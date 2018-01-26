@@ -54,9 +54,10 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
                 {
                     MSISDN = COUNTRY_CODE + MSISDN;
                 }
-                if (user.AccountStatus == (int)AccountStatus.AccountRecovery && user.Booked_Numbers.Any(p=>p.BookedNumber==MSISDN && p.BookingStatus==2 && (p.ReservationStatus==(int)ReservationType.initial|| p.ReservationStatus == (int)ReservationType.commit)))
+                if (user.AccountStatus == (int)AccountStatus.AccountRecovery && user.Booked_Numbers.Any(p=>p.BookedNumber==MSISDN && p.BookingStatus==2 && (p.ReservationStatus==(int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
                 {
-                    Result.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
+                     Result.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
+                    //Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return Result;
                 }
                 Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);

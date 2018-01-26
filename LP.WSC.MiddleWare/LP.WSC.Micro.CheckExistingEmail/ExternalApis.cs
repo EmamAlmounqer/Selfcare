@@ -222,18 +222,18 @@ namespace LP.WSC.Micro.ExternalApis
                                 SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount);
                                 promoCode = bookednumbers;
                             }
-                            else
-                            {
-                                bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);
-                                if (bookednumberwithpromo != null)
-                                {
-                                    SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumberwithpromo.PromoCode.PromoDiscount);
-                                    bookednumbers.PromotionID = bookednumberwithpromo.PromotionID;
-                                    bookednumbers.IDNumber = bookednumberwithpromo.IDNumber;
-                                    promoCode = bookednumberwithpromo;
-                                    db.SaveChanges();
-                                }
-                            }
+                            //else
+                            //{
+                            //    bookednumberwithpromo = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.PromotionID != null);
+                            //    if (bookednumberwithpromo != null)
+                            //    {
+                            //        SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumberwithpromo.PromoCode.PromoDiscount);
+                            //        bookednumbers.PromotionID = bookednumberwithpromo.PromotionID;
+                            //        bookednumbers.IDNumber = bookednumberwithpromo.IDNumber;
+                            //        promoCode = bookednumberwithpromo;
+                            //        db.SaveChanges();
+                            //    }
+                            //}
                             if (promoCode != null && promoCode.PromoCode.Code.Count() == 10)
                             {
                                 Registration refererCustomerDetails = db.Registration.FirstOrDefault(x => x.RefererCode == promoCode.PromotionID && x.IsActive);

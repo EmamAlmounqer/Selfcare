@@ -212,6 +212,7 @@
     <None Include="Properties\DataSources\LP.WSC.DataContracts.PostpaidBillHisoryResponse.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.RegisterCreditCardRespinse.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.VoucherRefillDataResponse.datasource" />
+    <None Include="Properties\DataSources\LP.WSC.DataContracts.VoucherRefillDataResponse1.datasource" />
     <None Include="Service References\ConnectService\Connect.wsdl" />
     <None Include="Service References\ConnectService\Connect4.xsd">
       <SubType>Designer</SubType>

@@ -14,9 +14,9 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
         {
             SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
 
-            string Email = string.Empty;
+            string Email = null;
             int RegID = 0;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
@@ -68,9 +68,9 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
             SavedPlanResponse Response = new SavedPlanResponse();
 
             int RegID = 0;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
-               RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
             //else
             //{

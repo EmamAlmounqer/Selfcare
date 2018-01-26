@@ -233,9 +233,10 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
             PlanPrice planprice = null;
             List<SavedPlan> SavedPlans = new List<SavedPlan>();
             string deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-            if (string.IsNullOrWhiteSpace(deviceId))
+            if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
             {
-                deviceId = "Virgin-Device-Id";
+                responseCode = 3;
+                return new List<SavedPlan>();
             }
 
             using (WSCEntities db = new WSCEntities())
@@ -305,11 +306,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                     responseCode = 0;
                     return SavedPlans;
                 }
-                else if (RegID == 0 && deviceId == "Virgin-Device-Id")
-                {
-                    responseCode = 3;
-                    return new List<SavedPlan>();
-                }
+              
                 else
                 {
                     responseCode = 0;
