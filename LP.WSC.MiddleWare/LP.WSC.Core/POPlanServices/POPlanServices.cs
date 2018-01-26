@@ -429,6 +429,32 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
+
+        public PromotionBenefit CheckAbilityForPromotion(int productCode,int PromotionId,string MSISDN,List<int> ServiceIds, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            PromotionBenefit promotionBenefit = new PromotionBenefit();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    promotionBenefit = client.CheckAbilityForPromotion(productCode,PromotionId,MSISDN,ServiceIds);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityForPromotion", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityForPromotion", "", ex);
+            }
+            return promotionBenefit;
+        }
+
+
+
         public int GetProductCode(int regId)
         {
             using (WSCEntities db = new WSCEntities())

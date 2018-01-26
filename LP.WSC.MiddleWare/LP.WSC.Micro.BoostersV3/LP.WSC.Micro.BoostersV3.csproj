@@ -114,6 +114,7 @@
     </Content>
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
+    <None Include="Properties\PublishProfiles\Booster-v3.pubxml" />
     <None Include="Properties\PublishProfiles\Boosters-v3.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

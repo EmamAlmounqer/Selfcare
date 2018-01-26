@@ -108,6 +108,7 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
     <None Include="Properties\PublishProfiles\GetPackagesPricing.pubxml" />
+    <None Include="Properties\PublishProfiles\PackagesPricingTable-v2.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

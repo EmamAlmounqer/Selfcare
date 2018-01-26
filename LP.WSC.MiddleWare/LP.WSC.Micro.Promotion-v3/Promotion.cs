@@ -56,6 +56,15 @@ namespace LP.WSC.Micro.PromotionV3
                         code = 0;
                         return promotion;
                     }
+
+                    if(promocode.PromoDiscount.DiscountTypeID== (int)DataContract.Promotion.PromoDiscountType.RefererCode)
+                    {
+                        if (!promocode.Registration.Any(x => x.IsActive && (x.Booked_Numbers.Any(p=>p.ReservationStatus==(int)ReservationType.commit && p.BookingStatus==1)|| !(x.IsPlanPaused==true && x.ScheduledActionDate< DateTime.Now))))
+                        {
+                            code = -2;
+                            return promotion;
+                        }
+                    } 
                     if (promocode != null)
                     {
                         if (promocode.MaxNumberOfUses == -1)

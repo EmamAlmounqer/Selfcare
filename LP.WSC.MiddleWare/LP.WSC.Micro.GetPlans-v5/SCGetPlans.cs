@@ -120,7 +120,7 @@ namespace LP.WSC.Micro.GetPlansV5
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } , {"subscriptionTypeIDs",subscriptionTypeIDs } };
 
             PackagePriceResponse returnParam = new PackagePriceResponse();
 

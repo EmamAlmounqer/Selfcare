@@ -153,7 +153,7 @@ namespace LP.WSC.Micro.GetPlansV5
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = new NextPlansRenewal();// getPlansObj.GetNextPlanRenewal(MSISDN, regId, out responseCode);
+            Response = getPlansObj.GetNextPlanRenewal(MSISDN, regId, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")
@@ -195,7 +195,7 @@ namespace LP.WSC.Micro.GetPlansV5
 
             GetPlans getPlansObj = new GetPlans();
             string responseCode = "-1";
-            Response = new IsEligibleForDoublingDataOffer();// getPlansObj.IsEligibleForDoublingDataOffer(MSISDN,regId, out responseCode);
+            Response = getPlansObj.IsEligibleForDoublingDataOffer(MSISDN,regId, out responseCode);
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-1")
