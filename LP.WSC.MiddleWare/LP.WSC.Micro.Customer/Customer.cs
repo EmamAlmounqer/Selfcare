@@ -60,24 +60,16 @@ namespace LP.WSC.Micro.Customer
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 if (registration != null)
                 {
-                    var CRMResult = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
-                    if (CRMResult?.Data != null && !string.IsNullOrEmpty(CRMResult.Data.idnumber))
+
+                    var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
+                    if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                     {
-                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(CRMResult.Data?.idnumber);
-                        if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
+                        foreach (var item in numberList.ActivatedSIMs)
                         {
-                            foreach (var item in numberList.ActivatedSIMs)
-                            {
-                                numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
-                            }
-                            responseCode = ResponseCode.Success;
-                            return numbers;
+                            numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
                         }
-                        else
-                        {
-                            responseCode = ResponseCode.Success;
-                            return numbers;
-                        }
+                        responseCode = ResponseCode.Success;
+                        return numbers;
                     }
                     else
                     {
@@ -187,10 +179,10 @@ namespace LP.WSC.Micro.Customer
                                 {
                                     foreach (var item in scheduledCustomerPromotion)
                                     {
-                                        if (item.Name.ToUpper() != "MGM")
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = item.Value });
+                                        if (item.Name.ToUpper() == MGMType.MGM.ToString() || item.Name.ToUpper() == MGMType.RefereePromotion.ToString().ToUpper())
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = MGMType.MGM.ToString(), Value = MGMInitialValue.ToString() });
                                         else
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = MGMInitialValue.ToString() });
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = item.Value });
                                     }
                                 }
                             }

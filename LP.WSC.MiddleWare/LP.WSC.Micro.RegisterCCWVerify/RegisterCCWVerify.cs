@@ -33,6 +33,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify
         private bool ActivationCompletion = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ActivationCompletion"));
         private int ActivationCompletionTime = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ActivationCompletionTime"));
         private bool CreditCardExpiryFormatFromBusinessSettings = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("CreditCardExpiryFormatFromBusinessSettings"));
+        private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
+        private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
         /// <summary>
         /// RegisterCCWVerificationPayFort 
         /// </summary>
@@ -46,6 +48,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             string deviceId = string.Empty;
             int regId = Convert.ToInt32(regid);
             customerName = HttpUtility.UrlDecode(customerName);
+            string PlanIDs = string.Empty;
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
@@ -227,12 +230,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             customerName = HttpUtility.UrlDecode(customerName);
             string userIp = HttpContext.Current.Items["UserIP"].ToString();
             string emailAddresss = ClientContext.Instance["Email"];
+            string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                     if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
                     {
                         responseCode = 9;
@@ -240,8 +245,41 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     }
                     List<int> PlanIDs = new List<int>();
                     List<Service> Services = null;
+                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                     string plansList = string.Empty;
                     PlanServices planServices = new PlanServices();
+                    if (userSelectedPlan == null || string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
+                    {
+                        responseCode = 10;
+                        return CreditCard;
+                    }
+                    if (number?.VanityLevelId == (int)VanityLevelId.Gold)
+                    {
+                        PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheGoldPlanIDs).Value ?? "";
+                        if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).SequenceEqual(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
+                        {
+                            userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
+                        }
+                        if(number?.PromotionID != null)
+                        {
+                            number.PromotionID = null;
+                            number.IDNumber = null;
+                        }
+                    }
+                    else if (number?.VanityLevelId == (int)VanityLevelId.Silver)
+                    {
+                        PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheSilverPlanIDs).Value ?? "";
+                        if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).Equals(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
+                        {
+                            userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
+                        }
+                        if (number?.PromotionID != null)
+                        {
+                            number.PromotionID = null;
+                            number.IDNumber = null;
+                        }
+                    }
+                    db.SaveChanges();
                     planServices.GetAvailableServices(null, out Services);
                     amount = GetPlanPrice(regId, Services, out PlanIDs);
                     foreach (int item in PlanIDs.OrderBy(p => p))
@@ -259,14 +297,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != eServiceType.DATA).ServiceNameEn;
                     }
                     HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                    deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];                    
                     if (number == null)
                     {
                         responseCode = 8;
                         return CreditCard;
                     }
-                    if(PlanIDs.Count == 0 || PlanIDs == null)
+                    if (PlanIDs.Count == 0 || PlanIDs == null)
                     {
                         responseCode = 10;
                         return CreditCard;

@@ -115,6 +115,7 @@
     <Content Include="LoggingConfiguration.config" />
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
+    <None Include="Properties\PublishProfiles\ChangePlan.pubxml" />
     <None Include="Properties\PublishProfiles\ChangePlans.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

@@ -114,9 +114,7 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <Content Include="LoggingConfiguration.config" />
-    <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
-    <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
-    <None Include="Properties\PublishProfiles\GetPlans-v4.pubxml" />
+    <None Include="Properties\PublishProfiles\GetPlan-v5.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -130,7 +128,6 @@
   <ItemGroup>
     <Compile Include="GetPlans.cs" />
     <Compile Include="GetPlansOperation.cs" />
-    <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCGetPlans.cs" />
   </ItemGroup>
   <ItemGroup>

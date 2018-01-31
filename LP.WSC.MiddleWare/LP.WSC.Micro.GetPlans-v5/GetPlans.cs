@@ -55,17 +55,7 @@ namespace LP.WSC.Micro.GetPlansV5
             {
                 using (POPlanServices client = new POPlanServices())
                 {
-
-                    string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
-
-                    if (free_balance_flag == "True")
-                    {
-                        planPrice = client.GetPackagePrice(ListIDs, client.GetProductCode(regId), out  resultCode);
-                    }
-                    else
-                    {
-                        planPrice = client.GetPackagePrice(ListIDs, client.GetProductCode(regId), out resultCode);
-                    }
+                   planPrice = client.GetPackagePrice(ListIDs, client.GetProductCode(regId), out  resultCode);
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {

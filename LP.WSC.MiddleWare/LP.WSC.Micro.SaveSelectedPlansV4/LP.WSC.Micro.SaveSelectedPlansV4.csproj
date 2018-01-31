@@ -117,6 +117,7 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Properties\PublishProfiles\SaveSelectedPlans-v4.pubxml" />
     <None Include="Properties\PublishProfiles\SaveSelectedPlansV3.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
