@@ -577,18 +577,39 @@ namespace LP.WSC.Micro.Login
             }
             using (var db = new WSCEntities())
             {
-                Registration registrationTbl = (new Registration
+                Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email == string.Empty);
+                if (registrationTbl == null)
                 {
-                    Email = SocialLoginResult.email,
-                    DateTime = DateTime.Now,
-                    AcountStatus = 1,
-                    IsActive = true,
-                    ChannelID = ChannelID,
-                    DeviceId = DeviceId,
-                });
-                if (AddCusomer.Data != null)
+                     registrationTbl = new Registration
+                    {
+                        Email = SocialLoginResult.email,
+                        DateTime = DateTime.Now,
+                        AcountStatus = 1,
+                        IsActive = true,
+                        ChannelID = ChannelID,
+                        DeviceId = DeviceId,
+                    };
+                    if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                    {
+                        registrationTbl.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
+                        registrationTbl.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status);
+                        return -1;
+                    }
+                    db.Registration.Add(registrationTbl);
+                }
+                else
                 {
-                    if (AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                    registrationTbl.Email = SocialLoginResult.email;
+                    registrationTbl.DateTime = DateTime.Now;
+                    registrationTbl.AcountStatus = 1;
+                    registrationTbl.IsActive = true;
+                    registrationTbl.ChannelID = ChannelID;
+                    registrationTbl.DeviceId = DeviceId;
+                    if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                     {
                         registrationTbl.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
                         registrationTbl.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
@@ -599,13 +620,6 @@ namespace LP.WSC.Micro.Login
                         return -1;
                     }
                 }
-                else
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status);
-                    return -1;
-                }
-                db.Registration.Add(registrationTbl);
-
                 //ADD RegistrationLoginProvider
                 RegistrationLoginProvider RegistrationLoginProviderTbl = (new RegistrationLoginProvider
                 {
@@ -1056,6 +1070,7 @@ namespace LP.WSC.Micro.Login
                 logindata.SessionID = logindata.ValidationResponse.SessionID;
                 logindata.SessionID = NewSessionId;
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
+                //TO:DO Concurrent-Sessions should be 1 and valid for 1 hour
                 var ConcurrentSessions = CommonSession.CheckConcurrentSessions();
                 DeviceWithSessionBinding.CheckDeviceWithSessionBinding();
                 ClientContext.Instance.Add("IsLogin", "True");

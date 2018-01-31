@@ -24,6 +24,7 @@
     <MetadataSource Address="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
+    <MetadataFile FileName="PlanService8.xsd" MetadataType="Schema" ID="53a6e842-e388-4c2c-8a5e-f502aa7cf064" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd8" />
     <MetadataFile FileName="PlanService.wsdl" MetadataType="Wsdl" ID="20889794-1011-45e7-bbec-4689f3cde01e" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?wsdl" />
     <MetadataFile FileName="PlanService.xsd" MetadataType="Schema" ID="d9d2d7b2-4dd0-4be5-86da-1d6ac2a32552" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd4" />
     <MetadataFile FileName="PlanService1.xsd" MetadataType="Schema" ID="f2d42801-8455-438e-bc40-9a40db5b37bf" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd5" />

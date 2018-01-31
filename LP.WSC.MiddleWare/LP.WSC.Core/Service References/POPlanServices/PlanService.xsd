@@ -295,4 +295,15 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Zone" nillable="true" type="tns:Zone" />
+  <xs:complexType name="EventCharging">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ApplyToDummyAccount" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EventId" type="xs:int" />
+      <xs:element minOccurs="0" name="ExecludePaymentMethods" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EventCharging" nillable="true" type="tns:EventCharging" />
 </xs:schema>

@@ -2129,9 +2129,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-560")]
         ThisEmailAlreadyActivated,
 
-        [Description("This email already in reactivate process.")]
-        [WSCEnumAttribute("-561")]
-        ThisEmailAlreadyInReactivateProcess,
+      
 
         [Description("Active number was not terminated successfully")]
         [WSCEnumAttribute("-562")]
@@ -2148,6 +2146,10 @@ namespace LP.WSC.Core.General
         [Description("No Plans Selected")]
         [WSCEnumAttribute("-563")]
         NoPlansSelected,
+
+        [Description("This email already in reactivate process.")]
+        [WSCEnumAttribute("-564")]
+        ThisEmailAlreadyInReactivateProcess,
         // 600 to 650 resreved to ahmmad m 
 
     }
