@@ -27,28 +27,50 @@ namespace LP.WSC.Micro.Register
             {
                 try
                 {
-                    regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email=="DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
-                    if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data==null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email="+Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
                         result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                         return result;
                     }
-                    reg = new Registration()
+                    reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == string.Empty);
+                    if (reg == null)
                     {
-                        Email = Email,
-                        AcountStatus = (int)StatusCode.RegisteredInWSC,
-                        DateTime = DateTime.Now,
-                        IsActive = true,
-                        ChannelID = ChannelID,
-                        Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
-                        DeviceId = DeviceID,
-                    };
-
-                    if (AddCusomer.Data != null)
+                        reg = new Registration()
+                        {
+                            Email = Email,
+                            AcountStatus = (int)StatusCode.RegisteredInWSC,
+                            DateTime = DateTime.Now,
+                            IsActive = true,
+                            ChannelID = ChannelID,
+                            Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                            DeviceId = DeviceID,
+                        };
+                        if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                        {
+                            reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
+                            reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                            result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                            return result;
+                        }
+                        db.Registration.Add(reg);
+                    }
+                    else
                     {
-                        if (AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                        reg.Email = Email;
+                        reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
+                        reg.DateTime = DateTime.Now;
+                        reg.IsActive = true;
+                        reg.ChannelID = ChannelID;
+                        reg.Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password));
+                        reg.DeviceId = DeviceID;
+                        if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
                             reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
                             reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
@@ -60,17 +82,7 @@ namespace LP.WSC.Micro.Register
                             return result;
                         }
                     }
-                    else
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                        result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                        return result;
-                    }
-                    if (isSocial)
-                    {
-                        reg.IsEmailVerified = true;
-                    }
-                    db.Registration.Add(reg);
+                    reg.IsEmailVerified = isSocial ? true : false;
                     db.SaveChanges();
                     RegistarionId = reg.ID;
                 }

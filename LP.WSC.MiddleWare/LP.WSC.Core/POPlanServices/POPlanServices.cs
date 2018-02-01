@@ -147,7 +147,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.CalculateAndNotifyPlanRecommendation(msisdn, isTesting);
+                  //  client.CalculateAndNotifyPlanRecommendationTesting(msisdn, isTesting);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -388,7 +388,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                   return client.CheckAbilityToPurchaseService(MSISDN, serviceType,new Dictionary<string, string>());
+                   return client.CheckAbilityToPurchaseService(MSISDN, serviceType,new List<int>());
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -425,6 +425,73 @@ namespace LP.WSC.Core.POPlanServices
             catch (Exception ex)
             {
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-NotifyOnlinePaymentSREProcessStartAsync", "", ex);
+            }
+        }
+
+        public List<PaymentHistory> PayForEvent(SRECustomerInfo customerInfo, int eventId,string paymentComment, eServiceTypes serviceType, out ResultCode resultCode)
+        {
+            List<PaymentHistory> paymentHistory = new List<PaymentHistory>();
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    paymentHistory = client.PayForEvent(customerInfo, eventId, paymentComment, serviceType);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-PayForEvent", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-PayForEvent", "", ex);
+            }
+            return paymentHistory;
+        }
+
+        public EventCharging GetEventChargingDetails(int eventId, out ResultCode resultCode)
+        {
+            EventCharging eventCharging = new EventCharging();
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    eventCharging = client.GetEventChargingDetails(eventId);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetEventChargingDetails", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetEventChargingDetails", "", ex);
+            }
+            return eventCharging;
+        }
+
+        public void UpdateCustomerInfo(SRECustomerInfo customerInfo, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.UpdateCustomerInfo(customerInfo);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-UpdateCustomerInfo", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-UpdateCustomerInfo", "", ex);
             }
         }
 

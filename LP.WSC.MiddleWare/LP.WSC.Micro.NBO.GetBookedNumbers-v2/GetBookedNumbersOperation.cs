@@ -610,7 +610,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                 {
                     mnpNumber = null;
                     operatorId = null;
-                    return 0;
+                    return (int)TransferStatus.noSubmitted;
                 }
             }
         }

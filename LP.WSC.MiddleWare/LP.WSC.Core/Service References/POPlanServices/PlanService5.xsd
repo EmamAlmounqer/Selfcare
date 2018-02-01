@@ -3,7 +3,7 @@
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
+  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CustomerInfo" nillable="true" type="tns:SRECustomerInfo" />

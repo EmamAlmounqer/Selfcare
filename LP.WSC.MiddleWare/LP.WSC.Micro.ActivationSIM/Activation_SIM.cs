@@ -250,8 +250,10 @@ namespace LP.WSC.Micro.ActivationSIM
                 if ((user != null && user.AccountStatus==null && !user.IsActive) || (user != null && user.AccountStatus != null && user.AccountStatus == (int)AccountStatus.Terminated))
                 {
                     LP.WSC.Core.CRMIntegration.ReactivateCustomerResponse reactivateCustomerResponse = new Core.CRMIntegration.ReactivateCustomerResponse();
+                    ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                     reactivateCustomerResponse = LP.WSC.Core.CRMIntegration.CRMWrapper.ReactivateCustomer(new LP.WSC.Core.CRMIntegration.ReactivateCustomerRequest() { contactid = user.CustomerID, email = user.Email });
-                    if (reactivateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                    readCustomerResponse = LP.WSC.Core.CRMIntegration.CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID});
+                    if ((reactivateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success) && (readCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success && readCustomerResponse.Data == null))
                     {
                         responseCode = ResponseCode.CRMGeneralError;
                         return responseCode;

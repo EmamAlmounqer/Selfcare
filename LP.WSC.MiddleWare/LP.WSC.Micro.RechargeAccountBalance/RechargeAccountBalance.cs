@@ -19,7 +19,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private int MaximumAllowedWalletAmount =Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
-        
+        private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"]??"200");
+
         /// <summary>
         /// One Time Recharge By Card In the wallet
         /// </summary>
@@ -60,7 +61,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
                     if (amount > 0)
                     {
-                        if (amount >= 200)
+                        if (amount >= _maximumAmountAllowedForOfflinePayment)
                         {
                             responseCode = 6;
                             result = false;
