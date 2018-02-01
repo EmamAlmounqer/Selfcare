@@ -271,7 +271,7 @@ namespace LP.WSC.Micro.ActivationSIM
                         {
                             if (userNumber != null && (customerNumberStatus.INNumberStatus == INNumberStatus.ActiveWitSameAccount || customerNumberStatus.INNumberStatus == INNumberStatus.FrozenWitSameAccount))
                             {
-                                DateTime InitialexpiryDate = Intervalfun(InitialReserveForOwnedNumberPeriod);
+                                DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
                                 if (!user.Booked_Numbers.Any(p => p.BookedNumber == msisdn && p.BookingExpiryDate>DateTime.Now && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
                                 {
                                     db.Booked_Numbers.Add(new Booked_Numbers()
@@ -315,6 +315,12 @@ namespace LP.WSC.Micro.ActivationSIM
                                         UserIP = HttpContext.Current.Items["UserIP"].ToString(),
                                         VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
                                     });
+                                    foreach(Threshold item in db.Threshold.Where(p => p.RegId == user.ID))
+                                    {
+                                        item.Amount = 0;
+                                        item.IsActive = 0;
+                                        item.MinimumRechargeBalance = 0;
+                                    }
                                     db.SaveChanges();
                                     accountStatus = AccountStatus.AccountRecoveryWithNewSIMActivation;
                                 }
