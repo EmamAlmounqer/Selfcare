@@ -211,14 +211,14 @@ namespace LP.WSC.Micro.Login
                                 Response.loginStatus = LoginStatus.Faild;
                             }
                         }
-                        if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
-                        {
-                            UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
-                        }
-                        else
-                        {
-                            UserProfileData.RefererCode = user?.PromoCode?.Code;
-                        }
+                        //if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
+                        //{
+                        //    UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
+                        //}
+                        //else
+                        //{
+                        //    UserProfileData.RefererCode = user?.PromoCode?.Code;
+                        //}
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
@@ -782,18 +782,18 @@ namespace LP.WSC.Micro.Login
                             }
                             else
                             {
-                                var planWithVanity = db.UserSelectedPlan.FirstOrDefault(x => x.DeviceId == deviceID && x.RegId == regId);
+                                var planWithVanity = db.UserSelectedPlan.Where(x => x.RegId == regId).ToList();
                                 if (planWithVanity != null)
                                 {
-                                    db.UserSelectedPlan.Remove(planWithVanity);
+                                    db.UserSelectedPlan.RemoveRange(planWithVanity);
                                 }
                                 userSelectedPlan.RegId = Reg.ID;
                             }
                         }
 
-                    //}
+                    }
                     db.SaveChanges();
-                }
+                //}
                 List<Booked_Numbers> countOfInitialBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial&& p.BookingStatus == 0)).ToList();
                 List<Booked_Numbers> countOfCommitedBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 2))).ToList();
                 List<Booked_Numbers> MNPNumbers = Reg.Booked_Numbers.Where(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.MNPInitial).ToList();

@@ -48,6 +48,11 @@ namespace LP.WSC.Micro.PromotionV2
                 if (bookednumber != null)
                 {
                     promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    if (promocode.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.RefererCode)
+                    {
+                        code = -7;
+                        return promotion;
+                    }
                     if (promocode != null && bookednumber.PromotionID == promocode.ID)
                     {
                         promotion = GetPromotionEquation(promocode.PromoDiscount);
@@ -194,6 +199,11 @@ namespace LP.WSC.Micro.PromotionV2
                         age = DateTime.Now.Year - Convert.ToInt32(DOB);
                         if (age >= UnderAge)
                         {
+                            Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
+                            if (IDNumberWithPromo != null)
+                            {
+                                return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                            }
                             Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
                             {

@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.Termination
             Core.CASService.BusinessBaseResponse NumberChangeResult = null;
             using (WSCEntities db = new WSCEntities())
             {
-                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && !x.IsActive);
 
                 if (registration != null)
                 {

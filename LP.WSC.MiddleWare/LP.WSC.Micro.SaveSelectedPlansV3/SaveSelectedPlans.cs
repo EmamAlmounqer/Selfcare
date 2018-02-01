@@ -117,7 +117,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                     {
                         if (!string.IsNullOrEmpty(deviceId))
                         {
-                            UserSelectedPlan userOldPlanBydeviceId = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == 0);
+                            UserSelectedPlan userOldPlanBydeviceId = db.UserSelectedPlan.FirstOrDefault(p => p.DeviceId == deviceId && p.RegId == -1);
                             if (userOldPlanBydeviceId != null)
                             {
                                 userOldPlanBydeviceId.SubscriptionTypeIDs = selectedSubscriptionTypeIDs;
@@ -245,7 +245,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
 
                 userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString());
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now));
                 if (bookednumber != null && bookednumber.PromotionID != null)
                     result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount);
                 if (userSelectedPlan != null)

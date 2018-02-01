@@ -2148,7 +2148,12 @@ namespace LP.WSC.Core.General
         [Description("No Plans Selected")]
         [WSCEnumAttribute("-563")]
         NoPlansSelected,
+
+        [Description("You need to update your app to the newest version to use this code.")]
+        [WSCEnumAttribute("-565")]
+        ThisPromoIsNotCompatibleWithAppVersion,
         // 600 to 650 resreved to ahmmad m 
+        
 
     }
 

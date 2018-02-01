@@ -189,7 +189,7 @@ namespace LP.WSC.Micro.ExternalApis
         public SavedPlanResponse GetSavesdPlan(string MSISDN, out int responseCode)
         {
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
-            Booked_Numbers bookednumberwithpromo = null;
+            //Booked_Numbers bookednumberwithpromo = null;
             Booked_Numbers promoCode = null;
             if (string.IsNullOrEmpty(MSISDN))
             {
@@ -277,6 +277,14 @@ namespace LP.WSC.Micro.ExternalApis
                         if (saveplan != null && saveplan.ServicePaymentId != null)
                         {
                             SavedPlanResponseObj.PaymentTransactionId = saveplan.ServicePayment.PaymentTransactionId;
+                        }
+                        else
+                        {
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                            if(servicePayment != null)
+                            {
+                                SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                            }
                         }
                         responseCode = 0;
                         return SavedPlanResponseObj;
@@ -1465,8 +1473,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             var casService = new Core.Integration.CAS_ServicesIntegration();
                             var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
-                            if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) ||
-                                terminateCustomerResponse.Code != "0")
+                            if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
                             {
                                 responseCode = -2;
                                 return false;
@@ -1474,6 +1481,7 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         else
                         {
+
                             CancelCommitedNumber(bookedNumber.BookedNumber, out responseCode);
                         }
                     }
@@ -1491,6 +1499,7 @@ namespace LP.WSC.Micro.ExternalApis
                 db.SaveChanges();
                 CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
                 CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                 responseCode = 0;
                 return true;
             }
