@@ -713,9 +713,9 @@ namespace LP.WSC.Core.Utilites
                 #endregion
 
 
-                Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit);
+                Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && ((p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.BookingExpiryDate > DateTime.Now) || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1)));
                 if(number==null)
-                    number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial);
+                    number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now);
 
                 if (number == null)
                 {
@@ -924,7 +924,8 @@ namespace LP.WSC.Core.Utilites
                 {
                     switch (item.ID)
                     {
-                        case (int)FlowStatusFlags.NumberSelected:
+                        case (int)FlowStatusFlags.NumberSelected:  
+                            //// check on expiryDate
                             if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit))
                                 flowStatusFlags.Add(item.FlagsName, true);
                             else
