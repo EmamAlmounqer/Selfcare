@@ -15,7 +15,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
 
             string Email = null;
-            int RegID = 0;
+            int RegID = -1;
             if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);

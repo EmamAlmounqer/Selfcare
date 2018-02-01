@@ -217,6 +217,11 @@ namespace LP.WSC.Micro.PromotionV3
                         age = DateTime.Now.Year - Convert.ToInt32(DOB);
                         if (age >= UnderAge)
                         {
+                            Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
+                            if(IDNumberWithPromo != null)
+                            {
+                                return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                            }
                             Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
                             {

@@ -68,6 +68,11 @@ namespace LP.WSC.Micro.PromotionV2
                     Response.Response = (new ValidationMsg())[ResponseCode.YouneedavalidEmiratesIDtovalidatethepromocode].Result;
                     return Response;
                 }
+                else if (code == -7)
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.ThisPromoIsNotCompatibleWithAppVersion].Result;
+                    return Response;
+                }
                 else
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;

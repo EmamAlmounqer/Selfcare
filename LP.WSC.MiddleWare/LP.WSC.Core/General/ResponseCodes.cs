@@ -2129,7 +2129,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-560")]
         ThisEmailAlreadyActivated,
 
-      
+
 
         [Description("Active number was not terminated successfully")]
         [WSCEnumAttribute("-562")]
@@ -2150,7 +2150,12 @@ namespace LP.WSC.Core.General
         [Description("This email already in reactivate process.")]
         [WSCEnumAttribute("-564")]
         ThisEmailAlreadyInReactivateProcess,
+
+        [Description("You need to update your app to the newest version to use this code.")]
+        [WSCEnumAttribute("-565")]
+        ThisPromoIsNotCompatibleWithAppVersion,
         // 600 to 650 resreved to ahmmad m 
+
 
     }
 

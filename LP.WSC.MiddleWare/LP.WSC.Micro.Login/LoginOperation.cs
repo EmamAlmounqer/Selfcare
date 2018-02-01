@@ -145,7 +145,7 @@ namespace LP.WSC.Micro.Login
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
-                            #region UpdateProfile
+                     Me#region UpdateProfile
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out CustomerData, true),
@@ -211,14 +211,14 @@ namespace LP.WSC.Micro.Login
                                 Response.loginStatus = LoginStatus.Faild;
                             }
                         }
-                        if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
-                        {
-                            UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
-                        }
-                        else
-                        {
-                            UserProfileData.RefererCode = user?.PromoCode?.Code;
-                        }
+                        //if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
+                        //{
+                        //    UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
+                        //}
+                        //else
+                        //{
+                        //    UserProfileData.RefererCode = user?.PromoCode?.Code;
+                        //}
                         Response.SessionID = NewSessionId;
                         ClientContext.APISessionId(NewSessionId);
                         if (ClientContext.Instance == null)
@@ -772,52 +772,43 @@ namespace LP.WSC.Micro.Login
                 }
                 //if (db.Booked_Numbers.Any(x =>(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && (x.VanityLevelId == (int)VanityLevelId.Gold || x.VanityLevelId == (int)VanityLevelId.Silver) && x.RegId==regId))
                 //{
-                UserSelectedPlan userSelectedPlanBefore = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId != null);
-                if (userSelectedPlanBefore != null)
-                {
-                    var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1 || (x.ServicePaymentId == null && x.RegId == regId)).ToList();
-                    if (planWithVanityList != null)
+                    UserSelectedPlan userSelectedPlanBefore = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == regId && x.ServicePaymentId != null);
+                    if (userSelectedPlanBefore != null)
                     {
-                        db.UserSelectedPlan.RemoveRange(planWithVanityList);
-                    }
-                }
-                else
-                {
-                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.DeviceId == deviceID && x.RegId == -1);
-                    if (userSelectedPlan != null)
-                    {
-                        if (db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                        var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1 || (x.ServicePaymentId == null && x.RegId == regId)).ToList();
+                        if (planWithVanityList != null)
                         {
-                            var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1).ToList();
-                            if (planWithVanityList != null)
-                            {
-                                db.UserSelectedPlan.RemoveRange(planWithVanityList);
-                            }
-                        }
-                        else
-                        {
-                            var planWithVanity = db.UserSelectedPlan.FirstOrDefault(x => x.DeviceId == deviceID && x.RegId == regId);
-                            if (planWithVanity != null)
-                            {
-                                db.UserSelectedPlan.Remove(planWithVanity);
-                            }
-                            userSelectedPlan.RegId = Reg.ID;
+                            db.UserSelectedPlan.RemoveRange(planWithVanityList);
                         }
                     }
+                    else
+                    {
+                        UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.DeviceId == deviceID && x.RegId == -1);
+                        if (userSelectedPlan != null)
+                        {
+                            if (db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
+                            {
+                                var planWithVanityList = db.UserSelectedPlan.Where(x => x.DeviceId == deviceID && x.RegId == -1).ToList();
+                                if (planWithVanityList != null)
+                                {
+                                    db.UserSelectedPlan.RemoveRange(planWithVanityList);
+                                }
+                            }
+                            else
+                            {
+                                var planWithVanity = db.UserSelectedPlan.Where(x => x.RegId == regId).ToList();
+                                if (planWithVanity != null)
+                                {
+                                    db.UserSelectedPlan.RemoveRange(planWithVanity);
+                                }
+                                userSelectedPlan.RegId = Reg.ID;
+                            }
+                        }
 
-                    //}
+                    }
                     db.SaveChanges();
-                }
-
-                foreach (Booked_Numbers num in db.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2 && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery))
-                {
-                    DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                    num.BookingExpiryDate = InitialexpiryDate;
-                    num.ReservationStatus = (int)ReservationType.initial;
-                    db.SaveChanges();
-                }
-
-                List<Booked_Numbers> countOfInitialBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0)).ToList();
+                //}
+                List<Booked_Numbers> countOfInitialBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial&& p.BookingStatus == 0)).ToList();
                 List<Booked_Numbers> countOfCommitedBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 2))).ToList();
                 List<Booked_Numbers> MNPNumbers = Reg.Booked_Numbers.Where(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.MNPInitial).ToList();
 

@@ -232,12 +232,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             string emailAddresss = ClientContext.Instance["Email"];
             string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
+            Booked_Numbers initialToChangeNumber=null;
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                    if (number != null)
+                    {
+                       initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
+                    }
                     if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
                     {
                         responseCode = 9;
@@ -245,7 +250,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     }
                     List<int> PlanIDs = new List<int>();
                     List<Service> Services = null;
-                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x=>x.ID).FirstOrDefault(x => x.RegId == regId);
                     string plansList = string.Empty;
                     PlanServices planServices = new PlanServices();
                     if (userSelectedPlan == null || string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
@@ -253,7 +258,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                         responseCode = 10;
                         return CreditCard;
                     }
-                    if (number?.VanityLevelId == (int)VanityLevelId.Gold)
+                    if (number?.VanityLevelId == (int)VanityLevelId.Gold || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Gold))
                     {
                         PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheGoldPlanIDs).Value ?? "";
                         if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).SequenceEqual(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
@@ -266,7 +271,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             number.IDNumber = null;
                         }
                     }
-                    else if (number?.VanityLevelId == (int)VanityLevelId.Silver)
+                    else if (number?.VanityLevelId == (int)VanityLevelId.Silver || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Silver))
                     {
                         PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheSilverPlanIDs).Value ?? "";
                         if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).Equals(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
@@ -415,7 +420,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                     var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive && x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
                                     Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
                                     var bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
-                                    UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                    UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x=>x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
                                     var paymentgateway = new PaymentGateWayAPIs();
                                     decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
                                     paymentgateway.UpdateCardLimit(cardid.ID, Convert.ToDecimal(SpendLimit), Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
@@ -436,7 +441,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                     }
                                     else
                                     {
-
                                         if (CheckIsUserHaveSocialPlan(paymenttransaction.RegId ?? 0))
                                         {
                                             CancelPromoCode(paymenttransaction.RegId ?? 0);
@@ -837,7 +841,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             {
                 planIds = new List<int>();
                 Booked_Numbers bookednumber = db.Booked_Numbers.OrderByDescending(x=>x.ReservationTime).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x=>x.ID).FirstOrDefault(x => x.RegId == regId);
                 if (userselectedplan != null)
                 {
                     planIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList();

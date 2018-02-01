@@ -50,6 +50,7 @@ namespace LP.WSC.Micro.Customer
         }
 
 
+
         public List<string> GetCustomerNumbers(int regID, out ResponseCode responseCode)
         {
             List<string> numbers = new List<string>();
@@ -60,13 +61,14 @@ namespace LP.WSC.Micro.Customer
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 if (registration != null)
                 {
-
-                    var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
-                    if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
+                    var CRMResult = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
+                    if (CRMResult?.Data != null && !string.IsNullOrEmpty(CRMResult.Data.idnumber))
                     {
-                        foreach (var item in numberList.ActivatedSIMs)
+                        var numberList = cas_ServicesIntegration.GetIDNumberActivatedSIMs(CRMResult.Data?.idnumber);
+                        if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
-                            numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
+                            foreach (var item in numberList.ActivatedSIMs.Where(x=>x.IsActive).ToList())
+                                numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
                         }
                         responseCode = ResponseCode.Success;
                         return numbers;
@@ -79,14 +81,16 @@ namespace LP.WSC.Micro.Customer
                 }
                 else
                 {
-                    responseCode = ResponseCode.EmailNotregistered;
+                    responseCode = ResponseCode.Success;
                     return numbers;
                 }
 
             }
-
-
         }
+
+
+        
+
 
 
         public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
@@ -141,7 +145,9 @@ namespace LP.WSC.Micro.Customer
                     }
                     else
                     {
-                        response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        response.MSISDN = string.Empty;
+                        response.Status = DataContract.Customer.NumberStatus.NotAvailable.ToString();
+                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                         return response;
                     }
 
