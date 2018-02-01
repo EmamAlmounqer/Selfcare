@@ -1429,12 +1429,13 @@ namespace LP.WSC.Core.Utilites
         {
             Random rand = new Random();
             string refererCode = string.Empty;
-            string randomCode = string.Empty;
+            string randomCode;
             using (WSCEntities db = new WSCEntities())
             {
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                 for (int retry = 1; retry <= 20; retry++)
                 {
+                    randomCode = string.Empty;
                     for (int item = 1; item <= 5; item++)
                     {
                         randomCode = randomCode + rand.Next(1, 9);

@@ -87,4 +87,19 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         FreePlan = 2,
 
     }
+
+
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        Booster = 3,
+        [EnumMember]
+        RefererCode = 4
+    }
 }

@@ -855,7 +855,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             break;
                         }
                     }
-                    if (bookednumber != null && bookednumber.PromotionID != null && !IsSocial)
+                    if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.RegisterCCWVerify.PromoDiscountType.AmountDiscount)))
                     {
                         Promotion promotionResult = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
                         promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
