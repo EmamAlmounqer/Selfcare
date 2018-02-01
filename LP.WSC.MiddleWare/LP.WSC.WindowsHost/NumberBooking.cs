@@ -56,7 +56,7 @@ namespace LP.WSC.WindowsHost
                                x.ReservationStatus == (int)ReservationType.MNPInitial
                               || x.ReservationStatus == (int)ReservationType.commit
                ) &&
-               (x.BookingStatus == 0||x.BookingStatus==2)).Take(500).ToList();
+                x.BookingStatus == 0).Take(500).ToList();
 
                     foreach (Booked_Numbers number in reservedNumbers)
                     {
