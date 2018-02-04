@@ -23,6 +23,9 @@ namespace LP.WSC.Micro.DataContact.Login
 
         [OperationContract]
         LoginData LoginByDeviceID(string password);
+
+        [OperationContract]
+        GetEmailByTokenResponse GetEmailByToken(string token, SocialMediaType socialMediaType);
     }
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Login/V1")]
     public interface ILogin
@@ -61,6 +64,11 @@ namespace LP.WSC.Micro.DataContact.Login
         [WebInvoke(Method = "GET", ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Bare,
         UriTemplate = "LoginByDeviceID?password={password}")]
         LoginData LoginByDeviceID(string password);
+
+        [OperationContract]
+        [WebInvoke(Method = "GET", ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Bare,
+        UriTemplate = "GetEmailByToken?token={token}&socialMediaType={socialMediaType}")]
+        GetEmailByTokenResponse GetEmailByToken(string token, SocialMediaType socialMediaType);
 
     }
 }
