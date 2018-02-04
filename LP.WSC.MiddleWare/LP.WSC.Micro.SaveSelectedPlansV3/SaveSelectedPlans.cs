@@ -685,7 +685,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                 {
                     using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
                     {
-                        if (bookednumber != null && bookednumber.PromotionID != null)
+                        if (bookednumber != null && bookednumber.PromotionID != null && bookednumber.PromoCode.PromoDiscount.DiscountTypeID == (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount)
                         {
                             var resultCode = client.GetEnabledServices(Plan_Type.ToIntegerList(), null, out availableServices);
                             if (resultCode.ErrorCode == "000")
