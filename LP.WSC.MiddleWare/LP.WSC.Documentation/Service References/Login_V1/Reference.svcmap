@@ -19,17 +19,16 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="Login.xsd" MetadataType="Schema" ID="915b99c2-024d-4699-8879-886cad4414b2" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd0" />
-    <MetadataFile FileName="Login1.wsdl" MetadataType="Wsdl" ID="9c8b8b36-7ccd-48a3-b5a2-ef39976c38c1" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?wsdl=wsdl0" />
-    <MetadataFile FileName="Login.disco" MetadataType="Disco" ID="6bfd100b-5976-440a-8794-729117616568" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?disco" />
-    <MetadataFile FileName="Login1.xsd" MetadataType="Schema" ID="f1126fc5-beec-498b-aac4-c4de3dff93de" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd4" />
-    <MetadataFile FileName="Login2.xsd" MetadataType="Schema" ID="4d4921ff-a01f-4433-bf35-b4629b948597" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd2" />
-    <MetadataFile FileName="SCLogin.wsdl" MetadataType="Wsdl" ID="b12f934d-f2ad-404e-bc2d-4e136ab31baf" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?wsdl" />
-    <MetadataFile FileName="Login3.xsd" MetadataType="Schema" ID="e70a0c89-c22b-4878-9fe3-27073a3cb7f8" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd1" />
-    <MetadataFile FileName="Login4.xsd" MetadataType="Schema" ID="c75443c7-4040-4e4d-bc77-d41caa3bef07" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd3" />
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="87b23bfa-d640-436e-8766-a70206db87ca" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" />
+    <MetadataFile FileName="V1.wsdl" MetadataType="Wsdl" ID="4ea9cb3b-92d0-4ff3-96a4-fe442debdf58" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="449b2de8-8d3c-4da9-b9b0-9bbb64fc929f" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="94d8fa4c-cd89-401a-bc0d-7af5619e1ef0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Micro.DataContact.Login.xsd" MetadataType="Schema" ID="6930881c-785f-42fc-9e88-341dee802384" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Core.General.xsd" MetadataType="Schema" ID="e1869177-d355-48aa-93fb-472cce7687ff" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" />
+    <MetadataFile FileName="V1.xsd" MetadataType="Schema" ID="084c1533-64a3-4f0a-9839-a74d0333de21" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

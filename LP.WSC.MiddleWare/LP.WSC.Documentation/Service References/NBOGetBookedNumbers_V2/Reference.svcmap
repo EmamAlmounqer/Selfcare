@@ -19,18 +19,17 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="SCGetBookedNumbers1.wsdl" MetadataType="Wsdl" ID="2988cc05-083f-4131-8304-efaf01f52cfb" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?wsdl" />
-    <MetadataFile FileName="GetBookedNumbers.disco" MetadataType="Disco" ID="2374b922-baba-4530-a653-618beb589b6d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?disco" />
-    <MetadataFile FileName="GetBookedNumbers.xsd" MetadataType="Schema" ID="5da67d75-215b-4e75-accf-92b30d582aef" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd5" />
-    <MetadataFile FileName="GetBookedNumbers1.xsd" MetadataType="Schema" ID="bd3bf7f0-ea38-42e8-a643-09b157764828" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd2" />
-    <MetadataFile FileName="GetBookedNumbers.wsdl" MetadataType="Wsdl" ID="c9dcd385-8634-4d94-af22-9b5dd58541ca" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?wsdl=wsdl0" />
-    <MetadataFile FileName="GetBookedNumbers2.xsd" MetadataType="Schema" ID="1f8ba2c3-1c31-41bd-8433-1a8103667832" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd0" />
-    <MetadataFile FileName="GetBookedNumbers3.xsd" MetadataType="Schema" ID="a11931e5-9aaa-42f4-9c4d-2f1498ac050c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd1" />
-    <MetadataFile FileName="GetBookedNumbers4.xsd" MetadataType="Schema" ID="a9cfa8c4-049e-4aca-89c3-337f7534a233" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd4" />
-    <MetadataFile FileName="GetBookedNumbers5.xsd" MetadataType="Schema" ID="002a2422-d2d9-4290-a40d-a17a8d9ede63" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc?xsd=xsd3" />
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="18724f6c-cbd2-445c-97a7-401144856e33" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
+    <MetadataFile FileName="V2.wsdl" MetadataType="Wsdl" ID="a131491c-c041-4e4a-99d3-e999d792fefe" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="33834b76-3796-4a5b-8579-ceda28ff0279" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="d098fee8-594d-4b35-8b72-68bcc13eba27" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Micro.DataContract.NBO.GetBookedNumbers.xsd" MetadataType="Schema" ID="4b37d70b-91cd-4556-91b3-dea647c19658" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Core.General.xsd" MetadataType="Schema" ID="a4d4c4fd-b733-403b-8c40-1444e0a17770" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Core.Utilites.xsd" MetadataType="Schema" ID="63ac778a-9d09-47e9-9ed9-54a041e84ce7" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
+    <MetadataFile FileName="V2.xsd" MetadataType="Schema" ID="66eb1e1b-0d5a-4810-b542-3fad385ed223" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetBookedNumbers/v2/GetBookedNumbers.svc/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

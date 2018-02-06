@@ -46,7 +46,7 @@ namespace LP.WSC.Documentation.Controllers
         /// <returns></returns>
         [System.Web.Http.HttpGet]
         [System.Web.Http.Route("GetPreDefinedBundles_v3")]
-        public GetPreDefinedBundle_V3.GetPreDefinedBundlesResponse GetPreDefinedBundles_v3(string sessionID, string loginId, string msisdn=null)
+        public GetPreDefinedBundle_V3.GetPreDefinedBundlesResponse GetPreDefinedBundles_v3(string sessionID, string loginId, string msisdn = null)
         {
             GetPreDefinedBundle_V3.GetPreDefinedBundlesResponse objGetPreDefinedBundlesResponse = null;
             using (GetPreDefinedBundle_V3.SCGetPreDefinedBundleV3Client client = new GetPreDefinedBundle_V3.SCGetPreDefinedBundleV3Client())
@@ -58,9 +58,30 @@ namespace LP.WSC.Documentation.Controllers
                 }
             }
             return objGetPreDefinedBundlesResponse;
-
-
         }
 
+        // GET: GetPreDefinedBundles
+        /// <summary>
+        /// to get predefined bundles
+        /// </summary>
+        /// <param name="sessionID">header data: Session Id (need to be generated first)</param>
+        /// <param name="loginId">header data: Login Id (need to be generated first)</param>
+        /// <param name="MSISDN">Phone Number</param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("GetPreDefinedBundles_v4")]
+        public GetPreDefinedBundle_V4.GetPreDefinedBundlesResponse GetPreDefinedBundles_v4(string sessionID, string loginId, string msisdn = null)
+        {
+            GetPreDefinedBundle_V4.GetPreDefinedBundlesResponse objGetPreDefinedBundlesResponse = null;
+            using (GetPreDefinedBundle_V4.SCGetPreDefinedBundleV3Client client = new GetPreDefinedBundle_V4.SCGetPreDefinedBundleV3Client())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    objGetPreDefinedBundlesResponse = client.GetPreDefinedBundles(msisdn);
+                }
+            }
+            return objGetPreDefinedBundlesResponse;
+        }
     }
 }

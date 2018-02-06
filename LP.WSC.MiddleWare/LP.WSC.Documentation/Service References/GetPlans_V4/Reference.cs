@@ -489,6 +489,9 @@ namespace LP.WSC.Documentation.GetPlans_V4 {
         private string PlanPauseStartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PlanVanityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Documentation.GetPlans_V4.SubscriptionPlan[] SubscriptionPlansField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -565,6 +568,19 @@ namespace LP.WSC.Documentation.GetPlans_V4 {
                 if ((object.ReferenceEquals(this.PlanPauseStartDateField, value) != true)) {
                     this.PlanPauseStartDateField = value;
                     this.RaisePropertyChanged("PlanPauseStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PlanVanity {
+            get {
+                return this.PlanVanityField;
+            }
+            set {
+                if ((this.PlanVanityField.Equals(value) != true)) {
+                    this.PlanVanityField = value;
+                    this.RaisePropertyChanged("PlanVanity");
                 }
             }
         }
@@ -1130,6 +1146,123 @@ namespace LP.WSC.Documentation.GetPlans_V4 {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="GetPlans_V4.ISCGetPlansV4")]
+    public interface ISCGetPlansV4 {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetCurrentPlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetCurrentPlansResponse")]
+        LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse GetCurrentPlans(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetCurrentPlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetCurrentPlansResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansResponse")]
+        LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool IncludeVanityPlan);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes, bool IncludeVanityPlan);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetPackagePrice", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetPackagePriceResponse")]
+        LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetPackagePrice", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetPackagePriceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundles", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundlesResponse")]
+        LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundles", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundlesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewal", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewalResponse")]
+        LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal GetNextPlanRenewal(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewal", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewalResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOffer", ReplyAction="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOfferResponse")]
+        LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOffer", ReplyAction="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOfferResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface ISCGetPlansV4Channel : LP.WSC.Documentation.GetPlans_V4.ISCGetPlansV4, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class SCGetPlansV4Client : System.ServiceModel.ClientBase<LP.WSC.Documentation.GetPlans_V4.ISCGetPlansV4>, LP.WSC.Documentation.GetPlans_V4.ISCGetPlansV4 {
+        
+        public SCGetPlansV4Client() {
+        }
+        
+        public SCGetPlansV4Client(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public SCGetPlansV4Client(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCGetPlansV4Client(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCGetPlansV4Client(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse GetCurrentPlans(string MSISDN) {
+            return base.Channel.GetCurrentPlans(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN) {
+            return base.Channel.GetCurrentPlansAsync(MSISDN);
+        }
+        
+        public LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool IncludeVanityPlan) {
+            return base.Channel.GetAvailablePlans(MSISDN, serviceTypes, IncludeVanityPlan);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes, bool IncludeVanityPlan) {
+            return base.Channel.GetAvailablePlansAsync(MSISDN, serviceTypes, IncludeVanityPlan);
+        }
+        
+        public LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs) {
+            return base.Channel.GetPackagePrice(MSISDN, subscriptionTypeIDs);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs) {
+            return base.Channel.GetPackagePriceAsync(MSISDN, subscriptionTypeIDs);
+        }
+        
+        public LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansWithBundles(MSISDN, serviceTypes);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes) {
+            return base.Channel.GetAvailablePlansWithBundlesAsync(MSISDN, serviceTypes);
+        }
+        
+        public LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal GetNextPlanRenewal(string MSISDN) {
+            return base.Channel.GetNextPlanRenewal(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN) {
+            return base.Channel.GetNextPlanRenewalAsync(MSISDN);
+        }
+        
+        public LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN) {
+            return base.Channel.IsEligibleForDoublingDataOffer(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN) {
+            return base.Channel.IsEligibleForDoublingDataOfferAsync(MSISDN);
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(Namespace="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4", ConfigurationName="GetPlans_V4.IGetPlansV4")]
     public interface IGetPlansV4 {
         
@@ -1144,12 +1277,12 @@ namespace LP.WSC.Documentation.GetPlans_V4 {
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
             "s", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
             "sResponse")]
-        LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
+        LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool IncludeVanityPlan);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
             "s", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetAvailablePlan" +
             "sResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes);
+        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes, bool IncludeVanityPlan);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetPackagePrice", ReplyAction="http://www.leading-point.com/WSCWebAPI/GetPlansV4/V4/IGetPlansV4/GetPackagePriceR" +
             "esponse")]
@@ -1225,129 +1358,12 @@ namespace LP.WSC.Documentation.GetPlans_V4 {
             return base.Channel.GetCurrentPlansAsync(MSISDN);
         }
         
-        public LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes) {
-            return base.Channel.GetAvailablePlans(MSISDN, serviceTypes);
+        public LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool IncludeVanityPlan) {
+            return base.Channel.GetAvailablePlans(MSISDN, serviceTypes, IncludeVanityPlan);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes) {
-            return base.Channel.GetAvailablePlansAsync(MSISDN, serviceTypes);
-        }
-        
-        public LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs) {
-            return base.Channel.GetPackagePrice(MSISDN, subscriptionTypeIDs);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs) {
-            return base.Channel.GetPackagePriceAsync(MSISDN, subscriptionTypeIDs);
-        }
-        
-        public LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes) {
-            return base.Channel.GetAvailablePlansWithBundles(MSISDN, serviceTypes);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes) {
-            return base.Channel.GetAvailablePlansWithBundlesAsync(MSISDN, serviceTypes);
-        }
-        
-        public LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal GetNextPlanRenewal(string MSISDN) {
-            return base.Channel.GetNextPlanRenewal(MSISDN);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN) {
-            return base.Channel.GetNextPlanRenewalAsync(MSISDN);
-        }
-        
-        public LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN) {
-            return base.Channel.IsEligibleForDoublingDataOffer(MSISDN);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN) {
-            return base.Channel.IsEligibleForDoublingDataOfferAsync(MSISDN);
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="GetPlans_V4.ISCGetPlansV4")]
-    public interface ISCGetPlansV4 {
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetCurrentPlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetCurrentPlansResponse")]
-        LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse GetCurrentPlans(string MSISDN);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetCurrentPlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetCurrentPlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansResponse")]
-        LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlans", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetPackagePrice", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetPackagePriceResponse")]
-        LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetPackagePrice", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetPackagePriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse> GetPackagePriceAsync(string MSISDN, string subscriptionTypeIDs);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundles", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundlesResponse")]
-        LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundles", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetAvailablePlansWithBundlesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansWithBundlesResponse> GetAvailablePlansWithBundlesAsync(string MSISDN, string serviceTypes);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewal", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewalResponse")]
-        LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal GetNextPlanRenewal(string MSISDN);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewal", ReplyAction="http://tempuri.org/ISCGetPlansV4/GetNextPlanRenewalResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.NextPlansRenewal> GetNextPlanRenewalAsync(string MSISDN);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOffer", ReplyAction="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOfferResponse")]
-        LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOffer", ReplyAction="http://tempuri.org/ISCGetPlansV4/IsEligibleForDoublingDataOfferResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.IsEligibleForDoublingDataOffer> IsEligibleForDoublingDataOfferAsync(string MSISDN);
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface ISCGetPlansV4Channel : LP.WSC.Documentation.GetPlans_V4.ISCGetPlansV4, System.ServiceModel.IClientChannel {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class SCGetPlansV4Client : System.ServiceModel.ClientBase<LP.WSC.Documentation.GetPlans_V4.ISCGetPlansV4>, LP.WSC.Documentation.GetPlans_V4.ISCGetPlansV4 {
-        
-        public SCGetPlansV4Client() {
-        }
-        
-        public SCGetPlansV4Client(string endpointConfigurationName) : 
-                base(endpointConfigurationName) {
-        }
-        
-        public SCGetPlansV4Client(string endpointConfigurationName, string remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
-        }
-        
-        public SCGetPlansV4Client(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
-        }
-        
-        public SCGetPlansV4Client(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
-                base(binding, remoteAddress) {
-        }
-        
-        public LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse GetCurrentPlans(string MSISDN) {
-            return base.Channel.GetCurrentPlans(MSISDN);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.CurrentPlansResponse> GetCurrentPlansAsync(string MSISDN) {
-            return base.Channel.GetCurrentPlansAsync(MSISDN);
-        }
-        
-        public LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes) {
-            return base.Channel.GetAvailablePlans(MSISDN, serviceTypes);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes) {
-            return base.Channel.GetAvailablePlansAsync(MSISDN, serviceTypes);
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.GetPlans_V4.AvailablePlansResponse> GetAvailablePlansAsync(string MSISDN, string serviceTypes, bool IncludeVanityPlan) {
+            return base.Channel.GetAvailablePlansAsync(MSISDN, serviceTypes, IncludeVanityPlan);
         }
         
         public LP.WSC.Documentation.GetPlans_V4.PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs) {

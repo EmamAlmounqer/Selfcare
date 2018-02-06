@@ -1,0 +1,50 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPreDefinedBundle" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetPreDefinedBundle" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="GetPreDefinedBundlesResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="GetPreDefinedBundle" nillable="true" type="tns:ArrayOfPreDefinedBundle" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetPreDefinedBundlesResponse" nillable="true" type="tns:GetPreDefinedBundlesResponse" />
+  <xs:complexType name="ArrayOfPreDefinedBundle">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PreDefinedBundle" nillable="true" type="tns:PreDefinedBundle" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPreDefinedBundle" nillable="true" type="tns:ArrayOfPreDefinedBundle" />
+  <xs:complexType name="PreDefinedBundle">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
+      <xs:element minOccurs="0" name="DiscountedPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ID" type="xs:int" />
+      <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="OriginalPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Plan" nillable="true" type="tns:ArrayOfPreDefinedPlan" />
+      <xs:element minOccurs="0" name="Validity" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PreDefinedBundle" nillable="true" type="tns:PreDefinedBundle" />
+  <xs:complexType name="ArrayOfPreDefinedPlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PreDefinedPlan" nillable="true" type="tns:PreDefinedPlan" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPreDefinedPlan" nillable="true" type="tns:ArrayOfPreDefinedPlan" />
+  <xs:complexType name="PreDefinedPlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PlanID" type="xs:int" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PreDefinedPlan" nillable="true" type="tns:PreDefinedPlan" />
+</xs:schema>

@@ -338,6 +338,16 @@ namespace LP.WSC.Documentation.Activation_V1 {
             "Payment", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnline" +
             "PaymentResponse")]
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ReactivateAcc" +
+            "ount", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ReactivateAcc" +
+            "ountResponse")]
+        LP.WSC.Documentation.Activation_V1.booleanResult ReactivateAccount(string email, string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ReactivateAcc" +
+            "ount", ReplyAction="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ReactivateAcc" +
+            "ountResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> ReactivateAccountAsync(string email, string msisdn);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -406,6 +416,14 @@ namespace LP.WSC.Documentation.Activation_V1 {
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason) {
             return base.Channel.LostSimOnlinePaymentAsync(MSISDN, CVV, reason);
         }
+        
+        public LP.WSC.Documentation.Activation_V1.booleanResult ReactivateAccount(string email, string msisdn) {
+            return base.Channel.ReactivateAccount(email, msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> ReactivateAccountAsync(string email, string msisdn) {
+            return base.Channel.ReactivateAccountAsync(email, msisdn);
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -441,6 +459,12 @@ namespace LP.WSC.Documentation.Activation_V1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/LostSimOnlinePayment", ReplyAction="http://tempuri.org/ISCActivationSIM/LostSimOnlinePaymentResponse")]
         System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/ReactivateAccount", ReplyAction="http://tempuri.org/ISCActivationSIM/ReactivateAccountResponse")]
+        LP.WSC.Documentation.Activation_V1.booleanResult ReactivateAccount(string email, string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCActivationSIM/ReactivateAccount", ReplyAction="http://tempuri.org/ISCActivationSIM/ReactivateAccountResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> ReactivateAccountAsync(string email, string msisdn);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -508,6 +532,14 @@ namespace LP.WSC.Documentation.Activation_V1 {
         
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.LostSimOnlinePaymentResult> LostSimOnlinePaymentAsync(string MSISDN, string CVV, string reason) {
             return base.Channel.LostSimOnlinePaymentAsync(MSISDN, CVV, reason);
+        }
+        
+        public LP.WSC.Documentation.Activation_V1.booleanResult ReactivateAccount(string email, string msisdn) {
+            return base.Channel.ReactivateAccount(email, msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Activation_V1.booleanResult> ReactivateAccountAsync(string email, string msisdn) {
+            return base.Channel.ReactivateAccountAsync(email, msisdn);
         }
     }
 }
