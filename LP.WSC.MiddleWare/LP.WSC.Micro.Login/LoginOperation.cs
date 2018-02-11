@@ -126,7 +126,7 @@ namespace LP.WSC.Micro.Login
 
                 if (user != null)
                 {
-                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || string.IsNullOrWhiteSpace(Password)))
+                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && (user.IsSubscribed==null || user.IsSubscribed==false ))))
                     {
 
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
