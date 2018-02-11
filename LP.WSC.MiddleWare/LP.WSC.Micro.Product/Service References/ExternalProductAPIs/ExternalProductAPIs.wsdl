@@ -16,6 +16,12 @@
       <xsd:import schemaLocation="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.ProductSelector" />
     </xsd:schema>
   </wsdl:types>
+  <wsdl:message name="IExternalProductAPIs_GetINProfile_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetINProfile" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetINProfile_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetINProfileResponse" />
+  </wsdl:message>
   <wsdl:message name="IExternalProductAPIs_GetProductById_InputMessage">
     <wsdl:part name="parameters" element="tns:GetProductById" />
   </wsdl:message>
@@ -28,17 +34,23 @@
   <wsdl:message name="IExternalProductAPIs_GetProductByCode_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetProductByCodeResponse" />
   </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetProductDetailsByCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductDetailsByCode" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetProductDetailsByCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetProductDetailsByCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_SelectProducts_InputMessage">
+    <wsdl:part name="parameters" element="tns:SelectProducts" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_SelectProducts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SelectProductsResponse" />
+  </wsdl:message>
   <wsdl:message name="IExternalProductAPIs_GetProducts_InputMessage">
     <wsdl:part name="parameters" element="tns:GetProducts" />
   </wsdl:message>
   <wsdl:message name="IExternalProductAPIs_GetProducts_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetProductsResponse" />
-  </wsdl:message>
-  <wsdl:message name="IExternalProductAPIs_GetINProfile_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetINProfile" />
-  </wsdl:message>
-  <wsdl:message name="IExternalProductAPIs_GetINProfile_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetINProfileResponse" />
   </wsdl:message>
   <wsdl:message name="IExternalProductAPIs_GetServiceTypeList_InputMessage">
     <wsdl:part name="parameters" element="tns:GetServiceTypeList" />
@@ -59,6 +71,10 @@
     <wsdl:part name="parameters" element="tns:GetServiceListResponse" />
   </wsdl:message>
   <wsdl:portType name="IExternalProductAPIs">
+    <wsdl:operation name="GetINProfile">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetINProfile" message="tns:IExternalProductAPIs_GetINProfile_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetINProfileResponse" message="tns:IExternalProductAPIs_GetINProfile_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetProductById">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductById" message="tns:IExternalProductAPIs_GetProductById_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductByIdResponse" message="tns:IExternalProductAPIs_GetProductById_OutputMessage" />
@@ -67,13 +83,17 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductByCode" message="tns:IExternalProductAPIs_GetProductByCode_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductByCodeResponse" message="tns:IExternalProductAPIs_GetProductByCode_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetProductDetailsByCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductDetailsByCode" message="tns:IExternalProductAPIs_GetProductDetailsByCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductDetailsByCodeResponse" message="tns:IExternalProductAPIs_GetProductDetailsByCode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SelectProducts">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/SelectProducts" message="tns:IExternalProductAPIs_SelectProducts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/SelectProductsResponse" message="tns:IExternalProductAPIs_SelectProducts_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetProducts">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProducts" message="tns:IExternalProductAPIs_GetProducts_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetProductsResponse" message="tns:IExternalProductAPIs_GetProducts_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetINProfile">
-      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetINProfile" message="tns:IExternalProductAPIs_GetINProfile_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetINProfileResponse" message="tns:IExternalProductAPIs_GetINProfile_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetServiceTypeList">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetServiceTypeList" message="tns:IExternalProductAPIs_GetServiceTypeList_InputMessage" />
@@ -91,6 +111,15 @@
   <wsdl:binding name="WSHttpBinding_IExternalProductAPIs" type="tns:IExternalProductAPIs">
     <wsp:PolicyReference URI="#WSHttpBinding_IExternalProductAPIs_policy" />
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetINProfile">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetINProfile" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetProductById">
       <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetProductById" style="document" />
       <wsdl:input>
@@ -109,8 +138,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetProducts">
-      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetProducts" style="document" />
+    <wsdl:operation name="GetProductDetailsByCode">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetProductDetailsByCode" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -118,8 +147,17 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetINProfile">
-      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetINProfile" style="document" />
+    <wsdl:operation name="SelectProducts">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/SelectProducts" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetProducts">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetProducts" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

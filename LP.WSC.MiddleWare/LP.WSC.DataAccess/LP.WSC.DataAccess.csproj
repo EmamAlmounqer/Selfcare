@@ -487,9 +487,6 @@
     <Compile Include="UserSelectedPlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
-    <Compile Include="UserSelectedProduct.cs">
-      <DependentUpon>WSCModel.tt</DependentUpon>
-    </Compile>
     <Compile Include="UserSignature.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

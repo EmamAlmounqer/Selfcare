@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.Product
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
             using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                List<ExternalProductAPIs.Product> productList = client.GetProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
+                List<ExternalProductAPIs.Product> productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
                 if (productList != null && productList.Count > 0)
                 {
                     foreach (var product in productList)
@@ -130,7 +130,7 @@ namespace LP.WSC.Micro.Product
                             ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
                         productListResult.Add(ProductResult);
-                        break;
+
                     }
                 }
             }

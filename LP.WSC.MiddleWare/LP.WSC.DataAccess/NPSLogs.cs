@@ -42,9 +42,9 @@ public partial class NPSLogs
 
 
 
-    public virtual Registration Registration { get; set; }
-
     public virtual SCChannels SCChannels { get; set; }
+
+    public virtual Registration Registration { get; set; }
 
 }
 

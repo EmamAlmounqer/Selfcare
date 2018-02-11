@@ -155,6 +155,11 @@ namespace LP.WSC.Micro.PromotionV4
                     promotion.Value = MGMInitialValue;
                     promotion.Unit = MGMUnit;
                     break;
+                case (int)DataContract.Promotion.PromoDiscountType.Recurring:
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = MGMInitialValue;
+                    promotion.Unit = MGMUnit;
+                    break;
                 case (int)DataContract.Promotion.PromoDiscountType.AmountDiscount:
                     using (POPlanServices client = new POPlanServices())
                     {
@@ -306,7 +311,7 @@ namespace LP.WSC.Micro.PromotionV4
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus==1) );
                 if (bookednumber != null)
                 {
-                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now && x.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster);
                     if (promocode != null)
                     {
                         promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount,regId);
@@ -385,7 +390,7 @@ namespace LP.WSC.Micro.PromotionV4
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                 if (bookednumber != null)
                 {
-                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now && x.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster);
                     if (promocode != null)
                     {
                         promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount,regId);

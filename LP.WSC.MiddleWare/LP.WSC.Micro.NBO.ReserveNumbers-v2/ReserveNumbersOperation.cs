@@ -145,6 +145,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.InvalidLengthForExternalNumber].Result;
                 return Result;
+            }else if (result == 13)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Result;
             }
 
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;

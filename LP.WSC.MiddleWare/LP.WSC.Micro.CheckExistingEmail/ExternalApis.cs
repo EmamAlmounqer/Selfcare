@@ -547,49 +547,39 @@ namespace LP.WSC.Micro.ExternalApis
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registrationTbl.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (bookednumber == null)
                     {
-                        var numberCollection = NumberBookingAPIs.GetRandomNumbers(DefaultSearchPattern, 1);
+                        var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
                         if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                         {
                             if (numberCollection.Numbers[0].Value != null)
                             {
                                 MSISDN = numberCollection.Numbers[0].Value;
-                                if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1);
-                                if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
-                                responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, MSISDN); // NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, MSISDN, MSISDN);
-                                #region ReserveRandomNumber
-                                if (responseCode == 0)
-                                {
-                                    DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                                    string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-                                    Booked_Numbers RandomNumbers = new Booked_Numbers();
-                                    RandomNumbers.RegId = registrationTbl.ID;
-                                    RandomNumbers.BookedNumber = MSISDN;
-                                    RandomNumbers.ReservationTime = DateTime.Now;
-                                    RandomNumbers.ReservationStatus = (int)ReservationType.initial;
-                                    RandomNumbers.BookingStatus = 0;
-                                    RandomNumbers.NumberBookingCode = bookingCode;
-                                    RandomNumbers.BookingExpiryDate = InitialexpiryDate;
-                                    RandomNumbers.Email = email;
-                                    RandomNumbers.UserIP = "10.10.10.10";
-                                    RandomNumbers.VanityLevelId = 1;
-                                    RandomNumbers.Language = "en";
-                                    db.Booked_Numbers.Add(RandomNumbers);
-                                    db.SaveChanges();
-                                    responseCode = 0;
-                                    RandomNumbersResponseobj.RandomNumber = MSISDN;
-                                    return RandomNumbersResponseobj;
-                                }
-                                else
-                                {
-                                    responseCode = -1;
-                                    return RandomNumbersResponseobj;
-                                }
+                                if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+                                DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                                string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                                Booked_Numbers RandomNumbers = new Booked_Numbers();
+                                RandomNumbers.RegId = registrationTbl.ID;
+                                RandomNumbers.BookedNumber = MSISDN;
+                                RandomNumbers.ReservationTime = DateTime.Now;
+                                RandomNumbers.ReservationStatus = (int)ReservationType.initial;
+                                RandomNumbers.BookingStatus = 0;
+                                RandomNumbers.NumberBookingCode = bookingCode;
+                                RandomNumbers.BookingExpiryDate = InitialexpiryDate;
+                                RandomNumbers.Email = email;
+                                RandomNumbers.UserIP = "10.10.10.10";
+                                RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
+                                RandomNumbers.Language = "en";
+                                db.Booked_Numbers.Add(RandomNumbers);
+                                db.SaveChanges();
+                                responseCode = 0;
+                                RandomNumbersResponseobj.RandomNumber = MSISDN;
+                                return RandomNumbersResponseobj;
                             }
                             else
                             {
                                 responseCode = -1;
                                 return RandomNumbersResponseobj;
                             }
+
                         }
                         else
                         {
@@ -617,7 +607,6 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = -1;
                     return RandomNumbersResponseobj;
                 }
-                #endregion
             }
         }
 
@@ -1338,6 +1327,10 @@ namespace LP.WSC.Micro.ExternalApis
             switch (promoDiscount.DiscountTypeID)
             {
                 case (int)DataContact.ExternalApis.PromoDiscountType.RefererCode:
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
+                    break;
+                case (int)DataContact.ExternalApis.PromoDiscountType.Recurring:
                     promotion.Type = promoDiscount.Name;
                     promotion.Value = Convert.ToInt32(promoDiscount.PromotionPackID);
                     break;

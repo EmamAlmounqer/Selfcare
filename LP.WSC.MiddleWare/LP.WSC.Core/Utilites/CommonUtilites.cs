@@ -921,197 +921,210 @@ namespace LP.WSC.Core.Utilites
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
                 foreach (var item in flowStatusFlagsList)
-                {
-                    switch (item.ID)
-                    {
-                        case (int)FlowStatusFlags.NumberSelected:  
-                            //// check on expiryDate
-                            if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.IsCustomerAssisted:
-                            if (user?.ChannelID == "DST")
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        case (int)FlowStatusFlags.PlanSelected:
-
-                            if (db.UserSelectedPlan.Any(p => p.RegId == RegId))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.IsProductSelected:
-
-                            if (db.UserSelectedProduct.Any(p => p.RegID == RegId))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.EmailVerified:
-
-                            if (user.IsEmailVerified || isSocialLogin)
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.CreditCardRegistered:
-
-                            if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.IDDetailsUploaded:
-
-                            if (!string.IsNullOrEmpty(Response?.Data?.idnumber) && enableuploaddocument)
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-
-                        case (int)FlowStatusFlags.SIMDelivered:
-
-                            if (IsTripEnded && delivery != null)
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.DeliveryInProgress:
-
-                            if (!IsTripEnded && delivery != null)
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.DeliveryArrived:
-
-                            if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.HasSocialPlan:
-                            string bookedNumber = number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty;
-                            string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs ?? string.Empty;
-                            POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
-                            if (!string.IsNullOrEmpty(bookedNumber))
-                            {
-                                using (POPlanServices.POPlanServices planServices = new POPlanServices.POPlanServices())
-                                {
-
-                                    CustomerSubscriptionInfo customerService = new CustomerSubscriptionInfo();
-                                    customerService = planServices.GetCustomerSubscriptionInfo(bookedNumber, out resultCode);
-                                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    else
-                                        flowStatusFlags.Add(item.FlagsName, false);
-                                }
-                            }
-                            else if (!string.IsNullOrEmpty(userSelectedPlan))
-                            {
-                                using (POPlanServices.POPlanServices client = new POPlanServices.POPlanServices())
-                                {
-                                    List<POPlanServices.Service> Service = client.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = client.GetProductCode(RegId) }, out resultCode);
-                                    if (Service.Any(x => x.ServiceTypeId == POPlanServices.eServiceType.DATA_SOCIAL))
-                                    {
-                                        flowStatusFlags.Add(item.FlagsName, true);
-                                    }
-                                }
-                            }
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        case (int)FlowStatusFlags.IsLoggedIn:
-                            if (RegId != 0)
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        case (int)FlowStatusFlags.IsMnp:
-                            if (number.Any(x => x.ReservationStatus == (int)ReservationType.MNPInitial))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        case (int)FlowStatusFlags.IsVip:
-                            if (number.Any(x => x.VanityLevelId > (int)VanityLevelId.Bronze && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.initial)))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        case (int)FlowStatusFlags.SIMActivated:
-                            if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        case (int)FlowStatusFlags.SIMTerminated:
-
-                            if (number.Any(x => x.ReservationStatus == (int)ReservationType.Termination) && number.Any(x => x.ReservationStatus != (int)ReservationType.commit && x.BookingStatus == 1))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        case (int)FlowStatusFlags.VerificationSuspicious:
-
-                            if (user.Email == Suspicious || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "suspicious"))
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.PasswordSet:
-
-                            if (string.IsNullOrEmpty(user.Password) && !isSocialLogin)
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, true);
-
-                            break;
-                        case (int)FlowStatusFlags.AccountSuspended:
-
-                            status status = GetSubscribtionStatus(number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty);
-                            //subscribtionStatus = status;
-                            if (status == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-
-                            break;
-                        case (int)FlowStatusFlags.IDVerified:
-
-                            if (!(number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
-                                if ((CallCAS.IsIdVerification(user.CustomerID)?.CustomerStatus == 0 && IsEnableVideoVerification()))
+                {try {
+                        switch (item.ID)
+                        {
+                            case (int)FlowStatusFlags.NumberSelected:
+                                //// check on expiryDate
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
 
-                            break;
-                        case (int)FlowStatusFlags.CustomerBlacklisted:
-                            if (Response?.Data?.verificationstatus == VerificationStatus.Blacklisted.ToString())
-                                flowStatusFlags.Add(item.FlagsName, true);
-                            else
-                                flowStatusFlags.Add(item.FlagsName, false);
-                            break;
-                        default:
-                            flowStatusFlags.Add(item.FlagsName, false);
-                            break;
+                                break;
+                            case (int)FlowStatusFlags.IsCustomerAssisted:
+                                if (user?.ChannelID == "DST" || (!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && user.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.PlanSelected:
 
+                                if (db.UserSelectedPlan.Any(p => p.RegId == RegId))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.IsProductSelected:
+
+                                if (db.Registration.Any(p => p.ID == RegId && !string.IsNullOrEmpty(p.ProductCode)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.EmailVerified:
+
+                                if (user.IsEmailVerified || isSocialLogin)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.CreditCardRegistered:
+
+                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.IDDetailsUploaded:
+
+                                if (!string.IsNullOrEmpty(Response?.Data?.idnumber) && enableuploaddocument)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+
+                            case (int)FlowStatusFlags.SIMDelivered:
+
+                                if (IsTripEnded && delivery != null)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.DeliveryInProgress:
+
+                                if (!IsTripEnded && delivery != null)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.DeliveryArrived:
+
+                                if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.HasSocialPlan:
+                                string bookedNumber = number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty;
+                                string userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == RegId)?.SubscriptionTypeIDs ?? string.Empty;
+                                POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
+                                //if (!string.IsNullOrEmpty(bookedNumber))
+                                //{
+                                //    using (POPlanServices.POPlanServices planServices = new POPlanServices.POPlanServices())
+                                //    {
+
+                                //        CustomerSubscriptionInfo customerService = new CustomerSubscriptionInfo();
+                                //        customerService = planServices.GetCustomerSubscriptionInfo(bookedNumber, out resultCode);
+                                //        if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && customerService?.CustomerServices != null && customerService.CustomerServices.Any(x => x.IsSocial))
+                                //            flowStatusFlags.Add(item.FlagsName, true);
+                                //        else
+                                //            flowStatusFlags.Add(item.FlagsName, false);
+                                //    }
+                                //}
+                                //else 
+                                if (!string.IsNullOrEmpty(userSelectedPlan))
+                                {
+                                    using (POPlanServices.POPlanServices client = new POPlanServices.POPlanServices())
+                                    {
+                                        List<POPlanServices.Service> Service = client.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = client.GetProductCode(RegId) }, out resultCode);
+                                        if (Service.Any(x => x.ServiceTypeId == POPlanServices.eServiceType.DATA_SOCIAL))
+                                        {
+                                            flowStatusFlags.Add(item.FlagsName, true);
+                                        }
+                                    }
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.IsLoggedIn:
+                                if (RegId > 0)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.IsLoggedInViaEmail:
+                                if (RegId > 0 && !string.IsNullOrEmpty(user.Email))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.IsMnp:
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.MNPInitial))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.IsVip:
+                                if (number.Any(x => x.VanityLevelId > (int)VanityLevelId.Bronze && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.initial)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SIMActivated:
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.SIMTerminated:
+
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.Termination) && number.Any(x => x.ReservationStatus != (int)ReservationType.commit && x.BookingStatus == 1))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.VerificationSuspicious:
+
+                                if (user.Email == Suspicious || (Response != null && Response.Data != null && !string.IsNullOrEmpty(Response.Data.verificationstatus) && Response.Data.verificationstatus.ToLower() == "suspicious"))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.PasswordSet:
+
+                                if (string.IsNullOrEmpty(user.Password) && !isSocialLogin)
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, true);
+
+                                break;
+                            case (int)FlowStatusFlags.AccountSuspended:
+
+                                status status = GetSubscribtionStatus(number.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber ?? string.Empty);
+                                //subscribtionStatus = status;
+                                if (status == NobillCommunicator.VMNobillAPIs.status.activeCold && AccountSuspendedFlag)
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.IDVerified:
+
+                                if (!(number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
+                                    if ((CallCAS.IsIdVerification(user.CustomerID)?.CustomerStatus == 0 && IsEnableVideoVerification()))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+                            case (int)FlowStatusFlags.CustomerBlacklisted:
+                                if (Response?.Data?.verificationstatus == VerificationStatus.Blacklisted.ToString())
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            default:
+                                flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                        }
+                    }
+                    catch (Exception ex)
+                    {
+                        flowStatusFlags.Add(item.FlagsName, false);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("GetFlowStatusFlags", "regID:" + RegId, ex);
                     }
                 }
                 return flowStatusFlags;
@@ -1441,6 +1454,7 @@ namespace LP.WSC.Core.Utilites
                     {
                         randomCode = randomCode + rand.Next(1, 9);
                     }
+                    
                     refererCode = customerFullName.Substring(0, 5).ToUpper() + randomCode;
                     PromoCode promoCode = db.PromoCode.FirstOrDefault(x => x.Code == refererCode);
                     if (promoCode == null && registration != null)
@@ -1997,6 +2011,8 @@ namespace LP.WSC.Core.Utilites
         IsProductSelected,
         [EnumMember]
         IsCustomerAssisted,
+        [EnumMember]
+        IsLoggedInViaEmail,
     }
     public enum ScannedDocumentPageID
     {

@@ -9,6 +9,7 @@
   <xs:element name="ArrayOfPluginParameter" nillable="true" type="tns:ArrayOfPluginParameter" />
   <xs:complexType name="PluginParameter">
     <xs:sequence>
+      <xs:element minOccurs="0" name="IsConfig" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="TypeName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />

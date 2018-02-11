@@ -246,7 +246,7 @@ namespace LP.WSC.Micro.GetPlansV4
                     if (Result.ResultStatus == ResultCodeStatus.Success)
                     {
 
-                        result.Date = String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToUniversalTime().ToString()));
+                        result.Date = String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString()));
                         result.IsLastRenewalFailed = IsPlanPaused ? false : islastrenewalfailed;
                         result.isLastPaymentFailedDueToNonRecurringCard = IsPlanPaused ? false : isLastPaymentFailedDueToNonRecurringCard;
                         result.IsPlanPaused = IsPlanPaused;

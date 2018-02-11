@@ -815,64 +815,6 @@ namespace LP.WSC.Core.POPlanServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="KeyValuePairOfstringint", Namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic")]
-    [System.SerializableAttribute()]
-    public partial struct KeyValuePairOfstringint : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        private string keyField;
-        
-        private int valueField;
-        
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public string key {
-            get {
-                return this.keyField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.keyField, value) != true)) {
-                    this.keyField = value;
-                    this.RaisePropertyChanged("key");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
-        public int value {
-            get {
-                return this.valueField;
-            }
-            set {
-                if ((this.valueField.Equals(value) != true)) {
-                    this.valueField = value;
-                    this.RaisePropertyChanged("value");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="NextRenewalDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class NextRenewalDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -3340,11 +3282,11 @@ namespace LP.WSC.Core.POPlanServices {
             "se")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingResult" +
             "CodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
-        LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans);
+        LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, int>> plans);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting", ReplyAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingRespon" +
             "se")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, int>> plans);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewalDetailsResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewalDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
@@ -3542,11 +3484,11 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.GetSubscriptionRecommendedPlansAsync(MSISDN);
         }
         
-        public LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans) {
+        public LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, int>> plans) {
             return base.Channel.CalculateAndNotifyPlanRecommendationTesting(MSISDN, plans);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.KeyValuePairOfstringint> plans) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.List<System.Collections.Generic.KeyValuePair<string, int>> plans) {
             return base.Channel.CalculateAndNotifyPlanRecommendationTestingAsync(MSISDN, plans);
         }
         

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI/Login/V1" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.leading-point.com/WSCWebAPI/Login/V1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://www.leading-point.com/WSCWebAPI/Login/V1/Imports">
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd4" namespace="http://www.leading-point.com/WSCWebAPI/Login/V1" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/Login/v1/Login.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="ILogin_LogOut_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogOut" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_LogOut_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_Login_InputMessage">
+    <wsdl:part name="parameters" element="tns:Login" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_Login_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_SocialLogin_InputMessage">
+    <wsdl:part name="parameters" element="tns:SocialLogin" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_SocialLogin_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SocialLoginResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_LogOutSession_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutSession" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_LogOutSession_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogOutSessionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_UnRegistr_InputMessage">
+    <wsdl:part name="parameters" element="tns:UnRegistr" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_UnRegistr_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UnRegistrResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_LoginByDeviceID_InputMessage">
+    <wsdl:part name="parameters" element="tns:LoginByDeviceID" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_LoginByDeviceID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LoginByDeviceIDResponse" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_GetEmailByToken_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetEmailByToken" />
+  </wsdl:message>
+  <wsdl:message name="ILogin_GetEmailByToken_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetEmailByTokenResponse" />
+  </wsdl:message>
+  <wsdl:portType name="ILogin">
+    <wsdl:operation name="LogOut">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LogOut" message="tns:ILogin_LogOut_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LogOutResponse" message="tns:ILogin_LogOut_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Login">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/Login" message="tns:ILogin_Login_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginResponse" message="tns:ILogin_Login_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SocialLogin">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/SocialLogin" message="tns:ILogin_SocialLogin_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/SocialLoginResponse" message="tns:ILogin_SocialLogin_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogOutSession">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LogOutSession" message="tns:ILogin_LogOutSession_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LogOutSessionResponse" message="tns:ILogin_LogOutSession_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UnRegistr">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/UnRegistr" message="tns:ILogin_UnRegistr_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/UnRegistrResponse" message="tns:ILogin_UnRegistr_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LoginByDeviceID">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceID" message="tns:ILogin_LoginByDeviceID_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceIDResponse" message="tns:ILogin_LoginByDeviceID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetEmailByToken">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/GetEmailByToken" message="tns:ILogin_GetEmailByToken_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/GetEmailByTokenResponse" message="tns:ILogin_GetEmailByToken_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

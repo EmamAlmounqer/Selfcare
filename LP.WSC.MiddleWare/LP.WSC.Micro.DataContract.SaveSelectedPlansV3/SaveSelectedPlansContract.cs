@@ -142,6 +142,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [EnumMember]
         Booster = 3,
         [EnumMember]
-        RefererCode = 4
+        RefererCode = 4,
+        [EnumMember]
+        Recurring=5
     }
 }

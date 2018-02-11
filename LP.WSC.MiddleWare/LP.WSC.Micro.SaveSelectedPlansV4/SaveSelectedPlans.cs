@@ -241,9 +241,9 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
 
             using (WSCEntities db = new WSCEntities())
             {
-                UserSelectedProduct userSelectedProduct = db.UserSelectedProduct.FirstOrDefault(x => x.RegID == RegID);
-                if (userSelectedProduct != null)
-                    result.ProductCode = userSelectedProduct.ProductCode;
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == RegID);
+                if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
+                    result.ProductCode = registration.ProductCode;
                 userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID );
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString() );
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));

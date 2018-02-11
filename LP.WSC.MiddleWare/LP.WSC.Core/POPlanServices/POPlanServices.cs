@@ -526,12 +526,11 @@ namespace LP.WSC.Core.POPlanServices
         {
             using (WSCEntities db = new WSCEntities())
             {
-                UserSelectedProduct userSelectedProduct = db.UserSelectedProduct.FirstOrDefault(x => x.RegID == regId);
-                if (userSelectedProduct != null)
-                    return Convert.ToInt32(userSelectedProduct.ProductCode);
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                if (registration != null && registration.ProductCode != null)
+                    return Convert.ToInt32(registration.ProductCode);
                 else
                     return DefaultProduct;
-
             }
         }
 

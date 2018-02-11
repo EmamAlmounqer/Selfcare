@@ -37,6 +37,8 @@ public partial class Registration
 
         this.MNPChangeNumberLog = new HashSet<MNPChangeNumberLog>();
 
+        this.NPSLogs = new HashSet<NPSLogs>();
+
         this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
 
         this.Recurrent = new HashSet<Recurrent>();
@@ -66,8 +68,6 @@ public partial class Registration
         this.Verification = new HashSet<Verification>();
 
         this.VerifyEmail = new HashSet<VerifyEmail>();
-
-        this.NPSLogs = new HashSet<NPSLogs>();
 
     }
 
@@ -120,6 +120,8 @@ public partial class Registration
 
     public Nullable<int> AccountStatus { get; set; }
 
+    public string ProductCode { get; set; }
+
 
 
     public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
@@ -137,6 +139,8 @@ public partial class Registration
     public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
 
     public virtual ICollection<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
+
+    public virtual ICollection<NPSLogs> NPSLogs { get; set; }
 
     public virtual ICollection<PlanTransactionHistory> PlanTransactionHistory { get; set; }
 
@@ -169,8 +173,6 @@ public partial class Registration
     public virtual ICollection<Verification> Verification { get; set; }
 
     public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
-
-    public virtual ICollection<NPSLogs> NPSLogs { get; set; }
 
 }
 

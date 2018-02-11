@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.Customer
     public class Customer
     {
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
+        private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
         public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
         {
 
@@ -49,8 +50,6 @@ namespace LP.WSC.Micro.Customer
 
         }
 
-
-
         public List<string> GetCustomerNumbers(int regID, out ResponseCode responseCode)
         {
             List<string> numbers = new List<string>();
@@ -61,14 +60,13 @@ namespace LP.WSC.Micro.Customer
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 if (registration != null)
                 {
-                    var CRMResult = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
-                    if (CRMResult?.Data != null && !string.IsNullOrEmpty(CRMResult.Data.idnumber))
+
+                    var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
+                    if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                     {
-                        var numberList = cas_ServicesIntegration.GetIDNumberActivatedSIMs(CRMResult.Data?.idnumber);
-                        if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
+                        foreach (var item in numberList.ActivatedSIMs)
                         {
-                            foreach (var item in numberList.ActivatedSIMs.Where(x=>x.IsActive).ToList())
-                                numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
+                            numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
                         }
                         responseCode = ResponseCode.Success;
                         return numbers;
@@ -81,17 +79,14 @@ namespace LP.WSC.Micro.Customer
                 }
                 else
                 {
-                    responseCode = ResponseCode.Success;
+                    responseCode = ResponseCode.EmailNotregistered;
                     return numbers;
                 }
 
             }
+
+
         }
-
-
-        
-
-
 
         public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
         {
@@ -161,7 +156,6 @@ namespace LP.WSC.Micro.Customer
             }
         }
 
-
         public List<DataContract.Customer.Promotion> GetCustomerPromotions(string MSISDN, int regID, out ResponseCode responseCode)
         {
             List<DataContract.Customer.Promotion> promotions = new List<DataContract.Customer.Promotion>();
@@ -185,8 +179,10 @@ namespace LP.WSC.Micro.Customer
                                 {
                                     foreach (var item in scheduledCustomerPromotion)
                                     {
-                                        if (item.Name.ToUpper() == MGMType.MGM.ToString() || item.Name.ToUpper() == MGMType.RefereePromotion.ToString().ToUpper())
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = MGMType.MGM.ToString(), Value = MGMInitialValue.ToString() });
+                                        if (item.Name.ToUpper() == MGMTypePromotion.MGM.ToString() || item.Name.ToUpper() == MGMTypePromotion.REFEREEPROMOTION.ToString())
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = MGMInitialValue.ToString() });
+                                        else if(item.Name.ToUpper() == MGMTypePromotion.Recurring.ToString().ToUpper())
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.Recurring.ToString()+".1GB", Value = RecurringInitialValue.ToString() });
                                         else
                                             promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = item.Value });
                                     }
@@ -206,30 +202,15 @@ namespace LP.WSC.Micro.Customer
         {
             using (WSCEntities db = new WSCEntities())
             {
-                UserSelectedProduct userSelectedProduct = db.UserSelectedProduct.FirstOrDefault(x => x.RegID == regID);
-                if(userSelectedProduct != null)
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
+                if (registration != null)
                 {
-                    userSelectedProduct.ProductCode = productCode;
-                    userSelectedProduct.CreationDate = DateTime.Now;
-                    userSelectedProduct.DeviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]??string.Empty;
+                    registration.ProductCode = productCode;
+                    db.SaveChanges();
                 }
-                else
-                {
-                    userSelectedProduct = new UserSelectedProduct
-                    {
-                        ProductCode = productCode,
-                        CreationDate = DateTime.Now,
-                        DeviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? string.Empty,
-                        RegID = regID
-                    };
-                    db.UserSelectedProduct.Add(userSelectedProduct);
-                }
-                db.SaveChanges();
                 responseCode = ResponseCode.Success;
             }
         }
-
-
 
         public Product GetCustomerSavedProduct(int regID,out ResponseCode responseCode)
         {
@@ -238,10 +219,10 @@ namespace LP.WSC.Micro.Customer
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    UserSelectedProduct userSelectedProduct = db.UserSelectedProduct.FirstOrDefault(x => x.RegID == regID);
-                    if (userSelectedProduct != null)
+                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
+                    if (registration != null && registration.ProductCode != null)
                     {
-                        ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(userSelectedProduct.ProductCode));
+                        ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode));
                         if (product != null)
                         {
                             ProductResult = new Product()
@@ -271,9 +252,6 @@ namespace LP.WSC.Micro.Customer
             return ProductResult;
 
         }
-
-
-
 
     }
 }
