@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="62b168a7-de20-41b3-a3af-70af94c7bd86" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" Protocol="mex" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="ff6d2271-95de-4aa7-9e46-4474401bf332" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" />
+    <MetadataFile FileName="V2.wsdl" MetadataType="Wsdl" ID="8333d61b-6606-4cc2-bbfd-0d390598fd5f" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="465ce643-229f-43c5-8e1b-a4e9ad954a6f" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="a9f2a920-6acd-4232-836c-1bf25da96a30" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Micro.DataContract.GetPreDefinedBundle.xsd" MetadataType="Schema" ID="bc835696-9075-4f46-9f45-244a1d0fa5eb" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Core.General.xsd" MetadataType="Schema" ID="422be53a-3994-4577-828c-767e66d154be" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" />
+    <MetadataFile FileName="V2.xsd" MetadataType="Schema" ID="e9c46cfc-a22b-47a8-b397-0ffdbd8497a6" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPreDefinedBundle/v4/GetPreDefinedBundle.svc/mex" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

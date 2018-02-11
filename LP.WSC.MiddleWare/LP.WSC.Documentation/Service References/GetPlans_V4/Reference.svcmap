@@ -19,18 +19,17 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="GetPlans.wsdl" MetadataType="Wsdl" ID="4ba44932-05bc-4bfa-964c-2f04d97e8a31" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?wsdl=wsdl0" />
-    <MetadataFile FileName="GetPlans.xsd" MetadataType="Schema" ID="17ce10b5-e467-4bdd-834d-bcc054973ac2" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd4" />
-    <MetadataFile FileName="GetPlans5.xsd" MetadataType="Schema" ID="7d074496-dce8-43e5-8512-2ae90261fa2c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd5" />
-    <MetadataFile FileName="GetPlans.disco" MetadataType="Disco" ID="b50a4a7f-6dac-49a0-a1e2-7b3e03be263e" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?disco" />
-    <MetadataFile FileName="SCGetPlans.wsdl" MetadataType="Wsdl" ID="ae0e6292-f122-42cc-915b-583ca7163a45" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?wsdl" />
-    <MetadataFile FileName="GetPlans1.xsd" MetadataType="Schema" ID="2c9a83ac-321b-4fd0-835e-86df21ee9c43" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd2" />
-    <MetadataFile FileName="GetPlans2.xsd" MetadataType="Schema" ID="0721112b-7187-4161-a16c-40b5719e5dc1" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd3" />
-    <MetadataFile FileName="GetPlans3.xsd" MetadataType="Schema" ID="62ce05e7-ceb3-4772-8f6a-629b6967f68d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd0" />
-    <MetadataFile FileName="GetPlans4.xsd" MetadataType="Schema" ID="bbf25e44-c54e-4b2a-a674-9398482afe91" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc?xsd=xsd1" />
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="c597d769-31aa-4df4-a0b2-bb1cd0695689" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
+    <MetadataFile FileName="V4.wsdl" MetadataType="Wsdl" ID="f03d5384-8a46-4dc1-afff-a0fb6bffc498" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="e45ab4ac-4617-4ef5-a0fa-a8bc1bb2e5d0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="207e746b-6977-4fda-ae62-9403a4b8fc2d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Micro.DataContract.GetPlans.xsd" MetadataType="Schema" ID="5daa1467-a490-4234-8ef9-4d132d5deceb" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Core.General.xsd" MetadataType="Schema" ID="a4cb67dc-88ba-4eaf-8368-821257579f4c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
+    <MetadataFile FileName="Arrays.xsd" MetadataType="Schema" ID="9d52b960-0133-4294-89b1-6879ed789728" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
+    <MetadataFile FileName="V4.xsd" MetadataType="Schema" ID="a5246196-11e8-4cb2-902d-8e0b8c138596" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/GetPlans/V4/GetPlans.svc/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

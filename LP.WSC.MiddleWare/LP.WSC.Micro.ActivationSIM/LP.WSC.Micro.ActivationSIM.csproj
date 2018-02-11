@@ -57,6 +57,7 @@
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
+    <Reference Include="System.ServiceModel.Web" />
     <Reference Include="System.Web.DynamicData" />
     <Reference Include="System.Web.Entity" />
     <Reference Include="System.Web.ApplicationServices" />
@@ -118,6 +119,21 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+    <Content Include="Service References\PasswordMGMT\LP.WSC.Micro.ActivationSIM.PasswordMGMT.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PasswordMGMT\configuration91.svcinfo" />
+    <None Include="Service References\PasswordMGMT\configuration.svcinfo" />
+    <None Include="Service References\PasswordMGMT\LP.WSC.Core.General.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PasswordMGMT\LP.WSC.Micro.DataContact.PasswordManagement.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PasswordMGMT\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.ActivationSIM.PlanServices.CustomerService.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -145,6 +161,17 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.ActivationSIM.PlanServices.Service.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\PasswordMGMT\service.wsdl" />
+    <None Include="Service References\PasswordMGMT\service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PasswordMGMT\service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PasswordMGMT\V1.wsdl" />
+    <None Include="Service References\PasswordMGMT\V1.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlanServices\PlanServices.disco" />
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
@@ -162,6 +189,11 @@
     <Compile Include="ActivationSIMOperation.cs" />
     <Compile Include="SCActivationSIM.cs" />
     <Compile Include="Service References\DeliveryCommunicator\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
+    <Compile Include="Service References\PasswordMGMT\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -232,6 +264,7 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
+    <WCFMetadataStorage Include="Service References\PasswordMGMT\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
   </ItemGroup>
   <PropertyGroup>

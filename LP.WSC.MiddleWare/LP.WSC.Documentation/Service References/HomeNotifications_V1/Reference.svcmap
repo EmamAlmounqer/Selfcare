@@ -19,16 +19,16 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" Protocol="mex" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="85de5849-60cf-4426-9f88-c520a47e292a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
-    <MetadataFile FileName="V1.wsdl" MetadataType="Wsdl" ID="71cee189-ab20-4aef-9005-80a9b287a878" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
-    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="0bb620e3-df4c-43bb-b655-df9d0d71b154" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
-    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="8353bfa9-a2c7-43b8-99ac-70c577bc8350" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
-    <MetadataFile FileName="LP.WSC.Micro.DataContract.HomeNotifications.xsd" MetadataType="Schema" ID="7c1e7516-fd76-4acc-9845-66cd8a6c8bf0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
-    <MetadataFile FileName="LP.WSC.Core.General.xsd" MetadataType="Schema" ID="e6350ca9-cd44-4887-a240-a2afbdc77302" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
-    <MetadataFile FileName="V1.xsd" MetadataType="Schema" ID="d9c99fd1-26e5-4aee-be44-9d3d96d66c6c" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="1b41b3b3-c6e1-4af7-96fb-d69fbe6d35d9" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" />
+    <MetadataFile FileName="V11.wsdl" MetadataType="Wsdl" ID="9aa0a70f-0707-46a2-8ca0-da8e498376c9" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" />
+    <MetadataFile FileName="service2.xsd" MetadataType="Schema" ID="07c3f00a-c6ba-4857-9972-f33ba7caade8" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" />
+    <MetadataFile FileName="service21.xsd" MetadataType="Schema" ID="1d621629-f4ba-4739-b95e-0050d310bad0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" />
+    <MetadataFile FileName="LP.WSC.Micro.DataContract.HomeNotifications1.xsd" MetadataType="Schema" ID="94b2ca88-0387-4bc5-95cd-88a43885c513" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" />
+    <MetadataFile FileName="LP.WSC.Core.General1.xsd" MetadataType="Schema" ID="fc2260ad-bd9d-4a43-88e6-761b240d5ce0" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" />
+    <MetadataFile FileName="V11.xsd" MetadataType="Schema" ID="755b5be9-eeb6-4760-89b1-cb21d208df3a" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/HomeNotifications/v1/HomeNotifications.svc/mex/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

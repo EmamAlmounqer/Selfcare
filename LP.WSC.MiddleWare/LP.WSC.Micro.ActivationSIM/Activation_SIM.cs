@@ -14,6 +14,8 @@ using LP.WSC.Core.Integration;
 using LP.WSC.Core.CASService;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Micro.NBO.ReserveNumbers;
+using System.ServiceModel;
+using System.ServiceModel.Web;
 
 namespace LP.WSC.Micro.ActivationSIM
 {
@@ -247,12 +249,12 @@ namespace LP.WSC.Micro.ActivationSIM
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-                if ((user != null && user.AccountStatus==null && !user.IsActive) || (user != null && user.AccountStatus != null && user.AccountStatus == (int)AccountStatus.Terminated))
+                if ((user != null && user.AccountStatus == null && !user.IsActive) || (user != null && user.AccountStatus != null && user.AccountStatus == (int)AccountStatus.Terminated))
                 {
                     LP.WSC.Core.CRMIntegration.ReactivateCustomerResponse reactivateCustomerResponse = new Core.CRMIntegration.ReactivateCustomerResponse();
                     ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                     reactivateCustomerResponse = LP.WSC.Core.CRMIntegration.CRMWrapper.ReactivateCustomer(new LP.WSC.Core.CRMIntegration.ReactivateCustomerRequest() { contactid = user.CustomerID, email = user.Email });
-                    readCustomerResponse = LP.WSC.Core.CRMIntegration.CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID});
+                    readCustomerResponse = LP.WSC.Core.CRMIntegration.CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
                     if ((reactivateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success) && (readCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success && readCustomerResponse.Data == null))
                     {
                         responseCode = ResponseCode.CRMGeneralError;
@@ -272,7 +274,7 @@ namespace LP.WSC.Micro.ActivationSIM
                             if (userNumber != null && (customerNumberStatus.INNumberStatus == INNumberStatus.ActiveWitSameAccount || customerNumberStatus.INNumberStatus == INNumberStatus.FrozenWitSameAccount))
                             {
                                 DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                                if (!user.Booked_Numbers.Any(p => p.BookedNumber == msisdn && p.BookingExpiryDate>DateTime.Now && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
+                                if (!user.Booked_Numbers.Any(p => p.BookedNumber == msisdn && p.BookingExpiryDate > DateTime.Now && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
                                 {
                                     db.Booked_Numbers.Add(new Booked_Numbers()
                                     {
@@ -315,7 +317,7 @@ namespace LP.WSC.Micro.ActivationSIM
                                         UserIP = HttpContext.Current.Items["UserIP"].ToString(),
                                         VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category,
                                     });
-                                    foreach(Threshold item in db.Threshold.Where(p => p.RegId == user.ID))
+                                    foreach (Threshold item in db.Threshold.Where(p => p.RegId == user.ID))
                                     {
                                         item.Amount = 0;
                                         item.IsActive = 0;
@@ -358,6 +360,26 @@ namespace LP.WSC.Micro.ActivationSIM
                     }
                     db.SaveChanges();
                     responseCode = ResponseCode.Success;
+
+                    #region **********************************************Send Verification Code*************************************************
+
+                    using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
+                    {
+                        string SecTokn = WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
+                        string UserIP = WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
+                        string LoginId = WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
+                        string DeviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "");
+                        using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                        {
+                            WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+                            WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+                            WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+                            WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
+                            client.SendResetPasswordEmail(email);
+                        }
+                    }
+                    #endregion **********************************************Send Verification Code*************************************************
                 }
                 else if (user != null && user.AccountStatus == (int)AccountStatus.Active)
                 {

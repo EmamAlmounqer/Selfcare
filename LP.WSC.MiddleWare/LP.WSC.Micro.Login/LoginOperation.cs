@@ -580,7 +580,7 @@ namespace LP.WSC.Micro.Login
                 Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email == string.Empty);
                 if (registrationTbl == null)
                 {
-                     registrationTbl = new Registration
+                    registrationTbl = new Registration
                     {
                         Email = SocialLoginResult.email,
                         DateTime = DateTime.Now,
@@ -809,14 +809,6 @@ namespace LP.WSC.Micro.Login
                     db.SaveChanges();
                 }
 
-                foreach (Booked_Numbers num in Reg.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2 && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery))
-                {
-                    DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                    num.BookingExpiryDate = InitialexpiryDate;
-                    num.ReservationStatus = (int)ReservationType.initial;
-                    db.SaveChanges();
-                }
-
                 List<Booked_Numbers> countOfInitialBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 0)).ToList();
                 List<Booked_Numbers> countOfCommitedBooking = Reg.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || (p.ReservationStatus == (int)ReservationType.initial && p.BookingStatus == 2))).ToList();
                 List<Booked_Numbers> MNPNumbers = Reg.Booked_Numbers.Where(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.MNPInitial).ToList();
@@ -1034,8 +1026,8 @@ namespace LP.WSC.Micro.Login
                 deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
 
                 ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
-              
-             
+
+
                 var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
                 if (!string.IsNullOrWhiteSpace(password))
                 {
@@ -1088,6 +1080,55 @@ namespace LP.WSC.Micro.Login
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
                 return logindata;
 
+            }
+        }
+
+
+        public GetEmailByTokenResponse GetEmailByToken(string token, SocialMediaType socialMediaType)
+        {
+            GetEmailByTokenResponse getEmailByTokenResponse = new GetEmailByTokenResponse();
+            int providerType = (int)socialMediaType;
+            string AppID = string.Empty;
+            string SecretID = string.Empty;
+            using (var db = new WSCEntities())
+            {
+                UserSocialProfile SocialLoginResult = new UserSocialProfile();
+                switch (socialMediaType)
+                {
+                    case SocialMediaType.facebook:
+                        var provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.facebook);
+                        AppID = provider.ApplicationId;
+                        SecretID = provider.SecretId;
+                        SocialLoginResult = FaceBook.GetFaceBookUserData(token, AppID, SecretID);
+                        break;
+                    case SocialMediaType.google:
+                        var googleProvider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.google);
+                        SocialLoginResult = Google.GetGoogleUserInfo(token, googleProvider.ApplicationId);
+                        break;
+                    case SocialMediaType.Google_Android:
+                        var Google_Android_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Android);
+                        SocialLoginResult = Google.GetGoogleUserInfo(token, Google_Android_Provider.ApplicationId);
+                        break;
+                    default:
+                        getEmailByTokenResponse.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
+                        return getEmailByTokenResponse;
+                }
+                if (SocialLoginResult == null)
+                {
+                    if (socialMediaType == SocialMediaType.facebook)
+                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-facebook");
+                    else if (socialMediaType == SocialMediaType.google)
+                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-google");
+                    else if (socialMediaType == SocialMediaType.Google_Android)
+                        LP.WSC.Core.Logs.Logs.IntegrationError(socialMediaType.ToString(), "SocialLogin-Google_Android");
+                    getEmailByTokenResponse.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
+                }
+                else
+                {
+                    getEmailByTokenResponse.Email = SocialLoginResult.email;
+                    getEmailByTokenResponse.Response = validationMsg[ResponseCode.Success].Result;
+                }
+                return getEmailByTokenResponse;
             }
         }
     }

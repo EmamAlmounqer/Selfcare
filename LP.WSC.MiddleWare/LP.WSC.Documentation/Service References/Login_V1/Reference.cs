@@ -20,6 +20,7 @@ namespace LP.WSC.Documentation.Login_V1 {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Login_V1.LoginData))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Login_V1.UserProfileData))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Login_V1.booleanResult))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
@@ -286,6 +287,9 @@ namespace LP.WSC.Documentation.Login_V1 {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int UIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Documentation.Login_V1.VATDetails VATDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool force_3dsField;
@@ -618,6 +622,19 @@ namespace LP.WSC.Documentation.Login_V1 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Documentation.Login_V1.VATDetails VATDetails {
+            get {
+                return this.VATDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VATDetailsField, value) != true)) {
+                    this.VATDetailsField = value;
+                    this.RaisePropertyChanged("VATDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public bool force_3ds {
             get {
                 return this.force_3dsField;
@@ -700,7 +717,108 @@ namespace LP.WSC.Documentation.Login_V1 {
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="booleanResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
     [System.SerializableAttribute()]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse))]
     public partial class booleanResult : LP.WSC.Documentation.Login_V1.ReturnResponse {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetEmailByTokenResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
+    [System.SerializableAttribute()]
+    public partial class GetEmailByTokenResponse : LP.WSC.Documentation.Login_V1.booleanResult {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="VATDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.Login")]
+    [System.SerializableAttribute()]
+    public partial class VATDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CompanyAddressField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CompanyNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TaxRegistrationNumberField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CompanyAddress {
+            get {
+                return this.CompanyAddressField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CompanyAddressField, value) != true)) {
+                    this.CompanyAddressField = value;
+                    this.RaisePropertyChanged("CompanyAddress");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CompanyName {
+            get {
+                return this.CompanyNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CompanyNameField, value) != true)) {
+                    this.CompanyNameField = value;
+                    this.RaisePropertyChanged("CompanyName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TaxRegistrationNumber {
+            get {
+                return this.TaxRegistrationNumberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TaxRegistrationNumberField, value) != true)) {
+                    this.TaxRegistrationNumberField = value;
+                    this.RaisePropertyChanged("TaxRegistrationNumber");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -715,6 +833,137 @@ namespace LP.WSC.Documentation.Login_V1 {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Google_Android = 3,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Login_V1.ISCLogin")]
+    public interface ISCLogin {
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOut", ReplyAction="http://tempuri.org/ISCLogin/LogOutResponse")]
+        LP.WSC.Documentation.Login_V1.booleanResult LogOut(bool AllSessions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOut", ReplyAction="http://tempuri.org/ISCLogin/LogOutResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutAsync(bool AllSessions);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/Login", ReplyAction="http://tempuri.org/ISCLogin/LoginResponse")]
+        LP.WSC.Documentation.Login_V1.LoginData Login(string Email, string Password, string Lang);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/Login", ReplyAction="http://tempuri.org/ISCLogin/LoginResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginAsync(string Email, string Password, string Lang);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/SocialLogin", ReplyAction="http://tempuri.org/ISCLogin/SocialLoginResponse")]
+        LP.WSC.Documentation.Login_V1.LoginData SocialLogin(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/SocialLogin", ReplyAction="http://tempuri.org/ISCLogin/SocialLoginResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> SocialLoginAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOutSession", ReplyAction="http://tempuri.org/ISCLogin/LogOutSessionResponse")]
+        LP.WSC.Documentation.Login_V1.booleanResult LogOutSession(string sessionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOutSession", ReplyAction="http://tempuri.org/ISCLogin/LogOutSessionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutSessionAsync(string sessionId);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/UnRegistr", ReplyAction="http://tempuri.org/ISCLogin/UnRegistrResponse")]
+        LP.WSC.Documentation.Login_V1.booleanResult UnRegistr(string Email, string Password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/UnRegistr", ReplyAction="http://tempuri.org/ISCLogin/UnRegistrResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> UnRegistrAsync(string Email, string Password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LoginByDeviceID", ReplyAction="http://tempuri.org/ISCLogin/LoginByDeviceIDResponse")]
+        LP.WSC.Documentation.Login_V1.LoginData LoginByDeviceID(string password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LoginByDeviceID", ReplyAction="http://tempuri.org/ISCLogin/LoginByDeviceIDResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginByDeviceIDAsync(string password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/GetEmailByToken", ReplyAction="http://tempuri.org/ISCLogin/GetEmailByTokenResponse")]
+        LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse GetEmailByToken(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/GetEmailByToken", ReplyAction="http://tempuri.org/ISCLogin/GetEmailByTokenResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse> GetEmailByTokenAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType);
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public interface ISCLoginChannel : LP.WSC.Documentation.Login_V1.ISCLogin, System.ServiceModel.IClientChannel {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    public partial class SCLoginClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Login_V1.ISCLogin>, LP.WSC.Documentation.Login_V1.ISCLogin {
+        
+        public SCLoginClient() {
+        }
+        
+        public SCLoginClient(string endpointConfigurationName) : 
+                base(endpointConfigurationName) {
+        }
+        
+        public SCLoginClient(string endpointConfigurationName, string remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCLoginClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(endpointConfigurationName, remoteAddress) {
+        }
+        
+        public SCLoginClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
+                base(binding, remoteAddress) {
+        }
+        
+        public LP.WSC.Documentation.Login_V1.booleanResult LogOut(bool AllSessions) {
+            return base.Channel.LogOut(AllSessions);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutAsync(bool AllSessions) {
+            return base.Channel.LogOutAsync(AllSessions);
+        }
+        
+        public LP.WSC.Documentation.Login_V1.LoginData Login(string Email, string Password, string Lang) {
+            return base.Channel.Login(Email, Password, Lang);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginAsync(string Email, string Password, string Lang) {
+            return base.Channel.LoginAsync(Email, Password, Lang);
+        }
+        
+        public LP.WSC.Documentation.Login_V1.LoginData SocialLogin(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang) {
+            return base.Channel.SocialLogin(token, socialMediaType, lang);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> SocialLoginAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang) {
+            return base.Channel.SocialLoginAsync(token, socialMediaType, lang);
+        }
+        
+        public LP.WSC.Documentation.Login_V1.booleanResult LogOutSession(string sessionId) {
+            return base.Channel.LogOutSession(sessionId);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutSessionAsync(string sessionId) {
+            return base.Channel.LogOutSessionAsync(sessionId);
+        }
+        
+        public LP.WSC.Documentation.Login_V1.booleanResult UnRegistr(string Email, string Password) {
+            return base.Channel.UnRegistr(Email, Password);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> UnRegistrAsync(string Email, string Password) {
+            return base.Channel.UnRegistrAsync(Email, Password);
+        }
+        
+        public LP.WSC.Documentation.Login_V1.LoginData LoginByDeviceID(string password) {
+            return base.Channel.LoginByDeviceID(password);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginByDeviceIDAsync(string password) {
+            return base.Channel.LoginByDeviceIDAsync(password);
+        }
+        
+        public LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse GetEmailByToken(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType) {
+            return base.Channel.GetEmailByToken(token, socialMediaType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse> GetEmailByTokenAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType) {
+            return base.Channel.GetEmailByTokenAsync(token, socialMediaType);
+        }
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -750,6 +999,18 @@ namespace LP.WSC.Documentation.Login_V1 {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/UnRegistr", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/UnRegistrResponse")]
         System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> UnRegistrAsync(string Email, string Password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceID", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceIDResponse")]
+        LP.WSC.Documentation.Login_V1.LoginData LoginByDeviceID(string password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceID", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/LoginByDeviceIDResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginByDeviceIDAsync(string password);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/GetEmailByToken", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/GetEmailByTokenResponse")]
+        LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse GetEmailByToken(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/GetEmailByToken", ReplyAction="http://www.leading-point.com/WSCWebAPI/Login/V1/ILogin/GetEmailByTokenResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse> GetEmailByTokenAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -818,108 +1079,21 @@ namespace LP.WSC.Documentation.Login_V1 {
         public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> UnRegistrAsync(string Email, string Password) {
             return base.Channel.UnRegistrAsync(Email, Password);
         }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="Login_V1.ISCLogin")]
-    public interface ISCLogin {
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOut", ReplyAction="http://tempuri.org/ISCLogin/LogOutResponse")]
-        LP.WSC.Documentation.Login_V1.booleanResult LogOut(bool AllSessions);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOut", ReplyAction="http://tempuri.org/ISCLogin/LogOutResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutAsync(bool AllSessions);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/Login", ReplyAction="http://tempuri.org/ISCLogin/LoginResponse")]
-        LP.WSC.Documentation.Login_V1.LoginData Login(string Email, string Password, string Lang);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/Login", ReplyAction="http://tempuri.org/ISCLogin/LoginResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginAsync(string Email, string Password, string Lang);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/SocialLogin", ReplyAction="http://tempuri.org/ISCLogin/SocialLoginResponse")]
-        LP.WSC.Documentation.Login_V1.LoginData SocialLogin(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/SocialLogin", ReplyAction="http://tempuri.org/ISCLogin/SocialLoginResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> SocialLoginAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOutSession", ReplyAction="http://tempuri.org/ISCLogin/LogOutSessionResponse")]
-        LP.WSC.Documentation.Login_V1.booleanResult LogOutSession(string sessionId);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/LogOutSession", ReplyAction="http://tempuri.org/ISCLogin/LogOutSessionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutSessionAsync(string sessionId);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/UnRegistr", ReplyAction="http://tempuri.org/ISCLogin/UnRegistrResponse")]
-        LP.WSC.Documentation.Login_V1.booleanResult UnRegistr(string Email, string Password);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCLogin/UnRegistr", ReplyAction="http://tempuri.org/ISCLogin/UnRegistrResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> UnRegistrAsync(string Email, string Password);
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface ISCLoginChannel : LP.WSC.Documentation.Login_V1.ISCLogin, System.ServiceModel.IClientChannel {
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class SCLoginClient : System.ServiceModel.ClientBase<LP.WSC.Documentation.Login_V1.ISCLogin>, LP.WSC.Documentation.Login_V1.ISCLogin {
-        
-        public SCLoginClient() {
+        public LP.WSC.Documentation.Login_V1.LoginData LoginByDeviceID(string password) {
+            return base.Channel.LoginByDeviceID(password);
         }
         
-        public SCLoginClient(string endpointConfigurationName) : 
-                base(endpointConfigurationName) {
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginByDeviceIDAsync(string password) {
+            return base.Channel.LoginByDeviceIDAsync(password);
         }
         
-        public SCLoginClient(string endpointConfigurationName, string remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
+        public LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse GetEmailByToken(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType) {
+            return base.Channel.GetEmailByToken(token, socialMediaType);
         }
         
-        public SCLoginClient(string endpointConfigurationName, System.ServiceModel.EndpointAddress remoteAddress) : 
-                base(endpointConfigurationName, remoteAddress) {
-        }
-        
-        public SCLoginClient(System.ServiceModel.Channels.Binding binding, System.ServiceModel.EndpointAddress remoteAddress) : 
-                base(binding, remoteAddress) {
-        }
-        
-        public LP.WSC.Documentation.Login_V1.booleanResult LogOut(bool AllSessions) {
-            return base.Channel.LogOut(AllSessions);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutAsync(bool AllSessions) {
-            return base.Channel.LogOutAsync(AllSessions);
-        }
-        
-        public LP.WSC.Documentation.Login_V1.LoginData Login(string Email, string Password, string Lang) {
-            return base.Channel.Login(Email, Password, Lang);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> LoginAsync(string Email, string Password, string Lang) {
-            return base.Channel.LoginAsync(Email, Password, Lang);
-        }
-        
-        public LP.WSC.Documentation.Login_V1.LoginData SocialLogin(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang) {
-            return base.Channel.SocialLogin(token, socialMediaType, lang);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.LoginData> SocialLoginAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType, string lang) {
-            return base.Channel.SocialLoginAsync(token, socialMediaType, lang);
-        }
-        
-        public LP.WSC.Documentation.Login_V1.booleanResult LogOutSession(string sessionId) {
-            return base.Channel.LogOutSession(sessionId);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> LogOutSessionAsync(string sessionId) {
-            return base.Channel.LogOutSessionAsync(sessionId);
-        }
-        
-        public LP.WSC.Documentation.Login_V1.booleanResult UnRegistr(string Email, string Password) {
-            return base.Channel.UnRegistr(Email, Password);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.booleanResult> UnRegistrAsync(string Email, string Password) {
-            return base.Channel.UnRegistrAsync(Email, Password);
+        public System.Threading.Tasks.Task<LP.WSC.Documentation.Login_V1.GetEmailByTokenResponse> GetEmailByTokenAsync(string token, LP.WSC.Documentation.Login_V1.SocialMediaType socialMediaType) {
+            return base.Channel.GetEmailByTokenAsync(token, socialMediaType);
         }
     }
 }

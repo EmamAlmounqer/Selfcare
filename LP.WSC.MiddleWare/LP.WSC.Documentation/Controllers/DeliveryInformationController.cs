@@ -8,9 +8,7 @@ using System.Web.Mvc;
 
 namespace LP.WSC.Documentation.Controllers
 {
-#pragma warning disable CS1591 // Missing XML comment for publicly visible type or member
     public class DeliveryInformationController : ApiController
-#pragma warning restore CS1591 // Missing XML comment for publicly visible type or member
     {
         // GET: DeliveryInformation_v1
         /// <summary>
@@ -90,7 +88,7 @@ namespace LP.WSC.Documentation.Controllers
         }
 
 
-        // GET: DeliveryInformation_v1
+        // GET: DeliveryInformation_v2
         /// <summary>
         /// 
         /// </summary>
@@ -166,5 +164,84 @@ namespace LP.WSC.Documentation.Controllers
             return ObjCommitResult;
 
         }
+
+
+        // GET: DeliveryInformation_v3
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="deliverybookingID"></param>
+        /// <param name="sessionID"></param>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("GetDeliverSIMTripInformation_v3")]
+        public DeliveryInformation_V3.GetDeliveryTripInformationResponse GetDeliverSIMTripInformation_v3(string sessionID, string loginId, string deliverybookingID = null)
+        {
+            DeliveryInformation_V3.GetDeliveryTripInformationResponse ObjCommitResult = null;
+
+            using (DeliveryInformation_V3.SCDeliveryInformationClient client = new DeliveryInformation_V3.SCDeliveryInformationClient())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    ObjCommitResult = client.GetDeliverSIMTripInformation(deliverybookingID);
+                }
+            }
+            return ObjCommitResult;
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="deliverybookingID"></param>
+        /// <param name="sessionID"></param>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("GetDeliverSIMTripTracking_v2")]
+        public DeliveryInformation_V3.GetDeliveryTripTrackingResponse GetDeliverSIMTripTracking_v3(string sessionID, string loginId, string deliverybookingID = null)
+        {
+            DeliveryInformation_V3.GetDeliveryTripTrackingResponse ObjCommitResult = null;
+
+            using (DeliveryInformation_V3.SCDeliveryInformationClient client = new DeliveryInformation_V3.SCDeliveryInformationClient())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    ObjCommitResult = client.GetDeliverSIMTripTracking(deliverybookingID);
+                }
+            }
+            return ObjCommitResult;
+
+        }
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="longitude"></param>
+        /// <param name="latitude"></param>
+        /// <param name="sessionID"></param>
+        /// <param name="loginId"></param>
+        /// <returns></returns>
+        [System.Web.Http.HttpGet]
+        [System.Web.Http.Route("GetETAforDeliverSIMNow_v2")]
+        public DeliveryInformation_V3.GetnearestdriverfordelivernowResponse GetETAforDeliverSIMNow_v3(double longitude, double latitude, string sessionID, string loginId)
+        {
+            DeliveryInformation_V3.GetnearestdriverfordelivernowResponse ObjCommitResult = null;
+
+            using (DeliveryInformation_V3.SCDeliveryInformationClient client = new DeliveryInformation_V3.SCDeliveryInformationClient())
+            {
+                using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
+                {
+                    Utility.SetWSCRequestHeader(sessionID, loginId);
+                    ObjCommitResult = client.GetETAforDeliverSIMNow(longitude, latitude);
+                }
+            }
+            return ObjCommitResult;
+
+        }
+
     }
 }

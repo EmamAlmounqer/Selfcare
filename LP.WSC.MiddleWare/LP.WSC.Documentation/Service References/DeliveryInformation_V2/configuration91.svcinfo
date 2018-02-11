@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="sL9yfIHIv9NaYnAFCLHYK7QiCKQ=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="nKu8MxZItBFCUc3oq+7eHVxZreg=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_ISCDeliveryInformation1">
       <properties>
@@ -112,10 +112,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_ISCDeliveryInformation1" contract="DeliveryInformation_V2.ISCDeliveryInformation" bindingType="basicHttpBinding" address="http://10.6.1.223/SCAPI/DeliveryInformation/V2/DeliveryInformation.svc" bindingConfiguration="BasicHttpBinding_ISCDeliveryInformation1">
+    <endpoint name="BasicHttpBinding_ISCDeliveryInformation1" contract="DeliveryInformation_V2.ISCDeliveryInformation" bindingType="basicHttpBinding" address="http://10.6.1.88/WSCRestAPI/DeliveryInformation/V2/DeliveryInformation.svc/soap" bindingConfiguration="BasicHttpBinding_ISCDeliveryInformation1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.6.1.223/SCAPI/DeliveryInformation/V2/DeliveryInformation.svc</serializedValue>
+          <serializedValue>http://10.6.1.88/WSCRestAPI/DeliveryInformation/V2/DeliveryInformation.svc/soap</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

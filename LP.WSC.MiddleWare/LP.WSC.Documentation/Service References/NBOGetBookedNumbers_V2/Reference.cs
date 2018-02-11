@@ -617,6 +617,9 @@ namespace LP.WSC.Documentation.NBOGetBookedNumbers_V2 {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         MNPRejected = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Recovery = 13,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

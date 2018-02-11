@@ -212,7 +212,10 @@ namespace LP.WSC.Documentation.Promotion_V2 {
         private string TypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int ValueField;
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ValueField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -238,7 +241,20 @@ namespace LP.WSC.Documentation.Promotion_V2 {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Value {
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Value {
             get {
                 return this.ValueField;
             }

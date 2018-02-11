@@ -793,7 +793,7 @@ namespace LP.WSC.Micro.DataContact.Login
         public string gender { get; set; }
 
         [DataMember]
-        public int ScheduledAction { get; set;}
+        public int ScheduledAction { get; set; }
         [DataMember]
         public string ScheduledActionDate { get; set; }
         [DataMember]
@@ -812,9 +812,9 @@ namespace LP.WSC.Micro.DataContact.Login
         {
             VATDetails = new VATDetails
             {
-                TaxRegistrationNumber=string.Empty,
-                CompanyName=string.Empty,
-                CompanyAddress=string.Empty
+                TaxRegistrationNumber = string.Empty,
+                CompanyName = string.Empty,
+                CompanyAddress = string.Empty
             };
         }
     }
@@ -828,5 +828,13 @@ namespace LP.WSC.Micro.DataContact.Login
         public string CompanyAddress { set; get; }
         [DataMember]
         public string TaxRegistrationNumber { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetEmailByTokenResponse : booleanResult
+    {
+        [DataMember]
+        public string Email { set; get; }
     }
 }

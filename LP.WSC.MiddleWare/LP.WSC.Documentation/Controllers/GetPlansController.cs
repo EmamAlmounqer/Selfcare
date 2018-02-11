@@ -215,14 +215,15 @@ namespace LP.WSC.Documentation.Controllers
         /// This method to get the Available Plans for specific MSISDN.
         /// </summary>
         /// <param name="serviceTypes">service Type:  ( VOICE-LCL = 1,SMS-LCL = 2,DATA=3,VOICE-INT=4,SMS-INT = 5,DATA-ROM = 6,SMS-ROM = 7,VOICE-IN-ROM = 8,VOICE-OUT-ROM = 9 ) you can passing this parameter like : 1,2</param>
+        /// <param name="includeVanityPlan">to include vanity plans (true/false)</param>
         /// <param name="sessionID">header data: Session Id (need to be generated first)</param>
-        /// /// <param name="MSISDN">the phone number</param>
+        /// <param name="MSISDN">the phone number</param>
         /// <param name="loginId">header data: Login Id (need to be generated first)</param>
         /// <returns></returns>
         // GET: GetPlans_v1
         [System.Web.Http.HttpGet]
         [System.Web.Http.Route("GetAvailablePlans_v4")]
-        public GetPlans_V4.AvailablePlansResponse AvailablePlans_V4(string serviceTypes, string sessionID, string loginId, string MSISDN = null)
+        public GetPlans_V4.AvailablePlansResponse AvailablePlans_V4(string serviceTypes, string sessionID, string loginId, string MSISDN = null,bool includeVanityPlan= false)
         {
             GetPlans_V4.AvailablePlansResponse ObjCommitResult = null;
             using (GetPlans_V4.SCGetPlansV4Client client = new GetPlans_V4.SCGetPlansV4Client())
@@ -230,7 +231,7 @@ namespace LP.WSC.Documentation.Controllers
                 using (OperationContextScope nbScope = new OperationContextScope(client.InnerChannel))
                 {
                     Utility.SetWSCRequestHeader(sessionID, loginId);
-                    ObjCommitResult = client.GetAvailablePlans(MSISDN, serviceTypes);
+                    ObjCommitResult = client.GetAvailablePlans(MSISDN, serviceTypes, includeVanityPlan);
                 }
             }
             return ObjCommitResult;

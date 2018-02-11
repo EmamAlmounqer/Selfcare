@@ -316,18 +316,18 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             }
             else
             {
-                if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
-                {
-                    responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
-                    if (responseCode != 0)
-                    {
-                        return responseCode = 2;
-                    }
-                }
-                else
+            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+            {
+                responseCode = NumberBookingAPIs.ReserveVanityNumber(MSISDN, numberResponse.Number.Category);
+                if (responseCode != 0)
                 {
                     return responseCode = 2;
                 }
+            }
+            else
+            {
+                return responseCode = 2;
+            }
             }
 
             if (!isUserHaveEmail)
@@ -508,7 +508,16 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 }
                 if (!string.IsNullOrEmpty(Email)|| regId!=-1)
                 {
-                    var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    List<Booked_Numbers> accountRecoveryNumbers = db.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2 && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery).ToList();
+                    foreach (Booked_Numbers num in accountRecoveryNumbers)
+                    {
+                        DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                        num.BookingExpiryDate = InitialexpiryDate;
+                        num.ReservationStatus = (int)ReservationType.initial;
+                        db.SaveChanges();
+                    }
+
+                    var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingExpiryDate >= DateTime.Now &&(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     if (booked_numbers != null)
                     {
                         if (booked_numbers.ReservationStatus != (int)ReservationType.commit)
@@ -526,7 +535,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 }
                 else
                 {
-                    var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.Registration.DeviceId == deviceID && x.Registration.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2" && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) );
+                    var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.Registration.DeviceId == deviceID && x.Registration.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2" && x.BookingExpiryDate >= DateTime.Now && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) );
                     if (booked_numbers != null)
                     {
                         if (booked_numbers.ReservationStatus == (int)ReservationType.initial)

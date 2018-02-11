@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI/Activation/V1" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.leading-point.com/WSCWebAPI/Activation/V1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI/Activation/V1" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.leading-point.com/WSCWebAPI/Activation/V1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <xsd:schema targetNamespace="http://www.leading-point.com/WSCWebAPI/Activation/V1/Imports">
       <xsd:import schemaLocation="http://10.6.1.30/WSCRestAPI/ActivationSIM/V1/Activation.svc?xsd=xsd4" namespace="http://www.leading-point.com/WSCWebAPI/Activation/V1" />
@@ -39,6 +39,12 @@
   <wsdl:message name="IActivationSIM_LostSimOnlinePayment_OutputMessage">
     <wsdl:part name="parameters" element="tns:LostSimOnlinePaymentResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationSIM_ReactivateAccount_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReactivateAccount" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_ReactivateAccount_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReactivateAccountResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationSIM">
     <wsdl:operation name="ActivationSIM">
       <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIM" message="tns:IActivationSIM_ActivationSIM_InputMessage" />
@@ -59,6 +65,10 @@
     <wsdl:operation name="LostSimOnlinePayment">
       <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnlinePayment" message="tns:IActivationSIM_LostSimOnlinePayment_InputMessage" />
       <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnlinePaymentResponse" message="tns:IActivationSIM_LostSimOnlinePayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReactivateAccount">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ReactivateAccount" message="tns:IActivationSIM_ReactivateAccount_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ReactivateAccountResponse" message="tns:IActivationSIM_ReactivateAccount_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
 </wsdl:definitions>

@@ -14,7 +14,8 @@
   <xs:complexType name="Promotion">
     <xs:sequence>
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Value" type="xs:int" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Promotion" nillable="true" type="tns:Promotion" />
