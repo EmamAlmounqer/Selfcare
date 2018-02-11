@@ -92,6 +92,11 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                 Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
                 return Response;
             }
+            else if (responseCode == -2)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
+                return Response;
+            }
             if (responseCode == 3)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;

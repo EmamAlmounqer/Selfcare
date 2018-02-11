@@ -57,9 +57,9 @@ namespace LP.WSC.Micro.PromotionV3
                         return promotion;
                     }
 
-                    if(promocode.PromoDiscount.DiscountTypeID== (int)DataContract.Promotion.PromoDiscountType.RefererCode)
+                    if(promocode?.PromoDiscount?.DiscountTypeID== (int)DataContract.Promotion.PromoDiscountType.RefererCode)
                     {
-                        if (!promocode.Registration.Any(x => x.IsActive && (x.Booked_Numbers.Any(p=>p.ReservationStatus==(int)ReservationType.commit && p.BookingStatus==1)|| !(x.IsPlanPaused==true && x.ScheduledActionDate< DateTime.Now))))
+                        if (promocode.Registration.Any(x =>(!x.IsActive && (x.Booked_Numbers.Any(p=>p.ReservationStatus==(int)ReservationType.Termination && p.BookingStatus==1))) || (x.IsPlanPaused==true && x.ScheduledActionDate< DateTime.Now)))
                         {
                             code = -2;
                             return promotion;
@@ -149,6 +149,11 @@ namespace LP.WSC.Micro.PromotionV3
             switch (promoDiscount.DiscountTypeID)
             {
                 case (int)DataContract.Promotion.PromoDiscountType.RefererCode:
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = MGMInitialValue;
+                    promotion.Unit = MGMUnit;
+                    break;
+                case (int)DataContract.Promotion.PromoDiscountType.Recurring:
                     promotion.Type = promoDiscount.Name;
                     promotion.Value = MGMInitialValue;
                     promotion.Unit = MGMUnit;
@@ -305,7 +310,7 @@ namespace LP.WSC.Micro.PromotionV3
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus==1) );
                 if (bookednumber != null)
                 {
-                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now && x.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster);
                     if (promocode != null)
                     {
                         string promotionType;
@@ -386,7 +391,7 @@ namespace LP.WSC.Micro.PromotionV3
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
                 if (bookednumber != null)
                 {
-                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now && x.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster);
                     if (promocode != null)
                     {
                         promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, db, out promotionType);

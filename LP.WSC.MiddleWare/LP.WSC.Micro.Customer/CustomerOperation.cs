@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.Customer
     public class CustomerOperation : OperationBase
     {
         private static Customer _customerObj;
-
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         static CustomerOperation()
         {
             _customerObj = new Customer();
@@ -92,6 +92,7 @@ namespace LP.WSC.Micro.Customer
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                 Response.Promotions= _customerObj.GetCustomerPromotions(MSISDN, regId, out responseCode);
                 Response.Response = (new ValidationMsg())[responseCode].Result;
                 return Response;

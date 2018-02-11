@@ -1094,6 +1094,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="IsPlanPaused" Type="bit" />
           <Property Name="RefererCode" Type="int" />
           <Property Name="AccountStatus" Type="int" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -1508,16 +1509,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="IsProductB" Type="bit" />
           <Property Name="ServicePaymentId" Type="int" />
           <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
-        </EntityType>
-        <EntityType Name="UserSelectedProduct">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
-          <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
-          <Property Name="RegID" Type="int" />
-          <Property Name="CreationDate" Type="datetime" />
-          <Property Name="DeviceId" Type="nvarchar" MaxLength="150" />
         </EntityType>
         <EntityType Name="UserSignature">
           <Key>
@@ -2966,7 +2957,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="UserNotificationPermissions" EntityType="Self.UserNotificationPermissions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedBundle" EntityType="Self.UserSelectedBundle" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedPlan" EntityType="Self.UserSelectedPlan" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="UserSelectedProduct" EntityType="Self.UserSelectedProduct" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSignature" EntityType="Self.UserSignature" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VanityLevels" EntityType="Self.VanityLevels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Verification" EntityType="Self.Verification" Schema="dbo" store:Type="Tables" />
@@ -3838,6 +3828,33 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="PromotionHistory" EntitySet="PromotionHistory" />
           </AssociationSet>
           <EntitySet Name="AccountStatementHistory" EntityType="VMWSCModel.AccountStatementHistory" />
+          <EntitySet Name="CustomerSurvey" EntityType="VMWSCModel.CustomerSurvey" />
+          <EntitySet Name="NPSLogs" EntityType="VMWSCModel.NPSLogs" />
+          <AssociationSet Name="FK_NPSLogs_SCChannels" Association="VMWSCModel.FK_NPSLogs_SCChannels">
+            <End Role="SCChannels" EntitySet="SCChannels" />
+            <End Role="NPSLogs" EntitySet="NPSLogs" />
+          </AssociationSet>
+          <EntitySet Name="CustomerVATDetails" EntityType="VMWSCModel.CustomerVATDetails" />
+          <EntitySet Name="FlowStatusFlags" EntityType="VMWSCModel.FlowStatusFlags" />
+          <EntitySet Name="PromoDiscount" EntityType="VMWSCModel.PromoDiscount" />
+          <AssociationSet Name="FK_PromoCodes_PromoDiscount" Association="VMWSCModel.FK_PromoCodes_PromoDiscount">
+            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
+            <End Role="PromoCode" EntitySet="PromoCode" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PromoDiscount_PromoDiscount" Association="VMWSCModel.FK_PromoDiscount_PromoDiscount">
+            <End Role="PromoDiscountType" EntitySet="PromoDiscountType" />
+            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
+          </AssociationSet>
+          <AssociationSet Name="FK_PromotionHistory_PromoDiscount" Association="VMWSCModel.FK_PromotionHistory_PromoDiscount">
+            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
+            <End Role="PromotionHistory" EntitySet="PromotionHistory" />
+          </AssociationSet>
+          <EntitySet Name="UserSelectedPlan" EntityType="VMWSCModel.UserSelectedPlan" />
+          <AssociationSet Name="FK_UserSelectedPlan_ServicePayment" Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
+          </AssociationSet>
+          <EntitySet Name="Latency" EntityType="VMWSCModel.Latency" />
           <EntitySet Name="Registration" EntityType="VMWSCModel.Registration" />
           <AssociationSet Name="FK_AccountStatementHistory_Registration" Association="VMWSCModel.FK_AccountStatementHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -3870,6 +3887,10 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <AssociationSet Name="FK_MNPChangeNumberLog_Registration" Association="VMWSCModel.FK_MNPChangeNumberLog_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="MNPChangeNumberLog" EntitySet="MNPChangeNumberLog" />
+          </AssociationSet>
+          <AssociationSet Name="FK_NPSLogs_Registration1" Association="VMWSCModel.FK_NPSLogs_Registration1">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="NPSLogs" EntitySet="NPSLogs" />
           </AssociationSet>
           <AssociationSet Name="FK_PlanTransactionHistory_Registration" Association="VMWSCModel.FK_PlanTransactionHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -3935,38 +3956,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="Registration" EntitySet="Registration" />
             <End Role="VerifyEmail" EntitySet="VerifyEmail" />
           </AssociationSet>
-          <EntitySet Name="CustomerSurvey" EntityType="VMWSCModel.CustomerSurvey" />
-          <EntitySet Name="NPSLogs" EntityType="VMWSCModel.NPSLogs" />
-          <AssociationSet Name="FK_NPSLogs_Registration1" Association="VMWSCModel.FK_NPSLogs_Registration1">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="NPSLogs" EntitySet="NPSLogs" />
-          </AssociationSet>
-          <AssociationSet Name="FK_NPSLogs_SCChannels" Association="VMWSCModel.FK_NPSLogs_SCChannels">
-            <End Role="SCChannels" EntitySet="SCChannels" />
-            <End Role="NPSLogs" EntitySet="NPSLogs" />
-          </AssociationSet>
-          <EntitySet Name="CustomerVATDetails" EntityType="VMWSCModel.CustomerVATDetails" />
-          <EntitySet Name="FlowStatusFlags" EntityType="VMWSCModel.FlowStatusFlags" />
-          <EntitySet Name="PromoDiscount" EntityType="VMWSCModel.PromoDiscount" />
-          <AssociationSet Name="FK_PromoCodes_PromoDiscount" Association="VMWSCModel.FK_PromoCodes_PromoDiscount">
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-            <End Role="PromoCode" EntitySet="PromoCode" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromoDiscount_PromoDiscount" Association="VMWSCModel.FK_PromoDiscount_PromoDiscount">
-            <End Role="PromoDiscountType" EntitySet="PromoDiscountType" />
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-          </AssociationSet>
-          <AssociationSet Name="FK_PromotionHistory_PromoDiscount" Association="VMWSCModel.FK_PromotionHistory_PromoDiscount">
-            <End Role="PromoDiscount" EntitySet="PromoDiscount" />
-            <End Role="PromotionHistory" EntitySet="PromotionHistory" />
-          </AssociationSet>
-          <EntitySet Name="UserSelectedPlan" EntityType="VMWSCModel.UserSelectedPlan" />
-          <AssociationSet Name="FK_UserSelectedPlan_ServicePayment" Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
-          </AssociationSet>
-          <EntitySet Name="UserSelectedProduct" EntityType="VMWSCModel.UserSelectedProduct" />
-          <EntitySet Name="Latency" EntityType="VMWSCModel.Latency" />
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -5822,8 +5811,8 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="Status" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Booked_Numbers_PromoCode" FromRole="PromoCode" ToRole="Booked_Numbers" />
           <NavigationProperty Name="PromotionHistory" Relationship="VMWSCModel.FK_PromotionHistory_PromoCode" FromRole="PromoCode" ToRole="PromotionHistory" />
-          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Registration_PromoCode" FromRole="PromoCode" ToRole="Registration" />
           <NavigationProperty Name="PromoDiscount" Relationship="VMWSCModel.FK_PromoCodes_PromoDiscount" FromRole="PromoCode" ToRole="PromoDiscount" />
+          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Registration_PromoCode" FromRole="PromoCode" ToRole="Registration" />
         </EntityType>
         <EntityType Name="PromoDiscountType">
           <Key>
@@ -6478,6 +6467,154 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="AccountStatementDate" Type="DateTime" Nullable="false" Precision="0" />
           <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_AccountStatementHistory_Registration" FromRole="AccountStatementHistory" ToRole="Registration" />
         </EntityType>
+        <EntityType Name="CustomerSurvey">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="SurveyType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Answer" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="NPSLogs">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="Feedback" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ChannelId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Journey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="URL" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Datetime" Type="DateTime" Precision="3" />
+          <Property Name="Card" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="UserIP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="SCChannels" Relationship="VMWSCModel.FK_NPSLogs_SCChannels" FromRole="NPSLogs" ToRole="SCChannels" />
+          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_NPSLogs_Registration1" FromRole="NPSLogs" ToRole="Registration" />
+        </EntityType>
+        <Association Name="FK_NPSLogs_SCChannels">
+          <End Type="VMWSCModel.SCChannels" Role="SCChannels" Multiplicity="0..1" />
+          <End Type="VMWSCModel.NPSLogs" Role="NPSLogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SCChannels">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="NPSLogs">
+              <PropertyRef Name="ChannelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="CustomerVATDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="CompanyAddress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="TaxRegistrationNumber" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="FlowStatusFlags">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="FlagsName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="PromoDiscount">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="DiscountTypeID" Type="Int32" Nullable="false" />
+          <Property Name="PricingEquationID" Type="Int32" />
+          <Property Name="PlanID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PromotionPackID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="PromoCode" Relationship="VMWSCModel.FK_PromoCodes_PromoDiscount" FromRole="PromoDiscount" ToRole="PromoCode" />
+          <NavigationProperty Name="PromoDiscountType" Relationship="VMWSCModel.FK_PromoDiscount_PromoDiscount" FromRole="PromoDiscount" ToRole="PromoDiscountType" />
+          <NavigationProperty Name="PromotionHistory" Relationship="VMWSCModel.FK_PromotionHistory_PromoDiscount" FromRole="PromoDiscount" ToRole="PromotionHistory" />
+        </EntityType>
+        <Association Name="FK_PromoCodes_PromoDiscount">
+          <End Type="VMWSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="1" />
+          <End Type="VMWSCModel.PromoCode" Role="PromoCode" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoDiscount">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PromoCode">
+              <PropertyRef Name="PromoDiscountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PromoDiscount_PromoDiscount">
+          <End Type="VMWSCModel.PromoDiscountType" Role="PromoDiscountType" Multiplicity="1" />
+          <End Type="VMWSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoDiscountType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PromoDiscount">
+              <PropertyRef Name="DiscountTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_PromotionHistory_PromoDiscount">
+          <End Type="VMWSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="0..1" />
+          <End Type="VMWSCModel.PromotionHistory" Role="PromotionHistory" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="PromoDiscount">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="PromotionHistory">
+              <PropertyRef Name="PromoDiscountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="UserSelectedPlan">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SubscriptionTypeIDs" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DeviceId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IsDiscounted" Type="Boolean" />
+          <Property Name="IsProductB" Type="Boolean" />
+          <Property Name="ServicePaymentId" Type="Int32" />
+          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="ServicePayment" Relationship="VMWSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
+        </EntityType>
+        <Association Name="FK_UserSelectedPlan_ServicePayment">
+          <End Type="VMWSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="VMWSCModel.UserSelectedPlan" Role="UserSelectedPlan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedPlan">
+              <PropertyRef Name="ServicePaymentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="Latency">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TotalTime" Type="Int32" />
+          <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Hosting" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ModuleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ExecuteCount" Type="Int32" />
+          <Property Name="NonExecuteCount" Type="Int32" />
+        </EntityType>
         <EntityType Name="Registration">
           <Key>
             <PropertyRef Name="ID" />
@@ -6505,6 +6642,8 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="ScheduledActionDate" Type="DateTime" Precision="3" />
           <Property Name="IsPlanPaused" Type="Boolean" />
           <Property Name="RefererCode" Type="Int32" />
+          <Property Name="AccountStatus" Type="Int32" />
+          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AccountStatementHistory" Relationship="VMWSCModel.FK_AccountStatementHistory_Registration" FromRole="Registration" ToRole="AccountStatementHistory" />
           <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Booked_Numbers_Registration" FromRole="Registration" ToRole="Booked_Numbers" />
           <NavigationProperty Name="BoostersHistory" Relationship="VMWSCModel.FK_BoostersHistory_Registration" FromRole="Registration" ToRole="BoostersHistory" />
@@ -6513,6 +6652,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <NavigationProperty Name="CustomerIdUpdate" Relationship="VMWSCModel.FK_CustomerIdUpdate_Registration" FromRole="Registration" ToRole="CustomerIdUpdate" />
           <NavigationProperty Name="DeliveryRequest" Relationship="VMWSCModel.FK_DeliveryRequest_Registration" FromRole="Registration" ToRole="DeliveryRequest" />
           <NavigationProperty Name="MNPChangeNumberLog" Relationship="VMWSCModel.FK_MNPChangeNumberLog_Registration" FromRole="Registration" ToRole="MNPChangeNumberLog" />
+          <NavigationProperty Name="NPSLogs" Relationship="VMWSCModel.FK_NPSLogs_Registration1" FromRole="Registration" ToRole="NPSLogs" />
           <NavigationProperty Name="PlanTransactionHistory" Relationship="VMWSCModel.FK_PlanTransactionHistory_Registration" FromRole="Registration" ToRole="PlanTransactionHistory" />
           <NavigationProperty Name="PromoCode" Relationship="VMWSCModel.FK_Registration_PromoCode" FromRole="Registration" ToRole="PromoCode" />
           <NavigationProperty Name="Recurrent" Relationship="VMWSCModel.FK_Recurrent_Registration" FromRole="Registration" ToRole="Recurrent" />
@@ -6529,8 +6669,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <NavigationProperty Name="UserSignature" Relationship="VMWSCModel.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="VMWSCModel.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="VMWSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
-          <NavigationProperty Name="NPSLogs" Relationship="VMWSCModel.FK_NPSLogs_Registration1" FromRole="Registration" ToRole="NPSLogs" />
-          <Property Name="AccountStatus" Type="Int32" />
         </EntityType>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
@@ -6624,6 +6762,18 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="MNPChangeNumberLog">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_NPSLogs_Registration1">
+          <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="0..1" />
+          <End Type="VMWSCModel.NPSLogs" Role="NPSLogs" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="NPSLogs">
               <PropertyRef Name="RegId" />
             </Dependent>
           </ReferentialConstraint>
@@ -6820,176 +6970,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="CustomerSurvey">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="SurveyType" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Answer" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Comment" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="NPSLogs">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegId" Type="Int32" />
-          <Property Name="Feedback" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
-          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PhoneNumber" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ChannelId" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Journey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="URL" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Datetime" Type="DateTime" Precision="3" />
-          <Property Name="Card" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="UserIP" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_NPSLogs_Registration1" FromRole="NPSLogs" ToRole="Registration" />
-          <NavigationProperty Name="SCChannels" Relationship="VMWSCModel.FK_NPSLogs_SCChannels" FromRole="NPSLogs" ToRole="SCChannels" />
-        </EntityType>
-        <Association Name="FK_NPSLogs_Registration1">
-          <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="0..1" />
-          <End Type="VMWSCModel.NPSLogs" Role="NPSLogs" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="NPSLogs">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_NPSLogs_SCChannels">
-          <End Type="VMWSCModel.SCChannels" Role="SCChannels" Multiplicity="0..1" />
-          <End Type="VMWSCModel.NPSLogs" Role="NPSLogs" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SCChannels">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="NPSLogs">
-              <PropertyRef Name="ChannelId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="CustomerVATDetails">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="CompanyName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="CompanyAddress" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="TaxRegistrationNumber" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="RegId" Type="Int32" />
-          <Property Name="CreationDate" Type="DateTime" Precision="3" />
-        </EntityType>
-        <EntityType Name="FlowStatusFlags">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="FlagsName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="PromoDiscount">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="DiscountTypeID" Type="Int32" Nullable="false" />
-          <Property Name="PricingEquationID" Type="Int32" />
-          <Property Name="PlanID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="PromotionPackID" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="PromoCode" Relationship="VMWSCModel.FK_PromoCodes_PromoDiscount" FromRole="PromoDiscount" ToRole="PromoCode" />
-          <NavigationProperty Name="PromoDiscountType" Relationship="VMWSCModel.FK_PromoDiscount_PromoDiscount" FromRole="PromoDiscount" ToRole="PromoDiscountType" />
-          <NavigationProperty Name="PromotionHistory" Relationship="VMWSCModel.FK_PromotionHistory_PromoDiscount" FromRole="PromoDiscount" ToRole="PromotionHistory" />
-        </EntityType>
-        <Association Name="FK_PromoCodes_PromoDiscount">
-          <End Type="VMWSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="1" />
-          <End Type="VMWSCModel.PromoCode" Role="PromoCode" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscount">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoCode">
-              <PropertyRef Name="PromoDiscountID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromoDiscount_PromoDiscount">
-          <End Type="VMWSCModel.PromoDiscountType" Role="PromoDiscountType" Multiplicity="1" />
-          <End Type="VMWSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscountType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromoDiscount">
-              <PropertyRef Name="DiscountTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_PromotionHistory_PromoDiscount">
-          <End Type="VMWSCModel.PromoDiscount" Role="PromoDiscount" Multiplicity="0..1" />
-          <End Type="VMWSCModel.PromotionHistory" Role="PromotionHistory" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoDiscount">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="PromotionHistory">
-              <PropertyRef Name="PromoDiscountID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="UserSelectedPlan">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="SubscriptionTypeIDs" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="RegId" Type="Int32" Nullable="false" />
-          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="DeviceId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="IsDiscounted" Type="Boolean" />
-          <Property Name="IsProductB" Type="Boolean" />
-          <Property Name="ServicePaymentId" Type="Int32" />
-          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="ServicePayment" Relationship="VMWSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
-        </EntityType>
-        <Association Name="FK_UserSelectedPlan_ServicePayment">
-          <End Type="VMWSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
-          <End Type="VMWSCModel.UserSelectedPlan" Role="UserSelectedPlan" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UserSelectedPlan">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <EntityType Name="UserSelectedProduct">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="RegID" Type="Int32" />
-          <Property Name="CreationDate" Type="DateTime" Precision="3" />
-          <Property Name="DeviceId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-        </EntityType>
-        <EntityType Name="Latency">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="TotalTime" Type="Int32" />
-          <Property Name="MethodName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Hosting" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ModuleName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="ExecuteCount" Type="Int32" />
-          <Property Name="NonExecuteCount" Type="Int32" />
-        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -8625,36 +8605,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="Registration">
-            <EntityTypeMapping TypeName="VMWSCModel.Registration">
-              <MappingFragment StoreEntitySet="Registration">
-                <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
-                <ScalarProperty Name="RefererCode" ColumnName="RefererCode" />
-                <ScalarProperty Name="IsPlanPaused" ColumnName="IsPlanPaused" />
-                <ScalarProperty Name="ScheduledActionDate" ColumnName="ScheduledActionDate" />
-                <ScalarProperty Name="IsTerminationScheduled" ColumnName="IsTerminationScheduled" />
-                <ScalarProperty Name="TerminationReason" ColumnName="TerminationReason" />
-                <ScalarProperty Name="TerminationDate" ColumnName="TerminationDate" />
-                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
-                <ScalarProperty Name="IsEmailVerified" ColumnName="IsEmailVerified" />
-                <ScalarProperty Name="WeightDeliveryQueue" ColumnName="WeightDeliveryQueue" />
-                <ScalarProperty Name="IsSubscribed" ColumnName="IsSubscribed" />
-                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
-                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
-                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
-                <ScalarProperty Name="AccountType" ColumnName="AccountType" />
-                <ScalarProperty Name="IDType" ColumnName="IDType" />
-                <ScalarProperty Name="AcountStatus" ColumnName="AcountStatus" />
-                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
-                <ScalarProperty Name="PrimaryMSISDN" ColumnName="PrimaryMSISDN" />
-                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
-                <ScalarProperty Name="Password" ColumnName="Password" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="CustomerSurvey">
             <EntityTypeMapping TypeName="VMWSCModel.CustomerSurvey">
               <MappingFragment StoreEntitySet="CustomerSurvey">
@@ -8731,17 +8681,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="UserSelectedProduct">
-            <EntityTypeMapping TypeName="VMWSCModel.UserSelectedProduct">
-              <MappingFragment StoreEntitySet="UserSelectedProduct">
-                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Latency">
             <EntityTypeMapping TypeName="VMWSCModel.Latency">
               <MappingFragment StoreEntitySet="Latency">
@@ -8751,6 +8690,37 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
                 <ScalarProperty Name="Hosting" ColumnName="Hosting" />
                 <ScalarProperty Name="MethodName" ColumnName="MethodName" />
                 <ScalarProperty Name="TotalTime" ColumnName="TotalTime" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Registration">
+            <EntityTypeMapping TypeName="VMWSCModel.Registration">
+              <MappingFragment StoreEntitySet="Registration">
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
+                <ScalarProperty Name="RefererCode" ColumnName="RefererCode" />
+                <ScalarProperty Name="IsPlanPaused" ColumnName="IsPlanPaused" />
+                <ScalarProperty Name="ScheduledActionDate" ColumnName="ScheduledActionDate" />
+                <ScalarProperty Name="IsTerminationScheduled" ColumnName="IsTerminationScheduled" />
+                <ScalarProperty Name="TerminationReason" ColumnName="TerminationReason" />
+                <ScalarProperty Name="TerminationDate" ColumnName="TerminationDate" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="IsEmailVerified" ColumnName="IsEmailVerified" />
+                <ScalarProperty Name="WeightDeliveryQueue" ColumnName="WeightDeliveryQueue" />
+                <ScalarProperty Name="IsSubscribed" ColumnName="IsSubscribed" />
+                <ScalarProperty Name="ChannelID" ColumnName="ChannelID" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="AccountNumber" ColumnName="AccountNumber" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="AccountType" ColumnName="AccountType" />
+                <ScalarProperty Name="IDType" ColumnName="IDType" />
+                <ScalarProperty Name="AcountStatus" ColumnName="AcountStatus" />
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="PrimaryMSISDN" ColumnName="PrimaryMSISDN" />
+                <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
+                <ScalarProperty Name="Password" ColumnName="Password" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

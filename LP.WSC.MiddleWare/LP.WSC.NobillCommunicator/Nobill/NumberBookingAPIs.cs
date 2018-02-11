@@ -22,6 +22,20 @@ namespace LP.WSC.NobillCommunicator
             return response;
         }
 
+
+
+        public static NumberManagementCalls.Response GetAndReserveFreeNumber(int category)
+        {
+            NumberManagementCalls.Response response = null;
+            using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
+            {
+                //  serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                response = serviceInstance.GetAndReserveFreeNumber(category);
+            }
+            return response;
+        }
+
+
         public static NumberManagementCalls.Response SearchNumber(string searchPattern,int pageSize,int pageIndex)
         {
             NumberManagementCalls.Response response = null;

@@ -441,10 +441,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                     }
                                     else
                                     {
-                                        if (CheckIsUserHaveSocialPlan(paymenttransaction.RegId ?? 0))
-                                        {
-                                            CancelPromoCode(paymenttransaction.RegId ?? 0);
-                                        }
+                                        //if (CheckIsUserHaveSocialPlan(paymenttransaction.RegId ?? 0))
+                                        //{
+                                        //    CancelPromoCode(paymenttransaction.RegId ?? 0);
+                                        //}
                                         paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
                                         IsSavedCardId = true;
                                         CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
@@ -932,7 +932,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             if (bookednumber.ReservationStatus == (int)ReservationType.initial && ActivationCompletion)
                             {
                                 // to handling issue from front end
-                                CommonUtilites.commitReservation(bookednumber);
+                               // CommonUtilites.commitReservation(bookednumber);
                             }
                             else if (bookednumber.ReservationStatus == (int)ReservationType.commit && bookednumber.BookingStatus == 1 && ActivationCompletion)
                             {

@@ -3,6 +3,22 @@
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.ProductSelector" />
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:complexType name="INProfile">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CRMAccountType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMCustomerType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerProfile" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MaxNoOfAccounts" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxSIMsPerSubscription" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxSubsPerAccount" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxSubscriptionsPerCustomer" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="SubscriptionProfile" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityLevel" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="INProfile" nillable="true" type="tns:INProfile" />
   <xs:complexType name="Product">
     <xs:sequence>
       <xs:element minOccurs="0" name="Comments" nillable="true" type="xs:string" />
@@ -28,22 +44,6 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Product" nillable="true" type="tns:Product" />
-  <xs:complexType name="INProfile">
-    <xs:sequence>
-      <xs:element minOccurs="0" name="CRMAccountType" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="CRMCustomerType" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="CustomerProfile" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="MaxNoOfAccounts" type="xs:int" />
-      <xs:element minOccurs="0" name="MaxSIMsPerSubscription" type="xs:int" />
-      <xs:element minOccurs="0" name="MaxSubsPerAccount" type="xs:int" />
-      <xs:element minOccurs="0" name="MaxSubscriptionsPerCustomer" type="xs:int" />
-      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
-      <xs:element minOccurs="0" name="SubscriptionProfile" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="VanityLevel" nillable="true" type="xs:string" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="INProfile" nillable="true" type="tns:INProfile" />
   <xs:complexType name="ArrayOfPackagePrice">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PackagePrice" nillable="true" type="tns:PackagePrice" />
@@ -56,8 +56,10 @@
       <xs:element minOccurs="0" name="DiscountValue" type="xs:decimal" />
       <xs:element minOccurs="0" name="Enabled" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="NetPrice" type="xs:decimal" />
       <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PackagePriceService" nillable="true" type="q2:ArrayOfint" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="TotalPrice" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PackagePrice" nillable="true" type="tns:PackagePrice" />
@@ -211,7 +213,8 @@
       <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="StatusId" type="tns:eRecordStatus" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
-      <xs:element minOccurs="0" name="Zone" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Zone" nillable="true" type="tns:Zone" />
+      <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Service" nillable="true" type="tns:Service" />
@@ -443,6 +446,13 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
+  <xs:complexType name="Zone">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Zone" nillable="true" type="tns:Zone" />
   <xs:complexType name="ArrayOfProductPaymentMethods">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ProductPaymentMethods" nillable="true" type="tns:ProductPaymentMethods" />
@@ -461,48 +471,14 @@
   <xs:element name="ProductPaymentMethods" nillable="true" type="tns:ProductPaymentMethods" />
   <xs:simpleType name="ePaymentMethod">
     <xs:restriction base="xs:string">
-      <xs:enumeration value="PAY_IN_STORE">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="CREDIT_CARD">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="BALANCE">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="VOUCHER">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="ONLINE_PAYMENT">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="MonetaryCounter">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="PayInStore" />
+      <xs:enumeration value="CreditCard" />
+      <xs:enumeration value="Balance" />
+      <xs:enumeration value="Voucher" />
+      <xs:enumeration value="OnlinePayment" />
+      <xs:enumeration value="MonetaryCounter" />
+      <xs:enumeration value="CreditTransfer" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />

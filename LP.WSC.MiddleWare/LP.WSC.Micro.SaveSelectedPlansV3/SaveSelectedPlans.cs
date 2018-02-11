@@ -35,6 +35,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
         public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, out int responseCode)
         {
             bool DiscountFlag = false;
+
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
             string deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
@@ -70,6 +71,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
 
             using (WSCEntities db = new WSCEntities())
             {
+
                 if (RegID != 0)
                 {
                     var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == RegID.ToString());
@@ -587,34 +589,39 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
         {
             Plan_Services.PromotionEquation promotionequation = null;
             DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
-                switch (promoDiscount.DiscountTypeID)
-                {
-                    case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.RefererCode:
-                        promotion.Type = promoDiscount.Name;
-                        promotion.Value = MGMInitialValue;
-                        promotion.Unit = MGMUnit;
-                        break;
-                    case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:
+            switch (promoDiscount.DiscountTypeID)
+            {
+                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.RefererCode:
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = MGMInitialValue;
+                    promotion.Unit = MGMUnit;
+                    break;
+                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.Recurring:
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = MGMInitialValue;
+                    promotion.Unit = MGMUnit;
+                    break;
+                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:
 
-                        using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+                    using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+                    {
+                        var resultCode = client.GetPromotionEquation((int)promoDiscount.PricingEquationID, out promotionequation);
+                        if (promotionequation != null)
                         {
-                            var resultCode = client.GetPromotionEquation((int)promoDiscount.PricingEquationID, out promotionequation);
-                            if (promotionequation != null)
+                            if (resultCode.ErrorCode == "000")
                             {
-                                if (resultCode.ErrorCode == "000")
-                                {
-                                    promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
-                                    promotion.Value = Convert.ToInt32(promotionequation.Value);
-                                }
-                            }
-                            else
-                            {
-                                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                                promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
+                                promotion.Value = Convert.ToInt32(promotionequation.Value);
                             }
                         }
-                        break;
-                
-                }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        }
+                    }
+                    break;
+
+            }
             return promotion;
         }
 

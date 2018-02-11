@@ -197,7 +197,7 @@ namespace LP.WSC.Micro.GetUserProfile
                     Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
                     if (reg != null)
                     {
-                        if (reg?.ChannelID == "DST")
+                        if (reg?.ChannelID == "DST" ||(!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
                         {
                             Response.IsCustomerAssisted = true;
                         }

@@ -1925,6 +1925,9 @@ namespace LP.WSC.Micro.Customer.ExternalProductAPIs {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string IsConfigField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1940,6 +1943,19 @@ namespace LP.WSC.Micro.Customer.ExternalProductAPIs {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string IsConfig {
+            get {
+                return this.IsConfigField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.IsConfigField, value) != true)) {
+                    this.IsConfigField = value;
+                    this.RaisePropertyChanged("IsConfig");
+                }
             }
         }
         

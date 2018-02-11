@@ -5,68 +5,68 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="6eba4a6c99fd4f638e568625625ebcaf" Name="Diagram1" ZoomLevel="46">
-        <EntityTypeShape EntityType="VMWSCModel.AuditLog" Width="1.5" PointX="7.75" PointY="5.375" />
-        <EntityTypeShape EntityType="VMWSCModel.AuditLogBackUp" Width="1.5" PointX="0.75" PointY="9.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BlockingInfo" Width="1.5" PointX="2.75" PointY="10.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BookingStatus" Width="1.5" PointX="5.75" PointY="65.125" />
-        <EntityTypeShape EntityType="VMWSCModel.City" Width="1.5" PointX="5.75" PointY="47" />
-        <EntityTypeShape EntityType="VMWSCModel.ConnectedUsers" Width="1.5" PointX="15.25" PointY="7.875" />
-        <EntityTypeShape EntityType="VMWSCModel.Country" Width="1.5" PointX="10.75" PointY="8.375" />
-        <EntityTypeShape EntityType="VMWSCModel.CreditCardRegistration" Width="1.5" PointX="3" PointY="30" />
-        <EntityTypeShape EntityType="VMWSCModel.CreditTransferLog" Width="1.5" PointX="0.75" PointY="14.375" />
-        <EntityTypeShape EntityType="VMWSCModel.CRM_LogTransaction" Width="1.5" PointX="5.25" PointY="31" />
-        <EntityTypeShape EntityType="VMWSCModel.DenominationLog" Width="1.5" PointX="13" PointY="11.625" />
-        <EntityTypeShape EntityType="VMWSCModel.ExchangePricePlan" Width="1.5" PointX="15.75" PointY="11.375" />
-        <EntityTypeShape EntityType="VMWSCModel.IDType" Width="1.5" PointX="5.75" PointY="52.625" />
-        <EntityTypeShape EntityType="VMWSCModel.IncreaseCreditLimitByCardLog" Width="1.5" PointX="10.5" PointY="15" />
-        <EntityTypeShape EntityType="VMWSCModel.LoginProvider" Width="1.5" PointX="0.75" PointY="32.125" />
-        <EntityTypeShape EntityType="VMWSCModel.LookUps" Width="1.5" PointX="15" PointY="15.625" />
-        <EntityTypeShape EntityType="VMWSCModel.LookUpsTypes" Width="1.5" PointX="12.75" PointY="15.875" />
-        <EntityTypeShape EntityType="VMWSCModel.MessagesTemplates" Width="1.5" PointX="15.75" PointY="1.375" />
-        <EntityTypeShape EntityType="VMWSCModel.MSISDNValidation" Width="1.5" PointX="17.75" PointY="1.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Najd_SMS_List" Width="1.5" PointX="17.75" PointY="4.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Nationality" Width="1.5" PointX="5.75" PointY="23.5" />
-        <EntityTypeShape EntityType="VMWSCModel.NumberSwap" Width="1.5" PointX="17.75" PointY="8.375" />
-        <EntityTypeShape EntityType="VMWSCModel.PaymentBatchTransactions" Width="1.5" PointX="6" PointY="13.5" />
-        <EntityTypeShape EntityType="VMWSCModel.PaymentStatus" Width="1.5" PointX="3" PointY="45.625" />
-        <EntityTypeShape EntityType="VMWSCModel.PaymentTransactionsHistory" Width="1.5" PointX="10.5" PointY="25.5" />
-        <EntityTypeShape EntityType="VMWSCModel.PaymentTypes" Width="1.5" PointX="6" PointY="11.125" />
-        <EntityTypeShape EntityType="VMWSCModel.PostPaidBillPayments" Width="1.5" PointX="10.5" PointY="20.75" />
-        <EntityTypeShape EntityType="VMWSCModel.PostpaidPricePlans" Width="1.5" PointX="17.75" PointY="14.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Prepaid20150409" Width="1.5" PointX="17.75" PointY="17.375" />
-        <EntityTypeShape EntityType="VMWSCModel.PromotionType" Width="1.5" PointX="7.75" PointY="1.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Province" Width="1.5" PointX="5.75" PointY="7.25" />
-        <EntityTypeShape EntityType="VMWSCModel.RechargServicestatus" Width="1.5" PointX="7.75" PointY="19.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Recurrent" Width="1.5" PointX="8.25" PointY="34.75" />
-        <EntityTypeShape EntityType="VMWSCModel.RecurrentTransaction" Width="1.5" PointX="10.5" PointY="35" />
-        <EntityTypeShape EntityType="VMWSCModel.RedemptionChannel" Width="1.5" PointX="12.75" PointY="19.375" />
-        <EntityTypeShape EntityType="VMWSCModel.RedemptionLog" Width="1.5" PointX="14.75" PointY="19.375" />
-        <EntityTypeShape EntityType="VMWSCModel.RegistrationLoginProvider" Width="1.5" PointX="3" PointY="39" />
-        <EntityTypeShape EntityType="VMWSCModel.RegistrationStatus" Width="1.5" PointX="3" PointY="23.5" />
-        <EntityTypeShape EntityType="VMWSCModel.RegistrationUserProfile" Width="1.5" PointX="3" PointY="33.875" />
-        <EntityTypeShape EntityType="VMWSCModel.ResendEmailAndSmsHistory" Width="1.5" PointX="19.75" PointY="1.375" />
-        <EntityTypeShape EntityType="VMWSCModel.ResendLoginCode" Width="1.5" PointX="19.75" PointY="4.375" />
-        <EntityTypeShape EntityType="VMWSCModel.ReservationStatus" Width="1.5" PointX="5.75" PointY="20.125" />
-        <EntityTypeShape EntityType="VMWSCModel.Return_Reasons" Width="1.5" PointX="19.75" PointY="8.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Salutation" Width="1.5" PointX="5.75" PointY="44.375" />
-        <EntityTypeShape EntityType="VMWSCModel.SCChannels" Width="1.5" PointX="10.75" PointY="5" />
-        <EntityTypeShape EntityType="VMWSCModel.SCModules" Width="1.5" PointX="10.75" PointY="1.75" />
-        <EntityTypeShape EntityType="VMWSCModel.ServiceDeliveredLog" Width="1.5" PointX="10.5" PointY="29" />
-        <EntityTypeShape EntityType="VMWSCModel.Services" Width="1.5" PointX="3.75" PointY="14.75" />
-        <EntityTypeShape EntityType="VMWSCModel.ShipmentDetails" Width="1.5" PointX="10.25" PointY="40.75" />
-        <EntityTypeShape EntityType="VMWSCModel.SMSLog" Width="1.5" PointX="19.75" PointY="11.375" />
-        <EntityTypeShape EntityType="VMWSCModel.SubscribeBilling" Width="1.5" PointX="5.25" PointY="35.75" />
-        <EntityTypeShape EntityType="VMWSCModel.SubscribeBillingTransaction" Width="1.5" PointX="7.5" PointY="30.75" />
-        <EntityTypeShape EntityType="VMWSCModel.SubscripthionPlan" Width="1.5" PointX="19.75" PointY="14.375" />
-        <EntityTypeShape EntityType="VMWSCModel.TransactionStatus" Width="1.5" PointX="3" PointY="19.5" />
-        <EntityTypeShape EntityType="VMWSCModel.UniqueNumber" Width="1.5" PointX="16.75" PointY="20.375" />
-        <EntityTypeShape EntityType="VMWSCModel.VanityLevels" Width="1.5" PointX="5.75" PointY="55.25" />
-        <EntityTypeShape EntityType="VMWSCModel.Verification" Width="1.5" PointX="3" PointY="59.25" />
-        <EntityTypeShape EntityType="VMWSCModel.VerifyEmail" Width="1.5" PointX="3" PointY="52.875" />
-        <EntityTypeShape EntityType="VMWSCModel.WebToolLog" Width="1.5" PointX="19.75" PointY="18.375" />
-        <EntityTypeShape EntityType="VMWSCModel.WorkFlow_Transactions" Width="1.5" PointX="21.75" PointY="1.375" />
-        <EntityTypeShape EntityType="VMWSCModel.WSCAPIRoles" Width="1.5" PointX="15.25" PointY="4.25" />
-        <EntityTypeShape EntityType="VMWSCModel.WSCAPISession" Width="1.5" PointX="21.75" PointY="4.375" />
+        <EntityTypeShape EntityType="VMWSCModel.AuditLog" Width="1.5" PointX="8.75" PointY="8.75" />
+        <EntityTypeShape EntityType="VMWSCModel.AuditLogBackUp" Width="1.5" PointX="10.75" PointY="4.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BlockingInfo" Width="1.5" PointX="10.75" PointY="9.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BookingStatus" Width="1.5" PointX="6.75" PointY="87.75" />
+        <EntityTypeShape EntityType="VMWSCModel.City" Width="1.5" PointX="6.75" PointY="77.25" />
+        <EntityTypeShape EntityType="VMWSCModel.ConnectedUsers" Width="1.5" PointX="5.25" PointY="12.625" />
+        <EntityTypeShape EntityType="VMWSCModel.Country" Width="1.5" PointX="0.75" PointY="9.75" />
+        <EntityTypeShape EntityType="VMWSCModel.CreditCardRegistration" Width="1.5" PointX="3" PointY="35.375" />
+        <EntityTypeShape EntityType="VMWSCModel.CreditTransferLog" Width="1.5" PointX="12.75" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.CRM_LogTransaction" Width="1.5" PointX="8.25" PointY="35" />
+        <EntityTypeShape EntityType="VMWSCModel.DenominationLog" Width="1.5" PointX="8" PointY="5" />
+        <EntityTypeShape EntityType="VMWSCModel.ExchangePricePlan" Width="1.5" PointX="12.75" PointY="4.75" />
+        <EntityTypeShape EntityType="VMWSCModel.IDType" Width="1.5" PointX="6.75" PointY="80" />
+        <EntityTypeShape EntityType="VMWSCModel.IncreaseCreditLimitByCardLog" Width="1.5" PointX="10.5" PointY="23.75" />
+        <EntityTypeShape EntityType="VMWSCModel.LoginProvider" Width="1.5" PointX="3.75" PointY="53.125" />
+        <EntityTypeShape EntityType="VMWSCModel.LookUps" Width="1.5" PointX="10" PointY="0.875" />
+        <EntityTypeShape EntityType="VMWSCModel.LookUpsTypes" Width="1.5" PointX="7.75" PointY="1.25" />
+        <EntityTypeShape EntityType="VMWSCModel.MessagesTemplates" Width="1.5" PointX="2.75" PointY="9.75" />
+        <EntityTypeShape EntityType="VMWSCModel.MSISDNValidation" Width="1.5" PointX="12.75" PointY="8.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Najd_SMS_List" Width="1.5" PointX="12.75" PointY="11.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Nationality" Width="1.5" PointX="6.75" PointY="59.625" />
+        <EntityTypeShape EntityType="VMWSCModel.NumberSwap" Width="1.5" PointX="14.75" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PaymentBatchTransactions" Width="1.5" PointX="6" PointY="18.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PaymentStatus" Width="1.5" PointX="6" PointY="40.5" />
+        <EntityTypeShape EntityType="VMWSCModel.PaymentTransactionsHistory" Width="1.5" PointX="10.5" PointY="16.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PaymentTypes" Width="1.5" PointX="6" PointY="16.5" />
+        <EntityTypeShape EntityType="VMWSCModel.PostPaidBillPayments" Width="1.5" PointX="10.5" PointY="27.375" />
+        <EntityTypeShape EntityType="VMWSCModel.PostpaidPricePlans" Width="1.5" PointX="14.75" PointY="6.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Prepaid20150409" Width="1.5" PointX="14.75" PointY="9.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PromotionType" Width="1.5" PointX="2.75" PointY="5.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Province" Width="1.5" PointX="6.75" PointY="56.875" />
+        <EntityTypeShape EntityType="VMWSCModel.RechargServicestatus" Width="1.5" PointX="14.75" PointY="12.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Recurrent" Width="1.5" PointX="5.25" PointY="43.875" />
+        <EntityTypeShape EntityType="VMWSCModel.RecurrentTransaction" Width="1.5" PointX="10.5" PointY="39" />
+        <EntityTypeShape EntityType="VMWSCModel.RedemptionChannel" Width="1.5" PointX="12.75" PointY="15.75" />
+        <EntityTypeShape EntityType="VMWSCModel.RedemptionLog" Width="1.5" PointX="14.75" PointY="15.75" />
+        <EntityTypeShape EntityType="VMWSCModel.RegistrationLoginProvider" Width="1.5" PointX="6" PointY="49" />
+        <EntityTypeShape EntityType="VMWSCModel.RegistrationStatus" Width="1.5" PointX="3" PointY="24.625" />
+        <EntityTypeShape EntityType="VMWSCModel.RegistrationUserProfile" Width="1.5" PointX="3" PointY="39.25" />
+        <EntityTypeShape EntityType="VMWSCModel.ResendEmailAndSmsHistory" Width="1.5" PointX="16.75" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.ResendLoginCode" Width="1.5" PointX="16.75" PointY="3.75" />
+        <EntityTypeShape EntityType="VMWSCModel.ReservationStatus" Width="1.5" PointX="6.75" PointY="32.125" />
+        <EntityTypeShape EntityType="VMWSCModel.Return_Reasons" Width="1.5" PointX="16.75" PointY="7.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Salutation" Width="1.5" PointX="6.75" PointY="74.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SCChannels" Width="1.5" PointX="0.75" PointY="57" />
+        <EntityTypeShape EntityType="VMWSCModel.SCModules" Width="1.5" PointX="6" PointY="10.125" />
+        <EntityTypeShape EntityType="VMWSCModel.ServiceDeliveredLog" Width="1.5" PointX="10.5" PointY="20.25" />
+        <EntityTypeShape EntityType="VMWSCModel.Services" Width="1.5" PointX="3.75" PointY="19.875" />
+        <EntityTypeShape EntityType="VMWSCModel.ShipmentDetails" Width="1.5" PointX="11.25" PointY="48.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SMSLog" Width="1.5" PointX="16.75" PointY="10.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SubscribeBilling" Width="1.5" PointX="8.25" PointY="42.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SubscribeBillingTransaction" Width="1.5" PointX="10.5" PointY="42.875" />
+        <EntityTypeShape EntityType="VMWSCModel.SubscripthionPlan" Width="1.5" PointX="16.75" PointY="13.75" />
+        <EntityTypeShape EntityType="VMWSCModel.TransactionStatus" Width="1.5" PointX="3" PointY="31.5" />
+        <EntityTypeShape EntityType="VMWSCModel.UniqueNumber" Width="1.5" PointX="16.75" PointY="17.75" />
+        <EntityTypeShape EntityType="VMWSCModel.VanityLevels" Width="1.5" PointX="6.75" PointY="82.5" />
+        <EntityTypeShape EntityType="VMWSCModel.Verification" Width="1.5" PointX="3" PointY="74.5" />
+        <EntityTypeShape EntityType="VMWSCModel.VerifyEmail" Width="1.5" PointX="3" PointY="68.125" />
+        <EntityTypeShape EntityType="VMWSCModel.WebToolLog" Width="1.5" PointX="18.75" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.WorkFlow_Transactions" Width="1.5" PointX="18.75" PointY="4.75" />
+        <EntityTypeShape EntityType="VMWSCModel.WSCAPIRoles" Width="1.5" PointX="8.25" PointY="13" />
+        <EntityTypeShape EntityType="VMWSCModel.WSCAPISession" Width="1.5" PointX="18.75" PointY="7.75" />
         <AssociationConnector Association="VMWSCModel.FK_Recurrent_CreditCardRegistration" />
         <AssociationConnector Association="VMWSCModel.FK_SubscribeBilling_CreditCardRegistration" />
         <AssociationConnector Association="VMWSCModel.FK_PostPaidBillPayments_CRM_LogTransaction" />
@@ -82,52 +82,52 @@
         <AssociationConnector Association="VMWSCModel.FK_WSCAPIRoles_SCModules" />
         <AssociationConnector Association="VMWSCModel.FK_SubscribBillingTransaction_SubscribBilling" />
         <AssociationConnector Association="VMWSCModel.FK_SubscribBillingTransaction_TransactionStatus" />
-        <EntityTypeShape EntityType="VMWSCModel.RegistrationLoginProviderDetails" Width="1.5" PointX="5.25" PointY="39.875" />
+        <EntityTypeShape EntityType="VMWSCModel.RegistrationLoginProviderDetails" Width="1.5" PointX="8.25" PointY="38.875" />
         <AssociationConnector Association="VMWSCModel.FK_RegistrationLoginProvider_LoginProvider" />
         <AssociationConnector Association="VMWSCModel.FK_Details_RegistrationLoginProvider" />
-        <EntityTypeShape EntityType="VMWSCModel.BusinessProcess" Width="1.5" PointX="0.75" PointY="2.375" />
-        <EntityTypeShape EntityType="VMWSCModel.MonitoredProcess" Width="1.5" PointX="3" PointY="1.625" />
-        <EntityTypeShape EntityType="VMWSCModel.MonitoringType" Width="1.5" PointX="0.75" PointY="6.375" />
+        <EntityTypeShape EntityType="VMWSCModel.BusinessProcess" Width="1.5" PointX="0.75" PointY="1.625" />
+        <EntityTypeShape EntityType="VMWSCModel.MonitoredProcess" Width="1.5" PointX="3" PointY="1" />
+        <EntityTypeShape EntityType="VMWSCModel.MonitoringType" Width="1.5" PointX="0.75" PointY="5.75" />
         <AssociationConnector Association="VMWSCModel.FK_MonitoredProcess_BusinessProcess" />
         <AssociationConnector Association="VMWSCModel.FK_MonitoredProcess_MonitoringType" />
-        <EntityTypeShape EntityType="VMWSCModel.MonitoredProcessBlocking" Width="1.5" PointX="5.25" PointY="2.125" />
+        <EntityTypeShape EntityType="VMWSCModel.MonitoredProcessBlocking" Width="1.5" PointX="5.25" PointY="1.5" />
         <AssociationConnector Association="VMWSCModel.FK_MonitoredProcessBlocking_MonitoredProcess" />
-        <EntityTypeShape EntityType="VMWSCModel.ScUsersAccessInfo" Width="1.5" PointX="13" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.ScUsersAccessInfo" Width="1.5" PointX="9" PointY="59.875" />
         <AssociationConnector Association="VMWSCModel.FK_ScUsersAccessInfo_SCChannels" />
         <AssociationConnector Association="VMWSCModel.FK_ScUsersAccessInfo_SCModules" />
-        <EntityTypeShape EntityType="VMWSCModel.NotificationClassifications" Width="1.5" PointX="0.75" PointY="85" />
-        <EntityTypeShape EntityType="VMWSCModel.NotificationTypes" Width="1.5" PointX="3" PointY="84.375" />
+        <EntityTypeShape EntityType="VMWSCModel.NotificationClassifications" Width="1.5" PointX="0.75" PointY="108.25" />
+        <EntityTypeShape EntityType="VMWSCModel.NotificationTypes" Width="1.5" PointX="3" PointY="107.625" />
         <AssociationConnector Association="VMWSCModel.FK_Notifi_Type_Notifi_Classification" />
-        <EntityTypeShape EntityType="VMWSCModel.NotificationTypesChannels" Width="1.5" PointX="5.25" PointY="67.75" />
+        <EntityTypeShape EntityType="VMWSCModel.NotificationTypesChannels" Width="1.5" PointX="9" PointY="84.5" />
         <AssociationConnector Association="VMWSCModel.FK_NotificationTypesChannels_NotificationTypes" />
-        <EntityTypeShape EntityType="VMWSCModel.NotificationChannels" Width="1.5" PointX="0.75" PointY="46.375" />
-        <EntityTypeShape EntityType="VMWSCModel.UserNotificationPermissions" Width="1.5" PointX="3" PointY="42.375" />
+        <EntityTypeShape EntityType="VMWSCModel.NotificationChannels" Width="1.5" PointX="3.75" PointY="60.375" />
+        <EntityTypeShape EntityType="VMWSCModel.UserNotificationPermissions" Width="1.5" PointX="6" PointY="52.375" />
         <AssociationConnector Association="VMWSCModel.FK_NotificationTypesChannels_NotificationChannels" />
         <AssociationConnector Association="VMWSCModel.FK_UserNotificationPermissions_NotificationChannels1" />
-        <EntityTypeShape EntityType="VMWSCModel.Notifications" Width="1.5" PointX="5.25" PointY="49.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Notifications" Width="1.5" PointX="5.25" PointY="65.125" />
         <AssociationConnector Association="VMWSCModel.FK_Notification_Not_Type" />
-        <EntityTypeShape EntityType="VMWSCModel.Settings" Width="1.5" PointX="21.75" PointY="7.375" />
-        <EntityTypeShape EntityType="VMWSCModel.SocialQueueHistory" Width="1.5" PointX="3" PointY="74.875" />
-        <EntityTypeShape EntityType="VMWSCModel.StarterPlan" Width="1.5" PointX="7.75" PointY="22.375" />
-        <EntityTypeShape EntityType="VMWSCModel.PlanType" Width="1.5" PointX="21.75" PointY="10.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BusinessSettings" Width="1.5" PointX="21.75" PointY="13.375" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryRequestTracking" Width="1.5" PointX="15.5" PointY="40.125" />
-        <EntityTypeShape EntityType="VMWSCModel.Denomination" Width="1.5" PointX="10.75" PointY="11.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Settings" Width="1.5" PointX="18.75" PointY="10.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SocialQueueHistory" Width="1.5" PointX="3" PointY="87.375" />
+        <EntityTypeShape EntityType="VMWSCModel.StarterPlan" Width="1.5" PointX="18.75" PointY="13.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PlanType" Width="1.5" PointX="18.75" PointY="17.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BusinessSettings" Width="1.5" PointX="0.75" PointY="19.75" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryRequestTracking" Width="1.5" PointX="16.5" PointY="48.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Denomination" Width="1.5" PointX="5.75" PointY="5.125" />
         <AssociationConnector Association="VMWSCModel.FK_DenominationLog_DenominationLog" />
-        <EntityTypeShape EntityType="VMWSCModel.OneTimeRechargeByCardLog" Width="1.5" PointX="11" PointY="45.5" />
+        <EntityTypeShape EntityType="VMWSCModel.OneTimeRechargeByCardLog" Width="1.5" PointX="12" PointY="53.375" />
         <AssociationConnector Association="VMWSCModel.FK_OneTimeRechargeByCardLog_RechargServicestatus" />
-        <EntityTypeShape EntityType="VMWSCModel.NobillRechargeConfiguration" Width="1.5" PointX="21.75" PointY="16.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Countries" Width="1.5" PointX="21.75" PointY="19.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BQDetails" Width="1.5" PointX="18.75" PointY="22.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BQErrorLog" Width="1.5" PointX="20.75" PointY="22.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BQMovingAudit" Width="1.5" PointX="12.75" PointY="23.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BQUser" Width="1.5" PointX="14.75" PointY="23.375" />
-        <EntityTypeShape EntityType="VMWSCModel.UpdateEmailRequest" Width="1.5" PointX="3" PointY="55.75" />
-        <EntityTypeShape EntityType="VMWSCModel.Threshold" Width="1.5" PointX="3" PointY="26.25" />
-        <EntityTypeShape EntityType="VMWSCModel.ThresholdTransaction" Width="1.5" PointX="5.25" PointY="26.5" />
+        <EntityTypeShape EntityType="VMWSCModel.NobillRechargeConfiguration" Width="1.5" PointX="12.75" PointY="19.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Countries" Width="1.5" PointX="20.75" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BQDetails" Width="1.5" PointX="20.75" PointY="3.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BQErrorLog" Width="1.5" PointX="20.75" PointY="7.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BQMovingAudit" Width="1.5" PointX="20.75" PointY="10.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BQUser" Width="1.5" PointX="20.75" PointY="13.75" />
+        <EntityTypeShape EntityType="VMWSCModel.UpdateEmailRequest" Width="1.5" PointX="3" PointY="71" />
+        <EntityTypeShape EntityType="VMWSCModel.Threshold" Width="1.5" PointX="3" PointY="27.375" />
+        <EntityTypeShape EntityType="VMWSCModel.ThresholdTransaction" Width="1.5" PointX="5.25" PointY="27.5" />
         <AssociationConnector Association="VMWSCModel.FK_ThresholdTransaction_Threshold" />
         <AssociationConnector Association="VMWSCModel.FK_ThresholdTransaction_TransactionStatus" />
-        <EntityTypeShape EntityType="VMWSCModel.PaymentTransactions" Width="1.5" PointX="8.25" PointY="10.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PaymentTransactions" Width="1.5" PointX="8.25" PointY="16.125" />
         <AssociationConnector Association="VMWSCModel.FK_IncreaseCreditLimitByCardLog_PaymentTransactions" />
         <AssociationConnector Association="VMWSCModel.FK_PaymentTransactions_PaymentBatchTransactions" />
         <AssociationConnector Association="VMWSCModel.FK_PaymentTransactions_PaymentTypes" />
@@ -136,31 +136,31 @@
         <AssociationConnector Association="VMWSCModel.FK_RecurrentTransaction_PaymentTransactions" />
         <AssociationConnector Association="VMWSCModel.FK_ServiceDeliveredLog_PaymentTransactions" />
         <AssociationConnector Association="VMWSCModel.FK_SubscribBillingTransaction_PaymentTransactions" />
-        <EntityTypeShape EntityType="VMWSCModel.MNPChangeNumberLog" Width="1.5" PointX="3" PointY="68.375" />
-        <EntityTypeShape EntityType="VMWSCModel.UserSelectedBundle" Width="1.5" PointX="22.75" PointY="22.375" />
-        <EntityTypeShape EntityType="VMWSCModel.UserSignature" Width="1.5" PointX="3" PointY="71.75" />
-        <EntityTypeShape EntityType="VMWSCModel.VerificationDetails" Width="1.5" PointX="23.75" PointY="1.375" />
-        <EntityTypeShape EntityType="VMWSCModel.DeviceRegistration" Width="1.5" PointX="23.75" PointY="6.375" />
-        <EntityTypeShape EntityType="VMWSCModel.SaveCustomerSelection" Width="1.5" PointX="23.75" PointY="9.375" />
-        <EntityTypeShape EntityType="VMWSCModel.MNPStaging" Width="1.5" PointX="10.25" PointY="54.125" />
-        <EntityTypeShape EntityType="VMWSCModel.LostSIMsLogs" Width="1.5" PointX="10.25" PointY="57.375" />
-        <EntityTypeShape EntityType="VMWSCModel.UserDevices" Width="1.5" PointX="3" PointY="49.5" />
+        <EntityTypeShape EntityType="VMWSCModel.MNPChangeNumberLog" Width="1.5" PointX="3" PointY="80.875" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSelectedBundle" Width="1.5" PointX="14.75" PointY="20.75" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSignature" Width="1.5" PointX="3" PointY="84.25" />
+        <EntityTypeShape EntityType="VMWSCModel.VerificationDetails" Width="1.5" PointX="20.75" PointY="16.75" />
+        <EntityTypeShape EntityType="VMWSCModel.DeviceRegistration" Width="1.5" PointX="16.75" PointY="20.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SaveCustomerSelection" Width="1.5" PointX="18.75" PointY="21.75" />
+        <EntityTypeShape EntityType="VMWSCModel.MNPStaging" Width="1.5" PointX="11.25" PointY="63.25" />
+        <EntityTypeShape EntityType="VMWSCModel.LostSIMsLogs" Width="1.5" PointX="11.25" PointY="66.5" />
+        <EntityTypeShape EntityType="VMWSCModel.UserDevices" Width="1.5" PointX="3" PointY="64.75" />
         <AssociationConnector Association="VMWSCModel.FK_Notifications_UserDevices" />
-        <EntityTypeShape EntityType="VMWSCModel.UserCreditCard" Width="1.5" PointX="23.75" PointY="12.375" />
-        <EntityTypeShape EntityType="VMWSCModel.WSCAPIUsers" Width="1.5" PointX="13" PointY="5" />
+        <EntityTypeShape EntityType="VMWSCModel.UserCreditCard" Width="1.5" PointX="20.75" PointY="21.75" />
+        <EntityTypeShape EntityType="VMWSCModel.WSCAPIUsers" Width="1.5" PointX="3" PointY="12.875" />
         <AssociationConnector Association="VMWSCModel.FK_ConnectedUsers_ConnectedUsers" />
         <AssociationConnector Association="VMWSCModel.FK_WSCAPIUsers_SCChannels" />
         <AssociationConnector Association="VMWSCModel.FK_WSCAPIRoles_WSCAPIUsers" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerPreferencesLogs" Width="1.5" PointX="23.75" PointY="15.375" />
-        <EntityTypeShape EntityType="VMWSCModel.ChangeSpendingLimitLog" Width="1.5" PointX="23.75" PointY="18.375" />
-        <EntityTypeShape EntityType="VMWSCModel.BoostersHistory" Width="1.5" PointX="3" PointY="77.5" />
-        <EntityTypeShape EntityType="VMWSCModel.DeepLinkingParams" Width="1.5" PointX="20.75" PointY="25.375" />
-        <EntityTypeShape EntityType="VMWSCModel.SevereErrorNotification" Width="1.5" PointX="22.75" PointY="25.375" />
-        <EntityTypeShape EntityType="VMWSCModel.PromoCode" Width="1.5" PointX="5.75" PointY="80.625" />
-        <EntityTypeShape EntityType="VMWSCModel.PromoDiscountType" Width="1.5" PointX="1.25" PointY="81.125" />
-        <EntityTypeShape EntityType="VMWSCModel.PromoStatus" Width="1.5" PointX="24.75" PointY="25.375" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryCancellationReason" Width="1.5" PointX="25.75" PointY="1.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Booked_Numbers" Width="1.5" PointX="8" PointY="39.5" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerPreferencesLogs" Width="1.5" PointX="22.75" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.ChangeSpendingLimitLog" Width="1.5" PointX="22.75" PointY="3.75" />
+        <EntityTypeShape EntityType="VMWSCModel.BoostersHistory" Width="1.5" PointX="3" PointY="90.125" />
+        <EntityTypeShape EntityType="VMWSCModel.DeepLinkingParams" Width="1.5" PointX="22.75" PointY="6.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SevereErrorNotification" Width="1.5" PointX="22.75" PointY="9.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PromoCode" Width="1.5" PointX="13.5" PointY="107.625" />
+        <EntityTypeShape EntityType="VMWSCModel.PromoDiscountType" Width="1.5" PointX="2.25" PointY="104" />
+        <EntityTypeShape EntityType="VMWSCModel.PromoStatus" Width="1.5" PointX="22.75" PointY="13.75" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryCancellationReason" Width="1.5" PointX="22.75" PointY="16.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Booked_Numbers" Width="1.5" PointX="9" PointY="47.5" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_BookingStatus" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_City" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_IDType" />
@@ -173,21 +173,64 @@
         <AssociationConnector Association="VMWSCModel.FK_LostSIMsLogs_Booked_Numbers" />
         <AssociationConnector Association="VMWSCModel.FK_MNPStaging_Booked_Numbers1" />
         <AssociationConnector Association="VMWSCModel.FK_ShipmentDetails_Booked_Numbers" />
-        <EntityTypeShape EntityType="VMWSCModel.WhiteListEmails" Width="1.5" PointX="25.75" PointY="4.375" />
+        <EntityTypeShape EntityType="VMWSCModel.WhiteListEmails" Width="1.5" PointX="22.75" PointY="19.75" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_Booked_Numbers" />
-        <EntityTypeShape EntityType="VMWSCModel.Courier" Width="1.5" PointX="3.5" PointY="6.75" />
-        <EntityTypeShape EntityType="VMWSCModel.CourierWorkingTime" Width="1.5" PointX="5.75" PointY="71.25" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryTrackingStatus" Width="1.5" PointX="15.5" PointY="43.5" />
+        <EntityTypeShape EntityType="VMWSCModel.Courier" Width="1.5" PointX="4.5" PointY="56.375" />
+        <EntityTypeShape EntityType="VMWSCModel.CourierWorkingTime" Width="1.5" PointX="6.75" PointY="90.875" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryTrackingStatus" Width="1.5" PointX="16.5" PointY="52.125" />
         <AssociationConnector Association="VMWSCModel.FK_CourierWorkingTime_Courier" />
         <AssociationConnector Association="VMWSCModel.CourierProvince" />
-        <EntityTypeShape EntityType="VMWSCModel.ScheduleHistory" Width="1.5" PointX="25.75" PointY="7.375" />
-        <EntityTypeShape EntityType="VMWSCModel.Registration" Width="1.5" PointX="0.75" PointY="35.875" />
+        <EntityTypeShape EntityType="VMWSCModel.ScheduleHistory" Width="1.5" PointX="22.75" PointY="22.75" />
+        <EntityTypeShape EntityType="VMWSCModel.DeliveryRequest" Width="1.5" PointX="14.25" PointY="47.25" />
+        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
+        <AssociationConnector Association="VMWSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
+        <EntityTypeShape EntityType="VMWSCModel.ChangeNumberLog" Width="1.5" PointX="3" PointY="78" />
+        <EntityTypeShape EntityType="VMWSCModel.PlanTransactionHistory" Width="1.5" PointX="3" PointY="92.875" />
+        <EntityTypeShape EntityType="VMWSCModel.Preference" Width="1.5" PointX="12.75" PointY="23.75" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerIdUpdate" Width="1.5" PointX="3" PointY="96.5" />
+        <EntityTypeShape EntityType="VMWSCModel.HomeScreenNotificationButton" Width="1.5" PointX="3" PointY="16.25" />
+        <EntityTypeShape EntityType="VMWSCModel.HomeScreenNotification" Width="1.5" PointX="0.75" PointY="40.5" />
+        <EntityTypeShape EntityType="VMWSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="3" PointY="45" />
+        <AssociationConnector Association="VMWSCModel.FK_HomeScreenNotificationButton_HomeScreenNotification" />
+        <AssociationConnector Association="VMWSCModel.FK_RegistrationHomeScreenNotification_HomeScreenNotification" />
+        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_DeliveryRequest" />
+        <EntityTypeShape EntityType="VMWSCModel.ServicePayment" Width="1.5" PointX="6.75" PointY="68.375" />
+        <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_PaymentTransactions" />
+        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_ServicePayment" />
+        <AssociationConnector Association="VMWSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" />
+        <AssociationConnector Association="VMWSCModel.FK_ServicePayment_PaymentStatus" />
+        <AssociationConnector Association="VMWSCModel.FK_ServicePayment_Services" />
+        <EntityTypeShape EntityType="VMWSCModel.PromotionHistory" Width="1.5" PointX="19" PointY="103.75" />
+        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoCode" />
+        <EntityTypeShape EntityType="VMWSCModel.AccountStatementHistory" Width="1.5" PointX="3" PointY="100.375" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="14.75" PointY="23.75" />
+        <EntityTypeShape EntityType="VMWSCModel.NPSLogs" Width="1.5" PointX="3" PointY="48.625" />
+        <AssociationConnector Association="VMWSCModel.FK_NPSLogs_SCChannels" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerVATDetails" Width="1.5" PointX="24.75" PointY="0.75" />
+        <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="24.75" PointY="3.75" />
+        <EntityTypeShape EntityType="VMWSCModel.PromoDiscount" Width="1.5" PointX="8.25" PointY="103.375" />
+        <AssociationConnector Association="VMWSCModel.FK_PromoCodes_PromoDiscount" />
+        <AssociationConnector Association="VMWSCModel.FK_PromoDiscount_PromoDiscount" />
+        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoDiscount" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSelectedPlan" Width="1.5" PointX="9" PointY="69.625" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment" />
+        <EntityTypeShape EntityType="VMWSCModel.Latency" Width="1.5" PointX="24.75" PointY="6.75" />
+        <EntityTypeShape EntityType="VMWSCModel.Registration" Width="1.5" PointX="15.75" PointY="103.75" />
+        <AssociationConnector Association="VMWSCModel.FK_AccountStatementHistory_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_BoostersHistory_Registration" />
+        <AssociationConnector Association="VMWSCModel.FK_ChangeNumberLog_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_CreditCardRegistration_Registration" />
+        <AssociationConnector Association="VMWSCModel.FK_CustomerIdUpdate_Registration" />
+        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_MNPChangeNumberLog_Registration" />
+        <AssociationConnector Association="VMWSCModel.FK_NPSLogs_Registration1" />
+        <AssociationConnector Association="VMWSCModel.FK_PlanTransactionHistory_Registration" />
+        <AssociationConnector Association="VMWSCModel.FK_Registration_PromoCode" />
         <AssociationConnector Association="VMWSCModel.FK_Recurrent_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_Not_DevicesRegId_Registration_ID" />
+        <AssociationConnector Association="VMWSCModel.FK_RegistrationHomeScreenNotification_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_RegistrationLoginProvider_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_RegistrationStatus_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_RegistrationUserProfile_Registration" />
@@ -199,49 +242,6 @@
         <AssociationConnector Association="VMWSCModel.FK_UserSignature_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_Verification_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_VerifyEmail_Registration" />
-        <EntityTypeShape EntityType="VMWSCModel.DeliveryRequest" Width="1.5" PointX="13.25" PointY="38.875" />
-        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_Booked_Numbers" />
-        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_Registration" />
-        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequestTracking_DeliveryRequest" />
-        <AssociationConnector Association="VMWSCModel.FK_DeliveryTrackingStatus_DeliveryRequest" />
-        <EntityTypeShape EntityType="VMWSCModel.ChangeNumberLog" Width="1.5" PointX="3" PointY="63.25" />
-        <AssociationConnector Association="VMWSCModel.FK_ChangeNumberLog_Registration" />
-        <EntityTypeShape EntityType="VMWSCModel.PlanTransactionHistory" Width="1.5" PointX="3" PointY="89" />
-        <AssociationConnector Association="VMWSCModel.FK_PlanTransactionHistory_Registration" />
-        <EntityTypeShape EntityType="VMWSCModel.Preference" Width="1.5" PointX="25.375" PointY="21.75" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerIdUpdate" Width="1.5" PointX="3" PointY="93" />
-        <AssociationConnector Association="VMWSCModel.FK_CustomerIdUpdate_Registration" />
-        <EntityTypeShape EntityType="VMWSCModel.HomeScreenNotificationButton" Width="1.5" PointX="13" PointY="49.5" />
-        <EntityTypeShape EntityType="VMWSCModel.HomeScreenNotification" Width="1.5" PointX="10.75" PointY="49.875" />
-        <EntityTypeShape EntityType="VMWSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="16" PointY="48.25" />
-        <AssociationConnector Association="VMWSCModel.FK_HomeScreenNotificationButton_HomeScreenNotification" />
-        <AssociationConnector Association="VMWSCModel.FK_RegistrationHomeScreenNotification_HomeScreenNotification" />
-        <AssociationConnector Association="VMWSCModel.FK_RegistrationHomeScreenNotification_Registration" />
-        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_DeliveryRequest" />
-        <EntityTypeShape EntityType="VMWSCModel.ServicePayment" Width="1.5" PointX="13" PointY="28.25" />
-        <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_PaymentTransactions" />
-        <AssociationConnector Association="VMWSCModel.FK_DeliveryRequest_ServicePayment" />
-        <AssociationConnector Association="VMWSCModel.FK_OneTimeRechargeByCardLog_ServicePayment" />
-        <AssociationConnector Association="VMWSCModel.FK_ServicePayment_PaymentStatus" />
-        <AssociationConnector Association="VMWSCModel.FK_ServicePayment_Services" />
-        <EntityTypeShape EntityType="VMWSCModel.PromotionHistory" Width="1.5" PointX="8" PointY="80.875" />
-        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoCode" />
-        <EntityTypeShape EntityType="VMWSCModel.AccountStatementHistory" Width="1.5" PointX="3" PointY="97.625" />
-        <AssociationConnector Association="VMWSCModel.FK_AccountStatementHistory_Registration" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="26.375" PointY="15.75" />
-        <EntityTypeShape EntityType="VMWSCModel.NPSLogs" Width="1.5" PointX="16" PointY="26.75" />
-        <AssociationConnector Association="VMWSCModel.FK_NPSLogs_Registration1" />
-        <AssociationConnector Association="VMWSCModel.FK_NPSLogs_SCChannels" />
-        <EntityTypeShape EntityType="VMWSCModel.CustomerVATDetails" Width="1.5" PointX="15.375" PointY="26.75" />
-        <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="7.375" PointY="26.75" />
-        <EntityTypeShape EntityType="VMWSCModel.PromoDiscount" Width="1.5" PointX="3.5" PointY="80.5" />
-        <AssociationConnector Association="VMWSCModel.FK_PromoCodes_PromoDiscount" />
-        <AssociationConnector Association="VMWSCModel.FK_PromoDiscount_PromoDiscount" />
-        <AssociationConnector Association="VMWSCModel.FK_PromotionHistory_PromoDiscount" />
-        <EntityTypeShape EntityType="VMWSCModel.UserSelectedPlan" Width="1.5" PointX="15.25" PointY="31.5" />
-        <AssociationConnector Association="VMWSCModel.FK_UserSelectedPlan_ServicePayment" />
-        <EntityTypeShape EntityType="VMWSCModel.UserSelectedProduct" Width="1.5" PointX="26.375" PointY="10.75" />
-        <EntityTypeShape EntityType="VMWSCModel.Latency" Width="1.5" PointX="27.375" PointY="18.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

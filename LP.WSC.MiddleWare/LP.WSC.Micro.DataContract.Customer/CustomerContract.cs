@@ -90,14 +90,25 @@ namespace LP.WSC.Micro.DataContract.Customer
 
     [Serializable]
     [DataContract]
-    public enum MGMType
+    public enum MGMTypePromotion
     {
         [EnumMember]
         MGM = 1,
         [EnumMember]
-        RefereePromotion = 2,
+        REFEREEPROMOTION = 2,
+        [EnumMember]
+        Recurring = 3,
     }
 
+    [Serializable]
+    [DataContract]
+    public enum CustomerPromotionTypes
+    {
+        [EnumMember]
+        MGM = 1,
+        [EnumMember]
+        Recurring = 2,
+    }
 
     [DataContract]
     [Serializable]
