@@ -34,4 +34,32 @@ namespace LP.WSC.Micro.DataContract.UpdateEmail
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "CancelEmailRequest?newEmail={newEmail}")]
         booleanResult CancelEmailRequest(string newEmail);
     }
+
+
+
+    [ServiceContract]
+    public interface ISCUpdateEmailV2
+    {
+        [OperationContract]
+        booleanResult UpdateEmailRequest();
+    
+        [OperationContract]
+        booleanResult ConfirmUpdateEmail(string code, string newEmail);
+    }
+    [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/UpdateEmail/V1")]
+    public interface IUpdateEmailV2
+    {
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "UpdateEmailRequest")]
+        booleanResult UpdateEmailRequest();
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmUpdateEmail?code={code}&newEmail={newEmail}")]
+        booleanResult ConfirmUpdateEmail(string code, string newEmail);
+    }
+
 }

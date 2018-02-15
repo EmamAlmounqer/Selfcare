@@ -10,7 +10,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
 {
     public class ConfirmDeliveryOpreation : OperationBase
     {
-        public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation)
+        public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM)
         {
             ConfirmDeliveryResponse Response = new ConfirmDeliveryResponse();
             ConfirmDelivery confirmdelivery = new ConfirmDelivery();
@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                 Email = ClientContext.Instance["Email"].Trim();
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
 
-                Response = confirmdelivery.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, regId, Email, out Response_Code);
+                Response = confirmdelivery.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, regId, Email,customerHasSIM, out Response_Code);
 
                 if (string.IsNullOrEmpty(Response_Code))
                 {

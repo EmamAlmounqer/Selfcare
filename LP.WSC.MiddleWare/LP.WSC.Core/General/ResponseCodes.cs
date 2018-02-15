@@ -678,9 +678,9 @@ namespace LP.WSC.Core.General
         [Description("Property Not Found")]
         [WSCEnumAttribute("-7075")]
         PropertyNotFound,
-        [Description("Expired Reservation Code")]
+        [Description("Verification code has been expired.")]
         [WSCEnumAttribute("-7076")]
-        ExpiredReservationCode,
+        VerificationCodeHasBeenExpired,
         [Description("Bad Request")]
         [WSCEnumAttribute("-7078")]
         BadRequest,
@@ -1251,13 +1251,15 @@ namespace LP.WSC.Core.General
         TheBookingCodeAndExternalNumberDoesNotHaveSameReference,
 
 
-        [Description("Invalid number of plans.")]
-        [WSCEnumAttribute("-2043")]
-        InvalidNumberOfPlans,
+      
 
         [Description("You can't cancel your own number.")]
         [WSCEnumAttribute("-2043")]
         YouCanNotCancelYourOwnNumber,
+
+        [Description("Invalid number of plans.")]
+        [WSCEnumAttribute("-2044")]
+        InvalidNumberOfPlans,
 
         #endregion BookingNumber
 
@@ -2155,6 +2157,14 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-565")]
         ThisPromoIsNotCompatibleWithAppVersion,
         // 600 to 650 resreved to ahmmad m 
+
+        [Description("Please use a different email.")]
+        [WSCEnumAttribute("-566")]
+        PleaseUseDifferentEmail,
+        [Description("This email is already in use.")]
+        [WSCEnumAttribute("-567")]
+        ThisEmailIsAlreadyInUse,
+
 
 
     }

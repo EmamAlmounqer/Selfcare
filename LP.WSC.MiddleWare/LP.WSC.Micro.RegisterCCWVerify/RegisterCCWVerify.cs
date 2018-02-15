@@ -170,7 +170,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                         {
                             DateTime expiryDate = DateTime.Parse(CreditCardInfo.ExpiryDate);
                             string ExpiryDate = expiryDate.ToString("dd/MM/yyyy HH:mm:ss");
-                            HttpClientContext.Add("Card_ExpiryDate", ExpiryDate);
+                            HttpClientContext.Add("Card_ExpiryDate", ExpiryDate); 
                         }
                         db.SaveChanges();
                     }
@@ -473,6 +473,36 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                             planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
                                         }
                                     }
+
+                                    #region ---------Home screen Notification for CC Expire----------
+
+                                    //DateTime expiryDate = DateTime.Parse(cardid.ExpiryDate);
+                                    //List<HomeScreenNotification> homeScreenNotifications = db.HomeScreenNotification.ToList();
+                                    //CommonUtilites.HomeNotificationStatusId(user.ID, homeScreenNotifications.FirstOrDefault(x => x.ID == (int)eHomeNotification.CC_About_To_Expire).DependNotificationIDs, (int)eHomeNotification.CC_About_To_Expire);
+                                    //if (expiryDate >= DateTime.Now.Date)
+                                    //{
+                                    //    db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification
+                                    //    {
+                                    //        ActiveOn = expiryDate.AddMonths(-1),
+                                    //        IsDissmissed = false,
+                                    //        RegID = user.ID,
+                                    //        ValidUntil = expiryDate,
+                                    //        HSNID = (int)eHomeNotification.CC_About_To_Expire,
+                                    //    });
+                                    //}
+
+                                    //CommonUtilites.HomeNotificationStatusId(user.ID, homeScreenNotifications.FirstOrDefault(x => x.ID == (int)eHomeNotification.CC_About_To_Expire).DependNotificationIDs, (int)eHomeNotification.CC_Expired);
+                                    //db.RegistrationHomeScreenNotification.Add(new RegistrationHomeScreenNotification
+                                    //{
+                                    //    ActiveOn = expiryDate,
+                                    //    IsDissmissed = false,
+                                    //    RegID = user.ID,
+                                    //    ValidUntil = DateTime.MaxValue,
+                                    //    HSNID = (int)eHomeNotification.CC_Expired,
+                                    //});
+
+                                    #endregion ---------Home screen Notification for CC Expire----------
+
                                     db.SaveChanges();
                                 }
                             }
@@ -702,7 +732,6 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             using (WSCEntities db = new WSCEntities())
             {
                 UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
-                var BusinessSettings = db.BusinessSettings.FirstOrDefault(x => x.Key == "CC-expiry-day-of-month-check");
 
                 var paymentgateway = new PaymentGateWayAPIs();
                 if (credit != null)

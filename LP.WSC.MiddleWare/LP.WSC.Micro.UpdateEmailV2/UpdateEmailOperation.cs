@@ -1,0 +1,49 @@
+﻿using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.UpdateEmail;
+
+namespace LP.WSC.Micro.UpdateEmailV2
+{
+    public class UpdateEmailOperation : OperationBase
+    {
+        public booleanResult UpdateEmailRequest()
+        {
+            booleanResult Response = new booleanResult();
+            string Email = null;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            UpdateEmail UpdateEmailObj = new UpdateEmail();
+            var responseCode = new ResponseCode();
+            bool result = UpdateEmailObj.UpdateEmailRequest(Email, out responseCode);
+            Response.Response = (new ValidationMsg())[responseCode].Result;
+            return Response;
+        }
+        
+        public booleanResult ConfirmUpdateEmail(string code,string newEmail)
+        {
+            booleanResult Response = new booleanResult();
+            string Email = null;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"].Trim();
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            UpdateEmail UpdateEmailObj = new UpdateEmail();
+            var responseCode = new ResponseCode();
+            bool result= UpdateEmailObj.ConfirmUpdateEmail(code, Email, newEmail, out responseCode);
+            Response.Response = (new ValidationMsg())[responseCode].Result;
+            return Response;
+        }
+    }
+}

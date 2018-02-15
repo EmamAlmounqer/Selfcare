@@ -1,0 +1,214 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.CRMIntegration;
+using System.ServiceModel.Web;
+
+namespace LP.WSC.Micro.UpdateEmailV2
+{
+    public class UpdateEmail
+    {
+        private static string _VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
+
+        public bool UpdateEmailRequest(string currentEmail, out ResponseCode responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == currentEmail && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active));
+                if (user == null)
+                {
+                    responseCode = ResponseCode.InvalidEmail;
+                    return false;
+                }
+
+                Booked_Numbers userNumber = user.Booked_Numbers.FirstOrDefault(p => p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+
+                if (userNumber == null)
+                {
+                    responseCode = ResponseCode.PhoneNumberNotFound;
+                    return false;
+                }
+
+                #region --------- Save Update-Email-Request and Generate verficationCode ----------
+
+
+                string verficationCode = string.Empty;
+                Verification existVerification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
+                if (existVerification == null)
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    db.UpdateEmailRequest.Add(new UpdateEmailRequest
+                    {
+                        Code = verficationCode,
+                        Email = user.Email,
+                        RegId = user.ID,
+                        RequestDate = DateTime.Now,
+                        CodeExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_VerficationCodeExpiryPeriod)),
+                    });
+                    db.Verification.Add(new Verification
+                    {
+                        RegID = user.ID,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)MonitoredProcesses.UpdateEamil,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_VerficationCodeExpiryPeriod)),
+                        Status = 1
+
+                    });
+                    db.SaveChanges();
+                }
+                else
+                {
+                    verficationCode = existVerification.Code;
+                }
+
+                #endregion --------- Save Update-Email-Request and Generate verficationCode ----------
+
+                #region ---------Getting DeviceId----------
+
+                string DeviceId = string.Empty;
+                if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                {
+                    DeviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                }
+                else if (ClientContext.Instance["DeviceID"] != null)
+                {
+                    DeviceId = ClientContext.Instance["DeviceID"];
+                }
+                else if (!string.IsNullOrEmpty(user.DeviceId))
+                {
+                    DeviceId = user.DeviceId;
+                }
+
+                #endregion ---------Getting DeviceId----------
+
+                #region ---------Generate Deeplink & Notification Parameters----------
+
+                DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                List<@params> param = new List<@params>();
+                param.Add(new @params { key = "email", value = user.Email });
+                param.Add(new @params { key = "code", value = verficationCode });
+
+                string Url = deepLinkingGeneration.GetDeepLinking("change_email", "change_email", param);
+                HttpClientContext.Add("URl_UpdateEmail_DP", Url);
+                HttpClientContext.Add("uniqueDeviceId", currentEmail);
+                HttpClientContext.Add("MSISDN", userNumber.BookedNumber);
+
+                #endregion ---------Generate Deeplink & Notification Parameters----------
+
+                responseCode = ResponseCode.Success;
+                return true;
+            }
+        }
+
+        public static string GeneratePin()
+        {
+            Random generator = new Random();
+            String r = generator.Next(0, 1000000).ToString("D6");
+            return r;
+        }
+
+        public bool ConfirmUpdateEmail(string code, string currentEmail, string newEmail, out ResponseCode responseCode)
+        {
+            RegexUtilities regUtil = new RegexUtilities();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == currentEmail && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active));
+                DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Code == code && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
+                List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId==user.ID).ToList();
+                Verification verification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault();
+
+                #region ---------Validations----------
+
+                if (!regUtil.IsValidEmail(newEmail))
+                {
+                    responseCode = ResponseCode.InvalidEmail;
+                    return false;
+                }
+
+                if (updateEmailRequest == null)
+                {
+                    responseCode = ResponseCode.VerificationCodeHasBeenExpired;
+                    return false;
+                }
+                else if (currentEmail.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    responseCode = ResponseCode.PleaseUseDifferentEmail;
+                    return false;
+                }
+                else if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active)))
+                {
+                    responseCode = ResponseCode.ThisEmailIsAlreadyInUse;
+                    return false;
+                }
+
+                if (verification == null || verification.Code != code)
+                {
+                    responseCode = ResponseCode.InvalidCode;
+                    return false;
+                }
+                else if (verification != null && (verification.ExpiryDate < DateTime.Now || verification.Status == 2))
+                {
+                    responseCode = ResponseCode.VerificationCodeHasBeenExpired;
+                    return false;
+                }
+
+                #endregion ---------Validations----------
+
+                else
+                {
+
+                    #region ---------Update email in selfCare DB----------
+
+                    updateEmailRequest.NewEmail = newEmail;
+                    updateEmailRequest.UpdateEmailDate = DateTime.Now;
+                    user.Email = newEmail;
+                    user.IsEmailVerified = false;
+                    foreach (var item in bookednumber)
+                    {
+                        item.Email = updateEmailRequest.NewEmail;
+                    }
+                    string CurrentsessionID = ClientContext.APISessionId();
+                    CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID);
+
+                    var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
+                    if (currentSession != null)
+                    {
+                        currentSession.APIValue = newEmail;
+                    }
+                    db.SaveChanges();
+
+                    #endregion ---------Update email in selfCare DB----------
+
+                    #region ---------Update email in CAS,CRM----------
+
+                    Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
+                    if (ActiveNumber != null)
+                    {
+                        Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
+                        CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, updateEmailRequest.NewEmail);
+                    }
+                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = user.CustomerID, emailaddress = updateEmailRequest.NewEmail });
+                    if (!string.IsNullOrWhiteSpace(user.DeviceId))
+                    {
+                        if (!CommonUtilites.UpdateNotification(user.ID, user.DeviceId, "UpdateEmail"))
+                        {
+                            LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
+                        }
+                    }
+
+                    #endregion ---------Update email in CAS,CRM----------
+
+                    responseCode = ResponseCode.Success;
+                    return true;
+                }
+            }
+        }
+    }
+}

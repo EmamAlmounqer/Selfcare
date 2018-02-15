@@ -1777,7 +1777,8 @@ namespace LP.WSC.Core.Utilites
     {
         Login = 1,
         SendResetPasswordEmail = 2,
-        ValidateAndReservePromoCode = 3
+        ValidateAndReservePromoCode = 3,
+        SendVerificationCode=4,
     }
 
     public enum MonitoringType
@@ -2362,6 +2363,10 @@ namespace LP.WSC.Core.Utilites
         OneDayForExpiry = 9,
         [EnumMember]
         OneDayForSuspension = 10,
+        [EnumMember]
+        CC_About_To_Expire = 14,
+        [EnumMember]
+        CC_Expired = 15,
     }
 
 
@@ -2486,6 +2491,8 @@ namespace LP.WSC.Core.Utilites
         ActivationSIM = 5,
         [EnumMember]
         LostSIMAndReactivate = 6,
+        [EnumMember]
+        CustomerHasSIM = 7,
     }
 
     [Serializable]
@@ -2517,6 +2524,22 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         Gold = 4,
 
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum MonitoredProcesses
+    {
+        [EnumMember]
+        resetPassword = 1,
+        [EnumMember]
+        changePassword = 2,
+        [EnumMember]
+        login = 3,
+        [EnumMember]
+        UpdateEamil = 4,
+        [EnumMember]
+        VerificationCode = 5,
     }
 
     [Serializable]
