@@ -7,7 +7,7 @@ namespace LP.WSC.Micro.DataContract.NBO.ConfirmDelivery
     public interface ISCConfirmDelivery
     {
         [OperationContract]
-        ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName,int operation);
+        ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM);
         [OperationContract]
         ConfirmdelivernowcancellationResponse ConfirmDeliverSIMNowCancellation(string deliverybookingID, string reason);
         [OperationContract]
@@ -19,8 +19,8 @@ namespace LP.WSC.Micro.DataContract.NBO.ConfirmDelivery
         [OperationContract()]
         [WebInvoke(Method = "GET",
          ResponseFormat = WebMessageFormat.Json,
-         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmDeliverSIMNow?longitude={longitude}&latitude={latitude}&navigationInstruction={navigationInstruction}&mobileNumber={mobileNumber}&customerName={customerName}&operation={operation}")]
-        ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation);
+         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmDeliverSIMNow?longitude={longitude}&latitude={latitude}&navigationInstruction={navigationInstruction}&mobileNumber={mobileNumber}&customerName={customerName}&operation={operation}&customerHasSIM={customerHasSIM}")]
+        ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, bool customerHasSIM);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",

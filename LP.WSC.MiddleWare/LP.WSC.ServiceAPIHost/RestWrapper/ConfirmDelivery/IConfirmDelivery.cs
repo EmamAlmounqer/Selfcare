@@ -13,11 +13,11 @@ namespace LP.WSC.ServiceAPIHost.RestWrapper.ConfirmDelivery
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/ConfirmDelivery/V1")]
     public interface IConfirmDelivery
     {
-        [OperationContract()]
-        [WebInvoke(Method = "GET",
-         ResponseFormat = WebMessageFormat.Json,
-         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmDeliverSIMNow?longitude={longitude}&latitude={latitude}&navigationInstruction={navigationInstruction}&mobileNumber={mobileNumber}&customerName={customerName}&operation={operation}")]
-        ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation);
+        //[OperationContract()]
+        //[WebInvoke(Method = "GET",
+        // ResponseFormat = WebMessageFormat.Json,
+        // BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmDeliverSIMNow?longitude={longitude}&latitude={latitude}&navigationInstruction={navigationInstruction}&mobileNumber={mobileNumber}&customerName={customerName}&operation={operation}")]
+        //ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",
@@ -29,11 +29,11 @@ namespace LP.WSC.ServiceAPIHost.RestWrapper.ConfirmDelivery
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/ConfirmDelivery/V2")]
     public interface IConfirmDeliveryV2
     {
-        [OperationContract()]
-        [WebInvoke(Method = "GET",
-        ResponseFormat = WebMessageFormat.Json,
-        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmDeliverSIMNow?longitude={longitude}&latitude={latitude}&navigationInstruction={navigationInstruction}&mobileNumber={mobileNumber}&customerName={customerName}&operation={operation}")]
-        ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation);
+        //[OperationContract()]
+        //[WebInvoke(Method = "GET",
+        //ResponseFormat = WebMessageFormat.Json,
+        //BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "ConfirmDeliverSIMNow?longitude={longitude}&latitude={latitude}&navigationInstruction={navigationInstruction}&mobileNumber={mobileNumber}&customerName={customerName}&operation={operation}")]
+        //ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation);
 
 
         [OperationContract()]

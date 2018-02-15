@@ -1448,7 +1448,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="RegId" Type="int" Nullable="false" />
           <Property Name="Email" Type="nvarchar" MaxLength="50" Nullable="false" />
-          <Property Name="NewEmail" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="NewEmail" Type="nvarchar" MaxLength="50" />
           <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="CodeExpiryDate" Type="datetime" Nullable="false" />
           <Property Name="RequestDate" Type="datetime" Nullable="false" />
@@ -3623,7 +3623,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="BQErrorLog" EntityType="VMWSCModel.BQErrorLog" />
           <EntitySet Name="BQMovingAudit" EntityType="VMWSCModel.BQMovingAudit" />
           <EntitySet Name="BQUser" EntityType="VMWSCModel.BQUser" />
-          <EntitySet Name="UpdateEmailRequest" EntityType="VMWSCModel.UpdateEmailRequest" />
           <EntitySet Name="Threshold" EntityType="VMWSCModel.Threshold" />
           <EntitySet Name="ThresholdTransaction" EntityType="VMWSCModel.ThresholdTransaction" />
           <AssociationSet Name="FK_ThresholdTransaction_Threshold" Association="VMWSCModel.FK_ThresholdTransaction_Threshold">
@@ -3936,10 +3935,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="Registration" EntitySet="Registration" />
             <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
-          <AssociationSet Name="FK_UpdateEmailRequest_Registration" Association="VMWSCModel.FK_UpdateEmailRequest_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="UpdateEmailRequest" EntitySet="UpdateEmailRequest" />
-          </AssociationSet>
           <AssociationSet Name="FK_UserNotificationPermissions_Registration1" Association="VMWSCModel.FK_UserNotificationPermissions_Registration1">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserNotificationPermissions" EntitySet="UserNotificationPermissions" />
@@ -3955,6 +3950,11 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <AssociationSet Name="FK_VerifyEmail_Registration" Association="VMWSCModel.FK_VerifyEmail_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="VerifyEmail" EntitySet="VerifyEmail" />
+          </AssociationSet>
+          <EntitySet Name="UpdateEmailRequest" EntityType="VMWSCModel.UpdateEmailRequest" />
+          <AssociationSet Name="FK_UpdateEmailRequest_Registration" Association="VMWSCModel.FK_UpdateEmailRequest_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="UpdateEmailRequest" EntitySet="UpdateEmailRequest" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AuditLog">
@@ -5366,20 +5366,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Type="String" Name="Email" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Type="String" Name="PhotoURl" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
         </EntityType>
-        <EntityType Name="UpdateEmailRequest">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Type="Int32" Name="ID" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Type="Int32" Name="RegId" Nullable="false" />
-          <Property Type="String" Name="Email" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="NewEmail" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="Code" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="DateTime" Name="CodeExpiryDate" Nullable="false" Precision="3" />
-          <Property Type="DateTime" Name="RequestDate" Nullable="false" Precision="3" />
-          <Property Type="DateTime" Name="UpdateEmailDate" Precision="3" />
-          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_UpdateEmailRequest_Registration" FromRole="UpdateEmailRequest" ToRole="Registration" />
-        </EntityType>
         <EntityType Name="Threshold">
           <Key>
             <PropertyRef Name="Id" />
@@ -6664,11 +6650,11 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <NavigationProperty Name="SocialQueueHistory" Relationship="VMWSCModel.FK_SocialQueueHistory_Registration" FromRole="Registration" ToRole="SocialQueueHistory" />
           <NavigationProperty Name="SubscribeBilling" Relationship="VMWSCModel.FK_SubscribeBilling_Registration" FromRole="Registration" ToRole="SubscribeBilling" />
           <NavigationProperty Name="Threshold" Relationship="VMWSCModel.FK_Threshold_Registration" FromRole="Registration" ToRole="Threshold" />
-          <NavigationProperty Name="UpdateEmailRequest" Relationship="VMWSCModel.FK_UpdateEmailRequest_Registration" FromRole="Registration" ToRole="UpdateEmailRequest" />
           <NavigationProperty Name="UserNotificationPermissions" Relationship="VMWSCModel.FK_UserNotificationPermissions_Registration1" FromRole="Registration" ToRole="UserNotificationPermissions" />
           <NavigationProperty Name="UserSignature" Relationship="VMWSCModel.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="VMWSCModel.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="VMWSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
+          <NavigationProperty Name="UpdateEmailRequest" Relationship="VMWSCModel.FK_UpdateEmailRequest_Registration" FromRole="Registration" ToRole="UpdateEmailRequest" />
         </EntityType>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
@@ -6910,18 +6896,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_UpdateEmailRequest_Registration">
-          <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
-          <End Type="VMWSCModel.UpdateEmailRequest" Role="UpdateEmailRequest" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UpdateEmailRequest">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_UserNotificationPermissions_Registration1">
           <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
           <End Type="VMWSCModel.UserNotificationPermissions" Role="UserNotificationPermissions" Multiplicity="*" />
@@ -6967,6 +6941,32 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Principal>
             <Dependent Role="VerifyEmail">
               <PropertyRef Name="AccountID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="UpdateEmailRequest">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="Email" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="NewEmail" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CodeExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RequestDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="UpdateEmailDate" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_UpdateEmailRequest_Registration" FromRole="UpdateEmailRequest" ToRole="Registration" />
+        </EntityType>
+        <Association Name="FK_UpdateEmailRequest_Registration">
+          <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="VMWSCModel.UpdateEmailRequest" Role="UpdateEmailRequest" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UpdateEmailRequest">
+              <PropertyRef Name="RegId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -8012,20 +8012,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="UpdateEmailRequest">
-            <EntityTypeMapping TypeName="VMWSCModel.UpdateEmailRequest">
-              <MappingFragment StoreEntitySet="UpdateEmailRequest">
-                <ScalarProperty Name="UpdateEmailDate" ColumnName="UpdateEmailDate" />
-                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
-                <ScalarProperty Name="CodeExpiryDate" ColumnName="CodeExpiryDate" />
-                <ScalarProperty Name="Code" ColumnName="Code" />
-                <ScalarProperty Name="NewEmail" ColumnName="NewEmail" />
-                <ScalarProperty Name="Email" ColumnName="Email" />
-                <ScalarProperty Name="RegId" ColumnName="RegId" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="Threshold">
             <EntityTypeMapping TypeName="VMWSCModel.Threshold">
               <MappingFragment StoreEntitySet="Threshold">
@@ -8721,6 +8707,20 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
                 <ScalarProperty Name="IDNumber" ColumnName="IDNumber" />
                 <ScalarProperty Name="Password" ColumnName="Password" />
                 <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UpdateEmailRequest">
+            <EntityTypeMapping TypeName="VMWSCModel.UpdateEmailRequest">
+              <MappingFragment StoreEntitySet="UpdateEmailRequest">
+                <ScalarProperty Name="UpdateEmailDate" ColumnName="UpdateEmailDate" />
+                <ScalarProperty Name="RequestDate" ColumnName="RequestDate" />
+                <ScalarProperty Name="CodeExpiryDate" ColumnName="CodeExpiryDate" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="NewEmail" ColumnName="NewEmail" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

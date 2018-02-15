@@ -122,7 +122,6 @@
         <EntityTypeShape EntityType="VMWSCModel.BQErrorLog" Width="1.5" PointX="20.75" PointY="7.75" />
         <EntityTypeShape EntityType="VMWSCModel.BQMovingAudit" Width="1.5" PointX="20.75" PointY="10.75" />
         <EntityTypeShape EntityType="VMWSCModel.BQUser" Width="1.5" PointX="20.75" PointY="13.75" />
-        <EntityTypeShape EntityType="VMWSCModel.UpdateEmailRequest" Width="1.5" PointX="3" PointY="71" />
         <EntityTypeShape EntityType="VMWSCModel.Threshold" Width="1.5" PointX="3" PointY="27.375" />
         <EntityTypeShape EntityType="VMWSCModel.ThresholdTransaction" Width="1.5" PointX="5.25" PointY="27.5" />
         <AssociationConnector Association="VMWSCModel.FK_ThresholdTransaction_Threshold" />
@@ -237,11 +236,12 @@
         <AssociationConnector Association="VMWSCModel.FK_SocialQueueHistory_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_SubscribeBilling_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_Threshold_Registration" />
-        <AssociationConnector Association="VMWSCModel.FK_UpdateEmailRequest_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_UserNotificationPermissions_Registration1" />
         <AssociationConnector Association="VMWSCModel.FK_UserSignature_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_Verification_Registration" />
         <AssociationConnector Association="VMWSCModel.FK_VerifyEmail_Registration" />
+        <EntityTypeShape EntityType="VMWSCModel.UpdateEmailRequest" Width="1.5" PointX="18" PointY="107.75" />
+        <AssociationConnector Association="VMWSCModel.FK_UpdateEmailRequest_Registration" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
