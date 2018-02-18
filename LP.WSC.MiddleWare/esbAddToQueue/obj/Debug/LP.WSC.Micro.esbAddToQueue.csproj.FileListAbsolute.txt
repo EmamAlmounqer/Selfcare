@@ -221,3 +221,4 @@ C:\Git\UAE\scapi\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddTo
 C:\Git\UAE\scapi\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.dll
 C:\Git\UAE\scapi\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.pdb
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\esbAddToQueue\bin\RestSharp.dll
+F:\git_Middlwware.dubai\LP.WSC.MiddleWare\esbAddToQueue\bin\RestSharp.dll

@@ -72,7 +72,7 @@ namespace LP.WSC.Micro.SubscribePlansV2
                 {
                     using (POPlanServices Client = new POPlanServices())
                     {
-                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit.CreditID, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId) }, ServiceIds = ID.ToIntegerList() }, out resultCode);
+                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit.CreditID, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId) }, ServiceIds = ID.ToIntegerList(),ProcessAction=eProcessAction.DirectSubscribe }, out resultCode);
                         foreach (var item in paymentHistory)
                         {
                             if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)

@@ -28,6 +28,7 @@
     <MetadataFile FileName="PlanServices2.xsd" MetadataType="Schema" ID="7f2e905a-0e29-4da1-8772-d5aa43b5427e" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" />
     <MetadataFile FileName="PlanServices3.xsd" MetadataType="Schema" ID="62904ab2-cab0-47dd-b55e-c1707c5713dc" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" />
     <MetadataFile FileName="PlanServices4.xsd" MetadataType="Schema" ID="7626b9ae-b00e-4b6e-a533-a4edb0d4207d" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd0" />
+    <MetadataFile FileName="PlanServices6.xsd" MetadataType="Schema" ID="f581dcce-2d24-4ca1-9ac0-6c78db5ebc58" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" />
     <MetadataFile FileName="PlanServices5.xsd" MetadataType="Schema" ID="85cfc1a4-bff4-45ec-9c6b-fd868d44a354" SourceId="1" SourceUrl="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" />
   </Metadata>
   <Extensions>

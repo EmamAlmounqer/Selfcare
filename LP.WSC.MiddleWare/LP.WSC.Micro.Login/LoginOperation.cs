@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.Login
         private int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
+        private bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private ResponseResult Result;
         private ValidationMsg validationMsg;
 
@@ -142,6 +143,7 @@ namespace LP.WSC.Micro.Login
                         {
 
                             EmailAddress = Email,
+                            IsEmailVerified= user.IsEmailVerified,
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
@@ -416,7 +418,7 @@ namespace LP.WSC.Micro.Login
                             {
                                 Verification verification = db.Verification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == logindata.Profile.UID);
                                 if (verification == null || (verification != null && verification.ExpiryDate < DateTime.Now))
-                                    if (SkipPassword != true)
+                                    if (SkipPassword != true && !SkipVerificationEmail)
                                         client.SendResetPasswordEmail(Email);
                             }
                         }

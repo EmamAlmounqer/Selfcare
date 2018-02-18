@@ -69,6 +69,7 @@ namespace LP.WSC.Micro.GetUserProfile
 
                         };
 
+                        userdata.CardExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddDays(10));
                         if (LoginProvider != null)
                         {
 

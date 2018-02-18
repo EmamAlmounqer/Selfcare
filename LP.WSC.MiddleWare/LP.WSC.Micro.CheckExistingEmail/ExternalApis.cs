@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.ExternalApis
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId);
                         if (saveplan != null)
                         {
-                            var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
+                            //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
                             SavedPlanResponseObj.Plan = new Plan
                             {
                                 Ids = saveplan.SubscriptionTypeIDs,
@@ -221,6 +221,10 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount);
                                 promoCode = bookednumbers;
+                            }
+                            if(! string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
+                            {
+                                SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
                             }
                             //else
                             //{
@@ -278,6 +282,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             SavedPlanResponseObj.PaymentTransactionId = saveplan.ServicePayment.PaymentTransactionId;
                         }
+                       
                         else
                         {
                             ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);

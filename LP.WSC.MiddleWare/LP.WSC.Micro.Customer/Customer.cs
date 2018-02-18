@@ -182,7 +182,7 @@ namespace LP.WSC.Micro.Customer
                                         if (item.Name.ToUpper() == MGMTypePromotion.MGM.ToString() || item.Name.ToUpper() == MGMTypePromotion.REFEREEPROMOTION.ToString())
                                             promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = MGMInitialValue.ToString() });
                                         else if(item.Name.ToUpper() == MGMTypePromotion.Recurring.ToString().ToUpper())
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.Recurring.ToString()+".1GB", Value = RecurringInitialValue.ToString() });
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = RecurringInitialValue.ToString() });
                                         else
                                             promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = item.Value });
                                     }

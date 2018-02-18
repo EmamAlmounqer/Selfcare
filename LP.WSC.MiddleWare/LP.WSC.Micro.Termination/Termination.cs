@@ -15,6 +15,7 @@ namespace LP.WSC.Micro.Termination
     public class Termination
     {
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+        private int NumberOfHoursAfterTerminationRequested = Convert.ToInt32(ConfigurationManager.AppSettings.Get("NumberOfHoursAfterTerminationRequested"));
         /// <summary>
         /// Termination Account immediately
         /// </summary>
@@ -27,7 +28,7 @@ namespace LP.WSC.Micro.Termination
             Core.CASService.BusinessBaseResponse NumberChangeResult = null;
             using (WSCEntities db = new WSCEntities())
             {
-                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && !x.IsActive);
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
 
                 if (registration != null)
                 {
@@ -145,10 +146,13 @@ namespace LP.WSC.Micro.Termination
                                         TerminationAccount(regId, out responseCode);
                                         return true;
                                     }
-                                    else
-                                    if (AddToQueue(registration.Email, DateTimeOffset.Parse(nextrenewaldetails.NextRenewalDate.ToString()).UtcDateTime))
+                                    else if (AddToQueue(registration.Email, DateTimeOffset.Parse(nextrenewaldetails.NextRenewalDate.ToString()).UtcDateTime))
                                     {
-
+                                        //TimeSpan difference = nextrenewaldetails.NextRenewalDate - DateTime.Now;
+                                        //if (difference.TotalHours >= NumberOfHoursAfterTerminationRequested)
+                                        //{
+                                        //    AddToQueue(registration.Email, DateTimeOffset.Parse(DateTime.Now.AddHours(NumberOfHoursAfterTerminationRequested).ToString()).UtcDateTime);
+                                        //}
                                         HttpClientContext.Add("SCHEDULEDTERMINATIONDATE", Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString()).ToString("dd/MM/yyyy HH:mm:ss"));
                                         ScheduleHistory schedulehistory = new ScheduleHistory()
                                         {

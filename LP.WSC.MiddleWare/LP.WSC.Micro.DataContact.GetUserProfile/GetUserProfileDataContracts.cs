@@ -768,6 +768,13 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         public string RefererCode { get; set; }
         [DataMember]
         public VATDetails VATDetails { get; set; }
+
+        [DataMember]
+        public bool IsEmailVerified { get; set; }
+
+        [DataMember]
+        public string CardExpiryDate { get; set; }
+
         [DataMember]
         public Dictionary<string, bool> FlowStatusFlages { get; set; }
 

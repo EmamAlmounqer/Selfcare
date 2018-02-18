@@ -59,6 +59,7 @@ namespace LP.WSC.Core.Utilites
         private static int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private static string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
         private static string DateFormat = System.Configuration.ConfigurationManager.AppSettings["DateFormat"]?? "dd-MM-yyyy HH:mm:ss";
+        private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         #region =============== Members ================
 
         // private string htmlpathEn = ConfigurationManager.AppSettings.Get(@"htmlpathEn");
@@ -727,7 +728,7 @@ namespace LP.WSC.Core.Utilites
                     status = (int)FlowStatus.NoPlanSelected;
                     return status;
                 }
-                else if (!user.IsEmailVerified && !isSocialLogin)
+                else if (!user.IsEmailVerified && !isSocialLogin && !SkipVerificationEmail)
                 {
                     status = (int)FlowStatus.EmailNotVerified;
                     return status;
@@ -1184,7 +1185,7 @@ namespace LP.WSC.Core.Utilites
                     status = (int)FlowStatus.NoPlanSelected;
                     return status;
                 }
-                else if (!user.IsEmailVerified && !isSocialLogin)
+                else if (!user.IsEmailVerified && !isSocialLogin && !SkipVerificationEmail)
                 {
                     status = (int)FlowStatus.EmailNotVerified;
                     return status;
