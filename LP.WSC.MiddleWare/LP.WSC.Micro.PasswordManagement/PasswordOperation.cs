@@ -387,8 +387,11 @@ namespace LP.WSC.Micro.PasswordManagement
                     {
                         if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
                         {
-                            verficationTbl.Registration.IsEmailVerified = true;
-                            db.SaveChanges();
+                            if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode)
+                            {
+                                verficationTbl.Registration.IsEmailVerified = true;
+                                db.SaveChanges();
+                            }
                             return (new ValidationMsg())[ResponseCode.Success].Result;
                         }
                         else
@@ -498,7 +501,7 @@ namespace LP.WSC.Micro.PasswordManagement
             HttpClientContext.Add("BookedNumber", BookedNumber);
             param.Add(new @params { key = "email", value = email });
             param.Add(new @params { key = "code", value = verficationCode });
-           string Url = deepLinkingGeneration.GetDeepLinking("verify_email_only", "verify_email", param);
+           string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
 
             #endregion ---------Generate Deeplink & Notification Parameters----------
