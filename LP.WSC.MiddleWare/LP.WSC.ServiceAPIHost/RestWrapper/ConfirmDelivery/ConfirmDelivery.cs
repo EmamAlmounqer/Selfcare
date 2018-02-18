@@ -29,15 +29,15 @@ namespace LP.WSC.ServiceAPIHost.RestWrapper.ConfirmDelivery
             return returnData;
         }
 
-        ConfirmDeliveryResponse IConfirmDelivery.ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName,int operation)
-        {
-            ConfirmDeliveryResponse returnData = null;
-            service.Use(client =>
-            {
-                returnData = client.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber,customerName,operation);
-            });
-            return returnData;
-        }
+        //ConfirmDeliveryResponse IConfirmDelivery.ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName,int operation)
+        //{
+        //    ConfirmDeliveryResponse returnData = null;
+        //    service.Use(client =>
+        //    {
+        //        returnData = client.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber,customerName,operation);
+        //    });
+        //    return returnData;
+        //}
 
       
     }
@@ -65,15 +65,15 @@ namespace LP.WSC.ServiceAPIHost.RestWrapper.ConfirmDelivery
             return returnData;
         }
 
-        ConfirmDeliveryResponse IConfirmDeliveryV2.ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation)
-        {
-            ConfirmDeliveryResponse returnData = null;
-            service.Use(client =>
-            {
-                returnData = client.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName,operation);
-            });
-            return returnData;
-        }
+        //ConfirmDeliveryResponse IConfirmDeliveryV2.ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation)
+        //{
+        //    ConfirmDeliveryResponse returnData = null;
+        //    service.Use(client =>
+        //    {
+        //        returnData = client.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName,operation);
+        //    });
+        //    return returnData;
+        //}
 
 
     }

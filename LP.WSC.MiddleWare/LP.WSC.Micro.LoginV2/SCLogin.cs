@@ -23,6 +23,10 @@ namespace LP.WSC.Micro.LoginV2
 
         }
 
+        public GetEmailByTokenResponse GetEmailByToken(string token, SocialMediaType socialMediaType)
+        {
+            return new GetEmailByTokenResponse();
+        }
 
         public LoginData Login(string Email, string Password,string Lang)
         {

@@ -10,17 +10,5 @@ namespace LP.WSC.Micro.DataContact.PasswordManagement
         {
         }
 
-    [Serializable]
-    [DataContract]
-    public enum MonitoredProcesses
-    {
-        [EnumMember]
-        resetPassword = 1,
-        [EnumMember]
-        changePassword = 2,
-        [EnumMember]
-        login = 3,
-        [EnumMember]
-        UpadateEamil = 4,
-    } 
+
 }

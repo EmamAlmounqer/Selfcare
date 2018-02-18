@@ -90,6 +90,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string DeviceId { set; get; }
         [DataMember]
         public bool IsAccountRecovery { set; get; }
+        [DataMember]
+        public string ChannelId { set; get; }
+        [DataMember]
+        public bool CustomerHasSIM { set; get; }
 
 
     }
@@ -241,6 +245,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int Opreation { set; get; }
         [DataMember]
         public string OpreationDescription { set; get; }
+        [DataMember]
+        public bool CustomerHasSIM { set; get; }
+
     }
 
     [Serializable]
@@ -872,4 +879,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
 
     }
+    [Serializable]
+    [DataContract]
+    public class GetCustomerChannelResponse : ReturnResponse
+    {
+        [DataMember]
+        public string ChannelId { set; get; }
+    }
+
 }

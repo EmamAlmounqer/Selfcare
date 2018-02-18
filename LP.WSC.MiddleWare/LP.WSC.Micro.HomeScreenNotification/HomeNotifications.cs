@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.HomeNotifications
                                 {
                                     Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text });
                                 }
-                                if (userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire || userNotification.HSNID == (int)eHomeNotification.IdExpired)
+                                if (userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire || userNotification.HSNID == (int)eHomeNotification.IdExpired)// || userNotification.HSNID == (int)eHomeNotification.CC_About_To_Expire)
                                 {
                                     string NotificationText = string.Empty;
                                     if ((userNotification.ValidUntil - DateTime.Now).Value.Days == 0 && userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire)
@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.HomeNotifications
                                     }
                                     else
                                     {
-                                        NotificationText = string.Format(userNotification.HomeScreenNotification.TextEn, (userNotification.ValidUntil - DateTime.Now).Value.Days);
+                                        NotificationText = string.Format(userNotification.HomeScreenNotification.TextEn, (userNotification.ValidUntil - DateTime.Now.Date).Value.Days);
                                     }
                                     HomeNotificationObj.HomeNotifications.Add(new HomeNotification()
                                     {

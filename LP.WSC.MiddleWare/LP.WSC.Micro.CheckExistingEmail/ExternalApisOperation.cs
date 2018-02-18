@@ -774,9 +774,7 @@ namespace LP.WSC.Micro.ExternalApis
         /// check is the Account Recovery in mode
         /// </summary>
         /// <param name="email">Email</param>
-        /// <param name="msisdn">Phone number</param>
-        /// <param name="vanityLevel">Vanity level</param>
-        /// <returns>Reservation response</returns>
+        /// <returns>booleanResult response</returns>
         public booleanResult IsAccountRecovery(string email)
         {
             var responseCode = new ResponseCode();
@@ -789,5 +787,19 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+
+        /// <summary>
+        /// to retrieve the customer platform (Android, iOS)
+        /// </summary>
+        /// <param name="email">email address</param>
+        /// <returns></returns>
+        public GetCustomerChannelResponse GetCustomerChannel(string email)
+        {
+            var externalApi = new ExternalApis();
+            GetCustomerChannelResponse response = new GetCustomerChannelResponse();
+            response.ChannelId = externalApi.GetCustomerChannel(email);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
     }
 }

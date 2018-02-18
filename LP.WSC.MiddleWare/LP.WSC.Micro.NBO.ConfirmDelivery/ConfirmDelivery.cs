@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private int NumberOfCancelDeliveryWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfCancelDeliveryWithoutFee"] ?? "5");
         private string InvoiceDescription = System.Configuration.ConfigurationManager.AppSettings["InvoiceDescription"];
-        public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, out string Response_Code)
+        public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email,bool customerHasSIM, out string Response_Code)
         {
             ConfirmDeliveryResponse ConfirmDeliveryResponseobj = new ConfirmDeliveryResponse();
             DeliveryCommunicator.ProductsResponse ProductsResponseobj = new DeliveryCommunicator.ProductsResponse();
@@ -41,26 +41,33 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
             if (ClientContext.Instance["Email"] != null)
                 param.Add(new @params { key = "email", value = ClientContext.Instance["Email"] });
 
-            if (operation != (int)OperationType.ActivationSIM && operation != (int)OperationType.VerificationOnly && operation != (int)OperationType.LostSIM)
+            if (!customerHasSIM)
             {
-                LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
-                Response_Code = "-3";
-                return ConfirmDeliveryResponseobj;
-            }
-            using (WSCEntities db = new WSCEntities())
-            {
-                Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
-                if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
+                if (operation != (int)OperationType.ActivationSIM && operation != (int)OperationType.VerificationOnly && operation != (int)OperationType.LostSIM)
                 {
-                    operation = (int)OperationType.ActivationSIM;
+                    LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
+                    Response_Code = "-3";
+                    return ConfirmDeliveryResponseobj;
                 }
-                else
+                using (WSCEntities db = new WSCEntities())
                 {
-                    if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecovery)
+                    Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
+                    if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
                     {
-                        operation = (int)OperationType.LostSIM;
+                        operation = (int)OperationType.ActivationSIM;
+                    }
+                    else
+                    {
+                        if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecovery)
+                        {
+                            operation = (int)OperationType.LostSIM;
+                        }
                     }
                 }
+            }
+            else
+            {
+                operation = (int)OperationType.CustomerHasSIM;
             }
 
                 using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())

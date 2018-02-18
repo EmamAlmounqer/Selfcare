@@ -16,6 +16,8 @@ namespace LP.WSC.Micro.DataContact.PasswordManagement
         booleanResult VerifyPassword(string Password);
         [OperationContract]
         booleanResult ValidateVerificationCode(string code, string email);
+        [OperationContract]
+        booleanResult SendVerificationCode(string email);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Password/V1")]
@@ -47,5 +49,11 @@ namespace LP.WSC.Micro.DataContact.PasswordManagement
         [WebInvoke(Method = "GET", ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Bare,
         UriTemplate = "ValidateVerificationCode?code={code}&email={email}")]
         booleanResult ValidateVerificationCode(string code, string email);
+
+        [OperationContract]
+        [WebInvoke(Method = "GET", ResponseFormat = WebMessageFormat.Json, BodyStyle = WebMessageBodyStyle.Bare,
+        UriTemplate = "SendVerificationCode?email={email}")]
+        booleanResult SendVerificationCode(string email);
+
     }
 }

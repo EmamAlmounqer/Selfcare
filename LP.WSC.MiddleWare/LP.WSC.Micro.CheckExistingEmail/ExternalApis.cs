@@ -479,6 +479,9 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.RegistrationDate = UserReg.DateTime;
                     CustomerDetailsResponseobj.DeviceId = UserReg.DeviceId;
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
+                    CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
+                    CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
+
                     return CustomerDetailsResponseobj;
                 }
                 else
@@ -491,14 +494,14 @@ namespace LP.WSC.Micro.ExternalApis
 
         public CheckOperation checkRequestedOperation(string email, out int responseCode)
         {
-            CheckOperation opreation = null;
+            CheckOperation opreation = new CheckOperation();
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.Email == email);
                 if (user != null)
                 {
-                  
-                    opreation = new CheckOperation();
+                    opreation.CustomerHasSIM = IsCustomerHasSIM(user);
+
                     if (user.AccountStatus == (int)AccountStatus.AccountRecovery)
                     {
                         opreation.Opreation = (int)OperationType.LostSIM;
@@ -2895,6 +2898,12 @@ namespace LP.WSC.Micro.ExternalApis
                 return registration.ID;
             }
         }
+
+        /// <summary>
+        /// check is the Account Recovery in mode
+        /// </summary>
+        /// <param name="email">Email</param>
+        /// <returns></returns>
         public bool IsAccountRecovery(string email, out ResponseCode responseCode)
         {
             using (var db = new WSCEntities())
@@ -2917,6 +2926,39 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-    }
 
+        /// <summary>
+        /// to retrieve the customer platform (Android, iOS)
+        /// </summary>
+        /// <param name="email">email address</param>
+        /// <returns></returns>
+        public string GetCustomerChannel(string email)
+        {
+            string ChannelId = null;
+            using (var db = new WSCEntities())
+            {
+                WSCAPISession session = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.APIKey == "Email" && p.APIValue == email);
+                if (session != null)
+                {
+                    WSCAPISession channel = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(p => p.WSCAPISessionID == session.WSCAPISessionID && p.APIKey == "ChannelID");
+                    if (channel != null && channel.APIValue != null)
+                    {
+                        ChannelId = channel.APIValue;
+                    }
+                }
+                return ChannelId;
+            }
+        }
+
+        private bool IsCustomerHasSIM(Registration user)
+        {
+            DataAccess.DeliveryRequest deliveryRequest = user.DeliveryRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.OperationType == (int)OperationType.CustomerHasSIM && p.RequestStatus == 3);
+            if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddHours(6) > DateTime.Now)
+            {
+                return true;
+            }
+            return false;
+        }
+    }
 }
+

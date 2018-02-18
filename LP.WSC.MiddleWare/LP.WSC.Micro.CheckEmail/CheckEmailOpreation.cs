@@ -15,7 +15,8 @@ namespace LP.WSC.Micro.CheckEmail
         private string APIURl = ConfigurationManager.AppSettings["APIURl"];
         private string APIKey = ConfigurationManager.AppSettings["APIKey"];
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
-     
+        private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
+
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
         {
@@ -48,14 +49,13 @@ namespace LP.WSC.Micro.CheckEmail
                     {
                         status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
                     }
-                    else if  (user.IsEmailVerified == false)
+                    else if (user.IsEmailVerified == false && string.IsNullOrEmpty(user.Password) && !SkipVerificationEmail)
                     {
                         status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
                     }
                     else if (!string.IsNullOrEmpty(user.Password))
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
-
                     }
                     else
                     {

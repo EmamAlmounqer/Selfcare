@@ -72,10 +72,10 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
         /// <param name="customerName">customer Name</param>
         /// <param name="operation">type of operation</param>
         /// <returns></returns>
-        public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber,string customerName,int operation)
+        public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber,string customerName,int operation,bool customerHasSIM)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { {"longitude", longitude }, {"latitude", latitude }, {"navigationInstruction", navigationInstruction }, {"mobileNumber", mobileNumber } , {"customerName", customerName }, { "operation", operation } };
+            var param = new Dictionary<string, object> { {"longitude", longitude }, {"latitude", latitude }, {"navigationInstruction", navigationInstruction }, {"mobileNumber", mobileNumber } , {"customerName", customerName }, { "operation", operation }, { "customerHasSIM", customerHasSIM } };
             ConfirmDeliveryResponse returnParam = new ConfirmDeliveryResponse();
 
             using (Audit audit = new Audit(param, () => returnParam))
@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                 {
                     using (ConfirmDeliveryOpreation opration = new ConfirmDeliveryOpreation())
                     {
-                        returnParam = opration.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber,customerName,operation);
+                        returnParam = opration.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber,customerName,operation, customerHasSIM);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmDeliveryNow");
                         return returnParam;
