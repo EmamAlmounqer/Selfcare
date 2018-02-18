@@ -306,6 +306,18 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.ScheduledCustomerPromotion.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\PlanServices\PlanServices.wsdl" />
     <None Include="Service References\PlanServices\PlanServices.xsd">
       <SubType>Designer</SubType>
@@ -323,6 +335,9 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\PlanServices5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\Reference.svcmap">

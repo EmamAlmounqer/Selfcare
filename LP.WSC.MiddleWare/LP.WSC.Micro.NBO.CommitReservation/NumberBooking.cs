@@ -28,6 +28,8 @@ namespace LP.WSC.Micro.NBO.CommitReservation
         private int Termination = (int)ReservationType.Termination;
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
+        private string MGMInitialValue = System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"];
+        private string RecurringInitialValue = System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"];
         public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
             #region ----------- members ----------
@@ -44,22 +46,32 @@ namespace LP.WSC.Micro.NBO.CommitReservation
             string Email = ClientContext.Instance["Email"].Trim();
             using (WSCEntities db = new WSCEntities())
             {
-                var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+               
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
-                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x=>x.RegId == regId);  
+                var bookednumbersisactive = registrationTbl.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x=>x.RegId == regId);
+                var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
+                if(Commitnumber != null && Commitnumber?.PromoCode.PromoDiscount.DiscountTypeID == (int) DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
+                {
+                    HttpClientContext.Add("DATABONUS", MGMInitialValue);
+                }
+                else if(Commitnumber != null && Commitnumber?.PromoCode.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
+                {
+                    HttpClientContext.Add("DATABONUS", RecurringInitialValue);
+                }
                 if (bookednumbersisactive != null)
                 {
-                    HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
-                    if (registrationTbl.ChannelID.ToUpper() == "DST")
+                    HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber );
+                    if (registrationTbl.ChannelID.ToUpper() == "DST" )
                     {
-                        if (bookednumbersisactive.PromotionID != null)
+                        if (bookednumbersisactive.PromotionID != null && bookednumbersisactive?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                             GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(),true,true);
                         else
                             GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
                     }
                     else
                     {
-                        if (bookednumbersisactive.PromotionID != null)
+                        if (bookednumbersisactive.PromotionID != null && bookednumbersisactive?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                             GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
                         else
                             GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
@@ -118,7 +130,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                         {
                             #region ----------------- if number is free committed directly --------------------
                             Commit(booked_numbers, db, out MSISDN);
-                            if (booked_numbers.PromotionID != null)
+                            if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                                 GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
                             else
                                 GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
@@ -134,12 +146,12 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             {
                                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                                 if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                    if (booked_numbers.PromotionID != null)
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
                                     else
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
                                 else {
-                                    if (booked_numbers.PromotionID != null)
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
                                     else
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
@@ -149,13 +161,13 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             else
                             {
                                 if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                    if (booked_numbers.PromotionID != null)
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true);
                                     else
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true);
                                 else
                                 {
-                                    if (booked_numbers.PromotionID != null)
+                                    if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
                                     else
                                         GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);
@@ -284,7 +296,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                             db.SaveChanges();
 
                             responseCode = 0;
-                            if (booked_numbers.PromotionID != null)
+                            if (booked_numbers.PromotionID != null && booked_numbers?.PromoCode?.PromoDiscount?.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.AmountDiscount)
                                 GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false);
                             else
                                 GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false);

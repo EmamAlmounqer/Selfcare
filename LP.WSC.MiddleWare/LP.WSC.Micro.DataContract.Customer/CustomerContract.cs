@@ -107,7 +107,7 @@ namespace LP.WSC.Micro.DataContract.Customer
         [EnumMember]
         MGM = 1,
         [EnumMember]
-        Recurring = 2,
+        RecurringData = 2,
     }
 
     [DataContract]

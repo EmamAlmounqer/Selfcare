@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="2df1da0b-083e-437b-a621-8025433d23a9" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="PasswordMGMT4.xsd" MetadataType="Schema" ID="e0d0a19e-1f8d-4cfe-a541-84e335d08e8d" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd3" />
+    <MetadataFile FileName="PasswordMGMT41.xsd" MetadataType="Schema" ID="f0a1205c-bad1-4524-9e05-1b5464972c90" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd4" />
+    <MetadataFile FileName="PasswordMGMT.wsdl" MetadataType="Wsdl" ID="0c1bb399-3896-49e5-a555-87250f3e32d0" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="PasswordMGMT42.xsd" MetadataType="Schema" ID="4c141d1d-49d8-4bd0-9722-f9552aa8e83d" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd2" />
+    <MetadataFile FileName="PasswordMGMT43.xsd" MetadataType="Schema" ID="87fbc712-e033-4f6d-8999-5c6c1dfcbe32" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd1" />
+    <MetadataFile FileName="PasswordMGMT44.xsd" MetadataType="Schema" ID="7c99ef57-f864-40f7-b7f9-557ee90d58d1" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?xsd=xsd0" />
+    <MetadataFile FileName="PasswordMGMT1.disco" MetadataType="Disco" ID="77a95ff1-f663-4fb4-afc2-ff652b09c941" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?disco" />
+    <MetadataFile FileName="SCPassword1.wsdl" MetadataType="Wsdl" ID="ecaaca79-aed3-46f2-b482-99ff9bb0bbbb" SourceId="1" SourceUrl="http://10.6.1.67/WSCRestAPI/PasswordManagment/v1/PasswordMGMT.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

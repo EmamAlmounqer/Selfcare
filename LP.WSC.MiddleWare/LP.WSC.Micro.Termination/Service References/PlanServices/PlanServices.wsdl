@@ -15,6 +15,7 @@
       <xsd:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
       <xsd:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
       <xsd:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanServices_GetAvailableServices_InputMessage">
@@ -155,6 +156,12 @@
   <wsdl:message name="IPlanServices_GetBoosters_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetBoostersResponse" />
   </wsdl:message>
+  <wsdl:message name="IPlanServices_GetBoostersById_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoostersById" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetBoostersById_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetBoostersByIdResponse" />
+  </wsdl:message>
   <wsdl:message name="IPlanServices_SetExhaustToPlan_InputMessage">
     <wsdl:part name="parameters" element="tns:SetExhaustToPlan" />
   </wsdl:message>
@@ -269,6 +276,12 @@
   <wsdl:message name="IPlanServices_GetPromotionEquation_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetPromotionEquationResponse" />
   </wsdl:message>
+  <wsdl:message name="IPlanServices_ValidateCustomerPromotionEquation_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateCustomerPromotionEquation" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_ValidateCustomerPromotionEquation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateCustomerPromotionEquationResponse" />
+  </wsdl:message>
   <wsdl:message name="IPlanServices_NotifyDataRoamingBeforeExpiry_InputMessage">
     <wsdl:part name="parameters" element="tns:NotifyDataRoamingBeforeExpiry" />
   </wsdl:message>
@@ -317,6 +330,18 @@
   <wsdl:message name="IPlanServices_UpdateCustomerEmail_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateCustomerEmailResponse" />
   </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyOnlinePaymentSREProcessStart_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentSREProcessStart" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyOnlinePaymentSREProcessStart_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentSREProcessStartResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CheckAbilityToPurchaseService_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseService" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_CheckAbilityToPurchaseService_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseServiceResponse" />
+  </wsdl:message>
   <wsdl:message name="IPlanServices_SubscribeByTxdId_InputMessage">
     <wsdl:part name="parameters" element="tns:SubscribeByTxdId" />
   </wsdl:message>
@@ -364,6 +389,24 @@
   </wsdl:message>
   <wsdl:message name="IPlanServices_CalculatePlanRecommendation_OutputMessage">
     <wsdl:part name="parameters" element="tns:CalculatePlanRecommendationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_Test_InputMessage">
+    <wsdl:part name="parameters" element="tns:Test" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_Test_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TestResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_TestResumeLog_InputMessage">
+    <wsdl:part name="parameters" element="tns:TestResumeLog" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_TestResumeLog_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TestResumeLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetScheduledCustomerPromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotion" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetScheduledCustomerPromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotionResponse" />
   </wsdl:message>
   <wsdl:portType name="IPlanServices">
     <wsdl:operation name="GetAvailableServices">
@@ -458,6 +501,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetBoosters" message="tns:IPlanServices_GetBoosters_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetBoostersResponse" message="tns:IPlanServices_GetBoosters_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetBoostersById">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetBoostersById" message="tns:IPlanServices_GetBoostersById_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetBoostersByIdResponse" message="tns:IPlanServices_GetBoostersById_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="SetExhaustToPlan">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SetExhaustToPlan" message="tns:IPlanServices_SetExhaustToPlan_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse" message="tns:IPlanServices_SetExhaustToPlan_OutputMessage" />
@@ -534,6 +581,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetPromotionEquation" message="tns:IPlanServices_GetPromotionEquation_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetPromotionEquationResponse" message="tns:IPlanServices_GetPromotionEquation_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="ValidateCustomerPromotionEquation">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/ValidateCustomerPromotionEquation" message="tns:IPlanServices_ValidateCustomerPromotionEquation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/ValidateCustomerPromotionEquationResponse" message="tns:IPlanServices_ValidateCustomerPromotionEquation_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="NotifyDataRoamingBeforeExpiry">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry" message="tns:IPlanServices_NotifyDataRoamingBeforeExpiry_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiryResponse" message="tns:IPlanServices_NotifyDataRoamingBeforeExpiry_OutputMessage" />
@@ -566,6 +617,14 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail" message="tns:IPlanServices_UpdateCustomerEmail_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse" message="tns:IPlanServices_UpdateCustomerEmail_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart" message="tns:IPlanServices_NotifyOnlinePaymentSREProcessStart_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStartResponse" message="tns:IPlanServices_NotifyOnlinePaymentSREProcessStart_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService" message="tns:IPlanServices_CheckAbilityToPurchaseService_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseServiceResponse" message="tns:IPlanServices_CheckAbilityToPurchaseService_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="SubscribeByTxdId">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SubscribeByTxdId" message="tns:IPlanServices_SubscribeByTxdId_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse" message="tns:IPlanServices_SubscribeByTxdId_OutputMessage" />
@@ -597,6 +656,18 @@
     <wsdl:operation name="CalculatePlanRecommendation">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation" message="tns:IPlanServices_CalculatePlanRecommendation_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse" message="tns:IPlanServices_CalculatePlanRecommendation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="Test">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/Test" message="tns:IPlanServices_Test_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/TestResponse" message="tns:IPlanServices_Test_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TestResumeLog">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/TestResumeLog" message="tns:IPlanServices_TestResumeLog_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/TestResumeLogResponse" message="tns:IPlanServices_TestResumeLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetScheduledCustomerPromotion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion" message="tns:IPlanServices_GetScheduledCustomerPromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotionResponse" message="tns:IPlanServices_GetScheduledCustomerPromotion_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="PlanServices" type="tns:IPlanServices">
@@ -809,6 +880,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetBoostersById">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetBoostersById" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="SetExhaustToPlan">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/SetExhaustToPlan" style="document" />
       <wsdl:input>
@@ -980,6 +1060,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="ValidateCustomerPromotionEquation">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/ValidateCustomerPromotionEquation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="NotifyDataRoamingBeforeExpiry">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry" style="document" />
       <wsdl:input>
@@ -1052,6 +1141,24 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CheckAbilityToPurchaseService">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="SubscribeByTxdId">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/SubscribeByTxdId" style="document" />
       <wsdl:input>
@@ -1117,6 +1224,33 @@
     </wsdl:operation>
     <wsdl:operation name="CalculatePlanRecommendation">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendation" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="Test">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/Test" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="TestResumeLog">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/TestResumeLog" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetScheduledCustomerPromotion">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

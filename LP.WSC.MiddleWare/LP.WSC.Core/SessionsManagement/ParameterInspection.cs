@@ -122,9 +122,11 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Attachment_Filename")))
                         postEventData.EventParam.Add(new EventParam() { Name = "Attachment_Filename", Value = HttpClientContext.Get("Attachment_Filename") });
-
+                    
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("OldEmail")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "OldEmail", Value = HttpClientContext.Get("OldEmail") });                       
+                        postEventData.EventParam.Add(new EventParam() { Name = "OldEmail", Value = HttpClientContext.Get("OldEmail") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("DATABONUS")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "DATABONUS", Value = HttpClientContext.Get("DATABONUS") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VATApplied")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VATApplied", Value = HttpClientContext.Get("VATApplied") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("InvoiceNumber")))

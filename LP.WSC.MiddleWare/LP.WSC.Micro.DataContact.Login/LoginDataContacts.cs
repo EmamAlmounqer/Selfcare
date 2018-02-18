@@ -807,6 +807,12 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public VATDetails VATDetails { get; set; }
 
+        [DataMember]
+        public bool IsEmailVerified { get; set; }
+
+        [DataMember]
+        public string CardExpiryDate { get; set; }
+
         public UserProfileData()
             : base()
         {

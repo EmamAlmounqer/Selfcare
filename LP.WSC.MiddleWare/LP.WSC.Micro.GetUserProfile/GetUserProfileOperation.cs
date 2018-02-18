@@ -57,6 +57,7 @@ namespace LP.WSC.Micro.GetUserProfile
                         userdata = new UserProfileData()
                         {
                             EmailAddress = email,
+                            IsEmailVerified = user.IsEmailVerified,
                             force_3ds = Convert.ToBoolean(Force_3ds),
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
                             isPasswordSet = !string.IsNullOrEmpty(user.Password) ? true : false,

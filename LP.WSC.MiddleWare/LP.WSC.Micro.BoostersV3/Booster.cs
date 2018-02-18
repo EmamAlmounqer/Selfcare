@@ -239,7 +239,7 @@ namespace LP.WSC.Micro.BoostersV3
                 {
                     using (POPlanServices Client = new POPlanServices())
                     {
-                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit.CreditID, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId) }, ServiceIds = planID.ToIntegerList() }, out resultCode);
+                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit.CreditID, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId) }, ServiceIds = planID.ToIntegerList() ,ProcessAction=eProcessAction.DirectSubscribe}, out resultCode);
                         foreach (var item in paymentHistory)
                         {
                             if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)

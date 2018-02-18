@@ -26,6 +26,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
         private int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
         private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
+        private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
         /// Save User Selected Plans
         /// </summary>
         /// <param name="RegID"></param>
@@ -598,7 +599,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
                     break;
                 case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.Recurring:
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = MGMInitialValue;
+                    promotion.Value = RecurringInitialValue;
                     promotion.Unit = MGMUnit;
                     break;
                 case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:

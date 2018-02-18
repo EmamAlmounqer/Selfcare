@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.PromotionV3
         private bool ValidatePromoWithDevicesIdFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ValidatePromoWithDevicesIdFlag"));
         private int UnderAge = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UnderAge"));
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
+        private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
         private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         /// <summary>
         /// Validate And Reserve Promo Code
@@ -39,13 +40,6 @@ namespace LP.WSC.Micro.PromotionV3
 
             using (WSCEntities db = new WSCEntities())
             {
-                if (!string.IsNullOrEmpty(idNumber))
-                    idNumber = RemoveSpecialCharacters(idNumber);
-                else
-                {
-                    code = -6;
-                    return promotion;
-                }
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 if (bookednumber != null)
                 {
@@ -75,7 +69,8 @@ namespace LP.WSC.Micro.PromotionV3
                                 CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
                                 bookednumber.PromotionID = null;
                             }
-                            result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId);
+
+                            result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
                             if (result != 0)
                             {
                                 code = result;
@@ -98,7 +93,7 @@ namespace LP.WSC.Micro.PromotionV3
                                     CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
                                     bookednumber.PromotionID = null;
                                 }
-                                result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId);
+                                result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
                                 if (result != 0)
                                 {
                                     code = result;
@@ -155,7 +150,7 @@ namespace LP.WSC.Micro.PromotionV3
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.Recurring:
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = MGMInitialValue;
+                    promotion.Value = RecurringInitialValue;
                     promotion.Unit = MGMUnit;
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.AmountDiscount:
@@ -205,7 +200,7 @@ namespace LP.WSC.Micro.PromotionV3
         /// <param name="idNumber"> ex: 784-1934-1234567-1</param>
         /// <returns></returns>
         ///
-        private int ValidatePromoWithIdNumber(string idNumber, string promoCode, string devicesId, int regId)
+        private int ValidatePromoWithIdNumber(string idNumber, string promoCode, string devicesId, int regId, int discountTypeID)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -213,8 +208,11 @@ namespace LP.WSC.Micro.PromotionV3
                 string DOB = "";
                 int Count = 0;
                 CAS_ServicesIntegration CAS_ServicesIntegrationObj = new CAS_ServicesIntegration();
-
-                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag)
+                if (!string.IsNullOrEmpty(idNumber))
+                    idNumber = RemoveSpecialCharacters(idNumber);
+                else
+                    return -6;
+                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag || discountTypeID == (int)DataContract.Promotion.PromoDiscountType.RefererCode)
                 {
                     if (Regex.Match(idNumber.Trim(), @"^(784)([0-9]{12})").Success)
                     {
@@ -222,24 +220,27 @@ namespace LP.WSC.Micro.PromotionV3
                         age = DateTime.Now.Year - Convert.ToInt32(DOB);
                         if (age >= UnderAge)
                         {
-                            Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
-                            if(IDNumberWithPromo != null)
-                            {
-                                return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
-                            }
                             Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
                             {
-                                var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());
-                                if (result.Code == "0")
+                                if (discountTypeID != (int)DataContract.Promotion.PromoDiscountType.RefererCode)
                                 {
-                                    foreach (var item in result.ActivatedSIMs)
+                                    Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
+                                    if (IDNumberWithPromo != null)
                                     {
-                                        if (db.Booked_Numbers.Any(x => x.BookedNumber == item.MSISDN && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null))
+                                        return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                                    }
+                                    var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());
+                                    if (result.Code == "0")
+                                    {
+                                        foreach (var item in result.ActivatedSIMs)
                                         {
-                                            Count++;
-                                            if (Count >= LimitPromoCodeToEID)
-                                                return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                                            if (db.Booked_Numbers.Any(x => x.BookedNumber == item.MSISDN && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null))
+                                            {
+                                                Count++;
+                                                if (Count >= LimitPromoCodeToEID)
+                                                    return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                                            }
                                         }
                                     }
                                 }

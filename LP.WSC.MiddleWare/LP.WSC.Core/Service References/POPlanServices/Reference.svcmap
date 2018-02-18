@@ -21,19 +21,19 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?wsdl" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?wsdl" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="PlanService8.xsd" MetadataType="Schema" ID="53a6e842-e388-4c2c-8a5e-f502aa7cf064" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd8" />
-    <MetadataFile FileName="PlanService.wsdl" MetadataType="Wsdl" ID="20889794-1011-45e7-bbec-4689f3cde01e" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?wsdl" />
-    <MetadataFile FileName="PlanService.xsd" MetadataType="Schema" ID="d9d2d7b2-4dd0-4be5-86da-1d6ac2a32552" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd4" />
-    <MetadataFile FileName="PlanService1.xsd" MetadataType="Schema" ID="f2d42801-8455-438e-bc40-9a40db5b37bf" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd5" />
-    <MetadataFile FileName="PlanService2.xsd" MetadataType="Schema" ID="470a6810-12be-423a-82ca-c0aff2ed37fb" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd6" />
-    <MetadataFile FileName="PlanService7.xsd" MetadataType="Schema" ID="ab421320-d145-479c-aa4f-6cbf3db21303" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd7" />
-    <MetadataFile FileName="PlanService3.xsd" MetadataType="Schema" ID="98714ab8-436e-45be-9103-f242d171246e" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd0" />
-    <MetadataFile FileName="PlanService4.xsd" MetadataType="Schema" ID="86543490-73fa-474a-94ad-00875a6091d5" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd1" />
-    <MetadataFile FileName="PlanService5.xsd" MetadataType="Schema" ID="5094e3d5-1b05-4902-932d-6b43554f908b" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd2" />
-    <MetadataFile FileName="PlanService6.xsd" MetadataType="Schema" ID="33b7ef4e-b635-4741-b4af-74fb5a6e950e" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Services/PlanService.svc?xsd=xsd3" />
+    <MetadataFile FileName="PlanService9.xsd" MetadataType="Schema" ID="207cf320-c02c-4e14-8cc3-22f5ba46b8cd" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd4" />
+    <MetadataFile FileName="PlanService91.xsd" MetadataType="Schema" ID="3b12eaa4-3d84-440b-b4ba-80cda2ce16f6" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd0" />
+    <MetadataFile FileName="PlanService92.xsd" MetadataType="Schema" ID="d0858ddd-f568-4139-99a5-e9fdb50b97cf" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd8" />
+    <MetadataFile FileName="PlanService93.xsd" MetadataType="Schema" ID="edb9ae72-c880-4346-81ec-365c724ac1a5" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd3" />
+    <MetadataFile FileName="PlanService94.xsd" MetadataType="Schema" ID="02ccdd44-4c27-452e-8df8-f9b7a2e148e7" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd7" />
+    <MetadataFile FileName="PlanService95.xsd" MetadataType="Schema" ID="45f4fc22-964f-4d36-bdbd-5a50709e6cd3" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd5" />
+    <MetadataFile FileName="PlanService96.xsd" MetadataType="Schema" ID="e15fed67-8913-4cea-ac20-43695993cb98" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd1" />
+    <MetadataFile FileName="PlanService97.xsd" MetadataType="Schema" ID="6d85e196-0f63-463d-9118-70014b431c86" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd2" />
+    <MetadataFile FileName="PlanService1.wsdl" MetadataType="Wsdl" ID="a51a588e-73fd-4d74-bf75-f56a92d47432" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?wsdl" />
+    <MetadataFile FileName="PlanService98.xsd" MetadataType="Schema" ID="e9c2783d-6111-4222-a795-59cc0c7dd142" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd6" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

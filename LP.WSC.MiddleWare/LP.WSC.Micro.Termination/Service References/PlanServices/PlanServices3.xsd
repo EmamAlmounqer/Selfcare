@@ -20,6 +20,7 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
       <xs:element minOccurs="0" name="IsBooster" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="NobillSubscriptionTypeID" type="xs:long" />
       <xs:element minOccurs="0" name="Renewable" type="xs:boolean" />
@@ -119,6 +120,13 @@
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DATA_SOCIAL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
@@ -224,6 +232,7 @@
       <xs:element minOccurs="0" name="IsBonus" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsBooster" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsNextRenewalPlanSameCurrentPlan" type="xs:boolean" />
+      <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
@@ -253,11 +262,19 @@
   <xs:element name="eCustomerPlanSubscriptionStatus" nillable="true" type="tns:eCustomerPlanSubscriptionStatus" />
   <xs:complexType name="Promotion">
     <xs:sequence>
+      <xs:element minOccurs="0" name="ReferrerDetails" nillable="true" type="tns:ReferrerDetails" />
       <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Value" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Promotion" nillable="true" type="tns:Promotion" />
+  <xs:complexType name="ReferrerDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ReferrerDetails" nillable="true" type="tns:ReferrerDetails" />
   <xs:complexType name="ArrayOfChangePlan">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ChangePlan" nillable="true" type="tns:ChangePlan" />
@@ -373,6 +390,7 @@
   <xs:complexType name="RenewalHistory">
     <xs:sequence>
       <xs:element minOccurs="0" name="AccountNo" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Action" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CustomerSubsIDs" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ID" type="xs:int" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
@@ -474,4 +492,26 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="RenewalStatus" nillable="true" type="tns:RenewalStatus" />
+  <xs:complexType name="ArrayOfScheduledCustomerPromotion">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ScheduledCustomerPromotion" nillable="true" type="tns:ScheduledCustomerPromotion" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfScheduledCustomerPromotion" nillable="true" type="tns:ArrayOfScheduledCustomerPromotion" />
+  <xs:complexType name="ScheduledCustomerPromotion">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Priority" type="xs:int" />
+      <xs:element minOccurs="0" name="ScheduledCustomerPromotionType" type="tns:ScheduledCustomerPromotionType" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ScheduledCustomerPromotion" nillable="true" type="tns:ScheduledCustomerPromotion" />
+  <xs:simpleType name="ScheduledCustomerPromotionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NextRenew" />
+      <xs:enumeration value="Date" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
 </xs:schema>

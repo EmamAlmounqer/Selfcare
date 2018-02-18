@@ -163,6 +163,9 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         private bool IsBoosterField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSocialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.Termination.PlanServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -327,6 +330,19 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSocial {
+            get {
+                return this.IsSocialField;
+            }
+            set {
+                if ((this.IsSocialField.Equals(value) != true)) {
+                    this.IsSocialField = value;
+                    this.RaisePropertyChanged("IsSocial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Micro.Termination.PlanServices.eMeasurementUnit MeasurementUnit {
             get {
                 return this.MeasurementUnitField;
@@ -484,6 +500,9 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOICE_OUT_ROM = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_SOCIAL = 10,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -736,6 +755,9 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         private bool IsNextRenewalPlanSameCurrentPlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsSocialField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime LastRenewalDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -929,6 +951,19 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsSocial {
+            get {
+                return this.IsSocialField;
+            }
+            set {
+                if ((this.IsSocialField.Equals(value) != true)) {
+                    this.IsSocialField = value;
+                    this.RaisePropertyChanged("IsSocial");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.DateTime LastRenewalDate {
             get {
                 return this.LastRenewalDateField;
@@ -1100,6 +1135,9 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.Termination.PlanServices.ReferrerDetails ReferrerDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1112,6 +1150,19 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.Termination.PlanServices.ReferrerDetails ReferrerDetails {
+            get {
+                return this.ReferrerDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferrerDetailsField, value) != true)) {
+                    this.ReferrerDetailsField = value;
+                    this.RaisePropertyChanged("ReferrerDetails");
+                }
             }
         }
         
@@ -1137,6 +1188,67 @@ namespace LP.WSC.Micro.Termination.PlanServices {
                 if ((this.ValueField.Equals(value) != true)) {
                     this.ValueField = value;
                     this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReferrerDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ReferrerDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
                 }
             }
         }
@@ -1888,6 +2000,9 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         private string AccountNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CustomerSubsIDsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1927,6 +2042,19 @@ namespace LP.WSC.Micro.Termination.PlanServices {
                 if ((object.ReferenceEquals(this.AccountNoField, value) != true)) {
                     this.AccountNoField = value;
                     this.RaisePropertyChanged("AccountNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Action {
+            get {
+                return this.ActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActionField, value) != true)) {
+                    this.ActionField = value;
+                    this.RaisePropertyChanged("Action");
                 }
             }
         }
@@ -2552,6 +2680,168 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         FailedAndNoPaymentSupported = 3,
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="KeyValuePairOfstringint", Namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic")]
+    [System.SerializableAttribute()]
+    public partial struct KeyValuePairOfstringint : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        private string keyField;
+        
+        private int valueField;
+        
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public string key {
+            get {
+                return this.keyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.keyField, value) != true)) {
+                    this.keyField = value;
+                    this.RaisePropertyChanged("key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public int value {
+            get {
+                return this.valueField;
+            }
+            set {
+                if ((this.valueField.Equals(value) != true)) {
+                    this.valueField = value;
+                    this.RaisePropertyChanged("value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledCustomerPromotion", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ScheduledCustomerPromotion : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PriorityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.Termination.PlanServices.ScheduledCustomerPromotionType ScheduledCustomerPromotionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Priority {
+            get {
+                return this.PriorityField;
+            }
+            set {
+                if ((this.PriorityField.Equals(value) != true)) {
+                    this.PriorityField = value;
+                    this.RaisePropertyChanged("Priority");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.Termination.PlanServices.ScheduledCustomerPromotionType ScheduledCustomerPromotionType {
+            get {
+                return this.ScheduledCustomerPromotionTypeField;
+            }
+            set {
+                if ((this.ScheduledCustomerPromotionTypeField.Equals(value) != true)) {
+                    this.ScheduledCustomerPromotionTypeField = value;
+                    this.RaisePropertyChanged("ScheduledCustomerPromotionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledCustomerPromotionType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    public enum ScheduledCustomerPromotionType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NextRenew = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Date = 1,
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="PlanServices.IPlanServices")]
     public interface IPlanServices {
@@ -2648,10 +2938,10 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetCardLimitResponse> GetCardLimitAsync(LP.WSC.Micro.Termination.PlanServices.GetCardLimitRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        LP.WSC.Micro.Termination.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster);
+        LP.WSC.Micro.Termination.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial, string vanityLevel);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/AddUpdatePlanConfiguration", ReplyAction="http://tempuri.org/IPlanServices/AddUpdatePlanConfigurationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster);
+        System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial, string vanityLevel);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/EnablDisablePlan", ReplyAction="http://tempuri.org/IPlanServices/EnablDisablePlanResponse")]
         LP.WSC.Micro.Termination.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable);
@@ -2718,6 +3008,13 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoosters", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Micro.Termination.PlanServices.GetBoostersRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
+        LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdResponse GetBoostersById(LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetBoostersById", ReplyAction="http://tempuri.org/IPlanServices/GetBoostersByIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SetExhaustToPlan", ReplyAction="http://tempuri.org/IPlanServices/SetExhaustToPlanResponse")]
         LP.WSC.Micro.Termination.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption);
@@ -2844,6 +3141,13 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetPromotionEquation", ReplyAction="http://tempuri.org/IPlanServices/GetPromotionEquationResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetPromotionEquationResponse> GetPromotionEquationAsync(LP.WSC.Micro.Termination.PlanServices.GetPromotionEquationRequest request);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ValidateCustomerPromotionEquation", ReplyAction="http://tempuri.org/IPlanServices/ValidateCustomerPromotionEquationResponse")]
+        LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationResponse ValidateCustomerPromotionEquation(LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/ValidateCustomerPromotionEquation", ReplyAction="http://tempuri.org/IPlanServices/ValidateCustomerPromotionEquationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationResponse> ValidateCustomerPromotionEquationAsync(LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationRequest request);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiry", ReplyAction="http://tempuri.org/IPlanServices/NotifyDataRoamingBeforeExpiryResponse")]
         LP.WSC.Micro.Termination.PlanServices.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType);
         
@@ -2893,6 +3197,18 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/UpdateCustomerEmail", ReplyAction="http://tempuri.org/IPlanServices/UpdateCustomerEmailResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart", ReplyAction="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStartResponse")]
+        LP.WSC.Micro.Termination.PlanServices.ResultCode NotifyOnlinePaymentSREProcessStart(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStart", ReplyAction="http://tempuri.org/IPlanServices/NotifyOnlinePaymentSREProcessStartResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> NotifyOnlinePaymentSREProcessStartAsync(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseServiceResponse")]
+        LP.WSC.Micro.Termination.PlanServices.ResultCode CheckAbilityToPurchaseService(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType, string data);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanServices/CheckAbilityToPurchaseServiceResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> CheckAbilityToPurchaseServiceAsync(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType, string data);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
         LP.WSC.Micro.Termination.PlanServices.ResultCode SubscribeByTxdId(string msisdn, int[] serviceIdList, LP.WSC.Micro.Termination.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.Termination.PlanServices.eLanguage language, int transactionId);
@@ -2947,6 +3263,25 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation", ReplyAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Test", ReplyAction="http://tempuri.org/IPlanServices/TestResponse")]
+        bool Test(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Test", ReplyAction="http://tempuri.org/IPlanServices/TestResponse")]
+        System.Threading.Tasks.Task<bool> TestAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TestResumeLog", ReplyAction="http://tempuri.org/IPlanServices/TestResumeLogResponse")]
+        bool TestResumeLog(int logid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TestResumeLog", ReplyAction="http://tempuri.org/IPlanServices/TestResumeLogResponse")]
+        System.Threading.Tasks.Task<bool> TestResumeLogAsync(int logid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotionResponse")]
+        LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionResponse GetScheduledCustomerPromotion(LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionResponse> GetScheduledCustomerPromotionAsync(LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2957,11 +3292,15 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
         public int[] serviceTypeIdList;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string vanityLevel;
+        
         public GetAvailableServicesRequest() {
         }
         
-        public GetAvailableServicesRequest(int[] serviceTypeIdList) {
+        public GetAvailableServicesRequest(int[] serviceTypeIdList, string vanityLevel) {
             this.serviceTypeIdList = serviceTypeIdList;
+            this.vanityLevel = vanityLevel;
         }
     }
     
@@ -2996,12 +3335,16 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public int[] serviceTypeIdList;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public string vanityLevel;
+        
         public GetAvailableServicesForExistingCustomerRequest() {
         }
         
-        public GetAvailableServicesForExistingCustomerRequest(string msisdn, int[] serviceTypeIdList) {
+        public GetAvailableServicesForExistingCustomerRequest(string msisdn, int[] serviceTypeIdList, string vanityLevel) {
             this.msisdn = msisdn;
             this.serviceTypeIdList = serviceTypeIdList;
+            this.vanityLevel = vanityLevel;
         }
     }
     
@@ -3033,11 +3376,15 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
         public int[] serviceTypeIdList;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string vanityLevel;
+        
         public GetEnabledServicesRequest() {
         }
         
-        public GetEnabledServicesRequest(int[] serviceTypeIdList) {
+        public GetEnabledServicesRequest(int[] serviceTypeIdList, string vanityLevel) {
             this.serviceTypeIdList = serviceTypeIdList;
+            this.vanityLevel = vanityLevel;
         }
     }
     
@@ -3072,12 +3419,16 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public System.Nullable<int> discountRangeId;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public string vanityLevel;
+        
         public GetAvailablePredefinedPlansRequest() {
         }
         
-        public GetAvailablePredefinedPlansRequest(string subscriptionType, System.Nullable<int> discountRangeId) {
+        public GetAvailablePredefinedPlansRequest(string subscriptionType, System.Nullable<int> discountRangeId, string vanityLevel) {
             this.subscriptionType = subscriptionType;
             this.discountRangeId = discountRangeId;
+            this.vanityLevel = vanityLevel;
         }
     }
     
@@ -3109,11 +3460,15 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
         public string msisdn;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string vanityLevel;
+        
         public GetAvailablePredefinedPlansForExistingCustomerRequest() {
         }
         
-        public GetAvailablePredefinedPlansForExistingCustomerRequest(string msisdn) {
+        public GetAvailablePredefinedPlansForExistingCustomerRequest(string msisdn, string vanityLevel) {
             this.msisdn = msisdn;
+            this.vanityLevel = vanityLevel;
         }
     }
     
@@ -3692,12 +4047,16 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public string vanityLevel;
+        
         public GetRecommendedBoosterRequest() {
         }
         
-        public GetRecommendedBoosterRequest(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType) {
+        public GetRecommendedBoosterRequest(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType, string vanityLevel) {
             this.msisdn = msisdn;
             this.serviceType = serviceType;
+            this.vanityLevel = vanityLevel;
         }
     }
     
@@ -3732,12 +4091,16 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public string vanityLevel;
+        
         public GetBoostersRequest() {
         }
         
-        public GetBoostersRequest(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType) {
+        public GetBoostersRequest(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType, string vanityLevel) {
             this.msisdn = msisdn;
             this.serviceType = serviceType;
+            this.vanityLevel = vanityLevel;
         }
     }
     
@@ -3757,6 +4120,46 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         
         public GetBoostersResponse(LP.WSC.Micro.Termination.PlanServices.ResultCode GetBoostersResult, LP.WSC.Micro.Termination.PlanServices.Service[] boosterServices) {
             this.GetBoostersResult = GetBoostersResult;
+            this.boosterServices = boosterServices;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetBoostersById", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetBoostersByIdRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public int[] IDs;
+        
+        public GetBoostersByIdRequest() {
+        }
+        
+        public GetBoostersByIdRequest(string msisdn, int[] IDs) {
+            this.msisdn = msisdn;
+            this.IDs = IDs;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetBoostersByIdResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetBoostersByIdResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetBoostersByIdResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.Termination.PlanServices.Service[] boosterServices;
+        
+        public GetBoostersByIdResponse() {
+        }
+        
+        public GetBoostersByIdResponse(LP.WSC.Micro.Termination.PlanServices.ResultCode GetBoostersByIdResult, LP.WSC.Micro.Termination.PlanServices.Service[] boosterServices) {
+            this.GetBoostersByIdResult = GetBoostersByIdResult;
             this.boosterServices = boosterServices;
         }
     }
@@ -3990,14 +4393,18 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public LP.WSC.Micro.Termination.PlanServices.eLanguage language;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public LP.WSC.Micro.Termination.PlanServices.Promotion promotion;
+        
         public DirectSubscribeToServicesRequest() {
         }
         
-        public DirectSubscribeToServicesRequest(string msisdn, int[] servicesIds, int cardId, LP.WSC.Micro.Termination.PlanServices.eLanguage language) {
+        public DirectSubscribeToServicesRequest(string msisdn, int[] servicesIds, int cardId, LP.WSC.Micro.Termination.PlanServices.eLanguage language, LP.WSC.Micro.Termination.PlanServices.Promotion promotion) {
             this.msisdn = msisdn;
             this.servicesIds = servicesIds;
             this.cardId = cardId;
             this.language = language;
+            this.promotion = promotion;
         }
     }
     
@@ -4161,6 +4568,50 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         
         public GetPromotionEquationResponse(LP.WSC.Micro.Termination.PlanServices.ResultCode GetPromotionEquationResult, LP.WSC.Micro.Termination.PlanServices.PromotionEquation promotionEquation) {
             this.GetPromotionEquationResult = GetPromotionEquationResult;
+            this.promotionEquation = promotionEquation;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="ValidateCustomerPromotionEquation", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class ValidateCustomerPromotionEquationRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public int equationID;
+        
+        public ValidateCustomerPromotionEquationRequest() {
+        }
+        
+        public ValidateCustomerPromotionEquationRequest(string msisdn, int equationID) {
+            this.msisdn = msisdn;
+            this.equationID = equationID;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="ValidateCustomerPromotionEquationResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class ValidateCustomerPromotionEquationResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode ValidateCustomerPromotionEquationResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public bool IsValid;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public LP.WSC.Micro.Termination.PlanServices.PromotionEquation promotionEquation;
+        
+        public ValidateCustomerPromotionEquationResponse() {
+        }
+        
+        public ValidateCustomerPromotionEquationResponse(LP.WSC.Micro.Termination.PlanServices.ResultCode ValidateCustomerPromotionEquationResult, bool IsValid, LP.WSC.Micro.Termination.PlanServices.PromotionEquation promotionEquation) {
+            this.ValidateCustomerPromotionEquationResult = ValidateCustomerPromotionEquationResult;
+            this.IsValid = IsValid;
             this.promotionEquation = promotionEquation;
         }
     }
@@ -4369,11 +4820,15 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
         public string msisdn;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.Termination.PlanServices.KeyValuePairOfstringint[] plans;
+        
         public CalculatePlanRecommendationRequest() {
         }
         
-        public CalculatePlanRecommendationRequest(string msisdn) {
+        public CalculatePlanRecommendationRequest(string msisdn, LP.WSC.Micro.Termination.PlanServices.KeyValuePairOfstringint[] plans) {
             this.msisdn = msisdn;
+            this.plans = plans;
         }
     }
     
@@ -4394,6 +4849,42 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         public CalculatePlanRecommendationResponse(LP.WSC.Micro.Termination.PlanServices.ResultCode CalculatePlanRecommendationResult, LP.WSC.Micro.Termination.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
             this.CalculatePlanRecommendationResult = CalculatePlanRecommendationResult;
             this.recommendedServices = recommendedServices;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetScheduledCustomerPromotion", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetScheduledCustomerPromotionRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public GetScheduledCustomerPromotionRequest() {
+        }
+        
+        public GetScheduledCustomerPromotionRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetScheduledCustomerPromotionResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetScheduledCustomerPromotionResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetScheduledCustomerPromotionResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public LP.WSC.Micro.Termination.PlanServices.ScheduledCustomerPromotion[] lstScheduledCustomerPromotion;
+        
+        public GetScheduledCustomerPromotionResponse() {
+        }
+        
+        public GetScheduledCustomerPromotionResponse(LP.WSC.Micro.Termination.PlanServices.ResultCode GetScheduledCustomerPromotionResult, LP.WSC.Micro.Termination.PlanServices.ScheduledCustomerPromotion[] lstScheduledCustomerPromotion) {
+            this.GetScheduledCustomerPromotionResult = GetScheduledCustomerPromotionResult;
+            this.lstScheduledCustomerPromotion = lstScheduledCustomerPromotion;
         }
     }
     
@@ -4429,9 +4920,10 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetAvailableServices(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailableServices(int[] serviceTypeIdList, out LP.WSC.Micro.Termination.PlanServices.Service[] availableServices) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailableServices(int[] serviceTypeIdList, string vanityLevel, out LP.WSC.Micro.Termination.PlanServices.Service[] availableServices) {
             LP.WSC.Micro.Termination.PlanServices.GetAvailableServicesRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetAvailableServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
+            inValue.vanityLevel = vanityLevel;
             LP.WSC.Micro.Termination.PlanServices.GetAvailableServicesResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetAvailableServices(inValue);
             availableServices = retVal.availableServices;
             return retVal.GetAvailableServicesResult;
@@ -4446,10 +4938,11 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetAvailableServicesForExistingCustomer(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, int[] serviceTypeIdList, out LP.WSC.Micro.Termination.PlanServices.Service[] availableServices) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailableServicesForExistingCustomer(string msisdn, int[] serviceTypeIdList, string vanityLevel, out LP.WSC.Micro.Termination.PlanServices.Service[] availableServices) {
             LP.WSC.Micro.Termination.PlanServices.GetAvailableServicesForExistingCustomerRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetAvailableServicesForExistingCustomerRequest();
             inValue.msisdn = msisdn;
             inValue.serviceTypeIdList = serviceTypeIdList;
+            inValue.vanityLevel = vanityLevel;
             LP.WSC.Micro.Termination.PlanServices.GetAvailableServicesForExistingCustomerResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetAvailableServicesForExistingCustomer(inValue);
             availableServices = retVal.availableServices;
             return retVal.GetAvailableServicesForExistingCustomerResult;
@@ -4464,9 +4957,10 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetEnabledServices(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetEnabledServices(int[] serviceTypeIdList, out LP.WSC.Micro.Termination.PlanServices.Service[] availableServices) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetEnabledServices(int[] serviceTypeIdList, string vanityLevel, out LP.WSC.Micro.Termination.PlanServices.Service[] availableServices) {
             LP.WSC.Micro.Termination.PlanServices.GetEnabledServicesRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetEnabledServicesRequest();
             inValue.serviceTypeIdList = serviceTypeIdList;
+            inValue.vanityLevel = vanityLevel;
             LP.WSC.Micro.Termination.PlanServices.GetEnabledServicesResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetEnabledServices(inValue);
             availableServices = retVal.availableServices;
             return retVal.GetEnabledServicesResult;
@@ -4481,10 +4975,11 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetAvailablePredefinedPlans(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, out LP.WSC.Micro.Termination.PlanServices.PredefinedPlan[] predefinedPlanList) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailablePredefinedPlans(string subscriptionType, System.Nullable<int> discountRangeId, string vanityLevel, out LP.WSC.Micro.Termination.PlanServices.PredefinedPlan[] predefinedPlanList) {
             LP.WSC.Micro.Termination.PlanServices.GetAvailablePredefinedPlansRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetAvailablePredefinedPlansRequest();
             inValue.subscriptionType = subscriptionType;
             inValue.discountRangeId = discountRangeId;
+            inValue.vanityLevel = vanityLevel;
             LP.WSC.Micro.Termination.PlanServices.GetAvailablePredefinedPlansResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetAvailablePredefinedPlans(inValue);
             predefinedPlanList = retVal.predefinedPlanList;
             return retVal.GetAvailablePredefinedPlansResult;
@@ -4499,9 +4994,10 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetAvailablePredefinedPlansForExistingCustomer(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, out LP.WSC.Micro.Termination.PlanServices.PredefinedPlan[] predefinedPlanList) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetAvailablePredefinedPlansForExistingCustomer(string msisdn, string vanityLevel, out LP.WSC.Micro.Termination.PlanServices.PredefinedPlan[] predefinedPlanList) {
             LP.WSC.Micro.Termination.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetAvailablePredefinedPlansForExistingCustomerRequest();
             inValue.msisdn = msisdn;
+            inValue.vanityLevel = vanityLevel;
             LP.WSC.Micro.Termination.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetAvailablePredefinedPlansForExistingCustomer(inValue);
             predefinedPlanList = retVal.predefinedPlanList;
             return retVal.GetAvailablePredefinedPlansForExistingCustomerResult;
@@ -4650,12 +5146,12 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetCardLimitAsync(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster) {
-            return base.Channel.AddUpdatePlanConfiguration(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster);
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode AddUpdatePlanConfiguration(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial, string vanityLevel) {
+            return base.Channel.AddUpdatePlanConfiguration(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial, vanityLevel);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster) {
-            return base.Channel.AddUpdatePlanConfigurationAsync(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> AddUpdatePlanConfigurationAsync(string csName, int eventId, int counterId, long nobillInitialValue, string adjustmentReason, int serviceTypeId, int validity, string displayNameEn, decimal price, bool isAccountLevel, bool isBooster, bool IsSocial, string vanityLevel) {
+            return base.Channel.AddUpdatePlanConfigurationAsync(csName, eventId, counterId, nobillInitialValue, adjustmentReason, serviceTypeId, validity, displayNameEn, price, isAccountLevel, isBooster, IsSocial, vanityLevel);
         }
         
         public LP.WSC.Micro.Termination.PlanServices.ResultCode EnablDisablePlan(int eventID, bool isEnable) {
@@ -4780,10 +5276,11 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetRecommendedBooster(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetRecommendedBooster(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType, out LP.WSC.Micro.Termination.PlanServices.Service recommendedService) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetRecommendedBooster(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType, string vanityLevel, out LP.WSC.Micro.Termination.PlanServices.Service recommendedService) {
             LP.WSC.Micro.Termination.PlanServices.GetRecommendedBoosterRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetRecommendedBoosterRequest();
             inValue.msisdn = msisdn;
             inValue.serviceType = serviceType;
+            inValue.vanityLevel = vanityLevel;
             LP.WSC.Micro.Termination.PlanServices.GetRecommendedBoosterResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetRecommendedBooster(inValue);
             recommendedService = retVal.recommendedService;
             return retVal.GetRecommendedBoosterResult;
@@ -4798,10 +5295,11 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetBoosters(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType, out LP.WSC.Micro.Termination.PlanServices.Service[] boosterServices) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetBoosters(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceType serviceType, string vanityLevel, out LP.WSC.Micro.Termination.PlanServices.Service[] boosterServices) {
             LP.WSC.Micro.Termination.PlanServices.GetBoostersRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetBoostersRequest();
             inValue.msisdn = msisdn;
             inValue.serviceType = serviceType;
+            inValue.vanityLevel = vanityLevel;
             LP.WSC.Micro.Termination.PlanServices.GetBoostersResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetBoosters(inValue);
             boosterServices = retVal.boosterServices;
             return retVal.GetBoostersResult;
@@ -4809,6 +5307,24 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetBoostersResponse> GetBoostersAsync(LP.WSC.Micro.Termination.PlanServices.GetBoostersRequest request) {
             return base.Channel.GetBoostersAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdResponse LP.WSC.Micro.Termination.PlanServices.IPlanServices.GetBoostersById(LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdRequest request) {
+            return base.Channel.GetBoostersById(request);
+        }
+        
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetBoostersById(string msisdn, int[] IDs, out LP.WSC.Micro.Termination.PlanServices.Service[] boosterServices) {
+            LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdRequest();
+            inValue.msisdn = msisdn;
+            inValue.IDs = IDs;
+            LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetBoostersById(inValue);
+            boosterServices = retVal.boosterServices;
+            return retVal.GetBoostersByIdResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdResponse> GetBoostersByIdAsync(LP.WSC.Micro.Termination.PlanServices.GetBoostersByIdRequest request) {
+            return base.Channel.GetBoostersByIdAsync(request);
         }
         
         public LP.WSC.Micro.Termination.PlanServices.ResultCode SetExhaustToPlan(string msisdn, int eventId, string bundleType, string USSDOption) {
@@ -4925,12 +5441,13 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.DirectSubscribeToServices(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode DirectSubscribeToServices(string msisdn, int[] servicesIds, int cardId, LP.WSC.Micro.Termination.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode DirectSubscribeToServices(string msisdn, int[] servicesIds, int cardId, LP.WSC.Micro.Termination.PlanServices.eLanguage language, LP.WSC.Micro.Termination.PlanServices.Promotion promotion, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.Termination.PlanServices.DirectSubscribeToServicesRequest inValue = new LP.WSC.Micro.Termination.PlanServices.DirectSubscribeToServicesRequest();
             inValue.msisdn = msisdn;
             inValue.servicesIds = servicesIds;
             inValue.cardId = cardId;
             inValue.language = language;
+            inValue.promotion = promotion;
             LP.WSC.Micro.Termination.PlanServices.DirectSubscribeToServicesResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).DirectSubscribeToServices(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
@@ -5064,6 +5581,25 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.GetPromotionEquationAsync(request);
         }
         
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationResponse LP.WSC.Micro.Termination.PlanServices.IPlanServices.ValidateCustomerPromotionEquation(LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationRequest request) {
+            return base.Channel.ValidateCustomerPromotionEquation(request);
+        }
+        
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode ValidateCustomerPromotionEquation(string msisdn, int equationID, out bool IsValid, out LP.WSC.Micro.Termination.PlanServices.PromotionEquation promotionEquation) {
+            LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationRequest inValue = new LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationRequest();
+            inValue.msisdn = msisdn;
+            inValue.equationID = equationID;
+            LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).ValidateCustomerPromotionEquation(inValue);
+            IsValid = retVal.IsValid;
+            promotionEquation = retVal.promotionEquation;
+            return retVal.ValidateCustomerPromotionEquationResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationResponse> ValidateCustomerPromotionEquationAsync(LP.WSC.Micro.Termination.PlanServices.ValidateCustomerPromotionEquationRequest request) {
+            return base.Channel.ValidateCustomerPromotionEquationAsync(request);
+        }
+        
         public LP.WSC.Micro.Termination.PlanServices.ResultCode NotifyDataRoamingBeforeExpiry(string msisdn, int eventId, string bundleType) {
             return base.Channel.NotifyDataRoamingBeforeExpiry(msisdn, eventId, bundleType);
         }
@@ -5148,6 +5684,22 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> UpdateCustomerEmailAsync(string msisdn, string customerEmail) {
             return base.Channel.UpdateCustomerEmailAsync(msisdn, customerEmail);
+        }
+        
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode NotifyOnlinePaymentSREProcessStart(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType) {
+            return base.Channel.NotifyOnlinePaymentSREProcessStart(msisdn, serviceType);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> NotifyOnlinePaymentSREProcessStartAsync(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType) {
+            return base.Channel.NotifyOnlinePaymentSREProcessStartAsync(msisdn, serviceType);
+        }
+        
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode CheckAbilityToPurchaseService(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType, string data) {
+            return base.Channel.CheckAbilityToPurchaseService(msisdn, serviceType, data);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.ResultCode> CheckAbilityToPurchaseServiceAsync(string msisdn, LP.WSC.Micro.Termination.PlanServices.eServiceTypes serviceType, string data) {
+            return base.Channel.CheckAbilityToPurchaseServiceAsync(msisdn, serviceType, data);
         }
         
         public LP.WSC.Micro.Termination.PlanServices.ResultCode SubscribeByTxdId(string msisdn, int[] serviceIdList, LP.WSC.Micro.Termination.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.Termination.PlanServices.eLanguage language, int transactionId) {
@@ -5238,9 +5790,10 @@ namespace LP.WSC.Micro.Termination.PlanServices {
             return base.Channel.CalculatePlanRecommendation(request);
         }
         
-        public LP.WSC.Micro.Termination.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, out LP.WSC.Micro.Termination.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode CalculatePlanRecommendation(string msisdn, LP.WSC.Micro.Termination.PlanServices.KeyValuePairOfstringint[] plans, out LP.WSC.Micro.Termination.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
             LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationRequest inValue = new LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationRequest();
             inValue.msisdn = msisdn;
+            inValue.plans = plans;
             LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).CalculatePlanRecommendation(inValue);
             recommendedServices = retVal.recommendedServices;
             return retVal.CalculatePlanRecommendationResult;
@@ -5248,6 +5801,39 @@ namespace LP.WSC.Micro.Termination.PlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.Termination.PlanServices.CalculatePlanRecommendationRequest request) {
             return base.Channel.CalculatePlanRecommendationAsync(request);
+        }
+        
+        public bool Test(string msisdn) {
+            return base.Channel.Test(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<bool> TestAsync(string msisdn) {
+            return base.Channel.TestAsync(msisdn);
+        }
+        
+        public bool TestResumeLog(int logid) {
+            return base.Channel.TestResumeLog(logid);
+        }
+        
+        public System.Threading.Tasks.Task<bool> TestResumeLogAsync(int logid) {
+            return base.Channel.TestResumeLogAsync(logid);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionResponse LP.WSC.Micro.Termination.PlanServices.IPlanServices.GetScheduledCustomerPromotion(LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionRequest request) {
+            return base.Channel.GetScheduledCustomerPromotion(request);
+        }
+        
+        public LP.WSC.Micro.Termination.PlanServices.ResultCode GetScheduledCustomerPromotion(string msisdn, out LP.WSC.Micro.Termination.PlanServices.ScheduledCustomerPromotion[] lstScheduledCustomerPromotion) {
+            LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionRequest inValue = new LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionResponse retVal = ((LP.WSC.Micro.Termination.PlanServices.IPlanServices)(this)).GetScheduledCustomerPromotion(inValue);
+            lstScheduledCustomerPromotion = retVal.lstScheduledCustomerPromotion;
+            return retVal.GetScheduledCustomerPromotionResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionResponse> GetScheduledCustomerPromotionAsync(LP.WSC.Micro.Termination.PlanServices.GetScheduledCustomerPromotionRequest request) {
+            return base.Channel.GetScheduledCustomerPromotionAsync(request);
         }
     }
 }

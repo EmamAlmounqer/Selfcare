@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             ISCCallBackService channel = GetChannel<ISCCallBackService>(out message, out scope);
             BrokeredMessageProperty property = new BrokeredMessageProperty();
             property.ScheduledEnqueueTimeUtc=scheduleDate;
-            property.MessageId = email;
+            //property.MessageId = email;
             OperationContext.Current.OutgoingMessageProperties.Add(BrokeredMessageProperty.Name, property);
             channel.TerminationAccount(email);
             ((IChannel)channel).Close();

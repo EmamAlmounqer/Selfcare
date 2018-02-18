@@ -223,6 +223,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public int? PaymentTransactionId { set; get; }
         [DataMember]
         public RefererCustomer RefererCustomer { set; get; }
+        [DataMember]
+        public string ProductCode { set; get; }
     }
 
     [Serializable]

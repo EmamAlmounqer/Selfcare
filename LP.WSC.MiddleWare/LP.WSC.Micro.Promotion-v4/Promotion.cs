@@ -434,7 +434,7 @@ namespace LP.WSC.Micro.PromotionV4
                 UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive);
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    var result = Client.Subscribe(new SubscribeRequest { CustomerInfo=new SRECustomerInfo { ProductCode=Client.GetProductCode(regID),CardId=userCreditCard.CreditID,MSISDN=MSISDN},paymentMethod= Core.POPlanServices.ePaymentMethod.Unknown ,ServiceIds=new List<int> { (int)promotionDiscount.Value },PromotionId=equationId},out resultCode);
+                    var result = Client.Subscribe(new SubscribeRequest { CustomerInfo=new SRECustomerInfo { ProductCode=Client.GetProductCode(regID),CardId=userCreditCard.CreditID,MSISDN=MSISDN},paymentMethod= Core.POPlanServices.ePaymentMethod.Unknown ,ServiceIds=new List<int> { (int)promotionDiscount.Value },PromotionId=equationId ,ProcessAction=eProcessAction.DirectSubscribe },out resultCode);
                     if (resultCode.ErrorCode == "000")
                     {
                         db.BoostersHistory.Add(new BoostersHistory { BoostersID = promotionDiscount.Value.ToString(), DateTime = DateTime.Now, RegId = regID });
