@@ -456,7 +456,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
                                 {
                                     onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
-                                    Task.Run(async () => await CommonUtilites.CallNotification("RechargeBalance", new Core.NotificationContract.PostEventData(), userReg.Email, 8));
+                                    Task.Run(async () => await CommonUtilites.CallNotification("RechargeBalance", new PostEventData(), userReg.Email, 8));
                                     db.SaveChanges();
                                     return true;
                                 }
