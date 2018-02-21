@@ -156,6 +156,16 @@ namespace LP.WSC.Micro.Login
                             #endregion UpdateProfile
                         };
 
+                        using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
+                        {
+                            UserCreditCard card = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == user.ID && p.IsActive);
+                            if (card != null)
+                            {
+                                Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
+                                UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
+                            }
+                        }
+
                         if (user.ScheduledActionDate != null)
                         {
                             if (user.IsTerminationScheduled == true)
@@ -579,7 +589,7 @@ namespace LP.WSC.Micro.Login
             }
             using (var db = new WSCEntities())
             {
-                Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email == string.Empty);
+                Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email.Trim() == "");
                 if (registrationTbl == null)
                 {
                     registrationTbl = new Registration
@@ -1029,8 +1039,7 @@ namespace LP.WSC.Micro.Login
 
                 ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
 
-
-                var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true && z.Email.Trim()=="").FirstOrDefault();
                 if (!string.IsNullOrWhiteSpace(password))
                 {
                     logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
@@ -1059,14 +1068,11 @@ namespace LP.WSC.Micro.Login
                 {
                     ClientContext.Instance.Add("AppVersion", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["AppVersion"]);
                 }
-
-
                 userdata.JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "";
                 userdata.force_3ds = Convert.ToBoolean(Force_3ds);
                 userdata.RefererCode = user?.PromoCode?.Code;
                 Core.CRMIntegration.ReadCustomerResponse CustomerData;
                 userdata.FlowStatus = (int)CommonUtilites.GetFlowStatusLight(user.ID, out CustomerData);
-
                 userdata.isSocialLogin = false;
                 logindata.Profile = userdata;
                 logindata.Profile.UID = GetRegIdByDeviceId(deviceId);

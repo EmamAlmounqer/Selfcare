@@ -155,7 +155,17 @@ namespace LP.WSC.Micro.LoginV3
 
                             #endregion UpdateProfile
                         };
-                        UserProfileData.CardExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddDays(10));
+
+                        using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
+                        {
+                            UserCreditCard card = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == user.ID && p.IsActive);
+                            if (card != null)
+                            {
+                                Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
+                                UserProfileData.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
+                            }
+                        }
+
                         if (user.ScheduledActionDate != null)
                         {
                             if (user.IsTerminationScheduled == true)
@@ -579,7 +589,7 @@ namespace LP.WSC.Micro.LoginV3
             }
             using (var db = new WSCEntities())
             {
-                Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email == string.Empty);
+                Registration registrationTbl = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceId && p.Email.Trim() == "");
                 if (registrationTbl == null)
                 {
                     registrationTbl = new Registration
@@ -1030,7 +1040,7 @@ namespace LP.WSC.Micro.LoginV3
                 ClientContext.Instance.Add("DeviceID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
 
 
-                var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
+                var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true && z.Email.Trim() == "").FirstOrDefault();
                 if (!string.IsNullOrWhiteSpace(password))
                 {
                     logindata.Response = validationMsg[ResponseCode.WrongUserNameOrPassword].Result;
