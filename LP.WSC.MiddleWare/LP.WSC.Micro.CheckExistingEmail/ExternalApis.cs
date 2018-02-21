@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.ExternalApis
         private int goingDeliveryDataInHours = Convert.ToInt32(ConfigurationManager.AppSettings["goingDeliveryDataInHours"]);
         private int PremiumNumbersReservationPeriodDays = Convert.ToInt32(ConfigurationManager.AppSettings["PremiumNumbersReservationPeriodDays"]);
         private static string SocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"];
+        private int _timeOfDeliveryInMinForCustomerHasSIM = Convert.ToInt32(ConfigurationManager.AppSettings["TimeOfDeliveryInMinForCustomerHasSIM"]);
         private const int _zero = 0;
 
 
@@ -2953,7 +2954,7 @@ namespace LP.WSC.Micro.ExternalApis
         private bool IsCustomerHasSIM(Registration user)
         {
             DataAccess.DeliveryRequest deliveryRequest = user.DeliveryRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.OperationType == (int)OperationType.CustomerHasSIM && p.RequestStatus == 3);
-            if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddHours(6) > DateTime.Now)
+            if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddMinutes(_timeOfDeliveryInMinForCustomerHasSIM) > DateTime.Now)
             {
                 return true;
             }
