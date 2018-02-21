@@ -399,6 +399,11 @@ namespace LP.WSC.Core.General
                         {
                             if (methodName.ToLower() == LP.WSC.Core.Utilites.BusinessProcess.ValidateAndReservePromoCode.ToString().ToLower())
                                 Task.Run(async () => await Utilites.CommonUtilites.SaveBlocked(Convert.ToInt32(RegId), LP.WSC.Core.Utilites.BusinessProcess.ValidateAndReservePromoCode).ConfigureAwait(false));
+                            if (methodName.ToLower() == LP.WSC.Core.Utilites.BusinessProcess.UpdateEmailRequest.ToString().ToLower())
+                                Task.Run(async () => await Utilites.CommonUtilites.SaveBlocked(Convert.ToInt32(RegId), LP.WSC.Core.Utilites.BusinessProcess.UpdateEmailRequest).ConfigureAwait(false));
+                            if (methodName.ToLower() == LP.WSC.Core.Utilites.BusinessProcess.SendVerificationCode.ToString().ToLower())
+                                Task.Run(async () => await Utilites.CommonUtilites.SaveBlocked(Convert.ToInt32(RegId), LP.WSC.Core.Utilites.BusinessProcess.SendVerificationCode).ConfigureAwait(false));
+
                         }
                         catch { }
                         ThreadPool.QueueUserWorkItem(this.AuditUserAccess, authInfo);
