@@ -19,24 +19,31 @@ namespace LP.WSC.Micro.UpdateEmailV2
         {
             using (WSCEntities db = new WSCEntities())
             {
-
                 Registration user = db.Registration.FirstOrDefault(p => p.Email == currentEmail && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active));
+                Booked_Numbers userNumber = user.Booked_Numbers.FirstOrDefault(p => p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                int blockDurationInMin = 0;
+
+                #region ---------Validations----------
+
                 if (user == null)
                 {
                     responseCode = ResponseCode.InvalidEmail;
                     return false;
                 }
-
-                Booked_Numbers userNumber = user.Booked_Numbers.FirstOrDefault(p => p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-
                 if (userNumber == null)
                 {
                     responseCode = ResponseCode.PhoneNumberNotFound;
                     return false;
                 }
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(Convert.ToInt32(ClientContext.Instance["RegId"]), Core.Utilites.BusinessProcess.UpdateEmailRequest, out blockDurationInMin))
+                {
+                    responseCode = ResponseCode.Blocked;
+                    return false;
+                }
+
+                #endregion ---------eValidations----------
 
                 #region --------- Save Update-Email-Request and Generate verficationCode ----------
-
 
                 string verficationCode = string.Empty;
                 Verification existVerification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
@@ -69,24 +76,6 @@ namespace LP.WSC.Micro.UpdateEmailV2
                 }
 
                 #endregion --------- Save Update-Email-Request and Generate verficationCode ----------
-
-                #region ---------Getting DeviceId----------
-
-                string DeviceId = string.Empty;
-                if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                {
-                    DeviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                }
-                else if (ClientContext.Instance["DeviceID"] != null)
-                {
-                    DeviceId = ClientContext.Instance["DeviceID"];
-                }
-                else if (!string.IsNullOrEmpty(user.DeviceId))
-                {
-                    DeviceId = user.DeviceId;
-                }
-
-                #endregion ---------Getting DeviceId----------
 
                 #region ---------Generate Deeplink & Notification Parameters----------
 
@@ -121,7 +110,7 @@ namespace LP.WSC.Micro.UpdateEmailV2
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.Email == currentEmail && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active));
                 DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Code == code && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
-                List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId==user.ID).ToList();
+                List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                 Verification verification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault();
 
                 #region ---------Validations----------
@@ -161,53 +150,69 @@ namespace LP.WSC.Micro.UpdateEmailV2
 
                 #endregion ---------Validations----------
 
-                else
+                #region ---------Update email in selfCare DB----------
+
+                updateEmailRequest.NewEmail = newEmail;
+                updateEmailRequest.UpdateEmailDate = DateTime.Now;
+                user.Email = newEmail;
+                user.IsEmailVerified = false;
+                foreach (var item in bookednumber)
                 {
-
-                    #region ---------Update email in selfCare DB----------
-
-                    updateEmailRequest.NewEmail = newEmail;
-                    updateEmailRequest.UpdateEmailDate = DateTime.Now;
-                    user.Email = newEmail;
-                    user.IsEmailVerified = false;
-                    foreach (var item in bookednumber)
-                    {
-                        item.Email = updateEmailRequest.NewEmail;
-                    }
-                    string CurrentsessionID = ClientContext.APISessionId();
-                    CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID);
-
-                    var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
-                    if (currentSession != null)
-                    {
-                        currentSession.APIValue = newEmail;
-                    }
-                    db.SaveChanges();
-
-                    #endregion ---------Update email in selfCare DB----------
-
-                    #region ---------Update email in CAS,CRM----------
-
-                    Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
-                    if (ActiveNumber != null)
-                    {
-                        Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
-                        CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, updateEmailRequest.NewEmail);
-                    }
-                    CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = user.CustomerID, emailaddress = updateEmailRequest.NewEmail });
-                    if (!string.IsNullOrWhiteSpace(user.DeviceId))
-                    {
-                        if (!CommonUtilites.UpdateNotification(user.ID, user.DeviceId, "UpdateEmail"))
-                        {
-                            LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
-                        }
-                    }
-
-                    #endregion ---------Update email in CAS,CRM----------
-
-                    responseCode = ResponseCode.Success;
-                    return true;
+                    item.Email = updateEmailRequest.NewEmail;
                 }
+                string CurrentsessionID = ClientContext.APISessionId();
+                CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID);
+
+                var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
+                if (currentSession != null)
+                {
+                    currentSession.APIValue = newEmail;
+                }
+                db.SaveChanges();
+
+                #endregion ---------Update email in selfCare DB----------
+
+                #region ---------Update email in CAS,CRM,Notification-Engine----------
+
+                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
+                if (ActiveNumber != null)
+                {
+                    Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
+                    CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, updateEmailRequest.NewEmail);
+                }
+                CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = user.CustomerID, emailaddress = updateEmailRequest.NewEmail });
+               
+                #region ---------Send-Notification And Update Email----------
+
+                if (!string.IsNullOrWhiteSpace(user.DeviceId))
+                {
+                    string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName())? System.Web.HttpContext.Current.Items["MethodName"].ToString(): ClientContext.InvokedMethodName();
+                    NotificationEngine notification = new NotificationEngine();
+                    List<EventParam> parameterList = new List<EventParam>();
+                    parameterList.Add(new EventParam() { Name = "uniqueDeviceId",Value=currentEmail });
+                    parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
+                    parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
+                    notification.CallNotification(InvokedMethodName, currentEmail,new PostEventData() { EventParam = parameterList }).GetAwaiter().GetResult();
+
+                    if (!CommonUtilites.UpdateNotification(user.ID, user.DeviceId, "UpdateEmail"))
+                    {
+                        LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
+                    }
+
+                    parameterList = new List<EventParam>();
+                    parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = newEmail });
+                    parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "TRUE" });
+                    parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
+                    parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
+                    notification.CallNotification(InvokedMethodName, newEmail, new PostEventData() { EventParam = parameterList }).GetAwaiter().GetResult();
+                }
+
+                #endregion ---------Send-Notification And Update Email----------
+
+                #endregion ---------Update email in CAS,CRM,Notification-Engine----------
+
+                responseCode = ResponseCode.Success;
+                return true;
             }
         }
     }
