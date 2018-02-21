@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.Register
                         result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                         return result;
                     }
-                    reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == string.Empty);
+                    reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
                     if (reg == null)
                     {
                         reg = new Registration()
@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.Register
                         RegID = RegistarionId,
                         Code = code,
                         CodeDateTime = DateTime.Now,
-                        MonitoredProcessID = (int)MonitoredProcesses.resetPassword,
+                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.resetPassword,
                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
                         Status = 1
 

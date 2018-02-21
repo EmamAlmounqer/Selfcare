@@ -122,8 +122,6 @@ namespace LP.WSC.Micro.PasswordManagement
                 {
                     ResponseResult responseResult = new ResponseResult();
                     responseResult = (new ValidationMsg())[ResponseCode.LoginBlocked].Result;
-                    if (ClientContext.Instance["ReleaseBlockedTime"] == null)
-                        ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
                     responseResult.ErrorMessage = string.Format(responseResult.ErrorMessage, "your account will be released after " + blockDurationInMin.ToString() + " minutes");
                     return responseResult;
                 }
@@ -380,7 +378,7 @@ namespace LP.WSC.Micro.PasswordManagement
             using (var db = new WSCEntities())
             {
 
-                var verficationTbl = db.Verification.OrderByDescending(z => z.ID).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
+                var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code==code);
                 if (verficationTbl != null)
                 {
                     if (verficationTbl.Code == code)
@@ -454,21 +452,16 @@ namespace LP.WSC.Micro.PasswordManagement
                 #region --------- Check Is User Blocked ----------
 
                 int blockDurationInMin = 0;
-                if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(Convert.ToInt32(ClientContext.Instance["RegId"]), Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
                 {
-                    ResponseResult responseResult = new ResponseResult();
-                    responseResult = (new ValidationMsg())[ResponseCode.LoginBlocked].Result;
-                    if (ClientContext.Instance["ReleaseBlockedTime"] == null)
-                        ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
-                    responseResult.ErrorMessage = string.Format(responseResult.ErrorMessage, "your account will be released after " + blockDurationInMin.ToString() + " minutes");
-                    return responseResult;
+                    return (new ValidationMsg())[ResponseCode.Blocked].Result;
                 }
 
                 #endregion --------- Check Is User Blocked ----------
 
                 #region --------- Save Update-Email-Request and Generate verficationCode ----------
 
-                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.RegID != 0 && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID== (int)MonitoredProcesses.VerificationCode);
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID== (int)MonitoredProcesses.VerificationCode);
                 if (ExistVerification != null)
                     verficationCode = ExistVerification.Code;
                 else
