@@ -45,6 +45,15 @@
       <xs:enumeration value="DirectSubscribe" />
       <xs:enumeration value="Resume" />
       <xs:enumeration value="Renew" />
+      <xs:enumeration value="Stop" />
+      <xs:enumeration value="Terminate" />
+      <xs:enumeration value="ChangePlan" />
+      <xs:enumeration value="AddPayment" />
+      <xs:enumeration value="Pause" />
+      <xs:enumeration value="PauseCharging" />
+      <xs:enumeration value="CancelPause" />
+      <xs:enumeration value="PlanRecommendation" />
+      <xs:enumeration value="AutoResume" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -77,9 +86,12 @@
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NetPriceVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionDiscountAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="PromotionDiscountAmountWithTax" type="xs:decimal" />
       <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q5:ArrayOfint" />
       <xs:element minOccurs="0" name="TotalCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalPriceVATExc" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PlanPrice" nillable="true" type="tns:PlanPrice" />

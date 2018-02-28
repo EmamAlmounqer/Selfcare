@@ -41,12 +41,12 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
             bool vanityCheckResult = false;
             bool promoWithSocialCheckResult = false;
 
-            vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
-            if (vanityCheckResult != true)
-            {
-                responseCode = 7;
-                return saveSelectedPlanResponse;
-            }
+            //vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
+            //if (vanityCheckResult != true)
+            //{
+            //    responseCode = 7;
+            //    return saveSelectedPlanResponse;
+            //}
             promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
             //if (promoWithSocialCheckResult != true)
             //{

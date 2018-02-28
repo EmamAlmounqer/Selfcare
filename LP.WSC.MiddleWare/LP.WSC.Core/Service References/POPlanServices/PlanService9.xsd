@@ -183,12 +183,14 @@
       <xs:element minOccurs="0" name="ServiceCategoryId" type="tns:eServiceCategory" />
       <xs:element minOccurs="0" name="ServiceChargingTypeId" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceINStructureId" type="tns:eServiceINStructure" />
       <xs:element minOccurs="0" name="ServiceType" nillable="true" type="tns:ServiceType" />
       <xs:element minOccurs="0" name="ServiceTypeId" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="StatusId" type="tns:eRecordStatus" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="Zone" nillable="true" type="tns:Zone" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
     </xs:sequence>
@@ -259,6 +261,7 @@
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceCategory" nillable="true" type="tns:ServiceCategory" />
       <xs:element minOccurs="0" name="ServiceCategoryId" type="xs:int" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ServiceType" nillable="true" type="tns:ServiceType" />
