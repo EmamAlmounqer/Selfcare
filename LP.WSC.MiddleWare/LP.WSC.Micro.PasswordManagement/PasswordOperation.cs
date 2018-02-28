@@ -452,7 +452,7 @@ namespace LP.WSC.Micro.PasswordManagement
                 #region --------- Check Is User Blocked ----------
 
                 int blockDurationInMin = 0;
-                if (Core.Utilites.CommonUtilites.CheckIsBlocked(Convert.ToInt32(ClientContext.Instance["RegId"]), Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
                 {
                     return (new ValidationMsg())[ResponseCode.Blocked].Result;
                 }
