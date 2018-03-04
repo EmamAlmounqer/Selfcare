@@ -38,6 +38,7 @@ namespace LP.WSC.Micro.ExternalApis
         private int PremiumNumbersReservationPeriodDays = Convert.ToInt32(ConfigurationManager.AppSettings["PremiumNumbersReservationPeriodDays"]);
         private static string SocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"];
         private string DefaultProduct = ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1";
+        private int _timeOfDeliveryInMinForCustomerHasSIM = Convert.ToInt32(ConfigurationManager.AppSettings.Get("TimeOfDeliveryInMinForCustomerHasSIM") ?? "240");
         private const int _zero = 0;
 
 

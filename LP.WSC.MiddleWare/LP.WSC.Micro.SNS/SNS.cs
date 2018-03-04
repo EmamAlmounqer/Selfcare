@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.SNS
         /// <returns></returns>
         public bool SaveCustomerSelection(string email, string number, string planIds, string customerName, out int result)
         {
-            PostEventData postEventData = new PostEventData();
+            Core.Utilites.PostEventData postEventData = new Core.Utilites.PostEventData();
             if (string.IsNullOrEmpty(planIds) || planIds.StartsWith(",") || !(Regex.Match(planIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(planIds.Trim(), @"([0-9]){1}$").Success))
             {
                 result = -1;
