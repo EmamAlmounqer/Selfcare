@@ -20,7 +20,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
 {
     public class RegisterCCWVerify
     {
-        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
         private string DefaultSpendLimit = System.Configuration.ConfigurationManager.AppSettings["DefaultSpendLimit"];
         private string IsEligibileFlag = ConfigurationManager.AppSettings.Get("IsEligibileFlag");
@@ -50,25 +49,23 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
-
                 string BookedNumber = string.Empty;
-                var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
+                Registration userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                Booked_Numbers number = userReg.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit);
                 if (number != null)
                 {
                     BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                UserCreditCard credit = db.UserCreditCard.OrderByDescending(p=>p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
                 int currentCreditCardId = credit != null ? credit.CreditID : -99;
-
                 var paymentgateway = new PaymentGateWayAPIs();
                 var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", userReg.Email, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber);
                 LPLogger.Information("STATUS=" + paymentresponse.STATUS ?? "STATUS is empty,error=" + paymentresponse.NCERRORPLUS ?? string.Empty);
                 var servicePayment = new ServicePayment
                 {
                     PaymentTransactionId = paymentresponse.PaymentTransactionsID,
-                    ServiceId = (int)(int)LP.WSC.Core.Utilites.Services.VerifyCC,
+                    ServiceId = (int)LP.WSC.Core.Utilites.Services.VerifyCC,
                     MSISDN = BookedNumber,
                     CreationDate = DateTime.Now,
                     RegId = regId,
@@ -384,7 +381,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             using (WSCEntities db = new WSCEntities())
             {
                 ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
-                if (status == ePaymentStatus.COMPLETED)//&& paymentStatus == PaymentStatus.WaitingPINVerification)
+                if (status == ePaymentStatus.COMPLETED)
                 {
                     if (paymentsManagement.ConfirmPaymentByPaymentTransactionId(paymentTransactionId, db))
                     {
@@ -394,49 +391,48 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                             {
                                 var payment = pay.GetPaymentTransactionById(paymentTransactionId);
                                 var cardid = pay.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                                var ConfirmPaymentStatus = pay.ConfirmPaymentByOrderId(payment.OrderID);
+                                pay.ConfirmPaymentByOrderId(payment.OrderID);
                                 var paymenttransaction = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
                                 if (cardid.ID != 0)
                                 {
                                     var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == (int)paymenttransaction.RegId && x.IsActive && x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
                                     Registration user = db.Registration.FirstOrDefault(p => p.ID == (int)paymenttransaction.RegId);
-                                    var bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
-                                    UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x=>x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
-                                    var paymentgateway = new PaymentGateWayAPIs();
-                                    decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
-                                    paymentgateway.UpdateCardLimit(cardid.ID, Convert.ToDecimal(SpendLimit), Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
-                                    if (oldCreditCard == null)
+                                    Booked_Numbers bookednumber = user.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+                                    UserSelectedPlan userselectedplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == servicePayment.RegId);
+                                    using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
                                     {
-                                        db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = cardid.ID, DateTime = DateTime.Now, RegId = Convert.ToInt32(paymenttransaction.RegId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
-                                        db.SaveChanges();
-                                    }
-                                    if (oldCreditCard != null)
-                                    {
-                                        paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
-                                        if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
+                                        decimal SpendLimit = Convert.ToDecimal(DefaultSpendLimit);
+                                        paymentgateway.UpdateCardLimit(cardid.ID, Convert.ToDecimal(SpendLimit), Core.wsPaymentGateWay.eSetLimitPeriod.MONTHLY);
+                                        if (oldCreditCard == null)
                                         {
-                                            userselectedplan.ServicePaymentId = servicePayment.ID;
+                                            db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = cardid.ID, DateTime = DateTime.Now, RegId = Convert.ToInt32(paymenttransaction.RegId), OldSpendLimit = 0, NewSpendLimit = Convert.ToDecimal(SpendLimit) });
                                             db.SaveChanges();
                                         }
-                                        responseCode = 10;
-                                    }
-                                    else
-                                    {
-                                        //if (CheckIsUserHaveSocialPlan(paymenttransaction.RegId ?? 0))
-                                        //{
-                                        //    CancelPromoCode(paymenttransaction.RegId ?? 0);
-                                        //}
-                                        paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
-                                        IsSavedCardId = true;
-                                        CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
-                                        if (user.ChannelID.ToUpper() == "DST")
+                                        if (oldCreditCard != null)
                                         {
-                                            if (bookednumber.PromotionID != null)
-                                                responseCode = 12;
-                                            else
-                                                responseCode = 11;
+                                            paymentgateway.ReplaceCreditCard(oldCreditCard.CreditID, cardid.ID);
+                                            if (userselectedplan != null && servicePayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment)
+                                            {
+                                                userselectedplan.ServicePaymentId = servicePayment.ID;
+                                                db.SaveChanges();
+                                            }
+                                            responseCode = 10;
+                                        }
+                                        else
+                                        {
+                                            paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
+                                            IsSavedCardId = true;
+                                            CCRegistrationSacleCompletion(servicePayment, user.ChannelID.ToUpper());
+                                            if (user.ChannelID.ToUpper() == "DST")
+                                            {
+                                                if (bookednumber.PromotionID != null)
+                                                    responseCode = 12;
+                                                else
+                                                    responseCode = 11;
+                                            }
                                         }
                                     }
+
                                     if (IsSavedCardId == false)
                                     {
                                         paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
@@ -454,7 +450,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                                             planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
                                         }
                                     }
-
                                     #region ---------Home screen Notification for CC Expire----------
 
                                     //DateTime expiryDate = DateTime.Parse(cardid.ExpiryDate);
@@ -483,7 +478,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                                     //});
 
                                     #endregion ---------Home screen Notification for CC Expire----------
-
                                     db.SaveChanges();
                                 }
                             }
@@ -509,8 +503,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     responseCode = 5;
                     result = true;
                 }
-
-
             }
             return result;
         }
@@ -663,45 +655,48 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
         /// <returns></returns>
         private bool IsEligibile(string card_number, DateTime expiry_date)
         {
-            var paymentgateway = new PaymentGateWayAPIs();
-            string carddetails = card_number + "|" + expiry_date.ToString("MM/yy", CultureInfo.InvariantCulture);
+
+            string cardDetails = card_number + "|" + expiry_date.ToString("MM/yy", CultureInfo.InvariantCulture);
             List<string> WhiteListedEmailCreditCardList = WhiteListedEmailCreditCard.ToStringList();
             foreach (string item in WhiteListedEmailCreditCardList)
             {
-                if (item == carddetails)
+                if (item == cardDetails)
                 {
                     return true;
                 }
             }
-            int count = 0;
             if (!Convert.ToBoolean(IsEligibileFlag))
             {
                 return true;
             }
-            string firstSixDigts = card_number.Substring(0, 6);
-            string lasFourDigits = card_number.Substring(Math.Max(0, card_number.Length - 4));
-            int[] cardId = paymentgateway.GetCardIDByCardProperties(firstSixDigts, lasFourDigits, expiry_date);
-            List<int> cardlist = cardId.ToList();
-            using (WSCEntities db = new WSCEntities())
+            using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
             {
-                if (cardlist.Count != 0)
+                int count = 0;
+                string firstSixDigts = card_number.Substring(0, 6);
+                string lasFourDigits = card_number.Substring(Math.Max(0, card_number.Length - 4));
+                int[] cardId = paymentgateway.GetCardIDByCardProperties(firstSixDigts, lasFourDigits, expiry_date);
+                List<int> cardlist = cardId.ToList();
+                using (WSCEntities db = new WSCEntities())
                 {
-                    foreach (int item in cardlist)
+                    if (cardlist.Count != 0)
                     {
-                        UserCreditCard usercard = db.UserCreditCard.FirstOrDefault(x => x.CreditID == item && x.IsActive);
-                        if (usercard != null)
+                        foreach (int item in cardlist)
                         {
-                            count++;
+                            UserCreditCard usercard = db.UserCreditCard.FirstOrDefault(x => x.CreditID == item && x.IsActive);
+                            if (usercard != null)
+                            {
+                                count++;
+                            }
                         }
+                        if (count >= NumberofCreditCard)
+                            return false;
+                        else
+                            return true;
                     }
-                    if (count >= NumberofCreditCard)
-                        return false;
                     else
+                    {
                         return true;
-                }
-                else
-                {
-                    return true;
+                    }
                 }
             }
         }
@@ -745,8 +740,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             }
             return amount;
         }
-
-
 
         private Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
         {
@@ -835,58 +828,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                 expirydate = expiryDate.ToString("yyyy-MM-") + DateTime.DaysInMonth(expiryDate.Year, expiryDate.Month).ToString();
             }
             return expirydate;
-        }
-
-        public bool CancelPromoCode(int regId)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.PromoCode != null && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
-                if (number != null)
-                {
-                    PromoCode promoCode = db.PromoCode.FirstOrDefault(p => p.ID == number.PromotionID);
-                    number.PromotionID = null;
-                    db.SaveChanges();
-                    if (promoCode != null && promoCode.ExpiryDate > DateTime.Now)
-                    {
-                        if (db.Booked_Numbers.Where(p => p.PromotionID == promoCode.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).Count() <= promoCode.MaxNumberOfUses)
-                        {
-                            promoCode.Status = 1;
-                            db.SaveChanges();
-                            return true;
-                        }
-                        return true;
-                    }
-                    return false;
-                }
-                return false;
-            }
-        }
-
-        public bool CheckIsUserHaveSocialPlan(int regId)
-        {
-            using (POPlanServices planServices = new POPlanServices())
-            {
-                Core.POPlanServices.ResultCode resultCode;
-                List<Core.POPlanServices.Service> Services = planServices.GetServices(null, out resultCode);
-                using (WSCEntities db = new WSCEntities())
-                {
-                    UserSelectedPlan userselectedplan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                    if (userselectedplan != null)
-                    {
-                        List<int> planIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList();
-                        foreach (int planId in planIds)
-                        {
-                            Core.POPlanServices.Service service = Services.FirstOrDefault(p => p.Id == planId);
-                            if (service != null && service.ServiceTypeId == Core.POPlanServices.eServiceType.DATA_SOCIAL)
-                            {
-                                return true;
-                            }
-                        }
-                    }
-                    return false;
-                }
-            }
         }
     }
 }

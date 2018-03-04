@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
                             }
-                            else if (plan.ServiceType.ToString().ToLower().Contains("rom"))
+                            else if (plan.ServiceChargingTypeId== eServiceChargingType.NonRenewableBundle && plan.CustomerServiceName.ToString().ToLower().Contains("rom"))
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
                             }

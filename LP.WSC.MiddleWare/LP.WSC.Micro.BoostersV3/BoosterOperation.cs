@@ -181,7 +181,7 @@ namespace LP.WSC.Micro.BoostersV3
                     Response.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
 
                 }
-                else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067" || resultCode.ErrorCode == "072")
+                else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067" || resultCode.ErrorCode == "072" || resultCode.ErrorCode == "101")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
 

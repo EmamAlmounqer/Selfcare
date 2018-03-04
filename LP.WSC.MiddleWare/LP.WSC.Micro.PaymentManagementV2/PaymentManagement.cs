@@ -38,7 +38,11 @@ namespace LP.WSC.Micro.PaymentManagementV2
             POPlanServices planServices = new POPlanServices();
             List<Service> Services = null;
             ResultCode resultCode = null;
-            Services =planServices.GetServices(new ServiceRequest { ProductCode=planServices.GetProductCode(regId)}, out resultCode);
+            List<eServiceChargingType> serviceChargingType = new List<eServiceChargingType>();
+            serviceChargingType.Add(eServiceChargingType.Booster);
+            serviceChargingType.Add(eServiceChargingType.RenewableBundle);
+            serviceChargingType.Add(eServiceChargingType.NonRenewableBundle);
+            Services = planServices.GetServices(new ServiceRequest { ProductCode = planServices.GetProductCode(regId), ServiceChargingType = serviceChargingType }, out resultCode);
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             Core.wsPaymentGateWay.eServiceTypes serviceType = new Core.wsPaymentGateWay.eServiceTypes();
             if (transactionType != (int)eTransactionType.RetryRenewal)

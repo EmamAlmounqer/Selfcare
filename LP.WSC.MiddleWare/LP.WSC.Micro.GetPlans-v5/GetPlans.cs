@@ -246,7 +246,7 @@ namespace LP.WSC.Micro.GetPlansV5
                     if (db.Booked_Numbers.Any(p => p.BookedNumber == phoneNumber && p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit))
                     {
                         subscriptionRecommendedPlans = client.GetSubscriptionRecommendedPlans(phoneNumber, out RecommendedPlansresultCode);
-                        if (RecommendedPlansresultCode.Message == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                        if (RecommendedPlansresultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                         {
                             if (subscriptionRecommendedPlans != null && subscriptionRecommendedPlans.RecommendedPlansIDs != null)
                             {

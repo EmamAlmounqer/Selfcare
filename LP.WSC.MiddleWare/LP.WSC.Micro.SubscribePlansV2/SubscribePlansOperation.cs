@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.SubscribePlansV2
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
                     }
-                    else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067" || resultCode.ErrorCode == "072")
+                    else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067" || resultCode.ErrorCode == "072" || resultCode.ErrorCode == "101")
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
                     }

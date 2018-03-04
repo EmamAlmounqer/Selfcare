@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                     return Response;
                 }
 
-                else if (Response_Code == "015"|| Response_Code == ((int)ePaymentResponse.InsufficientFunds).ToString())
+                else if (Response_Code == "015" || Response_Code == ((int)ePaymentResponse.InsufficientFunds).ToString())
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
                     return Response;
@@ -175,14 +175,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                     return Response;
                 }
 
-
-
-                else if (Response_Code == "061")
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
-                    return Response;
-                }
-                else if (Response_Code == "062")
+                else if (Response_Code == "061" || Response_Code == "062" || Response_Code == "101")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
                     return Response;
