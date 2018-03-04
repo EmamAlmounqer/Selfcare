@@ -90,9 +90,10 @@ namespace LP.WSC.Micro.SubscribePlansV2
                 {
                     using (SubscribePlansOperation subscribePlansOperation = new SubscribePlansOperation())
                     {
+                        boolResult =subscribePlansOperation.Subscribe(MSISDN, ID);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Subscribe");
-                        return subscribePlansOperation.Subscribe(MSISDN, ID);
+                        return boolResult;
                     }
 
                 }

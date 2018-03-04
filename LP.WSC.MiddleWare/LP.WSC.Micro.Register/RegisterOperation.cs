@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.Register
                         RegID = RegistarionId,
                         Code = code,
                         CodeDateTime = DateTime.Now,
-                        MonitoredProcessID = (int)MonitoredProcesses.resetPassword,
+                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.resetPassword,
                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
                         Status = 1
 

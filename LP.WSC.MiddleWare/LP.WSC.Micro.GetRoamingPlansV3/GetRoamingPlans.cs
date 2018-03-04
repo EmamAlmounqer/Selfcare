@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
                 {
                     using (POPlanServices client = new POPlanServices())
                     {
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceIds= PlanType.ToIntegerList(),ProductCode =client.GetProductCode(regId)}, out resultCode);
+                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes= PlanType.ToIntegerList(),ProductCode =client.GetProductCode(regId) ,ServiceChargingType =new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle} }, out resultCode);
                     }
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {

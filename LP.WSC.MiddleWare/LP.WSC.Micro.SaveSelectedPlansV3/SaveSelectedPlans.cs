@@ -590,17 +590,20 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
         {
             Plan_Services.PromotionEquation promotionequation = null;
             DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
+            Service service;
             switch (promoDiscount.DiscountTypeID)
             {
                 case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.RefererCode:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = MGMInitialValue;
-                    promotion.Unit = MGMUnit;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.MeasurementUnit.ToString();
                     break;
                 case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.Recurring:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = RecurringInitialValue;
-                    promotion.Unit = MGMUnit;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.MeasurementUnit.ToString();
                     break;
                 case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:
 
@@ -724,6 +727,22 @@ namespace LP.WSC.Micro.SaveSelectedPlansV3
             }
             return result;
 
+        }
+
+
+        private Plan_Services.Service GetPlanById(int id)
+        {
+            List<Plan_Services.Service> lservice;
+            Plan_Services.Service service = new Plan_Services.Service();
+            using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
+            {
+                var result = client.GetAvailableServices(null, null, out lservice);
+                if (result.ResultStatus == Plan_Services.ResultCodeStatus.Success)
+                {
+                    return lservice.FirstOrDefault(x => x.Id == id);
+                }
+            }
+            return service;
         }
 
     }

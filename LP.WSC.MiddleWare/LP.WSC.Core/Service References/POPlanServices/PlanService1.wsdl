@@ -1,5 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="PlanService" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsp:Policy wsu:Id="WSHttpBinding_IPlanService_policy">
+    <wsp:ExactlyOne>
+      <wsp:All>
+        <wsaw:UsingAddressing />
+      </wsp:All>
+    </wsp:ExactlyOne>
+  </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
       <xsd:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
@@ -223,6 +230,15 @@
   <wsdl:message name="IPlanService_GetEventChargingDetails_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q23="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q23:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlan" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q24="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q24:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -342,295 +358,316 @@
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResponse" message="tns:IPlanService_GetEventChargingDetails_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetEventChargingDetails_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedToPlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan" message="tns:IPlanService_IsCustomerSubscribedToPlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResponse" message="tns:IPlanService_IsCustomerSubscribedToPlan_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_IsCustomerSubscribedToPlan_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
   </wsdl:portType>
-  <wsdl:binding name="BasicHttpBinding_IPlanService" type="tns:IPlanService">
-    <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+  <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
+    <wsp:PolicyReference URI="#WSHttpBinding_IPlanService_policy" />
+    <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
     <wsdl:operation name="Subscribe">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/Subscribe" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/Subscribe" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="Renew">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/Renew" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/Renew" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetPackagePrice">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetPackagePrice" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePrice" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="PayForEvent">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/PayForEvent" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/PayForEvent" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="AddCustomerPromotion">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/AddCustomerPromotion" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/AddCustomerPromotion" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="ChangeNextPlans">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/ChangeNextPlans" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ChangeNextPlans" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="ApplyCustomerPlansScheduleStatus">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetSubscriptionRecommendedPlans">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="CalculateAndNotifyPlanRecommendationTesting">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetNextRenewalDetails">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetNextRenewalDetails" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetNextRenewalDetails" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetCustomerSubscriptionInfo">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfo" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfo" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetNextRenewablePlansPrice">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetLowBalanceFlags">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetLowBalanceFlags" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetLowBalanceFlags" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetServices">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetServices" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetServices" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetPredefinedPlans">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetPredefinedPlans" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPredefinedPlans" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetPackagePriceList">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceList" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceList" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetRecommendedBooster">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetRecommendedBooster" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetRecommendedBooster" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="UpdateCustomerInfo">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/UpdateCustomerInfo" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/UpdateCustomerInfo" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetSubscriptionActionHistory">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionActionHistory" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetSubscriptionActionHistory" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="NotifyOnlinePaymentSREProcessStart">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentSREProcessStart" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentSREProcessStart" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
     </wsdl:operation>
     <wsdl:operation name="CheckAbilityToPurchaseService">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="CheckAbilityForPromotion">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityForPromotion" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/CheckAbilityForPromotion" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="TerminateSubscription">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/TerminateSubscription" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/TerminateSubscription" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
     <wsdl:operation name="GetEventChargingDetails">
-      <soap:operation soapAction="http://tempuri.org/IPlanService/GetEventChargingDetails" style="document" />
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetEventChargingDetails" style="document" />
       <wsdl:input>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:input>
       <wsdl:output>
-        <soap:body use="literal" />
+        <soap12:body use="literal" />
       </wsdl:output>
       <wsdl:fault name="ResultCodeFault">
-        <soap:fault use="literal" name="ResultCodeFault" namespace="" />
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedToPlan">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
       </wsdl:fault>
     </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="PlanService">
-    <wsdl:port name="BasicHttpBinding_IPlanService" binding="tns:BasicHttpBinding_IPlanService">
-      <soap:address location="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc" />
+    <wsdl:port name="WSHttpBinding_IPlanService" binding="tns:WSHttpBinding_IPlanService">
+      <soap12:address location="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc" />
+      <wsa10:EndpointReference>
+        <wsa10:Address>http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc</wsa10:Address>
+      </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

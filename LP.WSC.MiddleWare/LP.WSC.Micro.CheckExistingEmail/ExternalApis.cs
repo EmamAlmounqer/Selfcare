@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.ExternalApis
         private int goingDeliveryDataInHours = Convert.ToInt32(ConfigurationManager.AppSettings["goingDeliveryDataInHours"]);
         private int PremiumNumbersReservationPeriodDays = Convert.ToInt32(ConfigurationManager.AppSettings["PremiumNumbersReservationPeriodDays"]);
         private static string SocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"];
+        private string DefaultProduct = ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1";
         private const int _zero = 0;
 
 
@@ -191,6 +192,7 @@ namespace LP.WSC.Micro.ExternalApis
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
             //Booked_Numbers bookednumberwithpromo = null;
             Booked_Numbers promoCode = null;
+
             if (string.IsNullOrEmpty(MSISDN))
             {
                 responseCode = -2;//phone number is empty
@@ -222,9 +224,13 @@ namespace LP.WSC.Micro.ExternalApis
                                 SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount);
                                 promoCode = bookednumbers;
                             }
-                            if(! string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
+                            if(!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
                             {
                                 SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
+                            }
+                            else
+                            {
+                                SavedPlanResponseObj.ProductCode = DefaultProduct;
                             }
                             //else
                             //{
@@ -249,6 +255,8 @@ namespace LP.WSC.Micro.ExternalApis
                                         MSISDN = refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber
                                     };
 
+                                    SavedPlanResponseObj.Promotion.PromotionDetails.Add("Email", refererCustomerDetails.Email);
+                                    SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                 }
                             }
 
@@ -475,6 +483,15 @@ namespace LP.WSC.Micro.ExternalApis
                         CustomerDetailsResponseobj.CardNo = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4));
                         CustomerDetailsResponseobj.CardId = usercredit.CreditID;
                     }
+                    if (!string.IsNullOrEmpty(UserReg?.ProductCode))
+                    {
+                        CustomerDetailsResponseobj.ProductCode = UserReg.ProductCode;
+                    }
+                    else
+                    {
+                        CustomerDetailsResponseobj.ProductCode = DefaultProduct;
+                    }
+                    
                     responseCode = 0;
                     CustomerDetailsResponseobj.RegistrationDate = UserReg.DateTime;
                     CustomerDetailsResponseobj.DeviceId = UserReg.DeviceId;

@@ -23,8 +23,8 @@ namespace LP.WSC.Core.SessionsManagement
     {
         private string[] inputParameterNames;
         private string[] outputParameterNames;
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"]??"http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP";
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"]?? "http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination";
         public ParameterInspection(string[] inputParameterNames, string[] outputParameterNames)
         {
             this.inputParameterNames = inputParameterNames;
@@ -131,6 +131,8 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "VATApplied", Value = HttpClientContext.Get("VATApplied") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("InvoiceNumber")))
                         postEventData.EventParam.Add(new EventParam() { Name = "InvoiceNumber", Value = HttpClientContext.Get("InvoiceNumber") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("IsDoubleData")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "IsDoubleData", Value = HttpClientContext.Get("IsDoubleData") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULEDTERMINATIONDATE")))
                         postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULEDTERMINATIONDATE", Value = HttpClientContext.Get("SCHEDULEDTERMINATIONDATE") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
@@ -148,11 +150,17 @@ namespace LP.WSC.Core.SessionsManagement
                              uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                          }
                      }
-                     Task.Run(async () =>
-                      await CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode))
-                     );
-
-                 }
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
+                    {
+                        CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)).GetAwaiter().GetResult();
+                        postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)));
+                    }
+                    else
+                    {
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)));
+                    }
+                }
             }
         }
 

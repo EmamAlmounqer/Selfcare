@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.GetPlansV5
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
             if (responseCode == "001")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            if (responseCode == "1000")
+            else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -73,7 +73,7 @@ namespace LP.WSC.Micro.GetPlansV5
             }
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            if (responseCode == "1000")
+            else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -96,8 +96,7 @@ namespace LP.WSC.Micro.GetPlansV5
             }
             if (Response != null && responseCode == 0)
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-            if (responseCode == -2)
+            else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -121,7 +120,7 @@ namespace LP.WSC.Micro.GetPlansV5
             }
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            if (responseCode == "1000")
+            else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }

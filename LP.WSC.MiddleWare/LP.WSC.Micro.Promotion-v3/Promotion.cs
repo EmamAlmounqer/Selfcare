@@ -141,17 +141,20 @@ namespace LP.WSC.Micro.PromotionV3
         {
             PlanServices.PromotionEquation promotionequation = null;
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
+            PlanServices.Service service;
             switch (promoDiscount.DiscountTypeID)
             {
                 case (int)DataContract.Promotion.PromoDiscountType.RefererCode:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = MGMInitialValue;
-                    promotion.Unit = MGMUnit;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.MeasurementUnit.ToString();
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.Recurring:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = RecurringInitialValue;
-                    promotion.Unit = MGMUnit;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.MeasurementUnit.ToString();
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.AmountDiscount:
 
@@ -212,7 +215,7 @@ namespace LP.WSC.Micro.PromotionV3
                     idNumber = RemoveSpecialCharacters(idNumber);
                 else
                     return -6;
-                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag || discountTypeID == (int)DataContract.Promotion.PromoDiscountType.RefererCode)
+                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag || discountTypeID != (int)DataContract.Promotion.PromoDiscountType.AmountDiscount)
                 {
                     if (Regex.Match(idNumber.Trim(), @"^(784)([0-9]{12})").Success)
                     {
@@ -223,7 +226,7 @@ namespace LP.WSC.Micro.PromotionV3
                             Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
                             {
-                                if (discountTypeID != (int)DataContract.Promotion.PromoDiscountType.RefererCode)
+                                if (discountTypeID == (int)DataContract.Promotion.PromoDiscountType.AmountDiscount)
                                 {
                                     Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
                                     if (IDNumberWithPromo != null)
@@ -493,6 +496,22 @@ namespace LP.WSC.Micro.PromotionV3
                 }
             }
             return promotion;
+        }
+
+
+        private PlanServices.Service GetPlanById(int id)
+        {
+            List<PlanServices.Service> lservice;
+            PlanServices.Service service =new PlanServices.Service();
+            using (PlanServices.PlanServicesClient client =new PlanServices.PlanServicesClient())
+            {
+                var result = client.GetAvailableServices(null, null,out lservice);
+                if(result.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                {
+                    return lservice.FirstOrDefault(x => x.Id == id);
+                }
+            }
+            return service;
         }
     }
    

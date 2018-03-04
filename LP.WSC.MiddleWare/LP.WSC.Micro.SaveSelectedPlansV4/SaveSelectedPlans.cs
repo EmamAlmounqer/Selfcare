@@ -41,12 +41,12 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
             bool vanityCheckResult = false;
             bool promoWithSocialCheckResult = false;
 
-            vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
-            if (vanityCheckResult != true)
-            {
-                responseCode = 7;
-                return saveSelectedPlanResponse;
-            }
+            //vanityCheckResult = ValidateTheSelectedPlanWithTheNumberVanity(selectedSubscriptionTypeIDs, RegID);
+            //if (vanityCheckResult != true)
+            //{
+            //    responseCode = 7;
+            //    return saveSelectedPlanResponse;
+            //}
             promoWithSocialCheckResult = ValidateTheSelectedSocialPlanWithPromo(selectedSubscriptionTypeIDs, RegID);
             //if (promoWithSocialCheckResult != true)
             //{
@@ -248,7 +248,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                 UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString() );
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                 if (bookednumber != null && bookednumber.PromotionID != null)
-                    result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
+                    result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);
                 if (userSelectedPlan != null)
                 {
                     result.Plans = GetAvailable(userSelectedPlan.SubscriptionTypeIDs, out planID);
@@ -301,7 +301,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                     result.IsBundle = true;
 
                     if (bookednumber != null && bookednumber.PromotionID != null)
-                        result.Promotion = GetPromotionEquation(Convert.ToInt32(bookednumber.PromoCode.PromoDiscount.PricingEquationID));
+                        result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount,RegID);
                     SavedPlans.Add(result);
                     responseCode = 0;
                     return SavedPlans;
@@ -507,37 +507,48 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
         /// </summary>
         /// <param name="equationId"></param>
         /// <returns></returns>
-        private DataContract.SaveSelectedPlansV3.Promotion GetPromotionEquation(int equationId)
+        private DataContract.SaveSelectedPlansV3.Promotion GetPromotionEquation(PromoDiscount promoDiscount,int regId)
         {
-            //Plan_Services.PromotionEquation promotionequation = null;
+
+            PromotionBenefit promotionBenefit = null;
+            ResultCode resultCode;
+            Service service;
             DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
-            //using (Plan_Services.PlanServicesClient client = new Plan_Services.PlanServicesClient())
-            //{
-            //    var resultCode = client.GetPromotionEquation(equationId, out promotionequation);
-            //    if (promotionequation != null)
-            //    {
-            //        if (resultCode.ErrorCode == "000")
-            //        {
-            //            switch (promotionequation.Type.ToLower())
-            //            {
-            //                case "percentage":
-            //                    promotion.Type = DataContract.SaveSelectedPlansV3.PromotionType.PercentDiscount.ToString();
-            //                    break;
-            //                case "fixedamount":
-            //                    promotion.Type = DataContract.SaveSelectedPlansV3.PromotionType.AmountDiscount.ToString();
-            //                    break;
-            //                default:
-            //                    promotion.Type = DataContract.SaveSelectedPlansV3.PromotionType.FreePlan.ToString();
-            //                    break;
-            //            }
-            //            promotion.Value = Convert.ToInt32(promotionequation.Value);
-            //        }
-            //    }
-            //    else
-            //    {
-            //        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-            //    }
-            //}
+            switch (promoDiscount.DiscountTypeID)
+            {
+                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.RefererCode:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.Unit.ToString();
+                    break;
+                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.Recurring:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
+                    promotion.Type = promoDiscount.Name;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.Unit.ToString();
+                    break;
+                case (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount:
+
+                    using (POPlanServices client = new POPlanServices())
+                    {
+                        promotionBenefit = client.CheckAbilityForPromotion(client.GetProductCode(regId),(int)promoDiscount.PricingEquationID,null,null, out resultCode);
+                        if (promotionBenefit != null)
+                        {
+                            if (resultCode.ErrorCode == "000")
+                            {
+                                promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
+                                promotion.Value = Convert.ToInt32(promotionBenefit.DiscountAmount);
+                            }
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPromotionEquation", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        }
+                    }
+                    break;
+
+            }
             return promotion;
         }
         /// <summary>
@@ -640,6 +651,22 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
             }
             return result;
 
+        }
+
+        private Service GetPlanById(int id)
+        {
+            List<Service> lservice;
+            ResultCode result;
+            Service service = new Service();
+            using (POPlanServices client = new POPlanServices())
+            {
+                lservice = client.GetServices(new ServiceRequest { ServiceIds=new List<int> {id} }, out result);
+                if (result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                {
+                    return lservice.FirstOrDefault(x => x.Id == id);
+                }
+            }
+            return service;
         }
 
     }

@@ -612,7 +612,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             BookedNumber bookednumber = new BookedNumber();
             using (WSCEntities db = new WSCEntities())
             {
-                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)));
+                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)) && x.BookingExpiryDate >= DateTime.Now);
                 if (bookednumbers != null)
                 {
                     bookednumber = new BookedNumber
