@@ -230,6 +230,15 @@
   <wsdl:message name="IPlanService_GetEventChargingDetails_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q23="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q23:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlan" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlanResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q24="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q24:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -348,6 +357,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetails" message="tns:IPlanService_GetEventChargingDetails_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResponse" message="tns:IPlanService_GetEventChargingDetails_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetEventChargingDetails_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedToPlan">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan" message="tns:IPlanService_IsCustomerSubscribedToPlan_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResponse" message="tns:IPlanService_IsCustomerSubscribedToPlan_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_IsCustomerSubscribedToPlan_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -625,6 +639,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetEventChargingDetails">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetEventChargingDetails" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedToPlan">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

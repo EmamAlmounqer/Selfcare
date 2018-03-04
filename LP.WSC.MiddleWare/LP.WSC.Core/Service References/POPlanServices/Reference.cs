@@ -746,19 +746,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.NetCostVATExcField.Equals(value) != true)) {
                     this.NetCostVATExcField = value;
                     this.RaisePropertyChanged("NetCostVATExc");
-            }
-        }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal NetPriceVATExc {
-            get {
-                return this.NetPriceVATExcField;
-            }
-            set {
-                if ((this.NetPriceVATExcField.Equals(value) != true)) {
-                    this.NetPriceVATExcField = value;
-                    this.RaisePropertyChanged("NetPriceVATExc");
                 }
             }
         }
@@ -774,19 +761,6 @@ namespace LP.WSC.Core.POPlanServices {
                     this.RaisePropertyChanged("PromotionDiscountAmount");
                 }
             }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal PromotionDiscountAmountWithTax {
-            get {
-                return this.PromotionDiscountAmountWithTaxField;
-            }
-            set {
-                if ((this.PromotionDiscountAmountWithTaxField.Equals(value) != true)) {
-                    this.PromotionDiscountAmountWithTaxField = value;
-                    this.RaisePropertyChanged("PromotionDiscountAmountWithTax");
-            }
-        }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
@@ -2624,19 +2598,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ServiceCostVATExcField.Equals(value) != true)) {
                     this.ServiceCostVATExcField = value;
                     this.RaisePropertyChanged("ServiceCostVATExc");
-            }
-        }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal ServiceCostVATExc {
-            get {
-                return this.ServiceCostVATExcField;
-            }
-            set {
-                if ((this.ServiceCostVATExcField.Equals(value) != true)) {
-                    this.ServiceCostVATExcField = value;
-                    this.RaisePropertyChanged("ServiceCostVATExc");
                 }
             }
         }
@@ -2715,19 +2676,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.UnitField.Equals(value) != true)) {
                     this.UnitField = value;
                     this.RaisePropertyChanged("Unit");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal VATPercentage {
-            get {
-                return this.VATPercentageField;
-            }
-            set {
-                if ((this.VATPercentageField.Equals(value) != true)) {
-                    this.VATPercentageField = value;
-                    this.RaisePropertyChanged("VATPercentage");
                 }
             }
         }
