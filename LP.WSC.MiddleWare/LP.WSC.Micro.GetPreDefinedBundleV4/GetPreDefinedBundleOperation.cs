@@ -1,7 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;

@@ -233,21 +233,28 @@ namespace LP.WSC.Core.Utilites
                             {
                                 usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
                                 && p.RegID == regId && (p.CountableForBlocking.HasValue ? p.CountableForBlocking.Value : false)).ToListAsync();
-
                             }
-                            if (businessProcessID == BusinessProcess.SendResetPasswordEmail)
+                            else if (businessProcessID == BusinessProcess.SendResetPasswordEmail)
                             {
                                 usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
                                 && p.RegID == regId).ToListAsync();
                                 // MaxActionOccurrences = usersAccessInfo.Count;
                             }
-                            if (businessProcessID == BusinessProcess.ValidateAndReservePromoCode)
+                            else if (businessProcessID == BusinessProcess.ValidateAndReservePromoCode)
                             {
                                 usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
                                 && p.RegID == regId).ToListAsync();
-                                // MaxActionOccurrences = usersAccessInfo.Count;
                             }
-
+                            else if (businessProcessID == BusinessProcess.UpdateEmailRequest)
+                            {
+                                usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
+                                && p.RegID == regId).ToListAsync();
+                            }
+                            else if (businessProcessID == BusinessProcess.SendVerificationCode)
+                            {
+                                usersAccessInfo = await db.ScUsersAccessInfo.OrderByDescending(p => p.ID).Where(p => p.ServiceName == businessProcessID.ToString() && p.DateTime.Value > checkDateTime
+                                && p.RegID == regId).ToListAsync();
+                            }
                             if (isSequenceActions)
                                 MaxActionOccurrences = GetCountOfSequenceActions(usersAccessInfo, (int)monitoredProcess.MonitoringTypeID);
                             else
@@ -1780,6 +1787,7 @@ namespace LP.WSC.Core.Utilites
         SendResetPasswordEmail = 2,
         ValidateAndReservePromoCode = 3,
         SendVerificationCode=4,
+        UpdateEmailRequest=5,
     }
 
     public enum MonitoringType

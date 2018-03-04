@@ -7,7 +7,7 @@ using LP.WSC.NobillCommunicator;
 using System.Data;
 using System.Data.SqlClient;
 
-namespace LP.WSC.Micro.GetUsageHistoryV3
+namespace LP.WSC.Micro.GetUsageHistoryV4
 {
     public class GetUsageHistory
     {

@@ -5,7 +5,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetUsageHistory;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.GetUsageHistoryV3
+namespace LP.WSC.Micro.GetUsageHistoryV4
 {
     public class SCGetUsageHistory : ISCGetUsageHistoryV3, IGetUsageHistoryV3
     {

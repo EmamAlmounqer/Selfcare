@@ -69,7 +69,16 @@ namespace LP.WSC.Micro.GetUserProfileV3
 
                         };
 
-                        userdata.CardExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddDays(10));
+                        using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
+                        {
+                            UserCreditCard card = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == user.ID && p.IsActive);
+                            if (card != null)
+                            {
+                                Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
+                                userdata.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
+                            }
+                        }
+
                         foreach (var item in flowStatusFlags)
                         {
                             if (item.ID < userdata.FlowStatus)

@@ -122,8 +122,6 @@ namespace LP.WSC.Micro.PasswordManagement
                 {
                     ResponseResult responseResult = new ResponseResult();
                     responseResult = (new ValidationMsg())[ResponseCode.LoginBlocked].Result;
-                    if (ClientContext.Instance["ReleaseBlockedTime"] == null)
-                        ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
                     responseResult.ErrorMessage = string.Format(responseResult.ErrorMessage, "your account will be released after " + blockDurationInMin.ToString() + " minutes");
                     return responseResult;
                 }
@@ -381,15 +379,18 @@ namespace LP.WSC.Micro.PasswordManagement
             using (var db = new WSCEntities())
             {
 
-                var verficationTbl = db.Verification.OrderByDescending(z => z.ID).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
+                var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code==code);
                 if (verficationTbl != null)
                 {
                     if (verficationTbl.Code == code)
                     {
                         if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
                         {
-                            verficationTbl.Registration.IsEmailVerified = true;
-                            db.SaveChanges();
+                            if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode)
+                            {
+                                verficationTbl.Registration.IsEmailVerified = true;
+                                db.SaveChanges();
+                            }
                             return (new ValidationMsg())[ResponseCode.Success].Result;
                         }
                         else
@@ -452,21 +453,16 @@ namespace LP.WSC.Micro.PasswordManagement
                 #region --------- Check Is User Blocked ----------
 
                 int blockDurationInMin = 0;
-                if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
                 {
-                    ResponseResult responseResult = new ResponseResult();
-                    responseResult = (new ValidationMsg())[ResponseCode.LoginBlocked].Result;
-                    if (ClientContext.Instance["ReleaseBlockedTime"] == null)
-                        ClientContext.Instance.Add("ReleaseBlockedTime", blockDurationInMin.ToString());
-                    responseResult.ErrorMessage = string.Format(responseResult.ErrorMessage, "your account will be released after " + blockDurationInMin.ToString() + " minutes");
-                    return responseResult;
+                    return (new ValidationMsg())[ResponseCode.Blocked].Result;
                 }
 
                 #endregion --------- Check Is User Blocked ----------
 
                 #region --------- Save Update-Email-Request and Generate verficationCode ----------
 
-                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.RegID != 0 && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID== (int)MonitoredProcesses.VerificationCode);
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID== (int)MonitoredProcesses.VerificationCode);
                 if (ExistVerification != null)
                     verficationCode = ExistVerification.Code;
                 else
@@ -499,7 +495,7 @@ namespace LP.WSC.Micro.PasswordManagement
             HttpClientContext.Add("BookedNumber", BookedNumber);
             param.Add(new @params { key = "email", value = email });
             param.Add(new @params { key = "code", value = verficationCode });
-           string Url = deepLinkingGeneration.GetDeepLinking("verify_email_only", "verify_email", param);
+           string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
 
             #endregion ---------Generate Deeplink & Notification Parameters----------

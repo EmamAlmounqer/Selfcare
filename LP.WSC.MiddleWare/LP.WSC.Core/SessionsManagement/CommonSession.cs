@@ -25,8 +25,6 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     LogOutSession(concurrentSessions_Channel.FirstOrDefault().WSCAPISessionID);
                 }
-
-
             }
             return true;
         }

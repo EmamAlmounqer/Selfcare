@@ -2970,7 +2970,7 @@ namespace LP.WSC.Micro.ExternalApis
         private bool IsCustomerHasSIM(Registration user)
         {
             DataAccess.DeliveryRequest deliveryRequest = user.DeliveryRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.OperationType == (int)OperationType.CustomerHasSIM && p.RequestStatus == 3);
-            if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddHours(6) > DateTime.Now)
+            if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddMinutes(_timeOfDeliveryInMinForCustomerHasSIM) > DateTime.Now)
             {
                 return true;
             }

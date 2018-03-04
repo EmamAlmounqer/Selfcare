@@ -22,9 +22,11 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV3
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
+                      
+                        getPreDefinedBundlesResponse= getPreDefinedBundleOperation.GetPreDefinedBundles(MSISDN);
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundles");
-                        return getPreDefinedBundleOperation.GetPreDefinedBundles(MSISDN);
+                        return getPreDefinedBundlesResponse;
                     }
 
                 }

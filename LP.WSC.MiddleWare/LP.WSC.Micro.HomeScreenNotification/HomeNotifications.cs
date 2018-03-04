@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.HomeNotifications
                                     }
                                     else
                                     {
-                                        NotificationText = string.Format(userNotification.HomeScreenNotification.TextEn, (userNotification.ValidUntil - DateTime.Now.Date).Value.Days);
+                                        NotificationText = string.Format(userNotification.HomeScreenNotification.TextEn, (userNotification.ValidUntil - DateTime.Now).Value.Days);
                                     }
                                     HomeNotificationObj.HomeNotifications.Add(new HomeNotification()
                                     {

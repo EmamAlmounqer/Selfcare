@@ -33,7 +33,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
-
+            reservationDate = string.Empty;
+            _bookingCode = string.Empty;
+            if (string.IsNullOrEmpty(MSISDN))
+            {
+                responseCode = 14;
+                return false;
+            }
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
             List<@params> param = new List<@params>();
             string Url = string.Empty;
@@ -45,8 +51,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
             {
                 lang = "en";
             }
-            reservationDate = string.Empty;
-            _bookingCode = string.Empty;
+        
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             string MSISDN_returnFromNobill = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN.Remove(0, 3) : MSISDN;
             MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;

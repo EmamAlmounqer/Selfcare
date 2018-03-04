@@ -14,7 +14,7 @@ using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
 using static LP.WSC.Core.POPlanServices.POPlanServicesDataContract;
 
-namespace LP.WSC.Micro.GetUsageHistoryV3
+namespace LP.WSC.Micro.GetUsageHistoryV4
 {
     public class GetUsageHistoryOperation : OperationBase
     {
@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
         private static string _planRenewalActions = System.Configuration.ConfigurationManager.AppSettings["PlanRenewalActions"];
         private static List<int> DataSocialServiceIDs = System.Configuration.ConfigurationManager.AppSettings["DataSocialServiceIDs"].Split(',').Select(int.Parse).ToList();
 
-        public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN,int filterId)
+        public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId)
         {
             UsageHistorySummaryResponse Response = new UsageHistorySummaryResponse();
 
@@ -51,13 +51,13 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
 
                 GetUsageHistory getUsageHistoryObj = new GetUsageHistory();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
-                DateTime FromDate = user.DateTime??DateTime.Now;
+                DateTime FromDate = user.DateTime ?? DateTime.Now;
                 DateTime ToDate = DateTime.Now;
                 ResultCode resultCode = new ResultCode();
-                List<SubscriptionActionHistory> renewalHistoryList=new List<SubscriptionActionHistory>();
-                using (POPlanServices client= new POPlanServices())
+                List<SubscriptionActionHistory> renewalHistoryList = new List<SubscriptionActionHistory>();
+                using (POPlanServices client = new POPlanServices())
                 {
-                    renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now,false,false, out resultCode);
+                    renewalHistoryList = client.GetSubscriptionActionHistory(MSISDN, user.DateTime ?? DateTime.Now, DateTime.Now, false, false, out resultCode);
                 }
                 List<string> planRenewalActionsList = _planRenewalActions.Split(',').ToList();
                 if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
                     {
                         if (filterId == (int)FilterIdType.LastMonth)
                         {
-                            FromDate =  DateTime.Now.AddDays(-1);
+                            FromDate = DateTime.Now.AddDays(-1);
                             ToDate = DateTime.Now.AddDays(-1);
                         }
                         else
@@ -109,19 +109,16 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
             }
         }
 
-        internal UsageHistorySummaryResponse GetAccountHistoryByType(string fromDate, string toDate, string eventType, string MSISDN, out int responseCode)
+        internal UsageHistorySummaryResponse GetAccountHistoryByType(string fromDate, string toDate, string eventType, string msisdn, out int responseCode)
         {
             responseCode = 0;
             UsageHistorySummaryResponse result = new UsageHistorySummaryResponse();
+            UserAccountHistoryResponse userAccountHistoryResponse = new UserAccountHistoryResponse() { userAccountHistories = new List<NobilAccountHistory.UserAccountHistory>() };
 
-            UserAccountHistoryResponse userAccountHistoryResponse = new UserAccountHistoryResponse();
-            userAccountHistoryResponse.userAccountHistories = new List<NobilAccountHistory.UserAccountHistory>();
-            System.TimeSpan diff = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture).Subtract(DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture));
-        
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
-            MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            request.MSISDN = MSISDN;
+            msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
+            request.MSISDN = msisdn;
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 
@@ -193,348 +190,225 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
                 });
             }
 
-
-
-            List<Plan> s1 = new List<Plan>();
+            List<Plan> UsagePlan = new List<Plan>();
             List<LP.WSC.DataAccess.PlanType> planType = null;
             using (WSCEntities db = new WSCEntities())
             {
                 planType = db.PlanType.ToList();
             }
-            #region ---------- Declare Summary Vars ----------
-
-            int callCounter = 0;
-            TimeSpan call_Sum_Duration = TimeSpan.Parse("00:00:00");
-            string call_Sum_Amount = "0.00";
-
-            int InternationalcallCounter = 0;
-            TimeSpan Internationalcall_Sum_Duration = TimeSpan.Parse("00:00:00");
-            string Internationalcall_Sum_Amount = "0.00";
-
-            int Internationalcall_RoamOut_Counter = 0;
-            TimeSpan Internationalcall_RoamOut_Sum_Duration = TimeSpan.Parse("00:00:00");
-            string Internationalcall_RoamOut_Sum_Amount = "0.00";
-
-            int Internationalcall_RoamIn_Counter = 0;
-            TimeSpan Internationalcall_RoamIn_Sum_Duration = TimeSpan.Parse("00:00:00");
-            string Internationalcall_RoamIn_Sum_Amount = "0.00";
-
-            int SMSCounter = 0;
-            string SMS_Sum_Duration = string.Empty;
-            string SMS_Sum_Amount = "0.00";
-
-            int InternationalSMSCounter = 0;
-            string InternationalSMS_Sum_Duration = string.Empty;
-            string InternationalSMS_Sum_Amount = "0.00";
-
-            int RoamingSMSCounter = 0;
-            string RoamingSMS_Sum_Duration = string.Empty;
-            string RoamingSMS_Sum_Amount = "0.00";
-
-            int RechargeCounter = 0;
-            string Recharge_Sum_Duration = string.Empty;
-            string Recharge_Sum_Amount = "0.00";
-
-            int DataCounter = 0;
-            long Data_Sum_Duration = 0;
-            string Data_Sum_Amount = "0.00";
-
-            int SocialDataCounter = 0;
-            long SocialData_Sum_Duration = 0;
-            string SocialData_Sum_Amount = "0.00";
-
-            int RoamingDataCounter = 0;
-            long RoamingData_Sum_Duration = 0;
-            string RoamingData_Sum_Amount = "0.00";
-
-
-            int CreditTransferCounter = 0;
-            string CreditTransfer_Sum_Duration = string.Empty;
-            string CreditTransfer_Sum_Amount = "0.00";
-
-            int AdjustmentCounter = 0;
-            string Adjustment_Sum_Duration = string.Empty;
-            string Adjustment_Sum_Amount = "0.00";
-
-            int EventCounter = 0;
-            string Event_Sum_Duration = string.Empty;
-            string Event_Sum_Amount = "0.00";
-
-            #endregion ---------- Declare Summary Vars ----------
-
-            #region ---------- Fill Summary(overView) Vars From Obj ----------
-
-            if (GetDWHData.LocalCalls.Count > 0)
+            Parallel.Invoke(() =>
             {
-                call_Sum_Duration = TimeSpan.FromMilliseconds((GetDWHData.LocalCalls).Sum(p => p.duration).Value);
-                call_Sum_Amount = (GetDWHData.LocalCalls).Sum(p => Convert.ToDecimal(p.amount)).ToString();
-            }
+                #region ---------LocalCalls----------
 
-            if (GetDWHData.InitCalls.Count > 0)
+                TimeSpan call_Sum_Duration = TimeSpan.Parse("00:00:00");
+                if (GetDWHData.LocalCalls.Count > 0)
+                {
+                    call_Sum_Duration = TimeSpan.FromMilliseconds((GetDWHData.LocalCalls).Sum(p => p.duration).Value);
+                }
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                    Unit = "milliseconds",
+                    Value = call_Sum_Duration.TotalMilliseconds
+                });
+
+                #endregion ---------LocalCalls----------
+            }, () =>
             {
-                Internationalcall_Sum_Duration = TimeSpan.FromMilliseconds(GetDWHData.InitCalls.Sum(p => p.duration).Value);
-                Internationalcall_Sum_Amount = GetDWHData.InitCalls.Sum(p => Convert.ToDecimal(p.amount)).ToString();
-            }
+                #region ---------InternationalCalls----------
 
+                TimeSpan Internationalcall_Sum_Duration = TimeSpan.Parse("00:00:00");
+                if (GetDWHData.InitCalls.Count > 0)
+                {
+                    Internationalcall_Sum_Duration = TimeSpan.FromMilliseconds(GetDWHData.InitCalls.Sum(p => p.duration).Value);
+                }
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+                    Unit = "milliseconds",
+                    Value = Internationalcall_Sum_Duration.TotalMilliseconds
+                });
+                #endregion ---------InternationalCalls----------
+            }, () =>
+            {
+                #region ---------RoamOutCalls----------
+
+                TimeSpan Internationalcall_RoamOut_Sum_Duration = TimeSpan.Parse("00:00:00");
                 if (GetDWHData.RoamOutCalls.Count > 0)
+                {
+                    foreach (GetRoamOutCalls_Result item in GetDWHData.RoamOutCalls)
+                    {
+                        decimal duration = item.duration ?? 0;
+                        duration = (Math.Ceiling(duration / 60000)) * 60000;
+                        Internationalcall_RoamOut_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
+                    }
+                }
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+                    Unit = "milliseconds",
+                    Value = Internationalcall_RoamOut_Sum_Duration.TotalMilliseconds
+                });
+
+                #endregion ---------RoamOutCalls----------
+            }, () =>
             {
-                foreach (GetRoamOutCalls_Result item in GetDWHData.RoamOutCalls)
-                {
-                    decimal duration = item.duration ?? 0;
-                    duration = (Math.Ceiling(duration / 60000)) * 60000;
-                    Internationalcall_RoamOut_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
-                }
-                Internationalcall_RoamOut_Sum_Amount = GetDWHData.RoamOutCalls.Sum(p => Convert.ToDecimal(p.amount)).ToString();
-            }
+                #region ---------RoamInCalls----------
 
-            Internationalcall_RoamIn_Counter = userAccountHistoryResponse.userAccountHistories.Where(x => x.eventTypeField == eEventType.RoamingCall_In.ToString()).Count();
-            if (Internationalcall_RoamIn_Counter > 0 || GetDWHData.RoamInCalls.Count > 0)
+                TimeSpan Internationalcall_RoamIn_Sum_Duration = TimeSpan.Parse("00:00:00");
+                if (GetDWHData.RoamInCalls.Count > 0)
+                {
+                    foreach (GetRoamInCalls_Result item in GetDWHData.RoamInCalls)
+                    {
+                        decimal duration = item.duration ?? 0;
+                        duration = (Math.Ceiling(duration / 60000)) * 60000;
+                        Internationalcall_RoamIn_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
+                    }
+                }
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+                    Unit = "milliseconds",
+                    Value = Internationalcall_RoamIn_Sum_Duration.TotalMilliseconds
+                });
+
+                #endregion ---------RoamInCalls----------
+            }, () =>
             {
-                foreach (GetRoamInCalls_Result item in GetDWHData.RoamInCalls)
-                {
-                    decimal duration = item.duration ?? 0;
-                    duration = (Math.Ceiling(duration / 60000))* 60000;
-                    Internationalcall_RoamIn_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
-                }
-                Internationalcall_RoamIn_Sum_Amount = GetDWHData.RoamInCalls.Sum(p => Convert.ToDecimal(p.amount)).ToString();
-            }
+                #region ---------NationalSMS----------
 
-            if (GetDWHData.LocalSMSs.Count > 0)
+                string SMS_Count = "0";
+                if (GetDWHData.LocalSMSs.Count > 0)
+                {
+                    SMS_Count = GetDWHData.LocalSMSs.Count.ToString();
+                    GetDWHData.RoamInCalls.Sum(p => Convert.ToDecimal(p.amount)).ToString();
+                }
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
+                    Unit = "sms",
+                    Value = Convert.ToDouble(SMS_Count)
+                });
+
+                #endregion ---------NationalSMS----------
+            }, () =>
             {
-                SMS_Sum_Amount = GetDWHData.LocalSMSs.Count.ToString();
-            }
-            if (GetDWHData.InitSMSs.Count > 0)
+                #region ---------InternationalSMS----------
+
+                string InternationalSMS_Count = "0";
+                if (GetDWHData.InitSMSs.Count > 0)
+                {
+                    InternationalSMS_Count = GetDWHData.InitSMSs.Count.ToString();
+                }
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
+                    Unit = "sms",
+                    Value = Convert.ToDouble(InternationalSMS_Count)
+                });
+
+                #endregion ---------InternationalSMS----------
+            }, () =>
             {
-                InternationalSMS_Sum_Amount = GetDWHData.InitSMSs.Count.ToString();
-            }
-            if (GetDWHData.RoamSMSs.Count > 0)
+                #region ---------RoamingSMS----------
+
+                string RoamingSMS_Count = "0";
+                if (GetDWHData.RoamSMSs.Count > 0)
+                {
+                    RoamingSMS_Count = GetDWHData.RoamSMSs.Count.ToString();
+                }
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
+                    Unit = "sms",
+                    Value = Convert.ToDouble(RoamingSMS_Count)
+                });
+                #endregion ---------RoamingSMS----------
+            }, () =>
             {
-                RoamingSMS_Sum_Amount = GetDWHData.RoamSMSs.Count.ToString();
-            }
-            DataCounter = userAccountHistoryResponse.userAccountHistories.Where(x => x.eventTypeField == eEventType.data.ToString()).Count();
-            if (DataCounter > 0 || GetDWHData.Data.Count > 0)
+                #region ---------DataUsage & SocialDataUsage----------
+
+                long Data_Sum_Duration = 0;
+                long SocialData_Sum_Duration = 0;
+                if (GetDWHData.Data.Count > 0)
+                {
+                    Data_Sum_Duration = long.Parse(GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota).ToString());
+                    SocialData_Sum_Duration = long.Parse(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota).ToString());
+                }
+                SizeType data = GetSizeType(Convert.ToDouble(Data_Sum_Duration));
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                    Unit = data.Type,
+                    Value = data.Size
+                });
+                SizeType SocialData = GetSizeType(Convert.ToDouble(SocialData_Sum_Duration));
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
+                    Unit = SocialData.Type,
+                    Value = SocialData.Size
+                });
+
+                #endregion ---------DataUsage & SocialDataUsage----------
+            }, () =>
             {
-                Data_Sum_Duration = long.Parse(GetDWHData.Data.Where(p=>!DataSocialServiceIDs.Contains(p.serviceid??0)).Sum(p => p.usedquota).ToString());
-                // Data_Sum_Amount = GetDWHData.Data.Sum(p => Convert.ToDecimal(p.amount)).ToString();
-                SocialData_Sum_Duration = long.Parse(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota).ToString());
+                #region ---------GetRoamingDataUsage----------
 
-            }
+                long RoamingData_Sum_Duration = 0;
+                if (GetDWHData.RoamData.Count > 0)
+                {
+                    RoamingData_Sum_Duration = long.Parse(GetDWHData.RoamData.Sum(p => p.usedquota).ToString());
+                }
+                SizeType RoamingData = GetSizeType(Convert.ToDouble(RoamingData_Sum_Duration));
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+                    Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+                    Unit = RoamingData.Type,
+                    Value = RoamingData.Size
+                });
 
-            RoamingDataCounter = userAccountHistoryResponse.userAccountHistories.Where(x => x.eventTypeField == eEventType.RoamingData.ToString()).Count();
-            if (RoamingDataCounter > 0 || GetDWHData.RoamData.Count > 0)
+                #endregion ---------GetRoamingDataUsage----------
+            }, () =>
             {
-                RoamingData_Sum_Duration = long.Parse(GetDWHData.RoamData.Sum(p => p.usedquota).ToString());
-                RoamingData_Sum_Amount = GetDWHData.RoamData.Sum(p => Convert.ToDecimal(p.amount)).ToString();
-            }
-            #endregion ---------- Fill Summary(overView) Vars From Obj ----------
+                #region ---------Recharge & CreditTransfer & Adjustment----------
 
-            #region ---------- OverView DataTable ----------
-
-            DataTable OverViewDataTable = new DataTable();
-            OverViewDataTable.TableName = "OverView";
-            OverViewDataTable.Clear();
-            OverViewDataTable.Columns.Add(" ");
-            OverViewDataTable.Columns.Add("Count");
-            OverViewDataTable.Columns.Add("Total Duration");
-            OverViewDataTable.Columns.Add("Total Cost (SAR)");
-
-
-            object[] CallsObj = { "Calls", callCounter.ToString(), call_Sum_Duration, call_Sum_Amount };
-            OverViewDataTable.Rows.Add(CallsObj);
-
-            object[] InternationalCallsObj = { "InternationalCalls", InternationalcallCounter.ToString(), Internationalcall_Sum_Duration, Internationalcall_Sum_Amount };
-            OverViewDataTable.Rows.Add(InternationalCallsObj);
-
-
-            object[] InternationalCalls_RoamOutObj = { "RoamingCall_Out", Internationalcall_RoamOut_Counter.ToString(), Internationalcall_RoamOut_Sum_Duration, Internationalcall_RoamOut_Sum_Amount };
-            OverViewDataTable.Rows.Add(InternationalCalls_RoamOutObj);
-
-            object[] InternationalCalls_RoamInObj = { "RoamingCall_In", Internationalcall_RoamIn_Counter.ToString(), Internationalcall_RoamIn_Sum_Duration, Internationalcall_RoamIn_Sum_Amount };
-            OverViewDataTable.Rows.Add(InternationalCalls_RoamInObj);
-
-
-            object[] SMSObj = { "SMS", SMSCounter.ToString(), SMS_Sum_Duration, SMS_Sum_Amount };
-            OverViewDataTable.Rows.Add(SMSObj);
-
-            object[] InternationalSMSObj = { "InternationalSMS", InternationalSMSCounter.ToString(), InternationalSMS_Sum_Duration, InternationalSMS_Sum_Amount };
-            OverViewDataTable.Rows.Add(InternationalSMSObj);
-
-            object[] RoamingSMSObj = { "RoamingSMS", RoamingSMSCounter.ToString(), RoamingSMS_Sum_Duration, RoamingSMS_Sum_Amount };
-            OverViewDataTable.Rows.Add(RoamingSMSObj);
-
-            object[] DataObj = { "Data", DataCounter.ToString(), Data_Sum_Duration, Data_Sum_Amount };
-            OverViewDataTable.Rows.Add(DataObj);
-
-            object[] SocialDataObj = { "SocialData", SocialDataCounter.ToString(), SocialData_Sum_Duration, SocialData_Sum_Amount };
-            OverViewDataTable.Rows.Add(SocialDataObj);
-
-            object[] RoamingDataObj = { "RoamingData", RoamingDataCounter.ToString(), RoamingData_Sum_Duration, RoamingData_Sum_Amount };
-            OverViewDataTable.Rows.Add(RoamingDataObj);
-
-            object[] RechargeObj = { "Recharge", RechargeCounter.ToString(), Recharge_Sum_Duration, Recharge_Sum_Amount };
-            OverViewDataTable.Rows.Add(RechargeObj);
-
-            object[] CreditTransferObj = { "Credit Transfer", CreditTransferCounter.ToString(), CreditTransfer_Sum_Duration, CreditTransfer_Sum_Amount };
-            OverViewDataTable.Rows.Add(CreditTransferObj);
-
-            object[] AdjustmentObj = { "Adjustment", AdjustmentCounter.ToString(), Adjustment_Sum_Duration, Adjustment_Sum_Amount };
-            OverViewDataTable.Rows.Add(AdjustmentObj);
-
-            object[] EventObj = { "Event", EventCounter.ToString(), Event_Sum_Duration, Event_Sum_Amount };
-            OverViewDataTable.Rows.Add(EventObj);
-            #endregion ---------- OverView DataTable ----------
-
-            for (int i = 0; i < OverViewDataTable.Rows.Count; i++)
-            {
-                if (OverViewDataTable.Rows[i][0] == "Calls")
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
                 {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                    Name = "Recharge",
+                    Type = "Recharge",
+                    Unit = "dhs",
+                    Value = 0
+                });
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = "CreditTransfer",
+                    Type = "CreditTransfer",
+                    Unit = "dhs",
+                    Value = 0
+                });
+                UsagePlan.Add(new DataContract.GetPlans.Plan()
+                {
+                    Name = "Adjustment",
+                    Type = "Adjustment",
+                    Unit = "Adjustment",
+                    Value = 0
+                });
 
-                        Unit = "milliseconds",
-                        Value = Math.Ceiling(TimeSpan.Parse(OverViewDataTable.Rows[i][2].ToString()).TotalMilliseconds)
-                    });
-                }
-
-                if ((string)OverViewDataTable.Rows[i][0] == "InternationalCalls")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                        Unit = "milliseconds",
-                        Value = Math.Ceiling(TimeSpan.Parse(OverViewDataTable.Rows[i][2].ToString()).TotalMilliseconds)
-                    });
-                }
-
-                if (OverViewDataTable.Rows[i][0] == "RoamingCall_Out")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                        Unit = "milliseconds",
-                        Value = Math.Ceiling(TimeSpan.Parse(OverViewDataTable.Rows[i][2].ToString()).TotalMilliseconds)
-                    });
-                }
-                if (OverViewDataTable.Rows[i][0] == "RoamingCall_In")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                        Unit = "milliseconds",
-                        Value = Math.Ceiling(TimeSpan.Parse(OverViewDataTable.Rows[i][2].ToString()).TotalMilliseconds)
-                    });
-                }
-
-                if (OverViewDataTable.Rows[i][0] == "SMS")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
-                        Unit = "sms",
-                        Value = Convert.ToDouble(OverViewDataTable.Rows[i][3])
-                    });
-                }
-
-                if (OverViewDataTable.Rows[i][0] == "InternationalSMS")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
-                        Unit = "sms",
-                        Value = Convert.ToDouble(OverViewDataTable.Rows[i][3])
-                    });
-                }
-
-                if (OverViewDataTable.Rows[i][0] == "RoamingSMS")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
-                        Unit = "sms",
-                        Value = Convert.ToDouble(OverViewDataTable.Rows[i][3])
-                    });
-                }
-
-                if (OverViewDataTable.Rows[i][0] == "Data" && OverViewDataTable.Rows[i][2] != "")
-                {
-                    SizeType data = GetSizeType(Convert.ToDouble(OverViewDataTable.Rows[i][2]));
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                        Unit = data.Type,
-                        Value = data.Size
-                    });
-                }
-
-                if (OverViewDataTable.Rows[i][0] == "SocialData" && OverViewDataTable.Rows[i][2] != "")
-                {
-                    SizeType data = GetSizeType(Convert.ToDouble(OverViewDataTable.Rows[i][2]));
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
-                        Unit = data.Type,
-                        Value = data.Size
-                    });
-                }
-
-
-                if (OverViewDataTable.Rows[i][0] == "RoamingData" && OverViewDataTable.Rows[i][2] != "")
-                {
-                    SizeType data = GetSizeType(Convert.ToDouble(OverViewDataTable.Rows[i][2]));
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                        Unit = data.Type,
-                        Value = data.Size
-                    });
-                }
-
-                if (OverViewDataTable.Rows[i][0] == "Recharge")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = "Recharge",
-                        Type = "Recharge",
-                        Unit = "dhs",
-                        Value = Convert.ToDouble(OverViewDataTable.Rows[i][3])
-                    });
-                }
-                if (OverViewDataTable.Rows[i][0] == "Credit Transfer")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = "CreditTransfer",
-                        Type = "CreditTransfer",
-                        Unit = "dhs",
-                        Value = Convert.ToDouble(OverViewDataTable.Rows[i][3])
-                    });
-                }
-                if (OverViewDataTable.Rows[i][0] == "Adjustment")
-                {
-                    s1.Add(new DataContract.GetPlans.Plan()
-                    {
-                        Name = "Adjustment",
-                        Type = "Adjustment",
-                        Unit = "Adjustment",
-                        Value = Convert.ToDouble(OverViewDataTable.Rows[i][3])
-                    });
-                }
-            }
-            result.UsageHistorySummary = s1;
+                #endregion ---------Recharge & CreditTransfer & Adjustment----------
+            });
+                result.UsageHistorySummary = UsagePlan;
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-
             return result;
         }
 
@@ -545,6 +419,5 @@ namespace LP.WSC.Micro.GetUsageHistoryV3
             data.Type = "bytes";
             return data;
         }
-
     }
 }

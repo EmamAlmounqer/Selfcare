@@ -248,6 +248,7 @@
     <Compile Include="TaxInvoiceSystemIntegration\TaxInvoiceSystemWrapper.cs" />
     <Compile Include="Utilites\CommonUtilites.cs" />
     <Compile Include="Utilites\DeepLinkingGeneration.cs" />
+    <Compile Include="Utilites\NotificationIntegration.cs" />
     <Compile Include="ValidateVanityNumberWithPlans.cs" />
   </ItemGroup>
   <ItemGroup>
