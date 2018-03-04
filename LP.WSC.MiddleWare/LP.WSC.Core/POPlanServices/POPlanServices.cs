@@ -39,6 +39,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPredefinedPlans", "", ex);
             }
             return predefinedPlan;
@@ -62,6 +64,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetServices", "", ex);
             }
             return availableServices;
@@ -85,6 +89,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetLowBalanceFlags", msisdn, ex);
             }
             return lowBalanceService;
@@ -109,6 +115,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewablePlansPrice", msisdn, ex);
             }
             return planPrice;
@@ -133,6 +141,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetSubscriptionRecommendedPlans", msisdn, ex);
             }
             return subscriptionRecommendedPlans;
@@ -157,6 +167,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CalculateAndNotifyPlanRecommendation", "", ex);
             }
 
@@ -180,6 +192,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ApplyCustomerPlansScheduleStatus", "", ex);
             }
 
@@ -203,6 +217,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetCustomerSubscriptionInfo", msisdn, ex);
             }
             return customerSubscriptionInfo;
@@ -228,6 +244,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePrice", "", ex);
             }
             return planPrice;
@@ -252,6 +270,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetNextRenewalDetails", "", ex);
             }
             return nextRenewalDetails;
@@ -277,6 +297,9 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+               // PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-Subscribe", "", ex);
             }
             return paymentHistory;
@@ -300,6 +323,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePriceList", "", ex);
             }
             return planPrice;
@@ -324,6 +349,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeNextPlans", "", ex);
             }
 
@@ -348,6 +375,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetRecommendedBooster", "", ex);
             }
             return service;
@@ -371,6 +400,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetSubscriptionActionHistory", "", ex);
             }
             return SubscriptionsActionHistory;
@@ -398,6 +429,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityToPurchaseService", "", ex);
             }
             return true;
@@ -424,6 +457,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-NotifyOnlinePaymentSREProcessStartAsync", "", ex);
             }
         }
@@ -446,6 +481,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-PayForEvent", "", ex);
             }
             return paymentHistory;
@@ -469,6 +506,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetEventChargingDetails", "", ex);
             }
             return eventCharging;
@@ -491,6 +530,8 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-UpdateCustomerInfo", "", ex);
             }
         }
@@ -515,12 +556,20 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (Exception ex)
             {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityForPromotion", "", ex);
             }
             return promotionBenefit;
         }
 
-
+        private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
+        {
+            using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
+            {
+                Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
+            }
+        }
 
         public int GetProductCode(int regId)
         {

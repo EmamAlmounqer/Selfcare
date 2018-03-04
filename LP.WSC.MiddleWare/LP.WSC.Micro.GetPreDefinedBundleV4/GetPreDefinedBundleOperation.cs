@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV4
             }
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            if (responseCode == "1000")
+            else
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }

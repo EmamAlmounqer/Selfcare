@@ -316,4 +316,10 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ArrayOfePaymentMethod" nillable="true" type="tns:ArrayOfePaymentMethod" />
+  <xs:complexType name="ArrayOfeServiceType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="eServiceType" type="tns:eServiceType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfeServiceType" nillable="true" type="tns:ArrayOfeServiceType" />
 </xs:schema>

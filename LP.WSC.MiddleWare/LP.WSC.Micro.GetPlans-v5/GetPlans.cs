@@ -28,8 +28,10 @@ namespace LP.WSC.Micro.GetPlansV5
         private List<int> UpSellingBoosterIds = ConfigurationManager.AppSettings.Get("UpSellingBoosterIds").ToIntegerList();
         private string ServiceTypeID = ConfigurationManager.AppSettings.Get("ServiceTypeID");
         private string PlanVanityIDs = ConfigurationManager.AppSettings.Get("PlanVanityIDs");
+        private int DoubleDataID =Convert.ToInt32(ConfigurationManager.AppSettings.Get("DoubleDataID"));
+        private int BoostreDoubleID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PlanVanityIDs"));
         private List<int> ServiceIdToExcludedPlanVanityIDs = ConfigurationManager.AppSettings.Get("ServiceIdToExcludedPlanVanityIDs").ToIntegerList();
-
+        private bool IsApplicableForDoubleData = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsApplicableForDoubleData"));
 
         /// <summary>
         /// Get Package Price
@@ -236,6 +238,7 @@ namespace LP.WSC.Micro.GetPlansV5
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                         AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle }}, out resultCode);
+                        responseCode = resultCode.ErrorCode;
                     }
                     else
                     {
@@ -335,6 +338,7 @@ namespace LP.WSC.Micro.GetPlansV5
                     {
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                         AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), IncludeDisabledServices=true}, out resultCode);
+                        responseCode = resultCode.ErrorCode;
                     }
                     else
                     {
@@ -386,8 +390,18 @@ namespace LP.WSC.Micro.GetPlansV5
         /// <returns></returns>
         public IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN, int regId, out string responseCode)
         {
-            responseCode = "000";
-            return new DataContract.GetPlans.IsEligibleForDoublingDataOffer { IsEligible = false, IsEligibleForBoosterDataDoubling = false, IsLastRenewalWithDataDoubling = false };
+            using (POPlanServices client = new POPlanServices())
+            {
+                responseCode = "000";
+                Core.POPlanServices.ResultCode resultCode;
+                return new DataContract.GetPlans.IsEligibleForDoublingDataOffer
+                {
+                    IsEligible = client.CheckAbilityForPromotion(client.GetProductCode(regId), DoubleDataID, MSISDN, new List<int>(), out resultCode).IsAllowed,
+                    IsEligibleForBoosterDataDoubling = client.CheckAbilityForPromotion(client.GetProductCode(regId),
+                    BoostreDoubleID, MSISDN, new List<int>(), out resultCode).IsAllowed,
+                    IsLastRenewalWithDataDoubling = client.CheckAbilityForPromotion(client.GetProductCode(regId), DoubleDataID, MSISDN, new List<int>(), out resultCode).IsAllowed
+                };
+            }
         }
         /// <summary>
         /// Get Current Plans 

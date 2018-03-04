@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
         private int Termination = (int)ReservationType.Termination;
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
+        private string DoubleDataIDs = System.Configuration.ConfigurationManager.AppSettings["DoubleDataIDs"];
         public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
             #region ----------- members ----------
@@ -46,7 +47,16 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
             {
                 var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
-                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x=>x.RegId == regId);  
+                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x=>x.RegId == regId);
+                var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
+                if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
+                else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
                 if (bookednumbersisactive != null)
                 {
                     HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
@@ -209,6 +219,14 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                 booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
+                else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.Recurring)
+                {
+                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
+                }
                 if (booked_numbers != null || ExternalNumber != null)
                 {
                     //to handling issue from front end
@@ -516,6 +534,16 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                 ResultCode resultCode;
                 services =planServices.GetServices(new ServiceRequest { ProductCode=planServices.GetProductCode(regId) }, out resultCode);
                 services = services.Where(x => planIDs.Contains(x.Id)).ToList();
+                List<int> lDoubleDataIDs = DoubleDataIDs.ToIntegerList();
+                var doubleDataAllow = lDoubleDataIDs.Where(x => planIDs.Contains(x)).ToList();
+                if (doubleDataAllow.Count() > 0)
+                {
+                    HttpClientContext.Add("IsDoubleData", "True");
+                }
+                else
+                {
+                    HttpClientContext.Add("IsDoubleData", "False");
+                }
                 if (services.Any(x => x.ServiceChargingTypeId==eServiceChargingType.Booster) && services.Any(x => x.ServiceTypeId  == eServiceType.DATA_SOCIAL))
                 {
                     if (planWithPromo)
@@ -566,6 +594,23 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                 }
             }
             return result;
+        }
+
+
+        private Service GetPlanById(int id)
+        {
+            List<Service> lservice;
+            ResultCode result;
+            Service service = new Service();
+            using (POPlanServices client = new POPlanServices())
+            {
+                lservice = client.GetServices(new ServiceRequest { ServiceIds = new List<int> { id } }, out result);
+                if (result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                {
+                    return lservice.FirstOrDefault(x => x.Id == id);
+                }
+            }
+            return service;
         }
     }
 }

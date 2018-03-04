@@ -58,15 +58,18 @@ namespace LP.WSC.Micro.Customer
                 CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
 
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
+                string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
                 if (registration != null)
                 {
 
                     var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
                     if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                     {
+                        numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
                         foreach (var item in numberList.ActivatedSIMs)
                         {
-                            numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
+                            if (item.MSISDN != bookedNumber)
+                                numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
                         }
                         responseCode = ResponseCode.Success;
                         return numbers;

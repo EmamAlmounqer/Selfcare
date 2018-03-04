@@ -179,11 +179,12 @@ namespace LP.WSC.Micro.PasswordManagement
                 Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
-                    if (!registration.IsEmailVerified)
+                    if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus== (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
                     {
                         if (CommonUtilites.ValidPassword(newPassword))
                         {
                             registration.Password = CommonSecurity.EncryptPassword(newPassword);
+                            registration.IsEmailVerified = true;
                             db.SaveChanges();
                             if (string.IsNullOrEmpty(registration.Password))
                             {

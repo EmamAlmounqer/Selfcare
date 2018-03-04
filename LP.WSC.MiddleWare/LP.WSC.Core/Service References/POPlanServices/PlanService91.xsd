@@ -25,6 +25,7 @@
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="TransactionId" type="xs:int" />
         <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
+        <xs:element minOccurs="0" name="PayID" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -332,7 +333,7 @@
   <xs:element name="TerminateSubscription">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -352,6 +353,21 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="GetEventChargingDetailsResult" nillable="true" type="q33:EventCharging" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerSubscribedToPlan">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceTypes" nillable="true" type="q34:ArrayOfeServiceType" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerSubscribedToPlanResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="IsCustomerSubscribedToPlanResult" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

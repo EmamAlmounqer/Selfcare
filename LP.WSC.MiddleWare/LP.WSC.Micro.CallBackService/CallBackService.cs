@@ -45,13 +45,6 @@ namespace LP.WSC.Micro.CallBackService
                 {
                     if (registration.IsTerminationScheduled == true)
                     {
-                        if(registration.ScheduledActionDate >= DateTime.Now)
-                        {
-                            // send Notification
-                            responseCode = 0;
-                            incomingproperty.Message.Complete();
-                            return true;
-                        }
                         var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                         if (bookednumber != null)
                         {

@@ -94,7 +94,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string ChannelId { set; get; }
         [DataMember]
         public bool CustomerHasSIM { set; get; }
-
+        [DataMember]
+        public string ProductCode { set; get; }
 
     }
     [Serializable]
@@ -155,7 +156,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     [DataContract]
     public class Bundle
     {
-        [DataMember]
+        [DataMember (IsRequired =false)]
         public string Ids { set; get; }
         [DataMember]
         public bool? IsDiscounted { set; get; }
@@ -169,6 +170,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string Type { set; get; }
         [DataMember]
         public int Value { set; get; }
+        [DataMember]
+        public Dictionary<string, string> PromotionDetails { set; get; }
+
+        public Promotion(): base()
+        {
+            PromotionDetails = new Dictionary<string, string>();
+        }
+
     }
 
 
@@ -226,6 +235,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string ProductCode { set; get; }
     }
+
+
 
     [Serializable]
     [DataContract]

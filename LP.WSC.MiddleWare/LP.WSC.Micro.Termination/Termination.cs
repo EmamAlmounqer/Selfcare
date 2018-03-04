@@ -9,6 +9,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.Termination;
 using LP.WSC.Micro.Termination.PlanServices;
+using System.Globalization;
 
 namespace LP.WSC.Micro.Termination
 {
@@ -148,11 +149,13 @@ namespace LP.WSC.Micro.Termination
                                     }
                                     else if (AddToQueue(registration.Email, DateTimeOffset.Parse(nextrenewaldetails.NextRenewalDate.ToString()).UtcDateTime))
                                     {
-                                        //TimeSpan difference = nextrenewaldetails.NextRenewalDate - DateTime.Now;
-                                        //if (difference.TotalHours >= NumberOfHoursAfterTerminationRequested)
-                                        //{
-                                        //    AddToQueue(registration.Email, DateTimeOffset.Parse(DateTime.Now.AddHours(NumberOfHoursAfterTerminationRequested).ToString()).UtcDateTime);
-                                        //}
+                                        TimeSpan difference = nextrenewaldetails.NextRenewalDate - DateTime.Now;
+                                        if (difference.TotalHours >= NumberOfHoursAfterTerminationRequested)
+                                        {
+                                            TimeSpan scheduleTime = TimeSpan.FromHours(NumberOfHoursAfterTerminationRequested);
+                                            HttpClientContext.Add("SCHEDULETIME", scheduleTime.ToString());
+                                        }
+                                        HttpClientContext.Add("IsRecommendedPlans", "True");
                                         HttpClientContext.Add("SCHEDULEDTERMINATIONDATE", Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString()).ToString("dd/MM/yyyy HH:mm:ss"));
                                         ScheduleHistory schedulehistory = new ScheduleHistory()
                                         {

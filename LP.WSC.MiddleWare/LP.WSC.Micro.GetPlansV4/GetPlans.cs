@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.GetPlansV4
         private string ServiceTypeID = ConfigurationManager.AppSettings.Get("ServiceTypeID");
         private string PlanVanityIDs = ConfigurationManager.AppSettings.Get("PlanVanityIDs");
         private List<int> ServiceIdToExcludedPlanVanityIDs = ConfigurationManager.AppSettings.Get("ServiceIdToExcludedPlanVanityIDs").ToIntegerList();
-        
+        private bool IsApplicableForDoubleData = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsApplicableForDoubleData"));
 
         /// <summary>
         /// Get Package Price

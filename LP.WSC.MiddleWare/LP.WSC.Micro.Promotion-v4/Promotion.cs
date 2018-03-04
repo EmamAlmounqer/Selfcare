@@ -22,6 +22,7 @@ namespace LP.WSC.Micro.PromotionV4
         private bool ValidatePromoWithDevicesIdFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ValidatePromoWithDevicesIdFlag"));
         private int UnderAge = Convert.ToInt32(ConfigurationManager.AppSettings.Get("UnderAge"));
         private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
+        private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
         private string MGMUnit = System.Configuration.ConfigurationManager.AppSettings["MGMUnit"];
         /// <summary>
         /// Validate And Reserve Promo Code
@@ -58,7 +59,7 @@ namespace LP.WSC.Micro.PromotionV4
                         return promotion;
                     }
 
-                    if(promocode.PromoDiscount.DiscountTypeID== (int)DataContract.Promotion.PromoDiscountType.RefererCode)
+                    if(promocode?.PromoDiscount?.DiscountTypeID== (int)DataContract.Promotion.PromoDiscountType.RefererCode)
                     {
                         if (!promocode.Registration.Any(x => x.IsActive && (x.Booked_Numbers.Any(p=>p.ReservationStatus==(int)ReservationType.commit && p.BookingStatus==1)|| !(x.IsPlanPaused==true && x.ScheduledActionDate< DateTime.Now))))
                         {
@@ -76,7 +77,7 @@ namespace LP.WSC.Micro.PromotionV4
                                 CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
                                 bookednumber.PromotionID = null;
                             }
-                            result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId);
+                            result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
                             if (result != 0)
                             {
                                 code = result;
@@ -99,7 +100,7 @@ namespace LP.WSC.Micro.PromotionV4
                                     CancelPromotionEquation(Convert.ToInt32(bookednumber.PromotionID));
                                     bookednumber.PromotionID = null;
                                 }
-                                result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId);
+                                result = ValidatePromoWithIdNumber(idNumber, promoCode, devicesId, regId, (int)promocode?.PromoDiscount?.DiscountTypeID);
                                 if (result != 0)
                                 {
                                     code = result;
@@ -148,17 +149,20 @@ namespace LP.WSC.Micro.PromotionV4
             Core.POPlanServices.ResultCode resultCode;
             PromotionBenefit promotionBenefit;
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
+            Service service;
             switch (promoDiscount.DiscountTypeID)
             {
                 case (int)DataContract.Promotion.PromoDiscountType.RefererCode:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = MGMInitialValue;
-                    promotion.Unit = MGMUnit;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.Unit.ToString();
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.Recurring:
+                    service = GetPlanById(Convert.ToInt32(promoDiscount.PlanID));
                     promotion.Type = promoDiscount.Name;
-                    promotion.Value = MGMInitialValue;
-                    promotion.Unit = MGMUnit;
+                    promotion.Value = service.InitialValue;
+                    promotion.Unit = service.Unit.ToString();
                     break;
                 case (int)DataContract.Promotion.PromoDiscountType.AmountDiscount:
                     using (POPlanServices client = new POPlanServices())
@@ -206,7 +210,7 @@ namespace LP.WSC.Micro.PromotionV4
         /// <param name="idNumber"> ex: 784-1934-1234567-1</param>
         /// <returns></returns>
         ///
-        private int ValidatePromoWithIdNumber(string idNumber, string promoCode, string devicesId, int regId)
+        private int ValidatePromoWithIdNumber(string idNumber, string promoCode, string devicesId, int regId, int discountTypeID)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -215,7 +219,7 @@ namespace LP.WSC.Micro.PromotionV4
                 int Count = 0;
                 CAS_ServicesIntegration CAS_ServicesIntegrationObj = new CAS_ServicesIntegration();
 
-                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag)
+                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag || discountTypeID != (int)DataContract.Promotion.PromoDiscountType.AmountDiscount)
                 {
                     if (Regex.Match(idNumber.Trim(), @"^(784)([0-9]{12})").Success)
                     {
@@ -231,16 +235,19 @@ namespace LP.WSC.Micro.PromotionV4
                             Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
                             {
-                                var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());
-                                if (result.Code == "0")
+                                if (discountTypeID == (int)DataContract.Promotion.PromoDiscountType.AmountDiscount)
                                 {
-                                    foreach (var item in result.ActivatedSIMs)
+                                    var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());
+                                    if (result.Code == "0")
                                     {
-                                        if (db.Booked_Numbers.Any(x => x.BookedNumber == item.MSISDN && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null))
+                                        foreach (var item in result.ActivatedSIMs)
                                         {
-                                            Count++;
-                                            if (Count >= LimitPromoCodeToEID)
-                                                return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                                            if (db.Booked_Numbers.Any(x => x.BookedNumber == item.MSISDN && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null))
+                                            {
+                                                Count++;
+                                                if (Count >= LimitPromoCodeToEID)
+                                                    return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                                            }
                                         }
                                     }
                                 }
@@ -434,7 +441,7 @@ namespace LP.WSC.Micro.PromotionV4
                 UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive);
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    var result = Client.Subscribe(new SubscribeRequest { CustomerInfo=new SRECustomerInfo { ProductCode=Client.GetProductCode(regID),CardId=userCreditCard.CreditID,MSISDN=MSISDN},paymentMethod= Core.POPlanServices.ePaymentMethod.Unknown ,ServiceIds=new List<int> { (int)promotionDiscount.Value },PromotionId=equationId ,ProcessAction=eProcessAction.DirectSubscribe },out resultCode);
+                    var result = Client.Subscribe(new SubscribeRequest { CustomerInfo=new SRECustomerInfo { ProductCode=Client.GetProductCode(regID),CardId=userCreditCard.CreditID,MSISDN=MSISDN},paymentMethod= Core.POPlanServices.ePaymentMethod.Unknown ,ServiceIds=new List<int> { (int)promotionDiscount.Value },Promotion=new PromotionRequest {PromotionId= equationId} ,ProcessAction=eProcessAction.DirectSubscribe },out resultCode);
                     if (resultCode.ErrorCode == "000")
                     {
                         db.BoostersHistory.Add(new BoostersHistory { BoostersID = promotionDiscount.Value.ToString(), DateTime = DateTime.Now, RegId = regID });
@@ -472,6 +479,22 @@ namespace LP.WSC.Micro.PromotionV4
                 }
             }
             return promotion;
+        }
+
+        private Service GetPlanById(int id)
+        {
+            List<Service> lservice;
+            Core.POPlanServices.ResultCode result;
+            Service service = new Service();
+            using (POPlanServices client = new POPlanServices())
+            {
+                lservice = client.GetServices(new ServiceRequest { ServiceIds = new List<int> { id } }, out result);
+                if (result.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                {
+                    return lservice.FirstOrDefault(x => x.Id == id);
+                }
+            }
+            return service;
         }
     }
    

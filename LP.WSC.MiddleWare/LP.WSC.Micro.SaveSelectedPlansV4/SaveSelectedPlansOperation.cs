@@ -59,6 +59,8 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.ThePromoIsNotApplicableWithSocialPlan].Result;
             }
+            else
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
 
