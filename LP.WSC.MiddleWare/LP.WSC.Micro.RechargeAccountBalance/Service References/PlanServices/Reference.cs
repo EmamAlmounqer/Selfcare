@@ -468,6 +468,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SMSs = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 4,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -503,6 +506,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DATA_SOCIAL = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP = 11,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1985,6 +1991,21 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         REFUND = 21,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BOOSTER = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ROAMING = 23,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RESUME_PLAN = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP_SUBSCRIPTION = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP_RENEWAL = 26,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2842,6 +2863,115 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         Date = 1,
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallBackDataResponse", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CallBackDataResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CardIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PayIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> ServiceIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TransactionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string msisdnField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CardId {
+            get {
+                return this.CardIdField;
+            }
+            set {
+                if ((this.CardIdField.Equals(value) != true)) {
+                    this.CardIdField = value;
+                    this.RaisePropertyChanged("CardId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PayID {
+            get {
+                return this.PayIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PayIDField, value) != true)) {
+                    this.PayIDField = value;
+                    this.RaisePropertyChanged("PayID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> ServiceIds {
+            get {
+                return this.ServiceIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceIdsField, value) != true)) {
+                    this.ServiceIdsField = value;
+                    this.RaisePropertyChanged("ServiceIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TransactionId {
+            get {
+                return this.TransactionIdField;
+            }
+            set {
+                if ((this.TransactionIdField.Equals(value) != true)) {
+                    this.TransactionIdField = value;
+                    this.RaisePropertyChanged("TransactionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string msisdn {
+            get {
+                return this.msisdnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.msisdnField, value) != true)) {
+                    this.msisdnField = value;
+                    this.RaisePropertyChanged("msisdn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="PlanServices.IPlanServices")]
     public interface IPlanServices {
@@ -3264,12 +3394,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation", ReplyAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CalculatePlanRecommendationRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Test", ReplyAction="http://tempuri.org/IPlanServices/TestResponse")]
-        bool Test(string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Test", ReplyAction="http://tempuri.org/IPlanServices/TestResponse")]
-        System.Threading.Tasks.Task<bool> TestAsync(string msisdn);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TestResumeLog", ReplyAction="http://tempuri.org/IPlanServices/TestResumeLogResponse")]
         bool TestResumeLog(int logid);
         
@@ -3282,6 +3406,51 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotionResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.GetScheduledCustomerPromotionResponse> GetScheduledCustomerPromotionAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.GetScheduledCustomerPromotionRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdIdResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode SubscribeWithoutRetriesByTxdId(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> SubscribeWithoutRetriesByTxdIdAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/RenewServicesByTxdIdResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode RenewServicesByTxdId(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/RenewServicesByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> RenewServicesByTxdIdAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdIdResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode DirectSubscribeToServicesByTxdId(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> DirectSubscribeToServicesByTxdIdAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeVOIP", ReplyAction="http://tempuri.org/IPlanServices/SubscribeVOIPResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPResponse SubscribeVOIP(LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeVOIP", ReplyAction="http://tempuri.org/IPlanServices/SubscribeVOIPResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPResponse> SubscribeVOIPAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewVOIP", ReplyAction="http://tempuri.org/IPlanServices/RenewVOIPResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPResponse RenewVOIP(LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewVOIP", ReplyAction="http://tempuri.org/IPlanServices/RenewVOIPResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPResponse> RenewVOIPAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminateVOIP", ReplyAction="http://tempuri.org/IPlanServices/TerminateVOIPResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode TerminateVOIP(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TerminateVOIP", ReplyAction="http://tempuri.org/IPlanServices/TerminateVOIPResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> TerminateVOIPAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIP", ReplyAction="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIPResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPResponse IsCustomerSubscribedVOIP(LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIP", ReplyAction="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIPResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPResponse> IsCustomerSubscribedVOIPAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4888,6 +5057,122 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="SubscribeVOIP", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class SubscribeVOIPRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public SubscribeVOIPRequest() {
+        }
+        
+        public SubscribeVOIPRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="SubscribeVOIPResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class SubscribeVOIPResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode SubscribeVOIPResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public decimal cardAmout;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public decimal balanceAmount;
+        
+        public SubscribeVOIPResponse() {
+        }
+        
+        public SubscribeVOIPResponse(LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode SubscribeVOIPResult, decimal cardAmout, decimal balanceAmount) {
+            this.SubscribeVOIPResult = SubscribeVOIPResult;
+            this.cardAmout = cardAmout;
+            this.balanceAmount = balanceAmount;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="RenewVOIP", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class RenewVOIPRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public RenewVOIPRequest() {
+        }
+        
+        public RenewVOIPRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="RenewVOIPResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class RenewVOIPResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode RenewVOIPResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public decimal cardAmout;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public decimal balanceAmount;
+        
+        public RenewVOIPResponse() {
+        }
+        
+        public RenewVOIPResponse(LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode RenewVOIPResult, decimal cardAmout, decimal balanceAmount) {
+            this.RenewVOIPResult = RenewVOIPResult;
+            this.cardAmout = cardAmout;
+            this.balanceAmount = balanceAmount;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="IsCustomerSubscribedVOIP", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class IsCustomerSubscribedVOIPRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public IsCustomerSubscribedVOIPRequest() {
+        }
+        
+        public IsCustomerSubscribedVOIPRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="IsCustomerSubscribedVOIPResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class IsCustomerSubscribedVOIPResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode IsCustomerSubscribedVOIPResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public bool isCustomerSubscribed;
+        
+        public IsCustomerSubscribedVOIPResponse() {
+        }
+        
+        public IsCustomerSubscribedVOIPResponse(LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode IsCustomerSubscribedVOIPResult, bool isCustomerSubscribed) {
+            this.IsCustomerSubscribedVOIPResult = IsCustomerSubscribedVOIPResult;
+            this.isCustomerSubscribed = isCustomerSubscribed;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface IPlanServicesChannel : LP.WSC.Micro.RechargeAccountBalance.PlanServices.IPlanServices, System.ServiceModel.IClientChannel {
     }
@@ -5803,14 +6088,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
             return base.Channel.CalculatePlanRecommendationAsync(request);
         }
         
-        public bool Test(string msisdn) {
-            return base.Channel.Test(msisdn);
-        }
-        
-        public System.Threading.Tasks.Task<bool> TestAsync(string msisdn) {
-            return base.Channel.TestAsync(msisdn);
-        }
-        
         public bool TestResumeLog(int logid) {
             return base.Channel.TestResumeLog(logid);
         }
@@ -5834,6 +6111,91 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.GetScheduledCustomerPromotionResponse> GetScheduledCustomerPromotionAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.GetScheduledCustomerPromotionRequest request) {
             return base.Channel.GetScheduledCustomerPromotionAsync(request);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode SubscribeWithoutRetriesByTxdId(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.SubscribeWithoutRetriesByTxdId(callbackResponse);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> SubscribeWithoutRetriesByTxdIdAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.SubscribeWithoutRetriesByTxdIdAsync(callbackResponse);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode RenewServicesByTxdId(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.RenewServicesByTxdId(callbackResponse);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> RenewServicesByTxdIdAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.RenewServicesByTxdIdAsync(callbackResponse);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode DirectSubscribeToServicesByTxdId(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.DirectSubscribeToServicesByTxdId(callbackResponse);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> DirectSubscribeToServicesByTxdIdAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.DirectSubscribeToServicesByTxdIdAsync(callbackResponse);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPResponse LP.WSC.Micro.RechargeAccountBalance.PlanServices.IPlanServices.SubscribeVOIP(LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPRequest request) {
+            return base.Channel.SubscribeVOIP(request);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode SubscribeVOIP(string msisdn, out decimal cardAmout, out decimal balanceAmount) {
+            LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPRequest inValue = new LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPResponse retVal = ((LP.WSC.Micro.RechargeAccountBalance.PlanServices.IPlanServices)(this)).SubscribeVOIP(inValue);
+            cardAmout = retVal.cardAmout;
+            balanceAmount = retVal.balanceAmount;
+            return retVal.SubscribeVOIPResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPResponse> SubscribeVOIPAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPRequest request) {
+            return base.Channel.SubscribeVOIPAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPResponse LP.WSC.Micro.RechargeAccountBalance.PlanServices.IPlanServices.RenewVOIP(LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPRequest request) {
+            return base.Channel.RenewVOIP(request);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode RenewVOIP(string msisdn, out decimal cardAmout, out decimal balanceAmount) {
+            LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPRequest inValue = new LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPResponse retVal = ((LP.WSC.Micro.RechargeAccountBalance.PlanServices.IPlanServices)(this)).RenewVOIP(inValue);
+            cardAmout = retVal.cardAmout;
+            balanceAmount = retVal.balanceAmount;
+            return retVal.RenewVOIPResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPResponse> RenewVOIPAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPRequest request) {
+            return base.Channel.RenewVOIPAsync(request);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode TerminateVOIP(string msisdn) {
+            return base.Channel.TerminateVOIP(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode> TerminateVOIPAsync(string msisdn) {
+            return base.Channel.TerminateVOIPAsync(msisdn);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPResponse LP.WSC.Micro.RechargeAccountBalance.PlanServices.IPlanServices.IsCustomerSubscribedVOIP(LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPRequest request) {
+            return base.Channel.IsCustomerSubscribedVOIP(request);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.PlanServices.ResultCode IsCustomerSubscribedVOIP(string msisdn, out bool isCustomerSubscribed) {
+            LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPRequest inValue = new LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPResponse retVal = ((LP.WSC.Micro.RechargeAccountBalance.PlanServices.IPlanServices)(this)).IsCustomerSubscribedVOIP(inValue);
+            isCustomerSubscribed = retVal.isCustomerSubscribed;
+            return retVal.IsCustomerSubscribedVOIPResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPResponse> IsCustomerSubscribedVOIPAsync(LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPRequest request) {
+            return base.Channel.IsCustomerSubscribedVOIPAsync(request);
         }
     }
 }

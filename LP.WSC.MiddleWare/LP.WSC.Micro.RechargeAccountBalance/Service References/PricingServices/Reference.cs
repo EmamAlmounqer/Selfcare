@@ -15,6 +15,254 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Promotion", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class Promotion : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.PricingServices.ReferrerDetails ReferrerDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.PricingServices.ReferrerDetails ReferrerDetails {
+            get {
+                return this.ReferrerDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferrerDetailsField, value) != true)) {
+                    this.ReferrerDetailsField = value;
+                    this.RaisePropertyChanged("ReferrerDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReferrerDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ReferrerDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling")]
+    [System.SerializableAttribute()]
+    public partial class ResultCode : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ErrorCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MessageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MessageDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCodeStatus ResultStatusField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ErrorCode {
+            get {
+                return this.ErrorCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ErrorCodeField, value) != true)) {
+                    this.ErrorCodeField = value;
+                    this.RaisePropertyChanged("ErrorCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Message {
+            get {
+                return this.MessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
+                    this.MessageField = value;
+                    this.RaisePropertyChanged("Message");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MessageDetails {
+            get {
+                return this.MessageDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageDetailsField, value) != true)) {
+                    this.MessageDetailsField = value;
+                    this.RaisePropertyChanged("MessageDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCodeStatus ResultStatus {
+            get {
+                return this.ResultStatusField;
+            }
+            set {
+                if ((this.ResultStatusField.Equals(value) != true)) {
+                    this.ResultStatusField = value;
+                    this.RaisePropertyChanged("ResultStatus");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ResultCodeStatus", Namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling")]
+    public enum ResultCodeStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Success = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Failure = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RetryLater = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SevereFailure = 4,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="PlanPrice", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
     [System.SerializableAttribute()]
     public partial class PlanPrice : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -33,6 +281,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal NetCostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PromotionDiscountAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PromotionDiscountAmountWithTaxField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal TotalCostField;
@@ -100,6 +354,32 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PromotionDiscountAmount {
+            get {
+                return this.PromotionDiscountAmountField;
+            }
+            set {
+                if ((this.PromotionDiscountAmountField.Equals(value) != true)) {
+                    this.PromotionDiscountAmountField = value;
+                    this.RaisePropertyChanged("PromotionDiscountAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal PromotionDiscountAmountWithTax {
+            get {
+                return this.PromotionDiscountAmountWithTaxField;
+            }
+            set {
+                if ((this.PromotionDiscountAmountWithTaxField.Equals(value) != true)) {
+                    this.PromotionDiscountAmountWithTaxField = value;
+                    this.RaisePropertyChanged("PromotionDiscountAmountWithTax");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public decimal TotalCost {
             get {
                 return this.TotalCostField;
@@ -145,6 +425,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string DescriptionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool EnableBalanceCheckField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool EnableCreditLimitCheckField;
@@ -238,6 +521,19 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
                 if ((object.ReferenceEquals(this.DescriptionField, value) != true)) {
                     this.DescriptionField = value;
                     this.RaisePropertyChanged("Description");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool EnableBalanceCheck {
+            get {
+                return this.EnableBalanceCheckField;
+            }
+            set {
+                if ((this.EnableBalanceCheckField.Equals(value) != true)) {
+                    this.EnableBalanceCheckField = value;
+                    this.RaisePropertyChanged("EnableBalanceCheck");
                 }
             }
         }
@@ -371,12 +667,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
         public System.Collections.Generic.List<int> planServiceIDs;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public LP.WSC.Core.PlanServices.Promotion promotion;
+        public LP.WSC.Micro.RechargeAccountBalance.PricingServices.Promotion promotion;
         
         public GetPlanPriceRequest() {
         }
         
-        public GetPlanPriceRequest(System.Collections.Generic.List<int> planServiceIDs, LP.WSC.Core.PlanServices.Promotion promotion) {
+        public GetPlanPriceRequest(System.Collections.Generic.List<int> planServiceIDs, LP.WSC.Micro.RechargeAccountBalance.PricingServices.Promotion promotion) {
             this.planServiceIDs = planServiceIDs;
             this.promotion = promotion;
         }
@@ -388,7 +684,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
     public partial class GetPlanPriceResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetPlanPriceResult;
+        public LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCode GetPlanPriceResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public LP.WSC.Micro.RechargeAccountBalance.PricingServices.PlanPrice planPrice;
@@ -396,7 +692,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
         public GetPlanPriceResponse() {
         }
         
-        public GetPlanPriceResponse(VMSA.Common.ErrorHandling.ResultCode GetPlanPriceResult, LP.WSC.Micro.RechargeAccountBalance.PricingServices.PlanPrice planPrice) {
+        public GetPlanPriceResponse(LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCode GetPlanPriceResult, LP.WSC.Micro.RechargeAccountBalance.PricingServices.PlanPrice planPrice) {
             this.GetPlanPriceResult = GetPlanPriceResult;
             this.planPrice = planPrice;
         }
@@ -424,7 +720,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
     public partial class GetEventPaymentDetailsResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public VMSA.Common.ErrorHandling.ResultCode GetEventPaymentDetailsResult;
+        public LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCode GetEventPaymentDetailsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public LP.WSC.Micro.RechargeAccountBalance.PricingServices.EventPaymentDetails eventPaymentDetails;
@@ -432,7 +728,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
         public GetEventPaymentDetailsResponse() {
         }
         
-        public GetEventPaymentDetailsResponse(VMSA.Common.ErrorHandling.ResultCode GetEventPaymentDetailsResult, LP.WSC.Micro.RechargeAccountBalance.PricingServices.EventPaymentDetails eventPaymentDetails) {
+        public GetEventPaymentDetailsResponse(LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCode GetEventPaymentDetailsResult, LP.WSC.Micro.RechargeAccountBalance.PricingServices.EventPaymentDetails eventPaymentDetails) {
             this.GetEventPaymentDetailsResult = GetEventPaymentDetailsResult;
             this.eventPaymentDetails = eventPaymentDetails;
         }
@@ -470,7 +766,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
             return base.Channel.GetPlanPrice(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetPlanPrice(System.Collections.Generic.List<int> planServiceIDs, LP.WSC.Core.PlanServices.Promotion promotion, out LP.WSC.Micro.RechargeAccountBalance.PricingServices.PlanPrice planPrice) {
+        public LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCode GetPlanPrice(System.Collections.Generic.List<int> planServiceIDs, LP.WSC.Micro.RechargeAccountBalance.PricingServices.Promotion promotion, out LP.WSC.Micro.RechargeAccountBalance.PricingServices.PlanPrice planPrice) {
             LP.WSC.Micro.RechargeAccountBalance.PricingServices.GetPlanPriceRequest inValue = new LP.WSC.Micro.RechargeAccountBalance.PricingServices.GetPlanPriceRequest();
             inValue.planServiceIDs = planServiceIDs;
             inValue.promotion = promotion;
@@ -488,7 +784,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.PricingServices {
             return base.Channel.GetEventPaymentDetails(request);
         }
         
-        public VMSA.Common.ErrorHandling.ResultCode GetEventPaymentDetails(int eventID, out LP.WSC.Micro.RechargeAccountBalance.PricingServices.EventPaymentDetails eventPaymentDetails) {
+        public LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCode GetEventPaymentDetails(int eventID, out LP.WSC.Micro.RechargeAccountBalance.PricingServices.EventPaymentDetails eventPaymentDetails) {
             LP.WSC.Micro.RechargeAccountBalance.PricingServices.GetEventPaymentDetailsRequest inValue = new LP.WSC.Micro.RechargeAccountBalance.PricingServices.GetEventPaymentDetailsRequest();
             inValue.eventID = eventID;
             LP.WSC.Micro.RechargeAccountBalance.PricingServices.GetEventPaymentDetailsResponse retVal = ((LP.WSC.Micro.RechargeAccountBalance.PricingServices.IPricingService)(this)).GetEventPaymentDetails(inValue);

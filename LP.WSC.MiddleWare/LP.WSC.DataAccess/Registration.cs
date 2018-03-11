@@ -24,7 +24,6 @@ namespace LP.WSC.DataAccess
             this.CustomerIdUpdate = new HashSet<CustomerIdUpdate>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.MNPChangeNumberLog = new HashSet<MNPChangeNumberLog>();
-            this.NPSLogs = new HashSet<NPSLogs>();
             this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
             this.Recurrent = new HashSet<Recurrent>();
             this.UserDevices = new HashSet<UserDevices>();
@@ -40,6 +39,7 @@ namespace LP.WSC.DataAccess
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
+            this.NPSLogs = new HashSet<NPSLogs>();
         }
     
         public int ID { get; set; }
@@ -76,7 +76,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<CustomerIdUpdate> CustomerIdUpdate { get; set; }
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
         public virtual ICollection<MNPChangeNumberLog> MNPChangeNumberLog { get; set; }
-        public virtual ICollection<NPSLogs> NPSLogs { get; set; }
         public virtual ICollection<PlanTransactionHistory> PlanTransactionHistory { get; set; }
         public virtual PromoCode PromoCode { get; set; }
         public virtual ICollection<Recurrent> Recurrent { get; set; }
@@ -93,5 +92,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Verification> Verification { get; set; }
         public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
         public virtual ICollection<UpdateEmailRequest> UpdateEmailRequest { get; set; }
+        public virtual ICollection<NPSLogs> NPSLogs { get; set; }
     }
 }

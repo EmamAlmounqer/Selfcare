@@ -181,10 +181,11 @@ namespace LP.WSC.Micro.PasswordManagement
                 {
                     if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus== (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
                     {
+                        bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
                         if (CommonUtilites.ValidPassword(newPassword))
                         {
                             registration.Password = CommonSecurity.EncryptPassword(newPassword);
-                            registration.IsEmailVerified = true;
+                          //  registration.IsEmailVerified = true;
                             db.SaveChanges();
                             if (string.IsNullOrEmpty(registration.Password))
                             {
@@ -196,6 +197,10 @@ namespace LP.WSC.Micro.PasswordManagement
                                 }
                                 else
                                     HttpClientContext.Add("BookedNumber", string.Empty);
+                            }
+                            else if (!alreadyHasPassword && string.IsNullOrEmpty(code))
+                            {
+                                HttpClientContext.Add("ResponseCode", "11"); // to stop sending email during sign up 
                             }
                             if (ChannelID.ToLower() != "web")
                             {

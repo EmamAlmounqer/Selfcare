@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
-  <xs:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
   <xs:element name="GetPlanPrice">
     <xs:complexType>
       <xs:sequence>

@@ -29,46 +29,58 @@ namespace LP.WSC.Micro.PlanPause
                 bool result = false;
                 using (WSCEntities db = new WSCEntities())
                 {
-    
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
+
                     if (registration != null)
                     {
-                        if (registration.IsTerminationScheduled != true)
+                        #region --------- cancel Schedule Termination ----------
+                        if (registration.IsTerminationScheduled == true)
                         {
-                            var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
-                            string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
-                            nextrenewaldatetime = GetNextPlanRenewal(msisdn);
-                            if (!string.IsNullOrEmpty(nextrenewaldatetime))
+                            if (CancleCustomerPlansScheduleStatus(msisdn, eScheduledAction.Termination))
                             {
-                                if (!string.IsNullOrEmpty(autoResumePlanDate))
+                                ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
-                                    DateTime resumeplandate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(autoResumePlanDate));
-                                    result = ApplyCustomerPlansScheduleStatusWithAutoCancel(msisdn, resumeplandate);
-                                }
-                                else
+                                    Action = eScheduledActionHistory.CancelTermination.ToString(),
+                                    DateTime = DateTime.Now,
+                                    RegId = regId
+                                };
+                                db.ScheduleHistory.Add(schedulehistory);
+                                registration.IsTerminationScheduled = false;
+                                registration.ScheduledActionDate = null;
+                                registration.TerminationReason = null;
+                                db.SaveChanges();
+                            }
+                        }
+                        #endregion --------- cancel Schedule Termination ----------
+
+                        nextrenewaldatetime = GetNextPlanRenewal(msisdn);
+                        if (!string.IsNullOrEmpty(nextrenewaldatetime))
+                        {
+                            if (!string.IsNullOrEmpty(autoResumePlanDate))
+                            {
+                                DateTime resumeplandate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(autoResumePlanDate));
+                                result = ApplyCustomerPlansScheduleStatusWithAutoCancel(msisdn, resumeplandate);
+                            }
+                            else
+                            {
+                                result = ApplyCustomerPlansScheduleStatus(msisdn);
+                            }
+                            if (result)
+                            {
+                                ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
-                                    result = ApplyCustomerPlansScheduleStatus(msisdn);
-                                }
-                                if (result)
-                                {
-                                    ScheduleHistory schedulehistory = new ScheduleHistory()
-                                    {
-                                        Action = eScheduledActionHistory.RequestHibernation.ToString(),
-                                        DateTime = DateTime.Now,
-                                        RegId = regId
-                                    };
-                                    db.ScheduleHistory.Add(schedulehistory);
-                                    registration.IsPlanPaused = true;
-                                    registration.IsTerminationScheduled = false;
-                                    registration.TerminationReason = null;
-                                    registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldatetime);
-                                    db.SaveChanges();
-                                }
-                                else
-                                {
-                                    responseCode = -4;
-                                    return false;
-                                }
+                                    Action = eScheduledActionHistory.RequestHibernation.ToString(),
+                                    DateTime = DateTime.Now,
+                                    RegId = regId
+                                };
+                                db.ScheduleHistory.Add(schedulehistory);
+                                registration.IsPlanPaused = true;
+                                registration.IsTerminationScheduled = false;
+                                registration.TerminationReason = null;
+                                registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldatetime);
+                                db.SaveChanges();
                             }
                             else
                             {
@@ -78,8 +90,8 @@ namespace LP.WSC.Micro.PlanPause
                         }
                         else
                         {
-                            responseCode = 0;
-                            return true;
+                            responseCode = -4;
+                            return false;
                         }
                     }
                     else
@@ -97,7 +109,6 @@ namespace LP.WSC.Micro.PlanPause
             }
             responseCode = 0;
             return true;
-
         }
         /// <summary>
         /// Resume Paused Plan
@@ -212,7 +223,7 @@ namespace LP.WSC.Micro.PlanPause
                                 responseCode = 0;
                                 return true;
                             }
-                            if (CancleCustomerPlansScheduleStatus(msisdn))
+                            if (CancleCustomerPlansScheduleStatus(msisdn,eScheduledAction.Hibernation))
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
@@ -352,22 +363,38 @@ namespace LP.WSC.Micro.PlanPause
         /// </summary>
         /// <param name="MSISDN"></param>
         /// <returns></returns>
-        private bool CancleCustomerPlansScheduleStatus(string MSISDN)
+        private bool CancleCustomerPlansScheduleStatus(string MSISDN, eScheduledAction eAction)
         {
             PlanServices.ResultCode resultcode = null;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
                 try
                 {
-                    resultcode = client.CancleCustomerPlansScheduleStatus(MSISDN, PlanServices.eScheduledActions.Hibernate);
-                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    if (eAction == eScheduledAction.Hibernation)
                     {
-                        return true;
+                        resultcode = client.CancleCustomerPlansScheduleStatus(MSISDN, PlanServices.eScheduledActions.Hibernate);
+                        if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-CancelCustomerPlansSuspension", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                            return false;
+                        }
                     }
                     else
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-CancelCustomerPlansSuspension", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
-                        return false;
+                        resultcode = client.CancleCustomerPlansScheduleStatus(MSISDN, PlanServices.eScheduledActions.Suspend);
+                        if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                        {
+                            return true;
+                        }
+                        else
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Termination-CancelCustomerPlansSuspension", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                            return false;
+                        }
                     }
                 }
                 catch (Exception ex)

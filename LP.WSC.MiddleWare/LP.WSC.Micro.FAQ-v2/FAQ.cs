@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LP.WSC.DataAccess;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
@@ -25,7 +26,7 @@ namespace LP.WSC.Micro.FAQ
             if (!string.IsNullOrEmpty(deviceid))
             {
                 LP.WSC.Core.CRMIntegration.CreateTroubleTicketResponse CreateTroubleTicke = new Core.CRMIntegration.CreateTroubleTicketResponse();
-                CreateTroubleTicke = LP.WSC.Core.CRMIntegration.CRMWrapper.CreateTroubleTicket(new LP.WSC.Core.CRMIntegration.CreateTroubleTicketRequest() {code=code, description=description,deviceid=deviceid, emailid=email,appversion=appversion,devicemodel=devicemodel,deviceosversion=deviceosversion });
+                CreateTroubleTicke = LP.WSC.Core.CRMIntegration.CRMWrapper.CreateTroubleTicket(new LP.WSC.Core.CRMIntegration.CreateTroubleTicketRequest() { code = code, description = description, deviceid = deviceid, emailid = email, appversion = appversion, devicemodel = devicemodel, deviceosversion = deviceosversion });
                 if (CreateTroubleTicke.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
                     resultcode = 0;
@@ -47,6 +48,32 @@ namespace LP.WSC.Micro.FAQ
                 return result;
             }
 
+        }
+
+        /// <summary>
+        /// ReportCoverageIssue
+        /// </summary>
+        /// <param name="email"></param>
+        /// <param name="locationType"></param>
+        /// <param name="problemDescription"></param>
+        /// <param name="notes"></param>
+        /// <param name="longitude"></param>
+        /// <param name="latitude"></param>
+        /// <returns></returns>
+        public bool ReportCoverageIssue(string email, string locationType, string problemDescription, string notes, double longitude, double latitude)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                int? regId = null;
+                Registration user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+                if (user != null)
+                {
+                    regId = user.ID;
+                }
+                db.ReportCoverage.Add(new ReportCoverage() { Latitude = latitude.ToString(), LocationType = locationType, Longitude = longitude.ToString(), Notes = notes, ProblemDescription = problemDescription, RegId = regId });
+                db.SaveChanges();
+                return true;
+            }
         }
     }
 }

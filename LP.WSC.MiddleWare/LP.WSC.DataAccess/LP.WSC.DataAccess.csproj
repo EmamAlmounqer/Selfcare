@@ -391,6 +391,9 @@
     <Compile Include="RegistrationUserProfile.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ReportCoverage.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ResendEmailAndSmsHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

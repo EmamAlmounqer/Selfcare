@@ -154,7 +154,6 @@ namespace LP.WSC.DataAccess
         public DbSet<PromotionHistory> PromotionHistory { get; set; }
         public DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
         public DbSet<CustomerSurvey> CustomerSurvey { get; set; }
-        public DbSet<NPSLogs> NPSLogs { get; set; }
         public DbSet<CustomerVATDetails> CustomerVATDetails { get; set; }
         public DbSet<FlowStatusFlags> FlowStatusFlags { get; set; }
         public DbSet<PromoDiscount> PromoDiscount { get; set; }
@@ -162,5 +161,7 @@ namespace LP.WSC.DataAccess
         public DbSet<Latency> Latency { get; set; }
         public DbSet<Registration> Registration { get; set; }
         public DbSet<UpdateEmailRequest> UpdateEmailRequest { get; set; }
+        public DbSet<NPSLogs> NPSLogs { get; set; }
+        public DbSet<ReportCoverage> ReportCoverage { get; set; }
     }
 }
