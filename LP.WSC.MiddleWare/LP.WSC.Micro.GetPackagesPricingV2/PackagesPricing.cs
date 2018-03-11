@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.GetPackagesPricingV2
                     responseCode = "0";
                     foreach (PlanPrice item in packagePriceTables)
                     {
-                        result.PackagesPricingTable.Add(new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost });
+                        result.PackagesPricingTable.Add(new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc });
                     }
                 }
             }

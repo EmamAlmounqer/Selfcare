@@ -263,6 +263,9 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
                             result.DiscountValue = (float)planprice.DiscountAmount;
                             result.OriginalPrice = (float)planprice.TotalCost;
+                            result.OriginalPriceVATExc = planprice.TotalCostVATExc;
+                            result.VATPercentage = planprice.VATPercentage;
+                            result.DiscountedPriceVATExc = planprice.NetCostVATExc;
                         }
 
                     }

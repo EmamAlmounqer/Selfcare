@@ -1,9 +1,9 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
-  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-  <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CustomerInfo" nillable="true" type="tns:SRECustomerInfo" />
@@ -113,9 +113,18 @@
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Priority" type="xs:int" />
+      <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+      <xs:element minOccurs="0" name="SchedulingType" type="tns:ScheduledCustomerPromotionType" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+  <xs:simpleType name="ScheduledCustomerPromotionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NextRenew" />
+      <xs:enumeration value="Date" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
   <xs:simpleType name="eAutoRenewalScheduledActions">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Suspend">
@@ -237,12 +246,14 @@
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
       <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceChargingType" type="q9:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceNameAr" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceNameEn" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceStatus" type="tns:eSubscriptionStatus" />
       <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q10:eServiceType" />
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="SubscriptionServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="CustomerService" nillable="true" type="tns:CustomerService" />
@@ -317,4 +328,10 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SubscriptionActionHistory" nillable="true" type="tns:SubscriptionActionHistory" />
+  <xs:complexType name="ArrayOfPromotionBenefit">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPromotionBenefit" nillable="true" type="tns:ArrayOfPromotionBenefit" />
 </xs:schema>

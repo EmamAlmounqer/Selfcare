@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.PasswordManagement
                         if (CommonUtilites.ValidPassword(newPassword))
                         {
                             registration.Password = CommonSecurity.EncryptPassword(newPassword);
-                            registration.IsEmailVerified = true;
+                            //registration.IsEmailVerified = true;
                             db.SaveChanges();
                             if (string.IsNullOrEmpty(registration.Password))
                             {

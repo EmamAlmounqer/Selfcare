@@ -131,5 +131,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         GetCustomerChannelResponse GetCustomerChannel(string email);
+
+        [OperationContract]
+        booleanResult SendVerificationCode(string email);
     }
 }

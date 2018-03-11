@@ -801,5 +801,14 @@ namespace LP.WSC.Micro.ExternalApis
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
+        public booleanResult SendVerificationCode(string email)
+        {
+            var externalApi = new ExternalApis();
+            booleanResult response = new booleanResult();
+            response = externalApi.SendVerificationCode(email);
+            return response;
+        }
+
     }
 }

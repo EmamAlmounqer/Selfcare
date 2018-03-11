@@ -94,6 +94,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV4
                             Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
                             OriginalPrice = service.PlanPrice.TotalCost,
                             DiscountValue = service.PlanPrice.DiscountAmount,
+                            DiscountedPriceVATExc= service.PlanPrice.NetCostVATExc,
+                            OriginalPriceVATExc=service.PlanPrice.TotalCostVATExc,
+                            VATPercentage=service.PlanPrice.VATPercentage,
                             Plan = plans
                         });
                     }

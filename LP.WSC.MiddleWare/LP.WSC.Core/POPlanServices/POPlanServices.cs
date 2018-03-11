@@ -563,6 +563,33 @@ namespace LP.WSC.Core.POPlanServices
             return promotionBenefit;
         }
 
+
+
+        public List<PromotionBenefit> GetScheduledCustomerPromotion(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PromotionBenefit> lPromotionBenefit = new List<PromotionBenefit>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    lPromotionBenefit = client.GetScheduledCustomerPromotion(MSISDN);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetScheduledCustomerPromotion", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetScheduledCustomerPromotion", "", ex);
+            }
+            return lPromotionBenefit;
+        }
+
         private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {
             using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())

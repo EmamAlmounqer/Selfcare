@@ -961,7 +961,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                             if (bookednumber.ReservationStatus == (int)ReservationType.initial && ActivationCompletion)
                             {
                                 // to handling issue from front end
-                               // CommonUtilites.commitReservation(bookednumber);
+                                CommonUtilites.commitReservation(bookednumber);
                             }
                             else if (bookednumber.ReservationStatus == (int)ReservationType.commit && bookednumber.BookingStatus == 1 && ActivationCompletion)
                             {

@@ -62,7 +62,9 @@ namespace LP.WSC.Micro.BoostersV3
                             Type = ((int)item.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).Name.ToString() : item.ServiceTypeId.ToString()),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),
-                            Value = sizetype.Size
+                            Value = sizetype.Size,
+                            VATPercentage=item.VATPercentage,
+                            PriceVATExc=item.ServiceCostVATExc
 
                         };
                         listpurchasableplan.Add(purchasablePlanObj);
@@ -105,7 +107,9 @@ namespace LP.WSC.Micro.BoostersV3
                             Type = ((int)item.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).Name.ToString() : item.ServiceTypeId.ToString()),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),
-                            Value = sizetype.Size
+                            Value = sizetype.Size,
+                            VATPercentage = item.VATPercentage,
+                            PriceVATExc = item.ServiceCostVATExc
 
                         };
                         listpurchasableplan.Add(purchasablePlanObj);
@@ -168,7 +172,9 @@ namespace LP.WSC.Micro.BoostersV3
                             Type = (int)Service.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)Service.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)Service.ServiceTypeId).Name.ToString() : Service.ServiceType.ToString(),
                             Unit = sizetype.Type,
                             Validity = Service.DurationInDays.ToString(),
-                            Value = sizetype.Size
+                            Value = sizetype.Size,
+                            VATPercentage = Service.VATPercentage,
+                            PriceVATExc = Service.ServiceCostVATExc
 
                         };
                         if ((int)Service.ServiceTypeId == (int)Core.Utilites.PlanType.DATA_SOCIAL)
@@ -367,7 +373,9 @@ namespace LP.WSC.Micro.BoostersV3
                             Type = ((int)item.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).Name.ToString() : item.ServiceTypeId.ToString()),
                             Unit = sizetype.Type,
                             Validity = item.DurationInDays.ToString(),
-                            Value = sizetype.Size
+                            Value = sizetype.Size,
+                            VATPercentage = item.VATPercentage,
+                            PriceVATExc = item.ServiceCostVATExc
                         };
                         break;
                     }

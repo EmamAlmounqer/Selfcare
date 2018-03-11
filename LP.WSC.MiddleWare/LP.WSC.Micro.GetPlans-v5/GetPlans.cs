@@ -65,6 +65,10 @@ namespace LP.WSC.Micro.GetPlansV5
                     result.DiscountPercentage = (float)planPrice.DiscountPercent;
                     result.DiscountedPrice = (float)planPrice.NetCost;
                     result.DiscountValue = (float)planPrice.DiscountAmount;
+                    result.OriginalPriceVATExc = planPrice.TotalCostVATExc;
+                    result.VATPercentage = planPrice.VATPercentage;
+                    result.DiscountedPriceVATExc = planPrice.NetCostVATExc;
+                    
                     responseCode = 0;
                 }
             }
@@ -131,6 +135,8 @@ namespace LP.WSC.Micro.GetPlansV5
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        purchasablePlan.VATPercentage = service.VATPercentage;
+                        purchasablePlan.PriceVATExc = service.ServiceCostVATExc;
                         if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -287,6 +293,8 @@ namespace LP.WSC.Micro.GetPlansV5
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        purchasablePlan.VATPercentage = service.VATPercentage;
+                        purchasablePlan.PriceVATExc = service.ServiceCostVATExc;
                         if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -368,6 +376,8 @@ namespace LP.WSC.Micro.GetPlansV5
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
+                        purchasablePlan.VATPercentage = service.VATPercentage;
+                        purchasablePlan.PriceVATExc = service.ServiceCostVATExc;
                         if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -544,7 +554,10 @@ namespace LP.WSC.Micro.GetPlansV5
                                     Price = (float)subscription.ServiceCost,
                                     ExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(subscription.ExpiresOn.ToUniversalTime().ToString())),
                                     IsChangeBase = (IsPlanPaused == true || subscription.ServiceStatus == eSubscriptionStatus.Terminated) ? true : IsChangeBase,
-                                    isBooster = subscription.IsBooster
+                                    isBooster = subscription.IsBooster,
+                                    PriceVATExc=subscription.ServiceCostVATExc,
+                                    VATPercentage=subscription.VATPercentage,
+                                    
                                 }
                                 );
                                 if (IsChangeBase)
@@ -571,6 +584,8 @@ namespace LP.WSC.Micro.GetPlansV5
                                             subscriptionPlan.NextRenew.Value = AvailablePlans.Value;
                                             subscriptionPlan.NextRenew.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                             subscriptionPlan.NextRenew.IsChangeBase = false;
+                                            subscriptionPlan.NextRenew.VATPercentage = AvailablePlans.VATPercentage;
+                                            subscriptionPlan.NextRenew.PriceVATExc = AvailablePlans.PriceVATExc;
                                         }
                                         else
                                         {
@@ -582,6 +597,8 @@ namespace LP.WSC.Micro.GetPlansV5
                                             subscriptionPlan.NextRenew.Value = string.IsNullOrEmpty(orignalUnit) ? subscription.InitialBalance : orignalSize;
                                             subscriptionPlan.NextRenew.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(subscription.MeasurementUnit) : orignalUnit;
                                             subscriptionPlan.NextRenew.IsChangeBase = IsChangeBase;
+                                            subscriptionPlan.NextRenew.VATPercentage = subscription.VATPercentage;
+                                            subscriptionPlan.NextRenew.PriceVATExc = subscription.ServiceCostVATExc;
                                             if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                             {
                                                 subscriptionPlan.NextRenew.Value = ConvertMillisecondsToMinutes(subscription.InitialBalance);

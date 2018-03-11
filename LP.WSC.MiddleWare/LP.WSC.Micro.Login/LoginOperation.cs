@@ -127,9 +127,8 @@ namespace LP.WSC.Micro.Login
 
                 if (user != null)
                 {
-                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && (user.IsSubscribed==null || user.IsSubscribed==false ))))
+                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
                     {
-
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
@@ -330,17 +329,24 @@ namespace LP.WSC.Micro.Login
         internal LoginData Login(string Email, string Password, string Lang, bool SkipPassword = false, bool isSocial = false)
         {
 
-            UserProfileData userdata = null;
+            UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
-
+            RegexUtilities regUtil = new RegexUtilities();
             if (string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
             {
                 logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
                 return logindata;
             }
 
+            if (!regUtil.IsValidEmail(Email))
+            {
+                userdata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                return logindata;
+            }
+
             logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
-            if (userdata == null)
+            if (string.IsNullOrEmpty(userdata?.EmailAddress))
                 userdata = new UserProfileData { EmailAddress = Email };
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
             {
