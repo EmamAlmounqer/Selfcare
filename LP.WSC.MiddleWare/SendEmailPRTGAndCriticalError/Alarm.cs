@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.NotificationIntegration;
+using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError;
 using System;
@@ -91,9 +92,9 @@ namespace LP.WSC.Micro.SendEmailPRTGAndCriticalError
                         }
                         if (_errorType == DataContract.SendEmailPRTGAndCriticalError.Type.generalError)
                         {
-                            LP.WSC.Core.NotificationContract.PostEventData postEventData = new LP.WSC.Core.NotificationContract.PostEventData();
-                            postEventData.EventParam = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                            postEventData.EventParam.Add(new LP.WSC.Core.NotificationContract.EventParam() { Name = "SystemFaultException", Value = sb.ToString() });
+                            PostEventData postEventData = new PostEventData();
+                            postEventData.EventParam = new List<EventParam>();
+                            postEventData.EventParam.Add(new EventParam() { Name = "SystemFaultException", Value = sb.ToString() });
                             Core.Utilites.CommonUtilites CommonUtilitesobj = new Core.Utilites.CommonUtilites();
                             bool SendNotification = CommonUtilitesobj.SendEmailCriticalError(eventID, EmailsList, postEventData);
 

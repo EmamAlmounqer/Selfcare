@@ -32,13 +32,32 @@ namespace LP.WSC.Micro.PlanPauseV2
                 {
     
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
+
                     if (registration != null)
                     {
-                        if (registration.IsTerminationScheduled != true)
+                        #region --------- cancel Schedule Termination ----------
+                        if (registration.IsTerminationScheduled == true)
                         {
-                            var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == 3 && x.BookingStatus == 1);
-                            string msisdn = bookednumber?.BookedNumber == null ? "" : bookednumber?.BookedNumber;
-                            nextrenewaldatetime = GetNextPlanRenewal(msisdn);
+                            if (CancleCustomerPlansScheduleStatus(msisdn))
+                            {
+                                ScheduleHistory schedulehistory = new ScheduleHistory()
+                                {
+                                    Action = eScheduledActionHistory.CancelTermination.ToString(),
+                                    DateTime = DateTime.Now,
+                                    RegId = regId
+                                };
+                                db.ScheduleHistory.Add(schedulehistory);
+                                registration.IsTerminationScheduled = false;
+                                registration.ScheduledActionDate = null;
+                                registration.TerminationReason = null;
+                                db.SaveChanges();
+                            }
+                        }
+                        #endregion --------- cancel Schedule Termination ----------
+
+                        nextrenewaldatetime = GetNextPlanRenewal(msisdn);
                             if (!string.IsNullOrEmpty(nextrenewaldatetime))
                             {
                                 if (!string.IsNullOrEmpty(autoResumePlanDate))
@@ -76,12 +95,7 @@ namespace LP.WSC.Micro.PlanPauseV2
                                 responseCode = -4;
                                 return false;
                             }
-                        }
-                        else
-                        {
-                            responseCode = 0;
-                            return true;
-                        }
+                   
                     }
                     else
                     {

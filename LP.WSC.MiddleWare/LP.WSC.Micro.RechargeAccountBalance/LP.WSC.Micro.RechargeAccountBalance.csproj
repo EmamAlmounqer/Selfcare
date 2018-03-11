@@ -315,44 +315,77 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.RechargeAccountBalance.PlanServices.ValidateCustomerPromotionEquationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.RechargeAccountBalance.PlanServices.IsCustomerSubscribedVOIPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.RechargeAccountBalance.PlanServices.RenewVOIPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <None Include="Service References\PlanServices\PlanServices.disco" />
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
-    <None Include="Service References\PlanServices\PlanServices1.wsdl" />
+    <None Include="Service References\PlanServices\PlanServices.wsdl" />
+    <None Include="Service References\PlanServices\PlanServices.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices5.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlanServices\PlanServices6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices61.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices62.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices63.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices64.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices65.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices66.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\PricingServices\configuration91.svcinfo" />
+    <None Include="Service References\PricingServices\configuration.svcinfo" />
+    <Content Include="Service References\PricingServices\LP.WSC.Micro.RechargeAccountBalance.PricingServices.EventPaymentDetails1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PricingServices\LP.WSC.Micro.RechargeAccountBalance.PricingServices.GetEventPaymentDetailsResponse1.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
     <Content Include="Service References\PricingServices\LP.WSC.Micro.RechargeAccountBalance.PricingServices.GetPlanPriceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\PricingServices\LP.WSC.Micro.RechargeAccountBalance.PricingServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\PricingServices\PricingServices.disco" />
-    <None Include="Service References\PricingServices\configuration91.svcinfo" />
-    <None Include="Service References\PricingServices\configuration.svcinfo" />
+    <Content Include="Service References\PricingServices\LP.WSC.Micro.RechargeAccountBalance.PricingServices.ResultCode.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PricingServices\PricingServices1.wsdl" />
+    <None Include="Service References\PricingServices\PricingServices5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices51.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices52.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices53.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PricingServices\PricingServices54.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PricingServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -384,22 +417,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
-    <None Include="Service References\PricingServices\PricingServices.wsdl" />
-    <None Include="Service References\PricingServices\PricingServices.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PricingServices\PricingServices4.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

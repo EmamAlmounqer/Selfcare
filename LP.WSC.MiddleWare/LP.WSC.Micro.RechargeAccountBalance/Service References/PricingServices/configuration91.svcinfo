@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="798r9vK3yI17VscharTbHed0/8I=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="SdJKEGIljbPyFyWglaj3WNWagcc=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="wsHttpBinding" name="PricingServices1">
       <properties>
@@ -127,10 +127,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="PricingServices1" contract="PricingServices.IPricingService" bindingType="wsHttpBinding" address="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc" bindingConfiguration="PricingServices1">
+    <endpoint name="PricingServices1" contract="PricingServices.IPricingService" bindingType="wsHttpBinding" address="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc" bindingConfiguration="PricingServices1">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc</serializedValue>
+          <serializedValue>http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

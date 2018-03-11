@@ -108,9 +108,9 @@ namespace WSC.Micro.SCWebSiteAPIs
                 code = 2;
                 return false;
             }
-            PostEventData postEventData = new PostEventData();
-            postEventData.EventParam.Add(new EventParam() { Name = "MSISDN", Value = phoneNumber });
-            postEventData.EventParam.Add(new EventParam() { Name = "Email", Value = email });
+            LP.WSC.Core.Utilites.PostEventData postEventData = new LP.WSC.Core.Utilites.PostEventData();
+            postEventData.EventParam.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "MSISDN", Value = phoneNumber });
+            postEventData.EventParam.Add(new LP.WSC.Core.Utilites.EventParam() { Name = "Email", Value = email });
             CommonUtilites CommonUtilitesobj = new CommonUtilites();
             bool SendNotification = CommonUtilitesobj.SendDirectNotification(eventIDForWebsiteURL, phoneNumber, postEventData, "SMS");
             code = 0;

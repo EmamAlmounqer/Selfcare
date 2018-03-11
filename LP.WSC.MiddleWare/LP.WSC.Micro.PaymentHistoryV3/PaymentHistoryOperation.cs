@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
                             }
-                            else if (plan.ServiceChargingTypeId== eServiceChargingType.NonRenewableBundle && plan.CustomerServiceName.ToString().ToLower().Contains("rom"))
+                            else if (plan.ServiceChargingTypeId == eServiceChargingType.NonRenewableBundle && plan.CustomerServiceName.ToString().ToLower().Contains("rom"))
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
                             }
@@ -142,9 +142,8 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                             }
                         }
-                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew))
+                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower()==SREPaymentActions.AutoResume))
                         {
-
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Balance && p.PaidAmount > 0))
                             {
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Balance.ToString();

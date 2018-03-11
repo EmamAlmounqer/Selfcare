@@ -144,3 +144,6 @@ D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WebApplication1\
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WebApplication1\bin\System.Net.Http.Formatting.xml
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.dll
 D:\Projects\Dubai\git_LP.WSC.Middleware\scapi\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.pdb
+D:\git_LP.WSC.Middleware_Dubai\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.csprojResolveAssemblyReference.cache
+D:\git_LP.WSC.Middleware_Dubai\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.dll
+D:\git_LP.WSC.Middleware_Dubai\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.pdb

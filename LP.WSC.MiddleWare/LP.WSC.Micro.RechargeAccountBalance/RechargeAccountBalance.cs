@@ -725,8 +725,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
             using (PricingServices.PricingServiceClient client = new PricingServices.PricingServiceClient())
             {
                 PricingServices.PlanPrice packagePrice;
-                VMSA.Common.ErrorHandling.ResultCode Result = client.GetPlanPrice(planId, null, out packagePrice);
-                if (Result.ResultStatus == VMSA.Common.ErrorHandling.ResultCodeStatus.Success)
+                PricingServices.ResultCode Result = client.GetPlanPrice(planId, null, out packagePrice);
+                if (Result.ResultStatus == PricingServices.ResultCodeStatus.Success)
                 {
                     return packagePrice.NetCost;
                 }

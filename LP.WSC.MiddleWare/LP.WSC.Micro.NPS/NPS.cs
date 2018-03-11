@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.NPS
         {
             using (WSCEntities db = new WSCEntities())
             {
-                db.NPSLogs.Add(new NPSLogs() { Card = card, ChannelId = channelId, Datetime = DateTime.Now, Email = email, Feedback = feedback, Journey = journey, PhoneNumber = msisdn, RegId = regId, URL = url,UserIP=userIP });
+                db.NPSLogs.Add(new NPSLogs() { Card = card, ChannelId = channelId, Datetime = DateTime.Now, Email = email, Feedback = feedback, Journey = journey, PhoneNumber = msisdn, RegId = regId, URL = url,UserIP=userIP,Rating= rating });
                 db.SaveChanges();
             }
         }

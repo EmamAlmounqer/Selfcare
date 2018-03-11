@@ -14,4 +14,10 @@ namespace LP.WSC.Micro.DataContract.FAQ
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class ReportCoverageIssueResult : ReturnResponse
+    {
+
+    }
 }

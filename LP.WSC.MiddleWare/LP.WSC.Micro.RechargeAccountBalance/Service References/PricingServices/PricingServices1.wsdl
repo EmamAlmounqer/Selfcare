@@ -9,11 +9,11 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
-      <xsd:import schemaLocation="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
+      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPricingService_GetPlanPrice_InputMessage">
@@ -62,9 +62,9 @@
   </wsdl:binding>
   <wsdl:service name="PricingServices">
     <wsdl:port name="PricingServices" binding="tns:PricingServices">
-      <soap12:address location="http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc" />
+      <soap12:address location="http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.6.1.49/UAT.Virgin.Plans.WebService/PricingServices.svc</wsa10:Address>
+        <wsa10:Address>http://10.6.1.55/UAT.Virgin.Plans.WebService/PricingServices.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

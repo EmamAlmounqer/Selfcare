@@ -48,7 +48,7 @@ namespace LP.WSC.Core.Utilites
             return obj;
         }
 
-        public string GetDeepLinking(string screenName, string operationType, List<@params> param)
+        public string GetDeepLinking(string screenName, string operationType, List<@params> param,string branchKey=null)
         { 
             var email=param.FirstOrDefault(z=>string.Equals(  z.key,"Email", StringComparison.InvariantCultureIgnoreCase));
              var DeepLinkingparam = new Dictionary<string, object>();
@@ -61,7 +61,7 @@ namespace LP.WSC.Core.Utilites
             {
                 try
                 {
-                    var BranchKey = ConfigurationManager.AppSettings.Get("BranchKey");
+                    var BranchKey = string.IsNullOrEmpty(branchKey)? ConfigurationManager.AppSettings.Get("BranchKey"): branchKey;
                     using (var client = new System.Net.Http.HttpClient())
                     {
 

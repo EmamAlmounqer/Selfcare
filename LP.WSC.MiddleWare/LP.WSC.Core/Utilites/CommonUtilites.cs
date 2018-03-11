@@ -2660,6 +2660,9 @@ namespace LP.WSC.Core.Utilites
         public const string Renew = "renew";
         public const string HibernateCharge = "hibernate charge";
         public const string PauseCharging = "pausecharging";
+        public const string Resume = "resume";
+        public const string AutoResume = "autoresume";
+
 
     }
 

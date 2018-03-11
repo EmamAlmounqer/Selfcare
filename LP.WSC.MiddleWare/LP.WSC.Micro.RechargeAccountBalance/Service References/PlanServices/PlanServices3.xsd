@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
-  <xs:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
-  <xs:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-  <xs:import schemaLocation="http://10.6.1.49/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+  <xs:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
   <xs:element name="GetAvailableServices">
     <xs:complexType>
       <xs:sequence>
@@ -1027,20 +1027,6 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
-  <xs:element name="Test">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="TestResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="TestResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
   <xs:element name="TestResumeLog">
     <xs:complexType>
       <xs:sequence>
@@ -1067,6 +1053,109 @@
       <xs:sequence>
         <xs:element xmlns:q122="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="GetScheduledCustomerPromotionResult" nillable="true" type="q122:ResultCode" />
         <xs:element xmlns:q123="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="lstScheduledCustomerPromotion" nillable="true" type="q123:ArrayOfScheduledCustomerPromotion" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubscribeWithoutRetriesByTxdId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q124="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="callbackResponse" nillable="true" type="q124:CallBackDataResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubscribeWithoutRetriesByTxdIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q125="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="SubscribeWithoutRetriesByTxdIdResult" nillable="true" type="q125:ResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RenewServicesByTxdId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q126="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="callbackResponse" nillable="true" type="q126:CallBackDataResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RenewServicesByTxdIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q127="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="RenewServicesByTxdIdResult" nillable="true" type="q127:ResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DirectSubscribeToServicesByTxdId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q128="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="callbackResponse" nillable="true" type="q128:CallBackDataResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="DirectSubscribeToServicesByTxdIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q129="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="DirectSubscribeToServicesByTxdIdResult" nillable="true" type="q129:ResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubscribeVOIP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SubscribeVOIPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q130="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="SubscribeVOIPResult" nillable="true" type="q130:ResultCode" />
+        <xs:element minOccurs="0" name="cardAmout" type="xs:decimal" />
+        <xs:element minOccurs="0" name="balanceAmount" type="xs:decimal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RenewVOIP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="RenewVOIPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q131="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="RenewVOIPResult" nillable="true" type="q131:ResultCode" />
+        <xs:element minOccurs="0" name="cardAmout" type="xs:decimal" />
+        <xs:element minOccurs="0" name="balanceAmount" type="xs:decimal" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateVOIP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminateVOIPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q132="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="TerminateVOIPResult" nillable="true" type="q132:ResultCode" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerSubscribedVOIP">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsCustomerSubscribedVOIPResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q133="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="IsCustomerSubscribedVOIPResult" nillable="true" type="q133:ResultCode" />
+        <xs:element minOccurs="0" name="isCustomerSubscribed" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

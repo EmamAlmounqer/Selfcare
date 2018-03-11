@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.FAQ
                 return result;
             }
             int resultcode = -1;
-            result.Response.IsSuccess = FAQobj.CreateTroubleTicket(UserEmail,deviceid, description, code, appversion, devicemodel, deviceosversion, out resultcode);
+            result.Response.IsSuccess = FAQobj.CreateTroubleTicket(UserEmail, deviceid, description, code, appversion, devicemodel, deviceosversion, out resultcode);
             if (result.Response.IsSuccess == true && resultcode == 0)
             {
                 result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -60,6 +60,33 @@ namespace LP.WSC.Micro.FAQ
             else
             {
                 result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return result;
+            }
+        }
+
+        public ReportCoverageIssueResult ReportCoverageIssue(string locationType, string problemDescription, string notes, double longitude, double latitude)
+        {
+            ReportCoverageIssueResult result = new ReportCoverageIssueResult();
+            FAQ FAQobj = new FAQ();
+            string UserEmail = null;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                UserEmail = ClientContext.Instance["Email"];
+                bool response = FAQobj.ReportCoverageIssue(UserEmail,locationType, problemDescription, notes, longitude, latitude);
+                if (response)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return result;
+                }
+                else
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return result;
+                }
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return result;
             }
         }
