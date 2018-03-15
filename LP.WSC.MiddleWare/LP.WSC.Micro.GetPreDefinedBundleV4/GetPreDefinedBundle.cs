@@ -63,7 +63,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV4
                         {
                             double orignalSize = 0;
                             string orignalUnit = string.Empty;
-                            if ((int)plan.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                            if ((int)plan.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA|| (int)plan.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                             {
                                 orignalSize = GetSizeType(plan.InitialValue).Size;
                                 orignalUnit = GetSizeType(plan.InitialValue).Type;
