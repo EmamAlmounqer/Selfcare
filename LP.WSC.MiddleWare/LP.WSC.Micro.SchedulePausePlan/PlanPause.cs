@@ -9,6 +9,7 @@ using VMSA.Common.ErrorHandling;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.Utilites;
+using System.ServiceModel;
 
 namespace LP.WSC.Micro.PlanPause
 {
@@ -21,7 +22,7 @@ namespace LP.WSC.Micro.PlanPause
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool _SchedulePausePlan(int regId,string autoResumePlanDate, out int responseCode)
+        public bool _SchedulePausePlan(int regId, string autoResumePlanDate, out int responseCode)
         {
             try
             {
@@ -38,20 +39,13 @@ namespace LP.WSC.Micro.PlanPause
                         #region --------- cancel Schedule Termination ----------
                         if (registration.IsTerminationScheduled == true)
                         {
-                            if (CancleCustomerPlansScheduleStatus(msisdn, eScheduledAction.Termination))
+                            if (!CancelScheduleTermination())
                             {
-                                ScheduleHistory schedulehistory = new ScheduleHistory()
-                                {
-                                    Action = eScheduledActionHistory.CancelTermination.ToString(),
-                                    DateTime = DateTime.Now,
-                                    RegId = regId
-                                };
-                                db.ScheduleHistory.Add(schedulehistory);
-                                registration.IsTerminationScheduled = false;
-                                registration.ScheduledActionDate = null;
-                                registration.TerminationReason = null;
-                                db.SaveChanges();
+                                responseCode = -4;
+                                return false;
                             }
+                            registration.ScheduledActionDate = null;
+                            db.SaveChanges();
                         }
                         #endregion --------- cancel Schedule Termination ----------
 
@@ -223,7 +217,7 @@ namespace LP.WSC.Micro.PlanPause
                                 responseCode = 0;
                                 return true;
                             }
-                            if (CancleCustomerPlansScheduleStatus(msisdn,eScheduledAction.Hibernation))
+                            if (CancleCustomerPlansScheduleStatus(msisdn, eScheduledAction.Hibernation))
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
@@ -303,14 +297,14 @@ namespace LP.WSC.Micro.PlanPause
         /// </summary>
         /// <param name="MSISDN"></param>
         /// <returns></returns>
-        private bool ApplyCustomerPlansScheduleStatusWithAutoCancel(string MSISDN,DateTime autoCancelDate)
+        private bool ApplyCustomerPlansScheduleStatusWithAutoCancel(string MSISDN, DateTime autoCancelDate)
         {
             PlanServices.ResultCode resultcode = null;
             using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
             {
                 try
                 {
-                    resultcode = client.ApplyCustomerPlansScheduleStatusWithAutoCancel(MSISDN,PlanServices.eScheduledActions.Hibernate,autoCancelDate);
+                    resultcode = client.ApplyCustomerPlansScheduleStatusWithAutoCancel(MSISDN, PlanServices.eScheduledActions.Hibernate, autoCancelDate);
                     if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
                     {
                         return true;
@@ -402,6 +396,38 @@ namespace LP.WSC.Micro.PlanPause
                     LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-CancelCustomerPlansSuspension", " ex: " + ex);
                     return false;
                 }
+            }
+        }
+
+
+
+
+        public bool CancelScheduleTermination()
+        {
+            try
+            {
+                using (Termination.SCTerminationClient client = new Termination.SCTerminationClient())
+                {
+                    string SecTokn = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
+                    string UserIP = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
+                    string LoginId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
+                    string DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
+                    string SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionID"] ?? "";
+                    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                    {
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SessionID", SessionID);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
+                        return client.CancelTermination().Response.IsSuccess;
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, "PlanPause-CancelScheduleTermination");
+                return false;
             }
         }
     }

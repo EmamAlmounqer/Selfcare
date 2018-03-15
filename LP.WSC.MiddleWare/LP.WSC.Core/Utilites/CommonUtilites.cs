@@ -735,7 +735,7 @@ namespace LP.WSC.Core.Utilites
                     status = (int)FlowStatus.NoPlanSelected;
                     return status;
                 }
-                else if (!user.IsEmailVerified && !isSocialLogin && !SkipVerificationEmail)
+                else if (((!user.IsEmailVerified && !isSocialLogin && !SkipVerificationEmail && string.IsNullOrEmpty(user.Password))))
                 {
                     status = (int)FlowStatus.EmailNotVerified;
                     return status;

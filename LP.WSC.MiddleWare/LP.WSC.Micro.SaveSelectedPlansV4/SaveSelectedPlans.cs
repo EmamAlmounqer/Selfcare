@@ -256,7 +256,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                     using (POPlanServices Client = new POPlanServices())
                     {
                         ResultCode priceResultCode;
-                        planprice = Client.GetPackagePrice(planID, Client.GetProductCode(RegID), out priceResultCode);
+                        planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
                         if (priceResultCode.ErrorCode == "000")
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;

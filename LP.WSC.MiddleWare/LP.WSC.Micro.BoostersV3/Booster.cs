@@ -186,7 +186,7 @@ namespace LP.WSC.Micro.BoostersV3
                     code = 0;
                     return purchasablePlanObj;
                 }
-                code = -1;
+                code = 0;
                 return purchasablePlanObj;
             }
 

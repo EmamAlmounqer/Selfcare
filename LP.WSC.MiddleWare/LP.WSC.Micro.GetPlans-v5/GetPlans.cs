@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.GetPlansV5
             {
                 using (POPlanServices client = new POPlanServices())
                 {
-                   planPrice = client.GetPackagePrice(ListIDs, client.GetProductCode(regId), out  resultCode);
+                   planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds=ListIDs,CustomerInfo=new SRECustomerInfo { ProductCode= client.GetProductCode(regId) } }, out  resultCode);
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
@@ -68,7 +68,6 @@ namespace LP.WSC.Micro.GetPlansV5
                     result.OriginalPriceVATExc = planPrice.TotalCostVATExc;
                     result.VATPercentage = planPrice.VATPercentage;
                     result.DiscountedPriceVATExc = planPrice.NetCostVATExc;
-                    
                     responseCode = 0;
                 }
             }
@@ -645,7 +644,7 @@ namespace LP.WSC.Micro.GetPlansV5
                     ResultCode priceResultCode;
                     if (IsChangeBaseList.Count() == 0)
                         IsChangeBaseList = terminatedlist;
-                    planPrice = client.GetPackagePrice(IsChangeBaseList, client.GetProductCode(regId), out priceResultCode);
+                    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = IsChangeBaseList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out priceResultCode);
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.PackagePrice = planPrice.NetCost;

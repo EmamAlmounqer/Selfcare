@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.ExternalApis
         private string DefaultProduct = ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1";
         private int _timeOfDeliveryInMinForCustomerHasSIM = Convert.ToInt32(ConfigurationManager.AppSettings.Get("TimeOfDeliveryInMinForCustomerHasSIM") ?? "240");
         private const int _zero = 0;
-
+        private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -636,7 +636,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public string Register(string email, string password, string lang, out int responseCode, string channelId = "DST")
+        public string Register(string email, string password, string lang, string productCode, out int responseCode, string channelId = "DST")
         {
             string CustomerId = string.Empty;
             bool verifiEmail = VerifiEmailAddress(email);
@@ -658,6 +658,8 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                             CustomerId = newreg.CustomerID;
+                            newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
+                            db.SaveChanges();
                             responseCode = 0;
                             return CustomerId;
                         }
@@ -860,7 +862,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         response.PlanSelected = flages.True;
                     }
-                    if (user.IsEmailVerified)
+                    if (user.IsEmailVerified || SkipVerificationEmail)
                     {
                         response.EmailVerified = flages.True;
                     }
@@ -1559,7 +1561,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-        public string RegisterWithContact(string email, string password, string lang, string contactNumber, out int responseCode)
+        public string RegisterWithContact(string email, string password, string lang, string contactNumber, string productCode, out int responseCode)
         {
             string CustomerId = string.Empty;
             bool verifiEmail = VerifiEmailAddress(email);
@@ -1581,8 +1583,10 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                             CustomerId = newreg.CustomerID;
+                            newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
                             CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = CustomerId, mobilephone = contactNumber });
                             responseCode = 0;
+                            db.SaveChanges();
                             return CustomerId;
                         }
                         else
@@ -2720,7 +2724,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             var responseCodeInt = 0;
             var response = new GetRegistrationInfoResponse();
-            Register(email, string.Empty, string.Empty, out responseCodeInt);
+            Register(email, string.Empty, string.Empty,string.Empty, out responseCodeInt);
             if (responseCodeInt == -1)
             {
                 responseCode = ResponseCode.NotRegisteredInWSC;

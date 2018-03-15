@@ -11,16 +11,14 @@ namespace LP.WSC.Core.POPlanServices
 {
     public class POPlanServices : IDisposable
     {
-        private static ResultCode _resultCode;
-        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct")?? "1" ) ;
-        static POPlanServices()
+        private ResultCode _resultCode = new ResultCode
         {
-            _resultCode = new ResultCode
-            {
-                ErrorCode="000",
-                MessageDetails= "Success"
-            };
-        }
+            ErrorCode = "000",
+            MessageDetails = "Success"
+
+        };
+        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct")?? "1" ) ;
+
         public List<PredefinedPlan> GetPredefinedPlans(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -226,7 +224,7 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public PlanPrice GetPackagePrice(List<int> serviceIds, int productCode, out ResultCode resultCode)
+        public PlanPrice GetPackagePrice(SubscribeRequest subscribeRequest, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             PlanPrice planPrice = new PlanPrice();
@@ -234,7 +232,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePrice(serviceIds,productCode);
+                    planPrice = client.GetPackagePrice(subscribeRequest);
                 }
             }
             catch (FaultException<ResultCode> ex)

@@ -345,13 +345,13 @@ namespace LP.WSC.Micro.LoginV3
                 return logindata;
             }
             int result = ValidationIsSocialLogin(Email, isSocial);
-            if (result == 1)
+            if (result == 1 && string.IsNullOrEmpty(Password))
             {
                 userdata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughFacebookbefore].Result;
                 logindata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughFacebookbefore].Result;
                 return logindata;
             }
-            else if (result == 2)
+            else if (result == 2 && string.IsNullOrEmpty(Password))
             {
                 userdata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughGooglebefore].Result;
                 logindata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughGooglebefore].Result;

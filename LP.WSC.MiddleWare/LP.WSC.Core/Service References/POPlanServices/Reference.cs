@@ -3674,10 +3674,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(System.Collections.Generic.List<int> ServiceIds, int ProductCode);
+        LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(System.Collections.Generic.List<int> ServiceIds, int ProductCode);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/PayForEvent", ReplyAction="http://tempuri.org/IPlanService/PayForEventResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/PayForEventResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
@@ -3886,12 +3886,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.RenewAsync(MSISDN, TransactionId, SubscriptionId, PayID);
         }
         
-        public LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(System.Collections.Generic.List<int> ServiceIds, int ProductCode) {
-            return base.Channel.GetPackagePrice(ServiceIds, ProductCode);
+        public LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest) {
+            return base.Channel.GetPackagePrice(subscribeRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(System.Collections.Generic.List<int> ServiceIds, int ProductCode) {
-            return base.Channel.GetPackagePriceAsync(ServiceIds, ProductCode);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest) {
+            return base.Channel.GetPackagePriceAsync(subscribeRequest);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> PayForEvent(LP.WSC.Core.POPlanServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, LP.WSC.Core.POPlanServices.eServiceTypes ePaymentServiceType) {

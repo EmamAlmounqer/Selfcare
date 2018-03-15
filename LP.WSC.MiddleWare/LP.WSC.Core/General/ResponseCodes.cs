@@ -2165,6 +2165,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-567")]
         ThisEmailIsAlreadyInUse,
 
+        [Description("Failed To Cancel Schedule Termination.")]
+        [WSCEnumAttribute("-567")]
+        FailedToCancelScheduleTermination,
 
 
     }

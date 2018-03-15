@@ -33,15 +33,9 @@ namespace LP.WSC.Micro.PlanPause
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.NoReservedNumber].Result;
                     return Response;
-                }
-                else if (code == -2)
+                }else if(code == -2)
                 {
-                    Response.Response = (new ValidationMsg())[ResponseCode.PromoCodeNotExistOrExpired].Result;
-                    return Response;
-                }
-                else if (code == -3)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.PromoCodeAlreadyReserved].Result;
+                    Response.Response = (new ValidationMsg())[ResponseCode.FailedToCancelScheduleTermination].Result;
                     return Response;
                 }
                 else
