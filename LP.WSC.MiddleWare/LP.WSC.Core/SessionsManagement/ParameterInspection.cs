@@ -135,6 +135,20 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "IsDoubleData", Value = HttpClientContext.Get("IsDoubleData") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULEDTERMINATIONDATE")))
                         postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULEDTERMINATIONDATE", Value = HttpClientContext.Get("SCHEDULEDTERMINATIONDATE") });
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("CC_EmailAddress")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "CC_EmailAddress", Value = HttpClientContext.Get("CC_EmailAddress") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("ReporterUserEmail")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "ReporterUserEmail", Value = HttpClientContext.Get("ReporterUserEmail") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Location_Type")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Location_Type", Value = HttpClientContext.Get("Location_Type") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("ProblemDescription")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "ProblemDescription", Value = HttpClientContext.Get("ProblemDescription") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Longitude")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Longitude", Value = HttpClientContext.Get("Longitude") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Latitude")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Latitude", Value = HttpClientContext.Get("Latitude") });
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                      {
                          ResponseCode = HttpClientContext.Get("ResponseCode");

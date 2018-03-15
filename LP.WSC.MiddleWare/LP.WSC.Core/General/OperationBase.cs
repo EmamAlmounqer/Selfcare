@@ -310,7 +310,7 @@ namespace LP.WSC.Core.General
             {
                 if (bool.Parse(EnableUserAccessInfo.ToLower()))
                 {
-                    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+                    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null && string.IsNullOrEmpty(HttpClientContext.Get("uniqueDeviceId")))
                         HttpClientContext.Add("uniqueDeviceId", ClientContext.Instance["Email"]);
                     ModuleName = string.Empty;
                     InvokedMethodName = string.Empty;

@@ -96,6 +96,39 @@ namespace LP.WSC.Core.CRMIntegration
             return UpdateCustomerResponse;
         }
 
+        public static UpdateNewEmailResponse UpdateNewEmail(UpdateNewEmailRequest updateNewEmailRequest)
+        {
+            UpdateNewEmailResponse UpdateCustomerResponse = new UpdateNewEmailResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+
+            client.BaseAddress = new Uri(_baseAddress);
+            client.DefaultRequestHeaders.Accept.Clear();
+            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "UpdateNewEmail");
+
+            var JsonObjDMSDocument = JsonConvert.SerializeObject(updateNewEmailRequest);
+            request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+            HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            if (response.IsSuccessStatusCode)
+            {
+                var result = response.Content.ReadAsStringAsync().Result;
+                UpdateCustomerResponse = JsonConvert.DeserializeObject<UpdateNewEmailResponse>(result);
+            }
+            else
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "StatusCode: " + response.StatusCode);
+            }
+            if (UpdateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status);
+            }
+
+            return UpdateCustomerResponse;
+        }
+
+
         public static AddAccountsResponse AddAccounts(AddAccountsRequest oAddAccounts)
         {
             AddAccountsResponse oAddAccountsResponse = new AddAccountsResponse();

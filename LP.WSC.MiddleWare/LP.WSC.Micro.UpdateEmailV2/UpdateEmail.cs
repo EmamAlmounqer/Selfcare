@@ -180,9 +180,11 @@ namespace LP.WSC.Micro.UpdateEmailV2
                     Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
                     CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, updateEmailRequest.NewEmail);
                 }
-                CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = user.CustomerID, emailaddress = updateEmailRequest.NewEmail });
-               
+                CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail,oldemail= currentEmail,accountid=user.AccountNumber });
+
                 #region ---------Send-Notification And Update Email----------
+
+                string deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
 
                 if (!string.IsNullOrWhiteSpace(user.DeviceId))
                 {
