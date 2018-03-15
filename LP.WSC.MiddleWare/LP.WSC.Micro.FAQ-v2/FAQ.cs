@@ -1,13 +1,28 @@
-﻿using LP.WSC.DataAccess;
+﻿using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.FAQ;
+using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net.Http;
+using System.Threading.Tasks;
 using System.Web;
 
 namespace LP.WSC.Micro.FAQ
 {
     public class FAQ
     {
+
+        private string key_Province = System.Configuration.ConfigurationManager.AppSettings["key_Province"];
+        private string URL_Province = System.Configuration.ConfigurationManager.AppSettings["URL_Province"];
+        private string _CC_emailAddress = System.Configuration.ConfigurationManager.AppSettings["CC_EmailAddress"];
+        private string _dubaiEmail = System.Configuration.ConfigurationManager.AppSettings["DXBEmail"];
+        private string _abuDhabiEmail = System.Configuration.ConfigurationManager.AppSettings["AUHandAANEmail"];
+        private string _northernEmiratesEmail = System.Configuration.ConfigurationManager.AppSettings["NorthernEmiratesEmail"];
+
+
         /// <summary>
         /// Create Trouble Ticket in CRM (v2 add neww param: appversion,devicemodel,deviceosversion)
         /// </summary>
@@ -72,8 +87,67 @@ namespace LP.WSC.Micro.FAQ
                 }
                 db.ReportCoverage.Add(new ReportCoverage() { Latitude = latitude.ToString(), LocationType = locationType, Longitude = longitude.ToString(), Notes = notes, ProblemDescription = problemDescription, RegId = regId });
                 db.SaveChanges();
+
+                int provinceId = GetProvinceID(latitude.ToString(), longitude.ToString());
+                HttpClientContext.Add("BookedNumber", user.Booked_Numbers.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit).BookedNumber);
+                HttpClientContext.Add("ReporterUserEmail", user.Email);
+                HttpClientContext.Add("Location_Type", locationType);
+                HttpClientContext.Add("ProblemDescription", problemDescription);
+                HttpClientContext.Add("Longitude", longitude.ToString());
+                HttpClientContext.Add("Latitude", latitude.ToString());
+                HttpClientContext.Add("CC_EmailAddress",_CC_emailAddress); //CC
+
+                if (provinceId == 1)//Dubai
+                    HttpClientContext.Add("uniqueDeviceId", _dubaiEmail);
+                else if (provinceId == 2)//Abu Dhabi
+                    HttpClientContext.Add("uniqueDeviceId", _abuDhabiEmail);
+                else if (provinceId != -1)//northern Emirates (Sharjah,Ras al Khaimah,Fujairah,Umm al Quwain,Ajman)
+                    HttpClientContext.Add("uniqueDeviceId", _northernEmiratesEmail);
                 return true;
             }
         }
+
+
+        public int GetProvinceID(string lat, string lng)
+        {
+            ProvinceObject oProvinceObject = new ProvinceObject();
+            var url = URL_Province + "latlng=" + lat + "," + lng + "&" + "key=" + key_Province;
+            Task<string> response = Task.Run(async () =>
+            {
+                string msg = await GetRequest(url);
+                return msg;
+            });
+            oProvinceObject = JsonConvert.DeserializeObject<ProvinceObject>(response.Result);
+            if (oProvinceObject.status.ToUpper() == "OK")
+            {
+                string shortname = string.Empty;
+                foreach (var item in oProvinceObject.results)
+                {
+                    var address_components = item.address_components.FirstOrDefault(z => z.types.Contains("administrative_area_level_1"));
+                    if (address_components != null)
+                        shortname = address_components.short_name;
+                    break;
+                }
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var Province_id = db.Province.FirstOrDefault(p => p.EnglishDescription.ToLower() == shortname.ToLower());
+                    if (Province_id != null)
+                    {
+                        return Province_id.Id;
+                    }
+                }
+            }
+            return -1;
+        }
+
+        private async Task<string> GetRequest(string URL)
+        {
+            Uri geturi = new Uri(URL);
+            HttpClient client = new HttpClient();
+            HttpResponseMessage responseGet = await client.GetAsync(geturi);
+            string response = await responseGet.Content.ReadAsStringAsync();
+            return response;
+        }
+
     }
 }
