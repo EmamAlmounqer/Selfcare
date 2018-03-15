@@ -50,7 +50,7 @@ namespace LP.WSC.Micro.GetPlansV5
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
             if (responseCode == "001")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else
+            else if(responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -73,7 +73,7 @@ namespace LP.WSC.Micro.GetPlansV5
             }
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else
+            else if (responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -95,10 +95,15 @@ namespace LP.WSC.Micro.GetPlansV5
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidSubscriptionTypeIDsFormat].Result;
             }
             if (Response != null && responseCode == 0)
+            {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
             else
+            {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            return Response;
+                return Response;
+            }
         }
         public AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes)
         {
@@ -120,7 +125,7 @@ namespace LP.WSC.Micro.GetPlansV5
             }
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else
+            else if (responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -161,7 +166,7 @@ namespace LP.WSC.Micro.GetPlansV5
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
             else if (responseCode == "001")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else
+            else if (responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
@@ -203,7 +208,7 @@ namespace LP.WSC.Micro.GetPlansV5
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
             else if (responseCode == "001")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else
+            else if (responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }

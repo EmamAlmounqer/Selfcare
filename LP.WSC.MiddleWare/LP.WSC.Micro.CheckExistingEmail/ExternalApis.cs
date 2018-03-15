@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.ExternalApis
         private string DefaultProduct = ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1";
         private int _timeOfDeliveryInMinForCustomerHasSIM = Convert.ToInt32(ConfigurationManager.AppSettings.Get("TimeOfDeliveryInMinForCustomerHasSIM") ?? "240");
         private const int _zero = 0;
-
+        private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -636,7 +636,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public string Register(string email, string password, string lang, out int responseCode, string channelId = "DST")
+        public string Register(string email, string password, string lang, string productCode, out int responseCode, string channelId = "DST")
         {
             string CustomerId = string.Empty;
             bool verifiEmail = VerifiEmailAddress(email);
@@ -658,6 +658,8 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                             CustomerId = newreg.CustomerID;
+                            newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
+                            db.SaveChanges();
                             responseCode = 0;
                             return CustomerId;
                         }
@@ -860,7 +862,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         response.PlanSelected = flages.True;
                     }
-                    if (user.IsEmailVerified)
+                    if (user.IsEmailVerified || SkipVerificationEmail)
                     {
                         response.EmailVerified = flages.True;
                     }
@@ -1559,7 +1561,7 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-        public string RegisterWithContact(string email, string password, string lang, string contactNumber, out int responseCode)
+        public string RegisterWithContact(string email, string password, string lang, string contactNumber, string productCode, out int responseCode)
         {
             string CustomerId = string.Empty;
             bool verifiEmail = VerifiEmailAddress(email);
@@ -1581,8 +1583,10 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                             CustomerId = newreg.CustomerID;
+                            newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
                             CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = CustomerId, mobilephone = contactNumber });
                             responseCode = 0;
+                            db.SaveChanges();
                             return CustomerId;
                         }
                         else
@@ -2720,7 +2724,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             var responseCodeInt = 0;
             var response = new GetRegistrationInfoResponse();
-            Register(email, string.Empty, string.Empty, out responseCodeInt);
+            Register(email, string.Empty, string.Empty,string.Empty, out responseCodeInt);
             if (responseCodeInt == -1)
             {
                 responseCode = ResponseCode.NotRegisteredInWSC;
@@ -2976,6 +2980,86 @@ namespace LP.WSC.Micro.ExternalApis
                 return true;
             }
             return false;
+        }
+
+
+
+        public booleanResult SendVerificationCode(string email)
+        {
+            int regId = 0;
+            string verficationCode = string.Empty;
+            string BookedNumber = string.Empty;
+            Registration user = null;
+            booleanResult booleanResult = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                #region ---------Getting User Details----------
+                if (!string.IsNullOrEmpty(email))
+                {
+                    user = db.Registration.FirstOrDefault(x => x.Email.Equals(email, StringComparison.OrdinalIgnoreCase) && x.IsActive);
+                    if (user.IsEmailVerified)
+                    {
+                        booleanResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        return booleanResult;
+                    }
+                }
+                else
+                {
+                    booleanResult.Response= (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    return booleanResult;
+                }
+                regId = user.ID;
+                #endregion ---------Getting User Details----------
+
+                #region --------- Check Is User Blocked ----------
+
+                int blockDurationInMin = 0;
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
+                {
+                     
+                    booleanResult.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
+                    return booleanResult;
+                }
+
+                #endregion --------- Check Is User Blocked ----------
+
+                #region --------- Save Update-Email-Request and Generate verficationCode ----------
+
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode);
+                if (ExistVerification != null)
+                    verficationCode = ExistVerification.Code;
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    //ADD RECORD TO VERFICATION TABLE
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = regId,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCode,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                        Status = 1
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+
+                #endregion --------- Save Update-Email-Request and Generate verficationCode ----------
+
+            }
+            #region ---------Generate Deeplink & Notification Parameters----------
+            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+            List<@params> param = new List<@params>();
+            HttpClientContext.Add("uniqueDeviceId", email);
+            param.Add(new @params { key = "email", value = email });
+            param.Add(new @params { key = "code", value = verficationCode });
+            string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
+            HttpClientContext.Add("URl_VerificationCode_DP", Url);
+            HttpClientContext.Add("ResponseCode", "10");//SendVerificationCode and welcome email 
+            #endregion ---------Generate Deeplink & Notification Parameters----------
+            booleanResult.Response= (new ValidationMsg())[ResponseCode.Success].Result;
+            return booleanResult;
         }
     }
 }

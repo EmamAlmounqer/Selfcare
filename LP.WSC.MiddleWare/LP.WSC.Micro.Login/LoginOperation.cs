@@ -127,9 +127,8 @@ namespace LP.WSC.Micro.Login
 
                 if (user != null)
                 {
-                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || (string.IsNullOrWhiteSpace(Password) && (user.IsSubscribed==null || user.IsSubscribed==false ))))
+                    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
                     {
-
                         Core.CRMIntegration.ReadCustomerResponse CustomerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
@@ -330,17 +329,36 @@ namespace LP.WSC.Micro.Login
         internal LoginData Login(string Email, string Password, string Lang, bool SkipPassword = false, bool isSocial = false)
         {
 
-            UserProfileData userdata = null;
+            UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
-
+            RegexUtilities regUtil = new RegexUtilities();
             if (string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
             {
                 logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
                 return logindata;
             }
 
+            if (!regUtil.IsValidEmail(Email))
+            {
+                userdata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                return logindata;
+            }
+            int result = ValidationIsSocialLogin(Email, isSocial);
+            if (result == 1 && string.IsNullOrEmpty(Password))
+            {
+                userdata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughFacebookbefore].Result;
+                logindata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughFacebookbefore].Result;
+                return logindata;
+            }
+            else if (result == 2 && string.IsNullOrEmpty(Password))
+            {
+                userdata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughGooglebefore].Result;
+                logindata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughGooglebefore].Result;
+                return logindata;
+            }
             logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
-            if (userdata == null)
+            if (string.IsNullOrEmpty(userdata?.EmailAddress))
                 userdata = new UserProfileData { EmailAddress = Email };
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)
             {
@@ -391,48 +409,33 @@ namespace LP.WSC.Micro.Login
 
                 ClientContext.Instance.Add("Email", Email);
                 ClientContext.Instance.Add("IsSocialLogin", "False");
-                int result = ValidationIsSocialLogin(Email, isSocial);
-                if (result == 1)
+                userdata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
+                logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
+                using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
                 {
-                    userdata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughFacebookbefore].Result;
-                    logindata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughFacebookbefore].Result;
-                    return logindata;
-                }
-                else if (result == 2)
-                {
-                    userdata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughGooglebefore].Result;
-                    logindata.Response = validationMsg[ResponseCode.ItlookslikeyouregisteredthroughGooglebefore].Result;
-                    return logindata;
-                }
-                else
-                {
-                    userdata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
-                    logindata.Response = validationMsg[ResponseCode.yourPasswordIsNotSet].Result;
-                    using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
+                    string SecTokn = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
+                    string UserIP = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
+                    string LoginId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
+                    string DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
+
+                    System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "");
+
+                    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
                     {
-                        string SecTokn = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
-                        string UserIP = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
-                        string LoginId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
-                        string DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
 
-                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "");
-
-                        using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                        using (WSCEntities db = new WSCEntities())
                         {
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
-
-                            using (WSCEntities db = new WSCEntities())
-                            {
-                                Verification verification = db.Verification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == logindata.Profile.UID);
-                                if (verification == null || (verification != null && verification.ExpiryDate < DateTime.Now))
-                                    if (SkipPassword != true && !SkipVerificationEmail)
-                                        client.SendResetPasswordEmail(Email);
-                            }
+                            Verification verification = db.Verification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == logindata.Profile.UID);
+                            if (verification == null || (verification != null && verification.ExpiryDate < DateTime.Now))
+                                if (SkipPassword != true && !SkipVerificationEmail)
+                                    client.SendResetPasswordEmail(Email);
                         }
                     }
+
                     return logindata;
                 }
             }

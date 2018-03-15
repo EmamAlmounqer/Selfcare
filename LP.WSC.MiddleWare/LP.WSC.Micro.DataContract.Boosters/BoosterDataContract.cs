@@ -34,6 +34,10 @@ namespace LP.WSC.Micro.DataContract.Boosters
         [DataMember]
         public float Price { get; set; }
         [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
         public string Validity { get; set; }
         [DataMember]
         public int ID { set; get; }

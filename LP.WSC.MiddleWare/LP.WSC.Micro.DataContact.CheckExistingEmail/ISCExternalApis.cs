@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult Redeemnumber(string MSISDN);
         [OperationContract(Name = "Register")]
-        RegisterResponse Register(string email);
+        RegisterResponse Register(string email,string ProductCode);
         [OperationContract]
         booleanResult Terminatenumber(string MSISDN);
         [OperationContract]
@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         GetOngoingDeliveryResponse GetOngoingDeliveryData();
         [OperationContract(Name = "RegisterWithContact")]
-        RegisterResponse Register(string email, string contactNumber);
+        RegisterResponse Register(string email, string contactNumber,string ProductCode);
         [OperationContract]
         booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction);
         [OperationContract]
@@ -131,5 +131,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         GetCustomerChannelResponse GetCustomerChannel(string email);
+
+        [OperationContract]
+        booleanResult SendVerificationCode(string email);
     }
 }

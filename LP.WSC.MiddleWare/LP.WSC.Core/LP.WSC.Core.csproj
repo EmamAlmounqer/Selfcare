@@ -699,32 +699,32 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\POPlanServices\PlanService1.wsdl" />
-    <None Include="Service References\POPlanServices\PlanService9.xsd">
+    <None Include="Service References\POPlanServices\PlanService.wsdl" />
+    <None Include="Service References\POPlanServices\PlanService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService91.xsd">
+    <None Include="Service References\POPlanServices\PlanService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService92.xsd">
+    <None Include="Service References\POPlanServices\PlanService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService93.xsd">
+    <None Include="Service References\POPlanServices\PlanService3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService94.xsd">
+    <None Include="Service References\POPlanServices\PlanService4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService95.xsd">
+    <None Include="Service References\POPlanServices\PlanService5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService96.xsd">
+    <None Include="Service References\POPlanServices\PlanService6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService97.xsd">
+    <None Include="Service References\POPlanServices\PlanService7.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\PlanService98.xsd">
+    <None Include="Service References\POPlanServices\PlanService8.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">

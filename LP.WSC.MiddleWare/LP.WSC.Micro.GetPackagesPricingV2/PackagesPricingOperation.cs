@@ -22,18 +22,23 @@ namespace LP.WSC.Micro.GetPackagesPricingV2
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-        
-            PackagesPricing PackagesPricingObj = new PackagesPricing();
-            string responseCode="-1";
-            if(!string.IsNullOrEmpty(MSISDN))
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
 
-            Response = PackagesPricingObj.GetPackagesPricing(MSISDN,RegId, out responseCode);
+            PackagesPricing PackagesPricingObj = new PackagesPricing();
+            string responseCode = "-1";
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+
+            Response = PackagesPricingObj.GetPackagesPricing(MSISDN, RegId, out responseCode);
             if (Response != null)
-              Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-         else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else
+            {
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            return Response;
+                return Response;
+            }
         }
     }
 }

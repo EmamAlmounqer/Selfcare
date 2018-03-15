@@ -219,12 +219,12 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
-        public RegisterResponse Register(string email)
+        public RegisterResponse Register(string email,string productCode)
         {
             RegisterResponse booleanResultobj = new RegisterResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            booleanResultobj.CustomerId = ExternalApisObj.Register(email, "", "", out responseCode);
+            booleanResultobj.CustomerId = ExternalApisObj.Register(email, "", "", productCode, out responseCode);
             if (responseCode == 0)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -541,12 +541,12 @@ namespace LP.WSC.Micro.ExternalApis
             return GetOngoingDeliveryResponseobj;
         }
 
-        public RegisterResponse Register(string email, string contactNumber)
+        public RegisterResponse Register(string email, string contactNumber,string productCode)
         {
             RegisterResponse booleanResultobj = new RegisterResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            booleanResultobj.CustomerId = ExternalApisObj.RegisterWithContact(email, "", "", contactNumber, out responseCode);
+            booleanResultobj.CustomerId = ExternalApisObj.RegisterWithContact(email, "", "", contactNumber, productCode, out responseCode);
             if (responseCode == 0)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -801,5 +801,14 @@ namespace LP.WSC.Micro.ExternalApis
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return response;
         }
+
+        public booleanResult SendVerificationCode(string email)
+        {
+            var externalApi = new ExternalApis();
+            booleanResult response = new booleanResult();
+            response = externalApi.SendVerificationCode(email);
+            return response;
+        }
+
     }
 }

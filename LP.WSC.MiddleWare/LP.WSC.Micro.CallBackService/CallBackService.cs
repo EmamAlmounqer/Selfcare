@@ -27,14 +27,14 @@ namespace LP.WSC.Micro.CallBackService
         {
             var incomingProperties = OperationContext.Current.IncomingMessageProperties;
             BrokeredMessageProperty incomingproperty = (BrokeredMessageProperty)incomingProperties[BrokeredMessageProperty.Name];
-            if (incomingproperty.DeliveryCount != 1)
-            {
-                if (incomingproperty.DeliveryCount % MessageTime != 0)
-                {
-                    responseCode = -4;
-                    return false;
-                }
-            }
+            //if (incomingproperty.DeliveryCount != 1)
+            //{
+            //    if (incomingproperty.DeliveryCount % MessageTime != 0)
+            //    {
+            //        responseCode = -4;
+            //        return false;
+            //    }
+            //}
             LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
             Core.CASService.BusinessBaseResponse NumberChangeResult = null;
             using (WSCEntities db = new WSCEntities())

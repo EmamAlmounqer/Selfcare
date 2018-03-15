@@ -156,6 +156,10 @@ namespace LP.WSC.Micro.PromotionV3
                     promotion.Value = service.InitialValue;
                     promotion.Unit = service.MeasurementUnit.ToString();
                     break;
+                case (int)DataContract.Promotion.PromoDiscountType.Booster:
+                    promotion.Type = promoDiscount.PromoDiscountType.DiscountType;
+                    promotion.Value = Convert.ToInt32(promoDiscount.PlanID);
+                    break;
                 case (int)DataContract.Promotion.PromoDiscountType.AmountDiscount:
 
                     using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
@@ -211,11 +215,15 @@ namespace LP.WSC.Micro.PromotionV3
                 string DOB = "";
                 int Count = 0;
                 CAS_ServicesIntegration CAS_ServicesIntegrationObj = new CAS_ServicesIntegration();
+                if (discountTypeID != (int)DataContract.Promotion.PromoDiscountType.AmountDiscount)
+                {
+                    return 0;//Success
+                }
                 if (!string.IsNullOrEmpty(idNumber))
                     idNumber = RemoveSpecialCharacters(idNumber);
                 else
                     return -6;
-                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag || discountTypeID != (int)DataContract.Promotion.PromoDiscountType.AmountDiscount)
+                if (!ValidatePromoWithDevicesId(devicesId) || !ValidatePromoWithDevicesIdFlag )
                 {
                     if (Regex.Match(idNumber.Trim(), @"^(784)([0-9]{12})").Success)
                     {
@@ -226,27 +234,25 @@ namespace LP.WSC.Micro.PromotionV3
                             Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
                             {
-                                if (discountTypeID == (int)DataContract.Promotion.PromoDiscountType.AmountDiscount)
+                                Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
+                                if (IDNumberWithPromo != null)
                                 {
-                                    Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
-                                    if (IDNumberWithPromo != null)
+                                    return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
+                                }
+                                var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());
+                                if (result.Code == "0")
+                                {
+                                    foreach (var item in result.ActivatedSIMs)
                                     {
-                                        return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
-                                    }
-                                    var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());
-                                    if (result.Code == "0")
-                                    {
-                                        foreach (var item in result.ActivatedSIMs)
+                                        if (db.Booked_Numbers.Any(x => x.BookedNumber == item.MSISDN && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null))
                                         {
-                                            if (db.Booked_Numbers.Any(x => x.BookedNumber == item.MSISDN && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null))
-                                            {
-                                                Count++;
-                                                if (Count >= LimitPromoCodeToEID)
-                                                    return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
-                                            }
+                                            Count++;
+                                            if (Count >= LimitPromoCodeToEID)
+                                                return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
                                         }
                                     }
                                 }
+
                                 return 0;//Success
                             }
                             else
@@ -392,37 +398,44 @@ namespace LP.WSC.Micro.PromotionV3
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
             using (WSCEntities db = new WSCEntities())
             {
-                bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
-                if (bookednumber != null)
+                promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
+                if (promocode != null)
                 {
-                    promocode = db.PromoCode.FirstOrDefault(x => x.Code == promoCode && x.Status == 1 && x.ExpiryDate >= DateTime.Now && x.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster);
-                    if (promocode != null)
+                    if (promocode.PromoDiscount.DiscountTypeID == (int)DataContract.Promotion.PromoDiscountType.Booster)
                     {
-                        promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, db, out promotionType);
-                        if (promotion != null)// todo check in PlanServiecs 
+                        bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1));
+                        if (bookednumber != null)
                         {
-                            responseCode = ResponseCode.Success;
-                            return promotion;
+                            promotion = ValidateCustomerPromotionEquation(bookednumber.BookedNumber, promocode.PromoDiscount, db, out promotionType);
+                            if (promotion != null)// todo check in PlanServiecs 
+                            {
+                                responseCode = ResponseCode.Success;
+                                return promotion;
+                            }
+                            else
+                            {
+                                responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
+                                return promotion;
+                            }
                         }
                         else
                         {
-                            responseCode = ResponseCode.CustomerReachedTheMaximumAllowedRewardsForTheCurrentCycle;
+                            responseCode = ResponseCode.PhoneNumberNotFound;
                             return promotion;
                         }
                     }
                     else
                     {
-                        responseCode = ResponseCode.PromoCodeNotExistOrExpired;
-                        return promotion;
+                        responseCode = ResponseCode.Success;
+                        return GetPromotionEquation(promocode.PromoDiscount);
                     }
                 }
                 else
                 {
-                    responseCode = ResponseCode.PhoneNumberNotFound;
+                    responseCode = ResponseCode.PromoCodeNotExistOrExpired;
                     return promotion;
                 }
             }
-
         }
         /// <summary>
         /// DirectSubscribeToServices

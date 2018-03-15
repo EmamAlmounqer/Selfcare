@@ -62,6 +62,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int ID { set; get; }
         [DataMember]
         public int SubscriptionID { set; get; }
+        [DataMember]
+        public decimal PriceVATExc { get; set; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
 
     }
     [Serializable]
@@ -133,6 +137,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public float DiscountedPrice { set; get; }
         [DataMember]
         public float DiscountValue { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+
     }
 
     [Serializable]

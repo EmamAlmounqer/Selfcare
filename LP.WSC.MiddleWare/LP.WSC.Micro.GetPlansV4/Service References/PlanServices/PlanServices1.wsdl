@@ -9,13 +9,13 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
-      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
-      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-      <xsd:import schemaLocation="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import schemaLocation="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" />
+      <xsd:import schemaLocation="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" />
+      <xsd:import schemaLocation="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanServices_GetAvailableServices_InputMessage">
@@ -390,17 +390,35 @@
   <wsdl:message name="IPlanServices_CalculatePlanRecommendation_OutputMessage">
     <wsdl:part name="parameters" element="tns:CalculatePlanRecommendationResponse" />
   </wsdl:message>
-  <wsdl:message name="IPlanServices_Test_InputMessage">
-    <wsdl:part name="parameters" element="tns:Test" />
-  </wsdl:message>
-  <wsdl:message name="IPlanServices_Test_OutputMessage">
-    <wsdl:part name="parameters" element="tns:TestResponse" />
-  </wsdl:message>
   <wsdl:message name="IPlanServices_TestResumeLog_InputMessage">
     <wsdl:part name="parameters" element="tns:TestResumeLog" />
   </wsdl:message>
   <wsdl:message name="IPlanServices_TestResumeLog_OutputMessage">
     <wsdl:part name="parameters" element="tns:TestResumeLogResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetScheduledCustomerPromotion_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotion" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_GetScheduledCustomerPromotion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotionResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SubscribeWithoutRetriesByTxdId_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeWithoutRetriesByTxdId" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_SubscribeWithoutRetriesByTxdId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeWithoutRetriesByTxdIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_RenewServicesByTxdId_InputMessage">
+    <wsdl:part name="parameters" element="tns:RenewServicesByTxdId" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_RenewServicesByTxdId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RenewServicesByTxdIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_DirectSubscribeToServicesByTxdId_InputMessage">
+    <wsdl:part name="parameters" element="tns:DirectSubscribeToServicesByTxdId" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_DirectSubscribeToServicesByTxdId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DirectSubscribeToServicesByTxdIdResponse" />
   </wsdl:message>
   <wsdl:portType name="IPlanServices">
     <wsdl:operation name="GetAvailableServices">
@@ -651,13 +669,25 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation" message="tns:IPlanServices_CalculatePlanRecommendation_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse" message="tns:IPlanServices_CalculatePlanRecommendation_OutputMessage" />
     </wsdl:operation>
-    <wsdl:operation name="Test">
-      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/Test" message="tns:IPlanServices_Test_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/TestResponse" message="tns:IPlanServices_Test_OutputMessage" />
-    </wsdl:operation>
     <wsdl:operation name="TestResumeLog">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/TestResumeLog" message="tns:IPlanServices_TestResumeLog_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/TestResumeLogResponse" message="tns:IPlanServices_TestResumeLog_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetScheduledCustomerPromotion">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion" message="tns:IPlanServices_GetScheduledCustomerPromotion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotionResponse" message="tns:IPlanServices_GetScheduledCustomerPromotion_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeWithoutRetriesByTxdId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdId" message="tns:IPlanServices_SubscribeWithoutRetriesByTxdId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdIdResponse" message="tns:IPlanServices_SubscribeWithoutRetriesByTxdId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RenewServicesByTxdId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/RenewServicesByTxdId" message="tns:IPlanServices_RenewServicesByTxdId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/RenewServicesByTxdIdResponse" message="tns:IPlanServices_RenewServicesByTxdId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DirectSubscribeToServicesByTxdId">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdId" message="tns:IPlanServices_DirectSubscribeToServicesByTxdId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdIdResponse" message="tns:IPlanServices_DirectSubscribeToServicesByTxdId_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="PlanServices" type="tns:IPlanServices">
@@ -1221,8 +1251,8 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="Test">
-      <soap12:operation soapAction="http://tempuri.org/IPlanServices/Test" style="document" />
+    <wsdl:operation name="TestResumeLog">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/TestResumeLog" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -1230,8 +1260,35 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="TestResumeLog">
-      <soap12:operation soapAction="http://tempuri.org/IPlanServices/TestResumeLog" style="document" />
+    <wsdl:operation name="GetScheduledCustomerPromotion">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeWithoutRetriesByTxdId">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RenewServicesByTxdId">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/RenewServicesByTxdId" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DirectSubscribeToServicesByTxdId">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdId" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -1242,9 +1299,9 @@
   </wsdl:binding>
   <wsdl:service name="PlanServices">
     <wsdl:port name="PlanServices" binding="tns:PlanServices">
-      <soap12:address location="http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc" />
+      <soap12:address location="http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.6.1.55/UAT.Virgin.Plans.WebService/PlanServices.svc</wsa10:Address>
+        <wsa10:Address>http://10.6.1.48/Virgin.Plans.WebService/PlanServices.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

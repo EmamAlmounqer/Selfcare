@@ -468,6 +468,9 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SMSs = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NA = 4,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -503,6 +506,9 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DATA_SOCIAL = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP = 11,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1135,6 +1141,9 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.GetPlansV4.PlanServices.ReferrerDetails ReferrerDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1147,6 +1156,19 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ReferrerDetails ReferrerDetails {
+            get {
+                return this.ReferrerDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ReferrerDetailsField, value) != true)) {
+                    this.ReferrerDetailsField = value;
+                    this.RaisePropertyChanged("ReferrerDetails");
+                }
             }
         }
         
@@ -1172,6 +1194,67 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
                 if ((this.ValueField.Equals(value) != true)) {
                     this.ValueField = value;
                     this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReferrerDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ReferrerDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
                 }
             }
         }
@@ -1923,6 +2006,9 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         private string AccountNoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CustomerSubsIDsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1962,6 +2048,19 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
                 if ((object.ReferenceEquals(this.AccountNoField, value) != true)) {
                     this.AccountNoField = value;
                     this.RaisePropertyChanged("AccountNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Action {
+            get {
+                return this.ActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActionField, value) != true)) {
+                    this.ActionField = value;
+                    this.RaisePropertyChanged("Action");
                 }
             }
         }
@@ -2645,6 +2744,219 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledCustomerPromotion", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ScheduledCustomerPromotion : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PriorityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.GetPlansV4.PlanServices.ScheduledCustomerPromotionType ScheduledCustomerPromotionTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Priority {
+            get {
+                return this.PriorityField;
+            }
+            set {
+                if ((this.PriorityField.Equals(value) != true)) {
+                    this.PriorityField = value;
+                    this.RaisePropertyChanged("Priority");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ScheduledCustomerPromotionType ScheduledCustomerPromotionType {
+            get {
+                return this.ScheduledCustomerPromotionTypeField;
+            }
+            set {
+                if ((this.ScheduledCustomerPromotionTypeField.Equals(value) != true)) {
+                    this.ScheduledCustomerPromotionTypeField = value;
+                    this.RaisePropertyChanged("ScheduledCustomerPromotionType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledCustomerPromotionType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    public enum ScheduledCustomerPromotionType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NextRenew = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Date = 1,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CallBackDataResponse", Namespace="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class CallBackDataResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CardIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PayIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> ServiceIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int TransactionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string msisdnField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CardId {
+            get {
+                return this.CardIdField;
+            }
+            set {
+                if ((this.CardIdField.Equals(value) != true)) {
+                    this.CardIdField = value;
+                    this.RaisePropertyChanged("CardId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PayID {
+            get {
+                return this.PayIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PayIDField, value) != true)) {
+                    this.PayIDField = value;
+                    this.RaisePropertyChanged("PayID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> ServiceIds {
+            get {
+                return this.ServiceIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceIdsField, value) != true)) {
+                    this.ServiceIdsField = value;
+                    this.RaisePropertyChanged("ServiceIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int TransactionId {
+            get {
+                return this.TransactionIdField;
+            }
+            set {
+                if ((this.TransactionIdField.Equals(value) != true)) {
+                    this.TransactionIdField = value;
+                    this.RaisePropertyChanged("TransactionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string msisdn {
+            get {
+                return this.msisdnField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.msisdnField, value) != true)) {
+                    this.msisdnField = value;
+                    this.RaisePropertyChanged("msisdn");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="PlanServices.IPlanServices")]
     public interface IPlanServices {
@@ -3067,17 +3379,36 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/CalculatePlanRecommendation", ReplyAction="http://tempuri.org/IPlanServices/CalculatePlanRecommendationResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.CalculatePlanRecommendationResponse> CalculatePlanRecommendationAsync(LP.WSC.Micro.GetPlansV4.PlanServices.CalculatePlanRecommendationRequest request);
         
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Test", ReplyAction="http://tempuri.org/IPlanServices/TestResponse")]
-        bool Test(string msisdn);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/Test", ReplyAction="http://tempuri.org/IPlanServices/TestResponse")]
-        System.Threading.Tasks.Task<bool> TestAsync(string msisdn);
-        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TestResumeLog", ReplyAction="http://tempuri.org/IPlanServices/TestResumeLogResponse")]
         bool TestResumeLog(int logid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/TestResumeLog", ReplyAction="http://tempuri.org/IPlanServices/TestResumeLogResponse")]
         System.Threading.Tasks.Task<bool> TestResumeLogAsync(int logid);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotionResponse")]
+        LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionResponse GetScheduledCustomerPromotion(LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanServices/GetScheduledCustomerPromotionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionResponse> GetScheduledCustomerPromotionAsync(LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdIdResponse")]
+        LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode SubscribeWithoutRetriesByTxdId(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeWithoutRetriesByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode> SubscribeWithoutRetriesByTxdIdAsync(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/RenewServicesByTxdIdResponse")]
+        LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode RenewServicesByTxdId(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/RenewServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/RenewServicesByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode> RenewServicesByTxdIdAsync(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdIdResponse")]
+        LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode DirectSubscribeToServicesByTxdId(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdId", ReplyAction="http://tempuri.org/IPlanServices/DirectSubscribeToServicesByTxdIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode> DirectSubscribeToServicesByTxdIdAsync(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -4399,12 +4730,16 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public bool IsValid;
         
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public LP.WSC.Micro.GetPlansV4.PlanServices.PromotionEquation promotionEquation;
+        
         public ValidateCustomerPromotionEquationResponse() {
         }
         
-        public ValidateCustomerPromotionEquationResponse(LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode ValidateCustomerPromotionEquationResult, bool IsValid) {
+        public ValidateCustomerPromotionEquationResponse(LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode ValidateCustomerPromotionEquationResult, bool IsValid, LP.WSC.Micro.GetPlansV4.PlanServices.PromotionEquation promotionEquation) {
             this.ValidateCustomerPromotionEquationResult = ValidateCustomerPromotionEquationResult;
             this.IsValid = IsValid;
+            this.promotionEquation = promotionEquation;
         }
     }
     
@@ -4641,6 +4976,42 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
         public CalculatePlanRecommendationResponse(LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode CalculatePlanRecommendationResult, LP.WSC.Micro.GetPlansV4.PlanServices.SubscriptionRecommendedPlans recommendedServices) {
             this.CalculatePlanRecommendationResult = CalculatePlanRecommendationResult;
             this.recommendedServices = recommendedServices;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetScheduledCustomerPromotion", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetScheduledCustomerPromotionRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string msisdn;
+        
+        public GetScheduledCustomerPromotionRequest() {
+        }
+        
+        public GetScheduledCustomerPromotionRequest(string msisdn) {
+            this.msisdn = msisdn;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="GetScheduledCustomerPromotionResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class GetScheduledCustomerPromotionResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode GetScheduledCustomerPromotionResult;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public System.Collections.Generic.List<LP.WSC.Micro.GetPlansV4.PlanServices.ScheduledCustomerPromotion> lstScheduledCustomerPromotion;
+        
+        public GetScheduledCustomerPromotionResponse() {
+        }
+        
+        public GetScheduledCustomerPromotionResponse(LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode GetScheduledCustomerPromotionResult, System.Collections.Generic.List<LP.WSC.Micro.GetPlansV4.PlanServices.ScheduledCustomerPromotion> lstScheduledCustomerPromotion) {
+            this.GetScheduledCustomerPromotionResult = GetScheduledCustomerPromotionResult;
+            this.lstScheduledCustomerPromotion = lstScheduledCustomerPromotion;
         }
     }
     
@@ -5342,12 +5713,13 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
             return base.Channel.ValidateCustomerPromotionEquation(request);
         }
         
-        public LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode ValidateCustomerPromotionEquation(string msisdn, int equationID, out bool IsValid) {
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode ValidateCustomerPromotionEquation(string msisdn, int equationID, out bool IsValid, out LP.WSC.Micro.GetPlansV4.PlanServices.PromotionEquation promotionEquation) {
             LP.WSC.Micro.GetPlansV4.PlanServices.ValidateCustomerPromotionEquationRequest inValue = new LP.WSC.Micro.GetPlansV4.PlanServices.ValidateCustomerPromotionEquationRequest();
             inValue.msisdn = msisdn;
             inValue.equationID = equationID;
             LP.WSC.Micro.GetPlansV4.PlanServices.ValidateCustomerPromotionEquationResponse retVal = ((LP.WSC.Micro.GetPlansV4.PlanServices.IPlanServices)(this)).ValidateCustomerPromotionEquation(inValue);
             IsValid = retVal.IsValid;
+            promotionEquation = retVal.promotionEquation;
             return retVal.ValidateCustomerPromotionEquationResult;
         }
         
@@ -5558,20 +5930,53 @@ namespace LP.WSC.Micro.GetPlansV4.PlanServices {
             return base.Channel.CalculatePlanRecommendationAsync(request);
         }
         
-        public bool Test(string msisdn) {
-            return base.Channel.Test(msisdn);
-        }
-        
-        public System.Threading.Tasks.Task<bool> TestAsync(string msisdn) {
-            return base.Channel.TestAsync(msisdn);
-        }
-        
         public bool TestResumeLog(int logid) {
             return base.Channel.TestResumeLog(logid);
         }
         
         public System.Threading.Tasks.Task<bool> TestResumeLogAsync(int logid) {
             return base.Channel.TestResumeLogAsync(logid);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionResponse LP.WSC.Micro.GetPlansV4.PlanServices.IPlanServices.GetScheduledCustomerPromotion(LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionRequest request) {
+            return base.Channel.GetScheduledCustomerPromotion(request);
+        }
+        
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode GetScheduledCustomerPromotion(string msisdn, out System.Collections.Generic.List<LP.WSC.Micro.GetPlansV4.PlanServices.ScheduledCustomerPromotion> lstScheduledCustomerPromotion) {
+            LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionRequest inValue = new LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionRequest();
+            inValue.msisdn = msisdn;
+            LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionResponse retVal = ((LP.WSC.Micro.GetPlansV4.PlanServices.IPlanServices)(this)).GetScheduledCustomerPromotion(inValue);
+            lstScheduledCustomerPromotion = retVal.lstScheduledCustomerPromotion;
+            return retVal.GetScheduledCustomerPromotionResult;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionResponse> GetScheduledCustomerPromotionAsync(LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionRequest request) {
+            return base.Channel.GetScheduledCustomerPromotionAsync(request);
+        }
+        
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode SubscribeWithoutRetriesByTxdId(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.SubscribeWithoutRetriesByTxdId(callbackResponse);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode> SubscribeWithoutRetriesByTxdIdAsync(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.SubscribeWithoutRetriesByTxdIdAsync(callbackResponse);
+        }
+        
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode RenewServicesByTxdId(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.RenewServicesByTxdId(callbackResponse);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode> RenewServicesByTxdIdAsync(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.RenewServicesByTxdIdAsync(callbackResponse);
+        }
+        
+        public LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode DirectSubscribeToServicesByTxdId(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.DirectSubscribeToServicesByTxdId(callbackResponse);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.GetPlansV4.PlanServices.ResultCode> DirectSubscribeToServicesByTxdIdAsync(LP.WSC.Micro.GetPlansV4.PlanServices.CallBackDataResponse callbackResponse) {
+            return base.Channel.DirectSubscribeToServicesByTxdIdAsync(callbackResponse);
         }
     }
 }

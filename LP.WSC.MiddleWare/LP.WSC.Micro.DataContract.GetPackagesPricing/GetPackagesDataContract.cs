@@ -23,5 +23,11 @@ namespace LP.WSC.Micro.DataContract.GetPackagesPricing
         public List<int> Plans { set; get; }
         [DataMember]
         public decimal Price { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
     }
 }

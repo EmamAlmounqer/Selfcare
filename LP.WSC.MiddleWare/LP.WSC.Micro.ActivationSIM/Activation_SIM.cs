@@ -353,6 +353,7 @@ namespace LP.WSC.Micro.ActivationSIM
                     user.IsTerminationScheduled = false;
                     user.IsPlanPaused = false;
                     user.TerminationDate = null;
+                    user.IsEmailVerified = false;
                     List<UserSelectedPlan> userSelectedPlans = db.UserSelectedPlan.Where(p => p.RegId == user.ID).ToList();
                     foreach (UserSelectedPlan plan in userSelectedPlans)
                     {

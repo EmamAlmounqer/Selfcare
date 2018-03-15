@@ -269,7 +269,32 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.GetPlansV4.PlanServices.ValidateCustomerPromotionEquationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\PlanServices\PlanServices6.xsd">
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetPlansV4.PlanServices.GetScheduledCustomerPromotionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.GetPlansV4.PlanServices.ScheduledCustomerPromotion.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PlanServices\PlanServices1.wsdl" />
+    <None Include="Service References\PlanServices\PlanServices7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices71.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices72.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices73.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices74.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices75.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\PlanServices\PlanServices76.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PlanServices\Reference.svcmap">
@@ -282,25 +307,6 @@
     <Content Include="Service References\PricingServices\LP.WSC.Micro.GetPlansV4.PricingServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\PlanServices\PlanServices.wsdl" />
-    <None Include="Service References\PlanServices\PlanServices.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices5.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\PricingServices\PricingServices1.wsdl" />
     <None Include="Service References\PricingServices\PricingServices5.xsd">
       <SubType>Designer</SubType>

@@ -11,16 +11,14 @@ namespace LP.WSC.Core.POPlanServices
 {
     public class POPlanServices : IDisposable
     {
-        private static ResultCode _resultCode;
-        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct")?? "1" ) ;
-        static POPlanServices()
+        private ResultCode _resultCode = new ResultCode
         {
-            _resultCode = new ResultCode
-            {
-                ErrorCode="000",
-                MessageDetails= "Success"
-            };
-        }
+            ErrorCode = "000",
+            MessageDetails = "Success"
+
+        };
+        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct")?? "1" ) ;
+
         public List<PredefinedPlan> GetPredefinedPlans(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -226,7 +224,7 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public PlanPrice GetPackagePrice(List<int> serviceIds, int productCode, out ResultCode resultCode)
+        public PlanPrice GetPackagePrice(SubscribeRequest subscribeRequest, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             PlanPrice planPrice = new PlanPrice();
@@ -234,7 +232,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    planPrice = client.GetPackagePrice(serviceIds,productCode);
+                    planPrice = client.GetPackagePrice(subscribeRequest);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -561,6 +559,33 @@ namespace LP.WSC.Core.POPlanServices
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CheckAbilityForPromotion", "", ex);
             }
             return promotionBenefit;
+        }
+
+
+
+        public List<PromotionBenefit> GetScheduledCustomerPromotion(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<PromotionBenefit> lPromotionBenefit = new List<PromotionBenefit>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    lPromotionBenefit = client.GetScheduledCustomerPromotion(MSISDN);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetScheduledCustomerPromotion", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetScheduledCustomerPromotion", "", ex);
+            }
+            return lPromotionBenefit;
         }
 
         private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)

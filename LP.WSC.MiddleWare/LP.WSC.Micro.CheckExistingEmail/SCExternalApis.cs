@@ -612,7 +612,7 @@ namespace LP.WSC.Micro.ExternalApis
         /// </summary>
         /// <param name="email"email address></param>
         /// <returns></returns>
-        public RegisterResponse Register(string email)
+        public RegisterResponse Register(string email, string productCode)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -624,7 +624,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.Register(email);
+                    returnParam = opration.Register(email, productCode);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "Register");
                     return returnParam;
@@ -1535,7 +1535,7 @@ namespace LP.WSC.Micro.ExternalApis
         /// <param name="email">email address</param>
         /// <param name="contactNumber">contact number</param>
         /// <returns></returns>
-        public RegisterResponse Register(string email, string contactNumber)
+        public RegisterResponse Register(string email, string contactNumber, string productCode)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -1547,7 +1547,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.Register(email, contactNumber);
+                    returnParam = opration.Register(email, contactNumber, productCode);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "RegisterWithContact");
                     return returnParam;
@@ -2451,5 +2451,51 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+        public booleanResult SendVerificationCode(string email)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "Email", email } };
+            var returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    var externalApisOperation = new ExternalApisOperation();
+                    returnParam = externalApisOperation.SendVerificationCode(email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "SendVerificationCode");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
     }
 }

@@ -956,6 +956,12 @@ namespace LP.WSC.Core.POPlanServices {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PriorityField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PromotionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.ScheduledCustomerPromotionType SchedulingTypeField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -1044,6 +1050,32 @@ namespace LP.WSC.Core.POPlanServices {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PromotionId {
+            get {
+                return this.PromotionIdField;
+            }
+            set {
+                if ((this.PromotionIdField.Equals(value) != true)) {
+                    this.PromotionIdField = value;
+                    this.RaisePropertyChanged("PromotionId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.ScheduledCustomerPromotionType SchedulingType {
+            get {
+                return this.SchedulingTypeField;
+            }
+            set {
+                if ((this.SchedulingTypeField.Equals(value) != true)) {
+                    this.SchedulingTypeField = value;
+                    this.RaisePropertyChanged("SchedulingType");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -1052,6 +1084,17 @@ namespace LP.WSC.Core.POPlanServices {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledCustomerPromotionType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes")]
+    public enum ScheduledCustomerPromotionType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NextRenew = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Date = 1,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1599,6 +1642,9 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal ServiceCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ServiceCostVATExcField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ServiceNameArField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1615,6 +1661,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionServiceIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal VATPercentageField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1861,6 +1910,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal ServiceCostVATExc {
+            get {
+                return this.ServiceCostVATExcField;
+            }
+            set {
+                if ((this.ServiceCostVATExcField.Equals(value) != true)) {
+                    this.ServiceCostVATExcField = value;
+                    this.RaisePropertyChanged("ServiceCostVATExc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string ServiceNameAr {
             get {
                 return this.ServiceNameArField;
@@ -1934,6 +1996,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.SubscriptionServiceIdField.Equals(value) != true)) {
                     this.SubscriptionServiceIdField = value;
                     this.RaisePropertyChanged("SubscriptionServiceId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal VATPercentage {
+            get {
+                return this.VATPercentageField;
+            }
+            set {
+                if ((this.VATPercentageField.Equals(value) != true)) {
+                    this.VATPercentageField = value;
+                    this.RaisePropertyChanged("VATPercentage");
                 }
             }
         }
@@ -3599,10 +3674,10 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
-        LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(System.Collections.Generic.List<int> ServiceIds, int ProductCode);
+        LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(System.Collections.Generic.List<int> ServiceIds, int ProductCode);
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/PayForEvent", ReplyAction="http://tempuri.org/IPlanService/PayForEventResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/PayForEventResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
@@ -3759,6 +3834,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan", ReplyAction="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResponse")]
         System.Threading.Tasks.Task<bool> IsCustomerSubscribedToPlanAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceType> ServiceTypes);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> GetScheduledCustomerPromotion(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit>> GetScheduledCustomerPromotionAsync(string MSISDN);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -3804,12 +3886,12 @@ namespace LP.WSC.Core.POPlanServices {
             return base.Channel.RenewAsync(MSISDN, TransactionId, SubscriptionId, PayID);
         }
         
-        public LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(System.Collections.Generic.List<int> ServiceIds, int ProductCode) {
-            return base.Channel.GetPackagePrice(ServiceIds, ProductCode);
+        public LP.WSC.Core.POPlanServices.PlanPrice GetPackagePrice(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest) {
+            return base.Channel.GetPackagePrice(subscribeRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(System.Collections.Generic.List<int> ServiceIds, int ProductCode) {
-            return base.Channel.GetPackagePriceAsync(ServiceIds, ProductCode);
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Core.POPlanServices.SubscribeRequest subscribeRequest) {
+            return base.Channel.GetPackagePriceAsync(subscribeRequest);
         }
         
         public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> PayForEvent(LP.WSC.Core.POPlanServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, LP.WSC.Core.POPlanServices.eServiceTypes ePaymentServiceType) {
@@ -3986,6 +4068,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<bool> IsCustomerSubscribedToPlanAsync(string MSISDN, System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eServiceType> ServiceTypes) {
             return base.Channel.IsCustomerSubscribedToPlanAsync(MSISDN, ServiceTypes);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit> GetScheduledCustomerPromotion(string MSISDN) {
+            return base.Channel.GetScheduledCustomerPromotion(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PromotionBenefit>> GetScheduledCustomerPromotionAsync(string MSISDN) {
+            return base.Channel.GetScheduledCustomerPromotionAsync(MSISDN);
         }
     }
 }

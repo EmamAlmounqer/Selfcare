@@ -37,6 +37,12 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         [DataMember]
         public decimal DiscountValue { set; get; }
         [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
         public List<PreDefinedPlan> Plan { set; get; }
     }
     [Serializable]
