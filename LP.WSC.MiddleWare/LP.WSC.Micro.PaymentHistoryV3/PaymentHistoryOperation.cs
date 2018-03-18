@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                     List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                     ResultCode resultCode = new ResultCode();
                     List<SubscriptionActionHistory> SubscriptionsActionHistory = client.GetSubscriptionActionHistory(MSISDN, FromDate, ToDate,true,true,out resultCode);
-                    SubscriptionsActionHistory = SubscriptionsActionHistory.Where(p => p.PaymentHistory.Count > 0).ToList();
+                    SubscriptionsActionHistory = SubscriptionsActionHistory.OrderByDescending(p=>p.ActionDateTime).Where(p => p.PaymentHistory.Count > 0 && p.ActionDateTime> DateTime.Now.AddDays(-1)).ToList();
                     foreach (SubscriptionActionHistory item in SubscriptionsActionHistory)
                     {
                         string GroupingKey = Guid.NewGuid().ToString();
@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
                             }
-                            else if (plan.ServiceChargingTypeId == eServiceChargingType.NonRenewableBundle && plan.CustomerServiceName.ToString().ToLower().Contains("rom"))
+                            else if (plan.ServiceChargingTypeId == eServiceChargingType.NonRenewableBundle && plan.ServiceCategoryId== eServiceCategory.Roaming)
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
                             }
