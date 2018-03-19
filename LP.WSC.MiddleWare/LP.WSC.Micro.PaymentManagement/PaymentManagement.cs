@@ -96,12 +96,14 @@ namespace LP.WSC.Micro.PaymentManagement
                     serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
                     break;
             }
+
             ResultCode resultCode = planServices.CheckAbilityToPurchaseService(MSISDN, Convert.ToInt32(serviceType), planIds);
-            if (resultCode.ResultStatus != ResultCodeStatus.Success)
+            if (resultCode.ResultStatus != ResultCodeStatus.Success || resultCode.ErrorCode == "081")
             {
                 responseCode = -14;
                 return paymentonetimeresults;
             }
+
             if (!string.IsNullOrEmpty(emailAddresss))
             {
                 using (WSCEntities db = new WSCEntities())

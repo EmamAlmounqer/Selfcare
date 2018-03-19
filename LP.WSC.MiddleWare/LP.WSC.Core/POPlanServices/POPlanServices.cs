@@ -588,6 +588,57 @@ namespace LP.WSC.Core.POPlanServices
             return lPromotionBenefit;
         }
 
+        public List<ExternalProductAPIs.Country> GetCountries(out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    countriesList = client.GetCountries();
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetCountries", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "ExternalProductAPIs-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetCountries", "", ex);
+            }
+            return countriesList;
+        }
+
+        public List<ExternalProductAPIs.Country> GetCountriesWithOperators(out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    countriesList = client.GetCountriesWithOperators(ExternalProductAPIs.eServiceType.DATA_ROM);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetCountriesWithOperators", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "ExternalProductAPIs-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetCountriesWithOperators", "", ex);
+            }
+            return countriesList;
+        }
+
+
         private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {
             using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())

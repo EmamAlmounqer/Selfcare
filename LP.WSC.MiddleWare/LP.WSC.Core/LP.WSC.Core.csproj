@@ -204,6 +204,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\ExternalProductAPIs\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\PlanServices\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -492,6 +497,43 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ExtendedService\LP.WSC.Core.ExtendedService.CustomerRequest.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.wsdl" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ConfigurationItem.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Country.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.EventCharging.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Plugin.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Product.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ServiceType.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\PlanServices\LP.WSC.Core.PlanServices.CalculatePlanRecommendationResponse.datasource">
@@ -853,6 +895,7 @@
     <WCFMetadataStorage Include="Service References\CommitReservation\" />
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
     <WCFMetadataStorage Include="Service References\ExtendedService\" />
+    <WCFMetadataStorage Include="Service References\ExternalProductAPIs\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
     <WCFMetadataStorage Include="Service References\POPlanServices\" />
     <WCFMetadataStorage Include="Service References\PricingServices\" />
@@ -936,6 +979,12 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\ExternalProductAPIs\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\ExternalProductAPIs\configuration.svcinfo" />
+    <None Include="Service References\ExternalProductAPIs\configuration91.svcinfo" />
     <None Include="Service References\POPlanServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
