@@ -666,6 +666,12 @@
     <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\POPlanServices\Arrays1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\LP.PaymentManagement.DataContracts1.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -725,6 +731,28 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\PlanService8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service1.wsdl" />
+    <None Include="Service References\POPlanServices\service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\service21.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.UAE.ProductOffering.DataTypes.DataModels1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.Common1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.DataTypes1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.IntegrationProxy1.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">

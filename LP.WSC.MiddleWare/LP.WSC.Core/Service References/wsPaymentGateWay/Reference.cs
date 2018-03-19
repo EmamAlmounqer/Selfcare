@@ -782,6 +782,21 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         REFUND = 21,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BOOSTER = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ROAMING = 23,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RESUME_PLAN = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP_SUBSCRIPTION = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP_RENEWAL = 26,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1579,6 +1594,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private System.DateTime TransactionDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UsernameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int paymentTransactionIDField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -1748,6 +1766,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Username {
+            get {
+                return this.UsernameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UsernameField, value) != true)) {
+                    this.UsernameField = value;
+                    this.RaisePropertyChanged("Username");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int paymentTransactionID {
             get {
                 return this.paymentTransactionIDField;
@@ -1836,6 +1867,21 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         REFUND = 21,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        BOOSTER = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ROAMING = 23,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        RESUME_PLAN = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP_SUBSCRIPTION = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP_RENEWAL = 26,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1911,10 +1957,10 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<bool> ConfirmPaymentByOrderIDAsync(string orderId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCard(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCard(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardAsync(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardAsync(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLine", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineResponse")]
         LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLine(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
@@ -1929,10 +1975,10 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardOfflineAsync(int creditId, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardResponse")]
-        LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult RegisterCreditCard(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate);
+        LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult RegisterCreditCard(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult> RegisterCreditCardAsync(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult> RegisterCreditCardAsync(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetSavedCardByAlias", ReplyAction="http://tempuri.org/IPaymentAPIs/GetSavedCardByAliasResponse")]
         LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse GetSavedCardByAlias(string Alias);
@@ -1947,10 +1993,10 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse> GetSavedCardByPaymentTransactionIdAsync(int PaymentTransactionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerification", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationResponse")]
-        LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN);
+        LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerification", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithVerificationResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationAsync(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationAsync(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UnRegisterOldCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/UnRegisterOldCreditCardResponse")]
         bool UnRegisterOldCreditCard(int invalidCreditCardId, int newCreditCardId);
@@ -1977,10 +2023,10 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.VoucherInfo> GetVoucherAsync(long voucherPIN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByVoucher", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByVoucherResponse")]
-        LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse PayByVoucher(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse PayByVoucher(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByVoucher", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByVoucherResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse> PayByVoucherAsync(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse> PayByVoucherAsync(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CheckAndDeleteExpiredCreditCard", ReplyAction="http://tempuri.org/IPaymentAPIs/CheckAndDeleteExpiredCreditCardResponse")]
         int CheckAndDeleteExpiredCreditCard(int creditCard);
@@ -2068,6 +2114,18 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatuses", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPaymentTransactionsAllStatusesAsync(int[] creditCardIDs, System.DateTime fromDateTime, System.DateTime toDateTime);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesEx", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesExResponse")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatusesEx(int[] creditCardIDs, System.DateTime fromDateTime, System.DateTime toDateTime);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesEx", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesExResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPaymentTransactionsAllStatusesExAsync(int[] creditCardIDs, System.DateTime fromDateTime, System.DateTime toDateTime);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDs", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDsResponse")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsByOrderIDs(string[] orderIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDs", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPaymentTransactionsByOrderIDsAsync(string[] orderIDs);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetAllPaymentTransactions", ReplyAction="http://tempuri.org/IPaymentAPIs/GetAllPaymentTransactionsResponse")]
         LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetAllPaymentTransactions(System.DateTime fromDateTime, System.DateTime toDateTime);
         
@@ -2086,6 +2144,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransaction", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionResponse")]
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> GetPaymentTransactionAsync(int paymentTransactionID);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderID", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderIDResponse")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransactionByOrderID(string orderID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderID", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderIDResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> GetPaymentTransactionByOrderIDAsync(string orderID);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransaction", ReplyAction="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransactionResponse")]
         LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPending3DSecurePaymentTransaction(int cardID);
         
@@ -2093,16 +2157,28 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPending3DSecurePaymentTransactionAsync(int cardID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RefundPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RefundPaymentResponse")]
-        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason);
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason, string userName);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/RefundPayment", ReplyAction="http://tempuri.org/IPaymentAPIs/RefundPaymentResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount, string reason);
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount, string reason, string userName);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLine", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLineResponse")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByDebitCardOnLine(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLine", ReplyAction="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLineResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByDebitCardOnLineAsync(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponse", ReplyAction="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponseResponse")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse ProcessDebitCardPaymentResponse(string response);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponse", ReplyAction="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponseResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> ProcessDebitCardPaymentResponseAsync(string response);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/GetCardBlockingByPin", ReplyAction="http://tempuri.org/IPaymentAPIs/GetCardBlockingByPinResponse")]
         int GetCardBlockingByPin(string cardPin);
@@ -2160,12 +2236,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.ConfirmPaymentByOrderIDAsync(orderId);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCard(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
-            return base.Channel.PayByCreditCard(alias, com, Email, paymentTransActionId, ECI, subscribername, device, ownertelno, ownertown, UserIP, CardNo, items);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCard(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
+            return base.Channel.PayByCreditCard(alias, com, Email, paymentTransActionId, ECI, subscribername, device, ownertelno, ownertown, UserIP, CardNo, items, uid);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardAsync(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
-            return base.Channel.PayByCreditCardAsync(alias, com, Email, paymentTransActionId, ECI, subscribername, device, ownertelno, ownertown, UserIP, CardNo, items);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByCreditCardAsync(string alias, string com, string Email, int paymentTransActionId, string ECI, string subscribername, string device, string ownertelno, string ownertown, string UserIP, string CardNo, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
+            return base.Channel.PayByCreditCardAsync(alias, com, Email, paymentTransActionId, ECI, subscribername, device, ownertelno, ownertown, UserIP, CardNo, items, uid);
         }
         
         public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByCreditCardOnLine(int cardid, string cvc, string com, int paymentTransActionId, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
@@ -2184,12 +2260,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.PayByCreditCardOfflineAsync(creditId, com, paymentTransActionId, subscribername, device, Email, ownertelno, ownertown, UserIP, items);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult RegisterCreditCard(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate) {
-            return base.Channel.RegisterCreditCard(ALIAS, CARDNO, CardType, HolderName, ExpiryDate);
+        public LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult RegisterCreditCard(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string uid) {
+            return base.Channel.RegisterCreditCard(ALIAS, CARDNO, CardType, HolderName, ExpiryDate, uid);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult> RegisterCreditCardAsync(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate) {
-            return base.Channel.RegisterCreditCardAsync(ALIAS, CARDNO, CardType, HolderName, ExpiryDate);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardResult> RegisterCreditCardAsync(string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string uid) {
+            return base.Channel.RegisterCreditCardAsync(ALIAS, CARDNO, CardType, HolderName, ExpiryDate, uid);
         }
         
         public LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse GetSavedCardByAlias(string Alias) {
@@ -2208,12 +2284,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.GetSavedCardByPaymentTransactionIdAsync(PaymentTransactionId);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN) {
-            return base.Channel.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN);
+        public LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid) {
+            return base.Channel.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationAsync(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN) {
-            return base.Channel.RegisterCreditCardWithVerificationAsync(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.RegisterCreditCardWithVerificationResponse> RegisterCreditCardWithVerificationAsync(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid) {
+            return base.Channel.RegisterCreditCardWithVerificationAsync(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid);
         }
         
         public bool UnRegisterOldCreditCard(int invalidCreditCardId, int newCreditCardId) {
@@ -2248,12 +2324,12 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.GetVoucherAsync(voucherPIN);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse PayByVoucher(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
-            return base.Channel.PayByVoucher(voucherPIN, reservationCode, items);
+        public LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse PayByVoucher(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
+            return base.Channel.PayByVoucher(voucherPIN, reservationCode, items, uid);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse> PayByVoucherAsync(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
-            return base.Channel.PayByVoucherAsync(voucherPIN, reservationCode, items);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.VoucherClientResponse> PayByVoucherAsync(long voucherPIN, string reservationCode, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
+            return base.Channel.PayByVoucherAsync(voucherPIN, reservationCode, items, uid);
         }
         
         public int CheckAndDeleteExpiredCreditCard(int creditCard) {
@@ -2368,6 +2444,22 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.GetPaymentTransactionsAllStatusesAsync(creditCardIDs, fromDateTime, toDateTime);
         }
         
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatusesEx(int[] creditCardIDs, System.DateTime fromDateTime, System.DateTime toDateTime) {
+            return base.Channel.GetPaymentTransactionsAllStatusesEx(creditCardIDs, fromDateTime, toDateTime);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPaymentTransactionsAllStatusesExAsync(int[] creditCardIDs, System.DateTime fromDateTime, System.DateTime toDateTime) {
+            return base.Channel.GetPaymentTransactionsAllStatusesExAsync(creditCardIDs, fromDateTime, toDateTime);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsByOrderIDs(string[] orderIDs) {
+            return base.Channel.GetPaymentTransactionsByOrderIDs(orderIDs);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[]> GetPaymentTransactionsByOrderIDsAsync(string[] orderIDs) {
+            return base.Channel.GetPaymentTransactionsByOrderIDsAsync(orderIDs);
+        }
+        
         public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetAllPaymentTransactions(System.DateTime fromDateTime, System.DateTime toDateTime) {
             return base.Channel.GetAllPaymentTransactions(fromDateTime, toDateTime);
         }
@@ -2392,6 +2484,14 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.GetPaymentTransactionAsync(paymentTransactionID);
         }
         
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction GetPaymentTransactionByOrderID(string orderID) {
+            return base.Channel.GetPaymentTransactionByOrderID(orderID);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> GetPaymentTransactionByOrderIDAsync(string orderID) {
+            return base.Channel.GetPaymentTransactionByOrderIDAsync(orderID);
+        }
+        
         public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction[] GetPending3DSecurePaymentTransaction(int cardID) {
             return base.Channel.GetPending3DSecurePaymentTransaction(cardID);
         }
@@ -2400,20 +2500,36 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.GetPending3DSecurePaymentTransactionAsync(cardID);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
-            return base.Channel.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
+            return base.Channel.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
-            return base.Channel.RegisterCreditCardWithPaymentAsync(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RegisterCreditCardWithPaymentAsync(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid) {
+            return base.Channel.RegisterCreditCardWithPaymentAsync(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid);
         }
         
-        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason) {
-            return base.Channel.RefundPayment(paymentTransActionId, amount, reason);
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse RefundPayment(int paymentTransActionId, decimal amount, string reason, string userName) {
+            return base.Channel.RefundPayment(paymentTransActionId, amount, reason, userName);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount, string reason) {
-            return base.Channel.RefundPaymentAsync(paymentTransActionId, amount, reason);
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> RefundPaymentAsync(int paymentTransActionId, decimal amount, string reason, string userName) {
+            return base.Channel.RefundPaymentAsync(paymentTransActionId, amount, reason, userName);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse PayByDebitCardOnLine(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
+            return base.Channel.PayByDebitCardOnLine(com, subscribername, device, Email, ownertelno, ownertown, UserIP, items);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> PayByDebitCardOnLineAsync(string com, string subscribername, string device, string Email, string ownertelno, string ownertown, string UserIP, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items) {
+            return base.Channel.PayByDebitCardOnLineAsync(com, subscribername, device, Email, ownertelno, ownertown, UserIP, items);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse ProcessDebitCardPaymentResponse(string response) {
+            return base.Channel.ProcessDebitCardPaymentResponse(response);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> ProcessDebitCardPaymentResponseAsync(string response) {
+            return base.Channel.ProcessDebitCardPaymentResponseAsync(response);
         }
         
         public int GetCardBlockingByPin(string cardPin) {

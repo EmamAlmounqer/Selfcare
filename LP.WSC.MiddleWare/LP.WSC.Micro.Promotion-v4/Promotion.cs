@@ -38,7 +38,8 @@ namespace LP.WSC.Micro.PromotionV4
             PromoCode promocode = null;
             int result = -1;
             LP.WSC.Micro.DataContract.Promotion.Promotion promotion = new LP.WSC.Micro.DataContract.Promotion.Promotion();
-
+            if (!string.IsNullOrEmpty(idNumber))
+                idNumber = RemoveSpecialCharacters(idNumber);
             using (WSCEntities db = new WSCEntities())
             {
                 bookednumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
@@ -233,12 +234,12 @@ namespace LP.WSC.Micro.PromotionV4
                         age = DateTime.Now.Year - Convert.ToInt32(DOB);
                         if (age >= UnderAge)
                         {
-                            Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => x.IDNumber == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
+                            Booked_Numbers IDNumberWithPromo = db.Booked_Numbers.FirstOrDefault(x => RemoveSpecialCharacters(x.IDNumber) == idNumber && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1) && x.PromotionID != null);
                             if (IDNumberWithPromo != null)
                             {
                                 return -6; //"FAILED - You need a valid Emirates ID to validate the promo code.";
                             }
-                            Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && x.IDNumber == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
+                            Booked_Numbers bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.PromoCode.Code == promoCode && RemoveSpecialCharacters(x.IDNumber) == idNumber && x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.Termination) && x.BookingStatus == 1));
                             if (bookednumber == null)
                             {
                                 var result = CAS_ServicesIntegrationObj.GetIDNumberActivatedSIMs(idNumber.Replace("-", "").Trim());

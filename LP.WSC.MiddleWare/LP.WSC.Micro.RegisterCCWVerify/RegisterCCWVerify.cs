@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     currentCreditCardId = credit.CreditID;
                 }
                 var paymentgateway = new PaymentGateWayAPIs();
-                var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber);
+                var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber,userReg.AccountNumber);
                 LP.Core.Utilities.Logging.LPLogger.Information("STATUS=" + paymentresponse.STATUS ?? "STATUS is empty,error=" + paymentresponse.NCERRORPLUS ?? string.Empty);
                 var servicePayment = new ServicePayment
                 {
@@ -327,7 +327,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     }
                     var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD } };
                     if (amount > 0)
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray());
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(),userReg.AccountNumber);
                     else
                         return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, customerName, out responseCode);
                     var servicePayment = new ServicePayment

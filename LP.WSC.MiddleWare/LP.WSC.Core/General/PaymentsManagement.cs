@@ -158,10 +158,10 @@ namespace LP.WSC.Core.General
             return paymentTransaction.ID;
         }
 
-        public void SaveCreditCard_Payfort(WSCEntities db, string Alias, string CardNo, int RegId, string brand, string name)
+        public void SaveCreditCard_Payfort(WSCEntities db, string Alias, string CardNo, int RegId, string brand, string name, string uid)
         {
             var paymentgateway = new PaymentGateWayAPIs();
-            var card = paymentgateway.RegisterCreditCard(Alias, CardNo, brand, name, "");
+            var card = paymentgateway.RegisterCreditCard(Alias, CardNo, brand, name, "",uid);
             if (card.Status == "1" || card.Status == "3")
             {
 

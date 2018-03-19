@@ -183,6 +183,18 @@
   <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatuses_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesEx" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesExResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsByOrderIDs_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsByOrderIDs" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsByOrderIDs_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsByOrderIDsResponse" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetAllPaymentTransactions_InputMessage">
     <wsdl:part name="parameters" element="tns:GetAllPaymentTransactions" />
   </wsdl:message>
@@ -201,6 +213,12 @@
   <wsdl:message name="IPaymentAPIs_GetPaymentTransaction_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransactionResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionByOrderID_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionByOrderID" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionByOrderID_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionByOrderIDResponse" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetPending3DSecurePaymentTransaction_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPending3DSecurePaymentTransaction" />
   </wsdl:message>
@@ -218,6 +236,18 @@
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_RefundPayment_OutputMessage">
     <wsdl:part name="parameters" element="tns:RefundPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByDebitCardOnLine_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayByDebitCardOnLine" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByDebitCardOnLine_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayByDebitCardOnLineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_ProcessDebitCardPaymentResponse_InputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessDebitCardPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_ProcessDebitCardPaymentResponse_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ProcessDebitCardPaymentResponseResponse" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetCardBlockingByPin_InputMessage">
     <wsdl:part name="parameters" element="tns:GetCardBlockingByPin" />
@@ -344,6 +374,14 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatuses" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatuses_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatuses_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesEx">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesEx" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesExResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsByOrderIDs">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDs" message="tns:IPaymentAPIs_GetPaymentTransactionsByOrderIDs_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDsResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsByOrderIDs_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetAllPaymentTransactions">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetAllPaymentTransactions" message="tns:IPaymentAPIs_GetAllPaymentTransactions_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetAllPaymentTransactionsResponse" message="tns:IPaymentAPIs_GetAllPaymentTransactions_OutputMessage" />
@@ -356,6 +394,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransaction" message="tns:IPaymentAPIs_GetPaymentTransaction_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionResponse" message="tns:IPaymentAPIs_GetPaymentTransaction_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionByOrderID">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderID" message="tns:IPaymentAPIs_GetPaymentTransactionByOrderID_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderIDResponse" message="tns:IPaymentAPIs_GetPaymentTransactionByOrderID_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetPending3DSecurePaymentTransaction">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransaction" message="tns:IPaymentAPIs_GetPending3DSecurePaymentTransaction_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransactionResponse" message="tns:IPaymentAPIs_GetPending3DSecurePaymentTransaction_OutputMessage" />
@@ -367,6 +409,14 @@
     <wsdl:operation name="RefundPayment">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/RefundPayment" message="tns:IPaymentAPIs_RefundPayment_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/RefundPaymentResponse" message="tns:IPaymentAPIs_RefundPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PayByDebitCardOnLine">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLine" message="tns:IPaymentAPIs_PayByDebitCardOnLine_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLineResponse" message="tns:IPaymentAPIs_PayByDebitCardOnLine_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ProcessDebitCardPaymentResponse">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponse" message="tns:IPaymentAPIs_ProcessDebitCardPaymentResponse_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponseResponse" message="tns:IPaymentAPIs_ProcessDebitCardPaymentResponse_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetCardBlockingByPin">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetCardBlockingByPin" message="tns:IPaymentAPIs_GetCardBlockingByPin_InputMessage" />
@@ -632,6 +682,24 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesEx">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesEx" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsByOrderIDs">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsByOrderIDs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetAllPaymentTransactions">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetAllPaymentTransactions" style="document" />
       <wsdl:input>
@@ -659,6 +727,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionByOrderID">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionByOrderID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetPending3DSecurePaymentTransaction">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPending3DSecurePaymentTransaction" style="document" />
       <wsdl:input>
@@ -679,6 +756,24 @@
     </wsdl:operation>
     <wsdl:operation name="RefundPayment">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RefundPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByDebitCardOnLine">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByDebitCardOnLine" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ProcessDebitCardPaymentResponse">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ProcessDebitCardPaymentResponse" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
