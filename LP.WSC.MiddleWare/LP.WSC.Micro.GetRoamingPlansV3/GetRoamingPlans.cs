@@ -49,7 +49,6 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
                     regionsandCountriesObj = new RegionsandCountries();
                 }
                 var region = regionsandCountriesList.DistinctBy(x => x.RegionID).ToList();
-
                 if (region != null)
                 {
                     foreach (var zone in region)
@@ -118,46 +117,47 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public CurrentPlansResponse GetCurrentRoamingDataPlans(string MSISDN,int regId, out string responseCode)
+        public CurrentPlansResponse GetCurrentRoamingDataPlans(string MSISDN, int regId, out string responseCode)
         {
             CurrentPlansResponse result = new CurrentPlansResponse();
             CurrentPlan currentplan = new CurrentPlan();
             List<CurrentPlan> CurrentPlans = new List<CurrentPlan>();
-            LP.WSC.Core.CRMIntegration.RoamingDataPlansPricing resultroaming = new Core.CRMIntegration.RoamingDataPlansPricing();
             ResultCode resultCode = new ResultCode();
             SizeType remainingsize = new SizeType();
             SizeType valuesize = new SizeType();
             List<Service> AvailableService = null;
-            CustomerSubscriptionInfo customerservice =new CustomerSubscriptionInfo();
+            CustomerSubscriptionInfo customerservice = new CustomerSubscriptionInfo();
             string code = string.Empty;
-            //    var task1 = System.Threading.Tasks.Task.Factory.StartNew(() => {
-            using (POPlanServices planServicesclient = new POPlanServices())
+            var task1 = System.Threading.Tasks.Task.Factory.StartNew(() =>
             {
-                AvailableService = planServicesclient.GetServices(new ServiceRequest { ServiceTypes = PlanType.ToIntegerList(), ProductCode = planServicesclient.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle } }, out resultCode);
+                using (POPlanServices planServicesclient = new POPlanServices())
+                {
+                    AvailableService = planServicesclient.GetServices(new ServiceRequest { ServiceTypes = PlanType.ToIntegerList(), ProductCode = planServicesclient.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.NonRenewableBundle } }, out resultCode);
 
-                //  });
-                //var task2 = System.Threading.Tasks.Task.Factory.StartNew(() =>
-                //{
+                }
+            });
+            var task2 = System.Threading.Tasks.Task.Factory.StartNew(() =>
+            {
                 if (!string.IsNullOrWhiteSpace(MSISDN))
                 {
-
-                    customerservice = planServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                    code = resultCode.ErrorCode;
+                    using (POPlanServices planServicesclient = new POPlanServices())
+                    {
+                        customerservice = planServicesclient.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                        code = resultCode.ErrorCode;
+                    }
                 }
                 else
                 {
                     code = "-1";
 
                 }
-            }
-            //});
-            //System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2 });
-            if ( code=="-1" )
+            });
+            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] { task1, task2 });
+            if (code == "-1")
             {
                 responseCode = code;
                 return new CurrentPlansResponse();
             }
-
 
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
@@ -171,40 +171,40 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
                         return result;
                     }
                     var plantype = db.PlanType.ToList();
-                        if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                    {
+                        var currentroamingdataplans = customerservice.CustomerServices.Where(x => x.ServiceType == eServiceType.DATA_ROM).ToList();
+                        if (currentroamingdataplans != null)
                         {
-                            var currentroamingdataplans = customerservice.CustomerServices.Where(x => x.ServiceType == eServiceType.DATA_ROM).ToList();
-                            if (currentroamingdataplans != null)
+                            foreach (var item in currentroamingdataplans)
                             {
-                                foreach (var item in currentroamingdataplans)
+                                Service serviceInfo = AvailableService.FirstOrDefault(x => x.CounterId == item.CounterID);
+                                remainingsize = ConverterByUnit(item.MeasurementUnit, item.RemainingBalance);
+                                valuesize = ConverterByUnit(item.MeasurementUnit, item.InitialBalance);
+                                if (AvailableService.FirstOrDefault(x => x.CounterId == item.CounterID) != null)
                                 {
-                                    remainingsize = ConverterByUnit(item.MeasurementUnit, item.RemainingBalance);
-                                    valuesize = ConverterByUnit(item.MeasurementUnit, item.InitialBalance);
-                                    if (AvailableService.FirstOrDefault(x => x.CounterId == item.CounterID)!=null)
+                                    currentplan = new CurrentPlan()
                                     {
-                                        currentplan = new CurrentPlan()
-                                        {
-                                            ID = item.CurrentServiceID,
-                                            Name = item.ServiceNameEn,
-                                            Price = (float)item.ServiceCost,
-                                            IsActive = DateTime.Compare(item.ExpiresOn.Date, DateTime.MaxValue.Date) != 0 ? true : false,
-                                            ExpiryDate = DateTime.Compare(item.ExpiresOn.Date, DateTime.MaxValue.Date) == 0 ? string.Empty : String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(item.ExpiresOn.ToUniversalTime().ToString())),
-                                            Remaining = remainingsize.Size,
-                                            SubscriptionID = item.Id,
-                                            Type = plantype.FirstOrDefault(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM).Name,
-                                            Value = valuesize.Size,
-                                            Region = new Region { RegionID = resultroaming.zoneid, RegionName = resultroaming.zonename },
-                                            Validity = resultroaming.validity,
-                                            RemainingUnit = remainingsize.Type,
-                                            Unit = valuesize.Type
-
-                                        };
-                                        CurrentPlans.Add(currentplan);
-                                    }
+                                        ID = item.CurrentServiceID,
+                                        Name = item.ServiceNameEn,
+                                        Price = (float)item.ServiceCost,
+                                        IsActive = DateTime.Compare(item.ExpiresOn.Date, DateTime.MaxValue.Date) != 0 ? true : false,
+                                        ExpiryDate = DateTime.Compare(item.ExpiresOn.Date, DateTime.MaxValue.Date) == 0 ? string.Empty : String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(item.ExpiresOn.ToUniversalTime().ToString())),
+                                        Remaining = remainingsize.Size,
+                                        SubscriptionID = item.Id,
+                                        Type = plantype.FirstOrDefault(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM).Name,
+                                        Value = valuesize.Size,
+                                        Region = new Region { RegionID = serviceInfo.Zone?.Id, RegionName = serviceInfo.Zone?.Name },
+                                        Validity = serviceInfo.DurationInDays.ToString(),
+                                        RemainingUnit = remainingsize.Type,
+                                        Unit = valuesize.Type
+                                    };
+                                    CurrentPlans.Add(currentplan);
                                 }
                             }
                         }
-                    
+                    }
+
                     responseCode = "000";
                     result.CurrentPlans = CurrentPlans;
                     return result;
