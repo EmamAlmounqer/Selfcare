@@ -250,6 +250,39 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.CalculatePlanRecommendationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.GetBoostersByIdResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.GetNextRenewalDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.GetScheduledCustomerPromotionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.IsCustomerSubscribedVOIPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.RenewVOIPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.ScheduledCustomerPromotion.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.SubscribeVOIPResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\PlanServices\LP.WSC.Micro.PlanPause.PlanServices.ValidateCustomerPromotionEquationResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\PlanServices\PlanServices.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\PlanServices\PlanServices1.wsdl" />
     <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>

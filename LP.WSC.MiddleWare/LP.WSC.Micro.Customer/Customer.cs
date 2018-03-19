@@ -183,9 +183,9 @@ namespace LP.WSC.Micro.Customer
                                     foreach (var item in scheduledCustomerPromotion)
                                     {
                                         if (item.Name.ToUpper() == MGMTypePromotion.MGM.ToString() || item.Name.ToUpper() == MGMTypePromotion.REFEREEPROMOTION.ToString())
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = MGMInitialValue.ToString() });
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = GetPlanById(Convert.ToInt32(item.Value)).InitialValue.ToString() });
                                         else if(item.Name.ToUpper() == MGMTypePromotion.Recurring.ToString().ToUpper())
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = RecurringInitialValue.ToString() });
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = GetPlanById(Convert.ToInt32(item.Value)).InitialValue.ToString() });
                                         else
                                             promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = item.Value });
                                     }
@@ -255,6 +255,22 @@ namespace LP.WSC.Micro.Customer
             return ProductResult;
 
         }
+
+        private PlanServices.Service GetPlanById(int id)
+        {
+            List<PlanServices.Service> lservice;
+            PlanServices.Service service = new PlanServices.Service();
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                var result = client.GetAvailableServices(null, null, out lservice);
+                if (result.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                {
+                    return lservice.FirstOrDefault(x => x.Id == id);
+                }
+            }
+            return service;
+        }
+
 
     }
 }

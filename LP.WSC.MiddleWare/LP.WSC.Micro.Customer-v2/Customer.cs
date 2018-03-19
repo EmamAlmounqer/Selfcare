@@ -15,7 +15,7 @@ using LP.WSC.NobillCommunicator;
 using System.ServiceModel.Web;
 using LP.WSC.Core.POPlanServices;
 
-namespace LP.WSC.Micro.Customer
+namespace LP.WSC.Micro.CustomerV2
 {
     public class Customer
     {
@@ -182,12 +182,12 @@ namespace LP.WSC.Micro.Customer
                                 {
                                     foreach (var item in scheduledCustomerPromotion)
                                     {
-                                        //if (item.Name.ToUpper() == MGMTypePromotion.MGM.ToString() || item.Name.ToUpper() == MGMTypePromotion.REFEREEPROMOTION.ToString())
-                                        //    promotions.Add(new DataContract.Customer.Promotion { Category = item..ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = MGMInitialValue.ToString() });
-                                        //else if(item.Name.ToUpper() == MGMTypePromotion.Recurring.ToString().ToUpper())
-                                        //    promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = RecurringInitialValue.ToString() });
-                                        //else
-                                        //    promotions.Add(new DataContract.Customer.Promotion { Category = item.ScheduledCustomerPromotionType.ToString(), Description = item.ScheduledCustomerPromotionType.ToString(), Priority = item.Priority, Type = item.Name, Value = item.Value });
+                                        if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.MGM)
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                        else if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.RecurringData)
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                        else
+                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = item.Name, Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
                                     }
                                 }
                             }
@@ -254,6 +254,22 @@ namespace LP.WSC.Micro.Customer
             responseCode = ResponseCode.Success;
             return ProductResult;
 
+        }
+
+
+        private Service GetPlanById(int id)
+        {
+            List<Service> lservice;
+            Service service = new Service();
+            ResultCode resultCode = new ResultCode(); 
+            using (POPlanServices client = new POPlanServices())
+            {
+                lservice = client.GetServices(new ServiceRequest { ServiceIds =new List<int> {id} }, out resultCode);
+
+                service= lservice.FirstOrDefault();
+
+            }
+            return service;
         }
 
     }
