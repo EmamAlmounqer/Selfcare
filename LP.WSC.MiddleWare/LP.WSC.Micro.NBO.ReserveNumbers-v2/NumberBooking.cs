@@ -202,7 +202,6 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     }
                 }
                 RegId = registrationTbl.ID;
-                #region GetRandom
                 responseCode = 0;
                 Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.MNPInitial && p.BookingExpiryDate > DateTime.Now);
                 if (bookedNumbers != null)
@@ -210,47 +209,71 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     responseCode = 1;
                     return false;
                 }
+
                 // validate External Number
-                List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
-                NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
-                if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                string bookingCode = string.Empty;
+                Booked_Numbers RandomNumbers =null;
+                Booked_Numbers activeNumber = registrationTbl?.Booked_Numbers.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
+                if (activeNumber == null && registrationTbl.ChannelID !="DST")
                 {
-                    AvailableNumberList = convertToList(numberCollection.Numbers);
+                    #region GetRandom
+                    List<AvailableNumbers> AvailableNumberList = new List<AvailableNumbers>();
+                    NobillCommunicator.NumberManagementCalls.Response numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                    if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                    {
+                        AvailableNumberList = convertToList(numberCollection.Numbers);
+                    }
+                    else
+                    {
+                        responseCode = 13;
+                        return false;
+                    }
+                    string MSISDN = AvailableNumberList[0].phoneNumber; while (MSISDN.StartsWith("0")) MSISDN = MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+                    if (string.IsNullOrEmpty(email))
+                    {
+                        email = "DC58BCCFFAE04B1DA89E76E05BAA54A2";
+                    }
+                    #endregion
+                    #region ReserveRandomNumber
+                    bookingCode = BookingCodeGenerator.GetBookingCode(AvailableNumberList[0].phoneNumber.Substring(AvailableNumberList[0].phoneNumber.Length - 7, 7));
+                    RandomNumbers = new Booked_Numbers();
+                    RandomNumbers.RegId = registrationTbl.ID;
+                    RandomNumbers.BookedNumber = MSISDN;
+                    RandomNumbers.ReservationTime = DateTime.Now;
+                    RandomNumbers.ReservationStatus = (int)ReservationType.initial;
+                    RandomNumbers.BookingStatus = 0;
+                    RandomNumbers.NumberBookingCode = bookingCode;
+                    RandomNumbers.BookingExpiryDate = InitialexpiryDate;
+                    RandomNumbers.Email = email;
+                    RandomNumbers.UserIP = HttpContext.Current.Items["UserIP"].ToString();
+                    RandomNumbers.VanityLevelId = 1;
+                    RandomNumbers.Language = lang;
+                    RandomNumbers.OperatorId = operatorId;
+                    db.Booked_Numbers.Add(RandomNumbers);
+                    db.SaveChanges();
+                    #endregion
                 }
                 else
                 {
-                    responseCode = 13;
-                    return false;
+                    RandomNumbers = activeNumber;
+                    bookingCode = activeNumber.NumberBookingCode;
+                    MNPStaging MNPStagingobj = new MNPStaging() { CreationDate = DateTime.Now, MSISDN = externalNumber, RegId = RegId, BookedNumberId = RandomNumbers.ID, Opreator = (byte)operatorId, Status = (byte)MNPStatus.Pending };
+
+                    MNPChangeNumberLog MNPChangeNumberLogObj = new MNPChangeNumberLog()
+                    {
+                        BookedNumbers = RandomNumbers.BookedNumber,
+                        DataTime = DateTime.Now,
+                        ExternalNumber = externalNumber,
+                        Operator = operatorId,
+                        RegId = RegId,
+                        // SignatureId = Signature.ContentBase64,//to do call mnp system
+                    };
+                    db.MNPChangeNumberLog.Add(MNPChangeNumberLogObj);
+                    db.MNPStaging.Add(MNPStagingobj);
+                    db.SaveChanges();
                 }
-                string MSISDN = AvailableNumberList[0].phoneNumber; while (MSISDN.StartsWith("0")) MSISDN = MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
-                if (string.IsNullOrEmpty(email))
-                {
-                    email = "DC58BCCFFAE04B1DA89E76E05BAA54A2";
-                }
-                #endregion
-                #region ReserveRandomNumber
-                DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
-                string bookingCode = BookingCodeGenerator.GetBookingCode(AvailableNumberList[0].phoneNumber.Substring(AvailableNumberList[0].phoneNumber.Length - 7, 7));
-                Booked_Numbers RandomNumbers = new Booked_Numbers();
-                RandomNumbers.RegId = registrationTbl.ID;
-                RandomNumbers.BookedNumber = MSISDN;
-                RandomNumbers.ReservationTime = DateTime.Now;
-                RandomNumbers.ReservationStatus = (int)ReservationType.initial;
-                RandomNumbers.BookingStatus = 0;
-                RandomNumbers.NumberBookingCode = bookingCode;
-                RandomNumbers.BookingExpiryDate = InitialexpiryDate;
-                RandomNumbers.Email = email;
-                RandomNumbers.UserIP = HttpContext.Current.Items["UserIP"].ToString();
-                RandomNumbers.VanityLevelId = 1;
-                RandomNumbers.Language = lang;
-                RandomNumbers.OperatorId = operatorId;
-                db.Booked_Numbers.Add(RandomNumbers);
-                db.SaveChanges();
-                #endregion
                 #region ReserveExternalNumber
-                bookingCode = BookingCodeGenerator.GetBookingCode(AvailableNumberList[0].phoneNumber.Substring(AvailableNumberList[0].phoneNumber.Length - 7, 7));
-
-
                 Booked_Numbers ExternalNumber = new Booked_Numbers();
                 ExternalNumber.RegId = registrationTbl.ID;
                 ExternalNumber.BookedNumber = externalNumber;
