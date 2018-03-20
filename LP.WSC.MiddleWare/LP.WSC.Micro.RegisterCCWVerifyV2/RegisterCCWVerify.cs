@@ -377,7 +377,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             responseCode = 8;
             bool IsSavedCardId = false;
             PaymentsManagement paymentsManagement = new PaymentsManagement();
-            PlanServices planservices = new PlanServices();
             using (WSCEntities db = new WSCEntities())
             {
                 ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
@@ -446,8 +445,12 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                                         if (bookednumbers != null)
                                         {
                                             var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == paymenttransaction.RegId && x.IsActive && x.PaymentType == 1);
-                                            planservices.UpdateCustomerCreditCardId(bookednumbers.BookedNumber, usercredit.CreditID);
-                                            planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
+                                            using (POPlanServices client = new POPlanServices())
+                                            {
+                                                Core.POPlanServices.ResultCode resultCode;
+                                                client.UpdateCustomerInfo(new SRECustomerInfo() {Email=user.Email,CardId= usercredit.CreditID,ProductCode=client.GetProductCode(user.ID),MSISDN=bookednumber?.BookedNumber },out resultCode);
+                                               // planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
+                                            }
                                         }
                                     }
                                     #region ---------Home screen Notification for CC Expire----------
