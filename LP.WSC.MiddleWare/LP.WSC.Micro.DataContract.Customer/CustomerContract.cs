@@ -110,6 +110,26 @@ namespace LP.WSC.Micro.DataContract.Customer
         RecurringData = 2,
     }
 
+
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        MGM = 1,
+        [EnumMember]
+        RecurringData = 2,
+        [EnumMember]
+        SignupDoubleData=3,
+        [EnumMember]
+        BoosterDoubleData = 4,
+        [EnumMember]
+        Booster = 6,
+        [EnumMember]
+        DiscountAmount = 5,
+    }  
+
+
     [DataContract]
     [Serializable]
     public class GetCustomerSavedProductResponse : ReturnResponse

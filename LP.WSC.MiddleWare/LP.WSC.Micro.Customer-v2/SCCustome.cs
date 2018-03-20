@@ -7,7 +7,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.Customer;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.Customer
+namespace LP.WSC.Micro.CustomerV2
 {
     public class SCCustomer : ISCCustomer, ICustomer
     {

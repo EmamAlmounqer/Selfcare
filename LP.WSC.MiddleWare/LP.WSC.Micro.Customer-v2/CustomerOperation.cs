@@ -6,7 +6,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.Customer;
 
-namespace LP.WSC.Micro.Customer
+namespace LP.WSC.Micro.CustomerV2
 {
     public class CustomerOperation : OperationBase
     {

@@ -185,6 +185,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int ProductCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UpdatedMSISDNField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -284,6 +287,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ProductCodeField.Equals(value) != true)) {
                     this.ProductCodeField = value;
                     this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string UID {
+            get {
+                return this.UIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UIDField, value) != true)) {
+                    this.UIDField = value;
+                    this.RaisePropertyChanged("UID");
                 }
             }
         }
