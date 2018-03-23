@@ -9,6 +9,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.PlanServices;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.GetUserProfile
 {
@@ -262,17 +263,16 @@ namespace LP.WSC.Micro.GetUserProfile
         private bool GetNextPlanRenewal(string MSISDN)
         {
             string nextrenewaldatetime = string.Empty;
-            Core.PlanServices.ResultCode resultcode = null;
-            DateTime NextRenewalDate;
-            bool IsLastRenewalFailed;
+            Core.POPlanServices.ResultCode resultcode = null;
             bool IsHibernate = false;
-            PlanServices planservice = new PlanServices();
+            POPlanServices planservice = new POPlanServices();
             try
             {
-                resultcode = planservice.GetNextPlanRenewalV2(MSISDN, out NextRenewalDate, out IsLastRenewalFailed, out IsHibernate);
-                if (resultcode.ResultStatus == ResultCodeStatus.Success)
+                Core.POPlanServices.NextRenewalDetails nextRenewalDetails = planservice.GetNextRenewalDetails(MSISDN,0, out resultcode);
+                if (resultcode.ErrorCode == "000")
                 {
-                    return IsHibernate;
+
+                    return nextRenewalDetails.CurrentPlansStatus == eSubscriptionStatus.Hibernated ? true : false;
                 }
                 else
                 {

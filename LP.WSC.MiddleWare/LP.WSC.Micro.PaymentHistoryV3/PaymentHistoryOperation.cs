@@ -103,7 +103,7 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                     List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                     ResultCode resultCode = new ResultCode();
                     List<SubscriptionActionHistory> SubscriptionsActionHistory = client.GetSubscriptionActionHistory(MSISDN, FromDate, ToDate,true,true,out resultCode);
-                    SubscriptionsActionHistory = SubscriptionsActionHistory.OrderByDescending(p=>p.ActionDateTime).Where(p => p.PaymentHistory.Count > 0 && p.ActionDateTime> DateTime.Now.AddDays(-1)).ToList();
+                    SubscriptionsActionHistory = SubscriptionsActionHistory.OrderByDescending(p=>p.ActionDateTime).Where(p => p.PaymentHistory.Count > 0).ToList();
                     foreach (SubscriptionActionHistory item in SubscriptionsActionHistory)
                     {
                         string GroupingKey = Guid.NewGuid().ToString();

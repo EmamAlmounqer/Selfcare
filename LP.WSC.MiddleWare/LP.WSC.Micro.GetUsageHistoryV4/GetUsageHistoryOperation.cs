@@ -196,8 +196,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
             {
                 planType = db.PlanType.ToList();
             }
-            Parallel.Invoke(() =>
-            {
+       
                 #region ---------LocalCalls----------
 
                 TimeSpan call_Sum_Duration = TimeSpan.Parse("00:00:00");
@@ -214,8 +213,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------LocalCalls----------
-            }, () =>
-            {
+          
                 #region ---------InternationalCalls----------
 
                 TimeSpan Internationalcall_Sum_Duration = TimeSpan.Parse("00:00:00");
@@ -231,8 +229,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                     Value = Internationalcall_Sum_Duration.TotalMilliseconds
                 });
                 #endregion ---------InternationalCalls----------
-            }, () =>
-            {
+         
                 #region ---------RoamOutCalls----------
 
                 TimeSpan Internationalcall_RoamOut_Sum_Duration = TimeSpan.Parse("00:00:00");
@@ -254,8 +251,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------RoamOutCalls----------
-            }, () =>
-            {
+          
                 #region ---------RoamInCalls----------
 
                 TimeSpan Internationalcall_RoamIn_Sum_Duration = TimeSpan.Parse("00:00:00");
@@ -277,8 +273,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------RoamInCalls----------
-            }, () =>
-            {
+         
                 #region ---------NationalSMS----------
 
                 string SMS_Count = "0";
@@ -296,8 +291,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------NationalSMS----------
-            }, () =>
-            {
+         
                 #region ---------InternationalSMS----------
 
                 string InternationalSMS_Count = "0";
@@ -314,8 +308,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------InternationalSMS----------
-            }, () =>
-            {
+          
                 #region ---------RoamingSMS----------
 
                 string RoamingSMS_Count = "0";
@@ -331,8 +324,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                     Value = Convert.ToDouble(RoamingSMS_Count)
                 });
                 #endregion ---------RoamingSMS----------
-            }, () =>
-            {
+         
                 #region ---------DataUsage & SocialDataUsage----------
 
                 long Data_Sum_Duration = 0;
@@ -360,8 +352,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------DataUsage & SocialDataUsage----------
-            }, () =>
-            {
+          
                 #region ---------GetRoamingDataUsage----------
 
                 long RoamingData_Sum_Duration = 0;
@@ -379,8 +370,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------GetRoamingDataUsage----------
-            }, () =>
-            {
+           
                 #region ---------Recharge & CreditTransfer & Adjustment----------
 
                 UsagePlan.Add(new DataContract.GetPlans.Plan()
@@ -406,7 +396,7 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 });
 
                 #endregion ---------Recharge & CreditTransfer & Adjustment----------
-            });
+          
                 result.UsageHistorySummary = UsagePlan;
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
