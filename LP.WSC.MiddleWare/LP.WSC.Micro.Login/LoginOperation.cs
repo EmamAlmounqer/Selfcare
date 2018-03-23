@@ -762,6 +762,13 @@ namespace LP.WSC.Micro.Login
         {
             using (WSCEntities db = new WSCEntities())
             {
+            
+                Registration user= db.Registration.FirstOrDefault(p => p.ID == regId);
+                foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && p.Registration.Email!=""))
+                {
+                    item.Email = user.Email;
+                }
+                db.SaveChanges();
                 // get pending bookings for the device id
                 var bookings = db.Booked_Numbers.Where(p => p.Registration.DeviceId == deviceID && p.Registration.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2").ToList();
                 // check if there is any
