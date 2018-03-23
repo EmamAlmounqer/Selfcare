@@ -554,7 +554,7 @@ namespace LP.WSC.Micro.GetPlansV4
                     {
                         responseCode = resultCode.ErrorCode;
                         DataOffer.IsEligible = isapplicable;
-                        DataOffer.IsLastRenewalWithDataDoubling = currents.CustomerServices.Any(x => x.IsBonus == true && x.ServiceType == GetPlansV4.PlanServices.eServiceType.DATA && x.ServiceCost != 0);
+                        DataOffer.IsLastRenewalWithDataDoubling = currents.CustomerServices.Any(x => x.IsBonus == true && x.ServiceType == GetPlansV4.PlanServices.eServiceType.DATA && x.ServiceCost != 0 && x.IsBooster == false);
                         DataOffer.IsEligibleForBoosterDataDoubling = isboosterApplicable;
                         return DataOffer;
                     }
