@@ -1123,6 +1123,14 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+
+                            case (int)FlowStatusFlags.IsPlanPaid:
+                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
                             default:
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -2023,6 +2031,8 @@ namespace LP.WSC.Core.Utilites
         IsCustomerAssisted,
         [EnumMember]
         IsLoggedInViaEmail,
+        [EnumMember]
+        IsPlanPaid=23
     }
     public enum ScannedDocumentPageID
     {
