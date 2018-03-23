@@ -231,7 +231,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                 DeliveryRequest delivery = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
 
                 int CommitReservationStatus = (int)ReservationType.commit;
-                if (delivery.OperationType == (int)OperationType.ActivationSIM)
+                if (delivery.OperationType == (int)OperationType.ActivationSIM || delivery.OperationType == (int)OperationType.CustomerHasSIM)
                 {
 
                     if (db.Booked_Numbers.Any(p => p.RegId == delivery.RegID && p.ReservationStatus == CommitReservationStatus && p.BookingStatus == 1))
