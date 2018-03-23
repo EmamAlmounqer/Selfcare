@@ -364,22 +364,22 @@ namespace LP.WSC.Micro.ActivationSIM
 
                     #region **********************************************Send Verification Code*************************************************
 
-                    using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
-                    {
-                        string SecTokn = WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
-                        string UserIP = WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
-                        string LoginId = WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
-                        string DeviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
-                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "");
-                        using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
-                        {
-                            WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
-                            WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
-                            WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
-                            WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
-                            client.SendResetPasswordEmail(email);
-                        }
-                    }
+                    //using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
+                    //{
+                    //    string SecTokn = WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
+                    //    string UserIP = WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
+                    //    string LoginId = WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
+                    //    string DeviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
+                    //    System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "");
+                    //    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                    //    {
+                    //        WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+                    //        WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+                    //        WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+                    //        WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
+                    //        client.SendResetPasswordEmail(email);
+                    //    }
+                    //}
                     #endregion **********************************************Send Verification Code*************************************************
                 }
                 else if (user != null && user.AccountStatus == (int)AccountStatus.Active)
