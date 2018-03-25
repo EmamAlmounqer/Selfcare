@@ -14,7 +14,7 @@ namespace LP.WSC.Core.General
         #region ------------------------------- Methods :: PaymentOnline -------------------------------
 
         public PaymentClientResponse PaymentOnline(int cardId, string CVV, string com, string email, int paymenttransactionid, string subscribername, string device, string msisdn, string ownertelno,
-          string ownertown, string userip, PaymentItem[] listpaymenttypeItems)
+          string ownertown, string userip, PaymentItem[] listpaymenttypeItems,string uId)
         {
             try
             {
@@ -25,7 +25,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems);
+                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems,uId);
                     if (response == null)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + ",paymenttransactionid=" + paymenttransactionid, "email=" + email);
@@ -47,7 +47,7 @@ namespace LP.WSC.Core.General
         #region  ------------------------------- Methods :: PaymentOffline -------------------------------
 
         public PaymentClientResponse PaymentOffline(int cardid, string com, string email, int paymenttransactionid, string name, string device, string msisdn, string town,
-        string userip, PaymentItem[] listpaymenttypeItems)
+        string userip, PaymentItem[] listpaymenttypeItems,string uId)
         {
             try
             {
@@ -58,7 +58,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOffline(cardid, com, paymenttransactionid, name, device, email, msisdn, town, userip, listpaymenttypeItems);
+                    var response = client.PayByCreditCardOffline(cardid, com, paymenttransactionid, name, device, email, msisdn, town, userip, listpaymenttypeItems, uId);
                     if (!response.Status.Equals("9", StringComparison.OrdinalIgnoreCase))
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PaymentOffline", "email=" + email + ",Status=" + response.Status);

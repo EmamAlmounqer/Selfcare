@@ -420,6 +420,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                 {
                     ServicePayment servicePayment = db.ServicePayment.OrderByDescending(p => p.ID).FirstOrDefault(p => p.PaymentTransactionId == PaymentTransactionId);
                     Booked_Numbers booked_NumbersObj = db.Booked_Numbers.FirstOrDefault(p => p.ServicePaymentId == servicePayment.ID);
+                    Registration user = db.Registration.FirstOrDefault(p=>p.ID== servicePayment.RegId);
                     if (booked_NumbersObj != null)
                     {
                         bookingCode = booked_NumbersObj.NumberBookingCode;
@@ -434,7 +435,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation
                                     var _MSISDN = db1.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
 
                                     var regId = booked_numbers.RegId ?? 0;
-                                    paymentsManagement.SaveCreditCard_Payfort(db, payment.CardALIAS, payment.CardNumber, regId, payment.CardBrand, "name");
+                                    paymentsManagement.SaveCreditCard_Payfort(db, payment.CardALIAS, payment.CardNumber, regId, payment.CardBrand, "name", user.AccountNumber);
                                 }
                                 period = Intervalfun_GetDays(booked_numbers.VanityLevels.CommitPeriod).ToString();
                                 int resType = (int)ReservationType.initial;

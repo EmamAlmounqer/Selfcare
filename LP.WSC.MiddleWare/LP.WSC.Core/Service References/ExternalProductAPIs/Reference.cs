@@ -3280,6 +3280,12 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SMSs = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Seconds = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Minutes = 5,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -4283,16 +4289,16 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Plugin>> GetPluginsAsync(LP.WSC.Core.ExternalProductAPIs.ePluginCategory PluginCategory);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountries", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries();
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountries", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync();
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync(string language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperators", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperatorsResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType);
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperators", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperatorsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType);
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4410,20 +4416,20 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             return base.Channel.GetPluginsAsync(PluginCategory);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries() {
-            return base.Channel.GetCountries();
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountries(string language) {
+            return base.Channel.GetCountries(language);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync() {
-            return base.Channel.GetCountriesAsync();
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesAsync(string language) {
+            return base.Channel.GetCountriesAsync(language);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType) {
-            return base.Channel.GetCountriesWithOperators(ServiceType);
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country> GetCountriesWithOperators(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language) {
+            return base.Channel.GetCountriesWithOperators(ServiceType, language);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType) {
-            return base.Channel.GetCountriesWithOperatorsAsync(ServiceType);
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language) {
+            return base.Channel.GetCountriesWithOperatorsAsync(ServiceType, language);
         }
     }
 }

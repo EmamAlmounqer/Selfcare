@@ -319,7 +319,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails
                                     return false;
                                 }
                                 List<PaymentItem> lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = Convert.ToDecimal(amount), CallbackData = "", ServiceType = Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP } };
-                                PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray());
+                                PaymentClientResponse paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP.ToString(), user.Email, -1, "", "", msisdn, "", "10.0.0.0", lstpayment.ToArray(), user.AccountNumber);
                                 if (paymentresponse.Status == "-11")
                                 {
                                     responseCode = -11;

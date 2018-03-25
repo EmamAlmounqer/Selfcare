@@ -70,6 +70,7 @@
         <xs:element minOccurs="0" name="ownertown" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="UserIP" nillable="true" type="xs:string" />
         <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q4:ArrayOfPaymentItem" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -93,6 +94,7 @@
         <xs:element minOccurs="0" name="ownertown" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="UserIP" nillable="true" type="xs:string" />
         <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q6:ArrayOfPaymentItem" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

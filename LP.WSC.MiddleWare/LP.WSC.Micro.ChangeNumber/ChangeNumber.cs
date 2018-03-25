@@ -489,7 +489,7 @@ namespace LP.WSC.Micro.ChangeNumber
                                     }
                                     var paymentgateway = new PaymentGateWayAPIs();
                                     var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = priceByEventId, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.NumbeChangeFee } };
-                                    PaymentClientResponse paymentresponse = paymentgateway.PaymentOnline(usercredit.CreditID, CVV, "ChangeNumber", Email, -1, "", DeviceId, MSISDN, "", userIp, "", lstpayment.ToArray());
+                                    PaymentClientResponse paymentresponse = paymentgateway.PaymentOnline(usercredit.CreditID, CVV, "ChangeNumber", Email, -1, "", DeviceId, MSISDN, "", userIp, "", lstpayment.ToArray(), Number.Registration.AccountNumber);
 
                                     if (Convert.ToInt32(paymentresponse.Status) == -100)
                                     {

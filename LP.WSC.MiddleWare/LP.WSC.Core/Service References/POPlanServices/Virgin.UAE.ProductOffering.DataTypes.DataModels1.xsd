@@ -1,0 +1,339 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:simpleType name="ePaymentMethod">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="PayInStore" />
+      <xs:enumeration value="CreditCard" />
+      <xs:enumeration value="Balance" />
+      <xs:enumeration value="Voucher" />
+      <xs:enumeration value="OnlinePayment" />
+      <xs:enumeration value="MonetaryCounter" />
+      <xs:enumeration value="CreditTransfer" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />
+  <xs:simpleType name="eMeasurementUnit">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="BYTES">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="MilliSeconds">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SMSs">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Seconds">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Minutes">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
+  <xs:simpleType name="eServiceChargingType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NonRenewableBundle">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="RenewableBundle">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Booster">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="PAYG">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eServiceChargingType" nillable="true" type="tns:eServiceChargingType" />
+  <xs:simpleType name="eServiceType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="VOICE_LCL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SMS_LCL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DATA">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_INT">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SMS_INT">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DATA_ROM">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="SMS_ROM">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">7</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_IN_ROM">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">8</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VOICE_OUT_ROM">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">9</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="DATA_SOCIAL">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">10</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
+  <xs:complexType name="ArrayOfeServiceChargingType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="eServiceChargingType" type="tns:eServiceChargingType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfeServiceChargingType" nillable="true" type="tns:ArrayOfeServiceChargingType" />
+  <xs:complexType name="ArrayOfService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Service" nillable="true" type="tns:Service" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfService" nillable="true" type="tns:ArrayOfService" />
+  <xs:complexType name="Service">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CounterId" type="xs:int" />
+      <xs:element minOccurs="0" name="CounterTypeName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CreatedBy" type="xs:int" />
+      <xs:element minOccurs="0" name="CreationDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerServiceName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DurationInDays" type="xs:int" />
+      <xs:element minOccurs="0" name="EndDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="EventId" type="xs:int" />
+      <xs:element minOccurs="0" name="GLCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="InitialValue" type="xs:long" />
+      <xs:element minOccurs="0" name="LastModifedBy" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="LastModifedDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceCategory" nillable="true" type="tns:ServiceCategory" />
+      <xs:element minOccurs="0" name="ServiceCategoryId" type="tns:eServiceCategory" />
+      <xs:element minOccurs="0" name="ServiceChargingTypeId" type="tns:eServiceChargingType" />
+      <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceINStructureId" type="tns:eServiceINStructure" />
+      <xs:element minOccurs="0" name="ServiceType" nillable="true" type="tns:ServiceType" />
+      <xs:element minOccurs="0" name="ServiceTypeId" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="StatusId" type="tns:eRecordStatus" />
+      <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Zone" nillable="true" type="tns:Zone" />
+      <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Service" nillable="true" type="tns:Service" />
+  <xs:complexType name="ServiceCategory">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AllowMultiple" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="IsRequired" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceCategory" nillable="true" type="tns:ServiceCategory" />
+  <xs:simpleType name="eServiceCategory">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="VoiceLocal">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Data">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="VoiceInternational">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Roaming">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eServiceCategory" nillable="true" type="tns:eServiceCategory" />
+  <xs:simpleType name="eServiceINStructure">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="None" />
+      <xs:enumeration value="AccountLevel" />
+      <xs:enumeration value="SubscriptionLevel" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eServiceINStructure" nillable="true" type="tns:eServiceINStructure" />
+  <xs:complexType name="ServiceType">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AggBundleTypes" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AllowMultiple" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ApplyVAT" type="xs:boolean" />
+      <xs:element minOccurs="0" name="DefaultUnit" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="FUPCounterId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="FUPInitialBalance" nillable="true" type="xs:long" />
+      <xs:element minOccurs="0" name="FUPMasterService" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="IsRequired" type="xs:boolean" />
+      <xs:element minOccurs="0" name="LowBalancePercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceCategory" nillable="true" type="tns:ServiceCategory" />
+      <xs:element minOccurs="0" name="ServiceCategoryId" type="xs:int" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceType" nillable="true" type="tns:ServiceType" />
+  <xs:simpleType name="eRecordStatus">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Created">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Active">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Retired">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eRecordStatus" nillable="true" type="tns:eRecordStatus" />
+  <xs:complexType name="Zone">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Zone" nillable="true" type="tns:Zone" />
+  <xs:complexType name="EventCharging">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ApplyEventCharging" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ApplyToDummyAccount" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="EventId" type="xs:int" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="PaymentMethods" nillable="true" type="tns:ArrayOfePaymentMethod" />
+      <xs:element minOccurs="0" name="Price" type="xs:decimal" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="EventCharging" nillable="true" type="tns:EventCharging" />
+  <xs:complexType name="ArrayOfePaymentMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ePaymentMethod" type="tns:ePaymentMethod" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfePaymentMethod" nillable="true" type="tns:ArrayOfePaymentMethod" />
+  <xs:complexType name="ArrayOfeServiceType">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="eServiceType" type="tns:eServiceType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfeServiceType" nillable="true" type="tns:ArrayOfeServiceType" />
+</xs:schema>

@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
             RegionsandCountries regionsandCountriesObj = new RegionsandCountries();
             List<RegionsandCountries> regionsandCountriesList = new List<RegionsandCountries>();
             POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Country> Countries = client.GetCountriesWithOperators(out resultCode);
+            List<Core.ExternalProductAPIs.Country> Countries = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.DATA_ROM, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 foreach (var items in Countries)

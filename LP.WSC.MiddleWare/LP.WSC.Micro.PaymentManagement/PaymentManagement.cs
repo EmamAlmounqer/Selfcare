@@ -176,7 +176,7 @@ namespace LP.WSC.Micro.PaymentManagement
                             }
 
                             var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = planIds + "|" + transactionType + "|" + userCreditCard.CreditID + "|" + MSISDN + "|" + bookednumber?.Registration?.AccountNumber, ServiceType = serviceType } };
-                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, plansList, emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray());
+                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, plansList, emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                             plantransactionhistory.PAYID = paymentresponse.PAYID;
                             plantransactionhistory.PaymentTransactionsID = paymentresponse.PaymentTransactionsId;
                             db.SaveChanges();

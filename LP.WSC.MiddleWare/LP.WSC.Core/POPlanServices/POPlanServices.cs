@@ -17,7 +17,7 @@ namespace LP.WSC.Core.POPlanServices
             MessageDetails = "Success"
 
         };
-        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct")?? "1" ) ;
+        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
 
         public List<PredefinedPlan> GetPredefinedPlans(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
@@ -155,7 +155,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                  //  client.CalculateAndNotifyPlanRecommendationTesting(msisdn, isTesting);
+                    //  client.CalculateAndNotifyPlanRecommendationTesting(msisdn, isTesting);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -172,7 +172,7 @@ namespace LP.WSC.Core.POPlanServices
 
         }
 
-        public void ApplyCustomerPlansScheduleStatus(string msisdn, eAutoRenewalScheduledActions RenewalScheduledActions,DateTime? effectiveDate,int subscriptionId, out ResultCode resultCode)
+        public void ApplyCustomerPlansScheduleStatus(string msisdn, eAutoRenewalScheduledActions RenewalScheduledActions, DateTime? effectiveDate, int subscriptionId, out ResultCode resultCode)
         {
             resultCode = _resultCode;
 
@@ -180,7 +180,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ApplyCustomerPlansScheduleStatus(msisdn, RenewalScheduledActions,effectiveDate,subscriptionId );
+                    client.ApplyCustomerPlansScheduleStatus(msisdn, RenewalScheduledActions, effectiveDate, subscriptionId);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -285,7 +285,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    paymentHistory= client.Subscribe(subscribeRequest);
+                    paymentHistory = client.Subscribe(subscribeRequest);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -297,7 +297,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
-               // PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                // PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-Subscribe", "", ex);
             }
             return paymentHistory;
@@ -329,7 +329,7 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
-        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate,int subscriptionId, out ResultCode resultCode)
+        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int subscriptionId, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -337,7 +337,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ChangeNextPlans(MSISDN,serviceIds ,changeDate,subscriptionId);
+                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, subscriptionId);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -363,7 +363,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    service= client.GetRecommendedBooster(MSISDN, serviceType);
+                    service = client.GetRecommendedBooster(MSISDN, serviceType);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -383,7 +383,7 @@ namespace LP.WSC.Core.POPlanServices
         public List<SubscriptionActionHistory> GetSubscriptionActionHistory(string msisdn, DateTime fromDate, DateTime toDate, bool includePaymentHistory, bool includeServices, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-           List<SubscriptionActionHistory> SubscriptionsActionHistory = new List<SubscriptionActionHistory>();
+            List<SubscriptionActionHistory> SubscriptionsActionHistory = new List<SubscriptionActionHistory>();
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
@@ -417,7 +417,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                   return client.CheckAbilityToPurchaseService(MSISDN, serviceType,new List<int>());
+                    return client.CheckAbilityToPurchaseService(MSISDN, serviceType, new List<int>());
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -461,7 +461,7 @@ namespace LP.WSC.Core.POPlanServices
             }
         }
 
-        public List<PaymentHistory> PayForEvent(SRECustomerInfo customerInfo, int eventId,string paymentComment, eServiceTypes serviceType, out ResultCode resultCode)
+        public List<PaymentHistory> PayForEvent(SRECustomerInfo customerInfo, int eventId, string paymentComment, eServiceTypes serviceType, out ResultCode resultCode)
         {
             List<PaymentHistory> paymentHistory = new List<PaymentHistory>();
             resultCode = _resultCode;
@@ -536,7 +536,7 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public PromotionBenefit CheckAbilityForPromotion(int productCode,int PromotionId,string MSISDN,List<int> ServiceIds, out ResultCode resultCode)
+        public PromotionBenefit CheckAbilityForPromotion(int productCode, int PromotionId, string MSISDN, List<int> ServiceIds, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             PromotionBenefit promotionBenefit = new PromotionBenefit();
@@ -544,7 +544,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    promotionBenefit = client.CheckAbilityForPromotion(productCode,PromotionId,MSISDN,ServiceIds);
+                    promotionBenefit = client.CheckAbilityForPromotion(productCode, PromotionId, MSISDN, ServiceIds);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -588,7 +588,7 @@ namespace LP.WSC.Core.POPlanServices
             return lPromotionBenefit;
         }
 
-        public List<ExternalProductAPIs.Country> GetCountries(out ResultCode resultCode)
+        public List<ExternalProductAPIs.Country> GetCountries(string lang, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
@@ -596,7 +596,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    countriesList = client.GetCountries();
+                    countriesList = client.GetCountries(lang);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -613,7 +613,7 @@ namespace LP.WSC.Core.POPlanServices
             return countriesList;
         }
 
-        public List<ExternalProductAPIs.Country> GetCountriesWithOperators(out ResultCode resultCode)
+        public List<ExternalProductAPIs.Country> GetCountriesWithOperators(ExternalProductAPIs.eServiceType serviceType, out ResultCode resultCode, string lang = "en")
         {
             resultCode = _resultCode;
             List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
@@ -621,7 +621,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
                 {
-                    countriesList = client.GetCountriesWithOperators(ExternalProductAPIs.eServiceType.DATA_ROM);
+                    countriesList = client.GetCountriesWithOperators(serviceType, lang);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -658,12 +658,19 @@ namespace LP.WSC.Core.POPlanServices
                     return DefaultProduct;
             }
         }
+        public int GetProductCode(Registration user)
+        {
+            if (user != null && user.ProductCode != null)
+                return Convert.ToInt32(user.ProductCode);
+            else
+                return DefaultProduct;
+        }
 
         public void Dispose()
         {
             GC.SuppressFinalize(this);
         }
-    
+
 
     }
 

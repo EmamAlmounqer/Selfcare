@@ -609,7 +609,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                             responseCode = "-26";
                             return CancelDeliveryOnlinePaymentobj;
                         }
-                        paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.CancellationDeliveryFees.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray());
+                        Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
+                        paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.CancellationDeliveryFees.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), user.AccountNumber);
 
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
                         {

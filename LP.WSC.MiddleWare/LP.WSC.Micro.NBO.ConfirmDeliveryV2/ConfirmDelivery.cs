@@ -269,7 +269,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
         {
             decimal CreditCard = 0;
             decimal Balance = 0;
-            int priceByEventId;
+            decimal priceByEventId;
             ResultCode resultCode;
             try
             {
@@ -323,7 +323,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                             {
                                 using (POPlanServices client = new POPlanServices())
                                 {
-                                    List<PaymentHistory> paymentHistory = client.PayForEvent(new SRECustomerInfo() { MSISDN = bookednumber?.BookedNumber, Email = userreg.Email, CardId = usercredit.CreditID }, EventId, Core.POPlanServices.eServiceTypes.CancellationDeliveryFees.ToString(), Core.POPlanServices.eServiceTypes.CancellationDeliveryFees, out resultCode);
+                                    List<PaymentHistory> paymentHistory = client.PayForEvent(new SRECustomerInfo() {UID= userreg.AccountNumber, MSISDN = bookednumber?.BookedNumber, Email = userreg.Email, CardId = usercredit.CreditID , ProductCode=client.GetProductCode(userreg)}, EventId, Core.POPlanServices.eServiceTypes.CancellationDeliveryFees.ToString(), Core.POPlanServices.eServiceTypes.CancellationDeliveryFees, out resultCode);
                                     if (resultCode.ErrorCode == "000")
                                     {
                                         CustomerInvoiceResponse customerInvoiceResponse = TaxInvoiceSystemWrapper.CustomerInvoice(new Core.TaxInvoiceSystemIntegration.CustomerInvoiceRequest { VATAmount = (CreditCard + Balance)-((CreditCard + Balance) / VATAmount), Quantity = 1, GrossAmount = CreditCard + Balance, NetAmount = (CreditCard + Balance) / VATAmount, Description = InvoiceDescription, InvoiceDate = DateTime.Now.ToString("yyyy-MM-dd"), Recipient = new Core.TaxInvoiceSystemIntegration.Recipient { Email = userreg.Email, CRMCustomerID = userreg.CustomerID, MSISDN = bookednumber.BookedNumber } });
@@ -513,7 +513,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
         }
 
 
-        private bool GetEventPaymentDetails(int eventId, out int priceByEventId)
+        private bool GetEventPaymentDetails(int eventId, out decimal priceByEventId)
         {
             ResultCode resultCode;
             using (POPlanServices client = new POPlanServices())
@@ -525,7 +525,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                     //return eventpaymentdetails.Enabled;
                     if (eventCharging != null && eventCharging.Price > 0)
                     {
-                        priceByEventId = Convert.ToInt32(eventCharging.Price);
+                        priceByEventId = eventCharging.Price;
                         return true;
                     }
                     else
@@ -569,7 +569,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                     deliveryRequest = db.DeliveryRequest.FirstOrDefault(p => p.CareemBookingID == deliverybookingID);
                 }
 
-                int priceByEventId = 0;
+                decimal priceByEventId = 0;
                 int deliveryrequest = db.DeliveryRequest.Where(x => x.CustomerCancelationTime != null && x.RegID == regId && x.RequestStatus == 4 && (x.CustomerCancelationReason != "SimActivated" || x.CustomerCancelationReason != "exception occurred" || x.CustomerCancelationReason != "NotOperatingInThisArea" || x.CustomerCancelationReason != "CanNotGetETA" || x.CustomerCancelationReason != "CouriersWillTakesAlongTime" || x.CustomerCancelationReason != "CouriersIsDisabled" || x.CustomerCancelationReason != "NoAvaiableCars")).Count();
                 bool DeliverCancellationFees = GetEventPaymentDetails(EventId, out priceByEventId);
                 if (deliveryrequest >= NumberOfCancelDeliveryWithoutFee && DeliverCancellationFees && priceByEventId > 0)
@@ -620,7 +620,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                             responseCode = "-26";
                             return CancelDeliveryOnlinePaymentobj;
                         }
-                        paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.CancellationDeliveryFees.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray());
+                        paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.CancellationDeliveryFees.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), number.Registration.AccountNumber);
 
                         if (Convert.ToInt32(paymentresponse.Status) == -100)
                         {

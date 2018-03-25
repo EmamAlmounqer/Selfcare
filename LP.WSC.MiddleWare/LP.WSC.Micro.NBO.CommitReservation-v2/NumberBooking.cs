@@ -431,7 +431,7 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                                     var _MSISDN = db1.ServicePayment.FirstOrDefault(x => x.PaymentTransactionId == payment.ID);
 
                                     var regId = booked_numbers.RegId ?? 0;
-                                    paymentsManagement.SaveCreditCard_Payfort(db, payment.CardALIAS, payment.CardNumber, regId, payment.CardBrand, "name");
+                                    paymentsManagement.SaveCreditCard_Payfort(db, payment.CardALIAS, payment.CardNumber, regId, payment.CardBrand, "name", booked_NumbersObj.Registration.AccountNumber);
                                 }
                                 period = Intervalfun_GetDays(booked_numbers.VanityLevels.CommitPeriod).ToString();
                                 int resType = (int)ReservationType.initial;

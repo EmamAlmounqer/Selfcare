@@ -357,12 +357,12 @@ namespace LP.WSC.Micro.BoostersV3
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
                 using (POPlanServices Client = new POPlanServices())
                 {
-                    service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = UpSellingBoosterIds, ProductCode = Client.GetProductCode(regId) }, out resultCode);
+                    service = Client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceChargingType = new List<eServiceChargingType>() { eServiceChargingType.Booster }, ProductCode = Client.GetProductCode(regId) }, out resultCode);
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
 
-                    foreach (var item in service)
+                    foreach (var item in service.Where(p => p.Id == UpSellingBoosterIds[0]))
                     {
                         SizeType sizetype = ConverterByUnit(item.Unit, item.InitialValue);
                         plan = new PurchasablePlan()
