@@ -524,13 +524,13 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-UpdateCustomerInfo", "", ex);
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("Renewal-UpdateCustomerInfo", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
-                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-UpdateCustomerInfo", "", ex);
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("Renewal-UpdateCustomerInfo", "", ex);
             }
         }
 

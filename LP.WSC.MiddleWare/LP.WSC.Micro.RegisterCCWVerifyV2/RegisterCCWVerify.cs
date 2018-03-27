@@ -711,8 +711,9 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
         /// <returns></returns>
         private decimal GetPlanPrice(int regId, List<Core.POPlanServices.Service> services, out List<int> planIds)
         {
-            decimal amount = 0;
-            PlanServices planservices = new PlanServices();
+            PlanPrice planPrice = null;
+            POPlanServices POPlanServices = new POPlanServices();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
             Core.PricingServices.Promotion promotion = new Core.PricingServices.Promotion();
             using (WSCEntities db = new WSCEntities())
             {
@@ -735,15 +736,16 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.RegisterCCWVerify.PromoDiscountType.AmountDiscount)))
                     {
                         PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.Code == bookednumber.PromoCode.Code && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                        Promotion promotionResult = GetPromotionEquation(promocode.PromoDiscount, regId);
-                        promotion = new Core.PricingServices.Promotion { Type = promotionResult.Type, Value = promotionResult.Value };
+                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), Promotion = new PromotionRequest { PromotionId = (int)promocode?.PromoDiscount?.PricingEquationID } }, out resultCode);
                     }
-                    planservices.GetPlanPrice(userselectedplan.SubscriptionTypeIDs.ToIntegerList(), promotion, out amount);
+                    else
+                    {
+                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList() }, out resultCode);
+                    }
                 }
             }
-            return amount;
+            return planPrice.NetCost;
         }
-
         private Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
         {
             Core.POPlanServices.ResultCode resultCode;
@@ -767,7 +769,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             }
             return promotion;
         }
-
         /// <summary>
         /// if the user start from dealer App
         /// </summary>

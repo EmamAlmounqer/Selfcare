@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.GetPlansV5
         private string ServiceTypeID = ConfigurationManager.AppSettings.Get("ServiceTypeID");
         private string PlanVanityIDs = ConfigurationManager.AppSettings.Get("PlanVanityIDs");
         private int DoubleDataID =Convert.ToInt32(ConfigurationManager.AppSettings.Get("DoubleDataID"));
-        private int BoostreDoubleID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PlanVanityIDs"));
+        private int BoostreDoubleID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("BoostreDoubleID"));
         private List<int> ServiceIdToExcludedPlanVanityIDs = ConfigurationManager.AppSettings.Get("ServiceIdToExcludedPlanVanityIDs").ToIntegerList();
         private bool IsApplicableForDoubleData = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsApplicableForDoubleData"));
 
@@ -406,8 +406,7 @@ namespace LP.WSC.Micro.GetPlansV5
                 return new DataContract.GetPlans.IsEligibleForDoublingDataOffer
                 {
                     IsEligible = client.CheckAbilityForPromotion(client.GetProductCode(regId), DoubleDataID, MSISDN, new List<int>(), out resultCode).IsAllowed,
-                    IsEligibleForBoosterDataDoubling = client.CheckAbilityForPromotion(client.GetProductCode(regId),
-                    BoostreDoubleID, MSISDN, new List<int>(), out resultCode).IsAllowed,
+                    IsEligibleForBoosterDataDoubling = client.CheckAbilityForPromotion(client.GetProductCode(regId),BoostreDoubleID, MSISDN, new List<int>(), out resultCode).IsAllowed,
                     IsLastRenewalWithDataDoubling = client.CheckAbilityForPromotion(client.GetProductCode(regId), DoubleDataID, MSISDN, new List<int>(), out resultCode).IsAllowed
                 };
             }
@@ -552,7 +551,7 @@ namespace LP.WSC.Micro.GetPlansV5
                                     Value = string.IsNullOrEmpty(orignalSize.ToString()) ? subscription.InitialBalance : orignalSize,
                                     Price = (float)subscription.ServiceCost,
                                     ExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(subscription.ExpiresOn.ToUniversalTime().ToString())),
-                                    IsChangeBase = (IsPlanPaused == true || subscription.ServiceStatus == eSubscriptionStatus.Terminated) ? true : IsChangeBase,
+                                    IsChangeBase = (IsPlanPaused == true ) ? true : IsChangeBase,
                                     isBooster = subscription.IsBooster,
                                     PriceVATExc=subscription.ServiceCostVATExc,
                                     VATPercentage=subscription.VATPercentage,

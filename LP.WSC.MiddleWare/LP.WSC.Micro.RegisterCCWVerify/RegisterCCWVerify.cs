@@ -14,6 +14,7 @@ using System.Text;
 using System.Collections.Specialized;
 using System.Globalization;
 using LP.WSC.Core.PlanServices;
+
 using LP.WSC.Core.Integration;
 
 namespace LP.WSC.Micro.RegisterCCWVerify
@@ -35,6 +36,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify
         private bool CreditCardExpiryFormatFromBusinessSettings = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("CreditCardExpiryFormatFromBusinessSettings"));
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
+        private int ExtendBookingExpiryDate = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ExtendBookingExpiryDate"));
+        private bool SREWrapperFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("SREWrapperFlag"));
         /// <summary>
         /// RegisterCCWVerificationPayFort 
         /// </summary>
@@ -248,6 +251,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                         responseCode = 9;
                         return CreditCard;
                     }
+                    if(number != null)
+                    {
+                        if (initialToChangeNumber == null)
+                            number.BookingExpiryDate = number.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                        else
+                            initialToChangeNumber.BookingExpiryDate = initialToChangeNumber.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                        db.SaveChanges();
+                    }
                     List<int> PlanIDs = new List<int>();
                     List<Service> Services = null;
                     UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x=>x.ID).FirstOrDefault(x => x.RegId == regId);
@@ -400,6 +411,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             bool IsSavedCardId = false;
             PaymentsManagement paymentsManagement = new PaymentsManagement();
             PlanServices planservices = new PlanServices();
+            
             using (WSCEntities db = new WSCEntities())
             {
                 ServicePayment servicePayment = db.ServicePayment.FirstOrDefault(p => p.PaymentTransactionId == paymentTransactionId);
@@ -469,8 +481,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                         if (bookednumbers != null)
                                         {
                                             var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == paymenttransaction.RegId && x.IsActive && x.PaymentType == 1);
-                                            planservices.UpdateCustomerCreditCardId(bookednumbers.BookedNumber, usercredit.CreditID);
-                                            planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
+                                            if (SREWrapperFlag)
+                                            {
+                                                Core.POPlanServices.POPlanServices POPlanServices = new Core.POPlanServices.POPlanServices();
+                                                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                                POPlanServices.UpdateCustomerInfo(new Core.POPlanServices.SRECustomerInfo { CardId = usercredit.CreditID, MSISDN = bookednumbers.BookedNumber, Email=user.Email,ProductCode=Convert.ToInt32(user.ProductCode) }, out resultCode);
+                                            }
+                                            else
+                                            {
+                                                planservices.UpdateCustomerCreditCardId(bookednumbers.BookedNumber, usercredit.CreditID);
+                                                planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
+                                            }
                                         }
                                     }
 

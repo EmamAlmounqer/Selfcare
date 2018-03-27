@@ -135,6 +135,64 @@ namespace LP.WSC.Micro.Product
                 }
             }
             return productListResult;
+        }       
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3"</param>
+        /// <returns></returns>
+        public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
+        {
+            DataContract.Product.Product productResult = new DataContract.Product.Product();
+            //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
+            //if (customerDetails != null)
+            //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
+            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                List<ExternalProductAPIs.Product> productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
+                if (productList != null && productList.Count > 0)
+                {
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                        if (registration != null)
+                        {
+                            registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                            db.SaveChanges();
+                        }
+                    }
+                    foreach (var product in productList)
+                    {
+                        productResult = new DataContract.Product.Product()
+                        {
+                            CustomerProfile = product?.INProfile?.CustomerProfile,
+                            CurrencyDesc = "AED",
+                            EndDateTime = product?.EndDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product?.EndDate.ToString())) : string.Empty,
+                            Name = product.Name,
+                            ProductCode = product.ProductCode,
+                            ProductId = product.ProductId,
+                            StartDateTime = product?.StartDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.StartDate.ToString())) : string.Empty,
+                            StatusDesc = product.StatusId.ToString(),
+                            StatusId = (int)product.StatusId,
+                            VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
+                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
+
+                        };
+                        foreach (var item in product.ProductPaymentMethods)
+                        {
+                            productResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                        }
+                    }
+                    responseCode = ResponseCode.Success;
+                    return productResult;
+                }
+                else
+                {
+                    responseCode = ResponseCode.FAILED;
+                    return productResult;
+                }
+            }
+
         }
     }
 }

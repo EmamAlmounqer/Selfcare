@@ -68,6 +68,11 @@ namespace LP.WSC.Micro.GetUserProfile
                            // FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
 
                         };
+                        if (customerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
+                        {
+                            logindata.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                            return logindata;
+                        }
                         using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
                         {
                             UserCreditCard card = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == user.ID && p.IsActive);
@@ -204,7 +209,11 @@ namespace LP.WSC.Micro.GetUserProfile
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
                 Response.Status = (int)CommonUtilites.GetFlowStatus(regid,out customerData);
-
+                if(customerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                    return Response;
+                }
                 using (WSCEntities db = new WSCEntities())
                 {
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();

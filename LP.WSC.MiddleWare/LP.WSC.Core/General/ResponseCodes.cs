@@ -1514,6 +1514,8 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-6001")]
         thisEmailAlreadyExistInCRM,
 
+
+
         [Description("There is no Bundle You are Subscribed in.")]
         [WSCEnumAttribute("-8000")]
         ThereisnoBundleYouareSubscribedIn,

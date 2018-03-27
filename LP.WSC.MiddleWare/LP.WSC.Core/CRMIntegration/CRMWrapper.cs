@@ -48,11 +48,11 @@ namespace LP.WSC.Core.CRMIntegration
                 else
                 {
                     PRTGAndCriticalError(IntegrationChannel.CRM, IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.generalError, string.Empty, response.IsSuccessStatusCode.ToString(), string.Empty, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer", "StatusCode: " + response.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer", "StatusCode: " + response.StatusCode, response);
                 }
                 if (oAddCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + oAddCustomerResponse.Status);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + oAddCustomerResponse.Status, response);
                 }
             }
             catch (Exception ex)
@@ -86,11 +86,11 @@ namespace LP.WSC.Core.CRMIntegration
             else
             {
                 PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateCustomer", "StatusCode: " + response.StatusCode);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateCustomer", "StatusCode: " + response.StatusCode, response);
             }
             if (UpdateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
             {
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateCustomer", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateCustomer", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status, response);
             }
 
             return UpdateCustomerResponse;
@@ -118,11 +118,11 @@ namespace LP.WSC.Core.CRMIntegration
             else
             {
                 PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "StatusCode: " + response.StatusCode);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "StatusCode: " + response.StatusCode, response);
             }
             if (UpdateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
             {
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status, response);
             }
 
             return UpdateCustomerResponse;
@@ -152,11 +152,11 @@ namespace LP.WSC.Core.CRMIntegration
                 else
                 {
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_AddAccounts, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccounts", "StatusCode: " + response.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccounts", "StatusCode: " + response.StatusCode,response);
                 }
                 if (oAddAccountsResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccounts", "ErrorCode: " + oAddAccountsResponse.StatusCode + " message: " + oAddAccountsResponse.Status);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccounts", "ErrorCode: " + oAddAccountsResponse.StatusCode + " message: " + oAddAccountsResponse.Status, response);
                 }
             }
             catch (Exception ex)
@@ -191,11 +191,11 @@ namespace LP.WSC.Core.CRMIntegration
                 else
                 {
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_AddCusomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer", "StatusCode: " + oAddCustomerResponse.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer", "StatusCode: " + oAddCustomerResponse.StatusCode, response);
                 }
                 if (oAddCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + oAddCustomerResponse.Status);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReadCustomer", "ErrorCode: " + oAddCustomerResponse.StatusCode + " message: " + oAddCustomerResponse.Status, response);
                 }
             }
             catch (Exception ex)
@@ -234,7 +234,7 @@ namespace LP.WSC.Core.CRMIntegration
                     PRTGAndCriticalError.RaiseAlarm(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
                 }
                // Core.PRTGAndCriticalError.Alarm.Initialize(Core.PRTGAndCriticalError.IntegrationChannel.CRM, PRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, Core.PRTGAndCriticalError.Type.criticalError).RiseAlarm(null, oReadCustomerResponse.StatusCode.ToString(), oReadCustomerResponse.Status, null, () => CustomerID.contactid);
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeleteCustomer", "StatusCode: " + response.StatusCode);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeleteCustomer", "StatusCode: " + response.StatusCode, response);
             }
             if (oReadCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
             {
@@ -243,7 +243,7 @@ namespace LP.WSC.Core.CRMIntegration
                     PRTGAndCriticalError.RaiseAlarm(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, SendEmailPRTGAndCriticalError.Type.generalError, string.Empty, oReadCustomerResponse.StatusCode.ToString(), oReadCustomerResponse.Status, Utilites.CommonUtilites.getRegId());
                 }
               //  Core.PRTGAndCriticalError.Alarm.Initialize(Core.PRTGAndCriticalError.IntegrationChannel.CRM, PRTGAndCriticalError.IntegrationAPIName.CRM_DeleteCustomer, Core.PRTGAndCriticalError.Type.criticalError).RiseAlarm(null, oReadCustomerResponse.StatusCode.ToString(), oReadCustomerResponse.Status, null, () => CustomerID.contactid);
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeleteCustomer", "ErrorCode: " + oReadCustomerResponse.StatusCode + " message: " + oReadCustomerResponse.Status);
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeleteCustomer", "ErrorCode: " + oReadCustomerResponse.StatusCode + " message: " + oReadCustomerResponse.Status, response);
             }
 
             return oReadCustomerResponse;
@@ -272,11 +272,11 @@ namespace LP.WSC.Core.CRMIntegration
                 else
                 {
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CreateTroubleTicket, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CreateTroubleTicket", "StatusCode: " + response.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CreateTroubleTicket", "StatusCode: " + response.StatusCode, response);
                 }
                 if (oCreateTroubleTicketResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CreateTroubleTicket", "ErrorCode: " + oCreateTroubleTicketResponse.StatusCode + " message: " + oCreateTroubleTicketResponse.Status);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CreateTroubleTicket", "ErrorCode: " + oCreateTroubleTicketResponse.StatusCode + " message: " + oCreateTroubleTicketResponse.Status, response);
                 }
             }
             catch (Exception ex)
@@ -310,11 +310,11 @@ namespace LP.WSC.Core.CRMIntegration
                 else
                 {
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CRMFlowStatus, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "StatusCode: " + response.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "StatusCode: " + response.StatusCode, response);
                 }
                 if (oCRMFlowStatusResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ErrorCode: " + oCRMFlowStatusResponse.StatusCode + " message: " + oCRMFlowStatusResponse.Status);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ErrorCode: " + oCRMFlowStatusResponse.StatusCode + " message: " + oCRMFlowStatusResponse.Status, response);
                 }
             }
             catch (Exception ex)
@@ -505,11 +505,11 @@ namespace LP.WSC.Core.CRMIntegration
                 else
                 {
                     PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReactivateCustomer", "StatusCode: " + response.StatusCode);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReactivateCustomer", "StatusCode: " + response.StatusCode, response);
                 }
                 if (oReactivateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                 {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReactivateCustomer", "ErrorCode: " + oReactivateCustomerResponse.StatusCode + " message: " + oReactivateCustomerResponse.Status);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-ReactivateCustomer", "ErrorCode: " + oReactivateCustomerResponse.StatusCode + " message: " + oReactivateCustomerResponse.Status, response);
                 }
             }
             catch (Exception ex)

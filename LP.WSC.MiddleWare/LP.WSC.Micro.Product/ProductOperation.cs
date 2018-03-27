@@ -43,5 +43,28 @@ namespace LP.WSC.Micro.Product
                 ListProduct = Product.SelectProduct(customerDetails)
             };
         }
+
+        public GetProductResponse SelectAndSaveProduct(Dictionary<string, string> customerDetails)
+        {
+            Product Product = new Product();
+            ResponseCode responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                return new GetProductResponse
+                {
+                    Product = Product.SelectAndSaveProduct(regId, customerDetails,out responseCode),
+                    Response = (new ValidationMsg())[responseCode].Result,
+                };
+            }
+            else
+            {
+                return new GetProductResponse
+                {
+                    Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result,
+                };
+            }
+        }
      }
 }

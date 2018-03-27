@@ -18,6 +18,8 @@ namespace LP.WSC.Micro.DataContract.Product
         [OperationContract]
         GetProductListResponse SelectProduct(Dictionary<string, string> customerDetails);
         [OperationContract]
+        GetProductResponse SelectAndSaveProduct(Dictionary<string, string> customerDetails);
+        [OperationContract]
         GetProductResponse GetProduct(int ProductId);
 
     }
@@ -36,6 +38,12 @@ namespace LP.WSC.Micro.DataContract.Product
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SelectProduct")]
         GetProductListResponse SelectProduct(Dictionary<string, string> customerDetails);
+
+        [OperationContract()]
+        [WebInvoke(Method = "POST",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SelectAndSaveProduct")]
+        GetProductResponse SelectAndSaveProduct(Dictionary<string, string> customerDetails);
 
         [OperationContract()]
         [WebInvoke(Method = "GET",

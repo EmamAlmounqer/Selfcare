@@ -182,12 +182,15 @@ namespace LP.WSC.Micro.CustomerV2
                                 {
                                     foreach (var item in scheduledCustomerPromotion)
                                     {
-                                        if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.MGM)
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
-                                        else if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.RecurringData)
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
-                                        else
-                                            promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = item.Name, Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                        if (item.IsAllowed)
+                                        {
+                                            if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.MGM)
+                                                promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                            else if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.RecurringData)
+                                                promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                            else
+                                                promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = item.Name, Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                        }
                                     }
                                 }
                             }
