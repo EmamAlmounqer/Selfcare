@@ -21,8 +21,7 @@ namespace LP.WSC.Micro.GetCountryRates
 
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             int code;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
+       
                 result = GetCountryRatesobj._GetCountryRates(iso3, out code);
 
                 if (code == 0)
@@ -40,12 +39,7 @@ namespace LP.WSC.Micro.GetCountryRates
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                     return result;
                 }
-            }
-            else
-            {
-                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return result;
-            }
+         
         }
 
 

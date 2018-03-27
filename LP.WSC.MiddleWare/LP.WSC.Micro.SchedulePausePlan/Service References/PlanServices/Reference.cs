@@ -2006,6 +2006,9 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOIP_RENEWAL = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PAUSE_PLAN = 27,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3357,10 +3360,10 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
         System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.ResultCode> CheckAbilityToPurchaseServiceAsync(string msisdn, LP.WSC.Micro.PlanPause.PlanServices.eServiceTypes serviceType, string data);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
-        LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeByTxdId(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId);
+        LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId, string accountNo, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/SubscribeByTxdId", ReplyAction="http://tempuri.org/IPlanServices/SubscribeByTxdIdResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId, string accountNo, string uid);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/PayForEventByTxdId", ReplyAction="http://tempuri.org/IPlanServices/PayForEventByTxdIdResponse")]
         LP.WSC.Micro.PlanPause.PlanServices.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.PlanPause.PlanServices.eServiceTypes eServiceType, int transactionId);
@@ -3467,6 +3470,12 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIP", ReplyAction="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIPResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.IsCustomerSubscribedVOIPResponse> IsCustomerSubscribedVOIPAsync(LP.WSC.Micro.PlanPause.PlanServices.IsCustomerSubscribedVOIPRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyINEvent", ReplyAction="http://tempuri.org/IPlanServices/NotifyINEventResponse")]
+        LP.WSC.Micro.PlanPause.PlanServices.ResultCode NotifyINEvent(string msisdn, string notificaitonId, System.Collections.Generic.Dictionary<string, string> param);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanServices/NotifyINEvent", ReplyAction="http://tempuri.org/IPlanServices/NotifyINEventResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.ResultCode> NotifyINEventAsync(string msisdn, string notificaitonId, System.Collections.Generic.Dictionary<string, string> param);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -3686,39 +3695,37 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public string accountNo;
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public string uid;
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public int predefinedPlanId;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public System.Nullable<int> discountRangeId;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public int cardId;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=6)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
         public LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
         public string cardHolder;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=8)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=6)]
         public string email;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=9)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
         public LP.WSC.Micro.PlanPause.PlanServices.eLanguage language;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=8)]
+        public string accountNo;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=9)]
+        public string uid;
         
         public SubscribeToPredefinedPlansRequest() {
         }
         
-        public SubscribeToPredefinedPlansRequest(string msisdn, string accountNo, string uid, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language) {
+        public SubscribeToPredefinedPlansRequest(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, string accountNo, string uid) {
             this.msisdn = msisdn;
-            this.accountNo = accountNo;
-            this.uid = uid;
             this.predefinedPlanId = predefinedPlanId;
             this.discountRangeId = discountRangeId;
             this.cardId = cardId;
@@ -3726,6 +3733,8 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             this.cardHolder = cardHolder;
             this.email = email;
             this.language = language;
+            this.accountNo = accountNo;
+            this.uid = uid;
         }
     }
     
@@ -3798,39 +3807,37 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public string accountNo;
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public string uid;
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public System.Collections.Generic.List<int> serviceIdList;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public int cardId;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=6)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
         public LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
         public string cardHolder;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=8)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=6)]
         public string email;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=9)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=7)]
         public LP.WSC.Micro.PlanPause.PlanServices.eLanguage language;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=8)]
+        public string accountNo;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=9)]
+        public string uid;
         
         public SubscribeRequest() {
         }
         
-        public SubscribeRequest(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language) {
+        public SubscribeRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, string accountNo, string uid) {
             this.msisdn = msisdn;
-            this.accountNo = accountNo;
-            this.uid = uid;
             this.serviceIdList = serviceIdList;
             this.promotion = promotion;
             this.cardId = cardId;
@@ -3838,6 +3845,8 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             this.cardHolder = cardHolder;
             this.email = email;
             this.language = language;
+            this.accountNo = accountNo;
+            this.uid = uid;
         }
     }
     
@@ -4862,30 +4871,30 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
         public string msisdn;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public string accountNo;
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public string uid;
-        
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public System.Collections.Generic.List<int> serviceIdList;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public int cardId;
         
-        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
         public LP.WSC.Micro.PlanPause.PlanServices.eLanguage language;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=4)]
+        public string accountNo;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=5)]
+        public string uid;
         
         public SubscribeWithoutRetriesRequest() {
         }
         
-        public SubscribeWithoutRetriesRequest(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language) {
+        public SubscribeWithoutRetriesRequest(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, string accountNo, string uid) {
             this.msisdn = msisdn;
-            this.accountNo = accountNo;
-            this.uid = uid;
             this.serviceIdList = serviceIdList;
             this.cardId = cardId;
             this.language = language;
+            this.accountNo = accountNo;
+            this.uid = uid;
         }
     }
     
@@ -5337,11 +5346,9 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             return base.Channel.SubscribeToPredefinedPlans(request);
         }
         
-        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeToPredefinedPlans(string msisdn, string accountNo, string uid, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeToPredefinedPlans(string msisdn, int predefinedPlanId, System.Nullable<int> discountRangeId, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, string accountNo, string uid, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.PlanPause.PlanServices.SubscribeToPredefinedPlansRequest inValue = new LP.WSC.Micro.PlanPause.PlanServices.SubscribeToPredefinedPlansRequest();
             inValue.msisdn = msisdn;
-            inValue.accountNo = accountNo;
-            inValue.uid = uid;
             inValue.predefinedPlanId = predefinedPlanId;
             inValue.discountRangeId = discountRangeId;
             inValue.cardId = cardId;
@@ -5349,6 +5356,8 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             inValue.cardHolder = cardHolder;
             inValue.email = email;
             inValue.language = language;
+            inValue.accountNo = accountNo;
+            inValue.uid = uid;
             LP.WSC.Micro.PlanPause.PlanServices.SubscribeToPredefinedPlansResponse retVal = ((LP.WSC.Micro.PlanPause.PlanServices.IPlanServices)(this)).SubscribeToPredefinedPlans(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
@@ -5381,11 +5390,9 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             return base.Channel.Subscribe(request);
         }
         
-        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode Subscribe(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode Subscribe(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, LP.WSC.Micro.PlanPause.PlanServices.ePaymentMethod paymentMethod, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, string accountNo, string uid, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.PlanPause.PlanServices.SubscribeRequest inValue = new LP.WSC.Micro.PlanPause.PlanServices.SubscribeRequest();
             inValue.msisdn = msisdn;
-            inValue.accountNo = accountNo;
-            inValue.uid = uid;
             inValue.serviceIdList = serviceIdList;
             inValue.promotion = promotion;
             inValue.cardId = cardId;
@@ -5393,6 +5400,8 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             inValue.cardHolder = cardHolder;
             inValue.email = email;
             inValue.language = language;
+            inValue.accountNo = accountNo;
+            inValue.uid = uid;
             LP.WSC.Micro.PlanPause.PlanServices.SubscribeResponse retVal = ((LP.WSC.Micro.PlanPause.PlanServices.IPlanServices)(this)).Subscribe(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
@@ -5991,14 +6000,14 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             return base.Channel.SubscribeWithoutRetries(request);
         }
         
-        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeWithoutRetries(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
+        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeWithoutRetries(string msisdn, System.Collections.Generic.List<int> serviceIdList, int cardId, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, string accountNo, string uid, out decimal cardPaymentAmount, out decimal balanceDeductedAmount) {
             LP.WSC.Micro.PlanPause.PlanServices.SubscribeWithoutRetriesRequest inValue = new LP.WSC.Micro.PlanPause.PlanServices.SubscribeWithoutRetriesRequest();
             inValue.msisdn = msisdn;
-            inValue.accountNo = accountNo;
-            inValue.uid = uid;
             inValue.serviceIdList = serviceIdList;
             inValue.cardId = cardId;
             inValue.language = language;
+            inValue.accountNo = accountNo;
+            inValue.uid = uid;
             LP.WSC.Micro.PlanPause.PlanServices.SubscribeWithoutRetriesResponse retVal = ((LP.WSC.Micro.PlanPause.PlanServices.IPlanServices)(this)).SubscribeWithoutRetries(inValue);
             cardPaymentAmount = retVal.cardPaymentAmount;
             balanceDeductedAmount = retVal.balanceDeductedAmount;
@@ -6033,12 +6042,12 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
             return base.Channel.CheckAbilityToPurchaseServiceAsync(msisdn, serviceType, data);
         }
         
-        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeByTxdId(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId) {
-            return base.Channel.SubscribeByTxdId(msisdn, accountNo, uid, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
+        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode SubscribeByTxdId(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId, string accountNo, string uid) {
+            return base.Channel.SubscribeByTxdId(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId, accountNo, uid);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, string accountNo, string uid, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId) {
-            return base.Channel.SubscribeByTxdIdAsync(msisdn, accountNo, uid, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.ResultCode> SubscribeByTxdIdAsync(string msisdn, System.Collections.Generic.List<int> serviceIdList, LP.WSC.Micro.PlanPause.PlanServices.Promotion promotion, int cardId, string cardHolder, string email, LP.WSC.Micro.PlanPause.PlanServices.eLanguage language, int transactionId, string accountNo, string uid) {
+            return base.Channel.SubscribeByTxdIdAsync(msisdn, serviceIdList, promotion, cardId, cardHolder, email, language, transactionId, accountNo, uid);
         }
         
         public LP.WSC.Micro.PlanPause.PlanServices.ResultCode PayForEventByTxdId(string msisdn, string email, int cardId, int eventID, string paymentCom, LP.WSC.Micro.PlanPause.PlanServices.eServiceTypes eServiceType, int transactionId) {
@@ -6242,6 +6251,14 @@ namespace LP.WSC.Micro.PlanPause.PlanServices {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.IsCustomerSubscribedVOIPResponse> IsCustomerSubscribedVOIPAsync(LP.WSC.Micro.PlanPause.PlanServices.IsCustomerSubscribedVOIPRequest request) {
             return base.Channel.IsCustomerSubscribedVOIPAsync(request);
+        }
+        
+        public LP.WSC.Micro.PlanPause.PlanServices.ResultCode NotifyINEvent(string msisdn, string notificaitonId, System.Collections.Generic.Dictionary<string, string> param) {
+            return base.Channel.NotifyINEvent(msisdn, notificaitonId, param);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.PlanPause.PlanServices.ResultCode> NotifyINEventAsync(string msisdn, string notificaitonId, System.Collections.Generic.Dictionary<string, string> param) {
+            return base.Channel.NotifyINEventAsync(msisdn, notificaitonId, param);
         }
     }
 }

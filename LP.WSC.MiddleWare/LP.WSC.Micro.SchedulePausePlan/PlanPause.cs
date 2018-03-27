@@ -158,7 +158,7 @@ namespace LP.WSC.Micro.PlanPause
                 {
                     using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
                     {
-                        resultCode = Client.SubscribeWithoutRetries(MSISDN,string.Empty,registration.AccountNumber, planIDs.ToIntegerList(), usercrdit.CreditID, PlanServices.eLanguage.English, out CrditCard, out Balance);
+                        resultCode = Client.SubscribeWithoutRetries(MSISDN, planIDs.ToIntegerList(), usercrdit.CreditID, PlanServices.eLanguage.English, string.Empty, registration.AccountNumber, out CrditCard, out Balance);
                         if (resultCode.ErrorCode == "000")
                         {
                             registration.IsPlanPaused = false;

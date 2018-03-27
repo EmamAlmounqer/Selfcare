@@ -638,6 +638,31 @@ namespace LP.WSC.Core.POPlanServices
             return countriesList;
         }
 
+        public bool IsCustomerSubscribedToPlan(string msisdn, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                   return client.IsCustomerSubscribedToPlan(msisdn,null);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetCountriesWithOperators", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "ExternalProductAPIs-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetCountriesWithOperators", "", ex);
+            }
+            return false;
+        }
+
 
         private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {

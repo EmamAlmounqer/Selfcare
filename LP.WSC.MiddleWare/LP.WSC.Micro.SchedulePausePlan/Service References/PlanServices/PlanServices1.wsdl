@@ -444,6 +444,12 @@
   <wsdl:message name="IPlanServices_IsCustomerSubscribedVOIP_OutputMessage">
     <wsdl:part name="parameters" element="tns:IsCustomerSubscribedVOIPResponse" />
   </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyINEvent_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyINEvent" />
+  </wsdl:message>
+  <wsdl:message name="IPlanServices_NotifyINEvent_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyINEventResponse" />
+  </wsdl:message>
   <wsdl:portType name="IPlanServices">
     <wsdl:operation name="GetAvailableServices">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/GetAvailableServices" message="tns:IPlanServices_GetAvailableServices_InputMessage" />
@@ -728,6 +734,10 @@
     <wsdl:operation name="IsCustomerSubscribedVOIP">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIP" message="tns:IPlanServices_IsCustomerSubscribedVOIP_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIPResponse" message="tns:IPlanServices_IsCustomerSubscribedVOIP_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyINEvent">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanServices/NotifyINEvent" message="tns:IPlanServices_NotifyINEvent_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanServices/NotifyINEventResponse" message="tns:IPlanServices_NotifyINEvent_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="PlanServices" type="tns:IPlanServices">
@@ -1365,6 +1375,15 @@
     </wsdl:operation>
     <wsdl:operation name="IsCustomerSubscribedVOIP">
       <soap12:operation soapAction="http://tempuri.org/IPlanServices/IsCustomerSubscribedVOIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyINEvent">
+      <soap12:operation soapAction="http://tempuri.org/IPlanServices/NotifyINEvent" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
