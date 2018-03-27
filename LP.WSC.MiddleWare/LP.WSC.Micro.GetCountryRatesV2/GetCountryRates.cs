@@ -20,6 +20,8 @@ namespace LP.WSC.Micro.GetCountryRatesV2
         /// <param name="iso3">ex: JOR</param>
         /// <param name="code"></param>
         /// <returns></returns>
+        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
+
         public GetCountryRatesResponse _GetCountryRates(string iso3, out int code)
         {
             LP.WSC.Core.CRMIntegration.OutgoingintlPAYGResponse OutgoingintlPAYG = new Core.CRMIntegration.OutgoingintlPAYGResponse();
@@ -32,7 +34,7 @@ namespace LP.WSC.Micro.GetCountryRatesV2
             var OutgoingCallRates = new Outgoingcallrates();
             var otheroperators = new CarrierRating();
             var OtherCarriers = new List<string>();
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+    
             var PreferedCarriers = new List<string>();
             List<Service> AvailableService = null;
             if (!string.IsNullOrEmpty(iso3))
@@ -49,7 +51,7 @@ namespace LP.WSC.Micro.GetCountryRatesV2
             {
                 ResultCode resultCode;
                 CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
-                AvailableService = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.PAYG } }, out resultCode);
+                AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.PAYG } }, out resultCode);
             }
 
             var OutgoingintlCountry = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == iso3);
@@ -95,7 +97,7 @@ namespace LP.WSC.Micro.GetCountryRatesV2
             var firstOperator = OutgoingintlCountry.Operators.FirstOrDefault();
             if (firstOperator != null)
             {
-                PreferedCarriers = OutgoingintlCountry.Operators.Select(x => x.Name).ToList();
+                PreferedCarriers = OutgoingintlCountry.Operators.Select(x => x.Name).Distinct().ToList();
 
                 var CallbacktoUAE = AvailableService.FirstOrDefault(x => x.ZoneId == firstOperator.ZoneId && x.RoamingRateType == ((int)roamingratetype.CallbacktoUAE).ToString());
                 var Callinsidevisitedcountry = AvailableService.FirstOrDefault(x => x.ZoneId == firstOperator.ZoneId && x.RoamingRateType == ((int)roamingratetype.Callinsidevisitedcountry).ToString());

@@ -91,8 +91,6 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="predefinedPlanId" type="xs:int" />
         <xs:element minOccurs="0" name="discountRangeId" nillable="true" type="xs:int" />
         <xs:element minOccurs="0" name="cardId" type="xs:int" />
@@ -100,6 +98,8 @@
         <xs:element minOccurs="0" name="cardHolder" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
         <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="language" type="q15:eLanguage" />
+        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -131,8 +131,6 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
         <xs:element xmlns:q19="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIdList" nillable="true" type="q19:ArrayOfint" />
         <xs:element xmlns:q20="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="promotion" nillable="true" type="q20:Promotion" />
         <xs:element minOccurs="0" name="cardId" type="xs:int" />
@@ -140,6 +138,8 @@
         <xs:element minOccurs="0" name="cardHolder" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
         <xs:element xmlns:q22="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="language" type="q22:eLanguage" />
+        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -838,11 +838,11 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
         <xs:element xmlns:q96="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIdList" nillable="true" type="q96:ArrayOfint" />
         <xs:element minOccurs="0" name="cardId" type="xs:int" />
         <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="language" type="q97:eLanguage" />
+        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -905,8 +905,6 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
         <xs:element xmlns:q104="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="serviceIdList" nillable="true" type="q104:ArrayOfint" />
         <xs:element xmlns:q105="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="promotion" nillable="true" type="q105:Promotion" />
         <xs:element minOccurs="0" name="cardId" type="xs:int" />
@@ -914,6 +912,8 @@
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
         <xs:element xmlns:q106="http://schemas.datacontract.org/2004/07/Virgin.Plans.DataContracts" minOccurs="0" name="language" type="q106:eLanguage" />
         <xs:element minOccurs="0" name="transactionId" type="xs:int" />
+        <xs:element minOccurs="0" name="accountNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1164,6 +1164,22 @@
       <xs:sequence>
         <xs:element xmlns:q133="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="IsCustomerSubscribedVOIPResult" nillable="true" type="q133:ResultCode" />
         <xs:element minOccurs="0" name="isCustomerSubscribed" type="xs:boolean" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyINEvent">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="notificaitonId" nillable="true" type="xs:string" />
+        <xs:element xmlns:q134="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="param" nillable="true" type="q134:ArrayOfKeyValueOfstringstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyINEventResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q135="http://schemas.datacontract.org/2004/07/VMSA.Common.ErrorHandling" minOccurs="0" name="NotifyINEventResult" nillable="true" type="q135:ResultCode" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

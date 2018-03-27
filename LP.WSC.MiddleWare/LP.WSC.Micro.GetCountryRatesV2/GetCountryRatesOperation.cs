@@ -12,29 +12,20 @@ namespace LP.WSC.Micro.GetCountryRatesV2
 
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             int code;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            result = GetCountryRatesobj._GetCountryRates(iso3, out code);
+            if (code == 0)
             {
-                result = GetCountryRatesobj._GetCountryRates(iso3, out code);
-
-                if (code == 0)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return result;
-                }
-                else if (code == -1)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.InvalidISO3].Result;
-                    return result;
-                }
-                else
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                    return result;
-                }
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return result;
+            }
+            else if (code == -1)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.InvalidISO3].Result;
+                return result;
             }
             else
             {
-                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 return result;
             }
         }

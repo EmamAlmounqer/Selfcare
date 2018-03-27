@@ -169,6 +169,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 {
                     if (external.BookingExpiryDate > DateTime.Now && external.ReservationStatus == (int)ReservationType.MNPInitial)
                     {
+                        if (external.RegId == RegId)
+                        {
+                            responseCode = 0;
+                            return true;
+                        }
                         responseCode = 11;
                         return false;
                     }
@@ -259,7 +264,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     RandomNumbers = activeNumber;
                     bookingCode = activeNumber.NumberBookingCode;
                     MNPStaging MNPStagingobj = new MNPStaging() { CreationDate = DateTime.Now, MSISDN = externalNumber, RegId = RegId, BookedNumberId = RandomNumbers.ID, Opreator = (byte)operatorId, Status = (byte)MNPStatus.Pending };
-
+                  
                     MNPChangeNumberLog MNPChangeNumberLogObj = new MNPChangeNumberLog()
                     {
                         BookedNumbers = RandomNumbers.BookedNumber,
@@ -272,6 +277,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     db.MNPChangeNumberLog.Add(MNPChangeNumberLogObj);
                     db.MNPStaging.Add(MNPStagingobj);
                     db.SaveChanges();
+                    bookedNumber.TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted;
                 }
                 #region ReserveExternalNumber
                 Booked_Numbers ExternalNumber = new Booked_Numbers();

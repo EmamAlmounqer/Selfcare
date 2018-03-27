@@ -16,6 +16,7 @@ using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Micro.NBO.ReserveNumbers;
 using System.ServiceModel;
 using System.ServiceModel.Web;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.ActivationSIM
 {
@@ -27,6 +28,8 @@ namespace LP.WSC.Micro.ActivationSIM
         private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string InitialReserveForOwnedNumberPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveForOwnedNumberPeriod"];
         private string CRMBlockedReason = System.Configuration.ConfigurationManager.AppSettings["CRMBlockedReason"];
+        private bool _SREWrapperFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SREWrapperFlag"] ??"false");
+
 
         /// <summary>
         /// Activation SIM 
@@ -203,16 +206,34 @@ namespace LP.WSC.Micro.ActivationSIM
                     {
                         try
                         {
-                            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+                            if (_SREWrapperFlag)
                             {
-                                client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, null, out IsCustomerSubscribed);
-                                if (IsCustomerSubscribed)
+                                ResultCode resultCode;
+                                using (POPlanServices client = new POPlanServices())
                                 {
-                                    status = PostSignupProcessingStatus.Completed;
+                                    if (client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, out resultCode))
+                                    {
+                                        status = PostSignupProcessingStatus.Completed;
+                                    }
+                                    else
+                                    {
+                                        status = PostSignupProcessingStatus.InProgress;
+                                    }
                                 }
-                                else
+                            }
+                            else
+                            {
+                                using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
                                 {
-                                    status = PostSignupProcessingStatus.InProgress;
+                                    client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, null, out IsCustomerSubscribed);
+                                    if (IsCustomerSubscribed)
+                                    {
+                                        status = PostSignupProcessingStatus.Completed;
+                                    }
+                                    else
+                                    {
+                                        status = PostSignupProcessingStatus.InProgress;
+                                    }
                                 }
                             }
                         }
