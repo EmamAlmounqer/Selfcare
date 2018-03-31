@@ -403,11 +403,12 @@ namespace LP.WSC.Micro.GetPlansV5
             {
                 responseCode = "000";
                 Core.POPlanServices.ResultCode resultCode;
+                var checkAbilityForDoubleDataPromotion = client.CheckAbilityForPromotion(client.GetProductCode(regId), DoubleDataID, MSISDN, new List<int>(), out resultCode);
                 return new DataContract.GetPlans.IsEligibleForDoublingDataOffer
                 {
-                    IsEligible = client.CheckAbilityForPromotion(client.GetProductCode(regId), DoubleDataID, MSISDN, new List<int>(), out resultCode).IsAllowed,
+                    IsEligible = checkAbilityForDoubleDataPromotion.IsAllowed,
                     IsEligibleForBoosterDataDoubling = client.CheckAbilityForPromotion(client.GetProductCode(regId),BoostreDoubleID, MSISDN, new List<int>(), out resultCode).IsAllowed,
-                    IsLastRenewalWithDataDoubling = client.CheckAbilityForPromotion(client.GetProductCode(regId), DoubleDataID, MSISDN, new List<int>(), out resultCode).IsAllowed
+                    IsLastRenewalWithDataDoubling = checkAbilityForDoubleDataPromotion.AppliedForLastRenewal
                 };
             }
         }

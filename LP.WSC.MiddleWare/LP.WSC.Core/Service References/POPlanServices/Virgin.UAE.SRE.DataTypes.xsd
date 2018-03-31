@@ -109,6 +109,7 @@
   <xs:element name="eChannel" nillable="true" type="tns:eChannel" />
   <xs:complexType name="PromotionBenefit">
     <xs:sequence>
+      <xs:element minOccurs="0" name="AppliedForLastRenewal" type="xs:boolean" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />

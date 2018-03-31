@@ -691,7 +691,7 @@ namespace LP.WSC.Core.Utilites
                     string message = string.Empty;
                     CheckBlackList checkBlackList = new CheckBlackList();
                     bool result = checkBlackList.BlackListChecking(user.CustomerID, out message);
-                    if (!result)
+                    if (result)
                     {
                         IsCustomerBlacklisted = true;
                     }

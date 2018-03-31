@@ -154,11 +154,6 @@ namespace LP.WSC.Micro.Login
 
                             #endregion UpdateProfile
                         };
-                        if (CustomerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
-                        {
-                            UserProfileData.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                            return Response;
-                        }
                         using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
                         {
                             UserCreditCard card = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == user.ID && p.IsActive);
@@ -362,11 +357,6 @@ namespace LP.WSC.Micro.Login
                 return logindata;
             }
             logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
-            if (!userdata.Response.IsSuccess)
-            {
-                logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                return logindata;
-            }
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
                 userdata = new UserProfileData { EmailAddress = Email };
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)

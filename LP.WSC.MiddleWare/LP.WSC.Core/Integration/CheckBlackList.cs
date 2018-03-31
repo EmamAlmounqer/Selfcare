@@ -18,34 +18,24 @@ namespace LP.WSC.Core.Integration
                 ReadCustomerResponse ReadCustomer = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = CustomerID });
                 if (ReadCustomer != null && ReadCustomer.Data != null)
                 {
-                    using (BlackListingCheck.BlackListingCheckClient client = new BlackListingCheck.BlackListingCheckClient())
+                    if (ReadCustomer.Data.verificationstatus == "blacklisted")
                     {
-                        BlackListingCheck.eIDType IdType;
-                        if (ReadCustomer.Data.idtype == BlackListingCheck.eIDType.Passport.ToString().ToLower())
-                            IdType = BlackListingCheck.eIDType.Passport;
-                        else if (ReadCustomer.Data.idtype == BlackListingCheck.eIDType.EmiratesID.ToString().ToLower())
-                            IdType = BlackListingCheck.eIDType.EmiratesID;
-                        else
-                            IdType = BlackListingCheck.eIDType.GCCID;
-                        if (!string.IsNullOrEmpty(ReadCustomer.Data.idnumber))
-                        {
-                            bool result = client.CheckBlacklistedCustomer(ReadCustomer.Data.firstname, ReadCustomer.Data.lastname, DateTime.Now, IdType, ReadCustomer.Data.idnumber, ReadCustomer.Data.nationality, out message);
-                            return result;
-                        }
-                        else
-                        {
-                            message = string.Empty;
-                            return true;
-                        }
+                        message = string.Empty;
+                        return true;
                     }
                 }
-                message = "failed to read customer data";
+                else
+                {
+                    message = "failed to read customer data";
+                    return false;
+                }
+                message = string.Empty;
                 return false;
             }
             else
             {
                 message = string.Empty;
-                return true;
+                return false;
             }
         }
     }
