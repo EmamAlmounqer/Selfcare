@@ -797,6 +797,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOIP_RENEWAL = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PAUSE_PLAN = 27,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1882,6 +1885,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOIP_RENEWAL = 26,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PAUSE_PLAN = 27,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
