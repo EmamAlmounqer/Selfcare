@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
             List<Core.ExternalProductAPIs.Country> Countries = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.DATA_ROM, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
-                foreach (var items in Countries)
+                foreach (var items in Countries.Where(p=>p.Operators.Count>0))
                 {
                     regionsandCountriesObj.Countries = items.CountryCodeISO3;
                     foreach (var item in items.Operators)

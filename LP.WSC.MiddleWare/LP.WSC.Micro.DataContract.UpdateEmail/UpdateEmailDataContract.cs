@@ -9,17 +9,15 @@ namespace LP.WSC.Micro.DataContract.UpdateEmail
     public class booleanResult : ReturnResponse
     {
     }
-    [Serializable]
-    [DataContract]
-    public enum MonitoredProcesses
+
+    public class APIResponse
     {
-        [EnumMember]
-        resetPassword = 1,
-        [EnumMember]
-        changePassword = 2,
-        [EnumMember]
-        login = 3,
-        [EnumMember]
-        UpadateEamil = 4,
+        public string result { get; set; }
+        public string reason { get; set; }
+        public bool role { get; set; }
+        public bool free { get; set; }
+        public string email { get; set; }
+        public bool success { get; set; }
     }
+
 }
