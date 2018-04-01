@@ -213,6 +213,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             {
                 try
                 {
+                    var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                     if (number != null)
                     {
@@ -264,7 +265,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                     Services = planServices.GetServices(new ServiceRequest { MSISDN = number?.BookedNumber, ProductCode = planServices.GetProductCode(regId) }, out resultCode);
                     List<int> PlanIDs = new List<int>();
-                    amount = GetPlanPrice(regId, Services, out PlanIDs);
+                    amount = GetPlanPrice(regId, Services, userReg.Email, userReg.AccountNumber, out PlanIDs);
                     foreach (int item in PlanIDs.OrderBy(p => p))
                     {
                         if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceTypeId == Core.POPlanServices.eServiceType.DATA))
@@ -291,7 +292,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                         responseCode = ResponseCode.NoPlansSelected;
                         return CreditCard;
                     }
-                    var userReg = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
                         responseCode = ResponseCode.EmailIsNullOrEmpty;
@@ -709,7 +709,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
         /// <param name="regId"></param>
         /// <param name="planIds"></param>
         /// <returns></returns>
-        private decimal GetPlanPrice(int regId, List<Core.POPlanServices.Service> services, out List<int> planIds)
+        private decimal GetPlanPrice(int regId, List<Core.POPlanServices.Service> services,string email,string crmAccountNumber, out List<int> planIds)
         {
             PlanPrice planPrice = null;
             POPlanServices POPlanServices = new POPlanServices();
@@ -736,11 +736,11 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.RegisterCCWVerify.PromoDiscountType.AmountDiscount)))
                     {
                         PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.Code == bookednumber.PromoCode.Code && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), Promotion = new PromotionRequest { PromotionId = (int)promocode?.PromoDiscount?.PricingEquationID } }, out resultCode);
+                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), Promotion = new PromotionRequest { PromotionId = (int)promocode?.PromoDiscount?.PricingEquationID }, CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber }, paymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard }, out resultCode);
                     }
                     else
                     {
-                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList() }, out resultCode);
+                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo() { MSISDN = bookednumber.BookedNumber, ProductCode = POPlanServices.GetProductCode(regId), Email = email, UID = crmAccountNumber },paymentMethod=Core.POPlanServices.ePaymentMethod.CreditCard}, out resultCode);
                     }
                 }
             }
