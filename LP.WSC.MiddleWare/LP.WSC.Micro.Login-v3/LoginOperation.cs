@@ -157,7 +157,7 @@ namespace LP.WSC.Micro.LoginV3
                         };
                         if (CustomerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
                         {
-                            UserProfileData.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                            Response.loginStatus = LoginStatus.Faild;
                             return Response;
                         }
                         using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
@@ -314,7 +314,8 @@ namespace LP.WSC.Micro.LoginV3
                             if (regresult.Response.IsSuccess)
                             {
                                 HttpClientContext.Add("ResponseCode", "9");
-                                UserProfileData userdata = null;
+                                UserProfileData userdata = new UserProfileData();
+                                userdata.Response= (new ValidationMsg())[ResponseCode.Success].Result;
                                 return CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
                             }
                         }
@@ -362,11 +363,6 @@ namespace LP.WSC.Micro.LoginV3
                 return logindata;
             }
             logindata.ValidationResponse = CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
-            if (!userdata.Response.IsSuccess)
-            {
-                logindata.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                return logindata;
-            }
             if (string.IsNullOrEmpty(userdata?.EmailAddress))
                 userdata = new UserProfileData { EmailAddress = Email };
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Faild)

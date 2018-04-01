@@ -179,11 +179,6 @@
     <Compile Include="SecurityManagement\ConfigurationEncryptor.cs" />
     <Compile Include="SecurityManagement\CustomMembershipProvider.cs" />
     <Compile Include="SecurityManagement\RijndaelManagedEncryption.cs" />
-    <Compile Include="Service References\BlackListingCheck\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service References\CASService\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -297,19 +292,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
-    <None Include="Service References\BlackListingCheck\BlackListingCheck.wsdl" />
-    <None Include="Service References\BlackListingCheck\BlackListingCheck.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BlackListingCheck\BlackListingCheck1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BlackListingCheck\BlackListingCheck2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\BlackListingCheck\LP.WSC.Core.BlackListingCheck.CheckBlacklistedCustomerResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
     <None Include="Service References\CASService\ActivationSIM.wsdl" />
     <None Include="Service References\CASService\ActivationSIM.xsd">
       <SubType>Designer</SubType>
@@ -708,10 +690,10 @@
     <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Arrays1.xsd">
+    <None Include="Service References\POPlanServices\Arrays.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\LP.PaymentManagement.DataContracts1.xsd">
+    <None Include="Service References\POPlanServices\LP.PaymentManagement.DataContracts.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo.datasource">
@@ -775,26 +757,26 @@
     <None Include="Service References\POPlanServices\PlanService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service1.wsdl" />
-    <None Include="Service References\POPlanServices\service2.xsd">
+    <None Include="Service References\POPlanServices\service.wsdl" />
+    <None Include="Service References\POPlanServices\service.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service21.xsd">
+    <None Include="Service References\POPlanServices\service1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
+    <None Include="Service References\POPlanServices\System.Collections.Generic.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.ProductOffering.DataTypes.DataModels1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.ProductOffering.DataTypes.DataModels.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.Common1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.Common.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.DataTypes1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.DataTypes.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.IntegrationProxy1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.IntegrationProxy.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">
@@ -890,7 +872,6 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\BlackListingCheck\" />
     <WCFMetadataStorage Include="Service References\CASService\" />
     <WCFMetadataStorage Include="Service References\CommitReservation\" />
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
@@ -948,21 +929,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Service References\CASService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BlackListingCheck\BlackListingCheck.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BlackListingCheck\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BlackListingCheck\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\BlackListingCheck\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>

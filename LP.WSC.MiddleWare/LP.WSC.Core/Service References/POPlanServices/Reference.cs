@@ -958,6 +958,9 @@ namespace LP.WSC.Core.POPlanServices {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AppliedForLastRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DiscountAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -988,6 +991,19 @@ namespace LP.WSC.Core.POPlanServices {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AppliedForLastRenewal {
+            get {
+                return this.AppliedForLastRenewalField;
+            }
+            set {
+                if ((this.AppliedForLastRenewalField.Equals(value) != true)) {
+                    this.AppliedForLastRenewalField = value;
+                    this.RaisePropertyChanged("AppliedForLastRenewal");
+                }
             }
         }
         
@@ -2401,6 +2417,9 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal VATPercentageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool VisibleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.Zone ZoneField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2789,6 +2808,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.VATPercentageField.Equals(value) != true)) {
                     this.VATPercentageField = value;
                     this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool Visible {
+            get {
+                return this.VisibleField;
+            }
+            set {
+                if ((this.VisibleField.Equals(value) != true)) {
+                    this.VisibleField = value;
+                    this.RaisePropertyChanged("Visible");
                 }
             }
         }
