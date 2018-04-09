@@ -85,10 +85,15 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
 
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<Booked_Numbers> externalNumbers = new List<Booked_Numbers>();
+            bool isCustomerAssisted = false;
             using (WSCEntities context = new WSCEntities())
             {
                 numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && x.ReservationStatus == (int)resType && x.BookingExpiryDate > DateTime.Now) || (x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1)).ToList<Booked_Numbers>();
                 externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
+                if (!context.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
+                {
+                    isCustomerAssisted = true;
+                }
             }
 
             List<BookedNumberOld> response = new List<BookedNumberOld>();
@@ -150,7 +155,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                         }
                         if (number.ReservationStatus == (int)ReservationType.commit && number.BookingStatus == 1)
                         {
-                            bookedNumber.TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.InProgress;
+                            bookedNumber.TransferStatus = isCustomerAssisted ? bookedNumber.TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted : (int)LP.WSC.Core.Utilites.TransferStatus.InProgress;
                         }
                         if (number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.Termination)
                         {

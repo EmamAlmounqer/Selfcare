@@ -172,10 +172,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         if (external.RegId == RegId)
                         {
                             responseCode = 0;
-                            return true;
                         }
-                        responseCode = 11;
-                        return false;
+                        else
+                        {
+                            responseCode = 11;
+                            return false;
+                        }
                     }
                 }
 

@@ -4,6 +4,7 @@ using System.Linq;
 using LP.WSC.Core.Utilites;
 using System.Configuration;
 using LP.WSC.Core.MNPValidation;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.VerifyMNPNumbers
 {
@@ -14,6 +15,13 @@ namespace LP.WSC.Micro.VerifyMNPNumbers
         public bool checkVerifyMNP(string externalNumber, int @operator, out int responseCode)
         {
             MNPValidation mnpvalidation = new MNPValidation();
+
+            int? RegId=null;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                RegId = int.Parse(ClientContext.Instance["RegId"]);
+            }
+
             using (WSCEntities db = new WSCEntities())
             {
                 if (externalNumber.StartsWith("+"))
@@ -32,8 +40,14 @@ namespace LP.WSC.Micro.VerifyMNPNumbers
                 if (result == 0 || Convert.ToBoolean(MNP_Flag))
                 {
                     Booked_Numbers ExternalNumber = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.BookedNumber == externalNumber);
-                    if (ExternalNumber != null )
+                    if (ExternalNumber != null)
                     {
+                        if (ExternalNumber.ReservationStatus == (int)ReservationType.MNPInitial && ExternalNumber.RegId == RegId)
+                        {
+                                responseCode = 0;
+                                return true;
+                        }
+
                         if ((ExternalNumber.ReservationStatus == (int)ReservationType.commit || ExternalNumber.ReservationStatus == (int)ReservationType.initial || ExternalNumber.ReservationStatus == (int)ReservationType.MNPInitial || ExternalNumber.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
                         {
                             responseCode = -1;
