@@ -61,6 +61,18 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
                     return Result;
                 }
                 Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+
+                if (ActiveNumber!=null && MSISDN == ActiveNumber.BookedNumber)
+                {
+                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == ActiveNumber.ID && p.ReservationStatus==(int)ReservationType.MNPInitial);
+                    if (MNPNumber != null)
+                    {
+                        MNPNumber.ReservationStatus = (int)ReservationType.cancel;
+                        MNPNumber.CancelReservationTime = DateTime.Now;
+                        db.SaveChanges();
+                    }
+                }
+
                 var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
                 int responseCode = -1;
                 bool isNumberReserved = false;
