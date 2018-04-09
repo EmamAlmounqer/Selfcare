@@ -13,7 +13,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "iso3", iso3 } };
-
             GetCountryRatesResponse returnParam = new GetCountryRatesResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -21,7 +20,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 {
                     using (GetCountryRatesOperation opration = new GetCountryRatesOperation())
                     {
-
                         returnParam = opration.GetCountryRates(iso3);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCountryRates");
@@ -66,7 +64,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "lang", lang } };
-
             GetInternationalPlanCountriesResponse returnParam = new GetInternationalPlanCountriesResponse();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -74,7 +71,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 {
                     using (GetCountryRatesOperation opration = new GetCountryRatesOperation())
                     {
-
                         returnParam = opration.GetInternationalPlanCountries(lang);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetInternationalPlanCountries");
@@ -108,7 +104,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return returnParam;
                 }

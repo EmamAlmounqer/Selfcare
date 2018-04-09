@@ -18,40 +18,34 @@ namespace LP.WSC.Micro.GetCountryRates
         public GetCountryRatesResponse GetCountryRates(string iso3)
         {
             GetCountryRatesResponse result = new GetCountryRatesResponse();
-
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             int code;
-       
-                result = GetCountryRatesobj._GetCountryRates(iso3, out code);
+            result = GetCountryRatesobj._GetCountryRates(iso3, out code);
 
-                if (code == 0)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    return result;
-                }
-                else if (code == -1)
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.InvalidISO3].Result;
-                    return result;
-                }
-                else
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                    return result;
-                }
-         
+            if (code == 0)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return result;
+            }
+            else if (code == -1)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.InvalidISO3].Result;
+                return result;
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return result;
+            }
         }
 
 
         public GetInternationalPlanCountriesResponse GetInternationalPlanCountries(string lang)
         {
             GetInternationalPlanCountriesResponse result = new GetInternationalPlanCountriesResponse();
-
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             int code;
-
-            result.Country = GetCountryRatesobj.GetCountries(lang,out code);
-
+            result.Country = GetCountryRatesobj.GetCountries(lang, out code);
             if (code == 0)
             {
                 result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -62,8 +56,6 @@ namespace LP.WSC.Micro.GetCountryRates
                 result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
                 return result;
             }
-
         }
-
     }
 }

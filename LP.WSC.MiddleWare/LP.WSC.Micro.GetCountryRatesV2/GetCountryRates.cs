@@ -1,14 +1,12 @@
 ﻿using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetCountryRates;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Web;
 
 namespace LP.WSC.Micro.GetCountryRatesV2
 {
@@ -24,17 +22,11 @@ namespace LP.WSC.Micro.GetCountryRatesV2
 
         public GetCountryRatesResponse _GetCountryRates(string iso3, out int code)
         {
-            LP.WSC.Core.CRMIntegration.OutgoingintlPAYGResponse OutgoingintlPAYG = new Core.CRMIntegration.OutgoingintlPAYGResponse();
-            //  OutgoingintlPAYG = LP.WSC.Core.CRMIntegration.CRMWrapper.OutgoingintlPAYG();
-
-            LP.WSC.Core.CRMIntegration.RoamingintlPAYGResponse RoamingintlPAYG = new Core.CRMIntegration.RoamingintlPAYGResponse();
-            // RoamingintlPAYG = LP.WSC.Core.CRMIntegration.CRMWrapper.RoamingintlPAYG();
             var GetCountryRatesResponseobj = new GetCountryRatesResponse();
             var PreferedCarriersRating = new CarrierRating();
             var OutgoingCallRates = new Outgoingcallrates();
             var otheroperators = new CarrierRating();
             var OtherCarriers = new List<string>();
-    
             var PreferedCarriers = new List<string>();
             List<Service> AvailableService = null;
             if (!string.IsNullOrEmpty(iso3))
@@ -53,14 +45,11 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 CountriesWithOperators = client.GetCountriesWithOperators(Core.ExternalProductAPIs.eServiceType.VOICE_OUT_ROM, out resultCode);
                 AvailableService = client.GetServices(new ServiceRequest { ProductCode = DefaultProduct, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.PAYG } }, out resultCode);
             }
-
             var OutgoingintlCountry = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == iso3);
-            //var RoamingintlPAYGCountry = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == iso3);
             if (OutgoingintlCountry != null)
             {
-                var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceTypeId == eServiceType.VOICE_INT && x.ZoneId==OutgoingintlCountry.ZoneId);
+                var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceTypeId == eServiceType.VOICE_INT && x.ZoneId == OutgoingintlCountry.ZoneId);
                 var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceTypeId == eServiceType.SMS_INT && x.ZoneId == OutgoingintlCountry.ZoneId);
-
 
                 if (OutgoingintlCallPricing != null)
                 {
@@ -93,12 +82,10 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 code = -1;
                 return GetCountryRatesResponseobj;
             }
-
             var firstOperator = OutgoingintlCountry.Operators.FirstOrDefault();
             if (firstOperator != null)
             {
                 PreferedCarriers = OutgoingintlCountry.Operators.Select(x => x.Name).Distinct().ToList();
-
                 var CallbacktoUAE = AvailableService.FirstOrDefault(x => x.ZoneId == firstOperator.ZoneId && x.RoamingRateType == ((int)roamingratetype.CallbacktoUAE).ToString());
                 var Callinsidevisitedcountry = AvailableService.FirstOrDefault(x => x.ZoneId == firstOperator.ZoneId && x.RoamingRateType == ((int)roamingratetype.Callinsidevisitedcountry).ToString());
                 var Calltoanothercountry = AvailableService.FirstOrDefault(x => x.ZoneId == firstOperator.ZoneId && x.RoamingRateType == ((int)roamingratetype.Calltoanothercountry).ToString());
@@ -137,28 +124,25 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                         Currency = SendingSMS?.Currency,
                         Unit = GetUnit(SendingSMS?.Unit)
                     },
-
                     ToAnotherCountryPrice = new Price
                     {
                         Amount = (float)Calltoanothercountry?.ServiceCost,
                         Currency = Calltoanothercountry?.Currency,
                         Unit = GetUnit(Calltoanothercountry?.Unit)
                     },
-
                 };
             }
-                GetCountryRatesResponseobj = new GetCountryRatesResponse
+            GetCountryRatesResponseobj = new GetCountryRatesResponse
+            {
+                OutgoingCallRates = OutgoingCallRates,
+                RoamingCallsRates = new Roamingcallsrates
                 {
-                    OutgoingCallRates = OutgoingCallRates,
-                    RoamingCallsRates = new Roamingcallsrates
-                    {
-                        OtherCarriers = OtherCarriers,
-                        OtherCarriersRating = otheroperators,
-                        PreferedCarriers = PreferedCarriers,
-                        PreferedCarriersRating = PreferedCarriersRating
-                    },
-                };
-            
+                    OtherCarriers = OtherCarriers,
+                    OtherCarriersRating = otheroperators,
+                    PreferedCarriers = PreferedCarriers,
+                    PreferedCarriersRating = PreferedCarriersRating
+                },
+            };
             if (OutgoingintlCountry != null)
             {
                 GetCountryRatesResponseobj.CountryCode = OutgoingintlCountry.CountryCodeISO3;
@@ -170,7 +154,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
             }
             code = 0;
             return GetCountryRatesResponseobj;
-
         }
         public string GetUnit(eMeasurementUnit? unit)
         {
@@ -178,7 +161,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 return "min";
             if (unit == eMeasurementUnit.SMSs)
                 return "sms";
-
             return unit?.ToString().ToLower();
         }
         /// <summary>
