@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
-        public RegisterResponse Register(string email,string productCode)
+        public RegisterResponse Register(string email, string productCode)
         {
             RegisterResponse booleanResultobj = new RegisterResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
@@ -541,7 +541,7 @@ namespace LP.WSC.Micro.ExternalApis
             return GetOngoingDeliveryResponseobj;
         }
 
-        public RegisterResponse Register(string email, string contactNumber,string productCode)
+        public RegisterResponse Register(string email, string contactNumber, string productCode)
         {
             RegisterResponse booleanResultobj = new RegisterResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
@@ -810,5 +810,32 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+        public booleanResult VVIPSignUp(string msisdn, string email)
+        {
+            var externalApi = new ExternalApis();
+            booleanResult response = new booleanResult();
+            response = externalApi.VVIPSignUp(msisdn, email);
+            return response;
+        }
+
+
+
+        public booleanResult UpdateProduct(string productCode, string email)
+        {
+            var externalApi = new ExternalApis();
+            booleanResult response = new booleanResult();
+            response = externalApi.UpdateProduct(productCode, email);
+            return response;
+        }
+
+
+        public TerminationAccounts TerminationAccounts(List<AccountDetails> accounts)
+        {
+            var externalApi = new ExternalApis();
+            TerminationAccounts response = new TerminationAccounts();
+            response.TerminationResult = externalApi.TerminationAccounts(accounts);
+            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
     }
 }

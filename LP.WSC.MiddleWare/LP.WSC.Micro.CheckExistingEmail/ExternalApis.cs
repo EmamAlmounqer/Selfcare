@@ -16,6 +16,8 @@ using System.IO;
 using CallDeliveryAPIs;
 using System.Data.SqlClient;
 using System.Data;
+using LP.WSC.Core;
+using LP.WSC.NobillCommunicator.NumberManagementCalls;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -41,7 +43,8 @@ namespace LP.WSC.Micro.ExternalApis
         private int _timeOfDeliveryInMinForCustomerHasSIM = Convert.ToInt32(ConfigurationManager.AppSettings.Get("TimeOfDeliveryInMinForCustomerHasSIM") ?? "240");
         private const int _zero = 0;
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
-
+        private  string VVIPReservePeriod = System.Configuration.ConfigurationManager.AppSettings["VVIPReservePeriod"];
+        
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
 
@@ -225,7 +228,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount);
                                 promoCode = bookednumbers;
                             }
-                            if(!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
+                            if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
                             {
                                 SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
                             }
@@ -291,11 +294,11 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             SavedPlanResponseObj.PaymentTransactionId = saveplan.ServicePayment.PaymentTransactionId;
                         }
-                       
+
                         else
                         {
                             ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                            if(servicePayment != null)
+                            if (servicePayment != null)
                             {
                                 SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
                             }
@@ -492,7 +495,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         CustomerDetailsResponseobj.ProductCode = DefaultProduct;
                     }
-                    
+
                     responseCode = 0;
                     CustomerDetailsResponseobj.RegistrationDate = UserReg.DateTime;
                     CustomerDetailsResponseobj.DeviceId = UserReg.DeviceId;
@@ -1523,6 +1526,69 @@ namespace LP.WSC.Micro.ExternalApis
                 CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
                 responseCode = 0;
                 return true;
+            }
+        }
+
+
+
+
+        public List<TerminationResult> TerminationAccounts(List<AccountDetails> accounts)
+        {
+            List<TerminationResult> Results = new List<TerminationResult>();
+            int responseCode = 0;
+            bool firstMatch = false;
+            using (var db = new WSCEntities())
+            {
+                foreach (var account in accounts)
+                {
+                    var registration = db.Registration.FirstOrDefault(x => x.Email == account.Email);
+                    if (registration == null)
+                    {
+                        Results.Add(new TerminationResult { Email = account.Email, Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result });
+                        continue;
+                    }
+                    var bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.commit).ToList();
+                    if (bookedNumbers != null && bookedNumbers.Any())
+                    {
+                        foreach (var bookedNumber in bookedNumbers)
+                        {
+                            if (bookedNumber.BookingStatus == 1)
+                            {
+                                var casService = new Core.Integration.CAS_ServicesIntegration();
+                                var terminateCustomerResponse = casService.TerminateCustomer(bookedNumber.BookedNumber);
+                                if (terminateCustomerResponse == null || string.IsNullOrEmpty(terminateCustomerResponse.Code) || terminateCustomerResponse.Code != "0")
+                                {
+                                    Results.Add(new TerminationResult { Email = account.Email, Response = (new ValidationMsg())[ResponseCode.ActiveNumberWasNotTerminated].Result });
+                                    firstMatch = true;
+                                    break;
+                                }
+                            }
+                            else
+                            {
+                                CancelCommitedNumber(bookedNumber.BookedNumber, out responseCode);
+                            }
+                        }
+                        if (firstMatch)
+                        {
+                            continue;
+                        }
+                    }
+                    registration.IsActive = false;
+                    registration.TerminationDate = DateTime.Now;
+                    registration.AccountStatus = (int)AccountStatus.Terminated;
+                    registration.TerminationReason = account.TerminationReason;
+                    var userCreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == registration.ID && x.IsActive);
+                    if (userCreditcard != null)
+                    {
+                        userCreditcard.IsActive = false;
+                    }
+                    db.SaveChanges();
+                    CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                    CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                    CRMWrapper.DeleteCustomer(new DeleteCustomerRequest { contactid = registration?.CustomerID ?? "" });
+                    Results.Add(new TerminationResult { Email = account.Email, Response = (new ValidationMsg())[ResponseCode.Success].Result });
+                }
+                return Results;
             }
         }
 
@@ -2724,7 +2790,7 @@ namespace LP.WSC.Micro.ExternalApis
         {
             var responseCodeInt = 0;
             var response = new GetRegistrationInfoResponse();
-            Register(email, string.Empty, string.Empty,string.Empty, out responseCodeInt);
+            Register(email, string.Empty, string.Empty, string.Empty, out responseCodeInt);
             if (responseCodeInt == -1)
             {
                 responseCode = ResponseCode.NotRegisteredInWSC;
@@ -3005,7 +3071,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 else
                 {
-                    booleanResult.Response= (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    booleanResult.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                     return booleanResult;
                 }
                 regId = user.ID;
@@ -3016,7 +3082,7 @@ namespace LP.WSC.Micro.ExternalApis
                 int blockDurationInMin = 0;
                 if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
                 {
-                     
+
                     booleanResult.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
                     return booleanResult;
                 }
@@ -3058,9 +3124,103 @@ namespace LP.WSC.Micro.ExternalApis
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
             HttpClientContext.Add("ResponseCode", "10");//SendVerificationCode and welcome email 
             #endregion ---------Generate Deeplink & Notification Parameters----------
-            booleanResult.Response= (new ValidationMsg())[ResponseCode.Success].Result;
+            booleanResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return booleanResult;
         }
+
+
+        public booleanResult VVIPSignUp(string msisdn,string email)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (registration != null)
+                {
+                    return ReserveVVIPNumbers(msisdn, email, registration.ID, db, registration.ProductCode);
+                }
+                else
+                {
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result };
+                }
+
+            }
+        }
+
+        public booleanResult UpdateProduct(string productCode, string email)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                if (registration != null)
+                {
+                    registration.ProductCode = productCode;
+                    db.SaveChanges();
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                }
+                else
+                {
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result };
+                }
+            }
+        }
+
+        private booleanResult ReserveVVIPNumbers(string msisdn, string email, int regId, WSCEntities db, string productCode)
+        {
+            Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x =>(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == regId);
+            if(bookedNumber != null)
+            {
+                if(bookedNumber.BookedNumber == msisdn)
+                {
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                }
+                else if (NumberBookingAPIs.UnReserveNumber(bookedNumber.BookedNumber) == 0)
+                {
+                    bookedNumber.ReservationStatus = (int)ReservationType.cancel;
+                    bookedNumber.CancelReservationTime = DateTime.Now;
+                    ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                }
+            }
+            DateTime VVIPInitialexpiryDate;
+            VVIPInitialexpiryDate = Intervalfun(VVIPReservePeriod);
+            string bookingCode = BookingCodeGenerator.GetBookingCode(msisdn.Substring(msisdn.Length - 7, 7));
+            NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(msisdn);
+            if (numberResponse.Message != Response_Code && numberResponse.Number.BookingStatus == 1)
+            {
+                if (ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(productCode, msisdn, regId, db))
+                {
+                    int responseCode = NumberBookingAPIs.ReserveVanityNumber(msisdn, numberResponse.Number.Category);
+                    if (responseCode != 0)
+                    {
+                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result };
+                    }
+                }
+                else
+                {
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FailedselectaPlan].Result };
+                }
+                Booked_Numbers booked_numbers = new Booked_Numbers();
+                booked_numbers.RegId = regId;
+                booked_numbers.BookedNumber = msisdn;
+                booked_numbers.ReservationTime = DateTime.Now;
+                booked_numbers.ReservationStatus = (int)ReservationType.initial;
+                booked_numbers.BookingStatus = 0;
+                booked_numbers.NumberBookingCode = bookingCode;
+                booked_numbers.BookingExpiryDate = VVIPInitialexpiryDate;
+                booked_numbers.Email = email;
+                booked_numbers.UserIP = "10.10.10.10";
+                booked_numbers.VanityLevelId = CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category) == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category);
+                booked_numbers.Language = "en";
+                db.Booked_Numbers.Add(booked_numbers);
+                db.SaveChanges();
+                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+            }
+            else
+            {
+                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result };
+            }
+        }
+
+     
     }
 }
 

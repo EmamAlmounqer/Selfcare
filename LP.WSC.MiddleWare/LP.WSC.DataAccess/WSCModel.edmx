@@ -321,6 +321,16 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.AuditLogBackUp' does not have a prim
           <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
+        <EntityType Name="CustomerFlowStatusFlags">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegId" Type="int" />
+          <Property Name="FlagCode" Type="nvarchar" MaxLength="150" />
+          <Property Name="Value" Type="bit" />
+          <Property Name="DateTime" Type="datetime" />
+        </EntityType>
         <EntityType Name="CustomerIdUpdate">
           <Key>
             <PropertyRef Name="ID" />
@@ -505,6 +515,8 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.AuditLogBackUp' does not have a prim
           </Key>
           <Property Name="ID" Type="int" Nullable="false" />
           <Property Name="FlagsName" Type="nvarchar" MaxLength="150" />
+          <Property Name="IsAllowedToChange" Type="bit" />
+          <Property Name="IsVisible" Type="bit" />
         </EntityType>
         <EntityType Name="HomeScreenNotification">
           <Key>
@@ -1881,6 +1893,18 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_CustomerFlowStatusFlags_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
+          <End Role="CustomerFlowStatusFlags" Type="Self.CustomerFlowStatusFlags" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerFlowStatusFlags">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_CustomerIdUpdate_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="CustomerIdUpdate" Type="Self.CustomerIdUpdate" Multiplicity="*" />
@@ -2870,6 +2894,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="CreditCardRegistration" EntityType="Self.CreditCardRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CreditTransferLog" EntityType="Self.CreditTransferLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerIdUpdate" EntityType="Self.CustomerIdUpdate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPreferencesLogs" EntityType="Self.CustomerPreferencesLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerSurvey" EntityType="Self.CustomerSurvey" Schema="dbo" store:Type="Tables" />
@@ -3106,6 +3131,10 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <AssociationSet Name="FK_CreditCardRegistration_Registration" Association="Self.FK_CreditCardRegistration_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="CreditCardRegistration" EntitySet="CreditCardRegistration" />
+          </AssociationSet>
+          <AssociationSet Name="FK_CustomerFlowStatusFlags_Registration" Association="Self.FK_CustomerFlowStatusFlags_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="CustomerFlowStatusFlags" EntitySet="CustomerFlowStatusFlags" />
           </AssociationSet>
           <AssociationSet Name="FK_CustomerIdUpdate_Registration" Association="Self.FK_CustomerIdUpdate_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -3843,7 +3872,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="AccountStatementHistory" EntityType="VMWSCModel.AccountStatementHistory" />
           <EntitySet Name="CustomerSurvey" EntityType="VMWSCModel.CustomerSurvey" />
           <EntitySet Name="CustomerVATDetails" EntityType="VMWSCModel.CustomerVATDetails" />
-          <EntitySet Name="FlowStatusFlags" EntityType="VMWSCModel.FlowStatusFlags" />
           <EntitySet Name="PromoDiscount" EntityType="VMWSCModel.PromoDiscount" />
           <AssociationSet Name="FK_PromoCodes_PromoDiscount" Association="VMWSCModel.FK_PromoCodes_PromoDiscount">
             <End Role="PromoDiscount" EntitySet="PromoDiscount" />
@@ -3971,6 +3999,12 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="NPSLogs" EntitySet="NPSLogs" />
           </AssociationSet>
           <EntitySet Name="ReportCoverage" EntityType="VMWSCModel.ReportCoverage" />
+          <EntitySet Name="CustomerFlowStatusFlags" EntityType="VMWSCModel.CustomerFlowStatusFlags" />
+          <AssociationSet Name="FK_CustomerFlowStatusFlags_Registration" Association="VMWSCModel.FK_CustomerFlowStatusFlags_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="CustomerFlowStatusFlags" EntitySet="CustomerFlowStatusFlags" />
+          </AssociationSet>
+          <EntitySet Name="FlowStatusFlags" EntityType="VMWSCModel.FlowStatusFlags" />
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -6489,13 +6523,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="RegId" Type="Int32" />
           <Property Name="CreationDate" Type="DateTime" Precision="3" />
         </EntityType>
-        <EntityType Name="FlowStatusFlags">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="FlagsName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-        </EntityType>
         <EntityType Name="PromoDiscount">
           <Key>
             <PropertyRef Name="ID" />
@@ -6640,6 +6667,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <NavigationProperty Name="VerifyEmail" Relationship="VMWSCModel.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
           <NavigationProperty Name="UpdateEmailRequest" Relationship="VMWSCModel.FK_UpdateEmailRequest_Registration" FromRole="Registration" ToRole="UpdateEmailRequest" />
           <NavigationProperty Name="NPSLogs" Relationship="VMWSCModel.FK_NPSLogs_Registration1" FromRole="Registration" ToRole="NPSLogs" />
+          <NavigationProperty Name="CustomerFlowStatusFlags" Relationship="VMWSCModel.FK_CustomerFlowStatusFlags_Registration" FromRole="Registration" ToRole="CustomerFlowStatusFlags" />
         </EntityType>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
@@ -6997,6 +7025,38 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="Notes" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
           <Property Name="Longitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Latitude" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CustomerFlowStatusFlags">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="FlagCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Value" Type="Boolean" />
+          <Property Name="DateTime" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_CustomerFlowStatusFlags_Registration" FromRole="CustomerFlowStatusFlags" ToRole="Registration" />
+        </EntityType>
+        <Association Name="FK_CustomerFlowStatusFlags_Registration">
+          <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="0..1" />
+          <End Type="VMWSCModel.CustomerFlowStatusFlags" Role="CustomerFlowStatusFlags" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="CustomerFlowStatusFlags">
+              <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="FlowStatusFlags">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="FlagsName" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IsAllowedToChange" Type="Boolean" />
+          <Property Name="IsVisible" Type="Boolean" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -8642,14 +8702,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="FlowStatusFlags">
-            <EntityTypeMapping TypeName="VMWSCModel.FlowStatusFlags">
-              <MappingFragment StoreEntitySet="FlowStatusFlags">
-                <ScalarProperty Name="FlagsName" ColumnName="FlagsName" />
-                <ScalarProperty Name="ID" ColumnName="ID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="PromoDiscount">
             <EntityTypeMapping TypeName="VMWSCModel.PromoDiscount">
               <MappingFragment StoreEntitySet="PromoDiscount">
@@ -8764,6 +8816,27 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
                 <ScalarProperty Name="LocationType" ColumnName="LocationType" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerFlowStatusFlags">
+            <EntityTypeMapping TypeName="VMWSCModel.CustomerFlowStatusFlags">
+              <MappingFragment StoreEntitySet="CustomerFlowStatusFlags">
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="FlagCode" ColumnName="FlagCode" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="FlowStatusFlags">
+            <EntityTypeMapping TypeName="VMWSCModel.FlowStatusFlags">
+              <MappingFragment StoreEntitySet="FlowStatusFlags">
+                <ScalarProperty Name="IsVisible" ColumnName="IsVisible" />
+                <ScalarProperty Name="IsAllowedToChange" ColumnName="IsAllowedToChange" />
+                <ScalarProperty Name="FlagsName" ColumnName="FlagsName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

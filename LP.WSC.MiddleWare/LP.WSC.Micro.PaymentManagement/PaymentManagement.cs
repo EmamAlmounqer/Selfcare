@@ -335,5 +335,32 @@ namespace LP.WSC.Micro.PaymentManagement
             result =paymentsmanagement.CheckPendingPayments(serviceType, regId, false);
             return result;
         }
+
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="orderID"></param>
+        /// <returns></returns>
+        public PaymentTransactionByOrderIDResult GetPaymentTransactionByOrderID(string orderID)
+        {
+            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            var paymentTransactions = paymentgateway.GetPaymentTransactionsByOrderIDs(new List<string> { orderID });
+            if (paymentTransactions.Count > 0)
+            {
+                var paymentTransaction = paymentTransactions.FirstOrDefault();
+                return new PaymentTransactionByOrderIDResult
+                {
+                    Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                    PaymentStatus = Convert.ToInt32(paymentTransaction.PaymentStatus),
+                    PaymentStatusDec = paymentTransaction.PaymentStatus.ToString()
+                };
+            }
+            else
+            {
+                return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result };
+            }
+        }
+
     }
 }

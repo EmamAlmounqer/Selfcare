@@ -10,6 +10,7 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
+using System.Collections.ObjectModel;
 
 namespace LP.WSC.Micro.GetUserProfile
 {
@@ -27,7 +28,7 @@ namespace LP.WSC.Micro.GetUserProfile
             int scheduledaction = 0;
             LoginData logindata = new LoginData();
             string msisdn = string.Empty;
-            int regId=-1;
+            int regId = -1;
             try
             {
                 string Email = null;
@@ -48,7 +49,7 @@ namespace LP.WSC.Micro.GetUserProfile
                 string email = Email;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)|| z.ID==regId) && z.IsActive == true).FirstOrDefault();
+                    var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) || z.ID == regId) && z.IsActive == true).FirstOrDefault();
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
@@ -65,7 +66,7 @@ namespace LP.WSC.Micro.GetUserProfile
                             UID = user.ID,
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
-                            FlowStatus =(int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
+                            FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
                             FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
 
                         };
@@ -191,7 +192,7 @@ namespace LP.WSC.Micro.GetUserProfile
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
-                Response.Status = (int)CommonUtilites.GetFlowStatus(regid,out customerData);
+                Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
                 Response.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(regid, out customerData);
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -199,7 +200,7 @@ namespace LP.WSC.Micro.GetUserProfile
                     Registration reg = db.Registration.FirstOrDefault(p => p.ID == regid);
                     if (reg != null)
                     {
-                        if (reg?.ChannelID == "DST" ||(!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
+                        if (reg?.ChannelID == "DST" || (!db.UserCreditCard.Any(p => p.RegID == regid && p.IsActive) && reg.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
                         {
                             Response.IsCustomerAssisted = true;
                         }
@@ -268,7 +269,7 @@ namespace LP.WSC.Micro.GetUserProfile
             POPlanServices planservice = new POPlanServices();
             try
             {
-                Core.POPlanServices.NextRenewalDetails nextRenewalDetails = planservice.GetNextRenewalDetails(MSISDN,0, out resultcode);
+                Core.POPlanServices.NextRenewalDetails nextRenewalDetails = planservice.GetNextRenewalDetails(MSISDN, 0, out resultcode);
                 if (resultcode.ErrorCode == "000")
                 {
 
@@ -289,8 +290,49 @@ namespace LP.WSC.Micro.GetUserProfile
         }
 
 
-      
+        public booleanResult SetFlowStatusFlag(string flagCode, bool value)
+        {
+            using (WSCEntities db =new WSCEntities())
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                {
+                    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    flagCode = flagCode?.ToLower();
+                    var FlowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsAllowedToChange == true).ToList();
+                    var match = FlowStatusFlagsList.FirstOrDefault(stringToCheck => stringToCheck.FlagsName.ToLower().Equals(flagCode));
+                    if (match != null)
+                    {
+                        CustomerFlowStatusFlags customerFlowStatusFlags = db.CustomerFlowStatusFlags.FirstOrDefault(x => x.FlagCode.ToLower() == flagCode && x.RegId == regId);
+                        if (customerFlowStatusFlags != null)
+                        {
+                            customerFlowStatusFlags.Value = value;
+                        }
+                        else
+                        {
+                            customerFlowStatusFlags = new CustomerFlowStatusFlags
+                            {
+                                Value = value,
+                                DateTime = DateTime.Now,
+                                FlagCode = flagCode,
+                                RegId = regId,
+                            };
+                            db.CustomerFlowStatusFlags.Add(customerFlowStatusFlags);
+                        }
+                        db.SaveChanges();
+                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                    }
+                    else
+                    {
+                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.PleaseEnterValidFlagCode].Result };
+                    }
+                }
+                else
+                {
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result };
+                }
+            }
 
 
+        }
     }
 }   

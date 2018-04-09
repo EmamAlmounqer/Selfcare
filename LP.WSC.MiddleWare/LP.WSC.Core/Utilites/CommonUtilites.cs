@@ -885,11 +885,12 @@ namespace LP.WSC.Core.Utilites
             {
                 ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
-                List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.ToList();
+                List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
                 DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 CRMWrapper CRMIntegration = new CRMWrapper();
                 //subscribtionStatus = new status();
+                POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices();
                 LP.WSC.Core.Integration.CAS_ServicesIntegration CallCAS = new LP.WSC.Core.Integration.CAS_ServicesIntegration();
                 #region CheckDeliveryInfo
                 bool enableuploaddocument = false;
@@ -941,7 +942,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsCustomerAssisted:
-                                if (user?.ChannelID == "DST" || (!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && user.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
+                                if ((!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && user.Booked_Numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1031,13 +1032,10 @@ namespace LP.WSC.Core.Utilites
                                 //else 
                                 if (!string.IsNullOrEmpty(userSelectedPlan))
                                 {
-                                    using (POPlanServices.POPlanServices client = new POPlanServices.POPlanServices())
+                                    List<POPlanServices.Service> Service = POPlanServices.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = POPlanServices.GetProductCode(RegId) }, out resultCode);
+                                    if (Service.Any(x => x.ServiceTypeId == Core.POPlanServices.eServiceType.DATA_SOCIAL))
                                     {
-                                        List<POPlanServices.Service> Service = client.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = client.GetProductCode(RegId) }, out resultCode);
-                                        if (Service.Any(x => x.ServiceTypeId == POPlanServices.eServiceType.DATA_SOCIAL))
-                                        {
-                                            flowStatusFlags.Add(item.FlagsName, true);
-                                        }
+                                        flowStatusFlags.Add(item.FlagsName, true);
                                     }
                                 }
                                 else
@@ -1125,12 +1123,17 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive))
+                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower()).Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
-
+                            case (int)FlowStatusFlags.IsCreditCardSkipped:
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value==true && p.FlagCode== FlowStatusFlags.IsCreditCardSkipped.ToString()))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
                             default:
                                 flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -1392,7 +1395,13 @@ namespace LP.WSC.Core.Utilites
             }
 
         }
-
+        public static int GetVanityLevelsMapping(int vanityId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                return db.VanityLevels.FirstOrDefault(x => x.VanityID == vanityId).Id;
+            }
+        }
         public bool SendEmailCriticalError(int eventID, string userIdentifier, PostEventData postEventData, string ChannelName = "Email", string userIdentifierType = "Email", string lang = "en")
         {
             try
@@ -2032,7 +2041,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         IsLoggedInViaEmail,
         [EnumMember]
-        IsPlanPaid=23
+        IsPlanPaid=23,
+        [EnumMember]
+        IsCreditCardSkipped=24
     }
     public enum ScannedDocumentPageID
     {
@@ -2295,9 +2306,8 @@ namespace LP.WSC.Core.Utilites
         AuthorizeDeletionWaiting = 13,
         AuthorisedAndCancelled = 14,
         AuthorDeletionRefused = 15,
-
-
-
+        OrderNotFound = 16,
+        PaymentIdNotFound = 17,
     }
 
 
@@ -2542,8 +2552,35 @@ namespace LP.WSC.Core.Utilites
         Silver = 3,
         [EnumMember]
         Gold = 4,
-
+        [EnumMember]
+        SilverPlus = 5,
+        [EnumMember]
+        Diamond = 6,
+        [EnumMember]
+        Platinum = 7,
     }
+
+
+    [Serializable]
+    [DataContract]
+    public enum NumberManagementVanityLevelIds
+    {
+        [EnumMember]
+        Free = 1,
+        [EnumMember]
+        Bronze = 2,
+        [EnumMember]
+        Silver = 3,
+        [EnumMember]
+        Gold = 4,
+        [EnumMember]
+        SilverPlus = 12,
+        [EnumMember]
+        Diamond = 13,
+        [EnumMember]
+        Platinum = 14,
+    }
+
 
     [Serializable]
     [DataContract]

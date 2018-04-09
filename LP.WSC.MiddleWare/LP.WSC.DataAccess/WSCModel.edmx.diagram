@@ -205,7 +205,6 @@
         <EntityTypeShape EntityType="VMWSCModel.AccountStatementHistory" Width="1.5" PointX="3" PointY="100.375" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerSurvey" Width="1.5" PointX="14.75" PointY="23.75" />
         <EntityTypeShape EntityType="VMWSCModel.CustomerVATDetails" Width="1.5" PointX="24.75" PointY="0.75" />
-        <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="24.75" PointY="3.75" />
         <EntityTypeShape EntityType="VMWSCModel.PromoDiscount" Width="1.5" PointX="8.25" PointY="103.375" />
         <AssociationConnector Association="VMWSCModel.FK_PromoCodes_PromoDiscount" />
         <AssociationConnector Association="VMWSCModel.FK_PromoDiscount_PromoDiscount" />
@@ -243,6 +242,9 @@
         <AssociationConnector Association="VMWSCModel.FK_NPSLogs_Registration1" />
         <AssociationConnector Association="VMWSCModel.FK_NPSLogs_SCChannels" />
         <EntityTypeShape EntityType="VMWSCModel.ReportCoverage" Width="1.5" PointX="5.375" PointY="23.75" />
+        <EntityTypeShape EntityType="VMWSCModel.CustomerFlowStatusFlags" Width="1.5" PointX="18" PointY="112.125" />
+        <AssociationConnector Association="VMWSCModel.FK_CustomerFlowStatusFlags_Registration" />
+        <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="7.375" PointY="24.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -2171,6 +2171,15 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-567")]
         FailedToCancelScheduleTermination,
 
+        [Description("Please Enter Valid Flag Code.")]
+        [WSCEnumAttribute("-568")]
+        PleaseEnterValidFlagCode,
+
+
+        [Description("Failed select a Plan.")]
+        [WSCEnumAttribute("-569")]
+        FailedselectaPlan,
+
 
     }
 

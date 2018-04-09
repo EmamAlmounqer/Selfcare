@@ -727,6 +727,30 @@ namespace LP.WSC.Core.General
         }
 
 
+        public List<PaymentTransaction> GetPaymentTransactionsByOrderIDs( List<string> orderIDs)
+        {
+            List<PaymentTransaction>  paymenttransactions = new List<PaymentTransaction>();
+            try
+            {
+
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    paymenttransactions = client.GetPaymentTransactionsByOrderIDs(orderIDs.ToArray()).ToList();
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.ProcessPaymentResponseFromExternalPartySync, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPending3DSecurePaymentTransaction", "orderIDs=" + orderIDs);
+            }
+            return paymenttransactions;
+        }
+
 
         #region Method :: GetValue
         public static string GetKeyValue(string key)

@@ -208,6 +208,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
             Booked_Numbers initialToChangeNumber=null;
+            POPlanServices planServices = new POPlanServices();
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
             {
@@ -223,10 +224,12 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                         responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
                         return CreditCard;
                     }
+                    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                    bool isPlanPaid = Convert.ToBoolean(planServices.GetProductByCode(Convert.ToInt32(number?.Registration.ProductCode), out resultCode)?.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == Core.Utilites.FlowStatusFlags.IsPlanPaid.ToString().ToLower()).Value);
                     List<Core.POPlanServices.Service> Services = null;
                     UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x=>x.ID).FirstOrDefault(x => x.RegId == regId);
                     string plansList = string.Empty;
-                    POPlanServices planServices = new POPlanServices();
+
                     if (userSelectedPlan == null || string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
                     {
                         responseCode = ResponseCode.NoPlansSelected;
@@ -259,12 +262,15 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                         }
                     }
                     db.SaveChanges();
-                  //  planServices.GetAvailableServices(null, out Services);
 
-                    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                     Services = planServices.GetServices(new ServiceRequest { MSISDN = number?.BookedNumber, ProductCode = planServices.GetProductCode(regId) }, out resultCode);
                     List<int> PlanIDs = new List<int>();
                     amount = GetPlanPrice(regId, Services, out PlanIDs);
+                    if(amount == -1)
+                    {
+                        responseCode = ResponseCode.FAILED;
+                        return CreditCard;
+                    }
                     foreach (int item in PlanIDs.OrderBy(p => p))
                     {
                         if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceTypeId == Core.POPlanServices.eServiceType.DATA))
@@ -304,10 +310,10 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                         currentCreditCardId = credit.CreditID;
                     }
                     var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD } };
-                    if (amount > 0)
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(),userReg.AccountNumber);
-                    else
+                    if (amount <= 0 || isPlanPaid)
                         return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, customerName, out responseCode);
+                    else
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber);
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
@@ -325,7 +331,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
 
                     if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
-
                         responseCode = 0;
                         return CreditCard;
                     }
@@ -736,11 +741,11 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     if (bookednumber != null && bookednumber.PromotionID != null && (!IsSocial || (IsSocial && bookednumber.PromoCode.PromoDiscount.DiscountTypeID != (int)DataContact.RegisterCCWVerify.PromoDiscountType.AmountDiscount)))
                     {
                         PromoCode promocode = db.PromoCode.FirstOrDefault(x => x.Code == bookednumber.PromoCode.Code && x.Status == 1 && x.ExpiryDate >= DateTime.Now);
-                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), Promotion = new PromotionRequest { PromotionId = (int)promocode?.PromoDiscount?.PricingEquationID } }, out resultCode);
+                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), Promotion = new PromotionRequest { PromotionId = (int)promocode?.PromoDiscount?.PricingEquationID }, CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt32(bookednumber?.Registration.ProductCode) } }, out resultCode);
                     }
                     else
                     {
-                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList() }, out resultCode);
+                        planPrice = POPlanServices.GetPackagePrice(new Core.POPlanServices.SubscribeRequest { ServiceIds = userselectedplan.SubscriptionTypeIDs.ToIntegerList(), CustomerInfo = new SRECustomerInfo { ProductCode = Convert.ToInt32(bookednumber?.Registration.ProductCode) } }, out resultCode);
                     }
                 }
             }

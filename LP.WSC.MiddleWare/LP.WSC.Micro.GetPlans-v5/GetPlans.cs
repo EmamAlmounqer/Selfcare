@@ -508,7 +508,7 @@ namespace LP.WSC.Micro.GetPlansV5
                                 string RemainingUnit = string.Empty;
                                 double orignalSize = subscription.InitialBalance;
                                 string orignalUnit = string.Empty;
-                                if (subscription.ServiceStatus == eSubscriptionStatus.Terminated || subscription.ServiceStatus == eSubscriptionStatus.Failed)
+                                if (subscription.ServiceStatus == eSubscriptionStatus.Terminated)
                                     terminatedlist.Add(subscription.CurrentServiceID);
                                 if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                 {
@@ -527,7 +527,7 @@ namespace LP.WSC.Micro.GetPlansV5
                                     orignalSize = ConvertMillisecondsToMinutes(subscription.InitialBalance);
                                 }
 
-                                if (subscription.ServiceStatus == eSubscriptionStatus.Active)
+                                if (subscription.ServiceStatus == eSubscriptionStatus.Active || subscription.ServiceStatus == eSubscriptionStatus.Failed)
                                 {
                                     if (subscription.IsBonus || subscription.IsBooster)
                                     {
@@ -568,7 +568,7 @@ namespace LP.WSC.Micro.GetPlansV5
                                 {
 
 
-                                    if (subscription.ServiceStatus == eSubscriptionStatus.Active && subscription.IsBooster == false && subscription.IsBooster == false)
+                                    if ((subscription.ServiceStatus == eSubscriptionStatus.Active || subscription.ServiceStatus == eSubscriptionStatus.Failed) && subscription.IsBooster == false && subscription.IsBooster == false)
                                     {
                                         subscriptionPlan.NextRenew = new PurchasablePlan();
                                         subscriptionPlan.NextRenew.SubscriptionID = subscription.Id;

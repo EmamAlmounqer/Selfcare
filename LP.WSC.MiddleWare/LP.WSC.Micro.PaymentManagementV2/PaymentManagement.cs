@@ -100,7 +100,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
                     serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
                     break;
             }
-             planServices.CheckAbilityToPurchaseService(MSISDN,(Core.POPlanServices.eServiceTypes) serviceType, out resultCode);
+            planServices.CheckAbilityToPurchaseService(MSISDN, (Core.POPlanServices.eServiceTypes)serviceType, out resultCode);
             if (resultCode.MessageDetails != POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 responseCode = -14;
@@ -268,10 +268,10 @@ namespace LP.WSC.Micro.PaymentManagementV2
                 using (WSCEntities db = new WSCEntities())
                 {
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
-                    if(servicepayment!= null)
+                    if (servicepayment != null)
                     {
                         servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-                        planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, (Core.POPlanServices.eServiceTypes)servicepayment.ServiceId,out resultCode);
+                        planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, (Core.POPlanServices.eServiceTypes)servicepayment.ServiceId, out resultCode);
                         db.SaveChanges();
                     }
                 }
@@ -295,12 +295,12 @@ namespace LP.WSC.Micro.PaymentManagementV2
         /// </summary>
         /// <param name="planIds"></param>
         /// <returns></returns>
-        private decimal GetPlanPrice(List<int> planIds,int regId)
+        private decimal GetPlanPrice(List<int> planIds, int regId)
         {
             PlanPrice planPrice;
             POPlanServices planservices = new POPlanServices();
             ResultCode resultCode = null;
-            planPrice=planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } }, out resultCode);
+            planPrice = planservices.GetPackagePrice(new SubscribeRequest { ServiceIds = planIds, CustomerInfo = new SRECustomerInfo { ProductCode = planservices.GetProductCode(regId) } }, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 return planPrice.NetCost;
@@ -318,7 +318,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
             PlanPrice packageprice = new PlanPrice();
             POPlanServices planservices = new POPlanServices();
             ResultCode resultCode = null;
-            packageprice=planservices.GetNextRenewablePlansPrice(msisdn, out resultCode);
+            packageprice = planservices.GetNextRenewablePlansPrice(msisdn, out resultCode);
             if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
             {
                 if (packageprice != null)
@@ -342,12 +342,37 @@ namespace LP.WSC.Micro.PaymentManagementV2
         /// <param name="serviceType"></param>
         /// <param name="regId"></param>
         /// <returns></returns>
-        public bool GetPendingPayments(int serviceType,int regId )
+        public bool GetPendingPayments(int serviceType, int regId)
         {
             bool result = false;
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
-            result =paymentsmanagement.CheckPendingPayments(serviceType, regId, false);
+            result = paymentsmanagement.CheckPendingPayments(serviceType, regId, false);
             return result;
         }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="orderID"></param>
+        /// <returns></returns>
+        public PaymentTransactionByOrderIDResult GetPaymentTransactionByOrderID(string orderID)
+        {
+            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+            var paymentTransactions = paymentgateway.GetPaymentTransactionsByOrderIDs(new List<string> { orderID });
+            if (paymentTransactions.Count > 0)
+            {
+                var paymentTransaction = paymentTransactions.FirstOrDefault();
+                return new PaymentTransactionByOrderIDResult
+                {
+                    Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                    PaymentStatus = Convert.ToInt32(paymentTransaction.PaymentStatus),
+                    PaymentStatusDec = paymentTransaction.PaymentStatus.ToString()
+                };
+            }
+            else
+            {
+                return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result };
+            }
+        }
+
     }
 }

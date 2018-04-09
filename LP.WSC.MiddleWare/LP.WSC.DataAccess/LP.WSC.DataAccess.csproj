@@ -147,6 +147,9 @@
     <Compile Include="CRM_LogTransaction.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CustomerFlowStatusFlags.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="CustomerIdUpdate.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

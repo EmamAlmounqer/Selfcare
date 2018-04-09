@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.Utilites;
+﻿using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
@@ -8,7 +9,6 @@ using System.Linq;
 using System.ServiceModel;
 using System.Text;
 using System.Threading.Tasks;
-
 namespace LP.WSC.Core
 {
     public class ValidateVanityNumberWithPlans
@@ -18,6 +18,7 @@ namespace LP.WSC.Core
         private static string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
+        private static bool IsProductB = Convert.ToBoolean( System.Configuration.ConfigurationManager.AppSettings["IsProductB"]);
 
         public static bool ValidateNumberWithPaidPlan(int regId,string msisdn)
         {
@@ -101,6 +102,45 @@ namespace LP.WSC.Core
                     return client.SaveSelectedPlans(PlanIDs).Response.IsSuccess;
                 }
             }
+        }
+
+
+
+        public static bool POSavePlanForTheVanityNumber(string productCode,string msisdn,int regId , WSCEntities db, string deviceId = "")
+        {
+            POPlanServices.ResultCode resultCode;
+            List<Service> services = new List<Service>();
+            using (POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices())
+            {
+                services = POPlanServices.GetServices(new Core.POPlanServices.ServiceRequest { ProductCode = Convert.ToInt32(productCode), MSISDN = msisdn }, out resultCode);
+                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && services.Count > 0)
+                {
+                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                    if (userSelectedPlan == null)
+                    {
+                        userSelectedPlan = new UserSelectedPlan
+                        {
+                            RegId = regId,
+                            CreationDate = DateTime.Now,
+                            DeviceId = deviceId,
+                            IsProductB = IsProductB,
+                            IsDiscounted = true,
+                            SubscriptionTypeIDs = string.Join(",", string.Join(",", services.DistinctBy(x=>x.ServiceCategoryId).Select(n =>n.Id).ToList()))
+                        };
+                        db.UserSelectedPlan.Add(userSelectedPlan);
+                    }
+                    else
+                    {
+                        userSelectedPlan.SubscriptionTypeIDs = string.Join(",", services.DistinctBy(x => x.ServiceCategoryId).Select(n => n.Id).ToList());
+                    }
+                    db.SaveChanges();
+                }
+                else
+                {
+                    return false;
+                }
+            }
+            return true;
         }
     }
 }
