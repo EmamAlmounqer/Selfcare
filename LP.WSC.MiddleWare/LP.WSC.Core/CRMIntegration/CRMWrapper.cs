@@ -117,11 +117,12 @@ namespace LP.WSC.Core.CRMIntegration
             }
             else
             {
-                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_ReadCustomer, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_UpdateSubscription, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
                 LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "StatusCode: " + response.StatusCode, response);
             }
             if (UpdateCustomerResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
             {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_UpdateSubscription, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
                 LP.WSC.Core.Logs.Logs.IntegrationError("CRM-UpdateNewEmail", "ErrorCode: " + UpdateCustomerResponse.StatusCode + " message: " + UpdateCustomerResponse.Status, response);
             }
 

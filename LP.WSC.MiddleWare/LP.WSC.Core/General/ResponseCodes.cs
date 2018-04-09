@@ -2168,9 +2168,16 @@ namespace LP.WSC.Core.General
         ThisEmailIsAlreadyInUse,
 
         [Description("Failed To Cancel Schedule Termination.")]
-        [WSCEnumAttribute("-567")]
+        [WSCEnumAttribute("-568")]
         FailedToCancelScheduleTermination,
 
+        [Description("you reserved number to change.")]
+        [WSCEnumAttribute("-569")]
+        YouReservedNumberToChange,
+
+        [Description("you reserved number to change MNP.")]
+        [WSCEnumAttribute("-570")]
+        YouReservedNumberToChangeMNP,
 
     }
 

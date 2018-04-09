@@ -2131,6 +2131,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DATA_SOCIAL = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP = 11,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2415,9 +2418,6 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool VisibleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.Zone ZoneField;
@@ -2808,19 +2808,6 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.VATPercentageField.Equals(value) != true)) {
                     this.VATPercentageField = value;
                     this.RaisePropertyChanged("VATPercentage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool Visible {
-            get {
-                return this.VisibleField;
-            }
-            set {
-                if ((this.VisibleField.Equals(value) != true)) {
-                    this.VisibleField = value;
-                    this.RaisePropertyChanged("Visible");
                 }
             }
         }

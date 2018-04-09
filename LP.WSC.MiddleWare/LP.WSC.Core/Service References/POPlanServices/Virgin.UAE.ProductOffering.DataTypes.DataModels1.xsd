@@ -159,6 +159,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="VOIP">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -205,7 +212,6 @@
       <xs:element minOccurs="0" name="StatusId" type="tns:eRecordStatus" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
-      <xs:element minOccurs="0" name="Visible" type="xs:boolean" />
       <xs:element minOccurs="0" name="Zone" nillable="true" type="tns:Zone" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
     </xs:sequence>

@@ -14,18 +14,18 @@ namespace LP.WSC.Core.Utilites
     {
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.225/LP.Virgin.NE.ExSystemAPI/";
 
-        public async Task CallNotification(string operationName,string uniqueDeviceId, PostEventData postEventData = null )
+        public async Task CallNotification(string operationName,string uniqueDeviceId, PostEventData postEventData = null,string responseStatusCode="8")
         {
             postEventData = postEventData == null ? new PostEventData() : postEventData;
            
-             CallNotification(operationName, postEventData, uniqueDeviceId).GetAwaiter().GetResult();
+             CallNotification(operationName, postEventData, uniqueDeviceId, responseStatusCode).GetAwaiter().GetResult();
         }
 
         public void Dispose()
         {
         }
 
-        private async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, int responseStatusCode = 8, int systemCallerId = 1)
+        private async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
             using (WSCEntities db = new WSCEntities())
             {

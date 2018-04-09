@@ -328,19 +328,21 @@ namespace LP.WSC.Core.Integration
         }
 
 
-        public void UpdateCustomerEmail(string msisdn, string newEmail)
+        public bool UpdateCustomerEmail(string msisdn, string newEmail)
         {
             try
             {
                 using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
                 {
                     client.UpdateCustomerEmail(msisdn, newEmail);
+                    return true;
                 }
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-UpdateCustomerEmail", "ex: " + ex.Message + " message: " + ex.StackTrace);
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-UpdateCustomerEmail", "ex: " + ex.Message + " message: " + ex.StackTrace, "newEmail="+ newEmail);
                 //  PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_GetVideoVerificationSession, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
+                return false;
             }
         }
 
