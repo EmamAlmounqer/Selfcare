@@ -216,7 +216,7 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
             {
                 if (!externalNumber.StartsWith(COUNTRY_CODE))
                     externalNumber = COUNTRY_CODE + externalNumber;
-                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
                 ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
@@ -229,13 +229,6 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                 }
                 if (booked_numbers != null || ExternalNumber != null)
                 {
-                    //to handling issue from front end
-                    if (booked_numbers.ReservationStatus == (int)ReservationType.commit)
-                    {
-                        responseCode = 13;
-                        HttpClientContext.Add("ResponseCode", "-1");
-                        return commitResult;
-                    }
                     if (ExternalNumber == null || booked_numbers == null || (ExternalNumber.MNPReferenceId != booked_numbers.ID))
                     {
                         responseCode = 15;
@@ -261,7 +254,6 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
 
                             DateTime commitexpiryDate = Intervalfun(TransferPeriod);
                             booked_numbers.CommitReservationTime = DateTime.Now;
-                            booked_numbers.BookingStatus = 0;
                             booked_numbers.ReservationStatus = (int)ReservationType.commit;
                             booked_numbers.BookingExpiryDate = commitexpiryDate;
                             ExternalNumber.CommitReservationTime = DateTime.Now;
@@ -270,20 +262,23 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                             ExternalNumber.BookingExpiryDate = commitexpiryDate;
                             db.SaveChanges();
                             MSISDN = booked_numbers.BookedNumber;
-                            MNPStaging MNPStagingobj = new MNPStaging() { CreationDate = DateTime.Now, MSISDN = ExternalNumber.BookedNumber, RegId = regId, BookedNumberId = booked_numbers.ID, Opreator = (byte)Operator, Status = (byte)MNPStatus.Pending };
-
-                            MNPChangeNumberLog MNPChangeNumberLogObj = new MNPChangeNumberLog()
+                            Booked_Numbers activeNumber = registrationTbl?.Booked_Numbers.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
+                            if (activeNumber == null && registrationTbl.ChannelID != "DST")
                             {
-                                BookedNumbers = booked_numbers.BookedNumber,
-                                DataTime = DateTime.Now,
-                                ExternalNumber = externalNumber,
-                                Operator = Operator,
-                                RegId = regId,
-                                // SignatureId = Signature.ContentBase64,//to do call mnp system
-                            };
-                            db.MNPChangeNumberLog.Add(MNPChangeNumberLogObj);
-                            db.MNPStaging.Add(MNPStagingobj);
+                                MNPStaging MNPStagingobj = new MNPStaging() { CreationDate = DateTime.Now, MSISDN = ExternalNumber.BookedNumber, RegId = regId, BookedNumberId = booked_numbers.ID, Opreator = (byte)Operator, Status = (byte)MNPStatus.Pending };
+                                MNPChangeNumberLog MNPChangeNumberLogObj = new MNPChangeNumberLog()
+                                {
+                                    BookedNumbers = booked_numbers.BookedNumber,
+                                    DataTime = DateTime.Now,
+                                    ExternalNumber = externalNumber,
+                                    Operator = Operator,
+                                    RegId = regId,
+                                    // SignatureId = Signature.ContentBase64,//to do call mnp system
+                                };
+                                db.MNPChangeNumberLog.Add(MNPChangeNumberLogObj);
+                                db.MNPStaging.Add(MNPStagingobj);
 
+                            }
                             db.SaveChanges();
 
                             HomeScreenNotification homeNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.MNPInProgress);
