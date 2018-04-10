@@ -18,7 +18,7 @@ namespace LP.WSC.Core.Integration
                 ReadCustomerResponse ReadCustomer = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = CustomerID });
                 if (ReadCustomer != null && ReadCustomer.Data != null)
                 {
-                    if (ReadCustomer.Data.verificationstatus == "blacklisted")
+                    if (ReadCustomer.Data?.verificationstatus?.ToLower() == Utilites.CommonUtilites.VerificationStatus.Blacklisted.ToString().ToLower())
                     {
                         message = string.Empty;
                         return true;

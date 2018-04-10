@@ -3,6 +3,8 @@ using System;
 using System.Configuration;
 using System.Collections;
 using System.Collections.Generic;
+using System.Runtime.Serialization;
+using static LP.WSC.NobillCommunicator.NumberBookingAPIs;
 
 namespace LP.WSC.NobillCommunicator
 {
@@ -109,17 +111,18 @@ namespace LP.WSC.NobillCommunicator
             return response;
         }
 
-
         public static int ReserveVanityNumber(string MSISDN, int vanity)
         {
             int responseCode;
             using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
             {
-                responseCode = serviceInstance.ReserveVanityNumber(MSISDN,vanity);
+                responseCode = serviceInstance.ReserveVanityNumber(MSISDN, vanity);
             }
 
             return responseCode;
         }
-
     }
+
+
+  
 }

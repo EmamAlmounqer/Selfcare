@@ -898,4 +898,32 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string ChannelId { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public  class TerminationAccounts: ReturnResponse
+    {
+        [DataMember]
+        public List<TerminationResult> TerminationResult { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class TerminationResult : ReturnResponse
+    {
+        [DataMember]
+        public string Email { set; get;}
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AccountDetails
+    {
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string TerminationReason { set; get; }
+
+    }
+
 }

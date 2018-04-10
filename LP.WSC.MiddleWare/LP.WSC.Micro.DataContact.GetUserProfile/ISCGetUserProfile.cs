@@ -36,6 +36,8 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
         LoginData GetUserProfile();
         [OperationContract]
         GetFlowStatusResponse GetFlowStatus();
+        [OperationContract]
+        booleanResult SetFlowStatusFlag(string flagCode, bool value);
 
     }
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/GetUserProfile/V2")]
@@ -43,13 +45,21 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
     {
         [OperationContract()]
         [WebInvoke(Method = "GET",
-             ResponseFormat = WebMessageFormat.Json,
-             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUserProfile")]
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUserProfile")]
         LoginData GetUserProfile();
+
         [OperationContract()]
         [WebInvoke(Method = "GET",
-             ResponseFormat = WebMessageFormat.Json,
-             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetFlowStatus")]
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetFlowStatus")]
         GetFlowStatusResponse GetFlowStatus();
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "SetFlowStatusFlag?flagCode={flagCode}&value={value}")]
+        booleanResult SetFlowStatusFlag(string flagCode, bool value);
+
     }
 }

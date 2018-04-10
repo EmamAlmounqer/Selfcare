@@ -2188,6 +2188,15 @@ namespace LP.WSC.Core.General
         AfterSaleActionIsNotAllowedSincePaymentInProgress,
 
      
+        [Description("Please Enter Valid Flag Code.")]
+        [WSCEnumAttribute("-573")]
+        PleaseEnterValidFlagCode,
+
+
+        [Description("Failed select a Plan.")]
+        [WSCEnumAttribute("-574")]
+        FailedselectaPlan,
+
 
     }
 

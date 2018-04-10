@@ -175,5 +175,22 @@ namespace LP.WSC.Micro.PaymentManagement
             }
             return Response;
         }
+
+        public PaymentTransactionByOrderIDResult GetPaymentTransactionByOrderID(string orderID)
+        {
+            PaymentTransactionByOrderIDResult Response = new PaymentTransactionByOrderIDResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response = paymentmanagement.GetPaymentTransactionByOrderID(orderID);
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+        }
     }
 }

@@ -34,10 +34,10 @@ namespace LP.WSC.Micro.PaymentManagementV2
             }
         }
 
-        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType,bool skipPendingPaymentCheck)
+        public SubmitPlanTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck)
         {
             SubmitPlanTransactionOnlinePaymentResult result = new SubmitPlanTransactionOnlinePaymentResult();
-           
+
             int resultCode = -1;
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
             List<string> strList = WhiteListNumber.Split(',').ToList();
@@ -163,7 +163,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                result = paymentmanagement.GetPendingPayments(serviceType,regId);
+                result = paymentmanagement.GetPendingPayments(serviceType, regId);
                 if (result)
                     Response.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
                 else
@@ -174,6 +174,24 @@ namespace LP.WSC.Micro.PaymentManagementV2
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
             }
             return Response;
+        }
+
+
+        public PaymentTransactionByOrderIDResult GetPaymentTransactionByOrderID(string orderID)
+        {
+            PaymentTransactionByOrderIDResult Response = new PaymentTransactionByOrderIDResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response = paymentmanagement.GetPaymentTransactionByOrderID(orderID);
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
         }
     }
 }

@@ -44,6 +44,16 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
     }
     [Serializable]
     [DataContract]
+    public class PaymentTransactionByOrderIDResult : ReturnResponse
+    {
+        [DataMember]
+        public int PaymentStatus { set; get; }
+        [DataMember]
+        public string PaymentStatusDec { set; get; }
+
+    }
+    [Serializable]
+    [DataContract]
     public class PaymentTransaction 
     {
         [DataMember]

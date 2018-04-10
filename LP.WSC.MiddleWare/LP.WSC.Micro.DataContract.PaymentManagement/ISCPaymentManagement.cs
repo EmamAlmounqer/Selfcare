@@ -22,9 +22,12 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
 
         [OperationContract]
         PaymentTransactionResult GetPendingPayments(int serviceType);
+
+        [OperationContract]
+        PaymentTransactionByOrderIDResult GetPaymentTransactionByOrderID(string orderID);
     }
 
-    [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/PaymentManagement/V1")]
+    [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/PaymentManagement/V2")]
     public interface IPaymentManagement
     {
         [OperationContract()]
@@ -51,6 +54,12 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPendingPayments?serviceType={serviceType}")]
         PaymentTransactionResult GetPendingPayments(int serviceType);
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPaymentTransactionByOrderID?orderID={orderID}")]
+        PaymentTransactionByOrderIDResult GetPaymentTransactionByOrderID(string orderID);
 
     }
 }

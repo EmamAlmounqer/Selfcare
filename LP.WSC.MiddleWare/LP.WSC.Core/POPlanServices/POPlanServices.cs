@@ -238,12 +238,14 @@ namespace LP.WSC.Core.POPlanServices
             catch (FaultException<ResultCode> ex)
             {
                 resultCode = ex.Detail;
+                planPrice.NetCost = -1;
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePrice", "", ex);
             }
             catch (Exception ex)
             {
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
+                planPrice.NetCost = -1;
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetPackagePrice", "", ex);
             }
             return planPrice;
@@ -638,6 +640,33 @@ namespace LP.WSC.Core.POPlanServices
             return countriesList;
         }
 
+
+        public ExternalProductAPIs.Product GetProductByCode(int productCode, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    product = client.GetProductByCode(productCode);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductByCode", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "ExternalProductAPIs-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductByCode", "", ex);
+            }
+            return product;
+        }
+
+
         public bool IsCustomerSubscribedToPlan(string msisdn, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -683,6 +712,8 @@ namespace LP.WSC.Core.POPlanServices
                     return DefaultProduct;
             }
         }
+
+
         public int GetProductCode(Registration user)
         {
             if (user != null && user.ProductCode != null)

@@ -62,6 +62,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult TerminationAccount(string email, string terminationReason = "");
         [OperationContract]
+        TerminationAccounts TerminationAccounts(List<AccountDetails> accounts);
+        [OperationContract]
         GetOngoingDeliveryResponse GetOngoingDeliveryData();
         [OperationContract(Name = "RegisterWithContact")]
         RegisterResponse Register(string email, string contactNumber,string ProductCode);
@@ -134,5 +136,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
         [OperationContract]
         booleanResult SendVerificationCode(string email);
+
+        [OperationContract]
+        booleanResult UpdateProduct(string productCode,string email);
+
+        [OperationContract]
+        booleanResult VVIPSignUp(string msisdn, string email);
+
     }
 }

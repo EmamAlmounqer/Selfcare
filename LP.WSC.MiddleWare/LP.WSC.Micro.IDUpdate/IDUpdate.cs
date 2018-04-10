@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.IDUpdate
 
                 CAS_ServicesIntegration CASservice = new CAS_ServicesIntegration();
                 Registration reg = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
-                if (!checkblacklist.BlackListChecking(reg.CustomerID, out message))
+                if (checkblacklist.BlackListChecking(reg.CustomerID, out message))
                 {
                     responseCode = -8;
                     return new UpdateCustomerIdResult();

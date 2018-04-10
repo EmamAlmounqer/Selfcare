@@ -93,6 +93,7 @@ namespace LP.WSC.Micro.LoginV3
         {
             return new booleanResult();
         }
+
         internal RegistrationValidationResponse CheckUserData(string Email, string Password, string Lang, out UserProfileData UserProfileData, bool SkipPassword, bool isSocial)
         {
 
