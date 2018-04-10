@@ -2179,6 +2179,16 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-570")]
         YouReservedNumberToChangeMNP,
 
+        [Description("Action is not allowed since similar action just performed successfully.")]
+        [WSCEnumAttribute("-571")]
+        ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully,
+
+        [Description("After sale action is not allowed since payment in progress.")]
+        [WSCEnumAttribute("-572")]
+        AfterSaleActionIsNotAllowedSincePaymentInProgress,
+
+     
+
     }
 
     public class ValidationMsg
