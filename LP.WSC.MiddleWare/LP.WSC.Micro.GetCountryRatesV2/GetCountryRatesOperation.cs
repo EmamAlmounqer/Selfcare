@@ -1,5 +1,4 @@
 ﻿using LP.WSC.Core.General;
-using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetCountryRates;
 
 namespace LP.WSC.Micro.GetCountryRatesV2
@@ -9,7 +8,6 @@ namespace LP.WSC.Micro.GetCountryRatesV2
         public GetCountryRatesResponse GetCountryRates(string iso3)
         {
             GetCountryRatesResponse result = new GetCountryRatesResponse();
-
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             int code;
             result = GetCountryRatesobj._GetCountryRates(iso3, out code);
@@ -30,11 +28,9 @@ namespace LP.WSC.Micro.GetCountryRatesV2
             }
         }
 
-
         public GetInternationalPlanCountriesResponse GetInternationalPlanCountries(string lang)
         {
             GetInternationalPlanCountriesResponse result = new GetInternationalPlanCountriesResponse();
-
             GetCountryRates GetCountryRatesobj = new GetCountryRates();
             ResponseCode responseCode;
             result.Country = GetCountryRatesobj.GetCountries(lang, out responseCode);

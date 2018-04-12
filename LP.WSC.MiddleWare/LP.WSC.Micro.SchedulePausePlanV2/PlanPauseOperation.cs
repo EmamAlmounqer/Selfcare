@@ -147,7 +147,14 @@ namespace LP.WSC.Micro.PlanPauseV2
                     else if (resultCode.ErrorCode == "062")
                     {
                         Response.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
-
+                    }
+                    else if (resultCode.ErrorCode == "084")
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                    }
+                    else if (resultCode.ErrorCode == "085")
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
                     }
                     //else if (resultCode.ErrorCode == "1000")
                     //{

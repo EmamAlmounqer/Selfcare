@@ -30,6 +30,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
         private string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
+        private string _transferPeriod = System.Configuration.ConfigurationManager.AppSettings["TransferPeriod"];
 
         public bool InitialReservation(string Email, string MSISDN, string lang, out string _bookingCode, out string reservationDate, out int responseCode)
         {
@@ -164,6 +165,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     responseCode = 12;
                     return false;
                 }
+                if (db.Booked_Numbers.Any(p=>p.RegId==RegId&&p.ReservationStatus==(int)ReservationType.InitialToChangeNumber))
+                {
+                    responseCode = 14;
+                    return false;
+                }
+
                 Booked_Numbers external = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.BookedNumber == externalNumber);
                 if (external != null)
                 {
@@ -171,7 +178,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                     {
                         if (external.RegId == RegId)
                         {
-                            responseCode = 0;
+                            external.ReservationStatus = (int)ReservationType.autoCancel;
+                            external.CancelReservationTime = DateTime.Now;
+                            db.SaveChanges();
                         }
                         else
                         {
@@ -180,6 +189,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         }
                     }
                 }
+
+
 
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId);
@@ -213,8 +224,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.MNPInitial && p.BookingExpiryDate > DateTime.Now);
                 if (bookedNumbers != null)
                 {
-                    responseCode = 1;
-                    return false;
+                    bookedNumbers.ReservationStatus = (int)ReservationType.autoCancel;
+                    bookedNumbers.CancelReservationTime = DateTime.Now;
+                    db.SaveChanges();
                 }
 
                 // validate External Number
@@ -265,6 +277,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 {
                     RandomNumbers = activeNumber;
                     bookingCode = activeNumber.NumberBookingCode;
+                    InitialexpiryDate = Intervalfun(_transferPeriod);
                     MNPStaging MNPStagingobj = new MNPStaging() { CreationDate = DateTime.Now, MSISDN = externalNumber, RegId = RegId, BookedNumberId = RandomNumbers.ID, Opreator = (byte)operatorId, Status = (byte)MNPStatus.Pending };
                   
                     MNPChangeNumberLog MNPChangeNumberLogObj = new MNPChangeNumberLog()
@@ -289,7 +302,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 ExternalNumber.ReservationStatus = (int)ReservationType.MNPInitial;
                 ExternalNumber.BookingStatus = 0;
                 ExternalNumber.NumberBookingCode = bookingCode;
-                ExternalNumber.BookingExpiryDate = InitialexpiryDate;
+                ExternalNumber.BookingExpiryDate = Intervalfun(InitialReservePeriod);
                 ExternalNumber.Email = email;
                 ExternalNumber.UserIP = HttpContext.Current.Items["UserIP"].ToString();
                 ExternalNumber.VanityLevelId = 1;

@@ -184,12 +184,18 @@ namespace LP.WSC.Micro.BoostersV3
                 else if (resultCode.ErrorCode == "061" || resultCode.ErrorCode == "067" || resultCode.ErrorCode == "072" || resultCode.ErrorCode == "101")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.OfflinePaymentFailed].Result;
-
                 }
                 else if (resultCode.ErrorCode == "062")
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
-
+                }
+                else if (resultCode.ErrorCode == "084")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                }
+                else if (resultCode.ErrorCode == "085")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
                 }
                 else if (code == -7)
                     Response.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;

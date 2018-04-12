@@ -326,17 +326,16 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
         /// <param name="serviceTypes"></param>
         /// <param name="planID"></param>
         /// <returns></returns>
-        public List<SubscriptionType> GetAvailable(string serviceTypes, out List<int> planID)
+        public List<SubscriptionType> GetAvailable(string ServiceIds, out List<int> planID)
         {
             string responseCode = null;
-            List<int> ListIDs = serviceTypes.ToIntegerList();
+            List<int> ListIDs = ServiceIds.ToIntegerList();
             ListIDs = ListIDs.Distinct().ToList();
             planID = new List<int>();
             List<SubscriptionType> plans = new List<SubscriptionType>();
             using (WSCEntities db = new WSCEntities())
             {
-
-                var AvailablePlans = GetAvailablePlans(Plan_Type, out responseCode);
+                var AvailablePlans = GetAvailablePlans(ServiceIds, out responseCode);
                 foreach (int planTypeID in ListIDs)
                 {
                     foreach (var item in AvailablePlans.AvailablePlans)
@@ -369,27 +368,28 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansResponse GetAvailablePlans(string serviceTypes, out string responseCode)
+        public AvailablePlansResponse GetAvailablePlans(string ServiceIds, out string responseCode)
         {
             responseCode = "0";
             AvailablePlansResponse result = new AvailablePlansResponse();
             List<PurchasablePlan> plans = new List<PurchasablePlan>();
             ResultCode resultCode = null;
             List<Service> AvailableService = null;
-            if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
+            if (string.IsNullOrEmpty(ServiceIds) || ServiceIds.StartsWith(",") || !(Regex.Match(ServiceIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(ServiceIds.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
                 return result;
             }
-            List<int> ListIDs = serviceTypes.ToIntegerList();
+            List<int> ListIDs = ServiceIds.ToIntegerList();
             ListIDs = ListIDs.Distinct().ToList();
             using (WSCEntities db = new WSCEntities())
             {
-                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => ListIDs.Contains(p.ID)).ToList();
+                List<int> serviceTypeIds = Plan_Type.ToIntegerList();
+                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.Where(p => serviceTypeIds.Contains(p.ID)).ToList();
                 using (POPlanServices client = new POPlanServices())
                 {
 
-                        AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs }, out resultCode);
+                    AvailableService = client.GetServices(new ServiceRequest { ServiceIds = ListIDs }, out resultCode);
                         responseCode = resultCode.ErrorCode;
 
                 }

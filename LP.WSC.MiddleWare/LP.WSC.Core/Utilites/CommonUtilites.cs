@@ -1357,7 +1357,7 @@ namespace LP.WSC.Core.Utilites
             }
         }
 
-        public static bool UpdateNotification(int regId, string DeviceId,string Operation,string externalNumber=null)
+        public static bool UpdateNotification(int regId, string DeviceId,string Operation,string externalNumber=null,string newEamil=null)
         {
             NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
 
@@ -1370,7 +1370,7 @@ namespace LP.WSC.Core.Utilites
 
                     NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest UpdateCustomerPreferencesRequestobj = new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest
                     {
-                        Email = userreg.Email,
+                        Email = newEamil??userreg.Email,
                         DeviceId = userdevices.Select(x => x.ID).ToList(),
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),

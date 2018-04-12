@@ -78,6 +78,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
                 Result.Response = (new ValidationMsg())[ResponseCode.youMustHaveActiveNumberToChangeIt].Result;
                 return Result;
             }
+            else if (result == 13)
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.YouReservedNumberToChangeMNP].Result;
+                return Result;
+            }
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;
             return Result;
         }

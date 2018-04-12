@@ -76,7 +76,6 @@ namespace LP.WSC.Micro.ChangePlansV2
                 else if (resultCode.ErrorCode == "015")
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
-
                 }
                  else if (resultCode.ErrorCode == "069")
                 {
@@ -89,18 +88,25 @@ namespace LP.WSC.Micro.ChangePlansV2
                 else if (resultCode.ErrorCode == "018")
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerHasNoActiveSubscriptions].Result;
-
                 }
                 else if (resultCode.ErrorCode == "019")
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
-
                 }
                 else if (resultCode.ErrorCode == "020")
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
-
                 }
+
+                else if (resultCode.ErrorCode == "084")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                }
+                else if (resultCode.ErrorCode == "085")
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
+                }
+
                 else if (code == -6)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;

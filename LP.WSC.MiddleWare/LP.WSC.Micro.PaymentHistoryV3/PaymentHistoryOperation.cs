@@ -165,16 +165,20 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                             }
                         }
+                        List<LP.WSC.Core.POPlanServices.PaymentHistory> paymentHistory = item.PaymentHistory.Where(p => (p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Balance || p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard) && p.PaidAmount > 0).ToList();
 
-                        if (item.PaymentHistory.Count(p => ( p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Balance || p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard) && p.PaidAmount > 0) > 1)
+                        if (paymentHistory.Count!=0)
                         {
-                            Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Balance).PaidAmount), Datetime = transaction.Datetime, PaymentMethod = Core.POPlanServices.ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
-                            Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard).PaidAmount), Datetime = transaction.Datetime, PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
-                        }
-                        else
-                        {
-                            transaction.Amount = item.PaymentHistory.Where(p => p.PaidAmount > 0).Sum(p => Convert.ToDouble(p.PaidAmount));
-                            Response.PaymentTransaction.Add(transaction);
+                            if (paymentHistory.Count > 1)
+                            {
+                                Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Balance).PaidAmount), Datetime = transaction.Datetime, PaymentMethod = Core.POPlanServices.ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                                Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard).PaidAmount), Datetime = transaction.Datetime, PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                            }
+                            else
+                            {
+                                transaction.Amount = item.PaymentHistory.Where(p => p.PaidAmount > 0).Sum(p => Convert.ToDouble(p.PaidAmount));
+                                Response.PaymentTransaction.Add(transaction);
+                            }
                         }
                     }
                 }

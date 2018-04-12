@@ -11,6 +11,7 @@ using System.ServiceModel.Web;
 using System.Net;
 
 using System.IO;
+using LP.WSC.Core.TaxInvoiceSystem;
 
 namespace LP.WSC.Micro.UpdateEmailV2
 {
@@ -113,12 +114,18 @@ namespace LP.WSC.Micro.UpdateEmailV2
         public bool ConfirmUpdateEmail(string code, string currentEmail, string newEmail, out ResponseCode responseCode)
         {
             RegexUtilities regUtil = new RegexUtilities();
+            string verficationCode = string.Empty;
+            Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.OrderByDescending(p=>p.DateTime).FirstOrDefault(p => p.Email == currentEmail);
                 DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Code == code && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
                 List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
-                Verification verification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault();
+                Verification verification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
+                bool iSEmailUpdatedInCAS = false;
+                bool iSEmailUpdatedInNotificationEngine = true;
+
+                var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
                 #region ---------Validations----------
 
@@ -170,84 +177,151 @@ namespace LP.WSC.Micro.UpdateEmailV2
 
                 #endregion ---------Validations----------
 
-                #region ---------Update email in selfCare DB----------
-                if (updateEmailRequest.NewEmail == null)
+                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
+
+                #region ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
+
+                #region ---------Update email in CAS & SRE----------
+
+                if (ActiveNumber != null)
                 {
-                    updateEmailRequest.NewEmail = newEmail;
-                    updateEmailRequest.UpdateEmailDate = DateTime.Now;
+                    iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, newEmail);
+                }
+
+                #endregion ---------Update email in CAS & SRE----------
+
+                if (iSEmailUpdatedInCAS)
+                {
+                    #region ---------Send-Notification And Update Email----------
+
+                    string deviceId = string.IsNullOrEmpty(user.DeviceId) ? System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] : user.DeviceId;
+
+                    if (!string.IsNullOrWhiteSpace(deviceId))
+                    {
+                        #region --------- Save Update-Email-Request and Generate verficationCode ----------
+
+                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == user.ID && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode);
+                        if (ExistVerification != null)
+                            verficationCode = ExistVerification.Code;
+                        else
+                        {
+                            verficationCode = CommonUtilites.GeneratePin();
+                            //ADD RECORD TO VERFICATION TABLE
+                            Verification verficationTbl = (new Verification
+                            {
+                                RegID = user.ID,
+                                Code = verficationCode,
+                                CodeDateTime = DateTime.Now,
+                                MonitoredProcessID = (int)MonitoredProcesses.VerificationCode,
+                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_VerficationCodeExpiryPeriod)),
+                                Status = 1
+                            });
+                            db.Verification.Add(verficationTbl);
+                            db.SaveChanges();
+                        }
+
+                        #endregion --------- Save Update-Email-Request and Generate verficationCode ----------
+
+                        string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName()) ? System.Web.HttpContext.Current.Items["MethodName"].ToString() : ClientContext.InvokedMethodName();
+                        NotificationEngine notification = new NotificationEngine();
+                        List<EventParam> parameterList = new List<EventParam>();
+                        parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = currentEmail });
+                        parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
+                        parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
+                        parameterList.Add(new EventParam() { Name = "NewEmail", Value = newEmail });
+                        notification.CallNotification(InvokedMethodName, currentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
+
+                        if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail",null,newEmail))
+                        {
+                            LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
+                            iSEmailUpdatedInNotificationEngine = false;
+                        }
+
+                        DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                        List<@params> param = new List<@params>();
+                        param.Add(new @params { key = "email", value = newEmail });
+                        param.Add(new @params { key = "code", value = verficationCode });
+                        string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
+
+                        parameterList = new List<EventParam>();
+                        parameterList.Add(new EventParam() { Name = "URL_VerificationCode_DP", Value = Url });
+                        parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = newEmail });
+                        parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "TRUE" });
+                        parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
+                        parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
+                        notification.CallNotification(InvokedMethodName, newEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
+                    }
+
+                    #endregion ---------Send-Notification And Update Email----------
+
+                    if (iSEmailUpdatedInNotificationEngine)
+                    {
+
+
+                        #region ---------Update email in selfCare DB----------
+                        if (updateEmailRequest.NewEmail == null)
+                        {
+                            updateEmailRequest.NewEmail = newEmail;
+                            updateEmailRequest.UpdateEmailDate = DateTime.Now;
+                        }
+                        else
+                        {
+                            db.UpdateEmailRequest.Add(new DataAccess.UpdateEmailRequest()
+                            {
+                                Code = code,
+                                Email = currentEmail,
+                                RegId = user.ID,
+                                RequestDate = DateTime.Now,
+                                CodeExpiryDate = updateEmailRequest.CodeExpiryDate,
+                                NewEmail = newEmail,
+                                UpdateEmailDate = DateTime.Now
+                            });
+                        }
+                        user.Email = newEmail;
+                        user.IsEmailVerified = false;
+                        foreach (var item in bookednumber)
+                        {
+                            item.Email = newEmail;
+                        }
+                        string CurrentsessionID = ClientContext.APISessionId();
+                        CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID);
+
+                        var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
+                        if (currentSession != null)
+                        {
+                            currentSession.APIValue = newEmail;
+                        }
+                        db.SaveChanges();
+
+                        #endregion ---------Update email in TaxInvoiceSystem DB----------
+
+                        #region ---------Update email in TaxInvoiceSystem----------
+
+                        TaxInvoiceSystemWrapper.Customer(new Core.TaxInvoiceSystemIntegration.CustomerRequest { CRMCustomerID = user.CustomerID, Email = newEmail, MSISDN = ActiveNumber.BookedNumber, Name = readCustomerObj?.Data?.firstname });
+
+                        #endregion ---------Update email in TaxInvoiceSystem----------
+
+                        #region ---------Update email in CRM----------
+
+                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, oldemail = currentEmail, accountid = user.AccountNumber });
+
+                        #endregion ---------Update email in CRM----------
+                    }
+                    else
+                    {
+                        // CAS-Rollback
+                        iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, currentEmail);
+                        responseCode = ResponseCode.FAILED;
+                        return false;
+                    }
                 }
                 else
                 {
-                    db.UpdateEmailRequest.Add(new DataAccess.UpdateEmailRequest()
-                    {
-                        Code = code,
-                        Email = currentEmail,
-                        RegId = user.ID,
-                        RequestDate = DateTime.Now,
-                        CodeExpiryDate = updateEmailRequest.CodeExpiryDate,
-                        NewEmail = newEmail,
-                        UpdateEmailDate = DateTime.Now
-                });
-                }
-                user.Email = newEmail;
-                user.IsEmailVerified = false;
-                foreach (var item in bookednumber)
-                {
-                    item.Email = updateEmailRequest.NewEmail;
-                }
-                string CurrentsessionID = ClientContext.APISessionId();
-                CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID);
-
-                var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
-                if (currentSession != null)
-                {
-                    currentSession.APIValue = newEmail;
-                }
-                db.SaveChanges();
-
-                #endregion ---------Update email in selfCare DB----------
-
-                #region ---------Update email in CAS,CRM,Notification-Engine----------
-
-                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
-                if (ActiveNumber != null)
-                {
-                    Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
-                    CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, updateEmailRequest.NewEmail);
-                }
-                CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail,oldemail= currentEmail,accountid=user.AccountNumber });
-
-                #region ---------Send-Notification And Update Email----------
-
-                string deviceId = string.IsNullOrEmpty(user.DeviceId) ? System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] : user.DeviceId;
-
-                if (!string.IsNullOrWhiteSpace(deviceId))
-                {
-                    string InvokedMethodName = string.IsNullOrEmpty(ClientContext.InvokedMethodName())? System.Web.HttpContext.Current.Items["MethodName"].ToString(): ClientContext.InvokedMethodName();
-                    NotificationEngine notification = new NotificationEngine();
-                    List<EventParam> parameterList = new List<EventParam>();
-                    parameterList.Add(new EventParam() { Name = "uniqueDeviceId",Value=currentEmail });
-                    parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
-                    parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
-                    parameterList.Add(new EventParam() { Name = "NewEmail", Value = newEmail });
-                    notification.CallNotification(InvokedMethodName, currentEmail,new PostEventData() { EventParam = parameterList }).GetAwaiter().GetResult();
-
-                    if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail"))
-                    {
-                        LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
-                    }
-
-                    parameterList = new List<EventParam>();
-                    parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = newEmail });
-                    parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "TRUE" });
-                    parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
-                    parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
-                    notification.CallNotification(InvokedMethodName, newEmail, new PostEventData() { EventParam = parameterList }).GetAwaiter().GetResult();
+                    responseCode = ResponseCode.FAILED;
+                    return false;
                 }
 
-                #endregion ---------Send-Notification And Update Email----------
-
-                #endregion ---------Update email in CAS,CRM,Notification-Engine----------
+                #endregion ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
                 responseCode = ResponseCode.Success;
                 return true;

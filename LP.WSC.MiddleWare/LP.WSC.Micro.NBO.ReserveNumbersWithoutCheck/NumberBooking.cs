@@ -41,6 +41,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
                     responseCode = 3;
                     return false;
                 }
+                if (db.Booked_Numbers.Any(p=>p.RegId==regId && p.ReservationStatus==(int)ReservationType.MNPInitial))
+                {
+                    responseCode = 13;
+                    return false;
+                }
                 //if (BookedNumber != null && BookedNumber.ReservationStatus == (int)ReservationType.commit)
                 //{
                 //    responseCode = 2;

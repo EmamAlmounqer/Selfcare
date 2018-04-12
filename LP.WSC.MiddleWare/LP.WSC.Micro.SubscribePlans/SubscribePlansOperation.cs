@@ -132,6 +132,16 @@ namespace LP.WSC.Micro.SubscribePlans
                     {
                         result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
                     }
+
+                    else if (resultCode.ErrorCode == "084")
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.ActionIsNotAllowedSinceSimilarActionJustPerformedSuccessfully].Result;
+                    }
+                    else if (resultCode.ErrorCode == "085")
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
+                    }
+
                     else if (code == -7)
                         result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                     else if (code == -8)
