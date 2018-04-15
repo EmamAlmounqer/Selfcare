@@ -155,7 +155,8 @@ namespace LP.WSC.Micro.GetCountryRatesV2
             code = 0;
             return GetCountryRatesResponseobj;
         }
-        public string GetUnit(eMeasurementUnit? unit)
+
+        private string GetUnit(eMeasurementUnit? unit)
         {
             if (unit == eMeasurementUnit.Minutes)
                 return "min";
@@ -163,6 +164,7 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 return "sms";
             return unit?.ToString().ToLower();
         }
+
         /// <summary>
         ///  Get all Countries
         /// </summary>

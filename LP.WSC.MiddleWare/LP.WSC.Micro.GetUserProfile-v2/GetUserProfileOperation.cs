@@ -53,7 +53,7 @@ namespace LP.WSC.Micro.GetUserProfile
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
-                        msisdn = GetActivatedNumber(user.ID);
+                        msisdn = GetActivatedNumber(user);
                         Core.CRMIntegration.ReadCustomerResponse customerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
@@ -132,7 +132,7 @@ namespace LP.WSC.Micro.GetUserProfile
                                     }
                                     else if (user.IsPlanPaused == true)
                                     {
-                                        string bookednumber = GetActivatedNumber(user.ID);
+                                        string bookednumber = GetActivatedNumber(user);
                                         if (user.ScheduledActionDate > DateTime.Now && GetNextPlanRenewal(bookednumber) == false)
                                         {
                                             scheduledaction = (int)eScheduledAction.Hibernation;
@@ -247,16 +247,13 @@ namespace LP.WSC.Micro.GetUserProfile
             }
         }
 
-        private string GetActivatedNumber(int regId)
+        private string GetActivatedNumber(Registration user)
         {
             string activatednumber = string.Empty;
-            using (WSCEntities db = new WSCEntities())
+            var bookednumber = user.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+            if (bookednumber != null)
             {
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                if (bookednumber != null)
-                {
-                    activatednumber = bookednumber.BookedNumber;
-                }
+                activatednumber = bookednumber.BookedNumber;
             }
             return activatednumber;
         }
@@ -292,7 +289,7 @@ namespace LP.WSC.Micro.GetUserProfile
 
         public booleanResult SetFlowStatusFlag(string flagCode, bool value)
         {
-            using (WSCEntities db =new WSCEntities())
+            using (WSCEntities db = new WSCEntities())
             {
                 if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
                 {
@@ -331,8 +328,6 @@ namespace LP.WSC.Micro.GetUserProfile
                     return new booleanResult { Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result };
                 }
             }
-
-
         }
     }
 }   
