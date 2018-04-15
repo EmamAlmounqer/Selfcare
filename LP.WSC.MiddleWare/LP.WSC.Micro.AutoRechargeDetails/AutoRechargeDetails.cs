@@ -346,7 +346,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails
                                     PaymentTransactionId = paymentresponse.PaymentTransactionsId,
                                     Amount = amount,
                                     ChannelId = ChannelID,
-                                    CreationDate = DateTime.Now
+                                    CreationDate = DateTime.Now,
+                                    RegId = Booked_Numbers.RegId
                                 };
                                 db.ServicePayment.Add(obj);
                                 db.SaveChanges();

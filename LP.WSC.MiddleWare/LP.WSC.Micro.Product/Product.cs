@@ -144,22 +144,33 @@ namespace LP.WSC.Micro.Product
         public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
         {
             DataContract.Product.Product productResult = new DataContract.Product.Product();
+            List<ExternalProductAPIs.Product> productList = new List<ExternalProductAPIs.Product>();
             //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
             //if (customerDetails != null)
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
             using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                List<ExternalProductAPIs.Product> productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
-                if (productList != null && productList.Count > 0)
+                using (WSCEntities db = new WSCEntities())
                 {
-                    using (WSCEntities db = new WSCEntities())
+                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    Booked_Numbers booked_Number = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    if (registration != null && booked_Number != null)
                     {
-                        Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                        if (registration != null)
+                        if (customerDetails != null && customerDetails.Count > 0)
                         {
-                            registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
-                            db.SaveChanges();
+                            productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                         }
+                        else
+                        {
+                            productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number.BookedNumber, VanityLevel = booked_Number.VanityLevelId.ToString() });
+                        }
+                        registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.Accountnotfound;
+                        return productResult;
                     }
                     foreach (var product in productList)
                     {
@@ -183,16 +194,11 @@ namespace LP.WSC.Micro.Product
                             productResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
                     }
+
                     responseCode = ResponseCode.Success;
                     return productResult;
                 }
-                else
-                {
-                    responseCode = ResponseCode.FAILED;
-                    return productResult;
-                }
             }
-
         }
     }
 }
