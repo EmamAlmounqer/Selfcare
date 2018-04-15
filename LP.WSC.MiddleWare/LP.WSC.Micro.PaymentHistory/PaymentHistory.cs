@@ -173,17 +173,6 @@ PaymentTransactionDetails=null;
           return obj;
         }
 
-        public  UserAccountHistoryResponse GetPaymentAccountHistory(UserAccountHistoryRequest request)
-        {
-            UserAccountHistoryResponse userAccountHistoryResponse = new UserAccountHistoryResponse();
-            request.MSISDN = request.MSISDN.StartsWith(COUNTRY_CODE) ? request.MSISDN : COUNTRY_CODE + request.MSISDN;
-            //fetch account history from nobill
-            //UserAccountHistory[] userAccountHistories = null;
-             userAccountHistoryResponse.userAccountHistories=NobilAccountHistory.GetTransactionData_PaymentAccountHistory(request).ToList();
-             return userAccountHistoryResponse;
-            // return userAccountHistories;
-        }
-
         public Core.wsPaymentGateWay.PaymentTransaction[] _PaymentHistory(List<int> creditCardIDs,DateTime fromDate,DateTime toDate)
         {
             var paymentgateway = new PaymentGateWayAPIs();

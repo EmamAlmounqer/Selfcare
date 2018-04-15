@@ -15,8 +15,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     {
         [OperationContract()]
         [WebInvoke(Method = "GET",
-             ResponseFormat = WebMessageFormat.Json,
-             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUsageHistorySummary?planTypes={planTypes}&MSISDN={MSISDN}&fromDate={fromDate}&toDate={toDate}")]
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUsageHistorySummary?planTypes={planTypes}&MSISDN={MSISDN}&fromDate={fromDate}&toDate={toDate}")]
         UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, string fromDate, string toDate);
     }
 
@@ -25,8 +25,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     {
         [OperationContract()]
         [WebInvoke(Method = "GET",
-             ResponseFormat = WebMessageFormat.Json,
-             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUsageHistorySummary?planTypes={planTypes}&MSISDN={MSISDN}&fromDate={fromDate}&toDate={toDate}")]
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUsageHistorySummary?planTypes={planTypes}&MSISDN={MSISDN}&fromDate={fromDate}&toDate={toDate}")]
         UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, string fromDate, string toDate);
     }
     [ServiceContract]
@@ -40,8 +40,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     {
         [OperationContract()]
         [WebInvoke(Method = "GET",
-             ResponseFormat = WebMessageFormat.Json,
-             BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUsageHistorySummary?planTypes={planTypes}&MSISDN={MSISDN}&filterId={filterId}")]
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetUsageHistorySummary?planTypes={planTypes}&MSISDN={MSISDN}&filterId={filterId}")]
         UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId);
     }
     [ServiceContract]
@@ -50,5 +50,4 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [OperationContract]
         UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId);
     }
-
 }

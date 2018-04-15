@@ -21,7 +21,6 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "planTypes", planTypes },{ "MSISDN", MSISDN },{ "filterId", filterId },};
             UsageHistorySummaryResponse returnParam = new UsageHistorySummaryResponse();
-
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -59,7 +58,6 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     return returnParam;
                 }

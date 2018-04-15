@@ -27,7 +27,6 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
         public UsageHistorySummaryResponse GetUsageHistorySummary(string planTypes, string MSISDN, int filterId)
         {
             UsageHistorySummaryResponse Response = new UsageHistorySummaryResponse();
-
             string Email = string.Empty;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -48,8 +47,6 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                     Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                     return Response;
                 }
-
-                GetUsageHistory getUsageHistoryObj = new GetUsageHistory();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
                 DateTime FromDate = user.DateTime ?? DateTime.Now;
                 DateTime ToDate = DateTime.Now;
@@ -87,13 +84,10 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                         }
                         else
                         {
-
                             FromDate = user.DateTime ?? DateTime.Now;
                             ToDate = DateTime.Now;
                         }
-
                     }
-
                 }
                 int response = 0;
                 Response = GetAccountHistoryByType(FromDate.ToString(DATE_TIME_FORMAT), ToDate.ToString(DATE_TIME_FORMAT), eEventType.all.ToString(), MSISDN, out response);
@@ -113,8 +107,6 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
         {
             responseCode = 0;
             UsageHistorySummaryResponse result = new UsageHistorySummaryResponse();
-            UserAccountHistoryResponse userAccountHistoryResponse = new UserAccountHistoryResponse() { userAccountHistories = new List<NobilAccountHistory.UserAccountHistory>() };
-
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
@@ -141,6 +133,9 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
             {
                 GetDWHData = getUsageHistory.GetDWHData(request);
             }
+
+            #region ---------Remove Duplicate Records----------
+
             if (NobillData != null)
             {
                 Parallel.Invoke(() =>
@@ -189,6 +184,8 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                     GetDWHData.RoamSMSs = GetDWHData.RoamSMSs.DistinctBy(p => p.internalreferenceid).ToList();
                 });
             }
+
+            #endregion ---------Remove Duplicate Records----------
 
             List<Plan> UsagePlan = new List<Plan>();
             List<LP.WSC.DataAccess.PlanType> planType = null;

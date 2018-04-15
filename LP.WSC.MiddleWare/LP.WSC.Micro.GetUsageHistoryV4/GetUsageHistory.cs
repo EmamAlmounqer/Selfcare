@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using LP.WSC.Micro.DataContract.GetUsageHistory;
 using LP.WSC.DataAccess;
 using LP.WSC.NobillCommunicator;
 using System.Data;
@@ -11,7 +10,6 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
 {
     public class GetUsageHistory
     {
-
         private static string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
 
         private static bool _includeLocalCalls = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["IncludeLocalCalls"]);
@@ -27,11 +25,9 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
 
         public History GetAccountHistoryByType(UserAccountHistoryRequest request)
         {
-            UserAccountHistoryResponse resopnse = new UserAccountHistoryResponse();
             request.MSISDN = request.MSISDN.StartsWith(COUNTRY_CODE) ? request.MSISDN : COUNTRY_CODE + request.MSISDN;
             List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionData(request).ToList();
             finalData = finalData.OrderByDescending(x => x.dateTimeOrdering).ToList();
-            resopnse.userAccountHistories = finalData;
             History DataHistory = new History();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
@@ -114,7 +110,6 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
                 System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeDataUsage){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
                 System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeRoamingDataUsage){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } })
         });
-
             return DataHistory;
         }
 
@@ -130,6 +125,5 @@ namespace LP.WSC.Micro.GetUsageHistoryV4
         public List<GetRoamingSMS_Result> RoamSMSs { get; set; }
         public List<GetDataUsage_Result> Data { get; set; }
         public List<GetRoamingDataUsage_Result> RoamData { get; set; }
-
     }
 }

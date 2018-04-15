@@ -1,5 +1,4 @@
-﻿
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
@@ -15,7 +14,6 @@ namespace LP.WSC.NobillCommunicator
 
         public static UserAccountHistory[] GetTransactionData(UserAccountHistoryRequest request)
         {
-
             List<collectionData> response = new List<collectionData>();
             UserAccountHistory[] finalData = null;
             int returnValue;
@@ -48,8 +46,6 @@ namespace LP.WSC.NobillCommunicator
 
                             arr = details.values[i].Split(",".ToCharArray());
 
-
-
                             if ((m == "call_details" && (arr[0] == "1")) && (request.eventType == eEventType.call || request.eventType == eEventType.all))//call
                             {
                                 isValideRecorde = false;
@@ -68,15 +64,9 @@ namespace LP.WSC.NobillCommunicator
                                     isValideRecorde = true;
                                 }
                             }
-
-
                             else if ((m == "call_details" && (arr[0] == "0")) && (request.eventType == eEventType.call || request.eventType == eEventType.all))//call
                             {
-
-
                                 UserAccountHistoryObj.InternalReferenceId = arr[23];
-
-
                                 isValideRecorde = false;
                                 string disconnectReason = arr[14];
                                 if (disconnectReason != null && (disconnectReason.Trim() == "6" || disconnectReason.Trim() == "7" || disconnectReason.Trim() == "9" || disconnectReason.Trim() == "10" || disconnectReason.Trim() == "8"))
@@ -145,7 +135,7 @@ namespace LP.WSC.NobillCommunicator
                                 isValideRecorde = false;
                                 var dataHistory = collWSCUserAccountHistoryResponseList.Where(uah => uah.eventTypeField == dataEvent && Convert.ToDateTime(uah.eventDateTimeField).ToString("dd-MM-yyyy") == Convert.ToDateTime(arr[NobillParams.TX_RECORD_GPRS_TIMESTAMP_INDEX]).ToString("dd-MM-yyyy")).FirstOrDefault();
 
-                                if (arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_local")|| arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_social"))
+                                if (arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_local") || arr[NobillParams.TX_RECORD_GPRS_LOCAL_INDEX].ToLower().Contains("data_social"))
                                     UserAccountHistoryObj.eventTypeField = eEventType.data.ToString();
                                 else
                                     UserAccountHistoryObj.eventTypeField = eEventType.RoamingData.ToString();
@@ -196,7 +186,7 @@ namespace LP.WSC.NobillCommunicator
                                 //  UserAccountHistoryObj.SourceMSISDN = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
                                 isValideRecorde = true;
                             }//end oa recharge
-                            else if ((m == "adjustment_details" && (arr[0] == "transfer" && arr[4] == "Credit_Transfer" )) && (request.eventType == eEventType.credittransfer || request.eventType == eEventType.all))
+                            else if ((m == "adjustment_details" && (arr[0] == "transfer" && arr[4] == "Credit_Transfer")) && (request.eventType == eEventType.credittransfer || request.eventType == eEventType.all))
                             {
                                 UserAccountHistoryObj.InternalReferenceId = arr[9];
 
@@ -243,7 +233,8 @@ namespace LP.WSC.NobillCommunicator
                                     }
                                 }
                                 isValideRecorde = true;
-                            }//end of transfer
+                            }
+                            //end of transfer
                             //else if ((m == "adjustment_details" && (arr[0] == "manual" || arr[0] == "credit_card")) && (request.eventType == eEventType.adjustments || request.eventType == eEventType.all))//recharge or all
                             //{ //adjustment
                             //    isValideRecorde = false;
@@ -320,193 +311,6 @@ namespace LP.WSC.NobillCommunicator
                 }
             UserAccountHistory[] collWSCUserAccountHistoryResponse1 = new UserAccountHistory[collWSCUserAccountHistoryResponseList.Count];
             collWSCUserAccountHistoryResponse1 = collWSCUserAccountHistoryResponseList.ToArray();
-
-            return collWSCUserAccountHistoryResponse1;
-        }
-
-        public static UserAccountHistory[] GetTransactionData_PaymentAccountHistory(UserAccountHistoryRequest request)
-        {
-            UserAccountHistory[] userAccountHistory;
-            List<collectionData> response = new List<collectionData>();
-            UserAccountHistory[] finalData = null;
-            int returnValue;
-            using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
-            {
-                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
-                response = serviceInstance.GetTransactionsData(request.MSISDN, request.fromDate.ToString("yyyy-MM-dd HH:mm:ss"), request.toDate.ToString("yyyy-MM-dd HH:mm:ss"),
-                   ((int)eEventType.all).ToString(), out returnValue).ToList();
-                finalData = GetHistoryData_PaymentAccountHistory(response, request);
-            }
-            userAccountHistory = finalData.OrderByDescending(x => x.dateTimeOrdering).ToArray();
-            return userAccountHistory;
-        }
-
-        public static UserAccountHistory[] GetHistoryData_PaymentAccountHistory(List<collectionData> Data, UserAccountHistoryRequest request)
-        {
-            bool isValideRecorde = false;
-            List<UserAccountHistory> collWSCUserAccountHistoryResponseList = new List<UserAccountHistory>();
-            if (Data.Count > 2)
-                foreach (collectionData details in Data)
-                {
-                    string m = details.key;
-                    string[] arr = null;
-                    if (m != "response_code" && m != "response_description")
-                    {
-                        for (int i = 0; i < details.values.Count(); i++)
-                        {
-                            UserAccountHistory UserAccountHistoryObj = new UserAccountHistory();
-                            UserAccountHistoryObj.ServiceTypeDetails = new ServiceTypeDetails();
-                            arr = details.values[i].Split(",".ToCharArray());
-
-                            if ((m == "adjustment_details" && (arr[0] == "voucher" || arr[4] == "Amount_From_Card" || arr[4] == "Automatic_Recharge_From_Card")) && (request.eventType == eEventType.recharge || request.eventType == eEventType.all))
-                            {
-                                isValideRecorde = false;
-                                if (arr[4] == "Amount_From_Card")
-                                {
-                                    UserAccountHistoryObj.eventTypeField =
-                                        eEventType.creditcardrecharge.ToString();
-                                    string comment = arr[6];//9 CardNo,CardExpiry,PlanName,related
-                                    if (!string.IsNullOrWhiteSpace(comment))
-                                    {
-                                        string[] commentParts = comment.Split(';');
-                                        if (commentParts.Length >= 3)
-                                        {
-                                            UserAccountHistoryObj.ServiceTypeDetails.Name = commentParts[2];
-                                            UserAccountHistoryObj.CardNo = commentParts[0];
-                                            // Reason : Plan renewal
-                                            // Service type (plan name) commentParts[2]
-                                            UserAccountHistoryObj.eventTypeField = eEventType.Plans.ToString();
-
-                                        }
-                                        if (commentParts.Length >= 4)
-                                        {
-                                            //Related transaction id (if transaction using both CC
-                                            UserAccountHistoryObj.TransactionGroupingKey = commentParts[3];
-                                        }
-                                    }
-                                }
-                                else if (arr[4] == "Automatic_Recharge_From_Card")
-                                {
-                                    UserAccountHistoryObj.eventTypeField = eEventType.AutomaticRecharge.ToString();
-
-                                }
-                                else
-                                {
-                                    UserAccountHistoryObj.eventTypeField = eEventType.recharge.ToString();
-                                }
-
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_ADJUSTMENT_AMOUNT_INDEX];
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_ADJUSTMENT_CURRENCY_INDEX];
-                                UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX];
-                                UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_ADJUSTMENT_REASON_INDEX];
-                                isValideRecorde = true;
-                            }//end oa recharge
-                            else if ((m == "adjustment_details" && (arr[0] == "transfer" && arr[4] == "Credit_Transfer")) && (request.eventType == eEventType.credittransfer || request.eventType == eEventType.all))
-                            {
-                                isValideRecorde = false;
-
-                                UserAccountHistoryObj.eventTypeField = eEventType.credittransfer.ToString();
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-
-                                UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_ADJUSTMENT_AMOUNT_INDEX];
-                                if (UserAccountHistoryObj.amountField.IndexOf("-") == -1)
-                                    UserAccountHistoryObj.amountField = "+" + UserAccountHistoryObj.amountField.Trim();
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_ADJUSTMENT_CURRENCY_INDEX];
-                                UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX];
-                                UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_ADJUSTMENT_REASON_INDEX];
-                                string srcPhoneNumber = string.Empty;
-                                if (arr[NobillParams.TX_RECORD_ADJUSTMENT_SOURCE_NUMBER_INDEX] != null)
-                                {
-                                    if (arr[NobillParams.TX_RECORD_ADJUSTMENT_SOURCE_NUMBER_INDEX].Trim() != string.Empty)
-                                    {
-                                        try
-                                        {
-                                            string[] arrFroToDetails = arr[NobillParams.TX_RECORD_ADJUSTMENT_SOURCE_NUMBER_INDEX].Trim().Split(" ".ToCharArray());
-                                            if (arrFroToDetails.Length == 11)
-                                            {
-                                                if (arrFroToDetails[6].Contains("phoneno") && arrFroToDetails[9].Contains("phoneno"))
-                                                {
-                                                    srcPhoneNumber = arrFroToDetails[7].ToString();
-                                                    string destnPhoneNumber = arrFroToDetails[10].ToString();
-                                                    if (UserAccountHistoryObj.amountField.IndexOf("-") == -1)
-                                                    {
-                                                        UserAccountHistoryObj.phoneNumberField = srcPhoneNumber;
-                                                    }
-                                                    else
-                                                    {
-                                                        UserAccountHistoryObj.phoneNumberField = destnPhoneNumber;
-                                                    }
-                                                }
-                                            }
-                                        }
-                                        catch { }
-                                    }
-                                }
-                                isValideRecorde = true;
-                            }//end of transfer
-                            else if ((m == "adjustment_details" && (arr[0] == "manual" || arr[0] == "credit_card")) && (request.eventType == eEventType.adjustments || request.eventType == eEventType.all))//recharge or all
-                            { //adjustment
-                                isValideRecorde = false;
-
-                                UserAccountHistoryObj.eventTypeField = eEventType.adjustments.ToString();
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-
-                                UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_ADJUSTMENT_AMOUNT_INDEX];
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_ADJUSTMENT_CURRENCY_INDEX];
-                                UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX];
-                                UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_ADJUSTMENT_REASON_INDEX];
-                                isValideRecorde = true;
-                            }//end of adjustment
-                            else if ((m == "adjustment_details" && (arr[3] == "FA_Migration2Prepaid_Fee" || arr[3] == "FA_Migration2Data_Fee")) && (request.eventType == eEventType.adjustments || request.eventType == eEventType.all))//
-                            { //adjustment
-                                isValideRecorde = false;
-
-                                UserAccountHistoryObj.eventTypeField = eEventType.adjustments.ToString();
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX];
-
-                                UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_ADJUSTMENT_AMOUNT_INDEX];
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_ADJUSTMENT_CURRENCY_INDEX];
-                                UserAccountHistoryObj.adjustmentTypeField = arr[NobillParams.TX_RECORD_ADJUSTMENT_DETAILS_INDEX] == "FA_Migration2Prepaid_Fee" ? "Migration to Prepaid" : "Migration to Data";
-                                UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_ADJUSTMENT_REASON_INDEX] == "FA_Migration2Prepaid_Fee" ? "Migration to Prepaid" : "Migration to Data"; ;
-                                isValideRecorde = true;
-                            }
-                            else if ((m == "bundle_Payment") && (request.eventType == eEventType.data || request.eventType == eEventType.all))//
-                            {
-                                isValideRecorde = false;
-
-                                string adjustmentReasonField = arr[NobillParams.TX_RECORD_BUNDLE_PAYMENT_REASON_INDEX];
-                                if (adjustmentReasonField.IndexOf("type") != -1 && adjustmentReasonField.IndexOf("added") != -1)
-                                {
-                                    UserAccountHistoryObj.eventTypeField = adjustmentReasonField.Substring(adjustmentReasonField.IndexOf("type") + 5, (adjustmentReasonField.IndexOf("added") - 6) - adjustmentReasonField.IndexOf("type"));
-                                    UserAccountHistoryObj.adjustmentTypeField = adjustmentReasonField.Substring(adjustmentReasonField.IndexOf("type") + 5, (adjustmentReasonField.IndexOf("added") - 6) - adjustmentReasonField.IndexOf("type"));
-
-                                }
-                                UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_BUNDLE_PAYMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_BUNDLE_PAYMENT_TIMESTAMP_INDEX];
-                                UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_BUNDLE_PAYMENT_AMOUNT_INDEX];
-                                UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_BUNDLE_PAYMENT_CURRENCY_INDEX];
-                                UserAccountHistoryObj.phoneNumberField = request.MSISDN;
-                                UserAccountHistoryObj.adjustmentReasonField = arr[NobillParams.TX_RECORD_BUNDLE_PAYMENT_REASON_INDEX];
-                                isValideRecorde = true;
-                            }//end of bundle_Payment
-                            else
-                            {
-                                isValideRecorde = false;
-                            }
-                            if (isValideRecorde)
-                                collWSCUserAccountHistoryResponseList.Add(UserAccountHistoryObj);
-                            // counter++;
-                        }
-                    }
-                }
-            UserAccountHistory[] collWSCUserAccountHistoryResponse1 = new UserAccountHistory[collWSCUserAccountHistoryResponseList.Count];
-            collWSCUserAccountHistoryResponse1 = collWSCUserAccountHistoryResponseList.ToArray();
-
             return collWSCUserAccountHistoryResponse1;
         }
 
@@ -565,14 +369,6 @@ namespace LP.WSC.NobillCommunicator
             public static int TX_RECORD_BUNDLE_PAYMENT_REASON_INDEX = 1;
             public static int TX_RECORD_BUNDLE_PAYMENT_AMOUNT_INDEX = 2;
             public static int TX_RECORD_BUNDLE_PAYMENT_CURRENCY_INDEX = 3;
-        }
-
-        [Serializable]
-        [DataContract]
-        public class UserAccountHistoryResult
-        {
-            [DataMember]
-            public List<UserAccountHistory> userAccountHistories { get; set; }
         }
         [Serializable]
         [DataContract]
@@ -643,7 +439,6 @@ namespace LP.WSC.NobillCommunicator
             Transferred = 3,
             [EnumMember]
             Incoming = 4
-
         }
     }
 
