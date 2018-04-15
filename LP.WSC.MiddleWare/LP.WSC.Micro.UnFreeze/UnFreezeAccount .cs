@@ -1,22 +1,15 @@
-﻿using LP.WSC.Core.General;
-using LP.WSC.Core.SessionsManagement;
-using LP.WSC.Core.Utilites;
-using LP.WSC.Core.wsPaymentGateWay;
+﻿using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
-using LP.WSC.Micro.DataContract.UnFreeze;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
-using System;
 using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
-using System.Web;
 
 namespace LP.WSC.Micro.UnFreeze
 {
     public class UnFreezeAccount
     {
-
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
@@ -54,7 +47,6 @@ namespace LP.WSC.Micro.UnFreeze
                             }
                         }
                     }
-
                     result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.status, SubscibtionPropertyValue.activeInUse);
                     if (result == 0)
                     {

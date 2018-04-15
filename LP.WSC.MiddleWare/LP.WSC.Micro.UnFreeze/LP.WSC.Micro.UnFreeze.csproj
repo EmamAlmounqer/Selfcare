@@ -66,41 +66,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.CustomerService.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.GetAvailablePredefinedPlansForExistingCustomerResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.GetAvailablePredefinedPlansResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.GetAvailableServicesForExistingCustomerResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.GetAvailableServicesResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.GetCustomerSubscriptionsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.IsCustomerSubscribedToPlanResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.PredefinedPlan.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\PlanServices\LP.WSC.Micro.ChangeNumber.PlanServices.Service.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Properties\PublishProfiles\UnFreeze.pubxml" />
-    <None Include="Service References\PlanServices\PlanServices.disco" />
-    <None Include="Service References\PlanServices\configuration91.svcinfo" />
-    <None Include="Service References\PlanServices\configuration.svcinfo" />
-    <None Include="Service References\PlanServices\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -108,31 +74,10 @@
     <Compile Include="SCUnFreezeAccount .cs" />
     <Compile Include="UnFreezeAccount .cs" />
     <Compile Include="UnFreezeAccountOperation.cs" />
-    <Compile Include="Service References\PlanServices\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
     <Content Include="packages.config" />
-    <None Include="Service References\PlanServices\PlanServices.wsdl" />
-    <None Include="Service References\PlanServices\PlanServices.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\PlanServices\PlanServices4.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -168,9 +113,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\PlanServices\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
