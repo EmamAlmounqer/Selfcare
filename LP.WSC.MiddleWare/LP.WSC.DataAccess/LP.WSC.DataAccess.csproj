@@ -421,6 +421,9 @@
     <Compile Include="ScheduleHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="SCMethods.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="SCModules.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

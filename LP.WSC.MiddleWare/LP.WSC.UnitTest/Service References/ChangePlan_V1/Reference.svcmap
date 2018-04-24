@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="acef5165-b910-4e75-a859-e33b6ec22498" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" Protocol="mex" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="service.wsdl" MetadataType="Wsdl" ID="ae78e4a5-0411-4256-9f9e-0fb324cc6beb" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" />
+    <MetadataFile FileName="V1.wsdl" MetadataType="Wsdl" ID="fe1659c1-6d25-4b0e-bd5f-f502e3014d7b" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" />
+    <MetadataFile FileName="service.xsd" MetadataType="Schema" ID="91a044e2-ec34-4c97-9d0f-7088647f2184" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" />
+    <MetadataFile FileName="service1.xsd" MetadataType="Schema" ID="31fe5fc7-9d08-4000-b78e-737559a2e54d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Micro.DataContract.ChangePlans.xsd" MetadataType="Schema" ID="0b896285-e74e-454e-840e-dd06c5566a08" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" />
+    <MetadataFile FileName="LP.WSC.Core.General.xsd" MetadataType="Schema" ID="0308b8fa-eef5-4f52-a73d-25462877dc3d" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" />
+    <MetadataFile FileName="V1.xsd" MetadataType="Schema" ID="64242882-346a-4729-a628-a7347fe76f22" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/ChangePlans/V1/ChangePlans.svc/mex" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

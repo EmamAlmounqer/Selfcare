@@ -1644,7 +1644,6 @@ namespace LP.WSC.Micro.ExternalApis
                     using (Register_Service.SCRegisterClient Client = new Register_Service.SCRegisterClient())
                     {
                         var result = Client.Register(email, string.Empty, string.Empty, "DST", string.Empty, false);
-
                         if (result.Response.IsSuccess == true)
                         {
                             var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);

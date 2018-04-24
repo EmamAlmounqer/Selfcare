@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.DeliveryInformation" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.NBO.DeliveryInformation" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.223/SCAPI/DeliveryInformation/V1/DeliveryInformation.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="GetDeliveryTripInformationResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CancellationFees" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="CustomerName" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DeliveryBookingId" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="DriverDetails" nillable="true" type="tns:DriverDetails" />
+          <xs:element minOccurs="0" name="Latitude" type="xs:double" />
+          <xs:element minOccurs="0" name="Longitude" type="xs:double" />
+          <xs:element minOccurs="0" name="MobileNumber" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="NavigationInstructions" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="VehicleDetails" nillable="true" type="tns:vehicleDetails" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetDeliveryTripInformationResponse" nillable="true" type="tns:GetDeliveryTripInformationResponse" />
+  <xs:complexType name="DriverDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="DriverImage" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DriverName" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DriverPhoneNumber" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="DriverDetails" nillable="true" type="tns:DriverDetails" />
+  <xs:complexType name="vehicleDetails">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Color" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="LicensePlate" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Make" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Model" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="vehicleDetails" nillable="true" type="tns:vehicleDetails" />
+  <xs:complexType name="GetDeliveryTripTrackingResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ETA" type="xs:int" />
+          <xs:element minOccurs="0" name="Latitude" type="xs:double" />
+          <xs:element minOccurs="0" name="Longitude" type="xs:double" />
+          <xs:element minOccurs="0" name="Status" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetDeliveryTripTrackingResponse" nillable="true" type="tns:GetDeliveryTripTrackingResponse" />
+  <xs:complexType name="GetnearestdriverfordelivernowResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q3:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ETA" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetnearestdriverfordelivernowResponse" nillable="true" type="tns:GetnearestdriverfordelivernowResponse" />
+</xs:schema>

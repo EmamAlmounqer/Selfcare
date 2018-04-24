@@ -92,9 +92,6 @@
     <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.EventCharging.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.INProfile.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.Product.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -102,6 +99,15 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.ServiceType.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.ConfigurationItem.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.Country.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.Plugin.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\PlanServices\configuration91.svcinfo" />

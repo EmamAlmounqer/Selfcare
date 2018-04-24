@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="506d048b-eaa1-458e-9ae6-3d2cd1445775" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/SCAPI/GetUserProfile/v1/GetUserProfile.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GetUserProfile4.xsd" MetadataType="Schema" ID="87cf735a-c89d-46a6-9d7c-be9fe5d61786" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/GetUserProfile/v1/GetUserProfile.svc?xsd=xsd3" />
+    <MetadataFile FileName="GetUserProfile5.xsd" MetadataType="Schema" ID="bae77c14-2dad-4169-bf55-f5e1ca8bbdd8" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/GetUserProfile/v1/GetUserProfile.svc?xsd=xsd1" />
+    <MetadataFile FileName="SCGetUserProfile1.wsdl" MetadataType="Wsdl" ID="acce0a77-0b99-4473-a419-b376a1d24184" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/GetUserProfile/v1/GetUserProfile.svc?wsdl" />
+    <MetadataFile FileName="GetUserProfile6.xsd" MetadataType="Schema" ID="93ad495c-f7e1-4b8b-8aa5-4573780b7566" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/GetUserProfile/v1/GetUserProfile.svc?xsd=xsd2" />
+    <MetadataFile FileName="GetUserProfile7.xsd" MetadataType="Schema" ID="641896c9-37d5-4a08-b92d-f507a3d4ae32" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/GetUserProfile/v1/GetUserProfile.svc?xsd=xsd0" />
+    <MetadataFile FileName="GetUserProfile1.disco" MetadataType="Disco" ID="0a309085-c146-45dd-b4f0-107172da384a" SourceId="1" SourceUrl="http://10.6.1.88/SCAPI/GetUserProfile/v1/GetUserProfile.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

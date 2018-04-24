@@ -623,7 +623,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                 {
                     using (POPlanServices client = new POPlanServices())
                     {
-                        if (bookednumber != null && bookednumber.PromotionID != null)
+                        if (bookednumber != null && bookednumber.PromotionID != null && bookednumber.PromoCode.PromoDiscount.DiscountTypeID == (int)DataContract.SaveSelectedPlansV3.PromoDiscountType.AmountDiscount)
                         {
                             availableServices = client.GetServices(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
                             if (resultCode.ErrorCode == "000")

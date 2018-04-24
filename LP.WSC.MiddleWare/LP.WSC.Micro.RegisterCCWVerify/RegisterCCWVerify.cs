@@ -481,17 +481,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                         if (bookednumbers != null)
                                         {
                                             var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == paymenttransaction.RegId && x.IsActive && x.PaymentType == 1);
-                                            if (SREWrapperFlag)
-                                            {
-                                                Core.POPlanServices.POPlanServices POPlanServices = new Core.POPlanServices.POPlanServices();
-                                                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                                                POPlanServices.UpdateCustomerInfo(new Core.POPlanServices.SRECustomerInfo { CardId = usercredit.CreditID, MSISDN = bookednumbers.BookedNumber, Email=user.Email,ProductCode=Convert.ToInt32(user.ProductCode) }, out resultCode);
-                                            }
-                                            else
-                                            {
+                                            //if (SREWrapperFlag)
+                                            //{
+                                                //Core.POPlanServices.POPlanServices POPlanServices = new Core.POPlanServices.POPlanServices();
+                                                //Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                                //POPlanServices.UpdateCustomerInfo(new Core.POPlanServices.SRECustomerInfo { CardId = usercredit.CreditID, MSISDN = bookednumbers.BookedNumber, Email=user.Email,ProductCode=Convert.ToInt32(user.ProductCode) }, out resultCode);
+                                            //}
+                                            //else
+                                            //{
                                                 planservices.UpdateCustomerCreditCardId(bookednumbers.BookedNumber, usercredit.CreditID);
                                                 planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
-                                            }
+                                           // }
                                         }
                                     }
 
@@ -1068,6 +1068,61 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     }
                 }
                 return false;
+            }
+        }
+
+
+        public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID, int regId)
+        {
+            int responseCode = 8;
+            using (WSCEntities db = new WSCEntities())
+            {
+                PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
+                System.Threading.Thread.Sleep(ConfirmSleep);
+                var paymentTransactions = paymentgateway.ConfirmUIPaymentAsync(orderID, string.Empty);
+                if (paymentTransactions.ID > 0)
+                {
+                    HttpClientContext.Add("VATApplied", VATApplied);
+                    HttpClientContext.Add("Last4DigitCreditCard", paymentTransactions.CARDNO.Substring(Math.Max(0, paymentTransactions.CARDNO.Length - 4)));
+                    bool IsEligibileCheck = IsEligibile(paymentTransactions.CARDNO, DateTime.Parse(paymentTransactions.ExpiryDate));
+                    if (IsEligibileCheck)
+                    {
+                        ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(p => p.RegId == regId && (p.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || p.ServiceId == (int)Core.Utilites.Services.VerifyCC) && p.OrderID == orderID);
+                        if (servicePayment != null && servicePayment.PaymentTransactionId != 0)
+                        {
+                            ConfirmRegisterCCWVerifyPaymentCallBackPayFort((int)servicePayment.PaymentTransactionId, orderID, ePaymentStatus.COMPLETED, out responseCode);
+                        }
+                        HttpClientContext.Add("ResponseCode", responseCode.ToString());
+                        return new PaymentTransactionByOrderIDResult
+                        {
+                            Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                            PaymentStatus = Convert.ToInt32(Core.Utilites.PaymentStatus.PaymentConfirmed),
+                            PaymentStatusDec = Core.Utilites.PaymentStatus.PaymentConfirmed.ToString()
+                        };
+                    }
+                    else
+                    {
+                        return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.TheCreditCardIsNotEligibile].Result };
+                    }
+                }
+                else
+                {
+                    var paymentTransactionsByOrderID = paymentgateway.GetPaymentTransactionsByOrderIDs(new List<string> { orderID });
+                    if (paymentTransactionsByOrderID.Count > 0)
+                    {
+                        var paymentTransaction = paymentTransactionsByOrderID.FirstOrDefault();
+                        return new PaymentTransactionByOrderIDResult
+                        {
+                            Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                            PaymentStatus = Convert.ToInt32(paymentTransaction.PaymentStatus),
+                            PaymentStatusDec = paymentTransaction.PaymentStatus.ToString()
+                        };
+                    }
+                    else
+                    {
+                        return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result };
+                    }
+                }
             }
         }
     }

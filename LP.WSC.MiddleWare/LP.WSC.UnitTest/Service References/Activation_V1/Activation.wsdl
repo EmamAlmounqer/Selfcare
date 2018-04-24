@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI/Activation/V1" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.leading-point.com/WSCWebAPI/Activation/V1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://www.leading-point.com/WSCWebAPI/Activation/V1/Imports">
+      <xsd:import schemaLocation="http://10.6.1.30/WSCRestAPI/ActivationSIM/V1/Activation.svc?xsd=xsd4" namespace="http://www.leading-point.com/WSCWebAPI/Activation/V1" />
+      <xsd:import schemaLocation="http://10.6.1.30/WSCRestAPI/ActivationSIM/V1/Activation.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.30/WSCRestAPI/ActivationSIM/V1/Activation.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.30/WSCRestAPI/ActivationSIM/V1/Activation.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.ActivationSIM" />
+      <xsd:import schemaLocation="http://10.6.1.30/WSCRestAPI/ActivationSIM/V1/Activation.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IActivationSIM_ActivationSIM_InputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationSIM" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_ActivationSIM_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ActivationSIMResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_DeactivateSIM_InputMessage">
+    <wsdl:part name="parameters" element="tns:DeactivateSIM" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_DeactivateSIM_OutputMessage">
+    <wsdl:part name="parameters" element="tns:DeactivateSIMResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_IsActivated_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsActivated" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_IsActivated_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsActivatedResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetPostSignupProcessingStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPostSignupProcessingStatus" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_GetPostSignupProcessingStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPostSignupProcessingStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_LostSimOnlinePayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:LostSimOnlinePayment" />
+  </wsdl:message>
+  <wsdl:message name="IActivationSIM_LostSimOnlinePayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LostSimOnlinePaymentResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IActivationSIM">
+    <wsdl:operation name="ActivationSIM">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIM" message="tns:IActivationSIM_ActivationSIM_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/ActivationSIMResponse" message="tns:IActivationSIM_ActivationSIM_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="DeactivateSIM">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/DeactivateSIM" message="tns:IActivationSIM_DeactivateSIM_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/DeactivateSIMResponse" message="tns:IActivationSIM_DeactivateSIM_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsActivated">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/IsActivated" message="tns:IActivationSIM_IsActivated_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/IsActivatedResponse" message="tns:IActivationSIM_IsActivated_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPostSignupProcessingStatus">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignupProcessingStatus" message="tns:IActivationSIM_GetPostSignupProcessingStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/GetPostSignupProcessingStatusResponse" message="tns:IActivationSIM_GetPostSignupProcessingStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LostSimOnlinePayment">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnlinePayment" message="tns:IActivationSIM_LostSimOnlinePayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/Activation/V1/IActivationSIM/LostSimOnlinePaymentResponse" message="tns:IActivationSIM_LostSimOnlinePayment_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

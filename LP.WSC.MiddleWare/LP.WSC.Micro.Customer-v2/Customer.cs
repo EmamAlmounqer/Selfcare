@@ -243,8 +243,8 @@ namespace LP.WSC.Micro.CustomerV2
                                 StatusDesc = product.StatusId.ToString(),
                                 StatusId = (int)product.StatusId,
                                 VanityLevel = product.INProfile.VanityLevel,
-                                WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
-
+                                WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
+                               // ProcessRestriction = product?.ProcessRestriction
                             };
                             foreach (var item in product.ProductPaymentMethods)
                             {

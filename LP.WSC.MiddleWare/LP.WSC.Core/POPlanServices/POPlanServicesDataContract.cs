@@ -24,5 +24,22 @@ namespace LP.WSC.Core.POPlanServices
             [System.Runtime.Serialization.EnumMemberAttribute()]
             SevereFailure = 4,
         }
+
+
+        public enum POPaymentMethods
+        {
+
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            CreditCard = 2,
+
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            Balance = 3,
+
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            MonetaryCounter = 6,
+
+            [System.Runtime.Serialization.EnumMemberAttribute()]
+            PromotionAndDiscount = 8,
+        }
     }
 }

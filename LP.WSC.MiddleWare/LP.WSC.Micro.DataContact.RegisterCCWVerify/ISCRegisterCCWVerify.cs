@@ -26,6 +26,9 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [OperationContract]
         CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse);
 
+        [OperationContract]
+        PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID);
+
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1")]
@@ -72,6 +75,12 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "CheckCCEligibility?ALIAS={ALIAS}&fortResponse={fortResponse}")]
         CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse);
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "CheckPaymentStatusWithConfirmRegisterCC?orderID={orderID}")]
+        PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID);
 
     }
 

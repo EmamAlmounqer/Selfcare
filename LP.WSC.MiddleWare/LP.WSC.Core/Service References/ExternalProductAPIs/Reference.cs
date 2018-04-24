@@ -57,6 +57,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.PredefinedPlan> PredefinedPlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<string> ProcessRestrictionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ConfigurationItem> ProductAttributesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -73,6 +76,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.RenewalPolicy> RenewalPolicyField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ServiceType> ServiceTypesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime StartDateField;
@@ -237,6 +243,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<string> ProcessRestriction {
+            get {
+                return this.ProcessRestrictionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProcessRestrictionField, value) != true)) {
+                    this.ProcessRestrictionField = value;
+                    this.RaisePropertyChanged("ProcessRestriction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ConfigurationItem> ProductAttributes {
             get {
                 return this.ProductAttributesField;
@@ -310,6 +329,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.RenewalPolicyField, value) != true)) {
                     this.RenewalPolicyField = value;
                     this.RaisePropertyChanged("RenewalPolicy");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ServiceType> ServiceTypes {
+            get {
+                return this.ServiceTypesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceTypesField, value) != true)) {
+                    this.ServiceTypesField = value;
+                    this.RaisePropertyChanged("ServiceTypes");
                 }
             }
         }
@@ -1819,6 +1851,292 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
+        "Models")]
+    [System.SerializableAttribute()]
+    public partial class ServiceType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AggBundleTypesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AllowMultipleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool ApplyVATField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> DefaultUnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> FUPCounterIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> FUPInitialBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FUPMasterServiceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsRequiredField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal LowBalancePercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ProductIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceCategoryIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ServiceTypeIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal VATPercentageField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AggBundleTypes {
+            get {
+                return this.AggBundleTypesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AggBundleTypesField, value) != true)) {
+                    this.AggBundleTypesField = value;
+                    this.RaisePropertyChanged("AggBundleTypes");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AllowMultiple {
+            get {
+                return this.AllowMultipleField;
+            }
+            set {
+                if ((this.AllowMultipleField.Equals(value) != true)) {
+                    this.AllowMultipleField = value;
+                    this.RaisePropertyChanged("AllowMultiple");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool ApplyVAT {
+            get {
+                return this.ApplyVATField;
+            }
+            set {
+                if ((this.ApplyVATField.Equals(value) != true)) {
+                    this.ApplyVATField = value;
+                    this.RaisePropertyChanged("ApplyVAT");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> DefaultUnit {
+            get {
+                return this.DefaultUnitField;
+            }
+            set {
+                if ((this.DefaultUnitField.Equals(value) != true)) {
+                    this.DefaultUnitField = value;
+                    this.RaisePropertyChanged("DefaultUnit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> FUPCounterId {
+            get {
+                return this.FUPCounterIdField;
+            }
+            set {
+                if ((this.FUPCounterIdField.Equals(value) != true)) {
+                    this.FUPCounterIdField = value;
+                    this.RaisePropertyChanged("FUPCounterId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> FUPInitialBalance {
+            get {
+                return this.FUPInitialBalanceField;
+            }
+            set {
+                if ((this.FUPInitialBalanceField.Equals(value) != true)) {
+                    this.FUPInitialBalanceField = value;
+                    this.RaisePropertyChanged("FUPInitialBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FUPMasterService {
+            get {
+                return this.FUPMasterServiceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FUPMasterServiceField, value) != true)) {
+                    this.FUPMasterServiceField = value;
+                    this.RaisePropertyChanged("FUPMasterService");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsRequired {
+            get {
+                return this.IsRequiredField;
+            }
+            set {
+                if ((this.IsRequiredField.Equals(value) != true)) {
+                    this.IsRequiredField = value;
+                    this.RaisePropertyChanged("IsRequired");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal LowBalancePercentage {
+            get {
+                return this.LowBalancePercentageField;
+            }
+            set {
+                if ((this.LowBalancePercentageField.Equals(value) != true)) {
+                    this.LowBalancePercentageField = value;
+                    this.RaisePropertyChanged("LowBalancePercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ProductId {
+            get {
+                return this.ProductIdField;
+            }
+            set {
+                if ((this.ProductIdField.Equals(value) != true)) {
+                    this.ProductIdField = value;
+                    this.RaisePropertyChanged("ProductId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategory {
+            get {
+                return this.ServiceCategoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceCategoryField, value) != true)) {
+                    this.ServiceCategoryField = value;
+                    this.RaisePropertyChanged("ServiceCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceCategoryId {
+            get {
+                return this.ServiceCategoryIdField;
+            }
+            set {
+                if ((this.ServiceCategoryIdField.Equals(value) != true)) {
+                    this.ServiceCategoryIdField = value;
+                    this.RaisePropertyChanged("ServiceCategoryId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ServiceTypeId {
+            get {
+                return this.ServiceTypeIdField;
+            }
+            set {
+                if ((this.ServiceTypeIdField.Equals(value) != true)) {
+                    this.ServiceTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceTypeId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal VATPercentage {
+            get {
+                return this.VATPercentageField;
+            }
+            set {
+                if ((this.VATPercentageField.Equals(value) != true)) {
+                    this.VATPercentageField = value;
+                    this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="eRecordStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
         "Models")]
@@ -3136,260 +3454,6 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.NameField, value) != true)) {
                     this.NameField = value;
                     this.RaisePropertyChanged("Name");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    [System.SerializableAttribute()]
-    public partial class ServiceType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string AggBundleTypesField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool AllowMultipleField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool ApplyVATField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> DefaultUnitField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> FUPCounterIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<long> FUPInitialBalanceField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string FUPMasterServiceField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int IdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsRequiredField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal LowBalancePercentageField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NameField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategoryField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int ServiceCategoryIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private decimal VATPercentageField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string AggBundleTypes {
-            get {
-                return this.AggBundleTypesField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.AggBundleTypesField, value) != true)) {
-                    this.AggBundleTypesField = value;
-                    this.RaisePropertyChanged("AggBundleTypes");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool AllowMultiple {
-            get {
-                return this.AllowMultipleField;
-            }
-            set {
-                if ((this.AllowMultipleField.Equals(value) != true)) {
-                    this.AllowMultipleField = value;
-                    this.RaisePropertyChanged("AllowMultiple");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool ApplyVAT {
-            get {
-                return this.ApplyVATField;
-            }
-            set {
-                if ((this.ApplyVATField.Equals(value) != true)) {
-                    this.ApplyVATField = value;
-                    this.RaisePropertyChanged("ApplyVAT");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> DefaultUnit {
-            get {
-                return this.DefaultUnitField;
-            }
-            set {
-                if ((this.DefaultUnitField.Equals(value) != true)) {
-                    this.DefaultUnitField = value;
-                    this.RaisePropertyChanged("DefaultUnit");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> FUPCounterId {
-            get {
-                return this.FUPCounterIdField;
-            }
-            set {
-                if ((this.FUPCounterIdField.Equals(value) != true)) {
-                    this.FUPCounterIdField = value;
-                    this.RaisePropertyChanged("FUPCounterId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<long> FUPInitialBalance {
-            get {
-                return this.FUPInitialBalanceField;
-            }
-            set {
-                if ((this.FUPInitialBalanceField.Equals(value) != true)) {
-                    this.FUPInitialBalanceField = value;
-                    this.RaisePropertyChanged("FUPInitialBalance");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string FUPMasterService {
-            get {
-                return this.FUPMasterServiceField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.FUPMasterServiceField, value) != true)) {
-                    this.FUPMasterServiceField = value;
-                    this.RaisePropertyChanged("FUPMasterService");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Id {
-            get {
-                return this.IdField;
-            }
-            set {
-                if ((this.IdField.Equals(value) != true)) {
-                    this.IdField = value;
-                    this.RaisePropertyChanged("Id");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool IsRequired {
-            get {
-                return this.IsRequiredField;
-            }
-            set {
-                if ((this.IsRequiredField.Equals(value) != true)) {
-                    this.IsRequiredField = value;
-                    this.RaisePropertyChanged("IsRequired");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal LowBalancePercentage {
-            get {
-                return this.LowBalancePercentageField;
-            }
-            set {
-                if ((this.LowBalancePercentageField.Equals(value) != true)) {
-                    this.LowBalancePercentageField = value;
-                    this.RaisePropertyChanged("LowBalancePercentage");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Name {
-            get {
-                return this.NameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NameField, value) != true)) {
-                    this.NameField = value;
-                    this.RaisePropertyChanged("Name");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategory {
-            get {
-                return this.ServiceCategoryField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.ServiceCategoryField, value) != true)) {
-                    this.ServiceCategoryField = value;
-                    this.RaisePropertyChanged("ServiceCategory");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int ServiceCategoryId {
-            get {
-                return this.ServiceCategoryIdField;
-            }
-            set {
-                if ((this.ServiceCategoryIdField.Equals(value) != true)) {
-                    this.ServiceCategoryIdField = value;
-                    this.RaisePropertyChanged("ServiceCategoryId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public decimal VATPercentage {
-            get {
-                return this.VATPercentageField;
-            }
-            set {
-                if ((this.VATPercentageField.Equals(value) != true)) {
-                    this.VATPercentageField = value;
-                    this.RaisePropertyChanged("VATPercentage");
                 }
             }
         }

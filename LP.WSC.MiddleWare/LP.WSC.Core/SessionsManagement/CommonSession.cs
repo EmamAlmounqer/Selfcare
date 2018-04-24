@@ -65,7 +65,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static bool ClearSessionsDBbyEmail(string Email)
         {
-       
+
             using (WSCEntities db = new WSCEntities())
             {
                 var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
@@ -78,17 +78,17 @@ namespace LP.WSC.Core.SessionsManagement
             }
             return true;
         }
-        public static bool ClearSessionsDBExceptSessionID(string Email,string SessionID)
+        public static bool ClearSessionsDBExceptSessionID(string Email, string SessionID)
         {
 
             using (WSCEntities db = new WSCEntities())
             {
-               
-                var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.WSCAPISessionID!= SessionID).Select(si => si.WSCAPISessionID).ToList();
+
+                var list = db.WSCAPISession.Where(z => z.APIValue == Email && z.WSCAPISessionID != SessionID).Select(si => si.WSCAPISessionID).ToList();
 
                 foreach (var seOut in list)
                 {
-                
+
                     LogOutSession(seOut);
                 }
 
@@ -108,7 +108,7 @@ namespace LP.WSC.Core.SessionsManagement
             using (WSCEntities db = new WSCEntities())
             {
                 UserDevices userDevices = db.UserDevices.FirstOrDefault(p => p.ID == DeviceID);
-                if (userDevices != null && regid!=0)
+                if (userDevices != null && regid != 0)
                 {
                     userDevices.RegID = Convert.ToInt32(regid);
                     userDevices.IsActive = true;
@@ -127,6 +127,23 @@ namespace LP.WSC.Core.SessionsManagement
                     userDevices.IsActive = false;
                     db.SaveChanges();
                 }
+            }
+        }
+
+        public static bool ClearAllDbSessionsESB(WSCEntities db,string email)
+        {
+            try {
+                var list = db.WSCAPISession.Where(z => z.APIValue == email && z.APIKey == "Email").Select(si => si.WSCAPISessionID).ToList();
+                foreach (var seOut in list)
+                {
+                    db.Database.ExecuteSqlCommand("delete from [WSCAPISession]  where WSCAPISessionID='" + seOut + "'");
+                }
+                return true;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("TerminationAccount-CallBackService-ClearAllDbSessionsESB", "Email:" + email);
+                return true;
             }
         }
     }

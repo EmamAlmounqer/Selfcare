@@ -436,6 +436,12 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         AutoRenew = 14,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        LockForManualRetry = 15,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        LockForAutoRetry = 16,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2336,6 +2342,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string AdjustmentReasonField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AllowMultipleField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CounterIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2444,6 +2453,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.AdjustmentReasonField, value) != true)) {
                     this.AdjustmentReasonField = value;
                     this.RaisePropertyChanged("AdjustmentReason");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AllowMultiple {
+            get {
+                return this.AllowMultipleField;
+            }
+            set {
+                if ((this.AllowMultipleField.Equals(value) != true)) {
+                    this.AllowMultipleField = value;
+                    this.RaisePropertyChanged("AllowMultiple");
                 }
             }
         }

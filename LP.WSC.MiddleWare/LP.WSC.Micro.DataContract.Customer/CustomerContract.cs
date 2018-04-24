@@ -164,6 +164,8 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public string CurrencyDesc { get; set; }
         [DataMember]
+        public List<string> ProcessRestriction { get; set; }
+        [DataMember]
         public List<ProductPaymentMethod> ProductPaymentMethods { get; set; }
 
         public Product() : base()

@@ -334,5 +334,24 @@ namespace LP.WSC.Micro.RegisterCCWVerify
 
             }
         }
+
+
+        public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID)
+        {
+            PaymentTransactionByOrderIDResult Response = new PaymentTransactionByOrderIDResult();
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response = RegisterCCWVerify.CheckPaymentStatusWithConfirmRegisterCC(orderID, regId);
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+
+        }
     }
 }

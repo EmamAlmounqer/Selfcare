@@ -60,7 +60,6 @@ namespace LP.WSC.Micro.GetUserProfile
                         userdata = new UserProfileData()
                         {
                             EmailAddress = email,
-                            force_3ds = Convert.ToBoolean(Force_3ds),
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
@@ -71,7 +70,19 @@ namespace LP.WSC.Micro.GetUserProfile
 
                         };
 
-                        userdata.CardExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.AddDays(10));
+                        using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
+                        {
+                            UserCreditCard card = db.UserCreditCard.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == user.ID && p.IsActive);
+                            if (card != null)
+                            {
+                                Core.wsPaymentGateWay.CreditCardRegistrationResponse creditcardregistrationresponse = payment.GetCreditCardInfo(card.CreditID);
+                                userdata.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
+                                using (POPlanServices POPlanServices = new POPlanServices())
+                                {
+                                    userdata.force_3ds = POPlanServices.IsCardPriority(POPlanServices.GetProductCode(regId)) ? creditcardregistrationresponse.CreditCardBlockedMethodID != 0 ? true : false : false;
+                                }
+                            }
+                        }
                         if (LoginProvider != null)
                         {
 
