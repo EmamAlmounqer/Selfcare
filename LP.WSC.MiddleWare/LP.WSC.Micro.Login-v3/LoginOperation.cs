@@ -500,6 +500,11 @@ namespace LP.WSC.Micro.LoginV3
                         var Google_Android_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Android);
                         SocialLoginResult = Google.GetGoogleUserInfo(token, Google_Android_Provider.ApplicationId);
                         break;
+                    case SocialMediaType.Google_Web:
+
+                        var web_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Web);
+                        SocialLoginResult = Google.GetGoogleUserInfo(token, web_Provider.ApplicationId);
+                        break;
                     default:
                         logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
                         return logindata;
@@ -940,6 +945,8 @@ namespace LP.WSC.Micro.LoginV3
                             case (int)SocialMediaType.google:
                                 return 2;
                             case (int)SocialMediaType.Google_Android:
+                                return 2;
+                            case (int)SocialMediaType.Google_Web:
                                 return 2;
                             default:
                                 return 0;

@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.IDUpdate" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.IDUpdate" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/IDUpdate/V1/IDUpdate.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="ArrayOfDocuments">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Documents" nillable="true" type="tns:Documents" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfDocuments" nillable="true" type="tns:ArrayOfDocuments" />
+  <xs:complexType name="Documents">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ContentBase64" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ScannedDocumentPageID" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Documents" nillable="true" type="tns:Documents" />
+  <xs:complexType name="UpdateCustomerIdResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ReviewType" type="xs:int" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UpdateCustomerIdResult" nillable="true" type="tns:UpdateCustomerIdResult" />
+  <xs:complexType name="UpdateIDForMNPResubmissionResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UpdateIDForMNPResubmissionResult" nillable="true" type="tns:UpdateIDForMNPResubmissionResult" />
+</xs:schema>

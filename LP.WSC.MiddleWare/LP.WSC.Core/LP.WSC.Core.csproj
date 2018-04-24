@@ -690,10 +690,10 @@
     <None Include="Service References\PlanServices\PlanServices6.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Arrays1.xsd">
+    <None Include="Service References\POPlanServices\Arrays.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\LP.PaymentManagement.DataContracts1.xsd">
+    <None Include="Service References\POPlanServices\LP.PaymentManagement.DataContracts.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.CustomerSubscriptionInfo.datasource">
@@ -757,26 +757,26 @@
     <None Include="Service References\POPlanServices\PlanService8.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service1.wsdl" />
-    <None Include="Service References\POPlanServices\service2.xsd">
+    <None Include="Service References\POPlanServices\service.wsdl" />
+    <None Include="Service References\POPlanServices\service.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\service21.xsd">
+    <None Include="Service References\POPlanServices\service1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\System.Collections.Generic1.xsd">
+    <None Include="Service References\POPlanServices\System.Collections.Generic.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.ProductOffering.DataTypes.DataModels1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.ProductOffering.DataTypes.DataModels.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.Common1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.Common.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.DataTypes1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.DataTypes.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.IntegrationProxy1.xsd">
+    <None Include="Service References\POPlanServices\Virgin.UAE.SRE.IntegrationProxy.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\PricingServices\LP.WSC.Core.PricingServices.EventPaymentDetails.datasource">

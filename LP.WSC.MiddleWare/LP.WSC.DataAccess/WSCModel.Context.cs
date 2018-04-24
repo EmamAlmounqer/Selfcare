@@ -310,6 +310,8 @@ public partial class WSCEntities : DbContext
 
     public DbSet<FlowStatusFlags> FlowStatusFlags { get; set; }
 
+    public DbSet<SCMethods> SCMethods { get; set; }
+
 }
 
 }

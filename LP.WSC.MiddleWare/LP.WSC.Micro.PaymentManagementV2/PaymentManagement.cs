@@ -73,6 +73,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
                     if (Services.Any(p => p.Id == item && p.ServiceTypeId != eServiceType.DATA))
                         plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceTypeId != eServiceType.DATA).Name;
                 }
+                planIds = string.Join(",", PlanIDs);
             }
             string userIp = "10.10.10.10";
             string emailAddresss = ClientContext.Instance["Email"];
@@ -357,20 +358,33 @@ namespace LP.WSC.Micro.PaymentManagementV2
         public PaymentTransactionByOrderIDResult GetPaymentTransactionByOrderID(string orderID)
         {
             PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
-            var paymentTransactions = paymentgateway.GetPaymentTransactionsByOrderIDs(new List<string> { orderID });
-            if (paymentTransactions.Count > 0)
+            var paymentTransactions = paymentgateway.ConfirmUIPaymentAsync(orderID,string.Empty);
+            if (paymentTransactions.ID > 0)
             {
-                var paymentTransaction = paymentTransactions.FirstOrDefault();
                 return new PaymentTransactionByOrderIDResult
                 {
                     Response = (new ValidationMsg())[ResponseCode.Success].Result,
-                    PaymentStatus = Convert.ToInt32(paymentTransaction.PaymentStatus),
-                    PaymentStatusDec = paymentTransaction.PaymentStatus.ToString()
+                    PaymentStatus = Convert.ToInt32(Core.Utilites.PaymentStatus.PaymentConfirmed),
+                    PaymentStatusDec = Core.Utilites.PaymentStatus.PaymentConfirmed.ToString()
                 };
             }
             else
             {
-                return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result };
+                var paymentTransactionsByOrderID = paymentgateway.GetPaymentTransactionsByOrderIDs(new List<string> { orderID });
+                if (paymentTransactionsByOrderID.Count > 0)
+                {
+                    var paymentTransaction = paymentTransactionsByOrderID.FirstOrDefault();
+                    return new PaymentTransactionByOrderIDResult
+                    {
+                        Response = (new ValidationMsg())[ResponseCode.Success].Result,
+                        PaymentStatus = Convert.ToInt32(paymentTransaction.PaymentStatus),
+                        PaymentStatusDec = paymentTransaction.PaymentStatus.ToString()
+                    };
+                }
+                else
+                {
+                    return new PaymentTransactionByOrderIDResult { Response = (new ValidationMsg())[ResponseCode.PaymentOrderIdNotExist].Result };
+                }
             }
         }
 

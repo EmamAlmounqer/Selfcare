@@ -3,22 +3,12 @@
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.ProductSelector" />
   <xs:import schemaLocation="http://10.6.1.55/Virgin.UAE.ProductOffering.Services/ExternalProductAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-  <xs:complexType name="INProfile">
+  <xs:complexType name="ArrayOfProduct">
     <xs:sequence>
-      <xs:element minOccurs="0" name="CRMAccountType" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="CRMCustomerType" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="CustomerProfile" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="MaxNoOfAccounts" type="xs:int" />
-      <xs:element minOccurs="0" name="MaxSIMsPerSubscription" type="xs:int" />
-      <xs:element minOccurs="0" name="MaxSubsPerAccount" type="xs:int" />
-      <xs:element minOccurs="0" name="MaxSubscriptionsPerCustomer" type="xs:int" />
-      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
-      <xs:element minOccurs="0" name="SubscriptionProfile" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="VanityLevel" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Product" nillable="true" type="tns:Product" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="INProfile" nillable="true" type="tns:INProfile" />
+  <xs:element name="ArrayOfProduct" nillable="true" type="tns:ArrayOfProduct" />
   <xs:complexType name="Product">
     <xs:sequence>
       <xs:element minOccurs="0" name="Comments" nillable="true" type="xs:string" />
@@ -32,18 +22,43 @@
       <xs:element minOccurs="0" name="PackagePrice" nillable="true" type="tns:ArrayOfPackagePrice" />
       <xs:element minOccurs="0" name="PluginInstance" nillable="true" type="tns:ArrayOfPluginInstance" />
       <xs:element minOccurs="0" name="PredefinedPlan" nillable="true" type="tns:ArrayOfPredefinedPlan" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ProcessRestriction" nillable="true" type="q1:ArrayOfstring" />
+      <xs:element minOccurs="0" name="ProductAttributes" nillable="true" type="tns:ArrayOfConfigurationItem" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="ProductPaymentMethods" nillable="true" type="tns:ArrayOfProductPaymentMethods" />
-      <xs:element minOccurs="0" name="ProductService" nillable="true" type="tns:ArrayOfService" />
-      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ProductServiceIds" nillable="true" type="q1:ArrayOfint" />
-      <xs:element minOccurs="0" name="RenewalPolicy" nillable="true" type="tns:RenewalPolicy" />
+      <xs:element minOccurs="0" name="ProductServices" nillable="true" type="tns:ArrayOfProdService" />
+      <xs:element minOccurs="0" name="RenewalPolicy" nillable="true" type="tns:ArrayOfRenewalPolicy" />
+      <xs:element minOccurs="0" name="ServiceTypes" nillable="true" type="tns:ArrayOfServiceType" />
       <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="StatusId" type="tns:eRecordStatus" />
       <xs:element minOccurs="0" name="WithdrawalDate" nillable="true" type="xs:dateTime" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Product" nillable="true" type="tns:Product" />
+  <xs:complexType name="INProfile">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="AccountProfile" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMAccountType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMCustomerType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ColdDuration" type="xs:int" />
+      <xs:element minOccurs="0" name="CoolingDuration" type="xs:int" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CustomerProfile" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ForzenDuration" type="xs:int" />
+      <xs:element minOccurs="0" name="InUseDuration" type="xs:int" />
+      <xs:element minOccurs="0" name="InUseExtension" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxAllowedBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="MaxNoOfAccounts" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxSIMsPerSubscription" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxSubsPerAccount" type="xs:int" />
+      <xs:element minOccurs="0" name="MaxSubscriptionsPerCustomer" type="xs:int" />
+      <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="SubscriptionProfile" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="VanityLevel" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="INProfile" nillable="true" type="tns:INProfile" />
   <xs:complexType name="ArrayOfPackagePrice">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PackagePrice" nillable="true" type="tns:PackagePrice" />
@@ -57,9 +72,14 @@
       <xs:element minOccurs="0" name="Enabled" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="NetPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="NetPriceVATExc" type="xs:decimal" />
       <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PackagePriceService" nillable="true" type="q2:ArrayOfint" />
+      <xs:element minOccurs="0" name="PackageTypeId" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="TotalPrice" type="xs:decimal" />
+      <xs:element minOccurs="0" name="TotalPriceVATExc" type="xs:decimal" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="VisibilityRole" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PackagePrice" nillable="true" type="tns:PackagePrice" />
@@ -76,7 +96,6 @@
       <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.ProductSelector" minOccurs="0" name="PluginBusinessParams" nillable="true" type="q3:ArrayOfPluginParameter" />
       <xs:element minOccurs="0" name="PluginCategoryId" type="tns:ePluginCategory" />
       <xs:element minOccurs="0" name="PluginId" type="xs:int" />
-      <xs:element minOccurs="0" name="PluginParameters" nillable="true" type="tns:ArrayOfPluginParameter" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="URL" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -111,6 +130,7 @@
       <xs:element minOccurs="0" name="IsConfig" nillable="true" type="xs:boolean" />
       <xs:element minOccurs="0" name="LookupType" nillable="true" type="tns:LookupType" />
       <xs:element minOccurs="0" name="LookupTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Lookups" nillable="true" type="tns:ArrayOfLookup" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Plugin" nillable="true" type="tns:Plugin" />
       <xs:element minOccurs="0" name="PluginId" nillable="true" type="xs:int" />
@@ -127,6 +147,20 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="LookupType" nillable="true" type="tns:LookupType" />
+  <xs:complexType name="ArrayOfLookup">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Lookup" nillable="true" type="tns:Lookup" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfLookup" nillable="true" type="tns:ArrayOfLookup" />
+  <xs:complexType name="Lookup">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="LookupTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Lookup" nillable="true" type="tns:Lookup" />
   <xs:simpleType name="ePluginCategory">
     <xs:restriction base="xs:string">
       <xs:enumeration value="ProductSelector">
@@ -187,6 +221,7 @@
   <xs:complexType name="Service">
     <xs:sequence>
       <xs:element minOccurs="0" name="AdjustmentReason" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="AllowMultiple" type="xs:boolean" />
       <xs:element minOccurs="0" name="CounterId" type="xs:int" />
       <xs:element minOccurs="0" name="CounterTypeName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CreatedBy" type="xs:int" />
@@ -207,12 +242,14 @@
       <xs:element minOccurs="0" name="ServiceCategoryId" type="tns:eServiceCategory" />
       <xs:element minOccurs="0" name="ServiceChargingTypeId" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceINStructureId" type="tns:eServiceINStructure" />
       <xs:element minOccurs="0" name="ServiceType" nillable="true" type="tns:ServiceType" />
       <xs:element minOccurs="0" name="ServiceTypeId" type="tns:eServiceType" />
       <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="StatusId" type="tns:eRecordStatus" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="Zone" nillable="true" type="tns:Zone" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
     </xs:sequence>
@@ -314,8 +351,11 @@
       <xs:element minOccurs="0" name="IsRequired" type="xs:boolean" />
       <xs:element minOccurs="0" name="LowBalancePercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ServiceCategory" nillable="true" type="tns:ServiceCategory" />
       <xs:element minOccurs="0" name="ServiceCategoryId" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceTypeId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ServiceType" nillable="true" type="tns:ServiceType" />
@@ -391,6 +431,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="VOIP">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">11</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -443,6 +490,20 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="Seconds">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Minutes">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eMeasurementUnit" nillable="true" type="tns:eMeasurementUnit" />
@@ -453,6 +514,24 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="Zone" nillable="true" type="tns:Zone" />
+  <xs:complexType name="ArrayOfConfigurationItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ConfigurationItem" nillable="true" type="tns:ConfigurationItem" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfConfigurationItem" nillable="true" type="tns:ArrayOfConfigurationItem" />
+  <xs:complexType name="ConfigurationItem">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackupValue" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="Key" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Notes" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Product" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" nillable="true" type="xs:int" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ConfigurationItem" nillable="true" type="tns:ConfigurationItem" />
   <xs:complexType name="ArrayOfProductPaymentMethods">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ProductPaymentMethods" nillable="true" type="tns:ProductPaymentMethods" />
@@ -461,8 +540,9 @@
   <xs:element name="ArrayOfProductPaymentMethods" nillable="true" type="tns:ArrayOfProductPaymentMethods" />
   <xs:complexType name="ProductPaymentMethods">
     <xs:sequence>
-      <xs:element minOccurs="0" name="AllowPartialPayment" nillable="true" type="xs:boolean" />
+      <xs:element minOccurs="0" name="AllowPartialPayment" type="xs:boolean" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="OverrideSREAction" type="xs:int" />
       <xs:element minOccurs="0" name="PaymentMethodId" type="tns:ePaymentMethod" />
       <xs:element minOccurs="0" name="Priority" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
@@ -479,14 +559,45 @@
       <xs:enumeration value="OnlinePayment" />
       <xs:enumeration value="MonetaryCounter" />
       <xs:enumeration value="CreditTransfer" />
+      <xs:enumeration value="PromotionAndDiscount" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />
+  <xs:complexType name="ArrayOfProdService">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ProdService" nillable="true" type="tns:ProdService" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfProdService" nillable="true" type="tns:ArrayOfProdService" />
+  <xs:complexType name="ProdService">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PackageTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceId" type="xs:int" />
+      <xs:element minOccurs="0" name="VisibilityRole" type="xs:int" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ProdService" nillable="true" type="tns:ProdService" />
+  <xs:complexType name="ArrayOfRenewalPolicy">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RenewalPolicy" nillable="true" type="tns:RenewalPolicy" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRenewalPolicy" nillable="true" type="tns:ArrayOfRenewalPolicy" />
   <xs:complexType name="RenewalPolicy">
     <xs:sequence>
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BeforeExpiryList" nillable="true" type="q5:ArrayOfKeyValueOfstringstring" />
+      <xs:element minOccurs="0" name="BeforeExpiryTriggers" nillable="true" type="xs:string" />
+      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BeforeExpiryTriggersDic" nillable="true" type="q6:ArrayOfKeyValueOfstringstring" />
+      <xs:element minOccurs="0" name="BundleConsumedTrigger" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BundleExpiryTrigger" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="BundleLowBalanceTrigger" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="MasterServiceName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Mode" type="tns:eRenewalPolicyMode" />
       <xs:element minOccurs="0" name="NotificationId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PackageTypeId" type="xs:int" />
+      <xs:element minOccurs="0" name="PackageTypeName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
+      <xs:element minOccurs="0" name="RenewalPolicyId" type="xs:int" />
       <xs:element minOccurs="0" name="Schedule" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Validity" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -511,12 +622,6 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eRenewalPolicyMode" nillable="true" type="tns:eRenewalPolicyMode" />
-  <xs:complexType name="ArrayOfProduct">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="Product" nillable="true" type="tns:Product" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfProduct" nillable="true" type="tns:ArrayOfProduct" />
   <xs:complexType name="ArrayOfServiceType">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ServiceType" nillable="true" type="tns:ServiceType" />
@@ -531,13 +636,67 @@
   <xs:element name="ArrayOfEventCharging" nillable="true" type="tns:ArrayOfEventCharging" />
   <xs:complexType name="EventCharging">
     <xs:sequence>
+      <xs:element minOccurs="0" name="ApplyEventCharging" type="xs:boolean" />
       <xs:element minOccurs="0" name="ApplyToDummyAccount" type="xs:boolean" />
       <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="EventId" type="xs:int" />
-      <xs:element minOccurs="0" name="ExecludePaymentMethods" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="PaymentMethods" nillable="true" type="tns:ArrayOfePaymentMethod" />
       <xs:element minOccurs="0" name="Price" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="EventCharging" nillable="true" type="tns:EventCharging" />
+  <xs:complexType name="ArrayOfePaymentMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ePaymentMethod" type="tns:ePaymentMethod" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfePaymentMethod" nillable="true" type="tns:ArrayOfePaymentMethod" />
+  <xs:complexType name="ArrayOfPlugin">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Plugin" nillable="true" type="tns:Plugin" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPlugin" nillable="true" type="tns:ArrayOfPlugin" />
+  <xs:complexType name="ArrayOfCountry">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Country" nillable="true" type="tns:Country" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfCountry" nillable="true" type="tns:ArrayOfCountry" />
+  <xs:complexType name="Country">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CountryCodeISO2" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CountryCodeISO3" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="DialCode" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="IncludeInInternationalPack" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Operators" nillable="true" type="tns:ArrayOfOperator" />
+      <xs:element minOccurs="0" name="ZoneId" type="xs:int" />
+      <xs:element minOccurs="0" name="ZoneName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Country" nillable="true" type="tns:Country" />
+  <xs:complexType name="ArrayOfOperator">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="Operator" nillable="true" type="tns:Operator" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfOperator" nillable="true" type="tns:ArrayOfOperator" />
+  <xs:complexType name="Operator">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CountryId" type="xs:int" />
+      <xs:element minOccurs="0" name="Id" type="xs:int" />
+      <xs:element minOccurs="0" name="MCC" type="xs:int" />
+      <xs:element minOccurs="0" name="MCCMNC" type="xs:int" />
+      <xs:element minOccurs="0" name="MNC" type="xs:int" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="RoamingType" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="ZoneId" type="xs:int" />
+      <xs:element minOccurs="0" name="ZoneName" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Operator" nillable="true" type="tns:Operator" />
 </xs:schema>

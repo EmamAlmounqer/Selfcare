@@ -22,12 +22,14 @@
       <xs:element minOccurs="0" name="PackagePrice" nillable="true" type="tns:ArrayOfPackagePrice" />
       <xs:element minOccurs="0" name="PluginInstance" nillable="true" type="tns:ArrayOfPluginInstance" />
       <xs:element minOccurs="0" name="PredefinedPlan" nillable="true" type="tns:ArrayOfPredefinedPlan" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ProcessRestriction" nillable="true" type="q1:ArrayOfstring" />
       <xs:element minOccurs="0" name="ProductAttributes" nillable="true" type="tns:ArrayOfConfigurationItem" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="ProductPaymentMethods" nillable="true" type="tns:ArrayOfProductPaymentMethods" />
       <xs:element minOccurs="0" name="ProductServices" nillable="true" type="tns:ArrayOfProdService" />
       <xs:element minOccurs="0" name="RenewalPolicy" nillable="true" type="tns:ArrayOfRenewalPolicy" />
+      <xs:element minOccurs="0" name="ServiceTypes" nillable="true" type="tns:ArrayOfServiceType" />
       <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="StatusId" type="tns:eRecordStatus" />
       <xs:element minOccurs="0" name="WithdrawalDate" nillable="true" type="xs:dateTime" />
@@ -71,7 +73,7 @@
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="NetPrice" type="xs:decimal" />
       <xs:element minOccurs="0" name="NetPriceVATExc" type="xs:decimal" />
-      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PackagePriceService" nillable="true" type="q1:ArrayOfint" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PackagePriceService" nillable="true" type="q2:ArrayOfint" />
       <xs:element minOccurs="0" name="PackageTypeId" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="TotalPrice" type="xs:decimal" />
@@ -91,7 +93,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="Plugin" nillable="true" type="tns:Plugin" />
-      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.ProductSelector" minOccurs="0" name="PluginBusinessParams" nillable="true" type="q2:ArrayOfPluginParameter" />
+      <xs:element xmlns:q3="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.ProductSelector" minOccurs="0" name="PluginBusinessParams" nillable="true" type="q3:ArrayOfPluginParameter" />
       <xs:element minOccurs="0" name="PluginCategoryId" type="tns:ePluginCategory" />
       <xs:element minOccurs="0" name="PluginId" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
@@ -204,7 +206,7 @@
       <xs:element minOccurs="0" name="IsPopular" type="xs:boolean" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PredefinedPlanService" nillable="true" type="tns:ArrayOfService" />
-      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PredefinedPlanServiceIds" nillable="true" type="q3:ArrayOfint" />
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PredefinedPlanServiceIds" nillable="true" type="q4:ArrayOfint" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="Validity" type="xs:dateTime" />
     </xs:sequence>
@@ -349,8 +351,10 @@
       <xs:element minOccurs="0" name="IsRequired" type="xs:boolean" />
       <xs:element minOccurs="0" name="LowBalancePercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="ProductId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ServiceCategory" nillable="true" type="tns:ServiceCategory" />
       <xs:element minOccurs="0" name="ServiceCategoryId" type="xs:int" />
+      <xs:element minOccurs="0" name="ServiceTypeId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
@@ -581,9 +585,9 @@
   <xs:element name="ArrayOfRenewalPolicy" nillable="true" type="tns:ArrayOfRenewalPolicy" />
   <xs:complexType name="RenewalPolicy">
     <xs:sequence>
-      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BeforeExpiryList" nillable="true" type="q4:ArrayOfKeyValueOfstringstring" />
+      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BeforeExpiryList" nillable="true" type="q5:ArrayOfKeyValueOfstringstring" />
       <xs:element minOccurs="0" name="BeforeExpiryTriggers" nillable="true" type="xs:string" />
-      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BeforeExpiryTriggersDic" nillable="true" type="q5:ArrayOfKeyValueOfstringstring" />
+      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="BeforeExpiryTriggersDic" nillable="true" type="q6:ArrayOfKeyValueOfstringstring" />
       <xs:element minOccurs="0" name="BundleConsumedTrigger" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="BundleExpiryTrigger" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="BundleLowBalanceTrigger" nillable="true" type="xs:string" />

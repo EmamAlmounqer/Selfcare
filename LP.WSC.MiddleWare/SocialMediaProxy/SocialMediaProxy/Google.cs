@@ -159,7 +159,7 @@ namespace SocialMediaProxy
                 return profile;
             }
 
-            catch (Exception )
+            catch (Exception ex )
             {
                 //  if (ex.Message.Contains("Unable to decode"))
                 return null;

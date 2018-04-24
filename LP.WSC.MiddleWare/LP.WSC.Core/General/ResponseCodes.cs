@@ -2198,6 +2198,9 @@ namespace LP.WSC.Core.General
         FailedselectaPlan,
 
 
+        [Description("This Functionality Is Restricted")]
+        [WSCEnumAttribute("-575")]
+        ThisFunctionalityIsRestricted,
     }
 
     public class ValidationMsg

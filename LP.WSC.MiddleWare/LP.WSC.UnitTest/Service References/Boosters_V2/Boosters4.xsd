@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Boosters" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/Boosters/V2/Boosters.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="GetBoostersResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Plans" nillable="true" type="tns:ArrayOfPurchasablePlan" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetBoostersResponse" nillable="true" type="tns:GetBoostersResponse" />
+  <xs:complexType name="ArrayOfPurchasablePlan">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PurchasablePlan" nillable="true" type="tns:PurchasablePlan" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPurchasablePlan" nillable="true" type="tns:ArrayOfPurchasablePlan" />
+  <xs:complexType name="PurchasablePlan">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:Plan">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ID" type="xs:int" />
+          <xs:element minOccurs="0" name="Price" type="xs:float" />
+          <xs:element minOccurs="0" name="SubscriptionID" type="xs:int" />
+          <xs:element minOccurs="0" name="Validity" nillable="true" type="xs:string" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="PurchasablePlan" nillable="true" type="tns:PurchasablePlan" />
+  <xs:complexType name="Plan">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="IsChangeBase" type="xs:boolean" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Type" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Value" type="xs:double" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Plan" nillable="true" type="tns:Plan" />
+  <xs:complexType name="GetRecommendedBoosterResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Plan" nillable="true" type="tns:PurchasablePlan" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetRecommendedBoosterResponse" nillable="true" type="tns:GetRecommendedBoosterResponse" />
+  <xs:complexType name="SubscribeBoosterResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q3="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q3:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="PaymentMethod" nillable="true" type="tns:ArrayOfPaymentMethod" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="SubscribeBoosterResponse" nillable="true" type="tns:SubscribeBoosterResponse" />
+  <xs:complexType name="ArrayOfPaymentMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="PaymentMethod" nillable="true" type="tns:PaymentMethod" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfPaymentMethod" nillable="true" type="tns:ArrayOfPaymentMethod" />
+  <xs:complexType name="PaymentMethod">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:double" />
+      <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PaymentMethod" nillable="true" type="tns:PaymentMethod" />
+  <xs:complexType name="ServiceTypesLowBalanceLevelsResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q4:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="ServiceTypesLowBalanceLevels" nillable="true" type="tns:ArrayOfServiceTypesLowBalanceLevels" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="ServiceTypesLowBalanceLevelsResponse" nillable="true" type="tns:ServiceTypesLowBalanceLevelsResponse" />
+  <xs:complexType name="ArrayOfServiceTypesLowBalanceLevels">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="ServiceTypesLowBalanceLevels" nillable="true" type="tns:ServiceTypesLowBalanceLevels" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfServiceTypesLowBalanceLevels" nillable="true" type="tns:ArrayOfServiceTypesLowBalanceLevels" />
+  <xs:complexType name="ServiceTypesLowBalanceLevels">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="LowBalanceReached" type="xs:boolean" />
+      <xs:element minOccurs="0" name="ServiceType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ServiceTypesLowBalanceLevels" nillable="true" type="tns:ServiceTypesLowBalanceLevels" />
+  <xs:complexType name="GetUpSellingBoosterResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q5="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q5:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="UpSellingBooster" nillable="true" type="tns:PurchasablePlan" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetUpSellingBoosterResponse" nillable="true" type="tns:GetUpSellingBoosterResponse" />
+</xs:schema>

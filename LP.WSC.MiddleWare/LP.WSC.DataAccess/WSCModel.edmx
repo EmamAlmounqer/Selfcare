@@ -1256,6 +1256,14 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="Action" Type="nvarchar" MaxLength="150" />
           <Property Name="DateTime" Type="datetime" />
         </EntityType>
+        <EntityType Name="SCMethods">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MethodName" Type="nvarchar" MaxLength="100" />
+          <Property Name="POFunctionKey" Type="nvarchar" MaxLength="100" />
+        </EntityType>
         <EntityType Name="SCModules">
           <Key>
             <PropertyRef Name="ID" />
@@ -2972,6 +2980,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="SaveCustomerSelection" EntityType="Self.SaveCustomerSelection" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SCChannels" EntityType="Self.SCChannels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ScheduleHistory" EntityType="Self.ScheduleHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SCMethods" EntityType="Self.SCMethods" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SCModules" EntityType="Self.SCModules" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ScUsersAccessInfo" EntityType="Self.ScUsersAccessInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ServiceDeliveredLog" EntityType="Self.ServiceDeliveredLog" Schema="dbo" store:Type="Tables" />
@@ -4005,6 +4014,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="CustomerFlowStatusFlags" EntitySet="CustomerFlowStatusFlags" />
           </AssociationSet>
           <EntitySet Name="FlowStatusFlags" EntityType="VMWSCModel.FlowStatusFlags" />
+          <EntitySet Name="SCMethods" EntityType="VMWSCModel.SCMethods" />
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -7058,6 +7068,14 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="IsAllowedToChange" Type="Boolean" />
           <Property Name="IsVisible" Type="Boolean" />
         </EntityType>
+        <EntityType Name="SCMethods">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -8837,6 +8855,15 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
                 <ScalarProperty Name="IsAllowedToChange" ColumnName="IsAllowedToChange" />
                 <ScalarProperty Name="FlagsName" ColumnName="FlagsName" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SCMethods">
+            <EntityTypeMapping TypeName="VMWSCModel.SCMethods">
+              <MappingFragment StoreEntitySet="SCMethods">
+                <ScalarProperty Name="POFunctionKey" ColumnName="POFunctionKey" />
+                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

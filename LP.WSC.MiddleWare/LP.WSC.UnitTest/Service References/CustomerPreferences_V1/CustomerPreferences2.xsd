@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.CustomerPreferences" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.CustomerPreferences" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.88/WSCRestAPI/CustomerPreferences/V1/CustomerPreferences.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:complexType name="ArrayOfpreferences">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="preferences" nillable="true" type="tns:preferences" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfpreferences" nillable="true" type="tns:ArrayOfpreferences" />
+  <xs:complexType name="preferences">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="PreferenceID" type="xs:int" />
+      <xs:element minOccurs="0" name="Value" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="preferences" nillable="true" type="tns:preferences" />
+  <xs:complexType name="UpdateCustomerPreferencesResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence />
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="UpdateCustomerPreferencesResult" nillable="true" type="tns:UpdateCustomerPreferencesResult" />
+  <xs:complexType name="GetCustomerPreferencesResult">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q2="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q2:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="Preferences" nillable="true" type="tns:ArrayOfpreferences" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetCustomerPreferencesResult" nillable="true" type="tns:GetCustomerPreferencesResult" />
+</xs:schema>

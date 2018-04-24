@@ -78,18 +78,6 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.ServiceType.datasource" />
     <None Include="Service References\ExternalProductAPIs\configuration91.svcinfo" />
     <None Include="Service References\ExternalProductAPIs\configuration.svcinfo" />
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.CustomerV2.ExternalProductAPIs.ConfigurationItem.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.CustomerV2.ExternalProductAPIs.Country.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.CustomerV2.ExternalProductAPIs.Plugin.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.CustomerV2.ExternalProductAPIs.Product.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Service References\ExternalProductAPIs\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>

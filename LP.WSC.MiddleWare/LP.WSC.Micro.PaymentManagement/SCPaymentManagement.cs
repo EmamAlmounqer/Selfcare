@@ -12,6 +12,8 @@ namespace LP.WSC.Micro.PaymentManagement
 {
     public class SCPaymentManagement : ISCPaymentManagement, IPaymentManagement
     {
+       
+
         public ConfirmOnlinePaymentTransactionResult ConfirmOnlinePaymentTransaction(string orderId, string status)
         {
             var param = new Dictionary<string, object>();

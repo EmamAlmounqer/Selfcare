@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="4e8257af-0c39-4626-a6a2-3b5c5768b5f5" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/CommitReserevation/v1/NBOCommitReservation.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="NBOCommitReservation.xsd" MetadataType="Schema" ID="6f6d0824-36ed-4149-a8aa-5c609a315bf3" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CommitReserevation/v1/NBOCommitReservation.svc?xsd=xsd2" />
+    <MetadataFile FileName="NBOCommitReservation1.xsd" MetadataType="Schema" ID="80c8d138-007d-4d38-a2be-5a13e7ab6112" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CommitReserevation/v1/NBOCommitReservation.svc?xsd=xsd1" />
+    <MetadataFile FileName="SCCommitReservation.wsdl" MetadataType="Wsdl" ID="29502f56-8046-4aa0-a292-1b1f71d34012" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CommitReserevation/v1/NBOCommitReservation.svc?wsdl" />
+    <MetadataFile FileName="NBOCommitReservation2.xsd" MetadataType="Schema" ID="ba22e3d8-bf7a-448d-bcc5-499586d3c6c6" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CommitReserevation/v1/NBOCommitReservation.svc?xsd=xsd0" />
+    <MetadataFile FileName="NBOCommitReservation.disco" MetadataType="Disco" ID="27e06be6-4f32-4338-802c-ba7a534fb372" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CommitReserevation/v1/NBOCommitReservation.svc?disco" />
+    <MetadataFile FileName="NBOCommitReservation3.xsd" MetadataType="Schema" ID="82e11bb1-e84c-498a-80f3-f2ca9e8771fa" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CommitReserevation/v1/NBOCommitReservation.svc?xsd=xsd3" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

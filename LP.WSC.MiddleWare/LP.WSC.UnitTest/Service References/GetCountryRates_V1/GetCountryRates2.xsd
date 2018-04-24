@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.GetCountryRates" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:import schemaLocation="http://10.6.1.223/SCAPI/GetCountryRates/v1/GetCountryRates.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+  <xs:import schemaLocation="http://10.6.1.223/SCAPI/GetCountryRates/v1/GetCountryRates.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:complexType name="GetCountryRatesResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q1:ReturnResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
+          <xs:element minOccurs="0" name="IsIncludedInInterPacks" type="xs:boolean" />
+          <xs:element minOccurs="0" name="OutgoingCallRates" nillable="true" type="tns:Outgoingcallrates" />
+          <xs:element minOccurs="0" name="RoamingCallsRates" nillable="true" type="tns:Roamingcallsrates" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetCountryRatesResponse" nillable="true" type="tns:GetCountryRatesResponse" />
+  <xs:complexType name="Outgoingcallrates">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CallsPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="SMSPrice" nillable="true" type="tns:Price" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Outgoingcallrates" nillable="true" type="tns:Outgoingcallrates" />
+  <xs:complexType name="Price">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:float" />
+      <xs:element minOccurs="0" name="Currency" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Unit" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Price" nillable="true" type="tns:Price" />
+  <xs:complexType name="Roamingcallsrates">
+    <xs:sequence>
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="OtherCarriers" nillable="true" type="q2:ArrayOfstring" />
+      <xs:element minOccurs="0" name="OtherCarriersRating" nillable="true" type="tns:CarrierRating" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PreferedCarriers" nillable="true" type="q3:ArrayOfstring" />
+      <xs:element minOccurs="0" name="PreferedCarriersRating" nillable="true" type="tns:CarrierRating" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="Roamingcallsrates" nillable="true" type="tns:Roamingcallsrates" />
+  <xs:complexType name="CarrierRating">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="BackToUAEPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="CallReceivingPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="InsideCountryPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="SMSReceivingPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="SMSSendingPrice" nillable="true" type="tns:Price" />
+      <xs:element minOccurs="0" name="ToAnotherCountryPrice" nillable="true" type="tns:Price" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="CarrierRating" nillable="true" type="tns:CarrierRating" />
+  <xs:complexType name="GetInternationalPlanCountriesResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension xmlns:q4="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" base="q4:ReturnResponse">
+        <xs:sequence>
+          <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ISO3" nillable="true" type="q5:ArrayOfstring" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="GetInternationalPlanCountriesResponse" nillable="true" type="tns:GetInternationalPlanCountriesResponse" />
+</xs:schema>

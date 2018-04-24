@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="53508ec2-0a5b-47ce-9394-a39fba0cdcd6" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/CancelReservation/v2/NBOCancelReservation.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="NBOCancelReservation.xsd" MetadataType="Schema" ID="69dff4d0-393b-4343-9a25-35bf3680406c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CancelReservation/v2/NBOCancelReservation.svc?xsd=xsd0" />
+    <MetadataFile FileName="NBOCancelReservation1.xsd" MetadataType="Schema" ID="057503c8-4f78-4d79-baa2-6f0f10bb227f" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CancelReservation/v2/NBOCancelReservation.svc?xsd=xsd1" />
+    <MetadataFile FileName="NBOCancelReservation.disco" MetadataType="Disco" ID="ddff2f1e-0233-4179-abe4-1b7faf0810ca" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CancelReservation/v2/NBOCancelReservation.svc?disco" />
+    <MetadataFile FileName="NBOCancelReservation2.xsd" MetadataType="Schema" ID="ff28ebde-1ce4-4d37-b441-1c7f74abf089" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CancelReservation/v2/NBOCancelReservation.svc?xsd=xsd3" />
+    <MetadataFile FileName="SCCancelReservation.wsdl" MetadataType="Wsdl" ID="41118b61-1f4e-4697-901b-16585c2750bb" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CancelReservation/v2/NBOCancelReservation.svc?wsdl" />
+    <MetadataFile FileName="NBOCancelReservation3.xsd" MetadataType="Schema" ID="a68b4fb1-4f0c-4f10-85c1-6e47631fbdc6" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/CancelReservation/v2/NBOCancelReservation.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

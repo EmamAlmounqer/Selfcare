@@ -102,4 +102,17 @@ namespace LP.WSC.Micro.DataContact.RegisterCCWVerify
         [EnumMember]
         RefererCode = 4
     }
+
+
+
+    [Serializable]
+    [DataContract]
+    public class PaymentTransactionByOrderIDResult : ReturnResponse
+    {
+        [DataMember]
+        public int PaymentStatus { set; get; }
+        [DataMember]
+        public string PaymentStatusDec { set; get; }
+
+    }
 }

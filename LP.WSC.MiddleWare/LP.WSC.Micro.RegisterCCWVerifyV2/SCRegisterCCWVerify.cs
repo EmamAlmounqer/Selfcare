@@ -379,5 +379,10 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                 }
             }
         }
+
+        public PaymentTransactionByOrderIDResult CheckPaymentStatusWithConfirmRegisterCC(string orderID)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

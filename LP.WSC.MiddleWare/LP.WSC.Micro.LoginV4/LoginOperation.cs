@@ -474,7 +474,6 @@ namespace LP.WSC.Micro.LoginV4
                         AppID = provider.ApplicationId;
                         SecretID = provider.SecretId;
 
-
                         SocialLoginResult = FaceBook.GetFaceBookUserData(token, AppID, SecretID);
                         break;
                     case SocialMediaType.google:
@@ -486,6 +485,11 @@ namespace LP.WSC.Micro.LoginV4
 
                         var Google_Android_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Android);
                         SocialLoginResult = Google.GetGoogleUserInfo(token, Google_Android_Provider.ApplicationId);
+                        break;
+                    case SocialMediaType.Google_Web:
+                        var web_Provider = db.LoginProvider.FirstOrDefault(x => x.Id == (int)SocialMediaType.Google_Web);
+                        SocialLoginResult = Google.GetGoogleUserInfo(token, web_Provider.ApplicationId);
+
                         break;
                     default:
                         logindata.Response = validationMsg[ResponseCode.SocailLoginFailedintegrated].Result;
@@ -869,6 +873,8 @@ namespace LP.WSC.Micro.LoginV4
                             case (int)SocialMediaType.google:
                                 return 2;
                             case (int)SocialMediaType.Google_Android:
+                                return 2;
+                            case (int)SocialMediaType.Google_Web:
                                 return 2;
                             default:
                                 return 0;

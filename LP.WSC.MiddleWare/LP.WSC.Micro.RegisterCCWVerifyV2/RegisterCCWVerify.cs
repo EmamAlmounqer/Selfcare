@@ -584,24 +584,26 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             using (WSCEntities db = new WSCEntities())
             {
                 UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
-
-                var paymentgateway = new PaymentGateWayAPIs();
-                if (credit != null)
+                using (POPlanServices POPlanServices = new POPlanServices())
                 {
-                    LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(credit.CreditID);
-                    if (!string.IsNullOrWhiteSpace(creditCard.ExpiryDate))
+                    var paymentgateway = new PaymentGateWayAPIs();
+                    if (credit != null)
                     {
-                        DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
-                        creditCardInfo = new CreditCardInfo()
+                        LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(credit.CreditID);
+                        if (!string.IsNullOrWhiteSpace(creditCard.ExpiryDate))
                         {
-                            ID = credit.CreditID,
-                            ALIAS = creditCard.ALIAS,
-                            HolderName = creditCard.HolderName,
-                            ExpiryDate = CreditCardExpiryFormat(ExpiryDate),
-                            CARDNO = creditCard.CARDNO,
-                            CardType = creditCard.CardType,
-                            SupportRecurringPayment = creditCard.CreditCardBlockedMethodID != 0 ? false : true,
-                        };
+                            DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
+                            creditCardInfo = new CreditCardInfo()
+                            {
+                                ID = credit.CreditID,
+                                ALIAS = creditCard.ALIAS,
+                                HolderName = creditCard.HolderName,
+                                ExpiryDate = CreditCardExpiryFormat(ExpiryDate),
+                                CARDNO = creditCard.CARDNO,
+                                CardType = creditCard.CardType,
+                                SupportRecurringPayment = POPlanServices.IsCardPriority(POPlanServices.GetProductCode(regId)) ? creditCard.CreditCardBlockedMethodID != 0 ? false : true : false,
+                            };
+                        }
                     }
                 }
             }

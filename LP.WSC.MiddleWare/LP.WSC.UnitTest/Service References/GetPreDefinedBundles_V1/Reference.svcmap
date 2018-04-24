@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="ae99e179-3ecf-4b2b-8e6c-262372d94c4a" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.223/SCAPI/GetPreDefinedBundle/v1/GetPreDefinedBundles.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="GetPreDefinedBundles.xsd" MetadataType="Schema" ID="cd7afff6-09d1-406a-a375-8cbf2ff63c3c" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetPreDefinedBundle/v1/GetPreDefinedBundles.svc?xsd=xsd2" />
+    <MetadataFile FileName="GetPreDefinedBundles1.xsd" MetadataType="Schema" ID="33a15efc-9e0d-4bbc-903c-4394dead9498" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetPreDefinedBundle/v1/GetPreDefinedBundles.svc?xsd=xsd1" />
+    <MetadataFile FileName="GetPreDefinedBundles.disco" MetadataType="Disco" ID="0c2b01de-10b5-4470-9900-c1b13330eaaa" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetPreDefinedBundle/v1/GetPreDefinedBundles.svc?disco" />
+    <MetadataFile FileName="GetPreDefinedBundles2.xsd" MetadataType="Schema" ID="89093ca2-d9cf-45ad-98c0-5c7a66a48fbb" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetPreDefinedBundle/v1/GetPreDefinedBundles.svc?xsd=xsd3" />
+    <MetadataFile FileName="GetPreDefinedBundles3.xsd" MetadataType="Schema" ID="b5159ff0-dcaa-402b-b48e-23d0f38b0650" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetPreDefinedBundle/v1/GetPreDefinedBundles.svc?xsd=xsd0" />
+    <MetadataFile FileName="SCGetPreDefinedBundle.wsdl" MetadataType="Wsdl" ID="6f25fa92-6389-4e8b-842c-40abb80bc7e0" SourceId="1" SourceUrl="http://10.6.1.223/SCAPI/GetPreDefinedBundle/v1/GetPreDefinedBundles.svc?wsdl" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

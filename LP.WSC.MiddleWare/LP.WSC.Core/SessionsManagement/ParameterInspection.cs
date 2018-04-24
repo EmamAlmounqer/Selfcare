@@ -449,7 +449,7 @@ namespace LP.WSC.Core.SessionsManagement
             //}
         }
 
-
+       
         //private List<ModelEvent> checkCacheData()
         //{
         //    List<ModelEvent> result = GetCache("NotificationData");
@@ -495,6 +495,6 @@ namespace LP.WSC.Core.SessionsManagement
         //    return null;
         //}
         //#endregion
- 
+
     }
 }

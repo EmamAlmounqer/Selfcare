@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="7ea3deb5-7b19-44cc-93fa-23a68084d4e5" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="NPS.xsd" MetadataType="Schema" ID="036ffc59-af0c-4160-a5de-b9e8ba513834" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?xsd=xsd0" />
+    <MetadataFile FileName="SCNPS.wsdl" MetadataType="Wsdl" ID="7d794a0c-a0b5-4c05-8776-61a1b9a62958" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?wsdl" />
+    <MetadataFile FileName="NPS1.xsd" MetadataType="Schema" ID="11fb5630-bcef-4b9d-8bb7-986cdff7b4b4" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?xsd=xsd1" />
+    <MetadataFile FileName="NPS2.xsd" MetadataType="Schema" ID="63c8d6cb-df03-4ecb-bf04-3e1387f694be" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?xsd=xsd4" />
+    <MetadataFile FileName="NPS3.xsd" MetadataType="Schema" ID="616911ce-7be1-42ed-8622-23b183d96e79" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?xsd=xsd2" />
+    <MetadataFile FileName="NPS.wsdl" MetadataType="Wsdl" ID="80ad684c-fabf-408d-ba75-920ab6bfa507" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?wsdl=wsdl0" />
+    <MetadataFile FileName="NPS4.xsd" MetadataType="Schema" ID="f8919db6-a7b3-42d8-aea2-1e8e9ac96cfd" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?xsd=xsd3" />
+    <MetadataFile FileName="NPS.disco" MetadataType="Disco" ID="1ed15777-e5a1-4eaf-b082-7ee00c06af84" SourceId="1" SourceUrl="http://10.6.1.88/WSCRestAPI/NPS/v1/NPS.svc?disco" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+  <wsdl:types>
+    <xsd:schema targetNamespace="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/Imports">
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/RegisterCCWVerify/V1/RegisterCCWVerify.svc?xsd=xsd4" namespace="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/RegisterCCWVerify/V1/RegisterCCWVerify.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/RegisterCCWVerify/V1/RegisterCCWVerify.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/RegisterCCWVerify/V1/RegisterCCWVerify.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.RegisterCCWVerify" />
+      <xsd:import schemaLocation="http://10.6.1.88/WSCRestAPI/RegisterCCWVerify/V1/RegisterCCWVerify.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+    </xsd:schema>
+  </wsdl:types>
+  <wsdl:message name="IRegisterCCWVerify_RegisterCCWVerifyPayFort_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCCWVerifyPayFort" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_RegisterCCWVerifyPayFort_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCCWVerifyPayFortResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_PayForPlansWithCCRegistration_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayForPlansWithCCRegistration" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_PayForPlansWithCCRegistration_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayForPlansWithCCRegistrationResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayFort_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmRegisterCCWVerifyPayFort" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayFort_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmRegisterCCWVerifyPayFortResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_RegisterCCWVerifyPayPal_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCCWVerifyPayPal" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_RegisterCCWVerifyPayPal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCCWVerifyPayPalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayPal_InputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmRegisterCCWVerifyPayPal" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayPal_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ConfirmRegisterCCWVerifyPayPalResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_GetCreditCardInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditCardInfo" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_GetCreditCardInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditCardInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_CheckCCEligibility_InputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCCEligibility" />
+  </wsdl:message>
+  <wsdl:message name="IRegisterCCWVerify_CheckCCEligibility_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CheckCCEligibilityResponse" />
+  </wsdl:message>
+  <wsdl:portType name="IRegisterCCWVerify">
+    <wsdl:operation name="RegisterCCWVerifyPayFort">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/RegisterCCWVerifyPayFort" message="tns:IRegisterCCWVerify_RegisterCCWVerifyPayFort_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/RegisterCCWVerifyPayFortResponse" message="tns:IRegisterCCWVerify_RegisterCCWVerifyPayFort_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PayForPlansWithCCRegistration">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/PayForPlansWithCCRegistration" message="tns:IRegisterCCWVerify_PayForPlansWithCCRegistration_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/PayForPlansWithCCRegistrationResponse" message="tns:IRegisterCCWVerify_PayForPlansWithCCRegistration_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmRegisterCCWVerifyPayFort">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/ConfirmRegisterCCWVerifyPayFort" message="tns:IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayFort_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/ConfirmRegisterCCWVerifyPayFortResponse" message="tns:IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayFort_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCCWVerifyPayPal">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/RegisterCCWVerifyPayPal" message="tns:IRegisterCCWVerify_RegisterCCWVerifyPayPal_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/RegisterCCWVerifyPayPalResponse" message="tns:IRegisterCCWVerify_RegisterCCWVerifyPayPal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ConfirmRegisterCCWVerifyPayPal">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/ConfirmRegisterCCWVerifyPayPal" message="tns:IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayPal_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/ConfirmRegisterCCWVerifyPayPalResponse" message="tns:IRegisterCCWVerify_ConfirmRegisterCCWVerifyPayPal_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCreditCardInfo">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/GetCreditCardInfo" message="tns:IRegisterCCWVerify_GetCreditCardInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/GetCreditCardInfoResponse" message="tns:IRegisterCCWVerify_GetCreditCardInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CheckCCEligibility">
+      <wsdl:input wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/CheckCCEligibility" message="tns:IRegisterCCWVerify_CheckCCEligibility_InputMessage" />
+      <wsdl:output wsaw:Action="http://www.leading-point.com/WSCWebAPI/RegisterCCWVerify/V1/IRegisterCCWVerify/CheckCCEligibilityResponse" message="tns:IRegisterCCWVerify_CheckCCEligibility_OutputMessage" />
+    </wsdl:operation>
+  </wsdl:portType>
+</wsdl:definitions>

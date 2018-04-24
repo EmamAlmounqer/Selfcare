@@ -36,8 +36,8 @@ namespace LP.WSC.Micro.Product
                         StatusDesc = product.StatusId.ToString(),
                         StatusId = (int)product.StatusId,
                         VanityLevel = product.INProfile.VanityLevel,
-                        WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) :string.Empty
-
+                        WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) :string.Empty,
+                        ProcessRestriction=product?.ProcessRestriction
                     };
                     foreach (var item in product.ProductPaymentMethods)
                     {
@@ -75,7 +75,8 @@ namespace LP.WSC.Micro.Product
                             StatusDesc = product.StatusId.ToString(),
                             StatusId = (int)product.StatusId,
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
-                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
+                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
+                            ProcessRestriction = product?.ProcessRestriction
 
                         };
                         foreach (var item in product.ProductPaymentMethods)
@@ -122,7 +123,8 @@ namespace LP.WSC.Micro.Product
                             StatusDesc = product.StatusId.ToString(),
                             StatusId = (int)product.StatusId,
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
-                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
+                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
+                            ProcessRestriction = product?.ProcessRestriction
 
                         };
                         foreach (var item in product.ProductPaymentMethods)
@@ -154,7 +156,7 @@ namespace LP.WSC.Micro.Product
                 {
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
                     Booked_Numbers booked_Number = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                    if (registration != null && booked_Number != null)
+                    if (registration != null)
                     {
                         if (customerDetails != null && customerDetails.Count > 0)
                         {
@@ -162,7 +164,7 @@ namespace LP.WSC.Micro.Product
                         }
                         else
                         {
-                            productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number.BookedNumber, VanityLevel = booked_Number.VanityLevelId.ToString() });
+                            productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels?.VanityID.ToString() ?? "1" });
                         }
                         registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
                         db.SaveChanges();
@@ -186,7 +188,8 @@ namespace LP.WSC.Micro.Product
                             StatusDesc = product.StatusId.ToString(),
                             StatusId = (int)product.StatusId,
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
-                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty
+                            WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
+                            ProcessRestriction = product?.ProcessRestriction
 
                         };
                         foreach (var item in product.ProductPaymentMethods)

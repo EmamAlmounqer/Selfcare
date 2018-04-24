@@ -23,6 +23,7 @@ namespace LP.WSC.Core.General
 
         private string ExcludedAPIsList = ConfigurationManager.AppSettings.Get("EXCLUDED_APIS_LIST") ?? "";
         private string EnableUserAccessInfo = ConfigurationManager.AppSettings.Get("ENABLE_USER_ACCESS_INFO") ?? "true";
+        private bool ProcessRestrictionFlag = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("ProcessRestrictionFlag"));
         string GloAPISessionID;
         bool NotValidSessionId = false;
         private delegate void FetishSession();
@@ -56,6 +57,62 @@ namespace LP.WSC.Core.General
             ClientContext.FinishGetSession(false);
             ClientContext.Dirty(false);
             GetSessionsFromDb();
+            if (IsLogin() && ProcessRestrictionFlag)
+            {
+                string InvokedMethodName = ClientContext.InvokedMethodName();
+                if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
+                    InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
+                if (CheckMethodRestricted(InvokedMethodName.ToLower()))
+                {
+                    UnAuthorizedException s1 = new UnAuthorizedException(ResponseCode.ThisFunctionalityIsRestricted);
+                    HttpContext.Current.Items["APISessionId"] = "thisfunctionalityisrestricted";
+                }
+                if ((string)HttpContext.Current.Items["APISessionId"] == "thisfunctionalityisrestricted")
+                {
+                    throw new UnAuthorizedException(ResponseCode.ThisFunctionalityIsRestricted);
+                }
+            }
+        }
+        /// <summary>
+        /// Check if the method is restricted depending on product code
+        /// </summary>
+        /// <param name="methodName">methodName</param>
+        /// <returns></returns>
+        private bool CheckMethodRestricted(string methodName)
+        {
+            try
+            {
+                using (POPlanServices.POPlanServices planServices = new POPlanServices.POPlanServices())
+                {
+                    POPlanServices.ResultCode resultCode = new POPlanServices.ResultCode();
+                    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                        if (registration != null)
+                        {
+                            ExternalProductAPIs.Product product = planServices.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
+                            if (product != null && product?.ProcessRestriction.Count > 0)
+                            {
+                                SCMethods sCMethods = db.SCMethods.FirstOrDefault(x => x.MethodName.ToLower() == methodName);
+                                if (sCMethods != null)
+                                {
+                                    if (product.ProcessRestriction.Any(x => x.ToLower()==sCMethods.POFunctionKey))
+                                    {
+                                        return true;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                return false;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("CheckMethodRestricted", ex.ToString(), ex);
+                return false;
+            }
         }
 
         private void AuditUserAccess(object auth)
@@ -483,7 +540,7 @@ namespace LP.WSC.Core.General
         }
         internal bool IsLogin()
         {
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 return true;
             }

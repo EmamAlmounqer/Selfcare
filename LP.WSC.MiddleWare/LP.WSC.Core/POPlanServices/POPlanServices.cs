@@ -1,4 +1,5 @@
-﻿using LP.WSC.DataAccess;
+﻿using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -11,13 +12,22 @@ namespace LP.WSC.Core.POPlanServices
 {
     public class POPlanServices : IDisposable
     {
+        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
+        private List<int> exceptPaymentId =ConfigurationManager.AppSettings.Get("exceptPaymentId").ToIntegerList();
+
         private ResultCode _resultCode = new ResultCode
         {
             ErrorCode = "000",
             MessageDetails = "Success"
 
         };
-        private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
+
+        private static List<ExternalProductAPIs.Product> _products;
+        static POPlanServices()
+        {
+            _products = new List<ExternalProductAPIs.Product>();
+        }
+
 
         public List<PredefinedPlan> GetPredefinedPlans(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
@@ -666,6 +676,46 @@ namespace LP.WSC.Core.POPlanServices
             return product;
         }
 
+
+        public List<ExternalProductAPIs.ProductPaymentMethods> GetPaymentPriority(int productCode)
+        {
+
+            List<ExternalProductAPIs.ProductPaymentMethods> productPaymentMethods = new List<ExternalProductAPIs.ProductPaymentMethods>();
+            try
+            {
+                if (_products == null || _products.Count() == 0)
+                {
+                    using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                    {
+                        _products = client.GetProducts(new ExternalProductAPIs.CustomerParameters { });
+                    }
+                    productPaymentMethods = _products.FirstOrDefault(x => x.ProductCode == productCode)?.ProductPaymentMethods;
+                }
+                else
+                {
+                    productPaymentMethods = _products.FirstOrDefault(x => x.ProductCode == productCode)?.ProductPaymentMethods;
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetPaymentPriority", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetPaymentPriority", "", ex);
+            }
+            return productPaymentMethods;
+        }
+
+        public bool IsCardPriority(int productCode)
+        {
+            var paymentsPriority = GetPaymentPriority(productCode);
+            if (Convert.ToInt32(paymentsPriority?.OrderBy(x => x.Priority)?.Where(p => !exceptPaymentId.Contains((int)p.PaymentMethodId) && p.OverrideSREAction == 0)?.FirstOrDefault()?.PaymentMethodId) ==(int)POPlanServicesDataContract.POPaymentMethods.CreditCard)
+            {
+                return true;
+            }
+            return false;
+        }
 
         public bool IsCustomerSubscribedToPlan(string msisdn, out ResultCode resultCode)
         {

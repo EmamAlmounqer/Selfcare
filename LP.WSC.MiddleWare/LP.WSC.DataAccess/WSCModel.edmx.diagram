@@ -245,6 +245,7 @@
         <EntityTypeShape EntityType="VMWSCModel.CustomerFlowStatusFlags" Width="1.5" PointX="18" PointY="112.125" />
         <AssociationConnector Association="VMWSCModel.FK_CustomerFlowStatusFlags_Registration" />
         <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="7.375" PointY="24.75" />
+        <EntityTypeShape EntityType="VMWSCModel.SCMethods" Width="1.5" PointX="17.375" PointY="24.75" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
