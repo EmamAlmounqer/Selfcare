@@ -95,6 +95,10 @@ namespace LP.WSC.Micro.DataContact.NBO.ReserveNumbers
         public int? OperatorId { set; get; }
         [DataMember]
         public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
     }
 
 

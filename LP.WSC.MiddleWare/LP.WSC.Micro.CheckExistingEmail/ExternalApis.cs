@@ -2402,7 +2402,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public bool ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, out ResponseCode responseCode)
+        public bool ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate, out ResponseCode responseCode)
         {
             PlanServices.NextRenewalDetails nextrenewaldetails = null;
             using (WSCEntities db = new WSCEntities())
@@ -2519,7 +2519,15 @@ namespace LP.WSC.Micro.ExternalApis
                             if (!string.IsNullOrEmpty(nextrenewaldatetime))
                             {
                                 bool result = false;
-                                result = ApplyCustomerPlansScheduleStatus(msisdn, PlanServices.eScheduledActions.Hibernate);
+                                if (!string.IsNullOrEmpty(autoResumePlanDate))
+                                {
+                                    DateTime resumeplandate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(autoResumePlanDate));
+                                    result = ApplyCustomerPlansScheduleStatusWithAutoCancel(msisdn, resumeplandate);
+                                }
+                                else
+                                {
+                                    result = ApplyCustomerPlansScheduleStatus(msisdn, PlanServices.eScheduledActions.Hibernate);
+                                }
                                 if (result)
                                 {
                                     ScheduleHistory schedulehistory = new ScheduleHistory()
@@ -2720,6 +2728,33 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
+
+        private bool ApplyCustomerPlansScheduleStatusWithAutoCancel(string MSISDN, DateTime autoCancelDate)
+        {
+            PlanServices.ResultCode resultcode = null;
+            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            {
+                try
+                {
+                    resultcode = client.ApplyCustomerPlansScheduleStatusWithAutoCancel(MSISDN, PlanServices.eScheduledActions.Hibernate, autoCancelDate);
+                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-ApplyCustomerPlansScheduleStatusWithAutoCancel", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                        return false;
+                    }
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-ApplyCustomerPlansScheduleStatusWithAutoCancel", " ex: " + ex);
+                    return false;
+                }
+            }
+        }
+
 
         private bool AddToQueue(string email, DateTime scheduleDate)
         {

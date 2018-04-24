@@ -711,11 +711,11 @@ namespace LP.WSC.Micro.ExternalApis
             return customerScheduledActionObj;
         }
 
-        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction)
+        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
         {
             booleanResult booleanResultObj = new booleanResult();
             ResponseCode responseCode = new ResponseCode();
-            ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, out responseCode);
+            ExternalApisObj.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate, out responseCode);
             booleanResultObj.Response = (new ValidationMsg())[responseCode].Result;
 
 

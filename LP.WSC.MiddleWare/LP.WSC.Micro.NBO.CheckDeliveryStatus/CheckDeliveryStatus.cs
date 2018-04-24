@@ -257,15 +257,18 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                     try
                     {
                         Booked_Numbers Number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == delivery.RegID && p.ReservationStatus == CommitReservationStatus && p.BookingStatus == 1);
-                        SubscribtionData subscribtionDetails = null;
-                        int result = NobillCustomerDetails.GetSubscribtionData(Number.BookedNumber, out subscribtionDetails);
-
-                        if (subscribtionDetails.blocked== blocked.notBlocked)
+                        if (Number != null)
                         {
-                            delivery.DeliveryClosingReason = (int)ClosingReason.SimRepalcementDone;
-                            delivery.ClosedDateTime = DateTime.Now;
-                            delivery.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
-                            IsPending = false;
+                            SubscribtionData subscribtionDetails = null;
+                            int result = NobillCustomerDetails.GetSubscribtionData(Number.BookedNumber, out subscribtionDetails);
+
+                            if (subscribtionDetails.blocked== blocked.notBlocked)
+                            {
+                                delivery.DeliveryClosingReason = (int)ClosingReason.SimRepalcementDone;
+                                delivery.ClosedDateTime = DateTime.Now;
+                                delivery.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
+                                IsPending = false;
+                            }
                         }
                         else
                         {

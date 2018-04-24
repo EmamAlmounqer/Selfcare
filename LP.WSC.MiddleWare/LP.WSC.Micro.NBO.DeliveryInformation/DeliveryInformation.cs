@@ -409,7 +409,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                     Status = TrackInformationResponseobj.status,
                     ETA = TrackInformationResponseobj.eta.ToString(),
                     Latitude = TrackInformationResponseobj.driver_location_details.latitude.ToString(),
-                    Longitude = TrackInformationResponseobj.driver_location_details.latitude.ToString()
+                    Longitude = TrackInformationResponseobj.driver_location_details.longitude.ToString()
                 };
 
                 db.DeliveryRequestTracking.Add(SaveDeliveryRequest);

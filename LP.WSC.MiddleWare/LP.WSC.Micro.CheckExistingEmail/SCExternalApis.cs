@@ -2139,7 +2139,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction)
+        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction,string autoResumePlanDate)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -2150,7 +2150,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction);
+                    returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ModifyCustomerScheduledAction");
                     return returnParam;

@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
                     break;
             }
             planServices.CheckAbilityToPurchaseService(MSISDN, (Core.POPlanServices.eServiceTypes)serviceType, out resultCode);
-            if (resultCode.MessageDetails != POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+            if (resultCode.MessageDetails != POPlanServicesDataContract.ResultCodeStatus.Success.ToString() || resultCode.ErrorCode == "081" || resultCode.ErrorCode == "086")
             {
                 responseCode = -14;
                 return paymentonetimeresults;

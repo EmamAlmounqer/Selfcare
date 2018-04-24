@@ -321,6 +321,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 bookedNumber.BookingStatus = LP.WSC.Core.Utilites.ReservationType.initial;
                 bookedNumber.StatusDesc = LP.WSC.Core.Utilites.ReservationType.initial.ToString();
                 bookedNumber.OperatorId = operatorId;
+                bookedNumber.VanityLevelId = RandomNumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId;
+                bookedNumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
 
                 List<Booked_Numbers> countOfInitialBooking = registrationTbl.Booked_Numbers.Where(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial).ToList();
                 List<Booked_Numbers> countOfCommitedBooking = registrationTbl.Booked_Numbers.Where(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit).ToList();
@@ -676,7 +678,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         StatusDesc = Convert.ToString(ReservationType.initial),
                         SubscriptionStatus = 0,
                         SubscriptionStatusChangeDays = 0,
-                        TransferStatus = 0
+                        TransferStatus = 0,
+                        VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId,
+                        MNPRecentStatus = (int)TransferStatus.noSubmitted
+
                     };
                 }
             }

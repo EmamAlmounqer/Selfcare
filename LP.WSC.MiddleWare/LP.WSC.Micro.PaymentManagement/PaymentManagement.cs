@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.PaymentManagement
             }
 
             ResultCode resultCode = planServices.CheckAbilityToPurchaseService(MSISDN, Convert.ToInt32(serviceType), planIds);
-            if (resultCode.ResultStatus != ResultCodeStatus.Success || resultCode.ErrorCode == "081")
+            if (resultCode.ResultStatus != ResultCodeStatus.Success || resultCode.ErrorCode == "081" || resultCode.ErrorCode == "086")
             {
                 responseCode = -14;
                 return paymentonetimeresults;

@@ -23,5 +23,7 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
         public int? Code { set; get; }
         [DataMember]
         public string Name { set; get; }
+        [DataMember]
+        public string ProductId { set; get; }
     }
 }
