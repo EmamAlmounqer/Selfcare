@@ -445,8 +445,7 @@ namespace LP.WSC.Core.POPlanServices {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ePaymentMethod", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePaymentMethod", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes")]
     public enum ePaymentMethod : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -459,7 +458,7 @@ namespace LP.WSC.Core.POPlanServices {
         CreditCard = 2,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Balance = 3,
+        Wallet = 3,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Voucher = 4,
@@ -472,6 +471,12 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         CreditTransfer = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        PromotionAndDiscount = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SpecialWallet = 9,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -3296,6 +3301,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Roaming = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP = 5,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -3604,7 +3612,7 @@ namespace LP.WSC.Core.POPlanServices {
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.ePaymentMethod> PaymentMethodsField;
+        private System.Collections.Generic.List<int> PaymentMethodsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal PriceField;
@@ -3685,7 +3693,7 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.ePaymentMethod> PaymentMethods {
+        public System.Collections.Generic.List<int> PaymentMethods {
             get {
                 return this.PaymentMethodsField;
             }

@@ -1397,7 +1397,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int OverrideSREActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.ePaymentMethod PaymentMethodIdField;
+        private int PaymentMethodIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PriorityField;
@@ -1455,7 +1455,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.ePaymentMethod PaymentMethodId {
+        public int PaymentMethodId {
             get {
                 return this.PaymentMethodIdField;
             }
@@ -1629,6 +1629,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int RenewalPolicyIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RequiredServiceTypesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ScheduleField;
@@ -1816,6 +1819,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RequiredServiceTypes {
+            get {
+                return this.RequiredServiceTypesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RequiredServiceTypesField, value) != true)) {
+                    this.RequiredServiceTypesField = value;
+                    this.RaisePropertyChanged("RequiredServiceTypes");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Schedule {
             get {
                 return this.ScheduleField;
@@ -1895,16 +1911,10 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> ProductIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ServiceCategoryIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<int> ServiceTypeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
@@ -2063,19 +2073,6 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> ProductId {
-            get {
-                return this.ProductIdField;
-            }
-            set {
-                if ((this.ProductIdField.Equals(value) != true)) {
-                    this.ProductIdField = value;
-                    this.RaisePropertyChanged("ProductId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategory {
             get {
                 return this.ServiceCategoryField;
@@ -2097,19 +2094,6 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.ServiceCategoryIdField.Equals(value) != true)) {
                     this.ServiceCategoryIdField = value;
                     this.RaisePropertyChanged("ServiceCategoryId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Nullable<int> ServiceTypeId {
-            get {
-                return this.ServiceTypeIdField;
-            }
-            set {
-                if ((this.ServiceTypeIdField.Equals(value) != true)) {
-                    this.ServiceTypeIdField = value;
-                    this.RaisePropertyChanged("ServiceTypeId");
                 }
             }
         }
@@ -3546,6 +3530,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Roaming = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP = 5,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -3639,39 +3626,6 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Minutes = 5,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ePaymentMethod", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    public enum ePaymentMethod : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Unknown = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PayInStore = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CreditCard = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Balance = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Voucher = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        OnlinePayment = 5,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MonetaryCounter = 6,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CreditTransfer = 7,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PromotionAndDiscount = 8,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -4094,7 +4048,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ePaymentMethod> PaymentMethodsField;
+        private System.Collections.Generic.List<int> PaymentMethodsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal PriceField;
@@ -4175,7 +4129,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ePaymentMethod> PaymentMethods {
+        public System.Collections.Generic.List<int> PaymentMethods {
             get {
                 return this.PaymentMethodsField;
             }

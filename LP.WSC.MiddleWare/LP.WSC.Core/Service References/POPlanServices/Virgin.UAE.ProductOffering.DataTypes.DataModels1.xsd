@@ -1,19 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-  <xs:simpleType name="ePaymentMethod">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Unknown" />
-      <xs:enumeration value="PayInStore" />
-      <xs:enumeration value="CreditCard" />
-      <xs:enumeration value="Balance" />
-      <xs:enumeration value="Voucher" />
-      <xs:enumeration value="OnlinePayment" />
-      <xs:enumeration value="MonetaryCounter" />
-      <xs:enumeration value="CreditTransfer" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:simpleType name="eMeasurementUnit">
     <xs:restriction base="xs:string">
       <xs:enumeration value="BYTES">
@@ -257,6 +245,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="VOIP">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceCategory" nillable="true" type="tns:eServiceCategory" />
@@ -327,17 +322,11 @@
       <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="EventId" type="xs:int" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
-      <xs:element minOccurs="0" name="PaymentMethods" nillable="true" type="tns:ArrayOfePaymentMethod" />
+      <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PaymentMethods" nillable="true" type="q1:ArrayOfint" />
       <xs:element minOccurs="0" name="Price" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="EventCharging" nillable="true" type="tns:EventCharging" />
-  <xs:complexType name="ArrayOfePaymentMethod">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="ePaymentMethod" type="tns:ePaymentMethod" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfePaymentMethod" nillable="true" type="tns:ArrayOfePaymentMethod" />
   <xs:complexType name="ArrayOfeServiceType">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="eServiceType" type="tns:eServiceType" />
