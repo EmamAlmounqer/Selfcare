@@ -1,9 +1,9 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-  <xs:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
+  <xs:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CustomerInfo" nillable="true" type="tns:SRECustomerInfo" />
@@ -12,7 +12,7 @@
       <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:PromotionRequest" />
       <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q1:ArrayOfint" />
       <xs:element minOccurs="0" name="TransactionId" type="xs:int" />
-      <xs:element xmlns:q2="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="paymentMethod" type="q2:ePaymentMethod" />
+      <xs:element minOccurs="0" name="paymentMethod" type="tns:ePaymentMethod" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SubscribeRequest" nillable="true" type="tns:SubscribeRequest" />
@@ -62,11 +62,26 @@
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
   <xs:complexType name="PromotionRequest">
     <xs:sequence>
-      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PromotionDetails" nillable="true" type="q3:ArrayOfKeyValueOfstringstring" />
+      <xs:element xmlns:q2="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PromotionDetails" nillable="true" type="q2:ArrayOfKeyValueOfstringstring" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionRequest" nillable="true" type="tns:PromotionRequest" />
+  <xs:simpleType name="ePaymentMethod">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="Unknown" />
+      <xs:enumeration value="PayInStore" />
+      <xs:enumeration value="CreditCard" />
+      <xs:enumeration value="Wallet" />
+      <xs:enumeration value="Voucher" />
+      <xs:enumeration value="OnlinePayment" />
+      <xs:enumeration value="MonetaryCounter" />
+      <xs:enumeration value="CreditTransfer" />
+      <xs:enumeration value="PromotionAndDiscount" />
+      <xs:enumeration value="SpecialWallet" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />
   <xs:complexType name="ArrayOfPaymentHistory">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="PaymentHistory" nillable="true" type="tns:PaymentHistory" />
@@ -77,7 +92,7 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="CardId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="PaidAmount" type="xs:decimal" />
-      <xs:element xmlns:q4="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="PaymentMethod" type="q4:ePaymentMethod" />
+      <xs:element minOccurs="0" name="PaymentMethod" type="tns:ePaymentMethod" />
       <xs:element minOccurs="0" name="TransactionId" nillable="true" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
@@ -91,7 +106,7 @@
       <xs:element minOccurs="0" name="NetCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionDiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="PromotionDiscountAmountWithTax" type="xs:decimal" />
-      <xs:element xmlns:q5="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q5:ArrayOfint" />
+      <xs:element xmlns:q3="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q3:ArrayOfint" />
       <xs:element minOccurs="0" name="TotalCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="TotalCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
@@ -160,13 +175,13 @@
     <xs:sequence>
       <xs:element minOccurs="0" name="CycleRenewalDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="PlanRecommendationDate" type="xs:dateTime" />
-      <xs:element xmlns:q6="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RecommendedPlansIDs" nillable="true" type="q6:ArrayOfint" />
+      <xs:element xmlns:q4="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="RecommendedPlansIDs" nillable="true" type="q4:ArrayOfint" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SubscriptionRecommendedPlans" nillable="true" type="tns:SubscriptionRecommendedPlans" />
   <xs:complexType name="NextRenewalDetails">
     <xs:sequence>
-      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" minOccurs="0" name="CardPaymentSupport" type="q7:eCardPaymentSupport" />
+      <xs:element xmlns:q5="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" minOccurs="0" name="CardPaymentSupport" type="q5:eCardPaymentSupport" />
       <xs:element minOccurs="0" name="CurrentPlansStatus" type="tns:eSubscriptionStatus" />
       <xs:element minOccurs="0" name="HibernateStartDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="NextRenewalDate" type="xs:dateTime" />
@@ -247,15 +262,15 @@
       <xs:element minOccurs="0" name="IsNextRenewalPlanSameCurrentPlan" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSocial" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalDate" type="xs:dateTime" />
-      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="MeasurementUnit" type="q8:eMeasurementUnit" />
+      <xs:element xmlns:q6="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="MeasurementUnit" type="q6:eMeasurementUnit" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
-      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceChargingType" type="q9:eServiceChargingType" />
+      <xs:element xmlns:q7="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceChargingType" type="q7:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceNameAr" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceNameEn" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceStatus" type="tns:eSubscriptionStatus" />
-      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q10:eServiceType" />
+      <xs:element xmlns:q8="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q8:eServiceType" />
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="SubscriptionServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
@@ -278,7 +293,7 @@
   <xs:complexType name="LowBalanceService">
     <xs:sequence>
       <xs:element minOccurs="0" name="LowBalanceReached" type="xs:boolean" />
-      <xs:element xmlns:q11="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q11:eServiceType" />
+      <xs:element xmlns:q9="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceType" type="q9:eServiceType" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="LowBalanceService" nillable="true" type="tns:LowBalanceService" />
@@ -287,9 +302,9 @@
       <xs:element minOccurs="0" name="IncludeDisabledServices" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
-      <xs:element xmlns:q12="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceChargingType" nillable="true" type="q12:ArrayOfeServiceChargingType" />
-      <xs:element xmlns:q13="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q13:ArrayOfint" />
-      <xs:element xmlns:q14="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceTypes" nillable="true" type="q14:ArrayOfint" />
+      <xs:element xmlns:q10="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceChargingType" nillable="true" type="q10:ArrayOfeServiceChargingType" />
+      <xs:element xmlns:q11="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q11:ArrayOfint" />
+      <xs:element xmlns:q12="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceTypes" nillable="true" type="q12:ArrayOfint" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ServiceRequest" nillable="true" type="tns:ServiceRequest" />
@@ -306,7 +321,7 @@
       <xs:element minOccurs="0" name="PlanPrice" nillable="true" type="tns:PlanPrice" />
       <xs:element minOccurs="0" name="PredefinedPlanNameAr" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PredefinedPlanNameEn" nillable="true" type="xs:string" />
-      <xs:element xmlns:q15="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceList" nillable="true" type="q15:ArrayOfService" />
+      <xs:element xmlns:q13="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="ServiceList" nillable="true" type="q13:ArrayOfService" />
       <xs:element minOccurs="0" name="Validity" type="xs:dateTime" />
     </xs:sequence>
   </xs:complexType>
@@ -329,7 +344,7 @@
       <xs:element minOccurs="0" name="ActionDateTime" type="xs:dateTime" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PaymentHistory" nillable="true" type="tns:ArrayOfPaymentHistory" />
-      <xs:element xmlns:q16="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="Services" nillable="true" type="q16:ArrayOfService" />
+      <xs:element xmlns:q14="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" minOccurs="0" name="Services" nillable="true" type="q14:ArrayOfService" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="SubscriptionActionHistory" nillable="true" type="tns:SubscriptionActionHistory" />
@@ -344,7 +359,7 @@
       <xs:element minOccurs="0" name="CardId" type="xs:int" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="PayID" nillable="true" type="xs:string" />
-      <xs:element xmlns:q17="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q17:ArrayOfint" />
+      <xs:element xmlns:q15="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q15:ArrayOfint" />
       <xs:element minOccurs="0" name="SubscriptionId" type="xs:int" />
       <xs:element minOccurs="0" name="TransactionId" type="xs:int" />
     </xs:sequence>

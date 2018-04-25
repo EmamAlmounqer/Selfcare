@@ -294,6 +294,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="VOIP">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceCategory" nillable="true" type="tns:eServiceCategory" />
@@ -351,10 +358,8 @@
       <xs:element minOccurs="0" name="IsRequired" type="xs:boolean" />
       <xs:element minOccurs="0" name="LowBalancePercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="ProductId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="ServiceCategory" nillable="true" type="tns:ServiceCategory" />
       <xs:element minOccurs="0" name="ServiceCategoryId" type="xs:int" />
-      <xs:element minOccurs="0" name="ServiceTypeId" nillable="true" type="xs:int" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
@@ -543,26 +548,12 @@
       <xs:element minOccurs="0" name="AllowPartialPayment" type="xs:boolean" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
       <xs:element minOccurs="0" name="OverrideSREAction" type="xs:int" />
-      <xs:element minOccurs="0" name="PaymentMethodId" type="tns:ePaymentMethod" />
+      <xs:element minOccurs="0" name="PaymentMethodId" type="xs:int" />
       <xs:element minOccurs="0" name="Priority" type="xs:int" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ProductPaymentMethods" nillable="true" type="tns:ProductPaymentMethods" />
-  <xs:simpleType name="ePaymentMethod">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="Unknown" />
-      <xs:enumeration value="PayInStore" />
-      <xs:enumeration value="CreditCard" />
-      <xs:enumeration value="Balance" />
-      <xs:enumeration value="Voucher" />
-      <xs:enumeration value="OnlinePayment" />
-      <xs:enumeration value="MonetaryCounter" />
-      <xs:enumeration value="CreditTransfer" />
-      <xs:enumeration value="PromotionAndDiscount" />
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />
   <xs:complexType name="ArrayOfProdService">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="ProdService" nillable="true" type="tns:ProdService" />
@@ -598,6 +589,7 @@
       <xs:element minOccurs="0" name="PackageTypeName" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductId" type="xs:int" />
       <xs:element minOccurs="0" name="RenewalPolicyId" type="xs:int" />
+      <xs:element minOccurs="0" name="RequiredServiceTypes" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Schedule" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Validity" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -641,17 +633,11 @@
       <xs:element minOccurs="0" name="Description" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="EventId" type="xs:int" />
       <xs:element minOccurs="0" name="Id" type="xs:int" />
-      <xs:element minOccurs="0" name="PaymentMethods" nillable="true" type="tns:ArrayOfePaymentMethod" />
+      <xs:element xmlns:q7="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="PaymentMethods" nillable="true" type="q7:ArrayOfint" />
       <xs:element minOccurs="0" name="Price" type="xs:decimal" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="EventCharging" nillable="true" type="tns:EventCharging" />
-  <xs:complexType name="ArrayOfePaymentMethod">
-    <xs:sequence>
-      <xs:element minOccurs="0" maxOccurs="unbounded" name="ePaymentMethod" type="tns:ePaymentMethod" />
-    </xs:sequence>
-  </xs:complexType>
-  <xs:element name="ArrayOfePaymentMethod" nillable="true" type="tns:ArrayOfePaymentMethod" />
   <xs:complexType name="ArrayOfPlugin">
     <xs:sequence>
       <xs:element minOccurs="0" maxOccurs="unbounded" name="Plugin" nillable="true" type="tns:Plugin" />

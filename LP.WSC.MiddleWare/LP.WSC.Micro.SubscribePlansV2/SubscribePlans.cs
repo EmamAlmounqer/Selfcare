@@ -79,7 +79,7 @@ namespace LP.WSC.Micro.SubscribePlansV2
                             {
                                 PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "CrditCard" });
                             }
-                            else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.Balance)
+                            else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet)
                             {
                                 PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "Balance" });
                             }
