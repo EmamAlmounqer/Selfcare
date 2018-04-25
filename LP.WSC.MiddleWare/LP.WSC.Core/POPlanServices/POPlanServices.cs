@@ -13,7 +13,7 @@ namespace LP.WSC.Core.POPlanServices
     public class POPlanServices : IDisposable
     {
         private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
-        private List<int> exceptPaymentId =ConfigurationManager.AppSettings.Get("exceptPaymentId").ToIntegerList();
+        private List<int> exceptPaymentId =(ConfigurationManager.AppSettings.Get("exceptPaymentId")??"6").ToIntegerList();
 
         private ResultCode _resultCode = new ResultCode
         {
@@ -720,7 +720,6 @@ namespace LP.WSC.Core.POPlanServices
         public bool IsCustomerSubscribedToPlan(string msisdn, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-            List<ExternalProductAPIs.Country> countriesList = new List<ExternalProductAPIs.Country>();
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())

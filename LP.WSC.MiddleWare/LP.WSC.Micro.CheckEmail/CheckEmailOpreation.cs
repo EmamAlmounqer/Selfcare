@@ -7,6 +7,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using System.Net;
 using System.IO;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.CheckEmail
 {
@@ -43,7 +44,7 @@ namespace LP.WSC.Micro.CheckEmail
                 {
                     if (DeviceId != null)
                     {
-                     new System.Threading.Tasks.Task(()=> CommonUtilites.UpdateNotification(user.ID, DeviceId, "CheckEmail")).Start();
+                        new System.Threading.Tasks.Task(()=> CommonUtilites.UpdateNotification(user.ID, DeviceId, "CheckEmail")).Start();
                     }
                     if (user != null && user.TerminationDate != null)
                     {
@@ -61,6 +62,12 @@ namespace LP.WSC.Micro.CheckEmail
                     {
                         status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
                     }
+
+                    //using (POPlanServices client = new POPlanServices())
+                    //{
+                    //    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                    //    checkemailresp.Status.ProductId = client.GetProductByCode(client.GetProductCode(user), out resultCode).ProductId.ToString();
+                    //}
                 }
                 else
                 {
