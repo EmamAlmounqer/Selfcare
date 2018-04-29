@@ -4057,6 +4057,34 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus", ReplyAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusRespon" +
             "se")]
         System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Core.POPlanServices.CallBackDataResponse callbackResponse, string reponseCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SubscribeVOIP", ReplyAction="http://tempuri.org/IPlanService/SubscribeVOIPResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/SubscribeVOIPResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> SubscribeVOIP(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/SubscribeVOIP", ReplyAction="http://tempuri.org/IPlanService/SubscribeVOIPResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> SubscribeVOIPAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RenewVOIP", ReplyAction="http://tempuri.org/IPlanService/RenewVOIPResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/RenewVOIPResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> RenewVOIP(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RenewVOIP", ReplyAction="http://tempuri.org/IPlanService/RenewVOIPResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> RenewVOIPAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TerminateVOIP", ReplyAction="http://tempuri.org/IPlanService/TerminateVOIPResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/TerminateVOIPResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
+        bool TerminateVOIP(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TerminateVOIP", ReplyAction="http://tempuri.org/IPlanService/TerminateVOIPResponse")]
+        System.Threading.Tasks.Task<bool> TerminateVOIPAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIP", ReplyAction="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIPResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIPResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common")]
+        bool IsCustomerSubscribedVOIP(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIP", ReplyAction="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIPResponse")]
+        System.Threading.Tasks.Task<bool> IsCustomerSubscribedVOIPAsync(string msisdn);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4308,6 +4336,38 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Core.POPlanServices.CallBackDataResponse callbackResponse, string reponseCode) {
             return base.Channel.NotifyOnlinePaymentTransactionServiceStatusAsync(callbackResponse, reponseCode);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> SubscribeVOIP(string msisdn) {
+            return base.Channel.SubscribeVOIP(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> SubscribeVOIPAsync(string msisdn) {
+            return base.Channel.SubscribeVOIPAsync(msisdn);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory> RenewVOIP(string msisdn) {
+            return base.Channel.RenewVOIP(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PaymentHistory>> RenewVOIPAsync(string msisdn) {
+            return base.Channel.RenewVOIPAsync(msisdn);
+        }
+        
+        public bool TerminateVOIP(string msisdn) {
+            return base.Channel.TerminateVOIP(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<bool> TerminateVOIPAsync(string msisdn) {
+            return base.Channel.TerminateVOIPAsync(msisdn);
+        }
+        
+        public bool IsCustomerSubscribedVOIP(string msisdn) {
+            return base.Channel.IsCustomerSubscribedVOIP(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<bool> IsCustomerSubscribedVOIPAsync(string msisdn) {
+            return base.Channel.IsCustomerSubscribedVOIPAsync(msisdn);
         }
     }
 }

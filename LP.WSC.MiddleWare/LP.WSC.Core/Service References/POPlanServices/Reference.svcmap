@@ -24,16 +24,16 @@
     <MetadataSource Address="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" Protocol="mex" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="2e12ff99-cdc8-412f-902e-0f14ca1b70bf" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="service2.xsd" MetadataType="Schema" ID="dbcbe8cf-ef7c-4b08-8caa-cf9279b2c10d" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="service21.xsd" MetadataType="Schema" ID="c5747abf-e722-4f71-adc2-9a15dfd47ce4" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="Virgin.UAE.SRE.DataTypes1.xsd" MetadataType="Schema" ID="9a17e4c2-6028-46af-b87e-dc88ad5d9f5a" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="8e17965b-c635-48f0-98b1-71d4fd4b1a6d" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="Virgin.UAE.SRE.Common1.xsd" MetadataType="Schema" ID="a1086a23-0245-4933-a03c-4b279c0f5c66" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="LP.PaymentManagement.DataContracts1.xsd" MetadataType="Schema" ID="9d73cf9f-ffd8-4c46-92e1-3a1b44ed1a6e" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="System.Collections.Generic1.xsd" MetadataType="Schema" ID="a50b272f-af82-4a8e-a608-ecab8a590e56" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="Virgin.UAE.SRE.IntegrationProxy1.xsd" MetadataType="Schema" ID="e5351d75-0770-4e00-a75d-eb54d0ff0f38" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
-    <MetadataFile FileName="Virgin.UAE.ProductOffering.DataTypes.DataModels1.xsd" MetadataType="Schema" ID="35c70485-e745-4c74-b439-9fedb6232bff" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="service1.wsdl" MetadataType="Wsdl" ID="e59fdefc-a34a-4102-9429-d14b7c244ce8" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="service2.xsd" MetadataType="Schema" ID="b9d9cc2c-e462-4e34-95e2-4029c9f4b978" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="service21.xsd" MetadataType="Schema" ID="fe54d9a1-31e3-4d8d-a2a3-8b6e3264d93a" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="Virgin.UAE.SRE.DataTypes1.xsd" MetadataType="Schema" ID="29df9a57-e43c-4e13-a202-07701ebf29ad" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="Arrays1.xsd" MetadataType="Schema" ID="b0729ca5-848e-47c7-8d47-e74f143eba75" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="Virgin.UAE.SRE.Common1.xsd" MetadataType="Schema" ID="48d6cfb6-ef80-4b7a-a48f-f8aa086c90f7" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="LP.PaymentManagement.DataContracts.xsd" MetadataType="Schema" ID="adeb3bf6-8ff9-4be7-91c8-c106d7466ffc" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="System.Collections.Generic1.xsd" MetadataType="Schema" ID="9d649a88-9581-420c-b7b1-6264b34811b5" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="Virgin.UAE.SRE.IntegrationProxy.xsd" MetadataType="Schema" ID="da6d5149-52cf-4403-9ce5-bb028457259c" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
+    <MetadataFile FileName="Virgin.UAE.ProductOffering.DataTypes.DataModels.xsd" MetadataType="Schema" ID="2d2721e5-7ca9-4130-891c-476e34297b4c" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc/mex/mex" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

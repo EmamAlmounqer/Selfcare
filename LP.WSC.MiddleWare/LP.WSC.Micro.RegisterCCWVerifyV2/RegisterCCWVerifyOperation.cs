@@ -88,7 +88,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
 
             bool response = false;
             RegisterCCWVerify RegisterCCWVerifyObj = new RegisterCCWVerify();
-            response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]),out responseCode);
+            response = RegisterCCWVerifyObj.ConfirmUIPaymentAsync(orderId, status, Convert.ToInt32(ClientContext.Instance["RegId"]), out responseCode);
             Result.result = response;
             if (responseCode == 0)
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                 CreditCardInfo.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else
             {
-                CreditCardInfo = new CreditCardInfo() { ALIAS = "", CARDNO = "", CardType = "", ExpiryDate = "", HolderName = "", ID = 0 };
+                CreditCardInfo = new CreditCardInfo(); //{ ALIAS = "", CARDNO = "", CardType = "", ExpiryDate = "", HolderName = "", ID = 0 };
                 CreditCardInfo.Response.ErrorMessage = "Saved credit card not found.";
                 CreditCardInfo.Response.Code = -7099;
                 CreditCardInfo.Response.IsSuccess = true;
@@ -153,21 +153,35 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
 
         public CheckCCEligibilityResult CheckCCEligibility(string ALIAS, string fortResponse)
         {
-            string Email = null;
             ResponseCode responseCode;
             CheckCCEligibilityResult CheckCCEligibilityResult = new CheckCCEligibilityResult();
             RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
             {
                 CheckCCEligibilityResult = RegisterCCWVerify.CheckCCEligibility(ALIAS, fortResponse, out responseCode);
-                    CheckCCEligibilityResult.Response = (new ValidationMsg())[responseCode].Result;
-                    return CheckCCEligibilityResult;
+                CheckCCEligibilityResult.Response = (new ValidationMsg())[responseCode].Result;
+                return CheckCCEligibilityResult;
             }
             else
             {
                 CheckCCEligibilityResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return CheckCCEligibilityResult;
 
+            }
+        }
+
+        public booleanResult RemoveCreditCard()
+        {
+            booleanResult booleanResult = new booleanResult();
+            RegisterCCWVerify RegisterCCWVerify = new RegisterCCWVerify();
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                return RegisterCCWVerify.RemoveCreditCard(Convert.ToInt32(ClientContext.Instance["RegId"]));
+            }
+            else
+            {
+                booleanResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return booleanResult;
             }
         }
     }

@@ -97,7 +97,8 @@ namespace LP.WSC.Micro.CallBackService
                     else
                     {
                         responseCode = -1;
-                        return false;
+                        incomingproperty.Message.Complete();
+                        return true;
 
                     }
                 }

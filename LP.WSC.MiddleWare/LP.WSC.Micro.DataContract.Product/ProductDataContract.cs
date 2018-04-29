@@ -55,6 +55,8 @@ namespace LP.WSC.Micro.DataContract.Product
         [DataMember]
         public List<string> ProcessRestriction { get; set;}
         [DataMember]
+        public string ProductCategory { get; set; }
+        [DataMember]
         public List<ProductPaymentMethod> ProductPaymentMethods { get; set; }
 
         public Product() :base()

@@ -322,7 +322,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 bookedNumber.StatusDesc = LP.WSC.Core.Utilites.ReservationType.initial.ToString();
                 bookedNumber.OperatorId = operatorId;
                 bookedNumber.VanityLevelId = RandomNumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId;
-                bookedNumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
+                bookedNumber.MNPRecentStatus = (int)MNPStatus.Pending;
+                bookedNumber.ExpiryDate= String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Intervalfun(InitialReservePeriod).ToString()));
+                bookedNumber.Status = 1;
+                bookedNumber.TransferStatus = (int)MNPStatus.Pending;
+                bookedNumber.NumberStatus = 1;
+               
+
 
                 List<Booked_Numbers> countOfInitialBooking = registrationTbl.Booked_Numbers.Where(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial).ToList();
                 List<Booked_Numbers> countOfCommitedBooking = registrationTbl.Booked_Numbers.Where(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit).ToList();

@@ -428,5 +428,10 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                 }
             }
         }
+
+        public booleanResult RemoveCreditCard()
+        {
+            throw new NotImplementedException();
+        }
     }
 }

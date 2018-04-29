@@ -9,6 +9,7 @@ using System.Configuration;
 using LP.WSC.Core.SessionsManagement;
 using VMSA.Common.ErrorHandling;
 using LP.WSC.Core.General;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.Product
 {
@@ -19,25 +20,26 @@ namespace LP.WSC.Micro.Product
         public DataContract.Product.Product GetProduct(int productId)
         {
             DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            using (POPlanServices client = new POPlanServices())
             {
-                ExternalProductAPIs.Product product = client.GetProductById(productId);
+                Core.ExternalProductAPIs.Product product = client.GetProductById(productId);
                 if (product != null)
                 {
                     ProductResult = new DataContract.Product.Product()
                     {
                         CustomerProfile = product?.INProfile?.CustomerProfile,
                         CurrencyDesc = "AED",
-                        EndDateTime = product?.EndDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product?.EndDate.ToString())): string.Empty,
+                        EndDateTime = product?.EndDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product?.EndDate.ToString())) : string.Empty,
                         Name = product.Name,
                         ProductCode = product.ProductCode,
                         ProductId = product.ProductId,
-                        StartDateTime = product?.StartDate != null ?  String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.StartDate.ToString())): string.Empty,
+                        StartDateTime = product?.StartDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.StartDate.ToString())) : string.Empty,
                         StatusDesc = product.StatusId.ToString(),
                         StatusId = (int)product.StatusId,
                         VanityLevel = product.INProfile.VanityLevel,
-                        WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) :string.Empty,
-                        ProcessRestriction=product?.ProcessRestriction
+                        WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
+                        ProcessRestriction = product?.ProcessRestriction,
+                        ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value
                     };
                     foreach (var item in product.ProductPaymentMethods)
                     {
@@ -56,9 +58,9 @@ namespace LP.WSC.Micro.Product
         {
             List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
             DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            using (POPlanServices client = new POPlanServices())
             {
-                List<ExternalProductAPIs.Product> productList = client.GetProducts(new ExternalProductAPIs.CustomerParameters());
+                List<Core.ExternalProductAPIs.Product> productList = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
                 if (productList != null && productList.Count > 0)
                 {
                     foreach (var product in productList)
@@ -76,7 +78,8 @@ namespace LP.WSC.Micro.Product
                             StatusId = (int)product.StatusId,
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
                             WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
-                            ProcessRestriction = product?.ProcessRestriction
+                            ProcessRestriction = product?.ProcessRestriction,
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value
 
                         };
                         foreach (var item in product.ProductPaymentMethods)
@@ -104,9 +107,9 @@ namespace LP.WSC.Micro.Product
             //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
             //if (customerDetails != null)
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
-            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            using (POPlanServices client = new POPlanServices())
             {
-                List<ExternalProductAPIs.Product> productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
+                List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
                 if (productList != null && productList.Count > 0)
                 {
                     foreach (var product in productList)
@@ -124,7 +127,8 @@ namespace LP.WSC.Micro.Product
                             StatusId = (int)product.StatusId,
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
                             WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
-                            ProcessRestriction = product?.ProcessRestriction
+                            ProcessRestriction = product?.ProcessRestriction,
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value
 
                         };
                         foreach (var item in product.ProductPaymentMethods)
@@ -146,11 +150,11 @@ namespace LP.WSC.Micro.Product
         public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
         {
             DataContract.Product.Product productResult = new DataContract.Product.Product();
-            List<ExternalProductAPIs.Product> productList = new List<ExternalProductAPIs.Product>();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
             //if (customerDetails != null)
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
-            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -160,11 +164,11 @@ namespace LP.WSC.Micro.Product
                     {
                         if (customerDetails != null && customerDetails.Count > 0)
                         {
-                            productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                         }
                         else
                         {
-                            productList = client.SelectProducts(new ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels?.VanityID.ToString() ?? "1" });
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels?.VanityID.ToString() ?? "1" });
                         }
                         registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
                         db.SaveChanges();
@@ -189,7 +193,8 @@ namespace LP.WSC.Micro.Product
                             StatusId = (int)product.StatusId,
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
                             WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
-                            ProcessRestriction = product?.ProcessRestriction
+                            ProcessRestriction = product?.ProcessRestriction,
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value
 
                         };
                         foreach (var item in product.ProductPaymentMethods)

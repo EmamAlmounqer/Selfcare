@@ -41,5 +41,13 @@ namespace LP.WSC.Core.POPlanServices
             [System.Runtime.Serialization.EnumMemberAttribute()]
             PromotionAndDiscount = 8,
         }
+
+
+
+        public enum ProductKeys
+        {
+
+            ProductCategory,
+        }
     }
 }
