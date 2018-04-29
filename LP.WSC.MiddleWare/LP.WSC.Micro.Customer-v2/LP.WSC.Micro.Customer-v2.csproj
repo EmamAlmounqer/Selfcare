@@ -76,12 +76,6 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.EventCharging.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.Service.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.POPlanServices.ServiceType.datasource" />
-    <None Include="Service References\ExternalProductAPIs\configuration91.svcinfo" />
-    <None Include="Service References\ExternalProductAPIs\configuration.svcinfo" />
-    <None Include="Service References\ExternalProductAPIs\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -89,32 +83,11 @@
     <Compile Include="CustomerOperation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCCustome.cs" />
-    <Compile Include="Service References\ExternalProductAPIs\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
     <None Include="Properties\PublishProfiles\Customer.pubxml" />
     <None Include="Properties\PublishProfiles\IsCustomerVerified.pubxml" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.wsdl" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs4.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -150,9 +123,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Service References\ExternalProductAPIs\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

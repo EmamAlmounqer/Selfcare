@@ -187,7 +187,7 @@ namespace LP.WSC.Core.General
 
         #region ------------------------------- Methods :: RegisterCreditCardWithVerification -------------------------------
 
-        public RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid)
+        public RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid,string channel)
         {
             try
             {
@@ -199,7 +199,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN,uid);
+                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN,uid, channel);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
@@ -215,7 +215,7 @@ namespace LP.WSC.Core.General
         #endregion ------------------------------- Methods :: RegisterCreditCardWithVerification -------------------------------
 
 
-        public PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items,string uid)
+        public PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items,string uid,string channel)
         {
             try
             {
@@ -227,7 +227,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items,uid);
+                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items,uid,channel);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;

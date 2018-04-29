@@ -217,18 +217,18 @@ namespace LP.WSC.Micro.CustomerV2
                 responseCode = ResponseCode.Success;
             }
         }
-
-        public Product GetCustomerSavedProduct(int regID,out ResponseCode responseCode)
+        public Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
         {
             Product ProductResult = new Product();
-            using (CustomerV2.ExternalProductAPIs.ExternalProductAPIsClient client = new CustomerV2.ExternalProductAPIs.ExternalProductAPIsClient())
+            Core.POPlanServices.ResultCode resultCode;
+            using (POPlanServices client = new POPlanServices())
             {
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
                     if (registration != null && registration.ProductCode != null)
                     {
-                        CustomerV2.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode));
+                        Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
                         if (product != null)
                         {
                             ProductResult = new Product()
@@ -244,7 +244,8 @@ namespace LP.WSC.Micro.CustomerV2
                                 StatusId = (int)product.StatusId,
                                 VanityLevel = product.INProfile.VanityLevel,
                                 WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
-                               // ProcessRestriction = product?.ProcessRestriction
+                                ProcessRestriction = product?.ProcessRestriction
+
                             };
                             foreach (var item in product.ProductPaymentMethods)
                             {

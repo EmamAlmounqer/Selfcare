@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
         private bool CreditCardExpiryFormatFromBusinessSettings = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("CreditCardExpiryFormatFromBusinessSettings"));
         private static int BusinessSettingsIDforTheGoldPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheGoldPlanIDs"]);
         private static int BusinessSettingsIDforTheSilverPlanIDs = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["BusinessSettingsIDforTheSilverPlanIDs"]);
+        private int ExtendBookingExpiryDate = Convert.ToInt32(ConfigurationManager.AppSettings.Get("ExtendBookingExpiryDate"));
 
         /// <summary>
         /// RegisterCCWVerificationPayFort 
@@ -45,6 +46,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
         {
             int regId = Convert.ToInt32(regid);
             string userIp = HttpContext.Current.Items["UserIP"].ToString();
+            string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
             customerName = HttpUtility.UrlDecode(customerName);
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
@@ -60,7 +62,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                 UserCreditCard credit = db.UserCreditCard.OrderByDescending(p=>p.ID).FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
                 int currentCreditCardId = credit != null ? credit.CreditID : -99;
                 var paymentgateway = new PaymentGateWayAPIs();
-                var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", userReg.Email, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber,userReg.AccountNumber);
+                var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", userReg.Email, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber,userReg.AccountNumber,ChannelID);
                 LPLogger.Information("STATUS=" + paymentresponse.STATUS ?? "STATUS is empty,error=" + paymentresponse.NCERRORPLUS ?? string.Empty);
                 var servicePayment = new ServicePayment
                 {
@@ -205,6 +207,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             customerName = HttpUtility.UrlDecode(customerName);
             string userIp = HttpContext.Current.Items["UserIP"].ToString();
             string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
             string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
             Booked_Numbers initialToChangeNumber=null;
@@ -220,10 +223,23 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     {
                        initialToChangeNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                     }
+                    else
+                    {
+                        responseCode = ResponseCode.NoReservedNumber;
+                        return CreditCard;
+                    }
                     if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive))
                     {
                         responseCode = ResponseCode.YourCreditCardAlreadyRegistered;
                         return CreditCard;
+                    }
+                    if (number != null)
+                    {
+                        if (initialToChangeNumber == null)
+                            number.BookingExpiryDate = number.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                        else
+                            initialToChangeNumber.BookingExpiryDate = initialToChangeNumber.BookingExpiryDate.Value.AddMinutes(ExtendBookingExpiryDate);
+                        db.SaveChanges();
                     }
                     Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                     bool isPlanPaid = Convert.ToBoolean(planServices.GetProductByCode(Convert.ToInt32(number?.Registration.ProductCode), out resultCode)?.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == Core.Utilites.FlowStatusFlags.IsPlanPaid.ToString().ToLower()).Value);
@@ -288,11 +304,6 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     }
                     HttpClientContext.Add("uniqueDeviceId", emailAddresss);
                     deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];                    
-                    if (number == null)
-                    {
-                        responseCode = ResponseCode.NoReservedNumber;
-                        return CreditCard;
-                    }
                     if (PlanIDs.Count == 0 || PlanIDs == null)
                     {
                         responseCode = ResponseCode.NoPlansSelected;
@@ -313,7 +324,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     if (amount <= 0 || isPlanPaid)
                         return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, customerName, out responseCode);
                     else
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber);
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber,ChannelID);
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
@@ -840,5 +851,22 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             }
             return expirydate;
         }
+
+
+
+        public booleanResult RemoveCreditCard(int regId)
+        {
+            using (WSCEntities db =new WSCEntities())
+            {
+                UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive);
+                if(userCreditCard != null)
+                {
+                    userCreditCard.IsActive = false;
+                    db.SaveChanges();
+                }
+                return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+            }
+        }
+
     }
 }

@@ -136,7 +136,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
-                    OperatorId = operatorId
+                    OperatorId = operatorId,
+                    TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
 
                 foreach (Booked_Numbers item in externalNumbers)
@@ -207,7 +208,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
                     InTransferTo=inTransferTo,
                     MNPRecentStatus= recentMNPStatus,
-                    OperatorId= operatorId
+                    OperatorId= operatorId,
+                    TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
 
                 foreach (Booked_Numbers item in externalNumbers)
@@ -359,7 +361,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
 
         public int GetStatus(Booked_Numbers booked_numbers)
         {
-            int StatusResult = 0;
+            int StatusResult = 1;
             string msisdn = booked_numbers.BookedNumber;
             SubscribtionData subscribtionDetails = null;
 
@@ -554,7 +556,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                             VanityLevelId = number.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)number.VanityLevelId,
                             MNPRecentStatus= recentMNPStatus,
                             InTransferTo= inTransferTo,
-                            OperatorId= operatorId
+                            OperatorId= operatorId,
+                            TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                         };
                         foreach (Booked_Numbers item in externalNumbers)
                         {

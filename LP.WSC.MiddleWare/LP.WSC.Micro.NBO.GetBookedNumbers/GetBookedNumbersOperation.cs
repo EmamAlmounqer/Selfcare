@@ -92,7 +92,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     SubscriptionStatus = GetSubscriptionDataObj.SubscriptionStatus,
                     NumberStatus = GetSubscriptionDataObj.NumberStatus,
                     BookingStatus = status,
-                    SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays
+                    SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
+                    TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
 
 
                 };
@@ -165,7 +166,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     SubscriptionStatus = GetSubscriptionDataObj.SubscriptionStatus,
                     NumberStatus = GetSubscriptionDataObj.NumberStatus,
                     BookingStatus = status,
-                    SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays
+                    SubscriptionStatusChangeDays = GetSubscriptionDataObj.SubscriptionStatusChangeDays,
+                    TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
 
 
                 };

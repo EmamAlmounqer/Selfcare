@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
                     serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
                     break;
             }
-            planServices.CheckAbilityToPurchaseService(MSISDN, (Core.POPlanServices.eServiceTypes)serviceType, out resultCode);
+            planServices.CheckAbilityToPurchaseService(MSISDN, (Core.POPlanServices.eServiceTypes)serviceType,planIds.ToIntegerList(), out resultCode);
             if (resultCode.MessageDetails != POPlanServicesDataContract.ResultCodeStatus.Success.ToString() || resultCode.ErrorCode == "081" || resultCode.ErrorCode == "086")
             {
                 responseCode = -14;
@@ -269,11 +269,34 @@ namespace LP.WSC.Micro.PaymentManagementV2
                 using (WSCEntities db = new WSCEntities())
                 {
                     ServicePayment servicepayment = db.ServicePayment.FirstOrDefault(x => x.OrderID == orderId);
+
                     if (servicepayment != null)
                     {
-                        servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-                        planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, (Core.POPlanServices.eServiceTypes)servicepayment.ServiceId, out resultCode);
-                        db.SaveChanges();
+                        PlanTransactionHistory PlanTransactionHistory = db.PlanTransactionHistory.FirstOrDefault(x => x.PaymentTransactionsID == servicepayment.PaymentTransactionId);
+                        using (POPlanServices POPlanServices = new POPlanServices())
+                        {
+                            servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+                            planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, (Core.POPlanServices.eServiceTypes)servicepayment.ServiceId, out resultCode);
+                            if (PlanTransactionHistory != null)
+                            {
+                                switch (servicepayment.ServiceId)
+                                {
+                                    case (int)eTransactionType.Booster:
+                                        //serviceType = Core.wsPaymentGateWay.eServiceTypes.SubscribeBooster;
+                                        break;
+                                    case (int)eTransactionType.ResumePlan:
+                                        //serviceType = Core.wsPaymentGateWay.eServiceTypes.SubscribeResumePlan;
+                                        break;
+                                    case (int)eTransactionType.Roaming:
+                                        POPlanServices.Subscribe(new SubscribeRequest {PayId= PlanTransactionHistory.PAYID,ServiceIds=PlanTransactionHistory.PlanID.ToIntegerList(),ProcessAction=eProcessAction.Subscribe,TransactionId=(int)PlanTransactionHistory.PaymentTransactionsID,CustomerInfo=new SRECustomerInfo { UID=PlanTransactionHistory.Registration.AccountNumber,ProductCode= Convert.ToInt32(PlanTransactionHistory.Registration.ProductCode),MSISDN=PlanTransactionHistory.MSISDN} }, out resultCode);
+                                        break;
+                                    case (int)eTransactionType.RetryRenewal:
+                                        //serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
+                                        break;
+                                }
+                                db.SaveChanges();
+                            }
+                        }
                     }
                 }
                 responseCode = 0;

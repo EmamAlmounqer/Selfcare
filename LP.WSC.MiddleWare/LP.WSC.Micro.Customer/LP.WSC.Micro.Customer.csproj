@@ -73,51 +73,8 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.wsdl" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.EventCharging.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.Product.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.Service.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.ServiceType.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.ConfigurationItem.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.Country.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\ExternalProductAPIs\LP.WSC.Micro.Customer.ExternalProductAPIs.Plugin.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
-    <None Include="Service References\ExternalProductAPIs\configuration91.svcinfo" />
-    <None Include="Service References\ExternalProductAPIs\configuration.svcinfo" />
-    <None Include="Service References\ExternalProductAPIs\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Service References\PlanServices\LP.WSC.Micro.Customer.PlanServices.CalculatePlanRecommendationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -285,11 +242,6 @@
     <Compile Include="CustomerOperation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="SCCustome.cs" />
-    <Compile Include="Service References\ExternalProductAPIs\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Service References\PlanServices\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -359,7 +311,6 @@
     <WCFMetadata Include="Service References\" />
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\ExternalProductAPIs\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
   </ItemGroup>
   <PropertyGroup>

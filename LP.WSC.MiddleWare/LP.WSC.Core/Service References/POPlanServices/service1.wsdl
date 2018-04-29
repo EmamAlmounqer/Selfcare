@@ -9,15 +9,15 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" />
-      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
-      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
+      <xsd:import namespace="http://tempuri.org/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.DataTypes" />
+      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.IntegrationProxy" />
+      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.DataModels" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -266,6 +266,42 @@
   <wsdl:message name="IPlanService_NotifyOnlinePaymentTransactionServiceStatus_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q27="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q27:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_SubscribeVOIP_InputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeVOIP" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_SubscribeVOIP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SubscribeVOIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_SubscribeVOIP_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q28="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q28:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RenewVOIP_InputMessage">
+    <wsdl:part name="parameters" element="tns:RenewVOIP" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RenewVOIP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RenewVOIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_RenewVOIP_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q29="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q29:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_TerminateVOIP_InputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateVOIP" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_TerminateVOIP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TerminateVOIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_TerminateVOIP_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q30="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q30:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedVOIP_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedVOIP" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedVOIP_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsCustomerSubscribedVOIPResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsCustomerSubscribedVOIP_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q31="http://schemas.datacontract.org/2004/07/Virgin.UAE.SRE.Common" name="detail" element="q31:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -404,6 +440,26 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResponse" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeVOIP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/SubscribeVOIP" message="tns:IPlanService_SubscribeVOIP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/SubscribeVOIPResponse" message="tns:IPlanService_SubscribeVOIP_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/SubscribeVOIPResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_SubscribeVOIP_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RenewVOIP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/RenewVOIP" message="tns:IPlanService_RenewVOIP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/RenewVOIPResponse" message="tns:IPlanService_RenewVOIP_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/RenewVOIPResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_RenewVOIP_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="TerminateVOIP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/TerminateVOIP" message="tns:IPlanService_TerminateVOIP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/TerminateVOIPResponse" message="tns:IPlanService_TerminateVOIP_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/TerminateVOIPResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_TerminateVOIP_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedVOIP">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIP" message="tns:IPlanService_IsCustomerSubscribedVOIP_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIPResponse" message="tns:IPlanService_IsCustomerSubscribedVOIP_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIPResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_IsCustomerSubscribedVOIP_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -729,6 +785,54 @@
     </wsdl:operation>
     <wsdl:operation name="NotifyOnlinePaymentTransactionServiceStatus">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="SubscribeVOIP">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/SubscribeVOIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="RenewVOIP">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/RenewVOIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="TerminateVOIP">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/TerminateVOIP" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IsCustomerSubscribedVOIP">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/IsCustomerSubscribedVOIP" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

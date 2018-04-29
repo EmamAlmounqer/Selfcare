@@ -14,6 +14,7 @@ using LP.WSC.Core.CASService;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Micro.Customer.PlanServices;
 using System.ServiceModel.Web;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.Customer
 {
@@ -164,7 +165,7 @@ namespace LP.WSC.Micro.Customer
             List<DataContract.Customer.Promotion> promotions = new List<DataContract.Customer.Promotion>();
             using (WSCEntities db = new WSCEntities())
             {
-                ResultCode resultCode;
+                PlanServices.ResultCode resultCode;
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 if (registration != null)
@@ -218,14 +219,15 @@ namespace LP.WSC.Micro.Customer
         public Product GetCustomerSavedProduct(int regID,out ResponseCode responseCode)
         {
             Product ProductResult = new Product();
-            using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+            Core.POPlanServices.ResultCode resultCode;
+            using (POPlanServices client = new POPlanServices())
             {
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
                     if (registration != null && registration.ProductCode != null)
                     {
-                        ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode));
+                        Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode),out resultCode);
                         if (product != null)
                         {
                             ProductResult = new Product()
@@ -241,7 +243,8 @@ namespace LP.WSC.Micro.Customer
                                 StatusId = (int)product.StatusId,
                                 VanityLevel = product.INProfile.VanityLevel,
                                 WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
-                                ProcessRestriction = product?.ProcessRestriction
+                                ProcessRestriction = product?.ProcessRestriction,
+                                ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value
 
                             };
                             foreach (var item in product.ProductPaymentMethods)

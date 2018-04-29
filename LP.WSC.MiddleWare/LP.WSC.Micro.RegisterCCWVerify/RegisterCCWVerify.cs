@@ -56,6 +56,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             using (WSCEntities db = new WSCEntities())
             {
                 deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
                 string BookedNumber = string.Empty;
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                 UserSelectedPlan selectedplan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == regId);
@@ -79,7 +80,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     currentCreditCardId = credit.CreditID;
                 }
                 var paymentgateway = new PaymentGateWayAPIs();
-                var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber,userReg.AccountNumber);
+                var paymentresponse = paymentgateway.RegisterCreditCardWithVerification(currentCreditCardId, ALIAS, "-1", "", customerName, "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + BookedNumber,userReg.AccountNumber,ChannelID);
                 LP.Core.Utilities.Logging.LPLogger.Information("STATUS=" + paymentresponse.STATUS ?? "STATUS is empty,error=" + paymentresponse.NCERRORPLUS ?? string.Empty);
                 var servicePayment = new ServicePayment
                 {
@@ -233,6 +234,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             customerName = HttpUtility.UrlDecode(customerName);
             string userIp = HttpContext.Current.Items["UserIP"].ToString();
             string emailAddresss = ClientContext.Instance["Email"];
+            string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
             string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
             Booked_Numbers initialToChangeNumber=null;
@@ -338,7 +340,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                     }
                     var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD } };
                     if (amount > 0)
-                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(),userReg.AccountNumber);
+                        paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(),userReg.AccountNumber,ChannelID);
                     else
                         return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, customerName, out responseCode);
                     var servicePayment = new ServicePayment

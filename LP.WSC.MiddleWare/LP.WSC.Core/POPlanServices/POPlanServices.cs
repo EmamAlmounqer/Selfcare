@@ -1,4 +1,5 @@
-﻿using LP.WSC.Core.Utilites;
+﻿using LP.WSC.Core.ExternalProductAPIs;
+using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using System;
 using System.Collections.Generic;
@@ -421,7 +422,7 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public bool CheckAbilityToPurchaseService(string MSISDN, eServiceTypes serviceType, out ResultCode resultCode)
+        public bool CheckAbilityToPurchaseService(string MSISDN, eServiceTypes serviceType, List<int> planIDs, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             Service service = new Service();
@@ -429,7 +430,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    return client.CheckAbilityToPurchaseService(MSISDN, serviceType, new List<int>());
+                    return client.CheckAbilityToPurchaseService(MSISDN, serviceType, planIDs);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -676,7 +677,76 @@ namespace LP.WSC.Core.POPlanServices
             return product;
         }
 
+        public ExternalProductAPIs.Product GetProductById(int productId)
+        {
 
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    product = client.GetProductById(productId);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+            return product;
+        }
+
+
+        public List<ExternalProductAPIs.Product> GetProducts(CustomerParameters CustomerParameters)
+        {
+
+            List<ExternalProductAPIs.Product> product = new List<ExternalProductAPIs.Product>();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    product = client.GetProducts(CustomerParameters);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts", "", ex);
+            }
+            return product;
+        }
+
+
+        public List<ExternalProductAPIs.Product> SelectProducts(CustomerParameters CustomerParameters)
+        {
+
+            List<ExternalProductAPIs.Product> product = new List<ExternalProductAPIs.Product>();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    product = client.SelectProducts(CustomerParameters);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-SelectProducts", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-SelectProducts", "", ex);
+            }
+            return product;
+        }
         public List<ExternalProductAPIs.ProductPaymentMethods> GetPaymentPriority(int productCode)
         {
 
