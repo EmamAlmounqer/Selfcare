@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
                     if (AvailableService != null)
                     {
                         var plantype = db.PlanType.ToList();
-                        foreach (var item in AvailableService.Where(x => x.StatusId == eRecordStatus.Active))
+                        foreach (var item in AvailableService.Where(x => x.IsActive))
                         {
                             var plan = AvailableService.FirstOrDefault(x => x.CounterId == item.CounterId);
                             if (plan != null)
@@ -88,11 +88,11 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
                                 {
                                     ID = plan.Id,
                                     Name = item.Name,
-                                    Price = (float)item.ServiceCost,
+                                    Price = (float)item.Cost,
                                     Region = new Region
                                     {
                                         RegionID = item.ZoneId,
-                                        RegionName = item.Zone?.Name
+                                        RegionName = item.ZoneName
                                     },
                                     Type = plantype.FirstOrDefault(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM).Name,
                                     Unit = sizetype.Type,
@@ -194,7 +194,7 @@ namespace LP.WSC.Micro.GetRoamingPlansV3
                                         SubscriptionID = item.Id,
                                         Type = plantype.FirstOrDefault(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM).Name,
                                         Value = valuesize.Size,
-                                        Region = new Region { RegionID = serviceInfo.Zone?.Id, RegionName = serviceInfo.Zone?.Name },
+                                        Region = new Region { RegionID = serviceInfo.ZoneId, RegionName = serviceInfo.ZoneName },
                                         Validity = serviceInfo.DurationInDays.ToString(),
                                         RemainingUnit = remainingsize.Type,
                                         Unit = valuesize.Type

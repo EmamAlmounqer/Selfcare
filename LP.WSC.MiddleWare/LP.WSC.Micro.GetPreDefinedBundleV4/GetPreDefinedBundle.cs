@@ -63,12 +63,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV4
                         {
                             double orignalSize = 0;
                             string orignalUnit = string.Empty;
-                            if ((int)plan.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA|| (int)plan.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA|| (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
                             {
                                 orignalSize = GetSizeType(plan.InitialValue).Size;
                                 orignalUnit = GetSizeType(plan.InitialValue).Type;
                             }
-                            if ((int)plan.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                             {
                                 orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
 
@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundleV4
                             plans.Add(new PreDefinedPlan()
                             {
                                 Name = plan.Name,
-                                Type =  (int)plan.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceTypeId).Name.ToString() : plan.ServiceTypeId.ToString(),
+                                Type =  (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
                                 Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
                                 Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
                                 PlanID= (int)plan.Id

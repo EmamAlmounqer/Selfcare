@@ -699,7 +699,7 @@ namespace LP.WSC.Micro.RechargeAccountBalanceV2
                                 {
                                     if (planList.Any(p => p == item.Id))
                                     {
-                                        planPrice += item.ServiceCost;
+                                        planPrice += item.Cost;
                                     }
                                 }
                             }

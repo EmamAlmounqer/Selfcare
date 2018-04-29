@@ -61,17 +61,17 @@ namespace LP.WSC.Micro.PaymentManagementV2
                 amount = GetNextRenewablePlansPrice(MSISDN, out PlanIDs);
                 foreach (int item in PlanIDs.OrderBy(p => p))
                 {
-                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceTypeId == eServiceType.DATA))
+                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
                         plansList += "-";
-                    if (Services.Any(p => p.Id == item && p.ServiceTypeId == eServiceType.DATA))
-                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceTypeId == eServiceType.DATA).Name;
+                    if (Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
+                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == eServiceType.DATA).Name;
                 }
                 foreach (int item in PlanIDs.OrderBy(p => p))
                 {
-                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceTypeId != eServiceType.DATA))
+                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
                         plansList += "-";
-                    if (Services.Any(p => p.Id == item && p.ServiceTypeId != eServiceType.DATA))
-                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceTypeId != eServiceType.DATA).Name;
+                    if (Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
+                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != eServiceType.DATA).Name;
                 }
                 planIds = string.Join(",", PlanIDs);
             }
@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
                     serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
                     break;
             }
-            planServices.CheckAbilityToPurchaseService(MSISDN, (Core.POPlanServices.eServiceTypes)serviceType,planIds.ToIntegerList(), out resultCode);
+            planServices.CheckAbilityToPurchaseService(MSISDN, (int)serviceType,planIds.ToIntegerList(), out resultCode);
             if (resultCode.MessageDetails != POPlanServicesDataContract.ResultCodeStatus.Success.ToString() || resultCode.ErrorCode == "081" || resultCode.ErrorCode == "086")
             {
                 responseCode = -14;
@@ -276,7 +276,7 @@ namespace LP.WSC.Micro.PaymentManagementV2
                         using (POPlanServices POPlanServices = new POPlanServices())
                         {
                             servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
-                            planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, (Core.POPlanServices.eServiceTypes)servicepayment.ServiceId, out resultCode);
+                            planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN,servicepayment.ServiceId, PlanTransactionHistory?.PlanID?.ToIntegerList(), out resultCode);
                             if (PlanTransactionHistory != null)
                             {
                                 switch (servicepayment.ServiceId)

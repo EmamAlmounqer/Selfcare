@@ -80,7 +80,7 @@ namespace LP.WSC.Micro.ChangeNumberV2
 
                                     using (POPlanServices client = new POPlanServices())
                                     {
-                                         client.PayForEvent(new SRECustomerInfo() {MSISDN= oldnumber,CardId= usercredit.ID,Email=Email } , EventId, Core.POPlanServices.eServiceTypes.NumbeChangeFee.ToString(), Core.POPlanServices.eServiceTypes.NumbeChangeFee, out resultCode);
+                                         client.PayForEvent(new SRECustomerInfo() {MSISDN= oldnumber,CardId= usercredit.ID,Email=Email } , EventId, eServiceTypes.NumbeChangeFee.ToString(),(int)eServiceTypes.NumbeChangeFee, out resultCode);
 
                                         if (resultCode.ErrorCode == "000")
                                         {

@@ -422,7 +422,7 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public bool CheckAbilityToPurchaseService(string MSISDN, eServiceTypes serviceType, List<int> planIDs, out ResultCode resultCode)
+        public bool CheckAbilityToPurchaseService(string MSISDN, int serviceType, List<int> planIDs, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             Service service = new Service();
@@ -451,14 +451,14 @@ namespace LP.WSC.Core.POPlanServices
 
 
 
-        public void NotifyOnlinePaymentSREProcessStartAsync(string MSISDN, eServiceTypes serviceType, out ResultCode resultCode)
+        public void NotifyOnlinePaymentSREProcessStartAsync(string MSISDN, int serviceType,List<int> ServiceIds, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, serviceType);
+                    client.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, serviceType,ServiceIds);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -474,7 +474,7 @@ namespace LP.WSC.Core.POPlanServices
             }
         }
 
-        public List<PaymentHistory> PayForEvent(SRECustomerInfo customerInfo, int eventId, string paymentComment, eServiceTypes serviceType, out ResultCode resultCode)
+        public List<PaymentHistory> PayForEvent(SRECustomerInfo customerInfo, int eventId, string paymentComment, int serviceType, out ResultCode resultCode)
         {
             List<PaymentHistory> paymentHistory = new List<PaymentHistory>();
             resultCode = _resultCode;

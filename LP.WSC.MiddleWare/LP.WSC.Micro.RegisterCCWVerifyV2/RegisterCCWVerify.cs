@@ -290,17 +290,17 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     }
                     foreach (int item in PlanIDs.OrderBy(p => p))
                     {
-                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceTypeId == Core.POPlanServices.eServiceType.DATA))
+                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
                             plansList += "-";
-                        if (Services.Any(p => p.Id == item && p.ServiceTypeId == Core.POPlanServices.eServiceType.DATA))
-                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceTypeId == Core.POPlanServices.eServiceType.DATA).Name;
+                        if (Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
+                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA).Name;
                     }
                     foreach (int item in PlanIDs.OrderBy(p => p))
                     {
-                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceTypeId != Core.POPlanServices.eServiceType.DATA))
+                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
                             plansList += "-";
-                        if (Services.Any(p => p.Id == item && p.ServiceTypeId != Core.POPlanServices.eServiceType.DATA))
-                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceTypeId != Core.POPlanServices.eServiceType.DATA).Name;
+                        if (Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
+                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA).Name;
                     }
                     HttpClientContext.Add("uniqueDeviceId", emailAddresss);
                     deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];                    
@@ -745,7 +745,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                     foreach (int planId in planIds)
                     {
                         Core.POPlanServices.Service service = services.FirstOrDefault(p => p.Id == planId);
-                        if (service != null && service.ServiceTypeId == Core.POPlanServices.eServiceType.DATA_SOCIAL)
+                        if (service != null && service.ServiceType == Core.POPlanServices.eServiceType.DATA_SOCIAL)
                         {
                             IsSocial = true;
                             break;

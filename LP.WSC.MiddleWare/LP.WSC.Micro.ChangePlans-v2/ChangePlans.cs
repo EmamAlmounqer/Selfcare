@@ -144,7 +144,7 @@ namespace LP.WSC.Micro.ChangePlansV2
                         {
                             if (ListIDs.Any(p => p == item.Id))
                             {
-                                planPrice += item.ServiceCost;
+                                planPrice += item.Cost;
                             }
 
                         }

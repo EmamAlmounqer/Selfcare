@@ -125,13 +125,13 @@ namespace LP.WSC.Core
                             DeviceId = deviceId,
                             IsProductB = IsProductB,
                             IsDiscounted = true,
-                            SubscriptionTypeIDs = string.Join(",", string.Join(",", services.DistinctBy(x=>x.ServiceCategoryId).Select(n =>n.Id).ToList()))
+                            SubscriptionTypeIDs = string.Join(",", string.Join(",", services.DistinctBy(x=>x.ServiceCategory).Select(n =>n.Id).ToList()))
                         };
                         db.UserSelectedPlan.Add(userSelectedPlan);
                     }
                     else
                     {
-                        userSelectedPlan.SubscriptionTypeIDs = string.Join(",", services.DistinctBy(x => x.ServiceCategoryId).Select(n => n.Id).ToList());
+                        userSelectedPlan.SubscriptionTypeIDs = string.Join(",", services.DistinctBy(x => x.ServiceCategory).Select(n => n.Id).ToList());
                     }
                     db.SaveChanges();
                 }

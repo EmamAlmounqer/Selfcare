@@ -539,7 +539,7 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                 {
                     HttpClientContext.Add("IsDoubleData", "False");
                 }
-                if (services.Any(x => x.ServiceChargingTypeId==eServiceChargingType.Booster) && services.Any(x => x.ServiceTypeId  == eServiceType.DATA_SOCIAL))
+                if (services.Any(x => x.ChargingType==eServiceChargingType.Booster) && services.Any(x => x.ServiceType  == eServiceType.DATA_SOCIAL))
                 {
                     if (planWithPromo)
                         if (startFromDST)
@@ -555,7 +555,7 @@ namespace LP.WSC.Micro.NBO.CommitReservationV2
                     }
                     result = true;
                 }
-                else if (services.Any(x => x.ServiceTypeId == eServiceType.DATA_SOCIAL))
+                else if (services.Any(x => x.ServiceType == eServiceType.DATA_SOCIAL))
                 {
                     if (planWithPromo)
                         if (startFromDST)

@@ -1033,7 +1033,7 @@ namespace LP.WSC.Core.Utilites
                                 if (!string.IsNullOrEmpty(userSelectedPlan))
                                 {
                                     List<POPlanServices.Service> Service = POPlanServices.GetServices(new ServiceRequest { ServiceIds = userSelectedPlan.ToIntegerList(), ProductCode = POPlanServices.GetProductCode(RegId) }, out resultCode);
-                                    if (Service.Any(x => x.ServiceTypeId == Core.POPlanServices.eServiceType.DATA_SOCIAL))
+                                    if (Service.Any(x => x.ServiceType == Core.POPlanServices.eServiceType.DATA_SOCIAL))
                                     {
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     }

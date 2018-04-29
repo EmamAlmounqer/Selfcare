@@ -48,8 +48,8 @@ namespace LP.WSC.Micro.GetCountryRatesV2
             var OutgoingintlCountry = CountriesWithOperators.FirstOrDefault(x => x.CountryCodeISO3 == iso3);
             if (OutgoingintlCountry != null)
             {
-                var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceTypeId == eServiceType.VOICE_INT && x.ZoneId == OutgoingintlCountry.ZoneId);
-                var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceTypeId == eServiceType.SMS_INT && x.ZoneId == OutgoingintlCountry.ZoneId);
+                var OutgoingintlCallPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.VOICE_INT && x.ZoneId == OutgoingintlCountry.ZoneId);
+                var OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_INT && x.ZoneId == OutgoingintlCountry.ZoneId);
 
                 if (OutgoingintlCallPricing != null)
                 {
@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                     {
                         CallsPrice = new Price
                         {
-                            Amount = (float)OutgoingintlCallPricing?.ServiceCost,
+                            Amount = (float)OutgoingintlCallPricing?.Cost,
                             Currency = OutgoingintlCallPricing?.Currency,
                             Unit = GetUnit(OutgoingintlCallPricing?.Unit)
                         }
@@ -65,13 +65,13 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 }
                 if (OutgoingintlSmsPricing == null)
                 {
-                    OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceTypeId == eServiceType.SMS_INT);
+                    OutgoingintlSmsPricing = AvailableService.FirstOrDefault(x => x.ServiceType == eServiceType.SMS_INT);
                 }
                 if (OutgoingintlSmsPricing != null)
                 {
                     OutgoingCallRates.SMSPrice = new Price
                     {
-                        Amount = (float)OutgoingintlSmsPricing?.ServiceCost,
+                        Amount = (float)OutgoingintlSmsPricing?.Cost,
                         Currency = OutgoingintlSmsPricing?.Currency,
                         Unit = GetUnit(OutgoingintlSmsPricing?.Unit)
                     };
@@ -96,37 +96,37 @@ namespace LP.WSC.Micro.GetCountryRatesV2
                 {
                     BackToUAEPrice = new Price
                     {
-                        Amount = (float)CallbacktoUAE?.ServiceCost,
+                        Amount = (float)CallbacktoUAE?.Cost,
                         Currency = CallbacktoUAE?.Currency,
                         Unit = GetUnit(CallbacktoUAE?.Unit)
                     },
                     CallReceivingPrice = new Price
                     {
-                        Amount = (float)Inboundcalls?.ServiceCost,
+                        Amount = (float)Inboundcalls?.Cost,
                         Currency = Inboundcalls?.Currency,
                         Unit = GetUnit(Inboundcalls?.Unit)
                     },
                     InsideCountryPrice = new Price
                     {
-                        Amount = (float)Callinsidevisitedcountry?.ServiceCost,
+                        Amount = (float)Callinsidevisitedcountry?.Cost,
                         Currency = Callinsidevisitedcountry?.Currency,
                         Unit = GetUnit(Callinsidevisitedcountry?.Unit)
                     },
                     SMSReceivingPrice = new Price
                     {
-                        Amount = (float)ReceivingSMS?.ServiceCost,
+                        Amount = (float)ReceivingSMS?.Cost,
                         Currency = ReceivingSMS?.Currency,
                         Unit = GetUnit(ReceivingSMS?.Unit)
                     },
                     SMSSendingPrice = new Price
                     {
-                        Amount = (float)SendingSMS?.ServiceCost,
+                        Amount = (float)SendingSMS?.Cost,
                         Currency = SendingSMS?.Currency,
                         Unit = GetUnit(SendingSMS?.Unit)
                     },
                     ToAnotherCountryPrice = new Price
                     {
-                        Amount = (float)Calltoanothercountry?.ServiceCost,
+                        Amount = (float)Calltoanothercountry?.Cost,
                         Currency = Calltoanothercountry?.Currency,
                         Unit = GetUnit(Calltoanothercountry?.Unit)
                     },

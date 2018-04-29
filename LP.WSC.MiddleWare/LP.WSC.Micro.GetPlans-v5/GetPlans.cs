@@ -12,6 +12,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.CRMIntegration;
 using System.Threading.Tasks;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.wsPaymentGateWay;
 
 namespace LP.WSC.Micro.GetPlansV5
 {
@@ -121,7 +122,7 @@ namespace LP.WSC.Micro.GetPlansV5
                     {
                         double orignalSize = 0;
                         string orignalUnit = string.Empty;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)
                         {
                             orignalSize = GetSizeType(service.InitialValue).Size;
                             orignalUnit = GetSizeType(service.InitialValue).Type;
@@ -129,14 +130,14 @@ namespace LP.WSC.Micro.GetPlansV5
                         PurchasablePlan purchasablePlan = new PurchasablePlan();
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.Name;
-                        purchasablePlan.Price = (float)service.ServiceCost;
-                        purchasablePlan.Type =  (int)service.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).Name.ToString() : service.ServiceTypeId.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                        purchasablePlan.Price = (float)service.Cost;
+                        purchasablePlan.Type =  (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.VATPercentage = service.VATPercentage;
-                        purchasablePlan.PriceVATExc = service.ServiceCostVATExc;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        purchasablePlan.PriceVATExc = service.CostVATExc;
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
@@ -268,18 +269,18 @@ namespace LP.WSC.Micro.GetPlansV5
                 {
                     if (serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && !serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
                     {
-                        AvailableService = AvailableService.Where(p => p.ServiceTypeId != eServiceType.DATA_SOCIAL).ToList();
+                        AvailableService = AvailableService.Where(p => p.ServiceType != eServiceType.DATA_SOCIAL).ToList();
                     }
                     if (!serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
                     {
-                        AvailableService = AvailableService.Where(p => p.ServiceTypeId != eServiceType.DATA || p.ServiceTypeId != eServiceType.DATA_SOCIAL).ToList();
+                        AvailableService = AvailableService.Where(p => p.ServiceType != eServiceType.DATA || p.ServiceType != eServiceType.DATA_SOCIAL).ToList();
                     }
 
                     foreach (Service service in AvailableService)
                     {
                         double orignalSize = 0;
                         string orignalUnit = string.Empty;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)
                         {
                             orignalSize = GetSizeType(service.InitialValue).Size;
                             orignalUnit = GetSizeType(service.InitialValue).Type;
@@ -287,14 +288,14 @@ namespace LP.WSC.Micro.GetPlansV5
                         PurchasablePlan purchasablePlan = new PurchasablePlan();
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.Name;
-                        purchasablePlan.Price = (float)service.ServiceCost;
-                        purchasablePlan.Type = (int)service.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).Name.ToString() : service.ServiceTypeId.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                        purchasablePlan.Price = (float)service.Cost;
+                        purchasablePlan.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.VATPercentage = service.VATPercentage;
-                        purchasablePlan.PriceVATExc = service.ServiceCostVATExc;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        purchasablePlan.PriceVATExc = service.CostVATExc;
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
@@ -362,7 +363,7 @@ namespace LP.WSC.Micro.GetPlansV5
                     {
                         double orignalSize = 0;
                         string orignalUnit = string.Empty;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)
                         {
                             orignalSize = GetSizeType(service.InitialValue).Size;
                             orignalUnit = GetSizeType(service.InitialValue).Type;
@@ -370,14 +371,14 @@ namespace LP.WSC.Micro.GetPlansV5
                         PurchasablePlan purchasablePlan = new PurchasablePlan();
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.Name;
-                        purchasablePlan.Price = (float)service.ServiceCost;
-                        purchasablePlan.Type = (int)service.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).Name.ToString() : service.ServiceTypeId.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                        purchasablePlan.Price = (float)service.Cost;
+                        purchasablePlan.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity = service.DurationInDays == -1 ? Validity : purchasablePlan.Validity = service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.VATPercentage = service.VATPercentage;
-                        purchasablePlan.PriceVATExc = service.ServiceCostVATExc;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        purchasablePlan.PriceVATExc = service.CostVATExc;
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
@@ -734,8 +735,8 @@ namespace LP.WSC.Micro.GetPlansV5
                         {
                             ID = item.Id,
                             Name = item.Name,
-                            Price = (int)item.ServiceCost,
-                            Type = ((int)item.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceTypeId).Name.ToString() : item.ServiceTypeId.ToString()),
+                            Price = (int)item.Cost,
+                            Type = ((int)item.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)item.ServiceType).Name.ToString() : item.ServiceType.ToString()),
                             Unit = UnitMaping(item.Unit),
                             Validity = item.DurationInDays.ToString(),
                             Value = GetSizeType(item.InitialValue).Size

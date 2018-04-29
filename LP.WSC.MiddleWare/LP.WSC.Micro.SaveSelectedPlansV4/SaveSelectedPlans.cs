@@ -399,7 +399,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                     {
                         double orignalSize = 0;
                         string orignalUnit = string.Empty;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.DATA)
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA)
                         {
                             orignalSize = GetSizeType(service.InitialValue).Size;
                             orignalUnit = GetSizeType(service.InitialValue).Type;
@@ -407,12 +407,12 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                         PurchasablePlan purchasablePlan = new PurchasablePlan();
                         purchasablePlan.ID = service.Id;
                         purchasablePlan.Name = service.Name;
-                        purchasablePlan.Price = (float)service.ServiceCost;
-                        purchasablePlan.Type = (int)service.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceTypeId).Name.ToString() : service.ServiceTypeId.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
+                        purchasablePlan.Price = (float)service.Cost;
+                        purchasablePlan.Type = (int)service.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)service.ServiceType).Name.ToString() : service.ServiceType.ToString();//plantypes.FirstOrDefault(p => p.ID == planTypeID).Name;
                         purchasablePlan.Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(service.Unit) : orignalUnit;
                         purchasablePlan.Validity =  service.DurationInDays.ToString();
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
-                        if ((int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceTypeId == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                        if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
@@ -633,7 +633,7 @@ namespace LP.WSC.Micro.SaveSelectedPlansV4
                                 foreach (int planId in planIds)
                                 {
                                     Service service = availableServices.FirstOrDefault(p => p.Id == planId);
-                                    if (service != null && service.ServiceTypeId ==eServiceType.DATA_SOCIAL)
+                                    if (service != null && service.ServiceType ==eServiceType.DATA_SOCIAL)
                                     {
                                         IsSocial = true;
                                         break;

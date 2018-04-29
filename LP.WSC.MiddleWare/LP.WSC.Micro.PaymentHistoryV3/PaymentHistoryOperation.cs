@@ -114,17 +114,17 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                         if (item.Services.Count == 1 && (item.Action.ToLower() == SREPaymentActions.DirectSubscribe || item.Action.ToLower() == SREPaymentActions.Subscribe))
                         {
                             Service plan = item.Services.FirstOrDefault();
-                            if (plan.ServiceChargingTypeId == eServiceChargingType.Booster)
+                            if (plan.ChargingType == eServiceChargingType.Booster)
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
                             }
-                            else if (plan.ServiceChargingTypeId == eServiceChargingType.NonRenewableBundle && plan.ServiceCategoryId== eServiceCategory.Roaming)
+                            else if (plan.ChargingType == eServiceChargingType.NonRenewableBundle && plan.ServiceCategory== eServiceCategory.Roaming)
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
                             }
                             transaction.ServiceTypeDetails = new ServiceTypeDetails();
                             transaction.ServiceTypeDetails.Name = plan.CustomerServiceName;
-                            transaction.ServiceTypeDetails.Type = (int)plan.ServiceTypeId == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceTypeId).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceTypeId).Name.ToString() : plan.ServiceType.ToString();
+                            transaction.ServiceTypeDetails.Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString();
                             transaction.ServiceTypeDetails.Value = plan.InitialValue;
                             transaction.ServiceTypeDetails.Unit = plan.Unit.ToString();
                             if (plan.InitialValue > 0 && plan.Unit.ToString().ToUpper() == "BYTES")

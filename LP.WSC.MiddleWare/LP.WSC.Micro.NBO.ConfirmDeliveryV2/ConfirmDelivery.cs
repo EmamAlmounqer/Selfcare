@@ -323,7 +323,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                             {
                                 using (POPlanServices client = new POPlanServices())
                                 {
-                                    List<PaymentHistory> paymentHistory = client.PayForEvent(new SRECustomerInfo() {UID= userreg.AccountNumber, MSISDN = bookednumber?.BookedNumber, Email = userreg.Email, CardId = usercredit.CreditID , ProductCode=client.GetProductCode(userreg)}, EventId, Core.POPlanServices.eServiceTypes.CancellationDeliveryFees.ToString(), Core.POPlanServices.eServiceTypes.CancellationDeliveryFees, out resultCode);
+                                    List<PaymentHistory> paymentHistory = client.PayForEvent(new SRECustomerInfo() {UID= userreg.AccountNumber, MSISDN = bookednumber?.BookedNumber, Email = userreg.Email, CardId = usercredit.CreditID , ProductCode=client.GetProductCode(userreg)}, EventId, eServiceTypes.CancellationDeliveryFees.ToString(),(int)eServiceTypes.CancellationDeliveryFees, out resultCode);
                                     if (resultCode.ErrorCode == "000")
                                     {
                                         CustomerInvoiceResponse customerInvoiceResponse = TaxInvoiceSystemWrapper.CustomerInvoice(new Core.TaxInvoiceSystemIntegration.CustomerInvoiceRequest { VATAmount = (CreditCard + Balance)-((CreditCard + Balance) / VATAmount), Quantity = 1, GrossAmount = CreditCard + Balance, NetAmount = (CreditCard + Balance) / VATAmount, Description = InvoiceDescription, InvoiceDate = DateTime.Now.ToString("yyyy-MM-dd"), Recipient = new Core.TaxInvoiceSystemIntegration.Recipient { Email = userreg.Email, CRMCustomerID = userreg.CustomerID, MSISDN = bookednumber.BookedNumber } });
