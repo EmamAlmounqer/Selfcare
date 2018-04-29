@@ -92,6 +92,11 @@ namespace LP.WSC.Core.General
         [Description("Invalid e-mail address format.")]
         [WSCEnumAttribute("-11")]
         EmailFormatInvalid,
+
+        [Description("VVIP Password is not Set.")]
+        [WSCEnumAttribute("11")]
+        VVIP_PasswordIsNotSet,
+
         [Description("Secret question is required.")]
         [WSCEnumAttribute("-12")]
         SceQuestionEmpty,

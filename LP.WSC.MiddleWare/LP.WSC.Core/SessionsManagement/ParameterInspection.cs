@@ -148,6 +148,8 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "Longitude", Value = HttpClientContext.Get("Longitude") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Latitude")))
                         postEventData.EventParam.Add(new EventParam() { Name = "Latitude", Value = HttpClientContext.Get("Latitude") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Verification_URL_For_VVIP")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Verification_URL_For_VVIP", Value = HttpClientContext.Get("Verification_URL_For_VVIP") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                      {

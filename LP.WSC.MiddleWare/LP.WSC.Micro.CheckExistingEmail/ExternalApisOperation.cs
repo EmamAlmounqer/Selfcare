@@ -810,6 +810,15 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
+        public SendVerificationCodeForVVIPCustomerResponse SendVerificationCodeForVVIPCustomer(string email)
+        {
+            var externalApi = new ExternalApis();
+            SendVerificationCodeForVVIPCustomerResponse response = new SendVerificationCodeForVVIPCustomerResponse();
+            response = externalApi.SendVerificationCodeForVVIPCustomer(email);
+            return response;
+        }
+
+
         public booleanResult VVIPSignUp(string msisdn, string email)
         {
             var externalApi = new ExternalApis();

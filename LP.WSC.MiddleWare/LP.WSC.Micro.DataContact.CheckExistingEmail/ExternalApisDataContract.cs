@@ -926,4 +926,14 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class SendVerificationCodeForVVIPCustomerResponse : ReturnResponse
+    {
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string URLGeneratedForVerification { set; get; }
+    }
+
 }

@@ -43,8 +43,10 @@ namespace LP.WSC.Micro.ExternalApis
         private int _timeOfDeliveryInMinForCustomerHasSIM = Convert.ToInt32(ConfigurationManager.AppSettings.Get("TimeOfDeliveryInMinForCustomerHasSIM") ?? "240");
         private const int _zero = 0;
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
-        private  string VVIPReservePeriod = System.Configuration.ConfigurationManager.AppSettings["VVIPReservePeriod"];
-        
+        private string VVIPReservePeriod = System.Configuration.ConfigurationManager.AppSettings["VVIPReservePeriod"];
+        private string _URLForVerificationVVIP = System.Configuration.ConfigurationManager.AppSettings["URLForVerificationVVIP"];
+        private static string _verficationCodeForVVIPExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeForVVIPExpiryPeriod"].ToString();
+
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
 
@@ -3123,7 +3125,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 #endregion --------- Check Is User Blocked ----------
 
-                #region --------- Save Update-Email-Request and Generate verficationCode ----------
+                #region --------- Generate verficationCode ----------
 
                 Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode);
                 if (ExistVerification != null)
@@ -3145,7 +3147,7 @@ namespace LP.WSC.Micro.ExternalApis
                     db.SaveChanges();
                 }
 
-                #endregion --------- Save Update-Email-Request and Generate verficationCode ----------
+                #endregion --------- Generate verficationCode ----------
 
             }
             #region ---------Generate Deeplink & Notification Parameters----------
@@ -3160,6 +3162,74 @@ namespace LP.WSC.Micro.ExternalApis
             #endregion ---------Generate Deeplink & Notification Parameters----------
             booleanResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return booleanResult;
+        }
+
+        public SendVerificationCodeForVVIPCustomerResponse SendVerificationCodeForVVIPCustomer(string email)
+        {
+            int regId = 0;
+            string verficationCode = string.Empty;
+            string BookedNumber = string.Empty;
+            Registration user = null;
+            SendVerificationCodeForVVIPCustomerResponse result = new SendVerificationCodeForVVIPCustomerResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                #region ---------Getting User Details----------
+
+
+                if (string.IsNullOrEmpty(email))
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    return result;
+                }
+                user = db.Registration.FirstOrDefault(x => x.Email.Equals(email, StringComparison.OrdinalIgnoreCase) && x.IsActive);
+                if (!user.IsActive)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+                    return result;
+                }
+                regId = user.ID;
+                #endregion ---------Getting User Details----------
+
+                #region --------- Check Is User Blocked ----------
+
+                int blockDurationInMin = 0;
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
+                    return result;
+                }
+
+                #endregion --------- Check Is User Blocked ----------
+
+                #region --------- Generate verficationCode ----------
+
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCodeForVVIP);
+                if (ExistVerification != null)
+                    verficationCode = ExistVerification.Code;
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    //ADD RECORD TO VERFICATION TABLE
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = regId,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCodeForVVIP,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_verficationCodeForVVIPExpiryPeriod)),
+                        Status = 1
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+
+                result.Email = email;
+                result.URLGeneratedForVerification = _URLForVerificationVVIP + verficationCode;
+
+                #endregion --------- Generate verficationCode ----------
+            }
+            result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return result;
         }
 
 

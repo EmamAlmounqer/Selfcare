@@ -17,6 +17,11 @@ namespace LP.WSC.Micro.CheckEmail
         private string APIKey = ConfigurationManager.AppSettings["APIKey"];
         private string[] AcceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
+        private string _VVIP_ProductCategoryValue = ConfigurationManager.AppSettings["VVIP_ProductCategoryValue"];
+        private string _productCategoryKey = ConfigurationManager.AppSettings["ProductCategoryKey"];
+
+
+
 
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
@@ -60,14 +65,22 @@ namespace LP.WSC.Micro.CheckEmail
                     }
                     else
                     {
-                        status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                        // because of this story(BA-8780)
+                        using (POPlanServices client = new POPlanServices())
+                        {
+                            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                            if (client.GetProductByCode(client.GetProductCode(user), out resultCode).ProductAttributes.Any(p => p.Key == _productCategoryKey && p.Value == _VVIP_ProductCategoryValue))
+                            {
+                                status = (new ValidationMsg())[ResponseCode.VVIP_PasswordIsNotSet].Result;
+                            }
+                            else
+                            {
+                                status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                            }
+                        }
                     }
 
-                    //using (POPlanServices client = new POPlanServices())
-                    //{
-                    //    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                    //    checkemailresp.Status.ProductId = client.GetProductByCode(client.GetProductCode(user), out resultCode).ProductId.ToString();
-                    //}
+                
                 }
                 else
                 {

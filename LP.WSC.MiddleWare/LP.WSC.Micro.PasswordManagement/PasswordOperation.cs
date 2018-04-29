@@ -15,6 +15,9 @@ namespace LP.WSC.Micro.PasswordManagement
     {
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private static int waitToRetryGenerateDL = Convert.ToInt32(ConfigurationManager.AppSettings["waitToRetryGenerateDL"]);
+        private string _URLForVerificationVVIP = System.Configuration.ConfigurationManager.AppSettings["URLForVerificationVVIP"];
+        private static string _verficationCodeForVVIPExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeForVVIPExpiryPeriod"].ToString();
+
 
         private ResponseResult Result;
         private ValidationMsg validationMsg;
@@ -38,10 +41,10 @@ namespace LP.WSC.Micro.PasswordManagement
                 var user = db.Registration.FirstOrDefault(z => z.Email.Equals(Email, StringComparison.OrdinalIgnoreCase) && z.IsActive);
                 if (user != null)
                 {
-                    if(string.IsNullOrWhiteSpace(user.Password))
+                    if (string.IsNullOrWhiteSpace(user.Password))
                     {
-                        var returnparam= (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                        returnparam.ErrorMessage= returnparam.ErrorMessage + " password may be not set.";
+                        var returnparam = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                        returnparam.ErrorMessage = returnparam.ErrorMessage + " password may be not set.";
                         return returnparam;
                     }
                     if (CommonSecurity.DecryptPassword(user.Password) == oldPassword)
@@ -76,7 +79,7 @@ namespace LP.WSC.Micro.PasswordManagement
                         DeviceId = user.DeviceId;
                 }
                 HttpClientContext.Add("uniqueDeviceId", DeviceId);
-                return (new ValidationMsg())[ResponseCode.Success].Result; 
+                return (new ValidationMsg())[ResponseCode.Success].Result;
             }
         }
         internal ResponseResult VerifyPassword(string Password)
@@ -126,7 +129,7 @@ namespace LP.WSC.Micro.PasswordManagement
                     return responseResult;
                 }
                 //GENERATE VERFICATION CODE
-                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.RegID != 0 && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID==(int)MonitoredProcesses.resetPassword);
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.RegID != 0 && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword);
                 if (ExistVerification != null)
                     verficationCode = ExistVerification.Code;
                 else
@@ -159,7 +162,7 @@ namespace LP.WSC.Micro.PasswordManagement
                 else
                     System.Threading.Thread.Sleep(500);
                 if (waitToRetryGenerateDL - 1 == i)
-                    LP.WSC.Core.Logs.Logs.IntegrationError("Generate DeepLink","email="+email+",Number of Retry="+ waitToRetryGenerateDL.ToString());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Generate DeepLink", "email=" + email + ",Number of Retry=" + waitToRetryGenerateDL.ToString());
             }
             if (responseCode == -1)
                 return (new ValidationMsg())[ResponseCode.FailedToGenerateDeepLinking].Result;
@@ -179,7 +182,7 @@ namespace LP.WSC.Micro.PasswordManagement
                 Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
                 {
-                    if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus== (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
+                    if (!registration.IsEmailVerified || (registration.IsEmailVerified && (registration.AccountStatus == (int)AccountStatus.AccountRecovery || registration.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)) || string.IsNullOrEmpty(code))
                     {
                         bool alreadyHasPassword = string.IsNullOrEmpty(registration.Password) ? false : true;
                         if (CommonUtilites.ValidPassword(newPassword))
@@ -274,13 +277,13 @@ namespace LP.WSC.Micro.PasswordManagement
             }
         }
 
-        private ResponseResult SendCodeToEmail(string Email, string code, string BookedNumber,out int responseCode)
+        private ResponseResult SendCodeToEmail(string Email, string code, string BookedNumber, out int responseCode)
         {
             responseCode = 0;
             string screenName = string.Empty;
             bool isUserLoggedin = false;
-            string deviceID=string.Empty;
-            if(!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+            string deviceID = string.Empty;
+            if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
                 deviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -299,20 +302,20 @@ namespace LP.WSC.Micro.PasswordManagement
                 }
                 DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                 List<@params> param = new List<@params>();
-                 string Url = string.Empty;
-                 bool IsSocialLogin = false;
-                 if (ClientContext.Instance != null && ClientContext.Instance["IsSocialLogin"] != null)
-                 {
-                     IsSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
-                 }
+                string Url = string.Empty;
+                bool IsSocialLogin = false;
+                if (ClientContext.Instance != null && ClientContext.Instance["IsSocialLogin"] != null)
+                {
+                    IsSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
+                }
                 else
                 {
                     IsSocialLogin = db.RegistrationLoginProvider.Any(p => p.RegId == registrationTbl.ID);
                 }
-                 try
-                 {
-                     if (!string.IsNullOrEmpty(registrationTbl.Password) || IsSocialLogin)
-                     {
+                try
+                {
+                    if (!string.IsNullOrEmpty(registrationTbl.Password) || IsSocialLogin)
+                    {
                         param.Add(new @params { key = "email", value = Email });
                         param.Add(new @params { key = "verification_code", value = code });
                         if (!IsSocialLogin)
@@ -332,32 +335,33 @@ namespace LP.WSC.Micro.PasswordManagement
                                 Url = deepLinkingGeneration.GetDeepLinking(screenName, "forgot_password", param);
                                 HttpClientContext.Add("ResponseCode", "10");
                             }
-                        }                         
-                         HttpClientContext.Add("URl_ForgotPassword_DP", Url);
-                     }
-                     else
-                     {
-                         param.Add(new @params { key = "email", value = Email });
-                         param.Add(new @params { key = "code", value = code });
-                         Url = deepLinkingGeneration.GetDeepLinking("email_verification", "verify_email", param);
-                         HttpClientContext.Add("URl_VerificationCode_DP", Url);
-                     }
-                 }
-                catch{
-                    responseCode=-1;
+                        }
+                        HttpClientContext.Add("URl_ForgotPassword_DP", Url);
+                    }
+                    else
+                    {
+                        param.Add(new @params { key = "email", value = Email });
+                        param.Add(new @params { key = "code", value = code });
+                        Url = deepLinkingGeneration.GetDeepLinking("email_verification", "verify_email", param);
+                        HttpClientContext.Add("URl_VerificationCode_DP", Url);
+                    }
                 }
-                 string DeviceId = string.Empty;
-                 if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                     DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                 else
-                     DeviceId = registrationTbl.DeviceId;
-                 HttpClientContext.Add("uniqueDeviceId", Email);
-                 HttpClientContext.Add("BookedNumber", BookedNumber);
+                catch
+                {
+                    responseCode = -1;
+                }
+                string DeviceId = string.Empty;
+                if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                    DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                else
+                    DeviceId = registrationTbl.DeviceId;
+                HttpClientContext.Add("uniqueDeviceId", Email);
+                HttpClientContext.Add("BookedNumber", BookedNumber);
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }
         }
 
-        internal ResponseResult ValidateVerificationCode(string code,string Email)
+        internal ResponseResult ValidateVerificationCode(string code, string Email)
         {
             ResponseResult responseResult = new ResponseResult();
             string email = null;
@@ -384,14 +388,14 @@ namespace LP.WSC.Micro.PasswordManagement
             using (var db = new WSCEntities())
             {
 
-                var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code==code);
+                var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code == code);
                 if (verficationTbl != null)
                 {
                     if (verficationTbl.Code == code)
                     {
                         if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
                         {
-                            if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode)
+                            if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCodeForVVIP)
                             {
                                 verficationTbl.Registration.IsEmailVerified = true;
                                 db.SaveChanges();
@@ -467,7 +471,7 @@ namespace LP.WSC.Micro.PasswordManagement
 
                 #region --------- Save Update-Email-Request and Generate verficationCode ----------
 
-                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID== (int)MonitoredProcesses.VerificationCode);
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode);
                 if (ExistVerification != null)
                     verficationCode = ExistVerification.Code;
                 else
@@ -500,12 +504,95 @@ namespace LP.WSC.Micro.PasswordManagement
             HttpClientContext.Add("BookedNumber", BookedNumber);
             param.Add(new @params { key = "email", value = email });
             param.Add(new @params { key = "code", value = verficationCode });
-           string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
+            string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
             HttpClientContext.Add("URl_VerificationCode_DP", Url);
 
             #endregion ---------Generate Deeplink & Notification Parameters----------
 
             return (new ValidationMsg())[ResponseCode.Success].Result;
+        }
+
+        public ResponseResult SendVerificationCodeForVVIPCustomer(string email)
+        {
+            int regId = 0;
+            string verficationCode = string.Empty;
+            string BookedNumber = string.Empty;
+            Registration user = null;
+            ResponseResult result = new ResponseResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                #region ---------Getting User Details----------
+
+
+                if (string.IsNullOrEmpty(email))
+                {
+                    result = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    return result;
+                }
+                user = db.Registration.FirstOrDefault(x => x.Email.Equals(email, StringComparison.OrdinalIgnoreCase) && x.IsActive);
+                if (user == null)
+                {
+                    result = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    return result;
+                }
+                if (!user.IsActive)
+                {
+                    result = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+                    return result;
+                }
+                regId = user.ID;
+                Booked_Numbers number = user.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit);
+                if (number != null)
+                    BookedNumber = number.BookedNumber;
+
+                #endregion ---------Getting User Details----------
+
+                #region --------- Check Is User Blocked ----------
+
+                int blockDurationInMin = 0;
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
+                {
+                    result = (new ValidationMsg())[ResponseCode.Blocked].Result;
+                    return result;
+                }
+
+                #endregion --------- Check Is User Blocked ----------
+
+                #region --------- Generate verficationCode ----------
+
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCodeForVVIP);
+                if (ExistVerification != null)
+                    verficationCode = ExistVerification.Code;
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    //ADD RECORD TO VERFICATION TABLE
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = regId,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCodeForVVIP,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_verficationCodeForVVIPExpiryPeriod)),
+                        Status = 1
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+
+                #endregion --------- Generate verficationCode ----------
+
+                #region --------- Notification Parameters----------
+
+                HttpClientContext.Add("uniqueDeviceId", email);
+                HttpClientContext.Add("BookedNumber", BookedNumber);
+                HttpClientContext.Add("Verification_URL_For_VVIP", _URLForVerificationVVIP + verficationCode);
+
+                #endregion --------- Notification Parameters----------
+
+            }
+            result = (new ValidationMsg())[ResponseCode.Success].Result;
+            return result;
         }
     }
 }

@@ -302,7 +302,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 ExternalNumber.ReservationStatus = (int)ReservationType.MNPInitial;
                 ExternalNumber.BookingStatus = 0;
                 ExternalNumber.NumberBookingCode = bookingCode;
-                ExternalNumber.BookingExpiryDate = Intervalfun(InitialReservePeriod);
+                ExternalNumber.BookingExpiryDate = InitialexpiryDate;
                 ExternalNumber.Email = email;
                 ExternalNumber.UserIP = HttpContext.Current.Items["UserIP"].ToString();
                 ExternalNumber.VanityLevelId = 1;
@@ -321,8 +321,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                 bookedNumber.BookingStatus = LP.WSC.Core.Utilites.ReservationType.initial;
                 bookedNumber.StatusDesc = LP.WSC.Core.Utilites.ReservationType.initial.ToString();
                 bookedNumber.OperatorId = operatorId;
-                bookedNumber.VanityLevelId = RandomNumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId;
-                bookedNumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
+                //bookedNumber.VanityLevelId = RandomNumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId;
+                //bookedNumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
 
                 List<Booked_Numbers> countOfInitialBooking = registrationTbl.Booked_Numbers.Where(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial).ToList();
                 List<Booked_Numbers> countOfCommitedBooking = registrationTbl.Booked_Numbers.Where(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit).ToList();
@@ -679,8 +679,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers
                         SubscriptionStatus = 0,
                         SubscriptionStatusChangeDays = 0,
                         TransferStatus = 0,
-                        VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId,
-                        MNPRecentStatus = (int)TransferStatus.noSubmitted
+                        //VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId,
+                        //MNPRecentStatus = (int)TransferStatus.noSubmitted
 
                     };
                 }

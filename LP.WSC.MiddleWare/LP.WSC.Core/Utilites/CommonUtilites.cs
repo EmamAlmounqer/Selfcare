@@ -2596,6 +2596,8 @@ namespace LP.WSC.Core.Utilites
         UpdateEamil = 4,
         [EnumMember]
         VerificationCode = 5,
+        [EnumMember]
+        VerificationCodeForVVIP = 6,
     }
 
     [Serializable]

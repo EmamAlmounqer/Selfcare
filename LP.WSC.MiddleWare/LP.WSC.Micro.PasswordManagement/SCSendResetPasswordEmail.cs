@@ -110,5 +110,56 @@ namespace LP.WSC.Micro.PasswordManagement
             }
         }
 
+        public booleanResult SendVerificationCodeForVVIPCustomer(string email)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("email", email);
+            var outParam = new Dictionary<string, object>();
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PasswordOperation wscOperation = new PasswordOperation())
+                    {
+                        returnParam.Response = wscOperation.SendVerificationCodeForVVIPCustomer(email);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SendVerificationCodeForVVIPCustomer");
+                        return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    returnParam.Response.ErrorMessage = ex.Message;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    return returnParam;
+                }
+            }
+        }
+
+
     }
 }
