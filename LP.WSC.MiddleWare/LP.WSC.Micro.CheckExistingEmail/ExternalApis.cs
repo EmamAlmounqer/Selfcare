@@ -551,6 +551,11 @@ namespace LP.WSC.Micro.ExternalApis
                             responseCode = 0;
                             return opreation;
                         }
+                        else
+                        {
+                            responseCode = -1;
+                            return new CheckOperation();
+                        }
                     }
                     opreation.Opreation = (int)OperationType.ActivationSIM;
                     opreation.OpreationDescription = OperationType.ActivationSIM.ToString();
