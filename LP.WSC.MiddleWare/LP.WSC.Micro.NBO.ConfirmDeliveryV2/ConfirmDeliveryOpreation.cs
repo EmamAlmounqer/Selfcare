@@ -142,10 +142,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDeliveryV2
                 }
                 else if (Response_Code == "-6")
                 {
-                    Response.Response.ErrorMessage = "Saved credit card not found.";
-                    Response.Response.Code = -7099;
-                    Response.Response.IsSuccess = true;
-                    Response.Response.SuccessMessage = "";
+                    Response.Response= (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                     return Response;
                 }
                 else if (Response_Code == "-5" || Response_Code == ((int)ePaymentResponse.CardExpired).ToString())

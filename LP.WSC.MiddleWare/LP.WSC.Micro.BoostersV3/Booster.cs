@@ -241,45 +241,47 @@ namespace LP.WSC.Micro.BoostersV3
                 }
 
                 var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
-                if (usercrdit != null)
+                //if (usercrdit != null)
+                //{
+                using (POPlanServices Client = new POPlanServices())
                 {
-                    using (POPlanServices Client = new POPlanServices())
+                    List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit?.CreditID ?? 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId) }, ServiceIds = planID.ToIntegerList(), ProcessAction = eProcessAction.DirectSubscribe }, out resultCode);
+                    foreach (var item in paymentHistory)
                     {
-                        List<PaymentHistory> paymentHistory = Client.Subscribe(new SubscribeRequest { CustomerInfo = new SRECustomerInfo { Email = email, CardId = usercrdit.CreditID, MSISDN = MSISDN, ProductCode = Client.GetProductCode(regId) }, ServiceIds = planID.ToIntegerList() ,ProcessAction=eProcessAction.DirectSubscribe}, out resultCode);
-                        foreach (var item in paymentHistory)
+                        if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)
                         {
-                            if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)
-                            {
-                                PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "CrditCard" });
-                            }
-                            else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet)
-                            {
-                                PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "Balance" });
-                            }
+                            PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "CrditCard" });
                         }
-                        if (resultCode.ErrorCode == "000")
+                        else if (item.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet)
                         {
-                            db.BoostersHistory.Add(new BoostersHistory { BoostersID = planID, DateTime = DateTime.Now, RegId = regId });
-                            db.SaveChanges();
-                            code = 0;
-                            result = resultCode;
-                            return PaymentMethodobj;
-                        }
-                        else
-                        {
-                            code = 0;
-                            result = resultCode;
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-                            return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                            PaymentMethodobj.Add(new PaymentMethod() { Amount = Convert.ToDouble(item.PaidAmount), Name = "Balance" });
                         }
                     }
+                    if (resultCode.ErrorCode == "000")
+                    {
+                        db.BoostersHistory.Add(new BoostersHistory { BoostersID = planID, DateTime = DateTime.Now, RegId = regId });
+                        db.SaveChanges();
+                        code = 0;
+                        result = resultCode;
+                        return PaymentMethodobj;
+                    }
+                    else
+                    {
+                        code = 0;
+                        if (usercrdit == null && resultCode.ErrorCode == "015")
+                            resultCode.ErrorCode = "086";
+                        result = resultCode;
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-SubscribeBooster", "MSISDN=" + MSISDN + ",Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                    }
                 }
-                else
-                {
-                    result = resultCode;
-                    code = 5;//Saved credit card not found.
-                    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                }
+                //}
+                //else
+                //{
+                //    result = resultCode;
+                //    code = 5;//Saved credit card not found.
+                //    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                //}
             }
         }
         /// <summary>

@@ -162,11 +162,7 @@ namespace LP.WSC.Micro.PlanPauseV2
                     //}
                     else if (code == 5)
                     {
-                        // result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                        Response.Response.ErrorMessage = "Saved credit card not found.";
-                        Response.Response.Code = -7099;
-                        Response.Response.IsSuccess = true;
-                        Response.Response.SuccessMessage = "";
+                        Response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                     }
                     else if (code == -7)
                     {

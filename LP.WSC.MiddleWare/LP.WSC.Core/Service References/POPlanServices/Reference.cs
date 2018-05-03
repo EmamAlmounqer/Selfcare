@@ -185,6 +185,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int ProductCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool RemoveCreditCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -287,6 +290,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.ProductCodeField.Equals(value) != true)) {
                     this.ProductCodeField = value;
                     this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool RemoveCreditCard {
+            get {
+                return this.RemoveCreditCardField;
+            }
+            set {
+                if ((this.RemoveCreditCardField.Equals(value) != true)) {
+                    this.RemoveCreditCardField = value;
+                    this.RaisePropertyChanged("RemoveCreditCard");
                 }
             }
         }

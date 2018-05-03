@@ -2418,6 +2418,19 @@ namespace LP.WSC.Core.Utilites
     }
 
     [Serializable]
+    public enum eTransactionTypes
+    {
+        [EnumMember]
+        Booster = 1,
+        [EnumMember]
+        Roaming = 2,
+        [EnumMember]
+        ResumePlan = 3,
+        [EnumMember]
+        RetryRenewal = 4
+    }
+
+    [Serializable]
     public enum settings
     {
         FacebookSharingWeight=1,

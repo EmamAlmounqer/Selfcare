@@ -49,5 +49,15 @@ namespace LP.WSC.Core.POPlanServices
 
             ProductCategory,
         }
+
+
+        public enum eProductCategory
+        {
+            NotSet,
+            VVIP,
+            VIP,
+            Regular
+        }
+
     }
 }

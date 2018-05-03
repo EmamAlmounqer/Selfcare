@@ -606,10 +606,10 @@ namespace LP.WSC.Micro.RechargeAccountBalanceV2
                     {
                         db.ChangeSpendingLimitLog.Add(new ChangeSpendingLimitLog() { CardId = usercredit.CreditID, DateTime = DateTime.Now, RegId = RegId, OldSpendLimit = OldSpendinglimit.Currentspendlimit, NewSpendLimit = Convert.ToDecimal(spendLimitValue) });
                         db.SaveChanges();
-                        //using (PlanServices.PlanServicesClient Client = new PlanServices.PlanServicesClient())
-                        //{
-                        //    Client.ForceRetryActivateServicesAsync(MSISDN, usercredit.CreditID);
-                        //}
+                        using (POPlanServices client = new POPlanServices())
+                        {
+                            client.ForceRetrySubsription(new SRECustomerInfo { MSISDN = MSISDN, CardId = usercredit.CreditID });
+                        }
                     }
                     return result;
                 }
@@ -679,6 +679,10 @@ namespace LP.WSC.Micro.RechargeAccountBalanceV2
                 currents = Client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
+                    if (Client.GetProductCategory(Client.GetProductCode(regId)) == POPlanServicesDataContract.eProductCategory.VVIP.ToString())
+                    {
+                        return true;
+                    }
                     using (WSCEntities db = new WSCEntities())
                     {
                         List<int> plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL).Select(x => x.ID).ToList();

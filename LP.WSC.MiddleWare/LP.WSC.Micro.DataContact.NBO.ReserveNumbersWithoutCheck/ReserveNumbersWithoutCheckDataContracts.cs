@@ -30,11 +30,41 @@ namespace LP.WSC.Micro.DataContact.NBO.ReserveNumbersWithoutCheck
     public class ReservationResponse : ReturnResponse
     {
         [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
         public string bookingCode { set; get; }
         [DataMember]
         public string ReservationDate { set; get; }
         [DataMember]
-        public string MSISDN { set; get; }
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+        [DataMember]
+        public int NumberStatus { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public string InTransferTo { set; get; }
+        [DataMember]
+        public int TransferStatus { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public int? OperatorId { set; get; }
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
     }
 
 }

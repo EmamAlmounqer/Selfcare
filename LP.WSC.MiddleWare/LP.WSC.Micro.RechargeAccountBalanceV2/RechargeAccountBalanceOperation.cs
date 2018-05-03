@@ -55,12 +55,7 @@ namespace LP.WSC.Micro.RechargeAccountBalanceV2
                 else if (responseCode == 17)
                     result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
                 else if (responseCode == 25)
-                {
-                    result.Response.ErrorMessage = "Saved credit card not found.";
-                    result.Response.Code = -7099;
-                    result.Response.IsSuccess = true;
-                    result.Response.SuccessMessage = "";
-                }
+                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                 else if (responseCode == 26)
                     result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
                 else if (responseCode == 27)
@@ -130,11 +125,7 @@ namespace LP.WSC.Micro.RechargeAccountBalanceV2
                     result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
                 else if (responseCode == 25)
                 {
-                    // result.Response =(new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                    result.Response.ErrorMessage = "Saved credit card not found.";
-                    result.Response.Code = -7099;
-                    result.Response.IsSuccess = true;
-                    result.Response.SuccessMessage = "";
+                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                 }
                 else if (responseCode == 26)
                     result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;

@@ -106,14 +106,26 @@ namespace LP.WSC.Core
 
 
 
-        public static bool POSavePlanForTheVanityNumber(string productCode,string msisdn,int regId , WSCEntities db, string deviceId = "")
+        public static bool POSavePlanForTheVanityNumber(string productCode, string msisdn, int regId, WSCEntities db, string deviceId = "", bool isVip = false,int vanityLevel=0)
         {
             POPlanServices.ResultCode resultCode;
             List<Service> services = new List<Service>();
             using (POPlanServices.POPlanServices POPlanServices = new POPlanServices.POPlanServices())
             {
                 services = POPlanServices.GetServices(new Core.POPlanServices.ServiceRequest { ProductCode = Convert.ToInt32(productCode), MSISDN = msisdn }, out resultCode);
-                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && services.Count > 0)
+                string planIds = string.Empty;
+                if (isVip)
+                {
+                    if (vanityLevel == (int)VanityLevelId.Gold)
+                        planIds = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheGoldPlanIDs).Value ?? "";
+                    else if (vanityLevel == (int)VanityLevelId.Silver)
+                        planIds = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheSilverPlanIDs).Value ?? "";
+                }
+                else
+                {
+                    planIds = string.Join(",", string.Join(",", services.DistinctBy(x => x.ServiceCategory).Select(n => n.Id).ToList()));
+                }
+                if ((resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString() && services.Count > 0) || !string.IsNullOrEmpty(planIds))
                 {
                     UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                     if (userSelectedPlan == null)
@@ -125,13 +137,13 @@ namespace LP.WSC.Core
                             DeviceId = deviceId,
                             IsProductB = IsProductB,
                             IsDiscounted = true,
-                            SubscriptionTypeIDs = string.Join(",", string.Join(",", services.DistinctBy(x=>x.ServiceCategory).Select(n =>n.Id).ToList()))
+                            SubscriptionTypeIDs =planIds //string.Join(",", string.Join(",", services.DistinctBy(x => x.ServiceCategory).Select(n => n.Id).ToList()))
                         };
                         db.UserSelectedPlan.Add(userSelectedPlan);
                     }
                     else
                     {
-                        userSelectedPlan.SubscriptionTypeIDs = string.Join(",", services.DistinctBy(x => x.ServiceCategory).Select(n => n.Id).ToList());
+                        userSelectedPlan.SubscriptionTypeIDs = planIds;//string.Join(",", services.DistinctBy(x => x.ServiceCategory).Select(n => n.Id).ToList());
                     }
                     db.SaveChanges();
                 }
