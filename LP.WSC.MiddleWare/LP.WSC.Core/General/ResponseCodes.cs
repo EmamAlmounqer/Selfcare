@@ -2095,7 +2095,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-550")]
         InvalidSpendingLimtValue,
 
-        [Description("Customer Not Allowed To Subscribe Serviec.")]
+        [Description("Customer Not Allowed To Subscribe Service.")]
         [WSCEnumAttribute("-551")]
         CustomerNotAllowedToSubscribeServiec,
 

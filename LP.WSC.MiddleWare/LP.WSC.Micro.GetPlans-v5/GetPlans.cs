@@ -267,6 +267,11 @@ namespace LP.WSC.Micro.GetPlansV5
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
+                    if (!includeVanityPlan)
+                    {
+                        List<Service> lstExcludedVanityPlans = AvailableService.Where(p => ServiceIdToExcludedPlanVanityIDs.Any(c => c == p.Id)).ToList();
+                        lstExcludedVanityPlans.ForEach(p => AvailableService.Remove(p));
+                    }
                     if (serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA) && !serviceTypes.ToIntegerList().Any(p => p == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL))
                     {
                         AvailableService = AvailableService.Where(p => p.ServiceType != eServiceType.DATA_SOCIAL).ToList();
@@ -502,7 +507,11 @@ namespace LP.WSC.Micro.GetPlansV5
                         foreach (var planType in plantypes)
                         {
 
-                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID).ToList();
+                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID && (x.ServiceStatus != eSubscriptionStatus.Failed) && (x.ServiceStatus != eSubscriptionStatus.Terminated && !currents.IsHibernateRequested)).ToList();
+                            if (currentplan.Count == 0)
+                            {
+                                subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
+                            }
                             foreach (var subscription in currentplan)
                             {
                                 double Remaining = subscription.RemainingBalance;

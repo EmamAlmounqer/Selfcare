@@ -34,11 +34,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck
             string _bookingCode=string.Empty;
             string ReservationDate = string.Empty;
             string _MSISDN = string.Empty;
-            bool initialreservation = numberBookingObj.initialReservation(regId, Email, MSISDN, out _MSISDN, out _bookingCode, out ReservationDate, out result);
-            Result.bookingCode = _bookingCode;
-            Result.ReservationDate = ReservationDate;
-            Result.MSISDN = _MSISDN;
-            if (result == 0 && initialreservation)
+            bool initialreservationresult;
+            Result = numberBookingObj.initialReservation(regId, Email, MSISDN, out initialreservationresult, out result);
+            //Result.bookingCode = _bookingCode;
+            //Result.ReservationDate = ReservationDate;
+            //Result.MSISDN = _MSISDN;
+            if (result == 0 && initialreservationresult)
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Result;

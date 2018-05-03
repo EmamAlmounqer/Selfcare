@@ -242,7 +242,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
                         db.SaveChanges();
                     }
                     Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                    bool isPlanPaid = Convert.ToBoolean(planServices.GetProductByCode(Convert.ToInt32(number?.Registration.ProductCode), out resultCode)?.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == Core.Utilites.FlowStatusFlags.IsPlanPaid.ToString().ToLower()).Value);
+                    bool isPlanPaid = Convert.ToBoolean(planServices.GetProductByCode(Convert.ToInt32(number?.Registration.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x?.Key?.ToLower() == Core.Utilites.FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value);
                     List<Core.POPlanServices.Service> Services = null;
                     UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x=>x.ID).FirstOrDefault(x => x.RegId == regId);
                     string plansList = string.Empty;
@@ -858,11 +858,24 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
         {
             using (WSCEntities db =new WSCEntities())
             {
-                UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive);
-                if(userCreditCard != null)
+                Core.POPlanServices.ResultCode resultCode;
+                using (POPlanServices PO = new POPlanServices())
                 {
-                    userCreditCard.IsActive = false;
-                    db.SaveChanges();
+                    Booked_Numbers bookedNumbers = db.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId==regId); ;
+                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive);
+                    PO.UpdateCustomerInfo(new SRECustomerInfo { MSISDN = bookedNumbers?.BookedNumber, RemoveCreditCard = true }, out resultCode);
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        if (userCreditCard != null)
+                        {
+                            userCreditCard.IsActive = false;
+                            db.SaveChanges();
+                        }
+                    }
+                    else
+                    {
+                        return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                    }
                 }
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
             }

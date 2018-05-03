@@ -39,11 +39,7 @@ namespace LP.WSC.Micro.ChangeNumberV2
                 }
                 else if (code == -6)
                 {
-                    // result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                    result.Response.ErrorMessage = "Saved credit card not found.";
-                    result.Response.Code = -7099;
-                    result.Response.IsSuccess = true;
-                    result.Response.SuccessMessage = "";
+                  result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
                 }
                 else if (code == -5)
                 {

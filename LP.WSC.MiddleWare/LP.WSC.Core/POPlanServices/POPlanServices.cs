@@ -574,6 +574,27 @@ namespace LP.WSC.Core.POPlanServices
             return promotionBenefit;
         }
 
+        public void ForceRetrySubsription(SRECustomerInfo customerInfo)
+        {
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.ForceRetrySubsriptionAsync(customerInfo);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+              
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ForceRetrySubsriptionAsync", "", ex);
+            }
+            catch (Exception ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ForceRetrySubsriptionAsync", "", ex);
+            }
+
+        }
 
 
         public List<PromotionBenefit> GetScheduledCustomerPromotion(string MSISDN, out ResultCode resultCode)
@@ -776,6 +797,29 @@ namespace LP.WSC.Core.POPlanServices
             }
             return productPaymentMethods;
         }
+
+
+        public string GetProductCategory(int productCode)
+        {
+            string productCategory = POPlanServicesDataContract.eProductCategory.NotSet.ToString();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    productCategory = client.GetProductByCode(productCode).ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value;
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetPaymentPriority", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetPaymentPriority", "", ex);
+            }
+            return productCategory;
+        }
+
 
         public bool IsCardPriority(int productCode)
         {

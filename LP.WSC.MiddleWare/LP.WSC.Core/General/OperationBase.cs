@@ -1,4 +1,5 @@
 ﻿using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using System;
 using System.Collections.Generic;
@@ -53,6 +54,7 @@ namespace LP.WSC.Core.General
             {
                 throw new UnAuthorizedException(ResponseCode.UserIPMissingError);
             }
+         
             GloAPISessionID = ClientContext.APISessionId();
             ClientContext.FinishGetSession(false);
             ClientContext.Dirty(false);
@@ -94,6 +96,14 @@ namespace LP.WSC.Core.General
                             ExternalProductAPIs.Product product = planServices.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
                             if (product != null && product?.ProcessRestriction.Count > 0)
                             {
+
+                                if(methodName == "SubmitPlanTransactionOnlinePayment".ToLower())
+                                {
+                                    if(Convert.ToInt32(HttpContext.Current.Request.QueryString["transactionType"]) == (int)eTransactionTypes.RetryRenewal)
+                                    {
+                                        methodName = eTransactionTypes.RetryRenewal.ToString().ToLower();
+                                    } 
+                                }
                                 SCMethods sCMethods = db.SCMethods.FirstOrDefault(x => x.MethodName.ToLower() == methodName);
                                 if (sCMethods != null)
                                 {

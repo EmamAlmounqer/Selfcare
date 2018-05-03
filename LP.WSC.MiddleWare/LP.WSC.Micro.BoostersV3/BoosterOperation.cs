@@ -197,6 +197,10 @@ namespace LP.WSC.Micro.BoostersV3
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.AfterSaleActionIsNotAllowedSincePaymentInProgress].Result;
                 }
+                else if (resultCode.ErrorCode == "086")
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                }
                 else if (code == -7)
                     Response.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
                 else if (code == -8)
@@ -205,14 +209,7 @@ namespace LP.WSC.Micro.BoostersV3
                 //{
                 //    result.Response = (new ValidationMsg())[ResponseCode.Sequencecontainsnoelements].Result;
                 //}
-                else if (code == 5)
-                {
-                    // result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
-                    Response.Response.ErrorMessage = "Saved credit card not found.";
-                    Response.Response.Code = -7099;
-                    Response.Response.IsSuccess = true;
-                    Response.Response.SuccessMessage = "";
-                }
+
                 else if (code == -6)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;// 
