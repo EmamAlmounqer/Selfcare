@@ -586,7 +586,7 @@ namespace LP.WSC.Micro.PasswordManagement
 
                 HttpClientContext.Add("uniqueDeviceId", email);
                 HttpClientContext.Add("BookedNumber", BookedNumber);
-                HttpClientContext.Add("Verification_URL_For_VVIP", _URLForVerificationVVIP + verficationCode);
+                HttpClientContext.Add("DP_Verification_VVIP_URL", _URLForVerificationVVIP + verficationCode+"&email="+ email);
 
                 #endregion --------- Notification Parameters----------
 

@@ -3229,7 +3229,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
 
                 result.Email = email;
-                result.URLGeneratedForVerification = _URLForVerificationVVIP + verficationCode;
+                result.URLGeneratedForVerification = _URLForVerificationVVIP + verficationCode+"&email="+ email;
 
                 #endregion --------- Generate verficationCode ----------
             }

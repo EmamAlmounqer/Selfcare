@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
         {
             int regId = Convert.ToInt32(regid);
             string userIp = HttpContext.Current.Items["UserIP"].ToString();
-            string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
+            string ChannelID =System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"] ?? "Web";
             customerName = HttpUtility.UrlDecode(customerName);
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
@@ -207,7 +207,7 @@ namespace LP.WSC.Micro.RegisterCCWVerifyV2
             customerName = HttpUtility.UrlDecode(customerName);
             string userIp = HttpContext.Current.Items["UserIP"].ToString();
             string emailAddresss = ClientContext.Instance["Email"];
-            string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
+            string ChannelID = System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"] ?? "Web";
             string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
             Booked_Numbers initialToChangeNumber=null;

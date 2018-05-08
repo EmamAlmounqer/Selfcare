@@ -46,8 +46,8 @@ namespace LP.WSC.Core.POPlanServices
 
         public enum ProductKeys
         {
-
             ProductCategory,
+            UIProductCategory
         }
 
 

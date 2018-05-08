@@ -745,26 +745,27 @@ namespace LP.WSC.Core.Utilites
                     status = (int)FlowStatus.PasswordNotSet;
                     return status;
                 }
-                else if (!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit)
-                {
-                    if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && number.ReservationStatus == (int)ReservationType.initial)
-                    {
-                        if (commitReservation(number) && !isLogin)
-                            status = GetFlowStatus(RegId, out Response);
-                        else if (enableuploaddocument)
-                            status = (int)FlowStatus.IDDetailsNotUploaded;
-                        else
-                            status = (int)FlowStatus.SIMNotDelivered;
-                        return status;
-                    }
-                    else
-                    {
-                        status = (int)FlowStatus.NoCCRegistered;
-                        return status;
-                    }
-                }
 
-                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument) )
+                  else  if ((!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit) )
+                    {
+                        if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && number.ReservationStatus == (int)ReservationType.initial)
+                        {
+                            if (commitReservation(number) && !isLogin)
+                                status = GetFlowStatus(RegId, out Response);
+                            else if (enableuploaddocument)
+                                status = (int)FlowStatus.IDDetailsNotUploaded;
+                            else
+                                status = (int)FlowStatus.SIMNotDelivered;
+                            return status;
+                        }
+                        else
+                        {
+                            status = (int)FlowStatus.NoCCRegistered;
+                            return status;
+                        }
+                    }
+                
+                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument))
                 {
                     status = (int)FlowStatus.IDDetailsNotUploaded;
                     return status;
@@ -1123,7 +1124,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower()).Value))
+                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1143,7 +1144,7 @@ namespace LP.WSC.Core.Utilites
                     catch (Exception ex)
                     {
                         flowStatusFlags.Add(item.FlagsName, false);
-                        LP.WSC.Core.Logs.Logs.IntegrationError("GetFlowStatusFlags", "regID:" + RegId, ex);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("GetFlowStatusFlags", "regID:" + RegId + "FlagsName=" +item.FlagsName, ex);
                     }
                 }
                 return flowStatusFlags;

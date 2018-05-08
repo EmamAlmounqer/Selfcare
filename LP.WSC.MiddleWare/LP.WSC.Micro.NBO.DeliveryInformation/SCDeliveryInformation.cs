@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation
                     {
                         returnParam = opration.GetDeliverSIMTripTracking(deliveryBookingID);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetDeliveryTripInformation");
+                        audit.NotifyOutputParameters(outParam, "", "GetDeliverSIMTripTracking");
                         return returnParam;
                     }
                 }

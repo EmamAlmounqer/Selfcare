@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             using (WSCEntities db = new WSCEntities())
             {
                 deviceId = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
+                string ChannelID = System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"] ?? "Web";
                 string BookedNumber = string.Empty;
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
                 UserSelectedPlan selectedplan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == regId);
@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify
             customerName = HttpUtility.UrlDecode(customerName);
             string userIp = HttpContext.Current.Items["UserIP"].ToString();
             string emailAddresss = ClientContext.Instance["Email"];
-            string ChannelID = ClientContext.Instance["ChannelID"] ?? "Web";
+            string ChannelID = System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"] ?? "Web";
             string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
             Booked_Numbers initialToChangeNumber=null;
