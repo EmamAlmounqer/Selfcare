@@ -144,7 +144,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         booleanResult VVIPSignUp(string msisdn, string email);
 
         [OperationContract]
-        SendVerificationCodeForVVIPCustomerResponse SendVerificationCodeForVVIPCustomer(string email);
+        SendVerificationCodeForVVIPCustomerResponse GenerateVerificationCodeForVVIPCustomer(string email);
 
     }
 }

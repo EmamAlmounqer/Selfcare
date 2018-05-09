@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.CheckEmail
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         private string _VVIP_ProductCategoryValue = ConfigurationManager.AppSettings["VVIP_ProductCategoryValue"];
         private string _productCategoryKey = ConfigurationManager.AppSettings["ProductCategoryKey"];
-
+        private bool _SREWrapperFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SREWrapperFlag"] ?? "false");
 
 
 
@@ -65,19 +65,27 @@ namespace LP.WSC.Micro.CheckEmail
                     }
                     else
                     {
-                        // because of this story(BA-8780)
-                        using (POPlanServices client = new POPlanServices())
+                        if (_SREWrapperFlag)
                         {
-                            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                            if (client.GetProductByCode(client.GetProductCode(user), out resultCode).ProductAttributes.Any(p => p.Key == _productCategoryKey && p.Value == _VVIP_ProductCategoryValue))
+                            // because of this story(BA-8780)
+                            using (POPlanServices client = new POPlanServices())
                             {
-                                status = (new ValidationMsg())[ResponseCode.VVIP_PasswordIsNotSet].Result;
-                            }
-                            else
-                            {
-                                status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                if (client.GetProductByCode(client.GetProductCode(user), out resultCode).ProductAttributes.Any(p => p.Key == _productCategoryKey && p.Value == _VVIP_ProductCategoryValue))
+                                {
+                                    status = (new ValidationMsg())[ResponseCode.VVIP_PasswordIsNotSet].Result;
+                                }
+                                else
+                                {
+                                    status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                                }
                             }
                         }
+                        else
+                        {
+                            status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                        }
+
                     }
 
                 

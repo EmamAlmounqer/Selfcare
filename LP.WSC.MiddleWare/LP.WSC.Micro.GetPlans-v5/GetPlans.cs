@@ -507,7 +507,7 @@ namespace LP.WSC.Micro.GetPlansV5
                         foreach (var planType in plantypes)
                         {
 
-                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID && (x.ServiceStatus != eSubscriptionStatus.Failed) && (x.ServiceStatus != eSubscriptionStatus.Terminated && !currents.IsHibernateRequested)).ToList();
+                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID && (x.ServiceStatus != eSubscriptionStatus.Failed)).ToList();
                             if (currentplan.Count == 0)
                             {
                                 subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;

@@ -483,17 +483,17 @@ namespace LP.WSC.Micro.RegisterCCWVerify
                                         if (bookednumbers != null)
                                         {
                                             var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == paymenttransaction.RegId && x.IsActive && x.PaymentType == 1);
-                                            //if (SREWrapperFlag)
-                                            //{
-                                                //Core.POPlanServices.POPlanServices POPlanServices = new Core.POPlanServices.POPlanServices();
-                                                //Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                                                //POPlanServices.UpdateCustomerInfo(new Core.POPlanServices.SRECustomerInfo { CardId = usercredit.CreditID, MSISDN = bookednumbers.BookedNumber, Email=user.Email,ProductCode=Convert.ToInt32(user.ProductCode) }, out resultCode);
-                                            //}
-                                            //else
-                                            //{
+                                            if (SREWrapperFlag)
+                                            {
+                                                Core.POPlanServices.POPlanServices POPlanServices = new Core.POPlanServices.POPlanServices();
+                                                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                                POPlanServices.UpdateCustomerInfo(new Core.POPlanServices.SRECustomerInfo { CardId = usercredit.CreditID, MSISDN = bookednumbers.BookedNumber, Email = user.Email, ProductCode = Convert.ToInt32(user.ProductCode) }, out resultCode);
+                                            }
+                                            else
+                                            {
                                                 planservices.UpdateCustomerCreditCardId(bookednumbers.BookedNumber, usercredit.CreditID);
                                                 planservices.ForceRetryActivateServices(bookednumbers.BookedNumber, usercredit.CreditID);
-                                           // }
+                                            }
                                         }
                                     }
 

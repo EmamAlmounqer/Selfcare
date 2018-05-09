@@ -61,6 +61,7 @@ namespace LP.WSC.Micro.GetUserProfile
                         {
                             EmailAddress = email,
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
+                            IsEmailVerified= user.IsEmailVerified,
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",

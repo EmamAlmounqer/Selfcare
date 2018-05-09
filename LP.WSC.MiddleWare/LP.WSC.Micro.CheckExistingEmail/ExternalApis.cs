@@ -3275,10 +3275,10 @@ namespace LP.WSC.Micro.ExternalApis
 
         private booleanResult ReserveVVIPNumbers(string msisdn, string email, int regId, WSCEntities db, string productCode)
         {
-            Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x =>(x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == regId);
-            if(bookedNumber != null)
+            Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit) && x.RegId == regId);
+            if (bookedNumber != null)
             {
-                if(bookedNumber.BookedNumber == msisdn)
+                if (bookedNumber.BookedNumber == msisdn)
                 {
                     return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                 }
@@ -3322,14 +3322,38 @@ namespace LP.WSC.Micro.ExternalApis
                 db.Booked_Numbers.Add(booked_numbers);
                 db.SaveChanges();
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+            } 
+            else if(numberResponse.Number.BookingStatus == 2)
+            {
+                if (ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(productCode, msisdn, regId, db))
+                {
+                    Booked_Numbers booked_numbers = new Booked_Numbers();
+                    booked_numbers.RegId = regId;
+                    booked_numbers.BookedNumber = msisdn;
+                    booked_numbers.ReservationTime = DateTime.Now;
+                    booked_numbers.ReservationStatus = (int)ReservationType.initial;
+                    booked_numbers.BookingStatus = 0;
+                    booked_numbers.NumberBookingCode = bookingCode;
+                    booked_numbers.BookingExpiryDate = VVIPInitialexpiryDate;
+                    booked_numbers.Email = email;
+                    booked_numbers.UserIP = "10.10.10.10";
+                    booked_numbers.VanityLevelId = CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category) == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category);
+                    booked_numbers.Language = "en";
+                    db.Booked_Numbers.Add(booked_numbers);
+                    db.SaveChanges();
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                }
+                else
+                {
+                    return new booleanResult { Response = (new ValidationMsg())[ResponseCode.FailedselectaPlan].Result };
+                }
+
             }
             else
             {
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result };
             }
         }
-
-     
     }
 }
 

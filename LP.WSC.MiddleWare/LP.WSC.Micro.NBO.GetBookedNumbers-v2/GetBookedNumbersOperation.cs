@@ -137,7 +137,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
                     OperatorId = operatorId,
-                    TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
+                    //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
 
                 foreach (Booked_Numbers item in externalNumbers)
@@ -209,7 +209,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                     InTransferTo=inTransferTo,
                     MNPRecentStatus= recentMNPStatus,
                     OperatorId= operatorId,
-                    TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
+                    //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
 
                 foreach (Booked_Numbers item in externalNumbers)
@@ -557,7 +557,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers
                             MNPRecentStatus= recentMNPStatus,
                             InTransferTo= inTransferTo,
                             OperatorId= operatorId,
-                            TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
+                            //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                         };
                         foreach (Booked_Numbers item in externalNumbers)
                         {

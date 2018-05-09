@@ -123,7 +123,7 @@ namespace LP.WSC.Micro.Product
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
                             WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
                             ProcessRestriction = product?.ProcessRestriction,
-                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value
 
                         };
                         foreach (var item in product.ProductPaymentMethods)
@@ -189,7 +189,7 @@ namespace LP.WSC.Micro.Product
                             VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
                             WithdrawalDateTime = product?.WithdrawalDate != null ? String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(product.WithdrawalDate.ToString())) : string.Empty,
                             ProcessRestriction = product?.ProcessRestriction,
-                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.ProductCategory.ToString().ToLower())?.Value
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value
 
                         };
                         foreach (var item in product.ProductPaymentMethods)

@@ -677,6 +677,7 @@ namespace LP.WSC.Core.Utilites
                 bool IsCustomerBlacklisted = false;
                 bool isSocialLogin = false;
                 Response = null;
+                bool isCreditCardSkipped=db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.ToLower() == FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower() && x.Value == true);
                 bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
 
                 if (ClientContext.Instance !=null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean( ClientContext.Instance["IsSocialLogin"]))
@@ -745,27 +746,26 @@ namespace LP.WSC.Core.Utilites
                     status = (int)FlowStatus.PasswordNotSet;
                     return status;
                 }
-
-                  else  if ((!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit) )
+                else if ((!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit) && !isCreditCardSkipped)
+                {
+                    if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && number.ReservationStatus == (int)ReservationType.initial)
                     {
-                        if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && number.ReservationStatus == (int)ReservationType.initial)
-                        {
-                            if (commitReservation(number) && !isLogin)
-                                status = GetFlowStatus(RegId, out Response);
-                            else if (enableuploaddocument)
-                                status = (int)FlowStatus.IDDetailsNotUploaded;
-                            else
-                                status = (int)FlowStatus.SIMNotDelivered;
-                            return status;
-                        }
+                        if (commitReservation(number) && !isLogin)
+                            status = GetFlowStatus(RegId, out Response);
+                        else if (enableuploaddocument)
+                            status = (int)FlowStatus.IDDetailsNotUploaded;
                         else
-                        {
-                            status = (int)FlowStatus.NoCCRegistered;
-                            return status;
-                        }
+                            status = (int)FlowStatus.SIMNotDelivered;
+                        return status;
                     }
-                
-                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument))
+                    else
+                    {
+                        status = (int)FlowStatus.NoCCRegistered;
+                        return status;
+                    }
+                }
+
+                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument) )
                 {
                     status = (int)FlowStatus.IDDetailsNotUploaded;
                     return status;
@@ -1124,7 +1124,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.IsPlanPaid:
-                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value))
+                                if (db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes.FirstOrDefault(x => x.Key.ToLower() == FlowStatusFlags.IsPlanPaid.ToString().ToLower()).Value))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1144,7 +1144,7 @@ namespace LP.WSC.Core.Utilites
                     catch (Exception ex)
                     {
                         flowStatusFlags.Add(item.FlagsName, false);
-                        LP.WSC.Core.Logs.Logs.IntegrationError("GetFlowStatusFlags", "regID:" + RegId + "FlagsName=" +item.FlagsName, ex);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("GetFlowStatusFlags", "regID:" + RegId, ex);
                     }
                 }
                 return flowStatusFlags;
@@ -1177,6 +1177,7 @@ namespace LP.WSC.Core.Utilites
                 DeliveryRequest delivery = null;
                 CRMWrapper CRMIntegration = new CRMWrapper();
                 Response = null;
+                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.ToLower() == FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower() && x.Value == true);
                 if (!string.IsNullOrEmpty(user.CustomerID))
                 {
                     Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
@@ -1214,7 +1215,7 @@ namespace LP.WSC.Core.Utilites
                     status = (int)FlowStatus.PasswordNotSet;
                     return status;
                 }
-                else if (!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit)
+                else if ((!db.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) || number.ReservationStatus != (int)ReservationType.commit) && !isCreditCardSkipped)
                 {
                     status = (int)FlowStatus.NoCCRegistered;
                     return status;

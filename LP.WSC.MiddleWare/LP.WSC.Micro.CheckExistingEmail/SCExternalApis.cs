@@ -2594,7 +2594,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public SendVerificationCodeForVVIPCustomerResponse SendVerificationCodeForVVIPCustomer(string email)
+        public SendVerificationCodeForVVIPCustomerResponse GenerateVerificationCodeForVVIPCustomer(string email)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Email", email } };
@@ -2606,7 +2606,7 @@ namespace LP.WSC.Micro.ExternalApis
                     var externalApisOperation = new ExternalApisOperation();
                     returnParam = externalApisOperation.SendVerificationCodeForVVIPCustomer(email);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SendVerificationCodeForVVIPCustomer");
+                    audit.NotifyOutputParameters(outParam, "", "GenerateVerificationCodeForVVIPCustomer");
                     return returnParam;
                 }
                 catch (FaultException ex)
