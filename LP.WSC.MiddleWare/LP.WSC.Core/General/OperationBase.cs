@@ -37,24 +37,24 @@ namespace LP.WSC.Core.General
         public OperationBase()
         {
 
-            if ((string)HttpContext.Current.Items["APISessionId"] == "Unauthorized" || (string)HttpContext.Current.Items["APISessionId"] == "LoginIDNotBelog")
+            if ((string)(string)CallContext.GetData("APISessionId") == "Unauthorized" || (string)CallContext.GetData("APISessionId") == "LoginIDNotBelog")
             {
                 throw new UnAuthorizedException(ResponseCode.UnauthorizedCall);
             }
-            if ((string)HttpContext.Current.Items["APISessionId"] == "LoginIdExpire")
+            if ((string)(string)CallContext.GetData("APISessionId") == "LoginIdExpire")
             {
                 throw new LoginIdExpireException();
             }
-            if ((string)HttpContext.Current.Items["APISessionId"] == "devicewithsessionnotbinding")
+            if ((string)CallContext.GetData("APISessionId") == "devicewithsessionnotbinding")
             {
                 throw new UnAuthorizedException(ResponseCode.Invalidinput_value);
             }
 
-            if ((string)HttpContext.Current.Items["UserIP"] == "Unauthorized")
+            if ((string)CallContext.GetData("UserIP") == "Unauthorized")
             {
                 throw new UnAuthorizedException(ResponseCode.UserIPMissingError);
             }
-         
+
             GloAPISessionID = ClientContext.APISessionId();
             ClientContext.FinishGetSession(false);
             ClientContext.Dirty(false);
@@ -62,14 +62,14 @@ namespace LP.WSC.Core.General
             if (IsLogin() && ProcessRestrictionFlag)
             {
                 string InvokedMethodName = ClientContext.InvokedMethodName();
-                if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
-                    InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
+                if (string.IsNullOrEmpty(InvokedMethodName) && CallContext.GetData("MethodName") != null)
+                    InvokedMethodName = (string)CallContext.GetData("MethodName").ToString();
                 if (CheckMethodRestricted(InvokedMethodName.ToLower()))
                 {
                     UnAuthorizedException s1 = new UnAuthorizedException(ResponseCode.ThisFunctionalityIsRestricted);
-                    HttpContext.Current.Items["APISessionId"] = "thisfunctionalityisrestricted";
+                    CallContext.SetData("APISessionId", "thisfunctionalityisrestricted");
                 }
-                if ((string)HttpContext.Current.Items["APISessionId"] == "thisfunctionalityisrestricted")
+                if ((string)CallContext.GetData("APISessionId") == "thisfunctionalityisrestricted")
                 {
                     throw new UnAuthorizedException(ResponseCode.ThisFunctionalityIsRestricted);
                 }
@@ -97,17 +97,17 @@ namespace LP.WSC.Core.General
                             if (product != null && product?.ProcessRestriction.Count > 0)
                             {
 
-                                if(methodName == "SubmitPlanTransactionOnlinePayment".ToLower())
+                                if (methodName == "SubmitPlanTransactionOnlinePayment".ToLower())
                                 {
-                                    if(Convert.ToInt32(HttpContext.Current.Request.QueryString["transactionType"]) == (int)eTransactionTypes.RetryRenewal)
+                                    if (Convert.ToInt32(HttpContext.Current.Request.QueryString["transactionType"]) == (int)eTransactionTypes.RetryRenewal)
                                     {
                                         methodName = eTransactionTypes.RetryRenewal.ToString().ToLower();
-                                    } 
+                                    }
                                 }
                                 SCMethods sCMethods = db.SCMethods.FirstOrDefault(x => x.MethodName.ToLower() == methodName);
                                 if (sCMethods != null)
                                 {
-                                    if (product.ProcessRestriction.Any(x => x.ToLower()==sCMethods.POFunctionKey))
+                                    if (product.ProcessRestriction.Any(x => x.ToLower() == sCMethods.POFunctionKey))
                                     {
                                         return true;
                                     }
@@ -199,7 +199,7 @@ namespace LP.WSC.Core.General
         //private static extern bool SetProcessWorkingSetSize(IntPtr process,
         //UIntPtr minimumWorkingSetSize, UIntPtr maximumWorkingSetSize);
 
-        private static void SaveMemoryExecute(string ModuleName,int Memsize, bool IsExecuted)
+        private static void SaveMemoryExecute(string ModuleName, int Memsize, bool IsExecuted)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -382,17 +382,17 @@ namespace LP.WSC.Core.General
                     ModuleName = string.Empty;
                     InvokedMethodName = string.Empty;
                     RegId = "0";
-                    if (HttpContext.Current != null && HttpContext.Current.Items != null)
-                    {
-                        if (HttpContext.Current.Items["SCModule"] != null)
-                            ModuleName = HttpContext.Current.Items["SCModule"].ToString().Replace(".svc", "");
+                    //if (CallContext.HostContext != null && HttpContext.Current.Items != null)
+                    //{
+                        if (CallContext.GetData("SCModule") != null)
+                            ModuleName = ((string)CallContext.GetData("SCModule")).Replace(".svc", "");
 
-                        if (HttpContext.Current.Items["IsSuccess"] != null)
-                            IsSuccess = (string)HttpContext.Current.Items["IsSuccess"] == "true";
+                        if (CallContext.GetData("IsSuccess") != null)
+                            IsSuccess = (string)CallContext.GetData("IsSuccess") == "true";
 
                         InvokedMethodName = ClientContext.InvokedMethodName();
-                        if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
-                            InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
+                        if (string.IsNullOrEmpty(InvokedMethodName) && CallContext.GetData("MethodName") != null)
+                            InvokedMethodName = CallContext.GetData("MethodName").ToString();
 
                         #region Blocking Engine Changes
 
@@ -412,8 +412,8 @@ namespace LP.WSC.Core.General
                                 CheckToBlocking = true;
                             }
 
-                            if (string.IsNullOrEmpty(email) && HttpContext.Current.Items["userEmail"] != null)
-                                email = HttpContext.Current.Items["userEmail"].ToString();
+                            if (string.IsNullOrEmpty(email) && CallContext.GetData("userEmail") != null)
+                                email = CallContext.GetData("userEmail").ToString();
 
                             if (!string.IsNullOrEmpty(email))
                             {
@@ -437,7 +437,7 @@ namespace LP.WSC.Core.General
                             }
                         }
                         #endregion Blocking Engine Changes
-                    }
+                    //}
 
                     if (IsLogin())
                         RegId = ClientContext.Instance["RegId"];
@@ -446,11 +446,11 @@ namespace LP.WSC.Core.General
                     {
                         string channelId = null;
                         string methodName = string.Empty;
-                        if (HttpContext.Current != null && HttpContext.Current.Items != null)
-                        {
-                            channelId = HttpContext.Current.Items["ChannelID"] != null ? HttpContext.Current.Items["ChannelID"].ToString() : null;
-                            methodName = HttpContext.Current.Items["MethodName"] != null ? HttpContext.Current.Items["MethodName"].ToString() : string.Empty;
-                        }
+                        //if (HttpContext.Current != null && HttpContext.Current.Items != null)
+                        //{
+                            channelId = CallContext.GetData("ChannelID") != null ? CallContext.GetData("ChannelID").ToString() : null;
+                            methodName = CallContext.GetData("MethodName") != null ? CallContext.GetData("MethodName").ToString() : string.Empty;
+                        //}
                         VMKSAAuthentication authInfo = ClientContext.GetAuthInfo();
                         if (authInfo == null)
                         {

@@ -1,0 +1,64 @@
+﻿using LP.WSC.Core.Utilites;
+using LP.WSC.NobillCommunicator;
+using System;
+using System.Collections.Generic;
+using System.Configuration;
+using System.Linq;
+using System.Threading.Tasks;
+
+
+namespace LP.WSC.Micro.NBO.AvailableNumbers
+{
+    public class NumberManager
+    {
+        
+        private string DefaultSearchPattern = ConfigurationManager.AppSettings["DEFAULT_SEARCH_PATTERN"];
+        private string GetGoldAndSilverVanityLevelIDs = ConfigurationManager.AppSettings["GetGoldAndSilverVanityLevelIDs"];
+        internal List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> GetAvailableNumbers( int pageSize, string vanityLevelIDs, int pageNumber =1)
+        {
+            Random rnd = new Random();
+            bool skipFreeNumber = true;
+            NobillCommunicator.NumberManagementCalls.Response numberCollection=new NobillCommunicator.NumberManagementCalls.Response();
+            NobillCommunicator.NumberManagementCalls.Response GetGoldAndSilverNumbers =new  NobillCommunicator.NumberManagementCalls.Response();
+           List<int> GoldAndSilverVanityLevelIDs= GetGoldAndSilverVanityLevelIDs.ToIntegerList();
+            int rand = pageSize;
+            if (vanityLevelIDs.ToIntegerList().Any(p => !GoldAndSilverVanityLevelIDs.Contains(p)))
+            {
+                skipFreeNumber = false;
+                 rand = rnd.Next(1, 4);
+                pageSize = pageSize - rand;
+            }
+            Parallel.Invoke(
+             () =>
+             {
+                 if(!skipFreeNumber) numberCollection = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, vanityLevelIDs.ToIntegerList().Where(p => !GoldAndSilverVanityLevelIDs.Contains(p)).ToArray(), pageSize); },
+              () => { GetGoldAndSilverNumbers = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, GoldAndSilverVanityLevelIDs.ToArray(), rand); }
+            );
+
+            List <LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> AvailableNumberList = new List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers>();
+            if (numberCollection.Numbers == null)
+                numberCollection.Numbers = new LP.WSC.NobillCommunicator.NumberManagementCalls.Number[0];
+            if (GetGoldAndSilverNumbers.Numbers == null)
+                GetGoldAndSilverNumbers.Numbers = new LP.WSC.NobillCommunicator.NumberManagementCalls.Number[0];
+
+            if ((numberCollection!=null || GetGoldAndSilverNumbers!=null) && (numberCollection.Code == 0 || GetGoldAndSilverNumbers.Code == 0))
+            {
+                AvailableNumberList = convertToList(numberCollection.Numbers);
+                AvailableNumberList.AddRange(convertToList(GetGoldAndSilverNumbers.Numbers));
+            }
+            return AvailableNumberList;
+        }
+        private List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> convertToList(NobillCommunicator.NumberManagementCalls.Number[] numberList)
+        {
+            List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> AvailableNumbersList = new List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers>();
+            foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
+            {
+                string num = "0" + item.Value.Substring(3);
+                AvailableNumbersList.Add(new LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers() { phoneNumber = num , VanityLevel = item.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : item.Category });
+            }
+            return AvailableNumbersList;
+        }
+
+
+    }
+}

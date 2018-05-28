@@ -87,14 +87,14 @@ namespace VMSA.Common.AuditLog
             //    _headersParams.Add("IPAddress", System.Web.HttpContext.Current.Request.UserHostAddress);
             //}
 
-            _headersToLog.ForEach(p => { _headersParams.Add(p, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers[p] ?? ""); });
+            //_headersToLog.ForEach(p => { _headersParams.Add(p, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers[p] ?? ""); });
 
          
-            try
-            {
-                _conversationID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ConversationID"];
-            }
-            catch { }
+            //try
+            //{
+            //    _conversationID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ConversationID"];
+            //}
+            //catch { }
             _requestParams = parameters;
         }
 
