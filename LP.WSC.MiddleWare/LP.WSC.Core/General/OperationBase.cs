@@ -286,8 +286,8 @@ namespace LP.WSC.Core.General
         {
 
             NotValidSessionId = false;
-            IncomingWebRequestContext req = WebOperationContext.Current.IncomingRequest;
-            WebHeaderCollection headers = req.Headers;
+            //IncomingWebRequestContext req = WebOperationContext.Current.IncomingRequest;
+            //WebHeaderCollection headers = req.Headers;
             APISession session = new APISession();
             DicCollection dic = new DicCollection();
 

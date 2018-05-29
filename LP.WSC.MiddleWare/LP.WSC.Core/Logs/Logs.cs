@@ -10,6 +10,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Web;
 using System.Xml.Serialization;
+using System.Runtime.Remoting.Messaging;
 
 namespace LP.WSC.Core.Logs
 {
@@ -44,10 +45,12 @@ namespace LP.WSC.Core.Logs
                     exception = exception.InnerException;
                 }
                 Log LogObj = new Log();
-                LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
+                //LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
+                LogObj.Channel = (string)CallContext.GetData("ChannelID") ?? "";
                 LogObj.DateTime = DateTime.Now;
                 LogObj.Server = System.Environment.MachineName;
-                LogObj.SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"];
+                //LogObj.SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"];
+                LogObj.SessionID = (string)CallContext.GetData("SessionId");
                 if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                 {
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);

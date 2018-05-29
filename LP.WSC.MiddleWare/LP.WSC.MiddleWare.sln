@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 14
-VisualStudioVersion = 14.0.23107.0
+# Visual Studio 15
+VisualStudioVersion = 15.0.26430.15
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -777,6 +777,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck", "LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck-v2\LP.WSC.Micro.NBO.ReserveNumbersWithoutCheck.csproj", "{61F9918D-8D27-4F35-87D0-1A1ACD7B25C6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.NBO.AvailableNumbers.API", "LP.WSC.Micro.NBO.AvailableNumbers.API\LP.WSC.Micro.NBO.AvailableNumbers.API.csproj", "{F97DB987-83A4-4629-A5A8-636B8366BEDA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.RegisterDevice.API", "LP.WSC.Micro.RegisterDevice.API\LP.WSC.Micro.RegisterDevice.API.csproj", "{AD001CC2-BB17-4DBC-B1C8-224B70685079}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -3282,6 +3284,18 @@ Global
 		{F97DB987-83A4-4629-A5A8-636B8366BEDA}.Release|x64.Build.0 = Release|Any CPU
 		{F97DB987-83A4-4629-A5A8-636B8366BEDA}.Release|x86.ActiveCfg = Release|Any CPU
 		{F97DB987-83A4-4629-A5A8-636B8366BEDA}.Release|x86.Build.0 = Release|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Debug|x64.Build.0 = Debug|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Debug|x86.Build.0 = Debug|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Release|Any CPU.Build.0 = Release|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Release|x64.ActiveCfg = Release|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Release|x64.Build.0 = Release|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Release|x86.ActiveCfg = Release|Any CPU
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -3655,5 +3669,6 @@ Global
 		{2FA24A21-C65A-4340-B908-FE94E51B8974} = {7469F051-5156-459D-8371-5ED6931EDA81}
 		{61F9918D-8D27-4F35-87D0-1A1ACD7B25C6} = {2FA24A21-C65A-4340-B908-FE94E51B8974}
 		{F97DB987-83A4-4629-A5A8-636B8366BEDA} = {4ADDA8F3-585D-4163-BD4E-C48BFF3531A1}
+		{AD001CC2-BB17-4DBC-B1C8-224B70685079} = {250468E5-F0FA-4546-96CA-57534C92BEE5}
 	EndGlobalSection
 EndGlobal
