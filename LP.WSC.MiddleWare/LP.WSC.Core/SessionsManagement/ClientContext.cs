@@ -76,7 +76,7 @@ namespace LP.WSC.Core.SessionsManagement
                 return null;
             }
         }
-
+        
         public static APISession Instance
         {
             get
