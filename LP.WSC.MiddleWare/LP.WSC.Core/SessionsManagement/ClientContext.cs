@@ -76,7 +76,7 @@ namespace LP.WSC.Core.SessionsManagement
                 return null;
             }
         }
-
+        
         public static APISession Instance
         {
             get
@@ -139,14 +139,15 @@ namespace LP.WSC.Core.SessionsManagement
         public static string InvokedMethodName()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
-                return null;
+            //if (CallContext.GetData("APISessionId") == null)
+            //    return null;
             //string searchKey = CallContext.GetData("APISessionId").ToString();
             if (CallContext.GetData(GetCommonSessionVarKey()) != null)
             {
                 return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._InvokedMethodName;
             }
-
+            else if (CallContext.GetData("MethodName") != null)
+                return (string)CallContext.GetData("MethodName");
             else
             {
                 return null;
