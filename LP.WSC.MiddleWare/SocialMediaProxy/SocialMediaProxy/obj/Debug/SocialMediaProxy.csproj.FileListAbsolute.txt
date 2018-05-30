@@ -185,6 +185,5 @@ D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Microsoft.A
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Newtonsoft.Json.xml
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\System.IdentityModel.Tokens.Jwt.xml
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Zlib.Portable.xml
-D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.csprojResolveAssemblyReference.cache
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.dll
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.pdb
