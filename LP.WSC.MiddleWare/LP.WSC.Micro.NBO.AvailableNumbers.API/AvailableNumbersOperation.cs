@@ -3,6 +3,7 @@ using LP.WSC.Micro.DataContract.NBO.AvailableNumbers;
 using System.Linq;
 using LP.WSC.Core.SessionsManagement;
 using System.Text.RegularExpressions;
+using System.Runtime.Remoting.Messaging;
 
 namespace LP.WSC.Micro.NBO.AvailableNumbers
 {
@@ -33,9 +34,10 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             else
             {
                 string deviceID = string.Empty;
-                if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("Virgin-Device-Id")))
                 {
-                    deviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+
+                    deviceID = (string)CallContext.GetData("Virgin-Device-Id");
                 }
                 HttpClientContext.Add("uniqueDeviceId", deviceID);
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
