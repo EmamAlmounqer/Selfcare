@@ -40,6 +40,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Login");
                         return returnParam;
+                         //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        //return SendResponse(returnParam, statusCode);
                     }
                 }
                 catch (FaultException ex)
@@ -47,29 +49,34 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     returnParam.Response.ErrorMessage = ex.Message;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
                 }
                 catch (UnAuthorizedException e)
                 {
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
         }
@@ -91,6 +98,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         audit.NotifyOutputParameters(outParam, "", "LogOut");
                         returnParam = wscOperation.LogOut(AllSessions);
                         return returnParam;
+                        //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        //return SendResponse(returnParam, statusCode);
                     }
 
                 }
@@ -99,29 +108,34 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     returnParam.Response.ErrorMessage = ex.Message;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
                 }
                 catch (UnAuthorizedException e)
                 {
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    return returnParam;
+                     //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
         }
@@ -142,6 +156,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         audit.NotifyOutputParameters(outParam, "", "LogOutSession");
                         returnParam = wscOperation.LogOutSessionNotification(sessionId);
                         return returnParam;
+                        //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        //return SendResponse(returnParam, statusCode);
                     }
 
                 }
@@ -150,29 +166,34 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     returnParam.Response.ErrorMessage = ex.Message;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
                 }
                 catch (UnAuthorizedException e)
                 {
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
         }
@@ -192,40 +213,47 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "UnRegistr");
                     return returnParam;
+                    //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                    //return SendResponse(returnParam, statusCode);
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     returnParam.Response.ErrorMessage = ex.Message;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
                 }
                 catch (UnAuthorizedException e)
                 {
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
         }
-
-        public LoginData LoginByDeviceID(string password)
+        [HttpGet]
+        public LoginData LoginByDeviceID([FromUri]string password)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Password", (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)) } };
@@ -239,7 +267,9 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         returnParam = wscOperation.LoginByDeviceID(password);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LoginByDeviceID");
-                        return returnParam;
+                        //return returnParam;
+                       // var statusCode = returnParam. == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
                 catch (FaultException ex)
@@ -247,29 +277,34 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     returnParam.Response.ErrorMessage = ex.Message;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
                 }
                 catch (UnAuthorizedException e)
                 {
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
                 }
                 catch (Exception ex)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
         }
