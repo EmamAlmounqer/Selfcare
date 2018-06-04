@@ -38,12 +38,12 @@ namespace LP.WSC.Core.Utilites
     {
         private static string SMTP_USERNAME = string.Empty;
         private static string SMTP_PASSWORD = string.Empty;
-        private static string SENDER_EMAIL =  string.Empty;
+        private static string SENDER_EMAIL = string.Empty;
         private static string WSC_SMTP_HOST = string.Empty;
         private static string WSC_SMTP_PORT = string.Empty;
         private static string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
-        private static string Blacklisted = ConfigurationManager.AppSettings["Blacklisted"]??"osama@mailinator.com";
-        private static string Suspicious = ConfigurationManager.AppSettings["Suspicious"]??"habash@mailinator.com";
+        private static string Blacklisted = ConfigurationManager.AppSettings["Blacklisted"] ?? "osama@mailinator.com";
+        private static string Suspicious = ConfigurationManager.AppSettings["Suspicious"] ?? "habash@mailinator.com";
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);
 
         private static int PASSWORD_MIN_LENGTH = Convert.ToInt32(ConfigurationManager.AppSettings["PASSWORD_MIN_LENGTH"]);
@@ -55,10 +55,10 @@ namespace LP.WSC.Core.Utilites
         private static int PromoDiscountID = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["PromoDiscountID"]);
         private static int MaxNumberOfUses = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaxNumberOfUses"]);
         private static int ExpiryDateYear = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["ExpiryDateYear"]);
-        private static int _idStatusForPending = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["IdStatusForPending"]??"2");
+        private static int _idStatusForPending = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["IdStatusForPending"] ?? "2");
         private static int UpSellingBoosterIds = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["UpSellingBoosterIds"]);
         private static string Plan_Type = System.Configuration.ConfigurationManager.AppSettings["Plan_Type"];
-        private static string DateFormat = System.Configuration.ConfigurationManager.AppSettings["DateFormat"]?? "dd-MM-yyyy HH:mm:ss";
+        private static string DateFormat = System.Configuration.ConfigurationManager.AppSettings["DateFormat"] ?? "dd-MM-yyyy HH:mm:ss";
         private static bool SkipVerificationEmail = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SkipVerificationEmail"]);
         #region =============== Members ================
 
@@ -153,7 +153,7 @@ namespace LP.WSC.Core.Utilites
                 //  MessageBox.Show("The Email is Send successfully.");
                 return true;
             }
-            catch (Exception )
+            catch (Exception)
             {
                 LP.Core.Utilities.Logging.LPLogger.Information("Exception in sendEmailText,Email=" + MailTo);
                 return false;
@@ -316,7 +316,7 @@ namespace LP.WSC.Core.Utilites
                 return true;
             using (var db = new WSCEntities())
             {
-                var email = db.WhiteListEmails.FirstOrDefault(e => e.Email.ToLower()==toEmail);
+                var email = db.WhiteListEmails.FirstOrDefault(e => e.Email.ToLower() == toEmail);
 
                 if (email != null)
                     return true;
@@ -632,7 +632,7 @@ namespace LP.WSC.Core.Utilites
         #endregion ========= Resend Booking Codes Email ============
 
         #region ==============Interval Function ================
-        public  static string Intervalfun(string resarvationPeriod)
+        public static string Intervalfun(string resarvationPeriod)
         {
             string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
             string partOne = splitSpace[0];
@@ -655,7 +655,7 @@ namespace LP.WSC.Core.Utilites
             string hasUpperCase = @"[A-Z]";
             string hasNumbers = @"[\d]";
             bool result = false;
-            if ((password.Length >= PASSWORD_MIN_LENGTH || PASSWORD_MIN_LENGTH== -1) && (password.Length <= PASSWORD_MAX_LENGTH || PASSWORD_MAX_LENGTH ==-1))
+            if ((password.Length >= PASSWORD_MIN_LENGTH || PASSWORD_MIN_LENGTH == -1) && (password.Length <= PASSWORD_MAX_LENGTH || PASSWORD_MAX_LENGTH == -1))
             {
                 if (Convert.ToInt32(new Regex(hasUpperCase).IsMatch(password))
                     + Convert.ToInt32(new Regex(hasNumbers).IsMatch(password)) >= 2)
@@ -667,20 +667,20 @@ namespace LP.WSC.Core.Utilites
         }
 
 
-        public static int GetFlowStatus(int RegId,out ReadCustomerResponse Response,bool isLogin=false)
+        public static int GetFlowStatus(int RegId, out ReadCustomerResponse Response, bool isLogin = false)
         {
             using (WSCEntities db = new WSCEntities())
             {
-                int status =(int)FlowStatus.StatusNotSet;
+                int status = (int)FlowStatus.StatusNotSet;
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId);
                 DeliveryRequest delivery = null;
                 bool IsCustomerBlacklisted = false;
                 bool isSocialLogin = false;
                 Response = null;
-                bool isCreditCardSkipped=db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.ToLower() == FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower() && x.Value == true);
+                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.ToLower() == FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower() && x.Value == true);
                 bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
 
-                if (ClientContext.Instance !=null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean( ClientContext.Instance["IsSocialLogin"]))
+                if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
                 {
                     isSocialLogin = true;
                 }
@@ -704,7 +704,7 @@ namespace LP.WSC.Core.Utilites
 
                 using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
                 {
-                    if (delivery!=null&&delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
+                    if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) < DateTime.Now)
                         delivery = null;
                     if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID))
                     {
@@ -723,7 +723,7 @@ namespace LP.WSC.Core.Utilites
 
 
                 Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && ((p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.BookingExpiryDate > DateTime.Now) || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1)));
-                if(number==null)
+                if (number == null)
                     number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now);
 
                 if (number == null)
@@ -765,7 +765,7 @@ namespace LP.WSC.Core.Utilites
                     }
                 }
 
-                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument) )
+                else if ((Response == null || Response.Data == null || string.IsNullOrEmpty(Response.Data.idnumber) && enableuploaddocument))
                 {
                     status = (int)FlowStatus.IDDetailsNotUploaded;
                     return status;
@@ -880,7 +880,7 @@ namespace LP.WSC.Core.Utilites
 
 
 
-        public static Dictionary<string,bool> GetFlowStatusFlags(int RegId, out ReadCustomerResponse Response, bool isLogin = false)
+        public static Dictionary<string, bool> GetFlowStatusFlags(int RegId, out ReadCustomerResponse Response, bool isLogin = false)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -923,15 +923,17 @@ namespace LP.WSC.Core.Utilites
                             }
                         }
                     }
-                    ,() => { readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID }); }
-                    ,()=> { enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value); }
+                    , () => { readCustomerResponse = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID }); }
+                    , () => { enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value); }
                     );
                 }
                 Response = readCustomerResponse;
                 #endregion
                 List<Booked_Numbers> number = user.Booked_Numbers.ToList();
                 foreach (var item in flowStatusFlagsList)
-                {try {
+                {
+                    try
+                    {
                         switch (item.ID)
                         {
                             case (int)FlowStatusFlags.NumberSelected:
@@ -1130,7 +1132,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsCreditCardSkipped:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value==true && p.FlagCode== FlowStatusFlags.IsCreditCardSkipped.ToString()))
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == FlowStatusFlags.IsCreditCardSkipped.ToString()))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1177,7 +1179,8 @@ namespace LP.WSC.Core.Utilites
                 DeliveryRequest delivery = null;
                 CRMWrapper CRMIntegration = new CRMWrapper();
                 Response = null;
-                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.ToLower() == FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower() && x.Value == true);
+                string flowstatus = FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower();
+                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.ToLower() == flowstatus && x.Value == true);
                 if (!string.IsNullOrEmpty(user.CustomerID))
                 {
                     Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
@@ -1322,7 +1325,7 @@ namespace LP.WSC.Core.Utilites
         }
 
         //Notification Api
-        public bool SendDirectNotification(int eventID ,string userIdentifier, PostEventData postEventData,string ChannelName="Email",string userIdentifierType="Email",string lang="en")
+        public bool SendDirectNotification(int eventID, string userIdentifier, PostEventData postEventData, string ChannelName = "Email", string userIdentifierType = "Email", string lang = "en")
         {
             try
             {
@@ -1332,7 +1335,7 @@ namespace LP.WSC.Core.Utilites
                     client.DefaultRequestHeaders.Accept.Clear();
                     client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-                    var response =client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendDirectNotification?eventID={0}&ChannelName={1}&userIdentifier={2}&userIdentifierType={3}&lang={4}", eventID, ChannelName, userIdentifier, userIdentifierType,lang), postEventData);
+                    var response = client.PostAsJsonAsync<PostEventData>(string.Format("api/NotificationMGMT/SendDirectNotification?eventID={0}&ChannelName={1}&userIdentifier={2}&userIdentifierType={3}&lang={4}", eventID, ChannelName, userIdentifier, userIdentifierType, lang), postEventData);
 
                     var response2 = response.GetAwaiter().GetResult();
                     if (response2.IsSuccessStatusCode)
@@ -1359,7 +1362,7 @@ namespace LP.WSC.Core.Utilites
             }
         }
 
-        public static bool UpdateNotification(int regId, string DeviceId,string Operation,string externalNumber=null,string newEamil=null)
+        public static bool UpdateNotification(int regId, string DeviceId, string Operation, string externalNumber = null, string newEamil = null)
         {
             NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
 
@@ -1372,17 +1375,17 @@ namespace LP.WSC.Core.Utilites
 
                     NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest UpdateCustomerPreferencesRequestobj = new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest
                     {
-                        Email = newEamil??userreg.Email,
+                        Email = newEamil ?? userreg.Email,
                         DeviceId = userdevices.Select(x => x.ID).ToList(),
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
-                        MSISDN =userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
+                        MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
                         EmailIsEnable = true,
                         InAppIsEnable = true,
                         PushIsEnable = true,
                         SMSIsEnable = true,
                         OperationType = Operation,
-                        ExternalMSISDN=externalNumber
+                        ExternalMSISDN = externalNumber
                     };
                     if (UpdateCustomerPreferencesRequestobj.MSISDN == null)
                     {
@@ -1392,7 +1395,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 else
                 {
-                    return NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email=userreg.Email,OperationType=Operation});
+                    return NotificationWrapperobj.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest { Email = userreg.Email, OperationType = Operation });
                 }
             }
 
@@ -1481,7 +1484,7 @@ namespace LP.WSC.Core.Utilites
                     {
                         randomCode = randomCode + rand.Next(1, 9);
                     }
-                    
+
                     refererCode = customerFullName.Substring(0, 5).ToUpper() + randomCode;
                     PromoCode promoCode = db.PromoCode.FirstOrDefault(x => x.Code == refererCode);
                     if (promoCode == null && registration != null)
@@ -1537,7 +1540,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 return 0;
             }
-            catch (Exception )
+            catch (Exception)
             {
                 return 0;
 
@@ -1611,7 +1614,7 @@ namespace LP.WSC.Core.Utilites
 
         }
 
-        public static bool commitReservation(Booked_Numbers bookednumber,string SessionId=null)
+        public static bool commitReservation(Booked_Numbers bookednumber, string SessionId = null)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -1657,7 +1660,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 catch (Exception ex)
                 {
-                    LP.WSC.Core.Logs.Logs.ESBErrorLogs("commitReservation-CommonUtilites:", bookednumber?.BookedNumber, ex );
+                    LP.WSC.Core.Logs.Logs.ESBErrorLogs("commitReservation-CommonUtilites:", bookednumber?.BookedNumber, ex);
                     return false;
                 }
                 return true;
@@ -1698,7 +1701,7 @@ namespace LP.WSC.Core.Utilites
             return AccountStatus;
         }
 
-        public static CheckIdStatus CheckIdStatus(string msisdn, string verificationdate, string idExpiryDate, int idType,string customerId)
+        public static CheckIdStatus CheckIdStatus(string msisdn, string verificationdate, string idExpiryDate, int idType, string customerId)
         {
             CheckIdStatus checkidstatus = new CheckIdStatus();
             DateTime TodayDate = DateTime.Now;
@@ -1778,7 +1781,7 @@ namespace LP.WSC.Core.Utilites
             return checkidstatus;
         }
 
-        public static void HomeNotificationStatusId(int regId, string dependNotificationIDs,int homeScreenNotificationID)
+        public static void HomeNotificationStatusId(int regId, string dependNotificationIDs, int homeScreenNotificationID)
         {
 
             using (WSCEntities db = new WSCEntities())
@@ -1805,8 +1808,8 @@ namespace LP.WSC.Core.Utilites
         Login = 1,
         SendResetPasswordEmail = 2,
         ValidateAndReservePromoCode = 3,
-        SendVerificationCode=4,
-        UpdateEmailRequest=5,
+        SendVerificationCode = 4,
+        UpdateEmailRequest = 5,
     }
 
     public enum MonitoringType
@@ -1990,7 +1993,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         HasSocialPlan = 19,
         [EnumMember]
-        NoProductSelected=20,
+        NoProductSelected = 20,
 
 
     }
@@ -1999,7 +2002,7 @@ namespace LP.WSC.Core.Utilites
     {
 
         [EnumMember]
-        NumberSelected =1,
+        NumberSelected = 1,
         [EnumMember]
         PlanSelected,
         [EnumMember]
@@ -2043,9 +2046,9 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         IsLoggedInViaEmail,
         [EnumMember]
-        IsPlanPaid=23,
+        IsPlanPaid = 23,
         [EnumMember]
-        IsCreditCardSkipped=24
+        IsCreditCardSkipped = 24
     }
     public enum ScannedDocumentPageID
     {
@@ -2099,9 +2102,9 @@ namespace LP.WSC.Core.Utilites
     public enum OperatorType
     {
         [EnumMember]
-        du=1,
+        du = 1,
         [EnumMember]
-        etisalat=2,
+        etisalat = 2,
     }
 
 
@@ -2340,16 +2343,16 @@ namespace LP.WSC.Core.Utilites
         VerifyCC = 8,
         ExchangePP = 9,
         TopUp = 10,
-        PlanSubscription=11,
-        PaymentVerification=12,
-        NumbeChangeFee=13,
-        SIMChangeFee=14,
-        CancellationDeliveryFees=15,
+        PlanSubscription = 11,
+        PaymentVerification = 12,
+        NumbeChangeFee = 13,
+        SIMChangeFee = 14,
+        CancellationDeliveryFees = 15,
         SubscribeBooster = 16,
         SubscribeRoaming = 17,
         SubscribeResumePlan = 18,
         RetryRenewal = 19,
-        VerifyCCWithPayment=20
+        VerifyCCWithPayment = 20
 
     }
 
@@ -2415,7 +2418,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         Visible = 1,
         [EnumMember]
-        Invisible =2,
+        Invisible = 2,
 
     }
 
@@ -2435,10 +2438,10 @@ namespace LP.WSC.Core.Utilites
     [Serializable]
     public enum settings
     {
-        FacebookSharingWeight=1,
-        GoogleSharingWeight=2,
-        QueueStartFrom=3,
-        CountOfHaveTopPositionInQueue=4,
+        FacebookSharingWeight = 1,
+        GoogleSharingWeight = 2,
+        QueueStartFrom = 3,
+        CountOfHaveTopPositionInQueue = 4,
         ResetQueuePositionWhenCancelReservationAllBookedNumbers = 5,
         IsEnableQueuing = 6,
         InstagramSharingWeight = 7,
@@ -2460,15 +2463,15 @@ namespace LP.WSC.Core.Utilites
     public enum settingsCategory
     {
         QueuingSettings = 1,
-        QueuingSocialSharing=2,
-        StarterPlan=3
+        QueuingSocialSharing = 2,
+        StarterPlan = 3
     }
 
     public enum ePaymentTypes
     {
         CreditCardPayfort = 1,
         Shop = 2,
-        CreditCardPayPal=3
+        CreditCardPayPal = 3
 
     }
 
@@ -2494,7 +2497,7 @@ namespace LP.WSC.Core.Utilites
         SMS_ROM = 7,
         VOICE_IN_ROM = 8,
         VOICE_OUT_ROM = 9,
-        DATA_SOCIAL=10
+        DATA_SOCIAL = 10
     }
 
     [Serializable]
