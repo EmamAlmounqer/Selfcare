@@ -28,8 +28,8 @@ namespace LP.WSC.Core.Logs
             using (LogsEntities db = new LogsEntities())
             {
                 string InvokedMethodName = ClientContext.InvokedMethodName();
-                if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
-                    InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
+                if (string.IsNullOrEmpty(InvokedMethodName) && (string)CallContext.GetData("MethodName") != null)
+                    InvokedMethodName = (string)CallContext.GetData("MethodName");
 
                 StringBuilder details = new StringBuilder("");
                 string message = exception?.Message;

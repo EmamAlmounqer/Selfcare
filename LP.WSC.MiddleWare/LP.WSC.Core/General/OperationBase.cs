@@ -37,11 +37,11 @@ namespace LP.WSC.Core.General
         public OperationBase()
         {
 
-            if ((string)(string)CallContext.GetData("APISessionId") == "Unauthorized" || (string)CallContext.GetData("APISessionId") == "LoginIDNotBelog")
+            if ((string)CallContext.GetData("APISessionId") == "Unauthorized" || (string)CallContext.GetData("APISessionId") == "LoginIDNotBelog")
             {
                 throw new UnAuthorizedException(ResponseCode.UnauthorizedCall);
             }
-            if ((string)(string)CallContext.GetData("APISessionId") == "LoginIdExpire")
+            if ((string)CallContext.GetData("APISessionId") == "LoginIdExpire")
             {
                 throw new LoginIdExpireException();
             }
@@ -67,7 +67,7 @@ namespace LP.WSC.Core.General
                 if (CheckMethodRestricted(InvokedMethodName.ToLower()))
                 {
                     UnAuthorizedException s1 = new UnAuthorizedException(ResponseCode.ThisFunctionalityIsRestricted);
-                    CallContext.SetData("APISessionId", "thisfunctionalityisrestricted");
+                    CallContext.LogicalSetData("APISessionId", "thisfunctionalityisrestricted");
                 }
                 if ((string)CallContext.GetData("APISessionId") == "thisfunctionalityisrestricted")
                 {

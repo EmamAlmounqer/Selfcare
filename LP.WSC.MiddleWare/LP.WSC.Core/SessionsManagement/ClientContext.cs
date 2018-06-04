@@ -100,7 +100,7 @@ namespace LP.WSC.Core.SessionsManagement
             set
             {
 
-                CallContext.SetData(GetSessionKey(), value);
+                CallContext.LogicalSetData(GetSessionKey(), value);
                 //_apiSession.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), value,
                 //                    (key, existingVal) =>
                 //                    {
@@ -278,11 +278,11 @@ namespace LP.WSC.Core.SessionsManagement
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._APISessionId = value;
-                    CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { _APISessionId = value });
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _APISessionId = value });
 
                 }
 
@@ -311,11 +311,11 @@ namespace LP.WSC.Core.SessionsManagement
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar).auth = value;
-                    CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { auth = value });
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { auth = value });
 
                 }
 
@@ -341,11 +341,11 @@ namespace LP.WSC.Core.SessionsManagement
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._OSVersion = value;
-                    CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { _OSVersion = value });
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _OSVersion = value });
 
                 }
 
@@ -375,11 +375,11 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     ((CommonSessionVar)CommonSessionVar)._FinishGetSession = value;
 
-                    CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { _FinishGetSession = value });
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _FinishGetSession = value });
 
                 }
                 //_Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _FinishGetSession = value },
@@ -406,11 +406,11 @@ namespace LP.WSC.Core.SessionsManagement
                 {
                     ((CommonSessionVar)CommonSessionVar)._InvokedMethodName = value;
 
-                    CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { _InvokedMethodName = value });
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _InvokedMethodName = value });
 
                 }
 
@@ -442,11 +442,11 @@ namespace LP.WSC.Core.SessionsManagement
             if (CommonSessionVar != null)
             {
                 ((CommonSessionVar)CommonSessionVar)._IsDirty = value;
-                CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
             }
             else
             {
-                CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { _IsDirty = value });
+                CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _IsDirty = value });
 
             }
 
@@ -475,11 +475,11 @@ namespace LP.WSC.Core.SessionsManagement
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._IsValidMSISDN = value;
-                    CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { _IsValidMSISDN = value });
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _IsValidMSISDN = value });
 
                 }
 
@@ -505,11 +505,11 @@ namespace LP.WSC.Core.SessionsManagement
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._ContantType = value;
-                    CallContext.SetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.SetData(GetCommonSessionVarKey(), new CommonSessionVar() { _ContantType = value });
+                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _ContantType = value });
 
                 }
 
@@ -532,7 +532,7 @@ namespace LP.WSC.Core.SessionsManagement
         public static void Add(string key, string value)
         {
 
-            CallContext.SetData(key, value);
+            CallContext.LogicalSetData(key, value);
 
         }
         public static string Get(string key)
