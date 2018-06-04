@@ -46,28 +46,20 @@ namespace LP.WSC.Micro.DataContract.NBO.VanityDetails
     [DataContract]
     public class VanityDetailsResponse : ReturnResponse
     {
-
-        #region Public Constructors
-
-        public VanityDetailsResponse()
-        {
-            VanityDetailsDataContracts = new List<NBO.VanityDetails.VanityDetailsData>();
-
-        }
-
-        #endregion Public Constructors
-
-        #region Public Properties
-
         [DataMember]
         public List<VanityDetailsData> VanityDetailsDataContracts { set; get; }
 
-        #endregion Public Properties
+        public VanityDetailsResponse()
+           : base()
+        {
+            VanityDetailsDataContracts = new List<VanityDetailsData>();
+        }
+
     }
 
     [Serializable]
     [DataContract]
-    public class VanityPlansDetails 
+    public class VanityPlansDetails
     {
 
         #region Public Properties
