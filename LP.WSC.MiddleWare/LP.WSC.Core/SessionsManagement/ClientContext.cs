@@ -76,7 +76,7 @@ namespace LP.WSC.Core.SessionsManagement
                 return null;
             }
         }
-        
+
         public static APISession Instance
         {
             get
@@ -222,7 +222,7 @@ namespace LP.WSC.Core.SessionsManagement
         public static bool FinishGetSession()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrWhiteSpace((string)CallContext.GetData("APISessionId")))
                 return true;
             //   string searchKey = CallContext.GetData("APISessionId").ToString();
             if (CallContext.GetData(GetCommonSessionVarKey()) != null)
