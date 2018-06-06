@@ -12,7 +12,7 @@ using System.ServiceModel;
 using VMSA.Common.AuditLog;
 namespace LP.WSC.Micro.Login.API.Controllers
 {
-
+    [RoutePrefix("Login")]
     public class LoginController : ApiControllerMaster
     {
         private ValidationMsg validationMsg;
@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
             }
         }
         [HttpPost]
-        public LoginData DeviceID([FromUri]string password)
+        public LoginData DeviceID(string password)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Password", (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)) } };
