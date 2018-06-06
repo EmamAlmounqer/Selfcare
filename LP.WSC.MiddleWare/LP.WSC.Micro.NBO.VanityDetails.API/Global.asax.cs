@@ -13,6 +13,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
     {
         protected void Application_Start()
         {
+            AreaRegistration.RegisterAllAreas();
             GlobalConfiguration.Configure(WebApiConfig.Register);
         }
     }

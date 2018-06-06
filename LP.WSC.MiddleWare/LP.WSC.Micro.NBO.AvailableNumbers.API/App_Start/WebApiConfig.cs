@@ -16,8 +16,11 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers.API
 
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
-                routeTemplate: "{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
+                routeTemplate: "{id}",
+                defaults: new {
+                    controller = "AvailableNumbers",
+                    id = RouteParameter.Optional
+                }
             );
         }
     }

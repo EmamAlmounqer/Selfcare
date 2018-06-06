@@ -251,8 +251,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
-        [HttpGet]
-        public LoginData LoginByDeviceID([FromUri]string password)
+        [HttpPost]
+        public LoginData DeviceID([FromUri]string password)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Password", (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)) } };
