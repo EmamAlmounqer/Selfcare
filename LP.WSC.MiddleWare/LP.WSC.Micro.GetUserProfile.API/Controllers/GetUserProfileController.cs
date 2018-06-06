@@ -36,6 +36,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetUserProfile");
                         // return returnParam;
+                        //coomen
                         return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
