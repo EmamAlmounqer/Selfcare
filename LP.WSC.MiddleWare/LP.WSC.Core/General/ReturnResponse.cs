@@ -4,7 +4,7 @@ using System.Linq;
 using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
-
+using System.Web.Script.Serialization;
 namespace LP.WSC.Core.General
 {
     [Serializable]
@@ -109,5 +109,18 @@ namespace LP.WSC.Core.General
         [DataMember]
         public string url { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+
+
+   public class WebAPIResponse
+ {
+        [DataMember]
+      public string ErrorMessage { get; set; }
+
+        [DataMember]
+        public int ErrorCode { get; set; }
+       }
     #endregion DeepLinking
 }
