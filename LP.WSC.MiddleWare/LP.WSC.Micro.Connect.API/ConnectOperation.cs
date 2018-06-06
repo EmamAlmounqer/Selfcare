@@ -73,11 +73,12 @@ namespace LP.WSC.Micro.Connect.API
         }
         internal static string GetIpAddress()
         {
-            var props = OperationContext.Current.IncomingMessageProperties;
-            var endpointProperty = props[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
-            if (endpointProperty != null)
+            //var props = OperationContext.Current.IncomingMessageProperties;
+            //var endpointProperty = props[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
+            if (CallContext.GetData("UserIP") != null)
             {
-                return endpointProperty.Address;
+                //return endpointProperty.Address;
+                return (string)CallContext.GetData("UserIP");
             }
             return "127.0.0.1";
         }

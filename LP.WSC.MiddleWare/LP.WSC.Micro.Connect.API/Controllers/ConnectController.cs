@@ -13,7 +13,6 @@ using System.ServiceModel.Activation;
 using VMSA.Common.AuditLog;
 namespace LP.WSC.Micro.Connect.API.Controllers
 {
-    [CustomInspectorBehavior]
     [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Required)]
     [RoutePrefix("Connect")]
     public class ConnectController : ApiControllerMaster
