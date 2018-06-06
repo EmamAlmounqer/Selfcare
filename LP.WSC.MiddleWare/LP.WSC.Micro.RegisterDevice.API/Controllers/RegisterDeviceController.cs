@@ -9,7 +9,7 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.RegisterDevice;
 using VMSA.Common.AuditLog;
-
+using System.Runtime.Remoting.Messaging;
 
 namespace LP.WSC.Micro.RegisterDevice.API.Controllers
 {
@@ -17,6 +17,7 @@ namespace LP.WSC.Micro.RegisterDevice.API.Controllers
     public class RegisterDeviceController : ApiControllerMaster
     {
         [HttpGet]
+        [Route("RevokePushNotificationPermission")]
         public booleanResult RevokePushNotificationPermission([FromUri]string Token)
             {
                 RegisterDevice registerDevice = new RegisterDevice();
@@ -42,24 +43,26 @@ namespace LP.WSC.Micro.RegisterDevice.API.Controllers
                         }
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RevokePushNotificationPermission");
-                        return returnParam;
-                    }
-                    catch (Exception ex)
-                    {
-                        LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                        returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                        return returnParam;
-                    }
+                       //return returnParam;
+                       return SendResponse(returnParam, HttpStatusCode.OK);
                 }
+                   catch (Exception ex)
+                    {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
+                    }
+            }
             }
         [HttpGet]
+        [Route("RegisterDevice")]
         public booleanResult RegisterDevice([FromUri]string Token)
             {
                 string DeviceID = string.Empty;
-                if (!string.IsNullOrWhiteSpace(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
-                    DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    DeviceID = (string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 }
                 var outParam = new Dictionary<string, object>();
                 var param = new Dictionary<string, object> { { "Token", Token }, { "DeviceID", DeviceID } };
@@ -75,43 +78,52 @@ namespace LP.WSC.Micro.RegisterDevice.API.Controllers
                             returnParam = opration.DeviceRegistration(Token, DeviceID);
                             outParam.Add("returnParam", returnParam);
                             audit.NotifyOutputParameters(outParam, "", "DeviceRegistration");
-                            return returnParam;
-                        }
+                        // return returnParam;
+                        //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        return SendResponse(returnParam, HttpStatusCode.OK);
                     }
-                    catch (FaultException ex)
-                    {
-                        LP.WSC.Core.Logs.Logs.Error(ex, null);
-                        returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                        return returnParam;
                     }
-                    catch (SessionTimeOutException stoe)
-                    {
-                        LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                        returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                        return returnParam;
-                    }
-                    catch (UnAuthorizedException e)
-                    {
-                        LP.WSC.Core.Logs.Logs.Error(e, null);
-                        returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                        return returnParam;
-                    }
-                    catch (LoginIdExpireException e)
-                    {
-                        LP.WSC.Core.Logs.Logs.Error(e, null);
-                        returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                        return returnParam;
-                    }
-                    catch (Exception ex)
-                    {
-                        LP.WSC.Core.Logs.Logs.Error(ex, null);
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    //return returnParam;
 
-                        returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                        return returnParam;
-                    }
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
+
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
+
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
+            }
         [HttpGet]
+        [Route("GetCustomerReferenceAndNotification")]
         public UserDevice GetCustomerReferenceAndNotification([FromUri]string Param, [FromUri]int ID)
             {
                 RegisterDevice registerDevice = new RegisterDevice();
@@ -146,16 +158,17 @@ namespace LP.WSC.Micro.RegisterDevice.API.Controllers
                         }
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCustomerReferenceAndNotification");
-                        return returnParam;
-                    }
-                    catch (Exception ex)
-                    {
-                        LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                        returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                        return returnParam;
-                    }
+                        // return returnParam;
+                        return SendResponse(returnParam, HttpStatusCode.OK);
                 }
+                     catch (Exception ex)
+                    {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
+                    }
+              }
             }
         }
     }

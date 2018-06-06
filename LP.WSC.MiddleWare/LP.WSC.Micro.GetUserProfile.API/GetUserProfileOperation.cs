@@ -210,12 +210,12 @@ namespace LP.WSC.Micro.GetUserProfile.API
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
-                Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
-                if (customerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                    return Response;
-                }
+                // Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
+                //if (customerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
+                //{
+                //    Response.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                //    return Response;
+                //}
                 using (WSCEntities db = new WSCEntities())
                 {
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();

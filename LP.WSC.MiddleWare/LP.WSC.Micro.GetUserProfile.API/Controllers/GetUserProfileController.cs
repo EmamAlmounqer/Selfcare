@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
+        [Route("GetUserProfile")]
         public LoginData GetUserProfile()
         {
             var outParam = new Dictionary<string, object>();
@@ -34,41 +35,46 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
                         returnParam = opration.GetUserProfile();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetUserProfile");
-                        return returnParam;
+                        // return returnParam;
+                        return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    returnParam.Response.ErrorMessage = ex.Message;
-
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    //return returnParam;
 
-                    return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
+
                 }
                 catch (UnAuthorizedException e)
                 {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
 
-                    return returnParam;
                 }
                 catch (Exception ex)
                 {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    return returnParam;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
         }
@@ -77,6 +83,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
+        [Route("GetFlowStatus")]
         public GetFlowStatusResponse GetFlowStatus()
         {
             var outParam = new Dictionary<string, object>();
@@ -95,41 +102,47 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
                         returnParam = opration.GetFlowStatus();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetFlowStatus");
-                        return returnParam;
+                        // return returnParam;
+                       // var statusCode = returnParam.FlowStatusFlages == null || !returnParam.FlowStatusFlages.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    returnParam.Response.ErrorMessage = ex.Message;
-
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    //return returnParam;
 
-                    return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.GatewayTimeout);
+
                 }
                 catch (UnAuthorizedException e)
                 {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-
-                    return returnParam;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.ProxyAuthenticationRequired);
 
-                    return returnParam;
                 }
                 catch (Exception ex)
                 {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    return returnParam;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    //return returnParam;
+                    return SendResponse(returnParam, HttpStatusCode.InternalServerError);
                 }
             }
         }
