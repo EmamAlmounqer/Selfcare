@@ -5,9 +5,9 @@ using System.Runtime.Serialization;
 using System.Text;
 using System.Threading.Tasks;
 using System.Web.Script.Serialization;
+
 namespace LP.WSC.Core.General
 {
-    [Serializable]
     [DataContract]
     public class ResponseResult
     {
@@ -32,21 +32,19 @@ namespace LP.WSC.Core.General
 
 
     }
-    [Serializable]
-    [DataContract]
 
+    [DataContract]
     public abstract class ReturnedResult<T>
     {
-        [DataMember]
         public ResponseResult response { get; set; }
         public List<T> ListResult { get; set; }
     }
-    [Serializable]
+
     [DataContract]
     public abstract class ReturnResponse
     {
-        [DataMember]
         public ResponseResult Response { get; set; }
+
 
         public ReturnResponse()
         {
@@ -112,15 +110,12 @@ namespace LP.WSC.Core.General
 
     [Serializable]
     [DataContract]
-
-
-   public class WebAPIResponse
- {
+    public class WebAPIResponse
+    {
         [DataMember]
-      public string ErrorMessage { get; set; }
-
+        public string ErrorMessage { get; set; }
         [DataMember]
         public int ErrorCode { get; set; }
-       }
+    }
     #endregion DeepLinking
 }
