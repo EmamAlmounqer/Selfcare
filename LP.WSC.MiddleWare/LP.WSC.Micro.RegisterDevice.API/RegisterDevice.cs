@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-
+using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
@@ -24,9 +24,9 @@ namespace LP.WSC.Micro.RegisterDevice.API
         public bool DeviceRegistration(string Token, string DeviceID)
         {
             string ChannelID = "";
-            if (System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] != null)
+            if ((string)CallContext.GetData("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
             {
-                ChannelID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"];
+                ChannelID = (string)CallContext.GetData("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/;
             }
             using (WSCEntities db = new WSCEntities())
             {
