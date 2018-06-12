@@ -16,12 +16,14 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
-                routeTemplate: "{id}",
-                defaults: new {
-                    controller = "ReserveNumbers",
-                    id = RouteParameter.Optional
-                }
+                routeTemplate: "{action}/{id}",
+                 defaults: new
+                 {
+                     controller = "ReserveNumbers",
+                     id = RouteParameter.Optional
+                 }
             );
+            
         }
     }
 }

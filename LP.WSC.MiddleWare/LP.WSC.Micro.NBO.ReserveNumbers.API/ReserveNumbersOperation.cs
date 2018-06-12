@@ -7,6 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.NBO.ReserveNumbers;
 using System.Configuration;
+using System.Runtime.Remoting.Messaging;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 {
@@ -196,7 +197,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             int result = 0;
             string Email = null;
             int regId = -1;
-            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            if (ClientContext.Instance != null && (CallContext.GetData("Email") != null || CallContext.GetData("RegId") != null))
             {
                 Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);

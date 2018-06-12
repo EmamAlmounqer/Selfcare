@@ -1,0 +1,217 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+using LP.WSC.Core.General;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Micro.DataContract.GetPlans;
+
+namespace LP.WSC.Micro.GetPlans.API
+{
+    public class GetPlansOperation : OperationBase
+    {
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
+
+        public CurrentPlansResponse GetCurrentPlans(string MSISDN)
+        {
+            CurrentPlansResponse Response = new CurrentPlansResponse();
+            string Email = string.Empty;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response = getPlansObj.GetCurrentPlans(MSISDN, regId, out responseCode);
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            if (responseCode == "-1")
+                Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+            if (responseCode == "-2")
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            if (responseCode == "001")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+        public AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes, bool includeVanityPlan)
+        {
+            AvailablePlansResponse Response = new AvailablePlansResponse();
+            string Email = null;
+            int regId = -1;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response = getPlansObj.GetEnabledServices(MSISDN, serviceTypes, regId, includeVanityPlan, out responseCode);
+            if (responseCode == "-1")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+            }
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+        public PackagePriceResponse GetPackagePrice(string subscriptionTypeIDs, string MSISDN)
+        {
+            PackagePriceResponse Response = new PackagePriceResponse();
+            string Email = null;
+            GetPlans getPlansObj = new GetPlans();
+            int regId = -1;
+            int responseCode = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            Response = getPlansObj.GetPackagePrice(subscriptionTypeIDs, regId, out responseCode);
+            if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidSubscriptionTypeIDsFormat].Result;
+            }
+            if (Response != null && responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+        }
+        public AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes)
+        {
+            AvailablePlansWithBundlesResponse Response = new AvailablePlansWithBundlesResponse();
+            string Email = null;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response = getPlansObj.GetAvailablePlansWithBundles(MSISDN, serviceTypes, Email, regId, out responseCode);
+            if (responseCode == "-1")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+            }
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+        public NextPlansRenewal GetNextPlanRewenal(string MSISDN)
+        {
+            NextPlansRenewal Response = new NextPlansRenewal();
+
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response = getPlansObj.GetNextPlanRenewal(MSISDN, regId, out responseCode);
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-1")
+                Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+            else if (responseCode == "-2")
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == "001")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+        public IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN)
+        {
+
+            IsEligibleForDoublingDataOffer Response = new IsEligibleForDoublingDataOffer();
+
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response = getPlansObj.IsEligibleForDoublingDataOffer(MSISDN, regId, out responseCode);
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-1")
+                Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+            else if (responseCode == "-2")
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            else if (responseCode == "001")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
+    }
+}

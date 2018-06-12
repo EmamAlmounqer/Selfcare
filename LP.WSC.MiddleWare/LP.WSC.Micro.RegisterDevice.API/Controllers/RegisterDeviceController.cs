@@ -13,7 +13,7 @@ using System.Runtime.Remoting.Messaging;
 
 namespace LP.WSC.Micro.RegisterDevice.API.Controllers
 {
-    [RoutePrefix("RegisterDevice")]
+    [RoutePrefix("")]
     public class RegisterDeviceController : ApiControllerMaster
     {
         [HttpGet]
@@ -56,7 +56,7 @@ namespace LP.WSC.Micro.RegisterDevice.API.Controllers
             }
             }
         [HttpPost]
-        [Route("RegisterDevice")]
+        [Route("Register")]
         public booleanResult Register([FromUri]string Token)
             {
                 string DeviceID = string.Empty;

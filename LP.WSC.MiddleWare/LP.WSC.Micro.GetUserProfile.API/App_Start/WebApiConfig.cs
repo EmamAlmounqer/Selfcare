@@ -21,9 +21,10 @@ namespace LP.WSC.Micro.GetUserProfile.API
                 {
                     //controller = "GetUserProfile",
                     //action = RouteParameter.,
+                    controller = "GetUserProfile"
                     id = RouteParameter.Optional
                 }
-
+                
             );
 
             // config.Routes.MapHttpRoute(

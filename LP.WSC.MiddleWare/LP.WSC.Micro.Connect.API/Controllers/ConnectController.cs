@@ -32,6 +32,7 @@ namespace LP.WSC.Micro.Connect.API.Controllers
             var outParam = new Dictionary<string, object>();
             ServicesLoginData returnParam = new ServicesLoginData();
             WebAPIResponse faildresponse;
+            
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
