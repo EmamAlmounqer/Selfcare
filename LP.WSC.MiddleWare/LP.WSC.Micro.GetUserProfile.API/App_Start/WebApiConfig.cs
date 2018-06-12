@@ -16,14 +16,27 @@ namespace LP.WSC.Micro.GetUserProfile.API
 
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
-                routeTemplate: "{id}",
+                routeTemplate: "{action}/{id}",
                 defaults: new
                 {
-                    controller = "GetUserProfile",
+                    //controller = "GetUserProfile",
+                    //action = RouteParameter.,
                     id = RouteParameter.Optional
                 }
-                
+
             );
+
+            // config.Routes.MapHttpRoute(
+            //    name: "DefaultApi1",
+            //    routeTemplate: "{id}",
+            //    defaults: new
+            //    {
+            //        controller = "GetUserProfile",
+            //        action = "FlowStatus",
+            //        id = RouteParameter.Optional
+            //    }
+
+            //);
         }
     }
 }

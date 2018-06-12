@@ -12,8 +12,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.GetUserProfile.API.Controllers
 {
-    [CustomInspectorBehavior]
-    [RoutePrefix("GetUserProfile")]
+    [RoutePrefix("")]
     public class GetUserProfileController : ApiControllerMaster
     {
         /// <summary>
@@ -96,7 +95,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
 
             }
         }
-        
+
         /// <summary>
         /// to get user flow status
         /// </summary>
@@ -122,7 +121,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetFlowStatus");
                         // return returnParam;
-                       // var statusCode = returnParam.FlowStatusFlages == null || !returnParam.FlowStatusFlages.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        // var statusCode = returnParam.FlowStatusFlages == null || !returnParam.FlowStatusFlages.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                         return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
