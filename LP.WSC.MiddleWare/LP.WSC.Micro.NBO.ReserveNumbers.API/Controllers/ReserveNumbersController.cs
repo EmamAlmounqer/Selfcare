@@ -13,7 +13,7 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
 {
-    [RoutePrefix("ReserveNumbers")]
+    [RoutePrefix("")]
     public class ReserveNumbersController : ApiControllerMaster
     {
         /// <summary>
@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="lang">language</param>
         /// <returns></returns>
         [HttpGet]
+        [Route("Reserved")]
         public ReservationResponse Reserved([FromUri]string MSISDN, [FromUri]string lang)
         {
             var outParam = new Dictionary<string, object>();
@@ -38,9 +39,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
                         returnParam = opration.Reservation(MSISDN, lang);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Reservation");
-                     //   // return returnParam;
-                     ////   var statusCode = returnParam == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
-                     //   return SendResponse(returnParam, HttpStatusCode.OK);
+                        //   // return returnParam;
+                        ////   var statusCode = returnParam == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        //   return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
 
@@ -227,11 +228,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
                 }
             }
         }
-        /// <summary>
+        ///// <summary>
         /// to reserve random number 
         /// </summary>
         /// <returns></returns>
         [HttpPost]
+        [Route("ReserveRandom")]
         public ReservationRandomDetailsResponse ReserveRandom()
         {
             var outParam = new Dictionary<string, object>();

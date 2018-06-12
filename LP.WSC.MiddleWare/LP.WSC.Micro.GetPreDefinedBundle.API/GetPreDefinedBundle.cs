@@ -1,0 +1,155 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Web;
+
+using LP.WSC.DataAccess;
+using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
+using System.Configuration;
+using LP.WSC.Core.POPlanServices;
+
+namespace LP.WSC.Micro.GetPreDefinedBundle.API
+{
+    public class GetPreDefinedBundle
+    {
+        private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
+        private string _excludedPredefinedPlansIds = ConfigurationManager.AppSettings.Get("ExcludedPredefinedPlansIds");
+        /// <summary>
+        /// Get PreDefined Bundles
+        /// </summary>
+        /// <param name="MSISDN">optional</param>
+        /// <param name="responseCode"></param>
+        /// <returns></returns>
+        public GetPreDefinedBundlesResponse GetPreDefinedBundles(string MSISDN, int regId, out string responseCode)
+        {
+            responseCode = "000";
+            List<PredefinedPlan> PredefinedPlanService = null;
+            GetPreDefinedBundlesResponse getPreDefinedBundlesResponse = new GetPreDefinedBundlesResponse();
+            getPreDefinedBundlesResponse.GetPreDefinedBundle = new List<PreDefinedBundle>();
+            List<PreDefinedPlan> plans = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
+                ResultCode resultCode;
+
+                using (POPlanServices client = new POPlanServices())
+                {
+                    string free_balance_flag = db.BusinessSettings.FirstOrDefault(x => x.Key == "free_balance_flag").Value;
+                    if (free_balance_flag == "True")
+                    {
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+                        responseCode = resultCode.ErrorCode;
+                    }
+                    else
+                    {
+                        PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = client.GetProductCode(regId) }, out resultCode);
+                        responseCode = resultCode.ErrorCode;
+                    }
+                }
+
+                if (!string.IsNullOrEmpty(_excludedPredefinedPlansIds))
+                {
+                    List<int> excludedPredefinedPlansIds = _excludedPredefinedPlansIds.Split(',').Select(p => int.Parse(p)).ToList();
+                    if (excludedPredefinedPlansIds.Count > 0)
+                    {
+                        PredefinedPlanService = PredefinedPlanService.Where(p => !excludedPredefinedPlansIds.Contains(p.Id)).ToList();
+                    }
+                }
+                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                {
+                    foreach (PredefinedPlan service in PredefinedPlanService)
+                    {
+                        plans = new List<PreDefinedPlan>();
+                        foreach (Service plan in service.ServiceList)
+                        {
+                            double orignalSize = 0;
+                            string orignalUnit = string.Empty;
+                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL)
+                            {
+                                orignalSize = GetSizeType(plan.InitialValue).Size;
+                                orignalUnit = GetSizeType(plan.InitialValue).Type;
+                            }
+                            if ((int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)plan.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
+                            {
+                                orignalSize = ConvertMillisecondsToMinutes(plan.InitialValue);
+
+                            }
+                            plans.Add(new PreDefinedPlan()
+                            {
+                                Name = plan.Name,
+                                Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                Unit = string.IsNullOrEmpty(orignalUnit) ? UnitMaping(plan.Unit) : orignalUnit,
+                                Value = string.IsNullOrEmpty(orignalSize.ToString()) ? plan.InitialValue : orignalSize,
+                                PlanID = (int)plan.Id
+                            });
+
+                        }
+                        getPreDefinedBundlesResponse.GetPreDefinedBundle.Add(
+                        new PreDefinedBundle()
+                        {
+                            IsPopular = service.IsPopular,
+                            DiscountedPrice = service.PlanPrice.NetCost,
+                            DiscountPercentage = service.PlanPrice.DiscountPercent,
+                            ID = service.Id,
+                            Name = service.PredefinedPlanNameEn,
+                            Validity = service.Validity.Year == 9999 ? "N/A" : service.Validity.ToString(),
+                            OriginalPrice = service.PlanPrice.TotalCost,
+                            DiscountValue = service.PlanPrice.DiscountAmount,
+                            DiscountedPriceVATExc = service.PlanPrice.NetCostVATExc,
+                            OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
+                            VATPercentage = service.PlanPrice.VATPercentage,
+                            Plan = plans
+                        });
+                    }
+                }
+
+
+                return getPreDefinedBundlesResponse;
+            }
+        }
+        /// <summary>
+        /// Convert Milli seconds To Minutes
+        /// </summary>
+        /// <param name="milliseconds"></param>
+        /// <returns></returns>
+        private long ConvertMillisecondsToMinutes(double milliseconds)
+        {
+            return Convert.ToInt64(milliseconds);
+        }
+        /// <summary>
+        /// GetSizeType
+        /// </summary>
+        /// <param name="byteCount"></param>
+        /// <returns></returns>
+        private SizeType GetSizeType(double byteCount)
+        {
+            SizeType data = new SizeType() { Type = "GB", Size = 0 };
+            data.Size = byteCount;
+            data.Type = "bytes";
+            return data;
+        }
+        /// <summary>
+        /// Unit Maping
+        /// </summary>
+        /// <param name="unit"></param>
+        /// <returns></returns>
+        private string UnitMaping(eMeasurementUnit unit)
+        {
+            if (unit == eMeasurementUnit.MilliSeconds)
+            {
+                return "milliseconds";
+            }
+            else if (unit == eMeasurementUnit.SMSs)
+            {
+                return "sms";
+            }
+            else if (unit == eMeasurementUnit.BYTES)
+            {
+                return "bytes";
+            }
+            return string.Empty;
+        }
+
+    }
+}

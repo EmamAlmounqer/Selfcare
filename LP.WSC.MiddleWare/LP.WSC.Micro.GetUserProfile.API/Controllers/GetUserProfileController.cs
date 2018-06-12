@@ -12,8 +12,8 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.GetUserProfile.API.Controllers
 {
-    [CustomInspectorBehavior]
-    [RoutePrefix("GetUserProfile")]
+   // [CustomInspectorBehavior]
+    [RoutePrefix("")]
     public class GetUserProfileController : ApiControllerMaster
     {
         /// <summary>
