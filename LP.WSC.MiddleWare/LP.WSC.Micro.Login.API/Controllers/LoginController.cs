@@ -273,7 +273,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
         }
         [Route("DeviceID")]
         [HttpPost]
-        public LoginData DeviceID(string password)
+        public LoginData DeviceID([FromUri]string password)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Password", (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)) } };

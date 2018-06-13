@@ -183,7 +183,8 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
-    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
+    <None Include="Properties\PublishProfiles\VanityDetails1.pubxml" />
+    <None Include="Properties\PublishProfiles\VanityDetails3.pubxml" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">
