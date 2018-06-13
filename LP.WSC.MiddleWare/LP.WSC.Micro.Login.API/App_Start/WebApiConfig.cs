@@ -23,15 +23,7 @@ namespace LP.WSC.Micro.Login.API
                    
                      id = RouteParameter.Optional
                  } );
-            config.Routes.MapHttpRoute(
-               name: "DefaultApiNew",
-               routeTemplate: "{id}",
-                defaults: new
-                {
-                    controller = "SocialLogin",
-
-                    id = RouteParameter.Optional
-                });
+           
 
 
         }

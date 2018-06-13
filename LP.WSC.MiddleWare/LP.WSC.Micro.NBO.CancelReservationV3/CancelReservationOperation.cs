@@ -8,6 +8,8 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using System.ServiceModel.Web;
 using LP.WSC.Core;
+using System.Runtime.Remoting.Messaging;
+using
 
 namespace LP.WSC.Micro.NBO.CancelReservationV3
 {
@@ -33,7 +35,7 @@ namespace LP.WSC.Micro.NBO.CancelReservationV3
                 }
                 else if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
                 {
-                    DeviceID = WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
                     user = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     if (user != null)
                     {
