@@ -105,9 +105,9 @@
     <Reference Include="MailChimpHelper">
       <HintPath>..\External\MailChimpHelper.dll</HintPath>
     </Reference>
-    <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
-      <SpecificVersion>False</SpecificVersion>
-      <HintPath>bin\Debug\Newtonsoft.Json.dll</HintPath>
+    <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
@@ -131,21 +131,6 @@
   <ItemGroup>
     <Compile Include="NotificationIntegration.cs" />
     <Compile Include="NumberBooking.cs" />
-    <Compile Include="Service References\ConnectService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Service References\CreditManagementService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Service References\LoginService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="SessionManagmentThread.cs" />
     <Compile Include="ProjectInstaller.cs">
       <SubType>Component</SubType>
@@ -198,6 +183,7 @@
     <None Include="LoggingConfiguration.config">
       <CopyToOutputDirectory>Always</CopyToOutputDirectory>
     </None>
+    <None Include="packages.config" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.AccountBalance.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.BillingPaymentDetailResult.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.booleanResult.datasource" />
@@ -213,50 +199,6 @@
     <None Include="Properties\DataSources\LP.WSC.DataContracts.RegisterCreditCardRespinse.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.VoucherRefillDataResponse.datasource" />
     <None Include="Properties\DataSources\LP.WSC.DataContracts.VoucherRefillDataResponse1.datasource" />
-    <None Include="Service References\ConnectService\Connect.wsdl" />
-    <None Include="Service References\ConnectService\Connect4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ConnectService\Connect41.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ConnectService\Connect42.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ConnectService\Connect43.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ConnectService\Connect44.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ConnectService\LP.WSC.WindowsHost.ConnectService.ServicesLoginData.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\ConnectService\SCConnect1.wsdl" />
-    <None Include="Service References\CreditManagementService\CreditManagementService.wsdl" />
-    <None Include="Service References\LoginService\Login.wsdl" />
-    <None Include="Service References\LoginService\Login.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoginService\Login1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoginService\Login2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoginService\Login3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoginService\Login4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\LoginService\LP.WSC.WindowsHost.LoginService.booleanResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\LoginService\LP.WSC.WindowsHost.LoginService.LoginData.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Service References\LoginService\SCLogin.wsdl" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
@@ -279,55 +221,7 @@
     </BootstrapperPackage>
   </ItemGroup>
   <ItemGroup>
-    <WCFMetadataStorage Include="Service References\ConnectService\" />
-    <WCFMetadataStorage Include="Service References\CreditManagementService\" />
-    <WCFMetadataStorage Include="Service References\LoginService\" />
-  </ItemGroup>
-  <ItemGroup>
     <WebReferences Include="Web References\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CreditManagementService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CreditManagementService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\CreditManagementService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ConnectService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ConnectService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ConnectService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\ConnectService\Connect1.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\LoginService\Login.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\LoginService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\LoginService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Service References\LoginService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-      <SubType>Designer</SubType>
-    </None>
   </ItemGroup>
   <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

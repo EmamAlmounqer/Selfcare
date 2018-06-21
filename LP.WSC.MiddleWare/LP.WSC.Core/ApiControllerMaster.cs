@@ -24,8 +24,14 @@ namespace LP.WSC.Core.General
                         Content = new StringContent(JsonConvert.SerializeObject(response), Encoding.UTF8, "application/json")
                     };
 
+                if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
+                    HttpClientContext.Add("ResponseCode", ((WebAPIResponse)Convert.ChangeType(response, typeof(WebAPIResponse))).ErrorCode.ToString());
+
                 throw new HttpResponseException(badResponse);
             }
+
+            if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
+                HttpClientContext.Add("ResponseCode", "8");
             return response;
         }
     }
