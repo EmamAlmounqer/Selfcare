@@ -11,6 +11,10 @@ using System.ServiceModel;
 using LP.Core.Utilities.IO;
 using SocialMediaProxy;
 using LP.WSC.DataContracts;
+using System.Net.Http;
+using System.Net.Http.Headers;
+using Newtonsoft.Json.Linq;
+using VMKSAWSCWindowsHost;
 
 namespace LP.WSC.WindowsHost
 {
@@ -130,44 +134,79 @@ namespace LP.WSC.WindowsHost
 
         private static void LogoutUser(WSCEntities db, RegistrationLoginProvider regLoginProviderItem)
         {
+            PostEventData postEventData = new PostEventData();
+
             var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
 
             if (userSession != null)
             {
                 var SocialL = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == userSession.WSCAPISessionID);
-                if ( SocialL.APIValue == "True" && SocialL.APIKey == "IsSocialLogin")
+                if (SocialL.APIValue == "True" && SocialL.APIKey == "IsSocialLogin")
                 {
-                    ConnectService.ServicesLoginData serviceLoginResponse = null;
-                    using (ConnectService.SCConnectClient client = new ConnectService.SCConnectClient())
+                    string LoginID = string.Empty;
+
+                    using (HttpClient httpClient = new HttpClient())
                     {
-                        using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                        httpClient.BaseAddress = new Uri(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+                        httpClient.DefaultRequestHeaders.Accept.Clear();
+                        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+                        httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
+                        HttpResponseMessage connectResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["ConnectApiURL"], postEventData).Result;
+                        connectResponse.EnsureSuccessStatusCode();
+                        if (connectResponse.IsSuccessStatusCode)
                         {
-#pragma warning disable CS0618 // Type or member is obsolete
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
-#pragma warning restore CS0618 // Type or member is obsolete
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
-#pragma warning disable CS0618 // Type or member is obsolete
-                            serviceLoginResponse = client.Connect(ConfigurationSettings.AppSettings["usernameconnect"], ConfigurationSettings.AppSettings["passwordconnect"]);
-#pragma warning disable CS0618 // Type or member is obsolete
-#pragma warning restore CS0618 // Type or member is obsolete
-
-
+                            var result = connectResponse.Content.ReadAsStringAsync().Result;
+                            JObject jObject = JObject.Parse(result);
+                            LoginID = (string)jObject.SelectToken("LoginID");
+                            //httpClient.DefaultRequestHeaders.Add("LoginId", LoginID);
                         }
-#pragma warning restore CS0618 // Type or member is obsolete
+
+                    }
+                    //                    ConnectService.ServicesLoginData serviceLoginResponse = null;
+                    //                    using (ConnectService.SCConnectClient client = new ConnectService.SCConnectClient())
+                    //                    {
+                    //                        using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                    //                        {
+                    //#pragma warning disable CS0618 // Type or member is obsolete
+                    //                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
+                    //#pragma warning restore CS0618 // Type or member is obsolete
+                    //                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
+                    //#pragma warning disable CS0618 // Type or member is obsolete
+                    //                            serviceLoginResponse = client.Connect(ConfigurationSettings.AppSettings["usernameconnect"], ConfigurationSettings.AppSettings["passwordconnect"]);
+                    //#pragma warning disable CS0618 // Type or member is obsolete
+                    //#pragma warning restore CS0618 // Type or member is obsolete
+
+
+                    //}
+                    //#pragma warning restore CS0618 // Type or member is obsolete
+                    //}
+
+                    using (HttpClient httpClient = new HttpClient())
+                    {
+                        httpClient.BaseAddress = new Uri(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+                        httpClient.DefaultRequestHeaders.Accept.Clear();
+                        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                        httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginID);
+                        httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
+                        HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?" + userSession.WSCAPISessionID, postEventData).Result;
+                        LogoutResponse.EnsureSuccessStatusCode();
+
                     }
 
-                    using (LoginService.SCLoginClient service = new LoginService.SCLoginClient())
-                    {
-                        using (OperationContextScope scop = new OperationContextScope(service.InnerChannel))
-                        {
-#pragma warning disable CS0618 // Type or member is obsolete
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
-#pragma warning restore CS0618 // Type or member is obsolete
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
-                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
-                            service.LogOutSession(userSession.WSCAPISessionID);
-                        }
-                    }
+                    //                using (LoginService.SCLoginClient service = new LoginService.SCLoginClient())
+                    //                {
+                    //                    using (OperationContextScope scop = new OperationContextScope(service.InnerChannel))
+                    //                    {
+                    //#pragma warning disable CS0618 // Type or member is obsolete
+                    //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
+                    //#pragma warning restore CS0618 // Type or member is obsolete
+                    //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
+                    //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
+                    //                        service.LogOutSession(userSession.WSCAPISessionID);
+                    //                    }
+                    //                }
                 }
             }
         }

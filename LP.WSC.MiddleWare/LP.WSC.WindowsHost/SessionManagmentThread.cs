@@ -8,7 +8,10 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Diagnostics;
 using System.ServiceModel;
-
+using System.Net.Http;
+using System.Net.Http.Headers;
+using Newtonsoft.Json.Linq;
+using VMKSAWSCWindowsHost;
 
 namespace LP.WSC.WindowsHost
 {
@@ -38,27 +41,47 @@ namespace LP.WSC.WindowsHost
 
         protected override bool PeriodicCheck()
         {
+            PostEventData postEventData = new PostEventData();
             try
             {
-                ConnectService.ServicesLoginData serviceLoginResponse = null;
-                LoginService.booleanResult response = null;
+                //ConnectService.ServicesLoginData serviceLoginResponse = null;
+                //LoginService.booleanResult response = null;
+                string LoginID = string.Empty;
 
-                using (ConnectService.SCConnectClient client = new ConnectService.SCConnectClient())
+                using (HttpClient httpClient = new HttpClient())
                 {
-                    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                    httpClient.BaseAddress = new Uri(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+                    httpClient.DefaultRequestHeaders.Accept.Clear();
+                    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                    httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+                    httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
+                    HttpResponseMessage connectResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["ConnectApiURL"], postEventData).Result;
+                    connectResponse.EnsureSuccessStatusCode();
+                    if (connectResponse.IsSuccessStatusCode)
                     {
-#pragma warning disable CS0618 // Type or member is obsolete
-                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
-#pragma warning restore CS0618 // Type or member is obsolete
-                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
-#pragma warning disable CS0618 // Type or member is obsolete
-                        serviceLoginResponse = client.Connect(ConfigurationSettings.AppSettings["usernameconnect"], ConfigurationSettings.AppSettings["passwordconnect"]);
-#pragma warning disable CS0618 // Type or member is obsolete
-#pragma warning restore CS0618 // Type or member is obsolete
-                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
-#pragma warning restore CS0618 // Type or member is obsolete
+                        var result = connectResponse.Content.ReadAsStringAsync().Result;
+                        JObject jObject = JObject.Parse(result);
+                        LoginID = (string)jObject.SelectToken("LoginID");
+                        httpClient.DefaultRequestHeaders.Add("LoginId", LoginID);
                     }
+
                 }
+                //                using (ConnectService.SCConnectClient client = new ConnectService.SCConnectClient())
+                //                {
+                //                    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                //                    {
+                //#pragma warning disable CS0618 // Type or member is obsolete
+                //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
+                //#pragma warning restore CS0618 // Type or member is obsolete
+                //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
+                //#pragma warning disable CS0618 // Type or member is obsolete
+                //                        serviceLoginResponse = client.Connect(ConfigurationSettings.AppSettings["usernameconnect"], ConfigurationSettings.AppSettings["passwordconnect"]);
+                //#pragma warning disable CS0618 // Type or member is obsolete
+                //#pragma warning restore CS0618 // Type or member is obsolete
+                //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
+                //#pragma warning restore CS0618 // Type or member is obsolete
+                //                    }
+                //                }
                 // DebugMode();
                 using (WSCEntities db = new WSCEntities())
                 {
@@ -75,25 +98,45 @@ namespace LP.WSC.WindowsHost
                             var userSessions_Channels = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == se.WSCAPISessionID && z.APIKey == "ChannelID");
                             if (userSessions_Channels == null)
                             {
-                                using (LoginService.SCLoginClient service = new LoginService.SCLoginClient())
+
+                                using (HttpClient httpClient = new HttpClient())
                                 {
-                                    using (OperationContextScope scop = new OperationContextScope(service.InnerChannel))
+                                    httpClient.BaseAddress = new Uri(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+                                    httpClient.DefaultRequestHeaders.Accept.Clear();
+                                    httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                                    httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+                                    System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginID);
+                                    httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
+                                    HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?" + se.WSCAPISessionID, postEventData).Result;
+                                    LogoutResponse.EnsureSuccessStatusCode();
+                                    if (LogoutResponse.IsSuccessStatusCode)
                                     {
-#pragma warning disable CS0618 // Type or member is obsolete
-                                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
-#pragma warning restore CS0618 // Type or member is obsolete
-                                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
-                                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
-                                        response = service.LogOutSession(se.WSCAPISessionID);
-                                        if (response.Response.IsSuccess)
+                                        if (!string.IsNullOrEmpty(DeviceId) && !string.IsNullOrEmpty(RegId))
                                         {
-                                            if (!string.IsNullOrEmpty(DeviceId)&&!string.IsNullOrEmpty(RegId))
-                                            {
-                                                Core.Utilites.CommonUtilites.UpdateNotification(Convert.ToInt32(RegId), DeviceId, "LogOut");
-                                            }
+                                            Core.Utilites.CommonUtilites.UpdateNotification(Convert.ToInt32(RegId), DeviceId, "LogOut");
                                         }
                                     }
+
                                 }
+                                //                                using (LoginService.SCLoginClient service = new LoginService.SCLoginClient())
+                                //                                {
+                                //                                    using (OperationContextScope scop = new OperationContextScope(service.InnerChannel))
+                                //                                    {
+                                //#pragma warning disable CS0618 // Type or member is obsolete
+                                //                                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
+                                //#pragma warning restore CS0618 // Type or member is obsolete
+                                //                                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
+                                //                                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
+                                //                                        response = service.LogOutSession(se.WSCAPISessionID);
+                                //                                        if (response.Response.IsSuccess)
+                                //                                        {
+                                //                                            if (!string.IsNullOrEmpty(DeviceId) && !string.IsNullOrEmpty(RegId))
+                                //                                            {
+                                //                                                Core.Utilites.CommonUtilites.UpdateNotification(Convert.ToInt32(RegId), DeviceId, "LogOut");
+                                //                                            }
+                                //                                        }
+                                //                                    }
+                                //                                }
                             }
                             else
                             {
@@ -103,25 +146,45 @@ namespace LP.WSC.WindowsHost
 
                                 if (se.CreationDate.Value.AddMinutes(Convert.ToInt32(channel.LoginIDTimeOut)) < DateTime.Now)
                                 {
-                                    using (LoginService.SCLoginClient service = new LoginService.SCLoginClient())
+                                    using (HttpClient httpClient = new HttpClient())
                                     {
-                                        using (OperationContextScope scop = new OperationContextScope(service.InnerChannel))
+                                        httpClient.BaseAddress = new Uri(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+                                        httpClient.DefaultRequestHeaders.Accept.Clear();
+                                        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
+                                        httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+                                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginID);
+                                        httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
+                                        HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?" + se.WSCAPISessionID, postEventData).Result;
+                                        LogoutResponse.EnsureSuccessStatusCode();
+                                        if (LogoutResponse.IsSuccessStatusCode)
                                         {
-#pragma warning disable CS0618 // Type or member is obsolete
-                                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
-#pragma warning restore CS0618 // Type or member is obsolete
-                                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
-                                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
-                                            response = service.LogOutSession(se.WSCAPISessionID);
-                                            if (response.Response.IsSuccess)
+                                            if (!string.IsNullOrEmpty(DeviceId) && !string.IsNullOrEmpty(RegId))
                                             {
-                                                if (!string.IsNullOrEmpty(DeviceId) && !string.IsNullOrEmpty(RegId))
-                                                {
-                                                    Core.Utilites.CommonUtilites.UpdateNotification(Convert.ToInt32(RegId), DeviceId, "LogOut");
-                                                }
+                                                Core.Utilites.CommonUtilites.UpdateNotification(Convert.ToInt32(RegId), DeviceId, "LogOut");
                                             }
                                         }
+
                                     }
+
+                                    //                                    using (LoginService.SCLoginClient service = new LoginService.SCLoginClient())
+                                    //                                    {
+                                    //                                        using (OperationContextScope scop = new OperationContextScope(service.InnerChannel))
+                                    //                                        {
+                                    //#pragma warning disable CS0618 // Type or member is obsolete
+                                    //                                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
+                                    //#pragma warning restore CS0618 // Type or member is obsolete
+                                    //                                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
+                                    //                                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
+                                    //                                            response = service.LogOutSession(se.WSCAPISessionID);
+                                    //                                            if (response.Response.IsSuccess)
+                                    //                                            {
+                                    //                                                if (!string.IsNullOrEmpty(DeviceId) && !string.IsNullOrEmpty(RegId))
+                                    //                                                {
+                                    //                                                    Core.Utilites.CommonUtilites.UpdateNotification(Convert.ToInt32(RegId), DeviceId, "LogOut");
+                                    //                                                }
+                                    //                                            }
+                                    //                                        }
+                                    //                                    }
                                 }
                             }
                         }
