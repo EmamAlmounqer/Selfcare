@@ -55,7 +55,7 @@ namespace LP.WSC.WindowsHost
                     httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
                     httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
                     httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
-                    HttpResponseMessage connectResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["ConnectApiURL"], postEventData).Result;
+                    HttpResponseMessage connectResponse = httpClient.GetAsync(ConfigurationManager.AppSettings["ConnectApiURL"] + "?UserName=" + ConfigurationManager.AppSettings["usernameconnect"] + "&Password=" + ConfigurationManager.AppSettings["passwordconnect"]).Result;
                     connectResponse.EnsureSuccessStatusCode();
                     if (connectResponse.IsSuccessStatusCode)
                     {
@@ -107,7 +107,7 @@ namespace LP.WSC.WindowsHost
                                     httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
                                     System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginID);
                                     httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
-                                    HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?" + se.WSCAPISessionID, postEventData).Result;
+                                    HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?sessionId=" + se.WSCAPISessionID, postEventData).Result;
                                     LogoutResponse.EnsureSuccessStatusCode();
                                     if (LogoutResponse.IsSuccessStatusCode)
                                     {
@@ -154,7 +154,7 @@ namespace LP.WSC.WindowsHost
                                         httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
                                         System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginID);
                                         httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
-                                        HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?" + se.WSCAPISessionID, postEventData).Result;
+                                        HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?sessionId=" + se.WSCAPISessionID, postEventData).Result;
                                         LogoutResponse.EnsureSuccessStatusCode();
                                         if (LogoutResponse.IsSuccessStatusCode)
                                         {
