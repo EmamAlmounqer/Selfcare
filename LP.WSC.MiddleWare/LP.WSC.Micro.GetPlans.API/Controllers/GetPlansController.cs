@@ -13,9 +13,12 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.GetPlans.API.Controllers
 {
-    [RoutePrefix("GetPlans")]
+    [RoutePrefix("")]
     public class GetPlansController : ApiControllerMaster
     {
+        
+        [Route("GetCurrentPlans")]
+        [HttpGet]
         public CurrentPlansResponse GetCurrentPlans(string MSISDN)
         {
 
@@ -67,8 +70,9 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
+        [Route("Plans")]
         [HttpGet]
-        public AvailablePlansResponse GetAvailablePlans([FromUri]string MSISDN, [FromUri]string serviceTypes, [FromUri]bool includeVanityPlan)
+        public AvailablePlansResponse Plans([FromUri]string MSISDN, [FromUri]string serviceTypes, [FromUri]bool includeVanityPlan)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -142,7 +146,8 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
-
+        [Route("GetPackagePrice")]
+        [HttpGet]
         public PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs)
         {
             var outParam = new Dictionary<string, object>();
@@ -194,7 +199,8 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
-
+        [Route("GetAvailablePlansWithBundles")]
+        [HttpGet]
         public AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes)
         {
             var outParam = new Dictionary<string, object>();
@@ -247,7 +253,8 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
-
+        [Route("GetNextPlanRenewal")]
+        [HttpGet]
         public NextPlansRenewal GetNextPlanRenewal(string MSISDN)
         {
 
@@ -300,7 +307,8 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
-
+        [Route("IsEligibleForDoublingDataOffer")]
+        [HttpGet]
         public IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN)
         {
 

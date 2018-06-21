@@ -11,7 +11,7 @@ using LP.WSC.Micro.DataContact.CheckEmail;
 
 namespace LP.WSC.Micro.CheckEmail.API.Controllers
 {
-    [RoutePrefix("CheckEmail")]
+    [RoutePrefix("")]
     public class CheckEmailController : ApiControllerMaster
     {
         /// <summary>
@@ -19,8 +19,9 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
         /// </summary>
         /// <param name="email">email address</param>
         /// <returns></returns>
+        [Route("Check")]
         [HttpPost]
-        public CheckEmailResponse CheckEmail([FromUri]string email)
+        public CheckEmailResponse Check([FromUri]string email)
         {
             var param = new Dictionary<string, object>();
             param.Add("email", email);

@@ -16,8 +16,12 @@ namespace LP.WSC.Micro.Register.API
 
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
-                routeTemplate: "{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
+                routeTemplate: "{id}",
+                defaults: new
+                {
+                    controller = "Register",
+                    id = RouteParameter.Optional
+                }
             );
         }
     }

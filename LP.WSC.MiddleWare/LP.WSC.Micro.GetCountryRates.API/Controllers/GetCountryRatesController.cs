@@ -10,11 +10,12 @@ using System.ServiceModel;
 using VMSA.Common.AuditLog;
 namespace LP.WSC.Micro.GetCountryRates.API.Controllers
 {
-    [RoutePrefix("GetCountryRates")]
+    [RoutePrefix("")]
     public class GetCountryRatesController : ApiControllerMaster
     {
+        [Route("CountryRates")]
         [HttpGet]
-        public GetCountryRatesResponse GetCountryRates([FromUri]string iso3)
+        public GetCountryRatesResponse CountryRates([FromUri]string iso3)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "iso3", iso3 } };
@@ -85,8 +86,9 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
                 }
             }
         }
+        [Route("PlanCountries")]
         [HttpGet]
-        public GetInternationalPlanCountriesResponse GetInternationalPlanCountries([FromUri]string lang)
+        public GetInternationalPlanCountriesResponse PlanCountries([FromUri]string lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "lang", lang } };

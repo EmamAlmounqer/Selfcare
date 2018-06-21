@@ -676,8 +676,9 @@ namespace LP.WSC.Core.Utilites
                 DeliveryRequest delivery = null;
                 bool IsCustomerBlacklisted = false;
                 bool isSocialLogin = false;
-                Response = null;
-                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.ToLower() == FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower() && x.Value == true);
+                Response = null; //
+                string flagName = FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower();
+                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.Equals(flagName,StringComparison.OrdinalIgnoreCase)&& x.Value == true);
                 bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
 
                 if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))

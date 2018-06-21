@@ -228,7 +228,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             {
                 List<int> planID;
                 var userSelectedPlan = new UserSelectedPlan();
-                var UserSelectedBundle = new UserSelectedBundle();
+            string SRegID = RegID.ToString();
+            var UserSelectedBundle = new UserSelectedBundle();
+           
                 SubscriptionType SubscriptionTypeobj = new SubscriptionType();
                 SavedPlan result = new SavedPlan();
                 result.Promotion = null;
@@ -247,7 +249,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     if (registration != null && !string.IsNullOrEmpty(registration.ProductCode))
                         result.ProductCode = registration.ProductCode;
                     userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID);
-                    UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == RegID.ToString());
+                    UserSelectedBundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == SRegID);
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
                     if (bookednumber != null && bookednumber.PromotionID != null)
                         result.Promotion = GetPromotionEquation(bookednumber.PromoCode.PromoDiscount, RegID);

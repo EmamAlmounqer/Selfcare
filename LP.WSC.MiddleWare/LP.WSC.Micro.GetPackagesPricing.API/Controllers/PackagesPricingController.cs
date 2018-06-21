@@ -12,11 +12,12 @@ using System.ServiceModel;
 
 namespace LP.WSC.Micro.GetPackagesPricing.API.Controllers
 {
-    [RoutePrefix("PackagesPricing")]
+    [RoutePrefix("")]
     public class PackagesPricingController : ApiControllerMaster
     {
+        [Route("Pricing")]
         [HttpGet]
-        public GetPackagesData GetPackagesPricing([FromUri]string MSISDN)
+        public GetPackagesData Pricing([FromUri]string MSISDN)
         {
 
             var outParam = new Dictionary<string, object>();

@@ -14,14 +14,16 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
 {
-    [RoutePrefix("GetBookedNumbers")]
+    [RoutePrefix("")]
     public class GetBookedNumbersController : ApiControllerMaster
     {
-    
+
         /// <summary>
         /// to get committed reservation for specific user
         /// </summary>
         /// <returns></returns>
+        [Route("GetUserCommitedBookingNumbers")]
+        [HttpGet]
         public CommitedBookingNumbersResponse GetUserCommitedBookingNumbers()
         {
             var outParam = new Dictionary<string, object>();
@@ -74,6 +76,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get initial reservation for specific user
         /// </summary>
         /// <returns></returns>
+        [Route("GetUserInitialBookingNumbers")]
+        [HttpGet]
         public InitialBookingNumbersResponse GetUserInitialBookingNumbers()
         {
             var outParam = new Dictionary<string, object>();
@@ -129,6 +133,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get the number reserved for MNP process
         /// </summary>
         /// <returns></returns>
+        [Route("GetRandomNumberForMNP")]
+        [HttpGet]
         public GetRandomNumberDetailsResponse GetRandomNumberForMNP()
         {
             var outParam = new Dictionary<string, object>();
@@ -185,6 +191,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to check if the user has any committed number
         /// </summary>
         /// <returns></returns>
+        [Route("IsUserCommitedBookingNumbers")]
+        [HttpGet]
         public IsUserCommitedBookingNumbers IsUserCommitedBookingNumbers()
         {
             var outParam = new Dictionary<string, object>();
@@ -241,8 +249,9 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// </summary>
         /// <param name="reservationTypes">type of reservation</param>
         /// <returns></returns>
-        [HttpGet]
-        public GetMyNumbersResponse GetMyNumbers([FromUri]string reservationTypes)
+         [Route("MyNumber")]
+         [HttpGet]
+        public GetMyNumbersResponse MyNumber([FromUri]string reservationTypes)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();

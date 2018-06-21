@@ -10,11 +10,12 @@ using System.Net;
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
 {
-    [RoutePrefix("GetPreDefinedBundle")]
+    [RoutePrefix("")]
     public class GetPreDefinedBundleController : ApiControllerMaster
     {
+        [Route("Bundles")]
         [HttpGet]
-        public GetPreDefinedBundlesResponse GetPreDefinedBundles([FromUri]string MSISDN)
+        public GetPreDefinedBundlesResponse Bundles([FromUri]string MSISDN)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
@@ -30,7 +31,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
                         getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundles(MSISDN);
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundles");
-                        return getPreDefinedBundlesResponse;
+                       // return getPreDefinedBundlesResponse;
                     }
                 }
                 catch (SessionTimeOutException stoe)

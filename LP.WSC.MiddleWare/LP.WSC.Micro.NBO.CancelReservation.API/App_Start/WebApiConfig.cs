@@ -16,9 +16,14 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
 
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
-                routeTemplate: "{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
+                routeTemplate: "{id}",
+                defaults: new
+                {
+                    controller = "CancelReservation",
+                    id = RouteParameter.Optional
+                }
             );
+
         }
     }
 }

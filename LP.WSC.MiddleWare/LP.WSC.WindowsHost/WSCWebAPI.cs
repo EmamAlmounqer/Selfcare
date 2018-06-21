@@ -21,9 +21,9 @@ namespace VMKSAWSCWindowsHost
     {
     
 
-        readonly SessionManagmentThread _sessionManagmentThread = new SessionManagmentThread();
+      //  readonly SessionManagmentThread _sessionManagmentThread = new SessionManagmentThread();
         readonly NumberBooking _sessionperationNumberBooking = new NumberBooking();
-        readonly SocialUpdate _sessionSocialUpdate = new SocialUpdate();
+       // readonly SocialUpdate _sessionSocialUpdate = new SocialUpdate();
 
 
 
@@ -51,8 +51,8 @@ namespace VMKSAWSCWindowsHost
         {
             try
             {
-               _sessionManagmentThread.Start();
-               _sessionSocialUpdate.Start();
+             //  _sessionManagmentThread.Start();
+             //  _sessionSocialUpdate.Start();
 
              _sessionperationNumberBooking.Start();
 
@@ -82,17 +82,17 @@ namespace VMKSAWSCWindowsHost
                 ExitCode = 1; // Assume an error
                 #region -------------Stop Services -------------------------------
                 const int shutdownGracePeriodInMilliseconds = 25000;
-                _sessionManagmentThread.Stop(shutdownGracePeriodInMilliseconds);
-                _sessionSocialUpdate.Stop(shutdownGracePeriodInMilliseconds);
+                //_sessionManagmentThread.Stop(shutdownGracePeriodInMilliseconds);
+               // _sessionSocialUpdate.Stop(shutdownGracePeriodInMilliseconds);
                 _sessionperationNumberBooking.Stop(shutdownGracePeriodInMilliseconds);
                 #endregion
 
                 if (WaitHandle.WaitAll(new WaitHandle[]
                 {
                    
-                    _sessionManagmentThread.ShutdownCompletedEvent.WaitHandle,
+                  //  _sessionManagmentThread.ShutdownCompletedEvent.WaitHandle,
                     _sessionperationNumberBooking.ShutdownCompletedEvent.WaitHandle,
-                    _sessionSocialUpdate.ShutdownCompletedEvent.WaitHandle,
+                //    _sessionSocialUpdate.ShutdownCompletedEvent.WaitHandle,
                   },
                    shutdownGracePeriodInMilliseconds + 2000))
                 {
@@ -102,8 +102,8 @@ namespace VMKSAWSCWindowsHost
                 else
                 {
                    
-                    _sessionManagmentThread.Abort();
-                    _sessionSocialUpdate.Abort();
+                  //  _sessionManagmentThread.Abort();
+                 //   _sessionSocialUpdate.Abort();
                    _sessionperationNumberBooking.Abort();
                
                     LPLogger.Information(ServiceName + " could not stop in a timely manner. It was forced to terminate in the allowed timeframe.");

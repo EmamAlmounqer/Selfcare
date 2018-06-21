@@ -11,11 +11,12 @@ using System.ServiceModel;
 
 namespace LP.WSC.Micro.PasswordManagement.API.Controllers
 {
-    [RoutePrefix("SetPassword")]
+    [RoutePrefix("")]
     public class SetPasswordController : ApiControllerMaster
     {
+        [Route("Set")]
         [HttpPost]
-        public booleanResult SetPassword([FromUri]string email, [FromUri]string code, [FromUri]string newPassword, [FromUri]string lang)
+        public booleanResult Set([FromUri]string email, [FromUri]string code, [FromUri]string newPassword, [FromUri]string lang)
         {
             var param = new Dictionary<string, object>();
             param.Add("email", email);
@@ -34,7 +35,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                         returnParam.Response = wscOperation.SetPassword(email, code, newPassword, lang);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SetPassword");
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
