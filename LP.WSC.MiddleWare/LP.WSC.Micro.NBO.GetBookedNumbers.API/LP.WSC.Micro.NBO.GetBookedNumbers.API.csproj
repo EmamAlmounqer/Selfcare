@@ -64,7 +64,7 @@
     </Reference>
     <Reference Include="Newtonsoft.Json, Version=6.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>C:\Users\mohammads\Documents\LP.WSC.MiddleWare\LP.WSC.Micro.Connect\bin\Newtonsoft.Json.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.NBO.GetBookedNumbers-v2\bin\Newtonsoft.Json.dll</HintPath>
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
@@ -214,6 +214,9 @@
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

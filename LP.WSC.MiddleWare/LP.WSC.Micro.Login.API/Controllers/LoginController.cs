@@ -12,7 +12,7 @@ using System.ServiceModel;
 using VMSA.Common.AuditLog;
 namespace LP.WSC.Micro.Login.API.Controllers
 {
-    [RoutePrefix("Login")]
+    [RoutePrefix("")]
     public class LoginController : ApiControllerMaster
     {
         private ValidationMsg validationMsg;
@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
             validationMsg = new ValidationMsg();
 
         }
-
+        [Route("Login")]
         [HttpPost]
         public LoginData Login([FromUri] string Email, [FromUri]string Password, [FromUri]string Lang)
         {
@@ -97,6 +97,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+        [Route("LogOut")]
         [HttpGet]
         public booleanResult LogOut(bool AllSessions)
         {
@@ -155,6 +156,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+        [Route("LogOutSession")]
         [HttpGet]
         public booleanResult LogOutSession(string sessionId)
         {
@@ -213,6 +215,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+        [Route("UnRegistr")]
         [HttpGet]
         public booleanResult UnRegistr(string Email, string Password)
         {
@@ -268,6 +271,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                 }
             }
         }
+        [Route("DeviceID")]
         [HttpPost]
         public LoginData DeviceID([FromUri]string password)
         {
@@ -338,6 +342,157 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     return returnParam;
                 }
 
+            }
+        }
+        [Route("Social")]
+        [HttpPost]
+        public LoginData Social([FromUri]string token, [FromUri]SocialMediaType socialMediaType, [FromUri]string lang)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("token", token);
+            param.Add("socialMediaType", socialMediaType.ToString());
+            param.Add("lang", lang);
+            var outParam = new Dictionary<string, object>();
+            LoginData returnParam = new LoginData();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (LoginOperation connectOperation = new LoginOperation())
+                    {
+                        returnParam = connectOperation.SocialLogin(token, socialMediaType, lang);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SocialLogin");
+                        //  return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+        [Route("EmailByToken")]
+        [HttpGet]
+        public GetEmailByTokenResponse EmailByToken(string token, SocialMediaType socialMediaType)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("token", token);
+            param.Add("socialMediaType", socialMediaType.ToString());
+            var outParam = new Dictionary<string, object>();
+            GetEmailByTokenResponse returnParam = new GetEmailByTokenResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (LoginOperation loginOperation = new LoginOperation())
+                    {
+                        returnParam = loginOperation.GetEmailByToken(token, socialMediaType);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetEmailByToken");
+                        return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
             }
         }
     }
