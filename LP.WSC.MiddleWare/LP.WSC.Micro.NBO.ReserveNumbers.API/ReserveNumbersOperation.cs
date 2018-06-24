@@ -197,7 +197,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             int result = 0;
             string Email = null;
             int regId = -1;
-            if (ClientContext.Instance != null && (CallContext.GetData("Email") != null || CallContext.GetData("RegId") != null))
+            if (ClientContext.Instance != null && (!string.IsNullOrEmpty(HttpClientContext.Get("Email")) || !string.IsNullOrEmpty(HttpClientContext.Get("RegId"))))
             {
                 Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);

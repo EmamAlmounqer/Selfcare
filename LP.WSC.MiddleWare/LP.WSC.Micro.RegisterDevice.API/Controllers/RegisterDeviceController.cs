@@ -60,9 +60,9 @@ namespace LP.WSC.Micro.RegisterDevice.API.Controllers
         public booleanResult Register([FromUri]string Token)
             {
                 string DeviceID = string.Empty;
-                if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
-                    DeviceID = (string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 }
                 var outParam = new Dictionary<string, object>();
                 var param = new Dictionary<string, object> { { "Token", Token }, { "DeviceID", DeviceID } };

@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
         {
-            string DeviceId = (string)CallContext.GetData("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+            string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckEmailResponse checkemailresp = new CheckEmailResponse()
             {
                 Response = (new ValidationMsg())[ResponseCode.Success].Result

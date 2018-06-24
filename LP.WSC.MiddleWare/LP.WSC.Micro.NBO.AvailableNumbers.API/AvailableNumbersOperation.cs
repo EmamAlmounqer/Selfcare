@@ -34,10 +34,10 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             else
             {
                 string deviceID = string.Empty;
-                if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("Virgin-Device-Id")))
+                if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("Virgin-Device-Id")))
                 {
 
-                    deviceID = (string)CallContext.GetData("Virgin-Device-Id");
+                    deviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
                 }
                 HttpClientContext.Add("uniqueDeviceId", deviceID);
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

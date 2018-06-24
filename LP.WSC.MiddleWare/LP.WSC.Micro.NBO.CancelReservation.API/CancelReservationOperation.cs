@@ -33,9 +33,9 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                     regId = int.Parse(ClientContext.Instance["RegId"]);
                     user = db.Registration.FirstOrDefault(x => x.ID == regId);
                 }
-                else if (!string.IsNullOrEmpty((string)CallContext.GetData("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
-                    DeviceID = (string)CallContext.GetData("Virgin-Device-Id");
+                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
                     user = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     if (user != null)
                     {

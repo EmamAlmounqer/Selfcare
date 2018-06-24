@@ -51,11 +51,11 @@ namespace LP.WSC.Core.SessionsManagement
         }
         private static string GetSessionKey()
         {
-            return CallContext.GetData("APISessionId") + "Session";
+            return HttpClientContext.Get("APISessionId") + "Session";
         }
         private static string GetCommonSessionVarKey()
         {
-            return CallContext.GetData("APISessionId") + "CommonSessionVar";
+            return HttpClientContext.Get("APISessionId") + "CommonSessionVar";
         }
 
 
@@ -65,11 +65,11 @@ namespace LP.WSC.Core.SessionsManagement
             APISession retrievedValue;
             string searchKey = Key;
 
-            //    return    (APISession)CallContext.GetData(GetSessionKey());
+            //    return    (APISession)HttpClientContext.Get(GetSessionKey());
 
-            if (CallContext.GetData(GetSessionKey()) != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetSessionKey())))
             {
-                return (APISession)CallContext.GetData(GetSessionKey());
+                return (APISession)HttpClientContext.GetObject<APISession>(GetSessionKey());
             }
             else
             {
@@ -83,9 +83,9 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 string searchKey = string.Empty;
                 APISession retrievedValue;
-                if (CallContext.GetData("APISessionId") != null)
-                    if (CallContext.GetData(GetSessionKey()) != null)
-                        return (APISession)CallContext.GetData(GetSessionKey());
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get(GetSessionKey())))
+                        return (APISession)HttpClientContext.GetObject<APISession>(GetSessionKey());
 
                 return null;
                 //if (_apiSession.TryGetValue(searchKey, out retrievedValue))
@@ -100,8 +100,8 @@ namespace LP.WSC.Core.SessionsManagement
             set
             {
 
-                CallContext.LogicalSetData(GetSessionKey(), value);
-                //_apiSession.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), value,
+                HttpClientContext.Add(GetSessionKey(), value);
+                //_apiSession.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), value,
                 //                    (key, existingVal) =>
                 //                    {
                 //                        if (value == existingVal)
@@ -117,9 +117,9 @@ namespace LP.WSC.Core.SessionsManagement
         {
             try
             {
-                CallContext.FreeNamedDataSlot(APISessionId);
-                CallContext.FreeNamedDataSlot(GetCommonSessionVarKey());
-                CallContext.FreeNamedDataSlot(GetSessionKey());
+                //CallContext.FreeNamedDataSlot(APISessionId);
+                //CallContext.FreeNamedDataSlot(GetCommonSessionVarKey());
+                //CallContext.FreeNamedDataSlot(GetSessionKey());
                 Instance = new APISession();
             }
             catch { }
@@ -139,15 +139,15 @@ namespace LP.WSC.Core.SessionsManagement
         public static string InvokedMethodName()
         {
             CommonSessionVar retrievedValue;
-            //if (CallContext.GetData("APISessionId") == null)
+            //if (HttpClientContext.Get("APISessionId") == null)
             //    return null;
-            //string searchKey = CallContext.GetData("APISessionId").ToString();
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            //string searchKey = HttpClientContext.Get("APISessionId").ToString();
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._InvokedMethodName;
+                return ((CommonSessionVar)HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey()))._InvokedMethodName;
             }
-            else if (CallContext.GetData("MethodName") != null)
-                return (string)CallContext.GetData("MethodName");
+            else if (!string.IsNullOrEmpty(HttpClientContext.Get("MethodName")))
+                return (string)HttpClientContext.Get("MethodName");
             else
             {
                 return null;
@@ -157,12 +157,12 @@ namespace LP.WSC.Core.SessionsManagement
         public static bool Dirty()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 return false;
-            //    string searchKey = CallContext.GetData("APISessionId").ToString();
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            //    string searchKey = HttpClientContext.Get("APISessionId").ToString();
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._IsDirty;
+                return HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey())._IsDirty;
             }
             else
             {
@@ -173,12 +173,12 @@ namespace LP.WSC.Core.SessionsManagement
         public static bool IsValidMSISDN()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 return false;
-            //  string searchKey = CallContext.GetData("APISessionId").ToString();
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            //  string searchKey = HttpClientContext.Get("APISessionId").ToString();
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._IsValidMSISDN;
+                return ((CommonSessionVar)HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey()))._IsValidMSISDN;
             }
             else
             {
@@ -189,12 +189,12 @@ namespace LP.WSC.Core.SessionsManagement
         public static VMKSAAuthentication GetAuthInfo()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 return null;
-            //  string searchKey = CallContext.GetData("APISessionId").ToString();
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            //  string searchKey = HttpClientContext.Get("APISessionId").ToString();
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey())).auth;
+                return ((CommonSessionVar)HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey())).auth;
             }
             else
             {
@@ -205,13 +205,13 @@ namespace LP.WSC.Core.SessionsManagement
         public static ContantType ContantType()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 return LP.WSC.Core.SessionsManagement.ContantType.Json;
             ;
-            //     string searchKey = CallContext.GetData("APISessionId").ToString();
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            //     string searchKey = HttpClientContext.Get("APISessionId").ToString();
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._ContantType;
+                return ((CommonSessionVar)HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey()))._ContantType;
             }
             else
             {
@@ -222,12 +222,12 @@ namespace LP.WSC.Core.SessionsManagement
         public static bool FinishGetSession()
         {
             CommonSessionVar retrievedValue;
-            if (string.IsNullOrWhiteSpace((string)CallContext.GetData("APISessionId")))
+            if (string.IsNullOrWhiteSpace((string)HttpClientContext.Get("APISessionId")))
                 return true;
-            //   string searchKey = CallContext.GetData("APISessionId").ToString();
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            //   string searchKey = HttpClientContext.Get("APISessionId").ToString();
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._FinishGetSession;
+                return ((CommonSessionVar)HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey()))._FinishGetSession;
             }
             else
             {
@@ -238,12 +238,12 @@ namespace LP.WSC.Core.SessionsManagement
         public static string OSVersion()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 return null;
-            //   string searchKey = CallContext.GetData("APISessionId").ToString();
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            //   string searchKey = HttpClientContext.Get("APISessionId").ToString();
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._OSVersion;
+                return ((CommonSessionVar)HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey()))._OSVersion;
             }
             else
             {
@@ -254,13 +254,13 @@ namespace LP.WSC.Core.SessionsManagement
         public static string APISessionId()
         {
             CommonSessionVar retrievedValue;
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 return null;
-            //    string searchKey = CallContext.GetData("APISessionId").ToString();
+            //    string searchKey = HttpClientContext.Get("APISessionId").ToString();
 
-            if (CallContext.GetData(GetCommonSessionVarKey()) != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get(GetCommonSessionVarKey())))
             {
-                return ((CommonSessionVar)CallContext.GetData(GetCommonSessionVarKey()))._APISessionId;
+                return ((CommonSessionVar)HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey()))._APISessionId;
             }
             else
             {
@@ -270,25 +270,25 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void APISessionId(string value)
         {
-            if (CallContext.GetData("APISessionId") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
             {
 
 
-                var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+                var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._APISessionId = value;
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _APISessionId = value });
+                    HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { _APISessionId = value });
 
                 }
 
 
 
-                //_Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _APISessionId = value },
+                //_Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { _APISessionId = value },
                 //    (key, existingVal) =>
                 //    {
                 //        if (value != existingVal._APISessionId)
@@ -302,24 +302,24 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void SetAuthInfo(VMKSAAuthentication value)
         {
-            if (CallContext.GetData("APISessionId") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
             {
 
 
 
-                var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+                var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar).auth = value;
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { auth = value });
+                    HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { auth = value });
 
                 }
 
-                //_Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { auth = value },
+                //_Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { auth = value },
                 //    (key, existingVal) =>
                 //    {
                 //        existingVal.auth = value;
@@ -331,21 +331,21 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void OSVersion(string value)
         {
-            if (CallContext.GetData("APISessionId") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
             {
 
 
 
 
-                var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+                var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._OSVersion = value;
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _OSVersion = value });
+                    HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { _OSVersion = value });
 
                 }
 
@@ -353,7 +353,7 @@ namespace LP.WSC.Core.SessionsManagement
 
 
 
-                //_Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _OSVersion = value },
+                //_Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { _OSVersion = value },
                 //  (key, existingVal) =>
                 //  {
                 //      if (value != existingVal._OSVersion)
@@ -367,22 +367,22 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void FinishGetSession(bool value)
         {
-            if (CallContext.GetData("APISessionId") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
             {
                 //     new CommonSessionVar() { _FinishGetSession = value }
-                var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+                var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._FinishGetSession = value;
 
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _FinishGetSession = value });
+                    HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { _FinishGetSession = value });
 
                 }
-                //_Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _FinishGetSession = value },
+                //_Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { _FinishGetSession = value },
                 //(key, existingVal) =>
                 //{
                 //    if (value != existingVal._FinishGetSession)
@@ -396,21 +396,21 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void InvokedMethodName(string value)
         {
-            if (CallContext.GetData("APISessionId") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
             {
 
 
 
-                var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+                var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._InvokedMethodName = value;
 
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _InvokedMethodName = value });
+                    HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { _InvokedMethodName = value });
 
                 }
 
@@ -419,7 +419,7 @@ namespace LP.WSC.Core.SessionsManagement
 
 
 
-                // _Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _InvokedMethodName = value },
+                // _Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { _InvokedMethodName = value },
                 //(key, existingVal) =>
                 //{
                 //    if (value != existingVal._InvokedMethodName)
@@ -433,26 +433,26 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void Dirty(bool value)
         {
-            if (CallContext.GetData("APISessionId") == null)
+            if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 return;
 
 
 
-            var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+            var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
             if (CommonSessionVar != null)
             {
                 ((CommonSessionVar)CommonSessionVar)._IsDirty = value;
-                CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
             }
             else
             {
-                CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _IsDirty = value });
+                HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { _IsDirty = value });
 
             }
 
 
 
-            //      _Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _IsDirty = value },
+            //      _Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { _IsDirty = value },
             //(key, existingVal) =>
             //{
             //    if (value != existingVal._IsDirty)
@@ -465,26 +465,26 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void IsValidMSISDN(bool value)
         {
-            if (CallContext.GetData("APISessionId") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
             {
 
 
 
 
-                var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+                var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._IsValidMSISDN = value;
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _IsValidMSISDN = value });
+                    HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { _IsValidMSISDN = value });
 
                 }
 
 
-                //           _Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _IsValidMSISDN = value },
+                //           _Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { _IsValidMSISDN = value },
                 //(key, existingVal) =>
                 //{
                 //    if (value != existingVal._IsValidMSISDN)
@@ -498,23 +498,23 @@ namespace LP.WSC.Core.SessionsManagement
 
         public static void ContantType(ContantType value)
         {
-            if (CallContext.GetData("APISessionId") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
             {
 
-                var CommonSessionVar = CallContext.GetData(GetCommonSessionVarKey());
+                var CommonSessionVar = HttpClientContext.GetObject<CommonSessionVar>(GetCommonSessionVarKey());
                 if (CommonSessionVar != null)
                 {
                     ((CommonSessionVar)CommonSessionVar)._ContantType = value;
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), CommonSessionVar);
+                    HttpClientContext.Add(GetCommonSessionVarKey(), CommonSessionVar);
                 }
                 else
                 {
-                    CallContext.LogicalSetData(GetCommonSessionVarKey(), new CommonSessionVar() { _ContantType = value });
+                    HttpClientContext.Add(GetCommonSessionVarKey(), new CommonSessionVar() { _ContantType = value });
 
                 }
 
 
-                //            _Internal.AddOrUpdate(CallContext.GetData("APISessionId").ToString(), new CommonSessionVar() { _ContantType = value },
+                //            _Internal.AddOrUpdate(HttpClientContext.Get("APISessionId").ToString(), new CommonSessionVar() { _ContantType = value },
                 //(key, existingVal) =>
                 //{
                 //    if (value != existingVal._ContantType)
@@ -531,17 +531,32 @@ namespace LP.WSC.Core.SessionsManagement
     {
         public static void Add(string key, string value)
         {
-
-            CallContext.LogicalSetData(key, value);
-
+            if (HttpContext.Current.Items.Contains(key))
+                HttpContext.Current.Items[key] = value;
+            else
+                HttpContext.Current.Items.Add(key, value);// HttpClientContext.Add(key, value);
+        }
+        public static void Add(string key, object value)
+        {
+            if (HttpContext.Current.Items.Contains(key))
+                HttpContext.Current.Items[key] = value;
+            else
+                HttpContext.Current.Items.Add(key, value);// HttpClientContext.Add(key, value);
         }
         public static string Get(string key)
         {
-            return (CallContext.GetData(key) ?? "").ToString();
+            if (HttpContext.Current != null)
+                return (HttpContext.Current.Items[key] != null ? HttpContext.Current.Items[key] : "").ToString(); //return ((string)HttpClientContext.Get(key) ?? "");
+            else
+                return "";
         }
-
-
-
+        public static T GetObject<T>(string key) where T : new()
+        {
+            if (HttpContext.Current != null)
+                return HttpContext.Current.Items[key] == null ? new T() : (T)HttpContext.Current.Items[key]; //return ((string)HttpClientContext.Get(key) ?? "");
+            else
+                return new T();
+        }
     }
 }
 

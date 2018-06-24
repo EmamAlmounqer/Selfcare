@@ -11,6 +11,8 @@ using LP.WSC.Micro.DataContact.Connect;
 using System.ServiceModel;
 using System.ServiceModel.Activation;
 using VMSA.Common.AuditLog;
+using System.Web;
+
 namespace LP.WSC.Micro.Connect.API.Controllers
 {
     [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Required)]
@@ -27,6 +29,7 @@ namespace LP.WSC.Micro.Connect.API.Controllers
         [HttpGet]
         public ServicesLoginData Connect(string UserName, string Password)
         {
+         
             var param = new Dictionary<string, object>();
             param.Add("UserName", UserName);
             param.Add("Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)));

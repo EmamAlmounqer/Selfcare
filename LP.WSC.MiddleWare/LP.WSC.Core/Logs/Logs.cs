@@ -28,8 +28,8 @@ namespace LP.WSC.Core.Logs
             using (LogsEntities db = new LogsEntities())
             {
                 string InvokedMethodName = ClientContext.InvokedMethodName();
-                if (string.IsNullOrEmpty(InvokedMethodName) && (string)CallContext.GetData("MethodName") != null)
-                    InvokedMethodName = (string)CallContext.GetData("MethodName");
+                if (string.IsNullOrEmpty(InvokedMethodName) && !string.IsNullOrEmpty(HttpClientContext.Get("MethodName")))
+                    InvokedMethodName = (string)HttpClientContext.Get("MethodName");
 
                 StringBuilder details = new StringBuilder("");
                 string message = exception?.Message;
@@ -46,11 +46,11 @@ namespace LP.WSC.Core.Logs
                 }
                 Log LogObj = new Log();
                 //LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
-                LogObj.Channel = (string)CallContext.GetData("ChannelID") ?? "";
+                LogObj.Channel = (string)HttpClientContext.Get("ChannelID") ?? "";
                 LogObj.DateTime = DateTime.Now;
                 LogObj.Server = System.Environment.MachineName;
                 //LogObj.SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"];
-                LogObj.SessionID = (string)CallContext.GetData("SessionId");
+                LogObj.SessionID = (string)HttpClientContext.Get("SessionId");
                 if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                 {
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);

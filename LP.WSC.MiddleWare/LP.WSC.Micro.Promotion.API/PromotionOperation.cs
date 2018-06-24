@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.Promotion.API
                     Response.Response = (new ValidationMsg())[ResponseCode.Blocked].Result;
                     return Response;
                 }
-                string DeviceID = DeviceID = (string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                string DeviceID = DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 Response.Promotion = PromotionObj.ValidateAndReservePromoCode(promoCode, idNumber, DeviceID, Convert.ToInt32(ClientContext.Instance["RegId"]), out code);
 
                 if (code == 0)
