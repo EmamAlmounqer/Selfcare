@@ -11,11 +11,17 @@ using LP.WSC.DataAccess;
 using MailChimpHelper;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
-
+using System.Net.Http;
+using System.Net.Http.Headers;
+using Newtonsoft.Json.Linq;
+using VMKSAWSCWindowsHost;
+using RestSharp;
+using Newtonsoft.Json;
 namespace LP.WSC.WindowsHost
 {
     internal class NumberBooking : LP.Core.Utilities.IO.FileSystemWatcherService
     {
+        
         private string ReservationCustomerNumber = ConfigurationManager.AppSettings.Get("RESERVATION_CUSTOMERNO");
         protected override string ServiceConfigurationName
         {
@@ -292,4 +298,5 @@ namespace LP.WSC.WindowsHost
 
     
     }
+
 }

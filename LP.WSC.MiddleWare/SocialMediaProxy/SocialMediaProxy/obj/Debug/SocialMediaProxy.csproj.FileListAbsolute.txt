@@ -225,3 +225,4 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Z
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.csprojResolveAssemblyReference.cache
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.pdb
+D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.csprojResolveAssemblyReference.cache
