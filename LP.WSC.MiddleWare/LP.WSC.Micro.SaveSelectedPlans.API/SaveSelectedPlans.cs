@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             {
                 bool DiscountFlag = false;
                 SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
-                string deviceId =(string)CallContext.GetData("Virgin-Device-Id") /*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                string deviceId =(string)HttpClientContext.Get("Virgin-Device-Id") /*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                 List<@params> param = new List<@params>();
                 string Url = string.Empty;
@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 result.Promotion = null;
                 PlanPrice planprice = null;
                 List<SavedPlan> SavedPlans = new List<SavedPlan>();
-                string deviceId = (string)CallContext.GetData("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 if (RegID == 0 && string.IsNullOrWhiteSpace(deviceId))
                 {
                     responseCode = 3;

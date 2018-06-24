@@ -73,7 +73,7 @@ namespace LP.WSC.Core.SessionsManagement
 
             if (MethodName.ToLower() != "StartNewSession" && filterContext.Request.Headers.Contains("SessionId"))
             {
-                if (CallContext.GetData("APISessionId") != null)
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                 {
                     //    HttpContext.Current.Items.Add("APISessionId", "Unauthorized");
                 }
@@ -82,15 +82,15 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 if (MethodName.ToLower() == "StartNewSession")
                 {
-                    if (CallContext.GetData("APISessionId") == null)
+                    if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
                     {
                         if (string.IsNullOrWhiteSpace(filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SessionId").Value.FirstOrDefault()?.ToString()))
                         {
-                            CallContext.LogicalSetData("APISessionId", Guid.NewGuid().ToString());
+                            HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());
                         }
                         else
-                            CallContext.LogicalSetData("APISessionId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SessionId").Value.FirstOrDefault()?.ToString());
-                        ClientContext.APISessionId(CallContext.GetData("APISessionId").ToString());
+                            HttpClientContext.Add("APISessionId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SessionId").Value.FirstOrDefault()?.ToString());
+                        ClientContext.APISessionId(HttpClientContext.Get("APISessionId").ToString());
                     }
                 }
 
@@ -129,17 +129,16 @@ namespace LP.WSC.Core.SessionsManagement
 
         public override void OnActionExecuted(HttpActionExecutedContext filterContext)
         {
-            ClientContext.ClearSession(CallContext.GetData("APISessionId")?.ToString());
-            CallContext.FreeNamedDataSlot("APISessionId");
-            CallContext.FreeNamedDataSlot("IsSuccess");
-            CallContext.FreeNamedDataSlot("MethodName");
-            CallContext.FreeNamedDataSlot("SecTokn");
-            CallContext.FreeNamedDataSlot("ChannelID");
-            CallContext.FreeNamedDataSlot("UserIP");
-            CallContext.FreeNamedDataSlot("AppVersion");
-            CallContext.FreeNamedDataSlot("LoginId");
             var MethodName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 1];
             AfterCall(MethodName);
+            //ClientContext.ClearSession(HttpClientContext.Get("APISessionId")?.ToString());
+            //CallContext.FreeNamedDataSlot("APISessionId");
+            //CallContext.FreeNamedDataSlot("IsSuccess");
+            //CallContext.FreeNamedDataSlot("MethodName");
+            //CallContext.FreeNamedDataSlot("SecTokn");
+            //CallContext.FreeNamedDataSlot("ChannelID");
+            //CallContext.FreeNamedDataSlot("UserIP");
+            //CallContext.FreeNamedDataSlot("AppVersion");
         }
 
         //public override void OnResultExecuting(HttpActionExecutedContext filterContext)
@@ -161,44 +160,44 @@ namespace LP.WSC.Core.SessionsManagement
 
             VMKSAAuthentication auth = null;
 
-            CallContext.LogicalSetData("MethodName", MethodName);
+            HttpClientContext.Add("MethodName", MethodName);
 
-            CallContext.LogicalSetData("SCModule", filterContext.Request.RequestUri.Segments[1].Split('/')[0]);
+            HttpClientContext.Add("SCModule", filterContext.Request.RequestUri.Segments[1].Split('/')[0]);
 
             if (!filterContext.Request.Headers.Contains("SecTokn"))
             {
-                CallContext.LogicalSetData("APISessionId", "Unauthorized");
+                HttpClientContext.Add("APISessionId", "Unauthorized");
                 return new object();
             }
             else
             {
-                CallContext.LogicalSetData("SecTokn", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SecTokn").Value.FirstOrDefault());
+                HttpClientContext.Add("SecTokn", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SecTokn").Value.FirstOrDefault());
             }
 
             if (filterContext.Request.Headers.Contains("Virgin-Device-Id"))
             {
-                CallContext.LogicalSetData("Virgin-Device-Id", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Device-Id").Value.FirstOrDefault());
+                HttpClientContext.Add("Virgin-Device-Id", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Device-Id").Value.FirstOrDefault());
             }
 
             string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "ChannelID").Value.FirstOrDefault();
 
             if (!filterContext.Request.Headers.Contains("ChannelID") || !(channel.Trim().ToLower() == "ios" || channel.Trim().ToLower() == "android" || channel.Trim().ToLower() == "web"))
             {
-                CallContext.LogicalSetData("ChannelID", "Web");
+                HttpClientContext.Add("ChannelID", "Web");
                 //ClientContext.InvokedMethodName(operationName);
                 //return new object();
             }
             else
             {
-                CallContext.LogicalSetData("ChannelID", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "ChannelID").Value.FirstOrDefault());/* WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/
+                HttpClientContext.Add("ChannelID", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "ChannelID").Value.FirstOrDefault());/* WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/
             }
 
 
             if (MethodName.ToLower() == "connect")
             {
-                //CallContext.LogicalSetData("APISessionId", string.Format("{0}({1})", Guid.NewGuid().ToString(), "connect"));
+                //HttpClientContext.Add("APISessionId", string.Format("{0}({1})", Guid.NewGuid().ToString(), "connect"));
 
-                //ClientContext.APISessionId(CallContext.GetData("APISessionId").ToString());
+                //ClientContext.APISessionId(HttpClientContext.Get("APISessionId").ToString());
                 //ClientContext.Instance = new APISession();
                 //ClientContext.Instance.SetWSCSession(new DicCollection());
                 //ClientContext.InvokedMethodName(operationName);
@@ -206,19 +205,19 @@ namespace LP.WSC.Core.SessionsManagement
             }
             if (!filterContext.Request.Headers.Contains("UserIP"))
             {
-                CallContext.LogicalSetData("UserIP", "Unauthorized");
+                HttpClientContext.Add("UserIP", "Unauthorized");
                 ClientContext.InvokedMethodName(operationName);
                 return new object();
             }
             else
             {
-                CallContext.LogicalSetData("UserIP", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "UserIP").Value.FirstOrDefault());
+                HttpClientContext.Add("UserIP", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "UserIP").Value.FirstOrDefault());
             }
 
 
             if (filterContext.Request.Headers.Contains("AppVersion"))
             {
-                CallContext.LogicalSetData("AppVersion", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "AppVersion").Value.FirstOrDefault());
+                HttpClientContext.Add("AppVersion", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "AppVersion").Value.FirstOrDefault());
             }
 
 
@@ -226,19 +225,19 @@ namespace LP.WSC.Core.SessionsManagement
             if (!filterContext.Request.Headers.Contains("LoginId"))
             {
                 if (MethodName.ToLower() != "getplansandpricingtable" && MethodName.ToLower() != "senddirectlink")
-                    CallContext.LogicalSetData("APISessionId", "Unauthorized");
+                    HttpClientContext.Add("APISessionId", "Unauthorized");
                 return new object();
             }
             else
             {
-                CallContext.LogicalSetData("LoginId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "LoginId"));
+                HttpClientContext.Add("LoginId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "LoginId"));
 
                 var LoginID = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "LoginId").Value.FirstOrDefault();
 
                 auth = VMKSAAuthentication.DecryptToken(LoginID);
                 if (auth == null)
                 {
-                    CallContext.LogicalSetData("APISessionId", "Unauthorized");
+                    HttpClientContext.Add("APISessionId", "Unauthorized");
                     return new object();
                 }
                 DateTime authExpireTime;
@@ -248,24 +247,24 @@ namespace LP.WSC.Core.SessionsManagement
                 //   DateTime authExpireTime = Convert.ToDateTime();
                 if (authExpireTime <= DateTime.Now)
                 {
-                    CallContext.LogicalSetData("APISessionId", "LoginIdExpire");
+                    HttpClientContext.Add("APISessionId", "LoginIdExpire");
                     return new object();
                 }
                 //if (auth.IpAddress != GetIpAddress())
                 //{
-                //    CallContext.LogicalSetData("APISessionId", "LoginIDNotBelog");
+                //    HttpClientContext.Add("APISessionId", "LoginIDNotBelog");
                 //    return new object();
                 //}
-                if (auth.ChannelToken != CallContext.GetData("SecTokn").ToString())
+                if (auth.ChannelToken != HttpClientContext.Get("SecTokn").ToString())
                 {
-                    CallContext.LogicalSetData("APISessionId", "Unauthorized");
+                    HttpClientContext.Add("APISessionId", "Unauthorized");
                     return new object();
                 }
             }
 
             if (filterContext.Request.Headers.Contains("SessionId") && MethodName.ToLower() != "login")
             {
-                CallContext.LogicalSetData("APISessionId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SessionId").Value.FirstOrDefault());
+                HttpClientContext.Add("APISessionId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SessionId").Value.FirstOrDefault());
 
 
                 ClientContext.APISessionId(filterContext.Request.Headers.FirstOrDefault(z => z.Key == "SessionId").Value.FirstOrDefault());
@@ -285,21 +284,21 @@ namespace LP.WSC.Core.SessionsManagement
             }
             else if (MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail")
             {
-                if (CallContext.GetData("APISessionId") == null)
-                    CallContext.LogicalSetData("APISessionId", Guid.NewGuid().ToString());
-                ClientContext.APISessionId(CallContext.GetData("APISessionId").ToString());
+                if (string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")))
+                    HttpClientContext.Add("APISessionId", Guid.NewGuid().ToString());
+                ClientContext.APISessionId(HttpClientContext.Get("APISessionId").ToString());
                 ClientContext.Instance = new APISession();
                 ClientContext.Instance.SetWSCSession(new DicCollection());
                 ClientContext.InvokedMethodName(operationName);
                 ClientContext.SetAuthInfo(auth);
             }
 
-            if (CallContext.GetData("APISessionId") != null && !(MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "checkemail"))
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("APISessionId")) && !(MethodName.ToLower() == "login" || MethodName.ToLower() == "sociallogin" || MethodName.ToLower() == "sendresetpasswordemail" || MethodName.ToLower() == "checkemail"))
             {
-                if (!SecurityManagement.DeviceWithSessionBinding.CheckDeviceWithSessionBinding(CallContext.GetData("APISessionId").ToString(), (string)CallContext.GetData("Virgin-Device-Id")))
+                if (!SecurityManagement.DeviceWithSessionBinding.CheckDeviceWithSessionBinding(HttpClientContext.Get("APISessionId").ToString(), (string)HttpClientContext.Get("Virgin-Device-Id")))
                 {
                     UnAuthorizedException s1 = new UnAuthorizedException(ResponseCode.Invalidinput_value);
-                    CallContext.LogicalSetData("APISessionId", "devicewithsessionnotbinding");
+                    HttpClientContext.Add("APISessionId", "devicewithsessionnotbinding");
                 }
             }
 
@@ -312,7 +311,6 @@ namespace LP.WSC.Core.SessionsManagement
             return new object();
         }
 
-
         public void AfterCall(string operationName/*, object returnValue*/)
         {
             PostEventData postEventData = new PostEventData();
@@ -320,10 +318,12 @@ namespace LP.WSC.Core.SessionsManagement
             string uniqueDeviceId = string.Empty;
             try
             {
-                if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                {
-                    uniqueDeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                }
+                if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
+                    uniqueDeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
+                //if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                //{
+                //    uniqueDeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                //}
             }
             catch { };
 

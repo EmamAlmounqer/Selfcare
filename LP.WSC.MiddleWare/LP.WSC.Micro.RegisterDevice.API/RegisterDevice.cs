@@ -24,9 +24,9 @@ namespace LP.WSC.Micro.RegisterDevice.API
         public bool DeviceRegistration(string Token, string DeviceID)
         {
             string ChannelID = "";
-            if ((string)CallContext.GetData("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
+            if ((string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
             {
-                ChannelID = (string)CallContext.GetData("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/;
+                ChannelID = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/;
             }
             using (WSCEntities db = new WSCEntities())
             {

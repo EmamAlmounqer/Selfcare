@@ -176,9 +176,9 @@ namespace LP.WSC.Micro.PasswordManagement.API
         {
             string ChannelID = "";
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
-            if ((string)CallContext.GetData("ChannelID")/*(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
+            if ((string)HttpClientContext.Get("ChannelID")/*(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
             {
-                ChannelID = (string)CallContext.GetData("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/;
+                ChannelID = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/;
             }
             using (var db = new WSCEntities())
             {

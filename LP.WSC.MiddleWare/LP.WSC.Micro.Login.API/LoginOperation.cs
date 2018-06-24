@@ -48,7 +48,7 @@ namespace LP.WSC.Micro.Login.API
         {
             booleanResult result = new booleanResult();
             WSCAPISession userSessions = null;
-            string DeviceId = (string)CallContext.GetData("Virgin-Device-Id");//WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+            string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");//WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
             using (WSCEntities db = new WSCEntities())
             {
                 userSessions = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId");
@@ -236,9 +236,9 @@ namespace LP.WSC.Micro.Login.API
                             ClientContext.Instance = new APISession();
                         ClientContext.Instance.Add("RegId", user.ID.ToString());
 
-                        if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("ChannelID")))
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
                         {
-                            ClientContext.Instance.Add("ChannelID", (string)CallContext.GetData("ChannelID"));
+                            ClientContext.Instance.Add("ChannelID", (string)HttpClientContext.Get("ChannelID"));
                             //ClientContext.Instance.Add("ChannelID", System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]);
                         }
                         else
@@ -248,9 +248,9 @@ namespace LP.WSC.Micro.Login.API
 
                         ClientContext.Instance.Add("Email", Email);
                         ClientContext.Instance.Add("IsConnected", "True");
-                        if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("AppVersion")))
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("AppVersion")))
                         {
-                            ClientContext.Instance.Add("AppVersion", (string)CallContext.GetData("AppVersion"));
+                            ClientContext.Instance.Add("AppVersion", (string)HttpClientContext.Get("AppVersion"));
                         }
                         string BookedNumber = string.Empty;
                         Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.initial);
@@ -259,11 +259,11 @@ namespace LP.WSC.Micro.Login.API
 
                         HttpClientContext.Add("BookedNumber", BookedNumber);
 
-                        if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("Virgin-Device-Id")))
+                        if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("Virgin-Device-Id")))
                         {
-                            ClientContext.Instance.Add("DeviceID", (string)CallContext.GetData("Virgin-Device-Id"));
+                            ClientContext.Instance.Add("DeviceID", (string)HttpClientContext.Get("Virgin-Device-Id"));
 
-                            string deviceId = (string)CallContext.GetData("Virgin-Device-Id");
+                            string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
 
                             new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
                             new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login")).Start();
@@ -296,9 +296,9 @@ namespace LP.WSC.Micro.Login.API
                         {
 
                             string ChannelID = "Android";
-                            if ((string)CallContext.GetData("ChannelID") != null)
+                            if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
                             {
-                                ChannelID = (string)CallContext.GetData("ChannelID").ToString();
+                                ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
                             }
                             string DeviceID = string.Empty;
                             //if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
@@ -333,7 +333,7 @@ namespace LP.WSC.Micro.Login.API
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
             RegexUtilities regUtil = new RegexUtilities();
-            if (string.IsNullOrEmpty((string)CallContext.GetData("Virgin-Device-Id")))
+            if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
             {
                 logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
                 return logindata;
@@ -430,12 +430,12 @@ namespace LP.WSC.Micro.Login.API
         {
             using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
             {
-                string SecTokn = (string)CallContext.GetData("SecTokn") ?? "";
-                string UserIP = (string)CallContext.GetData("UserIP") ?? "";
-                string LoginId = (string)CallContext.GetData("LoginId") ?? "";
-                string DeviceId = (string)CallContext.GetData("Virgin-Device-Id") ?? "";
+                string SecTokn = (string)HttpClientContext.Get("SecTokn") ?? "";
+                string UserIP = (string)HttpClientContext.Get("UserIP") ?? "";
+                string LoginId = (string)HttpClientContext.Get("LoginId") ?? "";
+                string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") ?? "";
 
-                //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", (string)CallContext.GetData("LoginId") ?? "");
+                //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", (string)HttpClientContext.Get("LoginId") ?? "");
 
                 using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
                 {
@@ -576,9 +576,9 @@ namespace LP.WSC.Micro.Login.API
             string DeviceId = string.Empty;
             string ChannelID = "Web";
             int registrationID = 0;
-            if (!string.IsNullOrEmpty((string)CallContext.GetData("Virgin-Device-Id")))
+            if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
             {
-                DeviceId = (string)CallContext.GetData("Virgin-Device-Id");
+                DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
             }
             AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = SocialLoginResult.email });
             if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || AddCusomer.Data.ContactId == null || AddCusomer.Data.AccountNo == null)
@@ -586,9 +586,9 @@ namespace LP.WSC.Micro.Login.API
                 LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in SocialRegistration  , Email=" + SocialLoginResult.email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
                 return -1;
             }
-            if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("ChannelID")))
+            if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("ChannelID")))
             {
-                ChannelID = (string)CallContext.GetData("ChannelID");
+                ChannelID = (string)HttpClientContext.Get("ChannelID");
             }
             using (var db = new WSCEntities())
             {
@@ -969,10 +969,10 @@ namespace LP.WSC.Micro.Login.API
 
         public LoginData LoginByDeviceID(string password)
         {
-            string NewSessionId = CallContext.GetData("APISessionId").ToString();
+            string NewSessionId = HttpClientContext.Get("APISessionId").ToString();
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
-            if (string.IsNullOrEmpty((string)CallContext.GetData("Virgin-Device-Id")))
+            if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
             {
                 logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
                 return logindata;
@@ -983,10 +983,10 @@ namespace LP.WSC.Micro.Login.API
                 if (ClientContext.Instance == null)
                     ClientContext.Instance = new APISession();
                 string ChannelID = string.Empty;
-                ChannelID = string.IsNullOrEmpty((string)CallContext.GetData("ChannelID")) ? "Web" : (string)CallContext.GetData("ChannelID");
+                ChannelID = string.IsNullOrEmpty((string)HttpClientContext.Get("ChannelID")) ? "Web" : (string)HttpClientContext.Get("ChannelID");
                 string deviceId = string.Empty;
-                deviceId = (string)CallContext.GetData("Virgin-Device-Id");
-                ClientContext.Instance.Add("DeviceID", (string)CallContext.GetData("Virgin-Device-Id"));
+                deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
+                ClientContext.Instance.Add("DeviceID", (string)HttpClientContext.Get("Virgin-Device-Id"));
                 var user = db.Registration.Where(z => z.DeviceId.Equals(deviceId, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true && z.Email.Trim() == "").FirstOrDefault();
                 if (!string.IsNullOrWhiteSpace(password))
                 {
@@ -1012,9 +1012,9 @@ namespace LP.WSC.Micro.Login.API
                 ClientContext.Instance.Add("IsConnected", "True");
                 ClientContext.Instance.Add("DeviceID", deviceId);
 
-                if (!string.IsNullOrWhiteSpace((string)CallContext.GetData("AppVersion")))
+                if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("AppVersion")))
                 {
-                    ClientContext.Instance.Add("AppVersion", (string)CallContext.GetData("AppVersion"));
+                    ClientContext.Instance.Add("AppVersion", (string)HttpClientContext.Get("AppVersion"));
                 }
                 userdata.JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "";
                 userdata.force_3ds = Convert.ToBoolean(Force_3ds);

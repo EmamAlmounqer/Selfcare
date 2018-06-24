@@ -100,9 +100,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     responseCode = Reserve(MSISDN, registrationTbl, Email, lang, db, true, out _bookingCode, out reservationDate);
                     return true;
                 }
-                else if (!string.IsNullOrEmpty((string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
-                    DeviceID = (string)CallContext.GetData("Virgin-Device-Id");
+                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
                     registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && string.IsNullOrEmpty(x.Email));
                     if (registrationTbl == null)
                     {
@@ -182,7 +182,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId);
 
-                string DeviceID = (string)CallContext.GetData("Virgin-Device-Id");/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/
+                string DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/
 
                 if (string.IsNullOrEmpty(DeviceID) && registrationTbl == null)
                 {
@@ -192,7 +192,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 
                 else if (!string.IsNullOrEmpty(DeviceID) && registrationTbl == null)
                 {
-                    DeviceID = (string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                     registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && string.IsNullOrEmpty(x.Email));
                     if (registrationTbl == null)
                     {
@@ -392,7 +392,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.NumberBookingCode = bookingCode;
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
-            booked_numbers.UserIP = (string)CallContext.GetData("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
+            booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
             booked_numbers.VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category;
             booked_numbers.Language = lang;
             db.Booked_Numbers.Add(booked_numbers);
@@ -539,7 +539,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 int regId = -1;
                 string deviceID = null;
                 responseCode = 0;
-                deviceID = (string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                deviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                 {
                     regId = Convert.ToInt32(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
@@ -586,14 +586,14 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     else
                     {
                         responseCode = 11;
-                        LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers-numberCollection-NULL", "DeviceID =" + (string)CallContext.GetData("Virgin-Device-Id"));
+                        LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers-numberCollection-NULL", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id"));
                         return false;
                     }
                 }
                 else
                 {
                     responseCode = 12;
-                    LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)CallContext.GetData("Virgin-Device-Id") + " Message:" + numberCollection.Message);
+                    LP.WSC.Core.Logs.Logs.IntegrationError("ReservRandomNumber-GetRandomNumbers", "DeviceID =" + (string)HttpClientContext.Get("Virgin-Device-Id") + " Message:" + numberCollection.Message);
                     return false;
                 }
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
@@ -603,7 +603,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     bookedNumber = GetUserInitialBookedNumbers(regId);
                     return true;
                 }
-                else if (!string.IsNullOrEmpty((string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
 
                     //registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == deviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");

@@ -29,7 +29,7 @@ namespace LP.WSC.Micro.Connect.API
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.WSCAPIUsers.Where(z => z.UserName.Equals(UserName, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
-                string channelID = (string)CallContext.GetData("ChannelID");/*HttpContext.Current.Items["ChannelID"].ToString();*/
+                string channelID = (string)HttpClientContext.Get("ChannelID");/*HttpContext.Current.Items["ChannelID"].ToString();*/
                 var channel = db.SCChannels.Where(z => z.ID.Equals(channelID, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
                 if (user == null)
                 {
@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.Connect.API
                 }
                 else
                 {
-                    if (user.Password == Password && (string)CallContext.GetData("SecTokn")/*HttpContext.Current.Items["SecTokn"].ToString()*/ == user.SCChannels.ChannelToken)
+                    if (user.Password == Password && (string)HttpClientContext.Get("SecTokn")/*HttpContext.Current.Items["SecTokn"].ToString()*/ == user.SCChannels.ChannelToken)
                     {
                         VMKSAAuthentication auth = new VMKSAAuthentication()
                         {
@@ -75,10 +75,10 @@ namespace LP.WSC.Micro.Connect.API
         {
             //var props = OperationContext.Current.IncomingMessageProperties;
             //var endpointProperty = props[RemoteEndpointMessageProperty.Name] as RemoteEndpointMessageProperty;
-            if (CallContext.GetData("UserIP") != null)
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("UserIP")))
             {
                 //return endpointProperty.Address;
-                return (string)CallContext.GetData("UserIP");
+                return (string)HttpClientContext.Get("UserIP");
             }
             return "127.0.0.1";
         }
