@@ -287,6 +287,7 @@ private string NotificationAPIs = System.Configuration.ConfigurationManager.AppS
                 DateTime authExpireTime;
                 authExpireTime = DateTime.ParseExact(auth.ExpiryTime, "MM/dd/yyyy HH:mm:ss", null);
                 //DateTime.TryParseExact(auth.ExpiryTime, "MM/dd/yyyy HH:mm:ss", null,
+
                 //                   DateTimeStyles.None, out authExpireTime);
              //   DateTime authExpireTime = Convert.ToDateTime();
                 if (authExpireTime <= DateTime.Now)

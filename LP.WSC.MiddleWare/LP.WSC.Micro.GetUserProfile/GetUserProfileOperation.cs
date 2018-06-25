@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.GetUserProfile
                 string email = Email;
                 using (WSCEntities db = new WSCEntities())
                 {
-                    var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase)||z.ID==regId) && z.IsActive).FirstOrDefault();
+                    var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) || z.ID == regId) && z.IsActive).FirstOrDefault();
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
@@ -65,7 +65,7 @@ namespace LP.WSC.Micro.GetUserProfile
                             JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
-                           // FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
+                            // FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
 
                         };
                         using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
@@ -203,16 +203,16 @@ namespace LP.WSC.Micro.GetUserProfile
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
-                Response.Status = (int)CommonUtilites.GetFlowStatus(regid,out customerData);
+                Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
                 using (WSCEntities db = new WSCEntities())
                 {
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     Response.force_3ds = Convert.ToBoolean(Force_3ds);
                     foreach (var item in flowStatusFlags)
                     {
-                        if(item.ID < Response.Status)
-                            Response.FlowStatusFlages.Add( item.FlagsName, true);
-                        else if(item.ID == Response.Status)
+                        if (item.ID < Response.Status)
+                            Response.FlowStatusFlages.Add(item.FlagsName, true);
+                        else if (item.ID == Response.Status)
                             Response.FlowStatusFlages.Add(item.FlagsName, true);
                         else
                             Response.FlowStatusFlages.Add(item.FlagsName, false);
@@ -312,9 +312,5 @@ namespace LP.WSC.Micro.GetUserProfile
 
         }
 
-
-      
-
-
     }
-}   
+}
