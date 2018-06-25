@@ -47,8 +47,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
         public RegisterCreditCardWithVerificationResults RegisterCCWVerificationPayFort(string regid, string ALIAS, string customerName, out ResponseCode responseCode)
         {
             int regId = Convert.ToInt32(regid);
-            string userIp = (string)CallContext.GetData("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
-            string ChannelID = /*System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/(string)CallContext.GetData("ChannelID") ?? "Web";
+            string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
+            string ChannelID = /*System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/(string)HttpClientContext.Get("ChannelID") ?? "Web";
             customerName = HttpUtility.UrlDecode(customerName);
             RegisterCreditCardWithVerificationResults CreditCard = new RegisterCreditCardWithVerificationResults();
             using (WSCEntities db = new WSCEntities())
@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     responseCode = ResponseCode.FAILED;
                     return CreditCard;
                 }
-                HttpClientContext.Add("uniqueDeviceId", /*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/(string)CallContext.GetData("Virgin-Device-Id"));
+                HttpClientContext.Add("uniqueDeviceId", /*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/(string)HttpClientContext.Get("Virgin-Device-Id"));
             }
             return CreditCard;
         }
@@ -207,9 +207,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             decimal amount = 0;
             var paymentgateway = new PaymentGateWayAPIs();
             customerName = HttpUtility.UrlDecode(customerName);
-            string userIp = (string)CallContext.GetData("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
+            string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
             string emailAddresss = ClientContext.Instance["Email"];
-            string ChannelID = (string)CallContext.GetData("ChannelID")/* System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/ ?? "Web";
+            string ChannelID = (string)HttpClientContext.Get("ChannelID")/* System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/ ?? "Web";
             string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
             Booked_Numbers initialToChangeNumber = null;
@@ -305,7 +305,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA).Name;
                     }
                     HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                    deviceId = (string)CallContext.GetData("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                    deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                     if (PlanIDs.Count == 0 || PlanIDs == null)
                     {
                         responseCode = ResponseCode.NoPlansSelected;

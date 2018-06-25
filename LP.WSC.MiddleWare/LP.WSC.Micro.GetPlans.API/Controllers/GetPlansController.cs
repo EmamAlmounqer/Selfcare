@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
             CurrentPlansResponse returnParam = new CurrentPlansResponse();
-
+            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -36,36 +36,58 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.GetCurrentPlans(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentPlans");
-                       return returnParam;
+                      // return returnParam;
                     }
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (UnAuthorizedException e)
                 {
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (Exception ex)
                 {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
             }
@@ -316,7 +338,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
 
             IsEligibleForDoublingDataOffer returnParam = new IsEligibleForDoublingDataOffer();
-
+            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -326,37 +348,58 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.IsEligibleForDoublingDataOffer(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsEligibleForDoublingDataOffer");
-                        return returnParam;
+                       // return returnParam;
                     }
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+
                     returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (UnAuthorizedException e)
                 {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (Exception ex)
                 {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
             }

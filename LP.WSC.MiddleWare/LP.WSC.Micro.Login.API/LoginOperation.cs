@@ -75,11 +75,11 @@ namespace LP.WSC.Micro.Login.API
         public booleanResult LogOut(bool AllSessions)
         {
             int RegId = 0;
-            string DeviceId = ClientContext.Instance["Virgin-Device-Id"];
+            string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*ClientContext.Instance["Virgin-Device-Id"]*/;
             if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            if (HttpContext.Current.Items["APISessionId"] != null)
-                LogOutSession(HttpContext.Current.Items["APISessionId"].ToString());
+            if ((string)HttpClientContext.Get("APISessionId") != null)
+                LogOutSession((string)HttpClientContext.Get("APISessionId")/*HttpContext.Current.Items["APISessionId"]*/.ToString());
             if (ClientContext.Instance != null)
                 ClientContext.Instance.Clear();
             if (DeviceId != null && RegId != 0)
