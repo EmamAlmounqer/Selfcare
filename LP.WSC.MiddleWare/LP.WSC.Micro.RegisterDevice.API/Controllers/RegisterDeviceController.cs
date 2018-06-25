@@ -10,6 +10,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.RegisterDevice;
 using VMSA.Common.AuditLog;
 using System.Runtime.Remoting.Messaging;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.RegisterDevice.API.Controllers
 {
