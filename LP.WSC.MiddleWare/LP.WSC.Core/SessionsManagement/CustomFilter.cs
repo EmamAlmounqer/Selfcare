@@ -112,8 +112,15 @@ namespace LP.WSC.Core.SessionsManagement
                 //    ClientContext.APISessionId(context.IncomingRequest.Headers["SessionId"]);
                 //}
 
-                string userAgentInfo = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "User-Agent").Value.FirstOrDefault()?.ToString();
-                if (userAgentInfo != null)
+                string userAgentInfo = string.Empty;
+                try
+                {
+                    userAgentInfo = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "User-Agent").Value.FirstOrDefault()?.ToString();
+                }
+                catch
+                {
+                }
+                if (!string.IsNullOrEmpty(userAgentInfo))
                     ClientContext.OSVersion(userAgentInfo);
 
                 //    }
