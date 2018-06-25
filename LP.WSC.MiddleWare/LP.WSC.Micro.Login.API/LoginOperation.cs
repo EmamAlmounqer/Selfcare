@@ -1085,6 +1085,23 @@ namespace LP.WSC.Micro.Login.API
                 return getEmailByTokenResponse;
             }
         }
+
+        public string GetEmailByMSISD(string MSISDN)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                return db.Registration.Where(z => z.PrimaryMSISDN.Equals(MSISDN, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault().Email;
+
+                //if (user != null)
+                //{
+                //    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
+                //    {
+
+
+                //    }
+                //}
+            }
+        }
     }
 }
 

@@ -534,14 +534,14 @@ namespace LP.WSC.Core.SessionsManagement
             if (HttpContext.Current.Items.Contains(key))
                 HttpContext.Current.Items[key] = value;
             else
-                HttpContext.Current.Items.Add(key, value);// HttpClientContext.Add(key, value);
+                HttpContext.Current.Items.Add(key, value);
         }
         public static void Add(string key, object value)
         {
             if (HttpContext.Current.Items.Contains(key))
                 HttpContext.Current.Items[key] = value;
             else
-                HttpContext.Current.Items.Add(key, value);// HttpClientContext.Add(key, value);
+                HttpContext.Current.Items.Add(key, value);
         }
         public static string Get(string key)
         {

@@ -20,7 +20,7 @@ namespace LP.WSC.Core.General
     public class ApiControllerMaster : ApiController
     {
 
-        public T SendResponse<T>(T response, HttpStatusCode statusCode = HttpStatusCode.OK)
+        protected T SendResponse<T>(T response, HttpStatusCode statusCode = HttpStatusCode.OK)
         {
             if (statusCode != HttpStatusCode.OK)
             {
