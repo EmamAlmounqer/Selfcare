@@ -56,10 +56,10 @@ namespace LP.WSC.Micro.GetUserProfile.API
                         msisdn = GetActivatedNumber(user.ID);
                         Core.CRMIntegration.ReadCustomerResponse customerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
-                       
-                        
+
+
                         userdata = new UserProfileData()
-                        { 
+                        {
                             EmailAddress = email,
                             IsEmailVerified = user.IsEmailVerified,
                             force_3ds = Convert.ToBoolean(Force_3ds),
@@ -248,7 +248,7 @@ namespace LP.WSC.Micro.GetUserProfile.API
             }
             else
             {
-                string deviceId = (string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                string deviceId = HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 if (string.IsNullOrEmpty(deviceId))
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;

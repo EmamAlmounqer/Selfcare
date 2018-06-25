@@ -201,7 +201,6 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             {
                 Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-
             }
 
             BookedNumber bookingnumber = new BookedNumber();
