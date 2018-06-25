@@ -15,6 +15,9 @@ using System.Net.Http;
 using System.Net.Http.Headers;
 using Newtonsoft.Json.Linq;
 using VMKSAWSCWindowsHost;
+using System.Runtime.Remoting.Messaging;
+using RestSharp;
+using Newtonsoft.Json;
 
 namespace LP.WSC.WindowsHost
 {
@@ -131,84 +134,65 @@ namespace LP.WSC.WindowsHost
                 return true;
             }
         }
-
+        public class Connectobject
+        {
+            public string LoginID { get; set; }
+        }
+       
         private static void LogoutUser(WSCEntities db, RegistrationLoginProvider regLoginProviderItem)
         {
             PostEventData postEventData = new PostEventData();
-
+            string RegId = (string)CallContext.GetData("RegId");
+            string DeviceId = (string)CallContext.GetData("RegId");
             var userSession = db.WSCAPISession.FirstOrDefault(z => z.APIValue == regLoginProviderItem.RegId.ToString() && z.APIKey == "RegId");
 
             if (userSession != null)
             {
+
                 var SocialL = db.WSCAPISession.FirstOrDefault(z => z.WSCAPISessionID == userSession.WSCAPISessionID);
                 if (SocialL.APIValue == "True" && SocialL.APIKey == "IsSocialLogin")
                 {
-                    string LoginID = string.Empty;
-
-                    using (HttpClient httpClient = new HttpClient())
-                    {
-                        httpClient.BaseAddress = new Uri(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
-                        httpClient.DefaultRequestHeaders.Accept.Clear();
-                        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                        httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
-                        httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
-                        HttpResponseMessage connectResponse = httpClient.GetAsync(ConfigurationManager.AppSettings["ConnectApiURL"] + "?UserName=" + ConfigurationManager.AppSettings["usernameconnect"] + "&Password=" + ConfigurationManager.AppSettings["passwordconnect"]).Result;
-                        connectResponse.EnsureSuccessStatusCode();
-                        if (connectResponse.IsSuccessStatusCode)
-                        {
-                            var result = connectResponse.Content.ReadAsStringAsync().Result;
-                            JObject jObject = JObject.Parse(result);
-                            LoginID = (string)jObject.SelectToken("LoginID");
-                            //httpClient.DefaultRequestHeaders.Add("LoginId", LoginID);
-                        }
-
-                    }
-                    //                    ConnectService.ServicesLoginData serviceLoginResponse = null;
-                    //                    using (ConnectService.SCConnectClient client = new ConnectService.SCConnectClient())
-                    //                    {
-                    //                        using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
-                    //                        {
-                    //#pragma warning disable CS0618 // Type or member is obsolete
-                    //                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
-                    //#pragma warning restore CS0618 // Type or member is obsolete
-                    //                            System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
-                    //#pragma warning disable CS0618 // Type or member is obsolete
-                    //                            serviceLoginResponse = client.Connect(ConfigurationSettings.AppSettings["usernameconnect"], ConfigurationSettings.AppSettings["passwordconnect"]);
-                    //#pragma warning disable CS0618 // Type or member is obsolete
-                    //#pragma warning restore CS0618 // Type or member is obsolete
-
-
-                    //}
-                    //#pragma warning restore CS0618 // Type or member is obsolete
-                    //}
-
-                    using (HttpClient httpClient = new HttpClient())
-                    {
-                        httpClient.BaseAddress = new Uri(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
-                        httpClient.DefaultRequestHeaders.Accept.Clear();
-                        httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
-                        httpClient.DefaultRequestHeaders.Add("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
-                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginID);
-                        httpClient.DefaultRequestHeaders.Add("UserIP", "UserIP");
-                        HttpResponseMessage LogoutResponse = httpClient.PostAsJsonAsync(ConfigurationManager.AppSettings["LogoutApiURL"] + "?sessionId=" + userSession.WSCAPISessionID, postEventData).Result;
-                        LogoutResponse.EnsureSuccessStatusCode();
-
-                    }
-
-                    //                using (LoginService.SCLoginClient service = new LoginService.SCLoginClient())
-                    //                {
-                    //                    using (OperationContextScope scop = new OperationContextScope(service.InnerChannel))
-                    //                    {
-                    //#pragma warning disable CS0618 // Type or member is obsolete
-                    //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", ConfigurationSettings.AppSettings["SecTokn"]);
-                    //#pragma warning restore CS0618 // Type or member is obsolete
-                    //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", serviceLoginResponse.LoginID);
-                    //                        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", "UserIP");
-                    //                        service.LogOutSession(userSession.WSCAPISessionID);
-                    //                    }
-                    //                }
+                    string LoginId = string.Empty;
+                    LoginId= Connect();
+                    LogOut(LoginId, userSession);
+                    
                 }
             }
+        }
+
+        private static string Connect()
+        {
+            IRestResponse response = null;
+            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConnectApiURL"], Method.GET);
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+            request.AddHeader("UserIP", "10.10.10.10");
+            request.AddHeader("ChannelID", "Web");
+            request.AddParameter("UserName", ConfigurationManager.AppSettings["usernameconnect"]);
+            request.AddParameter("Password", ConfigurationManager.AppSettings["passwordconnect"]);
+            response = client.Execute(request);
+            Connectobject connectobject = JsonConvert.DeserializeObject<Connectobject>(response.Content);
+            if (response.IsSuccessful)
+            {
+                return connectobject.LoginID;
+            }
+            return string.Empty;
+        }
+
+        private static void LogOut(string LoginId, WSCAPISession WSCAPISession)
+        {
+            IRestResponse response = null;
+            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["LogoutApiURL"], Method.GET);
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
+            request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+            request.AddHeader("UserIP", "10.10.10.10");
+            request.AddHeader("ChannelID", "Web");
+            request.AddHeader("LoginId", LoginId);
+            response = client.Execute(request);
+  
         }
 
         protected override void ProcessFile(LPFileInfo lpFileInfo)

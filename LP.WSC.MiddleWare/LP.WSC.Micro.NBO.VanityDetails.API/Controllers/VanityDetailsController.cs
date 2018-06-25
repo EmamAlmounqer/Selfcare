@@ -12,13 +12,13 @@ using LP.WSC.Micro.DataContract.NBO.VanityDetails;
 
 namespace LP.WSC.Micro.NBO.VanityDetails.API.Controllers
 {
-    [RoutePrefix("VanityDetails")]
+    [RoutePrefix("")]
     public class VanityDetailsController : ApiControllerMaster
     {
         #region Public Methods
-
+        [Route("VanityDetails")]
         [HttpGet]
-        public VanityDetailsResponse GetVanityDetails()
+        public VanityDetailsResponse VanityDetails()
         {
             VanityDetailsResponse returnParam = new VanityDetailsResponse();
             VanityPlansDetails vanityPlans = new VanityPlansDetails();

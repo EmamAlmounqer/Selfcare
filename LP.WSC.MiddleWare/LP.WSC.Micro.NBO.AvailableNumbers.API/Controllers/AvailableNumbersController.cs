@@ -13,9 +13,10 @@ using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.NBO.AvailableNumbers.API.Controllers
 {
-    [RoutePrefix("AvailableNumbers")]
+    [RoutePrefix("")]
     public class AvailableNumbersController : ApiControllerMaster
     {
+        [Route("Available")]
         [HttpGet]
         public AvailableNumbersWithVanityLevelResponse Available([FromUri]int pageSize, [FromUri] string vanityLevelIDs)
         {

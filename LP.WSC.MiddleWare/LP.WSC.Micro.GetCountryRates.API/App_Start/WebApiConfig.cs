@@ -16,8 +16,12 @@ namespace LP.WSC.Micro.GetCountryRates.API
 
             config.Routes.MapHttpRoute(
                 name: "DefaultApi",
-                routeTemplate: "{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
+                routeTemplate: "{id}",
+                defaults: new
+                {
+                    controller = "GetCountryRates",
+                    id = RouteParameter.Optional
+                }
             );
         }
     }

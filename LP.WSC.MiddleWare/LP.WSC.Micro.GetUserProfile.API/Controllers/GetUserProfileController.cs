@@ -20,8 +20,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpGet]
-        [Route("GetUserProfile")]
-        public LoginData GetUserProfile()
+        [Route("Profile")]
+        public LoginData Profile()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
@@ -122,7 +122,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.Controllers
                         audit.NotifyOutputParameters(outParam, "", "GetFlowStatus");
                         // return returnParam;
                        // var statusCode = returnParam.FlowStatusFlages == null || !returnParam.FlowStatusFlages.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
-                        return SendResponse(returnParam, HttpStatusCode.OK);
+                      //  return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
                 catch (FaultException ex)

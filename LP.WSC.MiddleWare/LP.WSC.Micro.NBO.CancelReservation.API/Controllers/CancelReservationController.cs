@@ -11,11 +11,12 @@ using VMSA.Common.AuditLog;
 
 namespace LP.WSC.Micro.NBO.CancelReservation.API.Controllers
 {
-    [RoutePrefix("CancelReservation")]
+    [RoutePrefix("")]
     public class CancelReservationController : ApiControllerMaster
     {
+        [Route("Cancel")]
         [HttpPost]
-        public booleanResult CancelReservation([FromUri]string MSISDN)
+        public booleanResult Cancel([FromUri]string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -30,7 +31,7 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API.Controllers
                         returnParam = opration.CancelReservation(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CancelReservation");
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)

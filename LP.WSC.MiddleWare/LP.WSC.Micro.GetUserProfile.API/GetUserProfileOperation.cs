@@ -10,6 +10,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.PlanServices;
+using System.Runtime.Remoting.Messaging;
 
 namespace LP.WSC.Micro.GetUserProfile.API
 {
@@ -55,15 +56,17 @@ namespace LP.WSC.Micro.GetUserProfile.API
                         msisdn = GetActivatedNumber(user.ID);
                         Core.CRMIntegration.ReadCustomerResponse customerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
+                       
+                        
                         userdata = new UserProfileData()
-                        {
+                        { 
                             EmailAddress = email,
                             IsEmailVerified = user.IsEmailVerified,
                             force_3ds = Convert.ToBoolean(Force_3ds),
                             isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
                             isPasswordSet = !string.IsNullOrEmpty(user.Password) ? true : false,
                             UID = user.ID,
-                            JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
+                            JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : " ",
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
                             // FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
@@ -245,7 +248,7 @@ namespace LP.WSC.Micro.GetUserProfile.API
             }
             else
             {
-                string deviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                string deviceId = (string)CallContext.GetData("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                 if (string.IsNullOrEmpty(deviceId))
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;

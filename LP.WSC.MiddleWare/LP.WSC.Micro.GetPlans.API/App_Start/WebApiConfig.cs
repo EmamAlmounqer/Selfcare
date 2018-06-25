@@ -15,10 +15,15 @@ namespace LP.WSC.Micro.GetPlans.API
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(
-                name: "DefaultApi",
-                routeTemplate: "{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
-            );
+                 name: "DefaultApi",
+                 routeTemplate: "{id}",
+                 defaults: new
+                 {
+                     controller = "GetPlans",
+                     id = RouteParameter.Optional
+                 }
+             );
+
         }
     }
 }

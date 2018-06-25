@@ -14,11 +14,12 @@ using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
 {
-    [RoutePrefix("SaveSelectedPlans")]
+    [RoutePrefix("")]
     public class SaveSelectedPlansController : ApiControllerMaster
     {
+        [Route("Saved")]
         [HttpGet]
-        public SavedPlanResponse GetSavedPlans()
+        public SavedPlanResponse Saved()
         {
 
             var outParam = new Dictionary<string, object>();
@@ -91,8 +92,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 }
             }
         }
+        [Route("SaveSelected")]
         [HttpPost]
-        public SaveSelectedPlanResponse SaveSelectedPlans([FromUri]string selectedSubscriptionTypeIDs)
+        public SaveSelectedPlanResponse SaveSelected([FromUri]string selectedSubscriptionTypeIDs)
         {
 
             var outParam = new Dictionary<string, object>();

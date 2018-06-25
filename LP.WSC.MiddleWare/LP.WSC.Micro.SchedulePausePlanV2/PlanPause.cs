@@ -353,7 +353,7 @@ namespace LP.WSC.Micro.PlanPauseV2
         {
             try
             {
-                using (Termination.SCTerminationClient client = new Termination.SCTerminationClient())
+                using (LP.WSC.Micro.PlanPauseV2.Termination.SCTerminationClient client = new Termination.SCTerminationClient())
                 {
                     string SecTokn = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
                     string UserIP = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";

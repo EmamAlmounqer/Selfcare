@@ -16,7 +16,7 @@ using System.Web;
 namespace LP.WSC.Micro.Connect.API.Controllers
 {
     [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Required)]
-    [RoutePrefix("Connect")]
+    [RoutePrefix("")]
     public class ConnectController : ApiControllerMaster
     {
         /// <summary>
@@ -25,6 +25,7 @@ namespace LP.WSC.Micro.Connect.API.Controllers
         /// <param name="UserName">UserName</param>
         /// <param name="Password">Password</param>
         /// <returns></returns>
+        [Route("Connect")]
         [HttpGet]
         public ServicesLoginData Connect(string UserName, string Password)
         {

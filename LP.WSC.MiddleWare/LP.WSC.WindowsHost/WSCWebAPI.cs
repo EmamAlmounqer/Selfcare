@@ -51,10 +51,12 @@ namespace VMKSAWSCWindowsHost
         {
             try
             {
-               _sessionManagmentThread.Start();
-               _sessionSocialUpdate.Start();
+                _sessionSocialUpdate.Start();
 
-             _sessionperationNumberBooking.Start();
+              //  _sessionManagmentThread.Start();
+         
+
+            // _sessionperationNumberBooking.Start();
 
                 LPLogger.Information(ServiceName + " Started successfully.");
 
@@ -83,7 +85,7 @@ namespace VMKSAWSCWindowsHost
                 #region -------------Stop Services -------------------------------
                 const int shutdownGracePeriodInMilliseconds = 25000;
                 _sessionManagmentThread.Stop(shutdownGracePeriodInMilliseconds);
-                _sessionSocialUpdate.Stop(shutdownGracePeriodInMilliseconds);
+               // _sessionSocialUpdate.Stop(shutdownGracePeriodInMilliseconds);
                 _sessionperationNumberBooking.Stop(shutdownGracePeriodInMilliseconds);
                 #endregion
 
@@ -92,7 +94,7 @@ namespace VMKSAWSCWindowsHost
                    
                     _sessionManagmentThread.ShutdownCompletedEvent.WaitHandle,
                     _sessionperationNumberBooking.ShutdownCompletedEvent.WaitHandle,
-                    _sessionSocialUpdate.ShutdownCompletedEvent.WaitHandle,
+                //    _sessionSocialUpdate.ShutdownCompletedEvent.WaitHandle,
                   },
                    shutdownGracePeriodInMilliseconds + 2000))
                 {
@@ -102,8 +104,8 @@ namespace VMKSAWSCWindowsHost
                 else
                 {
                    
-                    _sessionManagmentThread.Abort();
-                    _sessionSocialUpdate.Abort();
+                  _sessionManagmentThread.Abort();
+                 //   _sessionSocialUpdate.Abort();
                    _sessionperationNumberBooking.Abort();
                
                     LPLogger.Information(ServiceName + " could not stop in a timely manner. It was forced to terminate in the allowed timeframe.");

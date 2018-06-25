@@ -15,10 +15,14 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             config.MapHttpAttributeRoutes();
 
             config.Routes.MapHttpRoute(
-                name: "DefaultApi",
-                routeTemplate: "{controller}/{id}",
-                defaults: new { id = RouteParameter.Optional }
-            );
+                 name: "DefaultApi",
+                 routeTemplate: "{id}",
+                 defaults: new
+                 {
+                     controller = "GetBookedNumbers",
+                     id = RouteParameter.Optional
+                 }
+             );
         }
     }
 }

@@ -14,7 +14,7 @@ using VMSA.Common.AuditLog;
 namespace LP.WSC.Micro.Register.API.Controllers
 {
     [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Required)]
-    [RoutePrefix("Register")]
+    [RoutePrefix("")]
     public class RegisterController : ApiControllerMaster
     {
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -24,6 +24,8 @@ namespace LP.WSC.Micro.Register.API.Controllers
         /// <param name="Email">email address</param>
         /// <param name="Key">code</param>
         /// <returns></returns>
+        [Route("ConfirmRegistrationEmail")]
+        [HttpGet]
         public booleanResult ConfirmRegistrationEmail(string Email, string Key)
         {
             var outParam = new Dictionary<string, object>();
@@ -111,6 +113,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
         /// <param name="DeviceID">DeviceID</param>
         /// <param name="isSocial">isSocial</param>
         /// <returns></returns>
+        [Route("Register")]
         [HttpPost]
         public booleanResult Register([FromUri]string Email, [FromUri]string password, [FromUri]string lang, [FromUri]string ChannelID, [FromUri]string DeviceID, [FromUri]bool isSocial)
         {
@@ -136,11 +139,20 @@ namespace LP.WSC.Micro.Register.API.Controllers
 
                 }
                 catch (Exception ex)
+
                 {
-                    booleanResult result = new booleanResult();
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-                    return result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //booleanResult result = new booleanResult();
+        //LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+        //return result;
+
+
                 }
                 if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
@@ -160,6 +172,8 @@ namespace LP.WSC.Micro.Register.API.Controllers
         /// <param name="Email">email address</param>
         /// <param name="RegistarionId">registration Id</param>
         /// <returns></returns>
+        [Route("SendVerifyCodeToEmail")]
+        [HttpGet]
         public booleanResult SendVerifyCodeToEmail(string Email, int? RegistarionId)
         {
             var outParam = new Dictionary<string, object>();

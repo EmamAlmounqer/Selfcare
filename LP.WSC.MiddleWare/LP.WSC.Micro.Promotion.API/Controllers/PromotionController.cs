@@ -11,7 +11,7 @@ using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.Promotion;
 namespace LP.WSC.Micro.Promotion.API.Controllers
 {
-    [RoutePrefix("Promotion")]
+    [RoutePrefix("")]
     public class PromotionController : ApiControllerMaster
     {
         [HttpGet]
@@ -68,8 +68,8 @@ namespace LP.WSC.Micro.Promotion.API.Controllers
             }
         }
         [HttpPost]
-        [Route("ValidateAndReservePromoCode")]
-        public ValidateAndReservePromoCodeResponse ValidateAndReservePromoCode([FromUri]string promoCode, [FromUri]string idNumber)
+        [Route("ValidateAndReserve")]
+        public ValidateAndReservePromoCodeResponse ValidateAndReserve([FromUri]string promoCode, [FromUri]string idNumber)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "PromoCode", promoCode }, { "idNumber", idNumber } };
@@ -142,8 +142,8 @@ namespace LP.WSC.Micro.Promotion.API.Controllers
             }
         }
         [HttpPost]
-        [Route("ValidatePromoCode")]
-        public ValidatePromoCode ValidatePromoCode([FromUri]string promoCode)
+        [Route("Validate")]
+        public ValidatePromoCode Validate([FromUri]string promoCode)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "PromoCode", promoCode } };

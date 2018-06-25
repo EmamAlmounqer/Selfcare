@@ -10,7 +10,7 @@ using System.ServiceModel;
 using VMSA.Common.AuditLog;
 namespace LP.WSC.Micro.NBO.GetNumbers.API.Controllers
 {
-    [RoutePrefix("GetNumbers")]
+    [RoutePrefix("")]
     public class NBOGetNumbersController : ApiControllerMaster
     {
         /// <summary>
@@ -22,6 +22,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API.Controllers
         /// <param name="pageNumber">page number</param>
         /// <param name="containClosetNumbers"></param>
         /// <returns></returns>
+        [Route("SearchNumber")]
         [HttpGet]
         public SearchNumbersWithVanityLevelResponse SearchNumber([FromUri]string searchPattern, [FromUri]string MNCCode, [FromUri]int pageSize, [FromUri]int pageNumber, [FromUri]string vanityLevelIDs, [FromUri]bool containClosetNumbers = false)
         {
