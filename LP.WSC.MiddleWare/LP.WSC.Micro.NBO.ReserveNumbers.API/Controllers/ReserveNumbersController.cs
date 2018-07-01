@@ -22,9 +22,9 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="MSISDN">phone number</param>
         /// <param name="lang">language</param>
         /// <returns></returns>
-        [HttpGet]
-        [Route("Reserved")]
-        public ReservationResponse Reserved([FromUri]string MSISDN, [FromUri]string lang)
+        [HttpPost]
+        [Route("Reservation")]
+        public ReservationResponse Reservation([FromUri]string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
                 {
                     using (ReserveNumbersOperation opration = new ReserveNumbersOperation())
                     {
-                        returnParam = opration.Reservation(MSISDN, lang);
+                        returnParam = opration.Reservation(MSISDN, "en");
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Reservation");
                         //   // return returnParam;
@@ -233,7 +233,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// </summary>
         /// <returns></returns>
         [HttpPost]
-        [Route("ReserveRandom")]
+        [Route("Random")]
         public ReservationRandomDetailsResponse ReserveRandom()
         {
             var outParam = new Dictionary<string, object>();
@@ -250,10 +250,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
                         returnParam = opration.ReservRandomNumber();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ReservRandomNumber");
-                       //// return returnParam;
-                       
-                       // //  var statusCode = returnParam. == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
-                       // return SendResponse(returnParam, HttpStatusCode.OK);
+                        //// return returnParam;
+
+                        // //  var statusCode = returnParam. == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
+                        // return SendResponse(returnParam, HttpStatusCode.OK);
                     }
                 }
                 catch (FaultException ex)

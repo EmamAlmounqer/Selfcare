@@ -81,13 +81,24 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
-                else
+                if (returnParam.Response.Code != 8)
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+
+                if (returnParam.Status.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                //else if (returnParam.Response.Code == 8)
+                //    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Status.Code.HasValue ? returnParam.Status.Code.Value : 8;
+                    faildresponse.ErrorMessage = returnParam.Status.Name;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

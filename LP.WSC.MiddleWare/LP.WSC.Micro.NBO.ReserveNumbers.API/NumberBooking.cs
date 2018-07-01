@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             string Url = string.Empty;
             while (MSISDN.StartsWith("0"))
             {
-                MSISDN.Remove(0);
+                MSISDN = MSISDN.Remove(0, 1);
             }
             if (string.IsNullOrEmpty(lang) || lang.ToLower() != "ar")
             {
@@ -605,7 +605,6 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
-
                     //registrationTbl = db.Registration.FirstOrDefault(x => x.DeviceId == deviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     //if (registrationTbl == null)
                     //{
@@ -618,7 +617,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     //    db.Registration.Add(registrationTbl);
                     //    db.SaveChanges();
                     //}
-                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
+                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
                     {
                         responseCode = 9;
                         return false;
