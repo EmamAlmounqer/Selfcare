@@ -90,7 +90,7 @@ namespace LP.WSC.Micro.Connect.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {

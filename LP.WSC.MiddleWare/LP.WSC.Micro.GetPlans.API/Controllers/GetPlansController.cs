@@ -168,7 +168,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
-        [Route("GetPackagePrice")]
+        [Route("PackagePrice")]
         [HttpGet]
         public PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs)
         {
@@ -221,7 +221,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
-        [Route("GetAvailablePlansWithBundles")]
+        [Route("AvailablePlansWithBundles")]
         [HttpGet]
         public AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes)
         {
@@ -275,7 +275,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 }
             }
         }
-        [Route("GetNextPlanRenewal")]
+        [Route("NextPlanRenewal")]
         [HttpGet]
         public NextPlansRenewal GetNextPlanRenewal(string MSISDN)
         {

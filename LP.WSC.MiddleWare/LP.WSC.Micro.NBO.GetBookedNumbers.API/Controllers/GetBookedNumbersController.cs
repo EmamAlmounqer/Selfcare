@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get committed reservation for specific user
         /// </summary>
         /// <returns></returns>
-        [Route("GetUserCommitedBookingNumbers")]
+        [Route("Commited")]
         [HttpGet]
         public CommitedBookingNumbersResponse GetUserCommitedBookingNumbers()
         {
@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get initial reservation for specific user
         /// </summary>
         /// <returns></returns>
-        [Route("GetUserInitialBookingNumbers")]
+        [Route("Initial")]
         [HttpGet]
         public InitialBookingNumbersResponse GetUserInitialBookingNumbers()
         {
@@ -133,7 +133,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to get the number reserved for MNP process
         /// </summary>
         /// <returns></returns>
-        [Route("GetRandomNumberForMNP")]
+        [Route("RandomMNP")]
         [HttpGet]
         public GetRandomNumberDetailsResponse GetRandomNumberForMNP()
         {
@@ -191,7 +191,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// to check if the user has any committed number
         /// </summary>
         /// <returns></returns>
-        [Route("IsUserCommitedBookingNumbers")]
+        [Route("IsCommited")]
         [HttpGet]
         public IsUserCommitedBookingNumbers IsUserCommitedBookingNumbers()
         {
@@ -249,7 +249,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// </summary>
         /// <param name="reservationTypes">type of reservation</param>
         /// <returns></returns>
-         [Route("MyNumber")]
+         [Route("Reservation")]
          [HttpGet]
         public GetMyNumbersResponse MyNumber([FromUri]string reservationTypes)
         {

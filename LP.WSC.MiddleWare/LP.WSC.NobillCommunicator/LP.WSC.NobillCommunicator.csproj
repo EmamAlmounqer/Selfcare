@@ -141,7 +141,13 @@
     <None Include="Web References\VMNobillAPIs\CustomerServiceData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
+    <None Include="Web References\VMNobillAPIs\CustomerServiceDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
     <None Include="Web References\VMNobillAPIs\DRMSActivity.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\GETfiDealer.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\IDType.datasource">
@@ -155,10 +161,16 @@
       <Generator>MSDiscoCodeGenerator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Web References\VMNobillAPIs\RefillCounterDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
     <None Include="Web References\VMNobillAPIs\SIMData.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\SubscribtionData.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\SubscriptionDetails.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\Voucher.datasource">
@@ -170,22 +182,6 @@
     <None Include="Web References\VMNobillAPIs\WahhDealer.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <WebReferenceUrl Include="http://10.6.1.49/NobillAPIs/NobillCalls.asmx">
-      <UrlBehavior>Dynamic</UrlBehavior>
-      <RelPath>Web References\VMNobillAPIs\</RelPath>
-      <UpdateFromURL>http://10.6.1.49/NobillAPIs/NobillCalls.asmx</UpdateFromURL>
-      <ServiceLocationURL>
-      </ServiceLocationURL>
-      <CachedDynamicPropName>
-      </CachedDynamicPropName>
-      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
-      <CachedSettingsPropName>LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls</CachedSettingsPropName>
-    </WebReferenceUrl>
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Web References\VMNobillAPIs\NobillCalls.disco" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadataStorage Include="Service References\NumberManagementCalls\" />
@@ -201,6 +197,22 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+  </ItemGroup>
+  <ItemGroup>
+    <WebReferenceUrl Include="http://10.4.1.38/NobillAPIs/NobillCalls.asmx">
+      <UrlBehavior>Dynamic</UrlBehavior>
+      <RelPath>Web References\VMNobillAPIs\</RelPath>
+      <UpdateFromURL>http://10.4.1.38/NobillAPIs/NobillCalls.asmx</UpdateFromURL>
+      <ServiceLocationURL>
+      </ServiceLocationURL>
+      <CachedDynamicPropName>
+      </CachedDynamicPropName>
+      <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
+      <CachedSettingsPropName>LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls</CachedSettingsPropName>
+    </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Web References\VMNobillAPIs\NobillCalls.disco" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

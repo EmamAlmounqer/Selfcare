@@ -85,7 +85,13 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess)
+                {
+                    returnParam.Profile.AccountStatus = returnParam.Response.Code;
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return returnParam;
+                }
+                else if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -114,9 +120,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     {
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LogOut");
-                        returnParam = wscOperation.LogOut
-                            (AllSessions);
-                       // return returnParam;
+                        returnParam = wscOperation.LogOut(AllSessions);
+                        // return returnParam;
                         //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                         //return SendResponse(returnParam, statusCode);
                     }
@@ -193,7 +198,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "LogOutSession");
                         returnParam = wscOperation.LogOutSessionNotification(sessionId);
-                       // return returnParam;
+                        // return returnParam;
                         //var statusCode = returnParam.AvailableNumbers == null || !returnParam.AvailableNumbers.Any() ? HttpStatusCode.NoContent : HttpStatusCode.OK;
                         //return SendResponse(returnParam, statusCode);
                     }
@@ -368,7 +373,13 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess)
+                {
+                    returnParam.Profile.AccountStatus = returnParam.Response.Code;
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return returnParam;
+                }
+                else if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -445,7 +456,13 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess)
+                {
+                    returnParam.Profile.AccountStatus = returnParam.Response.Code;
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return returnParam;
+                }
+                else if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -596,7 +613,13 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess)
+                {
+                    returnParam.Profile.AccountStatus = returnParam.Response.Code;
+                    SendResponse(returnParam, HttpStatusCode.OK);
+                    return returnParam;
+                }
+                else if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {

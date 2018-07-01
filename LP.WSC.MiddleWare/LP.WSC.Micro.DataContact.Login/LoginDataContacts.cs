@@ -815,6 +815,9 @@ namespace LP.WSC.Micro.DataContact.Login
         [DataMember]
         public string CardExpiryDate { get; set; }
 
+        [DataMember]
+        public int AccountStatus { get; set; }
+
         public UserProfileData()
             : base()
         {

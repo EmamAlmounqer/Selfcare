@@ -53,9 +53,9 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             {
                 RegId = int.Parse(ClientContext.Instance["RegId"]);
             }
-            else if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+            else if (!string.IsNullOrEmpty(ClientContext.Instance["Virgin-Device-Id"]))
             {
-                DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                DeviceID = ClientContext.Instance["Virgin-Device-Id"];
                 using (WSCEntities db = new WSCEntities())
                 {
                     var user = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
@@ -305,7 +305,6 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             string msisdn = booked_numbers.BookedNumber;
             GetSubscriptionDataResponse GetSubscriptionDataResponseObj = new GetSubscriptionDataResponse();
             SubscribtionData subscribtionDetails = null;
-
             int result = NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDetails);
             if (subscribtionDetails.status == status.created && booked_numbers.ReservationStatus == (int)ReservationType.commit)
             {

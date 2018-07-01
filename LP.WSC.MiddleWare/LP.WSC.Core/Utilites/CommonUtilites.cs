@@ -678,7 +678,7 @@ namespace LP.WSC.Core.Utilites
                 bool isSocialLogin = false;
                 Response = null; //
                 string flagName = FlowStatusFlags.IsCreditCardSkipped.ToString().ToLower();
-                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.Equals(flagName,StringComparison.OrdinalIgnoreCase)&& x.Value == true);
+                bool isCreditCardSkipped = db.CustomerFlowStatusFlags.Any(x => x.RegId == RegId && x.FlagCode.Equals(flagName, StringComparison.OrdinalIgnoreCase) && x.Value == true);
                 bool enableuploaddocument = Convert.ToBoolean(GetBusinessSettingsByID((int)eBusinessSettings.ForceIDUploadInSignUp).Value);
 
                 if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
@@ -1199,12 +1199,13 @@ namespace LP.WSC.Core.Utilites
                 if (number == null)
                     number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial);
 
+                string strRegID = RegId.ToString();
                 if (number == null)
                 {
                     status = (int)FlowStatus.NoNumberSelected;
                     return status;
                 }
-                else if (!db.UserSelectedPlan.Any(p => p.RegId == RegId) && !db.UserSelectedBundle.Any(p => p.RegId == RegId.ToString()))
+                else if (!db.UserSelectedPlan.Any(p => p.RegId == RegId) && !db.UserSelectedBundle.Any(p => p.RegId == strRegID))
                 {
                     status = (int)FlowStatus.NoPlanSelected;
                     return status;
@@ -1381,10 +1382,17 @@ namespace LP.WSC.Core.Utilites
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
                         MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
-                        EmailIsEnable = true,
-                        InAppIsEnable = true,
-                        PushIsEnable = true,
-                        SMSIsEnable = true,
+                        userChannelPermission = new NotificationIntegration.NotificationContract.UserChannelPermission()
+                        {
+                            Informative_EmailIsEnable = true,
+                            Informative_PushIsEnable = true,
+                            Informative_SMSIsEnable = true
+
+                        },
+
+                        //InAppIsEnable = true,
+                        //PushIsEnable = true,
+                        //SMSIsEnable = true,
                         OperationType = Operation,
                         ExternalMSISDN = externalNumber
                     };
