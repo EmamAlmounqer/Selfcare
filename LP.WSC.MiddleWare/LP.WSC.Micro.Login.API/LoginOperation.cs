@@ -91,7 +91,7 @@ namespace LP.WSC.Micro.Login.API
         {
             return new booleanResult();
         }
-
+        
         internal RegistrationValidationResponse CheckUserData(string Email, string Password, string Lang, out UserProfileData UserProfileData, bool SkipPassword, bool isSocial)
         {
             RegistrationValidationResponse Response = new RegistrationValidationResponse();

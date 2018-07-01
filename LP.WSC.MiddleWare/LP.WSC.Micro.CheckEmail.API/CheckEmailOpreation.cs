@@ -11,6 +11,7 @@ using System.Net;
 using System.IO;
 using LP.WSC.Core.POPlanServices;
 using System.Runtime.Remoting.Messaging;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.CheckEmail.API
 {

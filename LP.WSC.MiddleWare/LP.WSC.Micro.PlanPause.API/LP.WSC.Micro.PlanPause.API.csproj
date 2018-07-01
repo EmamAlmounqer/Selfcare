@@ -72,6 +72,7 @@
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\LP.WSC.Micro.NBO.AvailableNumbers.API\bin\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceModel.Web" />
     <Reference Include="System.Web.DynamicData" />
@@ -102,12 +103,29 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="Connected Services\Termination\LP.WSC.Micro.PlanPause.API.Termination.booleanResult.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\Termination\SCTermination1.wsdl" />
+    <None Include="Connected Services\Termination\Termination.disco" />
+    <None Include="Connected Services\Termination\configuration91.svcinfo" />
+    <None Include="Connected Services\Termination\configuration.svcinfo" />
+    <None Include="Connected Services\Termination\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Connected Services\Termination\Termination1.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\Termination\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\PlanPauseController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -122,6 +140,39 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="Connected Services\Termination\SCTermination.wsdl" />
+    <None Include="Connected Services\Termination\Termination.wsdl" />
+    <None Include="Connected Services\Termination\Termination.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination1.wsdl" />
+    <None Include="Connected Services\Termination\Termination1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination5.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination7.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination8.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\Termination\Termination9.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -161,6 +212,9 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\Termination\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
