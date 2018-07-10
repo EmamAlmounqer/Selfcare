@@ -168,7 +168,6 @@ namespace LP.WSC.Micro.Product
             }
         }
 
-
         public GetProductResponse SelectAndSaveProduct(Dictionary<string, string> customerDetails)
         {
             var outParam = new Dictionary<string, object>();

@@ -20,7 +20,6 @@ namespace LP.WSC.Core.General
         [DataMember]
         public string ErrorMessage { get; set; }
 
-
         public ResponseResult()
         {
 
@@ -32,24 +31,35 @@ namespace LP.WSC.Core.General
 
 
     }
-
+    [Serializable]
     [DataContract]
     public abstract class ReturnedResult<T>
     {
+        [DataMember]
         public ResponseResult response { get; set; }
+        [DataMember]
         public List<T> ListResult { get; set; }
     }
-
+    [Serializable]
     [DataContract]
     public abstract class ReturnResponse
     {
+#if BuiltForWCF
+        [DataMember]
         public ResponseResult Response { get; set; }
-
 
         public ReturnResponse()
         {
             Response = new ResponseResult();
         }
+#else
+        public ResponseResult Response { get; set; }
+
+        public ReturnResponse()
+        {
+            Response = new ResponseResult();
+        }
+#endif
 
     }
 
