@@ -14,9 +14,9 @@ namespace LP.WSC.Micro.GetCurrentBalance.API.Controllers
     [RoutePrefix("")]
     public class CurrentBalanceController : ApiControllerMaster
     {
-        [Route("GetCurrentBalance")]
+        [Route("Current")]
         [HttpGet]
-        public CurrentBalanceResponse GetCurrentBalance(string MSISDN)
+        public CurrentBalanceResponse Current(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.GetCurrentBalance.API.Controllers
                         returnParam = opration.GetCurrentBalance(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentBalance");
-                        return returnParam;
+                     //   return returnParam;
                     }
                 }
                 catch (FaultException ex)

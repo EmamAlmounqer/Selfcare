@@ -17,8 +17,9 @@ using System.ServiceModel.Web;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.Micro.Register;
 using System.Runtime.Remoting.Messaging;
+using RestSharp;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.Login.API
 {
@@ -91,7 +92,7 @@ namespace LP.WSC.Micro.Login.API
         {
             return new booleanResult();
         }
-        
+
         internal RegistrationValidationResponse CheckUserData(string Email, string Password, string Lang, out UserProfileData UserProfileData, bool SkipPassword, bool isSocial)
         {
             RegistrationValidationResponse Response = new RegistrationValidationResponse();
@@ -269,7 +270,7 @@ namespace LP.WSC.Micro.Login.API
                             new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login")).Start();
                             try
                             {
-                                AssignInitialBookingToUserUsingDeviceId(user.ID, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
+                                AssignInitialBookingToUserUsingDeviceId(user.ID, HttpClientContext.Get("Virgin-Device-Id"));
                             }
                             catch (Exception ex)
                             {
@@ -292,30 +293,50 @@ namespace LP.WSC.Micro.Login.API
                     if (string.IsNullOrWhiteSpace(Password))
                     {
 
-                        using (ServRegister.SCRegisterClient Client = new ServRegister.SCRegisterClient())
-                        {
+                        //using (ServRegister.SCRegisterClient Client = new ServRegister.SCRegisterClient())
+                        //{
 
-                            string ChannelID = "Android";
-                            if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
-                            {
-                                ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
-                            }
-                            string DeviceID = string.Empty;
-                            //if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                            //{
-                            //    DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
-                            //}
-                            ServRegister.booleanResult regresult = Client.Register(Email, null, Lang, ChannelID, DeviceID, isSocial);
-                            Response.loginStatus = LoginStatus.NewlyRegistered;
-                            if (regresult.Response.IsSuccess)
-                            {
-                                HttpClientContext.Add("ResponseCode", "9");
-                                UserProfileData userdata = new UserProfileData();
-                                userdata.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                                return CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
-                            }
+                        string ChannelID = "Android";
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("ChannelID")))
+                        {
+                            ChannelID = (string)HttpClientContext.Get("ChannelID").ToString();
+                        }
+                        string DeviceID = string.Empty;
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                        {
+                            DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                        }
+                        IRestResponse response = null;
+                        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
+                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        // request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
+                        //request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+                        //request.AddHeader("UserIP", "10.10.10.10");
+                        //if (!string.IsNullOrEmpty(((string)HttpClientContext.Get("Virgin-Device-Id"))))
+                        //{
+                        //    DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
+                        //}
+                        //ServRegister.booleanResult regresult = Client.Register(Email, null, Lang, ChannelID, DeviceID, isSocial);
+                        //request.AddHeader("Content-Type", "application/json");
+                        request.AddParameter("Email", Email, ParameterType.QueryString);
+                        request.AddParameter("password", "", ParameterType.QueryString);
+                        request.AddParameter("lang", Lang, ParameterType.QueryString);
+                        request.AddParameter("ChannelID", ChannelID, ParameterType.QueryString);
+                        request.AddParameter("DeviceID", DeviceID, ParameterType.QueryString);
+                        request.AddParameter("isSocial", isSocial, ParameterType.QueryString);
+                        response = client.Execute(request);
+                        // booleanResult regresult = JsonConvert.DeserializeObject<booleanResult>(response.Content);
+                        Response.loginStatus = LoginStatus.NewlyRegistered;
+                        if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                        {
+                            HttpClientContext.Add("ResponseCode", "9");
+                            UserProfileData userdata = new UserProfileData();
+                            userdata.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return CheckUserData(Email, Password, Lang, out userdata, SkipPassword, isSocial);
                         }
                     }
+                    //}
                     else
                     {
                         Response.Email = null;
@@ -428,31 +449,44 @@ namespace LP.WSC.Micro.Login.API
 
         private bool SendVerificationEmailToSetPassword(int regId, string email)
         {
-            using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
+            //using (PasswordMGMT.SCPasswordManagementClient client = new PasswordMGMT.SCPasswordManagementClient())
+            //{
+            string SecTokn = (string)HttpClientContext.Get("SecTokn") ?? "";
+            string UserIP = (string)HttpClientContext.Get("UserIP") ?? "";
+            string LoginId = (string)HttpClientContext.Get("LoginId") ?? "";
+            string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") ?? "";
+
+            //    //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", (string)HttpClientContext.Get("LoginId") ?? "");
+
+            //    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+            //    {
+            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+            //        //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
+            IRestResponse response = null;
+            RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBasePasswordMGMTURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["PasswordMGMTApiURL"], Method.POST);
+            //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddHeader("Loginid", LoginId);
+            request.AddHeader("Sectokn", SecTokn);
+            request.AddHeader("Userip", UserIP);
+            request.AddHeader("Virgin-Device-Id", DeviceId);
+            request.AddParameter("email", email, ParameterType.QueryString);
+
+
+            using (WSCEntities db = new WSCEntities())
             {
-                string SecTokn = (string)HttpClientContext.Get("SecTokn") ?? "";
-                string UserIP = (string)HttpClientContext.Get("UserIP") ?? "";
-                string LoginId = (string)HttpClientContext.Get("LoginId") ?? "";
-                string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") ?? "";
-
-                //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", (string)HttpClientContext.Get("LoginId") ?? "");
-
-                using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
-                {
-                    //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
-                    //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
-                    //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
-                    //System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
-
-                    using (WSCEntities db = new WSCEntities())
-                    {
-                        Verification verification = db.Verification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId);
-                        if (verification == null || (verification != null && verification.ExpiryDate < DateTime.Now))
-                            return client.SendResetPasswordEmail(email).Response.IsSuccess;
-                        return true;
-                    }
-                }
+                Verification verification = db.Verification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId);
+                if (verification == null || (verification != null && verification.ExpiryDate < DateTime.Now))
+                    // return client.SendResetPasswordEmail(email).Response.IsSuccess;
+                    response = client.Execute(request);
+                if (response != null && response.StatusCode == System.Net.HttpStatusCode.OK)
+                    return true;
+                return false;
             }
+            //}
+            //}
         }
 
         public LoginData SocialLogin(string token, SocialMediaType socialMediaType, string lang)
@@ -1086,6 +1120,7 @@ namespace LP.WSC.Micro.Login.API
             }
         }
 
+
         public string GetEmailByMSISD(string MSISDN)
         {
             using (WSCEntities db = new WSCEntities())
@@ -1102,6 +1137,27 @@ namespace LP.WSC.Micro.Login.API
                 //}
             }
         }
+
+        //private static void Register(string LoginId, WSCAPISession WSCAPISession, string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
+        //{
+        //    IRestResponse response = null;
+        //    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+        //    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.GET);
+        //    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+        //    request.AddParameter("sessionId", WSCAPISession.WSCAPISessionID);
+        //    request.AddHeader("SecTokn", ConfigurationManager.AppSettings["SecTokn"]);
+        //    request.AddHeader("UserIP", "10.10.10.10");
+        //    request.AddHeader("ChannelID", "Web");
+        //    request.AddHeader("LoginId", LoginId);
+        //    request.AddParameter("Email", Email);
+        //    request.AddParameter("Password", password);
+        //    request.AddParameter("lang", lang);
+        //    request.AddParameter("ChannelID", ChannelID);
+        //    request.AddParameter("DeviceID", DeviceID);
+        //    request.AddParameter("isSocia", isSocial);
+        //    response = client.Execute(request);
+
+        //}
     }
 }
 

@@ -100,7 +100,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public bool IsPlanPaused { get; set; }
         [DataMember]
-        public int LimitedSpeedBalance { get; set;}
+        public int LimitedSpeedBalance { get; set; }
         [DataMember]
         public bool IsLimitedSpeed { get; set; }
         [DataMember]
@@ -109,7 +109,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string PlanPauseStartDate { get; set; }
         [DataMember]
         public int PlanVanity { get; set; }
-
+        [DataMember]
+        public int ProductCode { get; set; }
 
     }
 
@@ -127,7 +128,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
-    public class  PackagePriceResponse : ReturnResponse
+    public class PackagePriceResponse : ReturnResponse
     {
         [DataMember]
         public float OriginalPrice { set; get; }
@@ -168,10 +169,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
-    public class Plans 
+    public class Plans
     {
         [DataMember]
-        public int ID  { set; get; }
+        public int ID { set; get; }
         [DataMember]
         public string Type { set; get; }
 
@@ -189,11 +190,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     }
 
 
-   
+
 
     [Serializable]
     [DataContract]
-    public class NextPlansRenewal: ReturnResponse
+    public class NextPlansRenewal : ReturnResponse
     {
         [DataMember]
         public string Date { get; set; }
@@ -205,6 +206,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public bool isLastPaymentFailedDueToNonRecurringCard { get; set; }
         [DataMember]
         public bool RenewalPaymentPending { get; set; }
+        [DataMember]
+        public string NextPaymentDate { get; set; }
+        [DataMember]
+        public int NextRenewalProductCode { get; set; }
 
     }
 
@@ -225,7 +230,54 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     }
 
 
-    
+
+    [Serializable]
+    [DataContract]
+    public class AvailablePlansByProductCodeResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<AvailablePlansWithPackagesPricing> AvailablePlansWithPackagesPricing { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RecommendedPlansResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PurchasablePlan> RecommendedPlans { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class AvailablePlansWithPackagesPricing
+    {
+        [DataMember]
+        public List<PurchasablePlan> AvailablePlans { set; get; }
+        [DataMember]
+        public List<PackagesPricingTable> PackagesPricingTable { set; get; }
+        [DataMember]
+        public int ProductCode { set; get; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class PackagesPricingTable
+    {
+        [DataMember]
+        public List<int> Plans { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+        [DataMember]
+        public decimal VATPercentage { get; set; }
+        [DataMember]
+        public decimal DiscountedPriceVATExc { set; get; }
+        [DataMember]
+        public decimal OriginalPriceVATExc { set; get; }
+    }
+
+
+
 
 
 }

@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
         }
         [Route("Login")]
         [HttpPost]
-        public LoginData Login([FromUri] string Email, [FromUri]string Password, [FromUri]string Lang)
+        public LoginData Login(string Email, string Password, string Lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Email", Email }, { "Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)) } };
@@ -315,7 +315,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
         }
         [Route("DeviceID")]
         [HttpPost]
-        public LoginData DeviceID([FromUri]string password)
+        public LoginData DeviceID(string password)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Password", (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)) } };
@@ -394,7 +394,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
         }
         [Route("Social")]
         [HttpPost]
-        public LoginData Social([FromUri]string token, [FromUri]SocialMediaType socialMediaType, [FromUri]string lang)
+        public LoginData Social(string token, SocialMediaType socialMediaType, string lang)
         {
             var param = new Dictionary<string, object>();
             param.Add("token", token);
@@ -551,7 +551,7 @@ namespace LP.WSC.Micro.Login.API.Controllers
         }
         [Route("LoginByMsisdn")]
         [HttpPost]
-        public LoginData LoginMsisdn([FromUri] string MSISDN, [FromUri]string Password, [FromUri]string Lang)
+        public LoginData LoginMsisdn( string MSISDN, string Password, string Lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "Password", (string.IsNullOrWhiteSpace(Password) ? null : CommonSecurity.EncryptPassword(Password)) } };

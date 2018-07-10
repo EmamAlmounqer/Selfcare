@@ -12,6 +12,26 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
         internal List<VanityDetailsData> GetVanityDetails()
         {
             List<VanityDetailsData> result = new List<VanityDetailsData>();
+            VanityDetailsData vanityFree = new VanityDetailsData();
+            //VanityPlansDetails planFree = new VanityPlansDetails();
+
+            //planFree.ID = 0;
+            //planFree.Price = 0;
+            //planFree.SubscriptionID = 14;
+            //planFree.Validity = "1 month";
+            //planFree.IsChangeBase = true;
+            //planFree.Name = "";
+            //planFree.Type = "Data";
+            //planFree.Unit = "GB";
+            //planFree.Value = 0;
+
+            vanityFree.Commitment = "";
+            vanityFree.Price = 0;
+            vanityFree.Name = "Free";
+            vanityFree.VanityID = 1;
+            //vanityFree.Plans.Add(planFree);
+
+            result.Add(vanityFree);
 
             VanityDetailsData vanityRare = new VanityDetailsData();
             VanityPlansDetails planRare = new VanityPlansDetails();
@@ -29,7 +49,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             vanityRare.Commitment = "Free 3 Months";
             vanityRare.Price = 400;
             vanityRare.Name = "Rare";
-            vanityRare.VanityID = 1;
+            vanityRare.VanityID = 2;
             vanityRare.Plans.Add(planRare);
 
             result.Add(vanityRare);
@@ -51,7 +71,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             vanityLegendary.Commitment = "Free 3 Months";
             vanityLegendary.Price = 1000;
             vanityLegendary.Name = "Legendary";
-            vanityLegendary.VanityID = 2;
+            vanityLegendary.VanityID = 3;
             vanityLegendary.Plans.Add(planLegendary);
 
             result.Add(vanityLegendary);
@@ -61,7 +81,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
 
             planExotic.ID = 0;
             planExotic.Price = 455;
-            planExotic.SubscriptionID = 12;
+            planExotic.SubscriptionID = 13;
             planExotic.Validity = "3 month";
             planExotic.IsChangeBase = true;
             planExotic.Name = "Bandelha 10 GB";
@@ -72,11 +92,12 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             vanityExotic.Commitment = "Free 3 Months";
             vanityExotic.Price = 2000;
             vanityExotic.Name = "Exotic";
-            vanityExotic.VanityID = 2;
+            vanityExotic.VanityID = 4;
             vanityExotic.Plans.Add(planExotic);
 
             result.Add(vanityExotic);
 
+            
 
             return result;
 

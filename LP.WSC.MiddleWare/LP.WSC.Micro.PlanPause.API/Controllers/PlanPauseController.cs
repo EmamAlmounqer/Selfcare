@@ -15,9 +15,9 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
     [RoutePrefix("")]
     public class PlanPauseController : ApiControllerMaster
     {
-        [Route("SchedulePausePlan")]
-        [HttpGet]
-        public booleanResult SchedulePausePlan(string autoResumePlanDate)
+        [Route("Schedule")]
+        [HttpPost]
+        public booleanResult Schedule(string autoResumePlanDate)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "autoResumePlanDate", autoResumePlanDate } };
@@ -90,9 +90,9 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
                 }
             }
         }
-        [Route("ResumePausedPlan")]
-        [HttpGet]
-        public ResumePausedPlanResponse ResumePausedPlan(string planIDs, string MSISDN)
+        [Route("Resume")]
+        [HttpPost]
+        public ResumePausedPlanResponse Resume(string planIDs, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "planIDs", planIDs }, { "MSISDN", MSISDN } };
@@ -165,9 +165,9 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
                 }
             }
         }
-        [Route("CancelSchedulePausePlan")]
-        [HttpGet]
-        public booleanResult CancelSchedulePausePlan()
+        [Route("CancelSchedule")]
+        [HttpPost]
+        public booleanResult CancelSchedule()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };

@@ -63,6 +63,9 @@
     <Reference Include="Newtonsoft.Json, Version=10.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.10.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
+    <Reference Include="RestSharp, Version=106.3.1.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.3.1\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
     </Reference>
@@ -103,29 +106,12 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Connected Services\Termination\LP.WSC.Micro.PlanPause.API.Termination.booleanResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Connected Services\Termination\SCTermination1.wsdl" />
-    <None Include="Connected Services\Termination\Termination.disco" />
-    <None Include="Connected Services\Termination\configuration91.svcinfo" />
-    <None Include="Connected Services\Termination\configuration.svcinfo" />
-    <None Include="Connected Services\Termination\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <None Include="Connected Services\Termination\Termination1.disco" />
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Compile Include="Connected Services\Termination\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Controllers\PlanPauseController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -140,39 +126,7 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Connected Services\Termination\SCTermination.wsdl" />
-    <None Include="Connected Services\Termination\Termination.wsdl" />
-    <None Include="Connected Services\Termination\Termination.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination1.wsdl" />
-    <None Include="Connected Services\Termination\Termination1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination6.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination7.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination8.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\Termination\Termination9.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -212,9 +166,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Connected Services\Termination\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

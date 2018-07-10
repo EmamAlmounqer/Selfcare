@@ -19,9 +19,9 @@ namespace LP.WSC.Micro.UpdateEmail.API.Controllers
         /// </summary>
         /// <param name="newEmail">new enail address</param>
         /// <returns></returns>
-        [Route("UpdateEmailRequest")]
-        [HttpGet]
-        public booleanResult UpdateEmailRequest()
+        [Route("Request")]
+        [HttpPost]
+        public booleanResult Request()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -97,9 +97,9 @@ namespace LP.WSC.Micro.UpdateEmail.API.Controllers
         /// <param name="code">code to verify the user</param>
         /// <param name="oldEmail">old email address</param>
         /// <returns></returns>
-        [Route("ConfirmUpdateEmail")]
-        [HttpGet]
-        public booleanResult ConfirmUpdateEmail(string code, string newEmail)
+        [Route("Confirm")]
+        [HttpPost]
+        public booleanResult Confirm(string code, string newEmail)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "Code", code }, { "newEmail", newEmail } };

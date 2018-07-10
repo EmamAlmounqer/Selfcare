@@ -62,6 +62,9 @@
       <HintPath>..\packages\Newtonsoft.Json.10.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
     </Reference>
+    <Reference Include="RestSharp, Version=106.3.1.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.3.1\lib\net452\RestSharp.dll</HintPath>
+    </Reference>
     <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
       <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
     </Reference>
@@ -116,43 +119,6 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <Content Include="Connected Services\PasswordMGMT\LP.WSC.Micro.Login.API.PasswordMGMT.booleanResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Connected Services\PasswordMGMT\PasswordMGMT.wsdl" />
-    <None Include="Connected Services\PasswordMGMT\PasswordMGMT.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PasswordMGMT\PasswordMGMT1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PasswordMGMT\PasswordMGMT2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PasswordMGMT\PasswordMGMT3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PasswordMGMT\PasswordMGMT4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\PasswordMGMT\SCPassword.wsdl" />
-    <None Include="Connected Services\PasswordMGMT\PasswordMGMT.disco" />
-    <None Include="Connected Services\PasswordMGMT\configuration91.svcinfo" />
-    <None Include="Connected Services\PasswordMGMT\configuration.svcinfo" />
-    <None Include="Connected Services\PasswordMGMT\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
-    <Content Include="Connected Services\ServRegister\LP.WSC.Micro.Login.API.ServRegister.booleanResult.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <None Include="Connected Services\ServRegister\Register.disco" />
-    <None Include="Connected Services\ServRegister\configuration91.svcinfo" />
-    <None Include="Connected Services\ServRegister\configuration.svcinfo" />
-    <None Include="Connected Services\ServRegister\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -161,16 +127,6 @@
   <ItemGroup>
     <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Compile Include="Connected Services\PasswordMGMT\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
-    <Compile Include="Connected Services\ServRegister\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="Controllers\LoginController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -185,19 +141,6 @@
     <Content Include="ApplicationInsights.config">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="Connected Services\ServRegister\Register.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ServRegister\Register1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ServRegister\Register2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ServRegister\Register3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\ServRegister\SCRegister.wsdl" />
     <None Include="Properties\PublishProfiles\Login.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -231,10 +174,6 @@
       <Project>{b89608e3-128c-4d33-8566-d0de24065c43}</Project>
       <Name>LP.WSC.Micro.DataContact.Login</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.Register\LP.WSC.Micro.Register.csproj">
-      <Project>{5f5c9261-2b4c-429e-8649-71faa214ce3a}</Project>
-      <Name>LP.WSC.Micro.Register</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
@@ -246,10 +185,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Connected Services\PasswordMGMT\" />
-    <WCFMetadataStorage Include="Connected Services\ServRegister\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

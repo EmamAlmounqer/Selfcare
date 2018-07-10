@@ -186,7 +186,7 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Virgin-Device-Id", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Device-Id").Value.FirstOrDefault());
             }
 
-            string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value.FirstOrDefault();
+            string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value?.FirstOrDefault();
 
             if (!filterContext.Request.Headers.Contains("Channelid") || !(channel.Trim().ToLower() == "ios" || channel.Trim().ToLower() == "android" || channel.Trim().ToLower() == "web"))
             {
@@ -237,7 +237,7 @@ namespace LP.WSC.Core.SessionsManagement
             }
             else
             {
-                HttpClientContext.Add("LoginId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Loginid"));
+                HttpClientContext.Add("LoginId", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Loginid").Value.FirstOrDefault());
 
                 var LoginID = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Loginid").Value.FirstOrDefault();
 
