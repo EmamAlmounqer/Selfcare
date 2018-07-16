@@ -1,0 +1,115 @@
+﻿@model List<Documents_For_Url.Models.DocumentationDetails1>
+@using System.Runtime;
+@{
+    ViewBag.Title = "Index";
+}
+
+<table  height="auto" width="100%">
+    <tr style="background-color:#C21807;padding-top:10px">
+        <td style="padding-top:0px">
+            <div class="col-md-3 col-sm-3">
+
+
+                <img src="~/Content/Image/VirginLogo.png" alt="Virgin Mobile" title="Virgin Mobile">
+
+            </div>
+        </td>
+        <td style="padding-top:0px">
+            <h3 style="margin-left:50%;font-weight:bold; color:white">Self-Care APIs Documentation</h3>
+        </td>
+    </tr>
+</table>
+
+<br />
+<br />
+<br />
+<div class="container" width="100%" style="align-content:center;padding-left:0;padding-right:0">
+
+    @{
+
+//foreach (var i in Model)
+//{
+//    string x = i.Module;
+// }
+        @NestedData.GetHtml(Model)
+
+
+    }
+
+
+
+
+</div>
+
+
+<style>
+    tr:hover {
+       
+    }
+
+    .container {
+        min-width: 500px;
+        overflow: hidden;
+    }
+
+    .innerTable table {
+        margin: 0px auto;
+        border-left-width: 4px;
+    }
+
+    td.innerTable {
+        padding-left: 20px !important;
+    }
+
+    /*.icon {
+        background-image: url('Content/image/ui-icons_222222_256x240.png');
+        background-repeat: no-repeat;
+        width: 16px;
+        height: 16px;
+        display: inline-block;
+        float: left;
+    }*/
+
+    .icon-e {
+        background-position: -32px -16px
+    }
+
+    .icon-s {
+        background-position: -64px -16px
+    }
+
+    ul {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        overflow: hidden;
+        background-color: lightskyblue;
+    }
+
+    li {
+        float: left;
+    }
+
+        li a {
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 16px;
+            text-decoration: none;
+        }
+
+            li a:hover {
+                background-color: #111;
+            }
+</style>
+<script type="text/javascript">
+    $(document).ready(function () {
+     //   $('body').on('click', '.icon', function() {
+    $('td').click( function() {
+            var $pRow = $(this).parents('tr');
+            var $nextRow = $pRow.next('tr');
+            $nextRow.toggle();
+            $(this).toggleClass('icon-s icon-e');
+        });
+    })
+</script>

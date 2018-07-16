@@ -1,11 +1,13 @@
 ﻿body {
-    padding-top: 50px;
-    padding-bottom: 20px;
    
+    padding-bottom: 20px;
+    
 }
 
 /* Set padding to keep content from hitting the edges */
 .body-content {
+   width:200%;
+   height:200%;
     padding-left: 15px;
     padding-right: 15px;
     background-image: url(../Views/Image/facebook_fallback.jpg);
@@ -24,3 +26,4 @@ select,
 textarea {
     max-width: 280px;
 }
+

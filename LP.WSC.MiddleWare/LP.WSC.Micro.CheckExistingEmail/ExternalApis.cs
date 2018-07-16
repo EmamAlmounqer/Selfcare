@@ -18,6 +18,7 @@ using System.Data.SqlClient;
 using System.Data;
 using LP.WSC.Core;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
+using System.ServiceModel.Web;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -504,6 +505,7 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
+                   
 
                     return CustomerDetailsResponseobj;
                 }
@@ -3352,6 +3354,115 @@ namespace LP.WSC.Micro.ExternalApis
             else
             {
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result };
+            }
+        }
+        public booleanResult CancelReservation(string MSISDN)
+        {
+            booleanResult Result = new booleanResult();
+            int regId = 0;
+            string DeviceID = null;
+            string Email = null;
+            Registration user = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+                {
+                    Email = ClientContext.Instance["Email"];
+                    regId = int.Parse(ClientContext.Instance["RegId"]);
+                    user = db.Registration.FirstOrDefault(x => x.ID == regId);
+                }
+                else if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                {
+                    DeviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    user = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    if (user != null)
+                    {
+                        regId = user.ID;
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.ThereisnoReservedforthisDeviceId].Result;
+                        return Result;
+                    }
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                    return Result;
+                }
+                if (!MSISDN.StartsWith(COUNTRY_CODE))
+                {
+                    MSISDN = COUNTRY_CODE + MSISDN;
+                }
+                if (user.AccountStatus == (int)AccountStatus.AccountRecovery && user.Booked_Numbers.Any(p => p.BookedNumber == MSISDN && p.BookingStatus == 2 && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit)))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.YouCanNotCancelYourOwnNumber].Result;
+                    //Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Result;
+                }
+                Booked_Numbers ActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+
+                if (ActiveNumber != null && MSISDN == ActiveNumber.BookedNumber)
+                {
+                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == ActiveNumber.ID && p.ReservationStatus == (int)ReservationType.MNPInitial);
+                    if (MNPNumber != null)
+                    {
+                        MNPNumber.ReservationStatus = (int)ReservationType.cancel;
+                        MNPNumber.CancelReservationTime = DateTime.Now;
+                        db.SaveChanges();
+                    }
+                }
+
+                var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber)).ToList();
+                int responseCode = -1;
+                bool isNumberReserved = false;
+                foreach (var number in bookedNumber)
+                {
+                    Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
+                    if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) && (number.Registration.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase) || number.Registration.DeviceId == DeviceID || number.RegId == regId))
+                    {
+                        responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                        if (responseCode == 0)
+                        {
+                            try
+                            {
+                                if (ActiveNumber != null && (number.ReservationStatus == (int)ReservationType.InitialToChangeNumber || number.ReservationStatus == (int)ReservationType.MNPInitial))
+                                {
+                                    UpdatePromoCode(ActiveNumber.PromotionID ?? 0);
+                                    ActiveNumber.PromotionID = null;
+                                }
+                                isNumberReserved = true;
+                                number.ReservationStatus = (int)ReservationType.cancel;
+                                number.CancelReservationTime = DateTime.Now;
+                                ValidateVanityNumberWithPlans.CancelUserSelectedPlan(regId);
+                                if (MNPNumber != null)
+                                {
+                                    MNPNumber.ReservationStatus = (int)ReservationType.cancel;
+                                    MNPNumber.CancelReservationTime = DateTime.Now;
+                                }
+                                UpdatePromoCode(number.PromotionID ?? 0);
+                                db.SaveChanges();
+                            }
+                            catch (Exception ex)
+                            {
+                                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                                responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
+                                number.ReservationStatus = (int)ReservationType.initial;
+                                db.SaveChanges();
+                            }
+                        }
+                    }
+                }
+                //if (isNumberReserved)
+                //{
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+                //}
+                //else
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.ThisNumberIsNotReserved].Result;
+                //    return Result;
+                //}
             }
         }
     }

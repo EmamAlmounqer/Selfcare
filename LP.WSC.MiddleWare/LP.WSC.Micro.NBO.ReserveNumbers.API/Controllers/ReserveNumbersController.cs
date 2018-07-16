@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <returns></returns>
         [HttpPost]
         [Route("Reservation")]
-        public ReservationResponse Reservation([FromUri]string MSISDN)
+        public ReservationResponse Reservation(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -173,7 +173,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="ExtendDays">number of days to extend</param>
         /// <returns></returns>
         [HttpGet]
-        public booleanResult ExtendReservations([FromUri]string MSISDN, int ExtendDays)
+        [Route("ExtendReservations")]
+        public booleanResult ExtendReservations(string MSISDN, int ExtendDays)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
