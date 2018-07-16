@@ -115,7 +115,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
         /// <returns></returns>
         [Route("Register")]
         [HttpPost]
-        public booleanResult Register([FromUri]string Email, [FromUri]string password, [FromUri]string lang, [FromUri]string ChannelID, [FromUri]string DeviceID, [FromUri]bool isSocial)
+        public booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();

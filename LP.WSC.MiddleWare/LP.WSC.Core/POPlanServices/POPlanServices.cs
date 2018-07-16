@@ -14,8 +14,8 @@ namespace LP.WSC.Core.POPlanServices
     public class POPlanServices : IDisposable
     {
         private int DefaultProduct = Convert.ToInt32(ConfigurationManager.AppSettings.Get("DeflateProduct") ?? "1");
-        private List<int> exceptPaymentId =(ConfigurationManager.AppSettings.Get("exceptPaymentId")??"6").ToIntegerList();
-
+        private List<int> exceptPaymentId = (ConfigurationManager.AppSettings.Get("exceptPaymentId") ?? "6").ToIntegerList();
+        private List<string> ProcessRestrictionExcludedList = ConfigurationManager.AppSettings.Get("ProcessRestrictionExcludedList").ToStringList() ?? new List<string>();
         private ResultCode _resultCode = new ResultCode
         {
             ErrorCode = "000",
@@ -28,7 +28,6 @@ namespace LP.WSC.Core.POPlanServices
         {
             _products = new List<ExternalProductAPIs.Product>();
         }
-
 
         public List<PredefinedPlan> GetPredefinedPlans(ServiceRequest serviceRequest, out ResultCode resultCode)
         {
@@ -105,7 +104,6 @@ namespace LP.WSC.Core.POPlanServices
             return lowBalanceService;
         }
 
-
         public PlanPrice GetNextRenewablePlansPrice(string msisdn, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -131,7 +129,6 @@ namespace LP.WSC.Core.POPlanServices
             return planPrice;
         }
 
-
         public SubscriptionRecommendedPlans GetSubscriptionRecommendedPlans(string msisdn, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -156,7 +153,6 @@ namespace LP.WSC.Core.POPlanServices
             }
             return subscriptionRecommendedPlans;
         }
-
 
         public void CalculateAndNotifyPlanRecommendation(string msisdn, bool isTesting, out ResultCode resultCode)
         {
@@ -233,8 +229,6 @@ namespace LP.WSC.Core.POPlanServices
             return customerSubscriptionInfo;
         }
 
-
-
         public PlanPrice GetPackagePrice(SubscribeRequest subscribeRequest, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -262,7 +256,6 @@ namespace LP.WSC.Core.POPlanServices
             return planPrice;
         }
 
-
         public NextRenewalDetails GetNextRenewalDetails(string MSISDN, int subscriptionId, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -287,8 +280,6 @@ namespace LP.WSC.Core.POPlanServices
             }
             return nextRenewalDetails;
         }
-
-
 
         public List<PaymentHistory> Subscribe(SubscribeRequest subscribeRequest, out ResultCode resultCode)
         {
@@ -341,8 +332,7 @@ namespace LP.WSC.Core.POPlanServices
             return planPrice;
         }
 
-
-        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int subscriptionId, out ResultCode resultCode)
+        public void ChangeNextPlans(string MSISDN, List<int> serviceIds, DateTime? changeDate, int productCode, int packageTypeId, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             List<PlanPrice> planPrice = new List<PlanPrice>();
@@ -350,7 +340,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, subscriptionId);
+                    client.ChangeNextPlans(MSISDN, serviceIds, changeDate, productCode, packageTypeId);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -366,7 +356,6 @@ namespace LP.WSC.Core.POPlanServices
             }
 
         }
-
 
         public Service GetRecommendedBooster(string MSISDN, eServiceType serviceType, out ResultCode resultCode)
         {
@@ -418,10 +407,6 @@ namespace LP.WSC.Core.POPlanServices
             return SubscriptionsActionHistory;
         }
 
-
-
-
-
         public bool CheckAbilityToPurchaseService(string MSISDN, int serviceType, List<int> planIDs, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -447,18 +432,14 @@ namespace LP.WSC.Core.POPlanServices
             return true;
         }
 
-
-
-
-
-        public void NotifyOnlinePaymentSREProcessStartAsync(string MSISDN, int serviceType,List<int> ServiceIds, out ResultCode resultCode)
+        public void NotifyOnlinePaymentSREProcessStartAsync(string MSISDN, int serviceType, List<int> ServiceIds, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    client.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, serviceType,ServiceIds);
+                    client.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, serviceType, ServiceIds);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -547,8 +528,6 @@ namespace LP.WSC.Core.POPlanServices
             }
         }
 
-
-
         public PromotionBenefit CheckAbilityForPromotion(int productCode, int PromotionId, string MSISDN, List<int> ServiceIds, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -585,7 +564,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (FaultException<ResultCode> ex)
             {
-              
+
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ForceRetrySubsriptionAsync", "", ex);
             }
             catch (Exception ex)
@@ -595,7 +574,6 @@ namespace LP.WSC.Core.POPlanServices
             }
 
         }
-
 
         public List<PromotionBenefit> GetScheduledCustomerPromotion(string MSISDN, out ResultCode resultCode)
         {
@@ -672,7 +650,6 @@ namespace LP.WSC.Core.POPlanServices
             return countriesList;
         }
 
-
         public ExternalProductAPIs.Product GetProductByCode(int productCode, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -694,6 +671,43 @@ namespace LP.WSC.Core.POPlanServices
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "ExternalProductAPIs-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductByCode", "", ex);
+            }
+            return product;
+        }
+
+        public ExternalProductAPIs.Product GetProductByCodeWithHandlingProcessRestriction(Registration registration, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                {
+                    product = client.GetProductByCode(Convert.ToInt32(registration?.ProductCode));
+                    int commitmentPeriod = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value);
+                    if (commitmentPeriod > 1)
+                    {
+                        using (PlanServiceClient planClient = new PlanServiceClient())
+                        {
+                            var nextRenewalDetails = planClient.GetNextRenewalDetails(registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber, 0);
+                            if (nextRenewalDetails.ContractRemainingRenewal == 0)
+                            {
+                                product.ProcessRestriction.RemoveAll(x => ProcessRestrictionExcludedList.Contains(x));
+                            }
+                        }
+                    }
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductByCodeWithHandlingProcessRestriction", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "ExternalProductAPIs-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductByCodeWithHandlingProcessRestriction", "", ex);
             }
             return product;
         }
@@ -721,7 +735,6 @@ namespace LP.WSC.Core.POPlanServices
             return product;
         }
 
-
         public List<ExternalProductAPIs.Product> GetProducts(CustomerParameters CustomerParameters)
         {
 
@@ -746,6 +759,7 @@ namespace LP.WSC.Core.POPlanServices
         }
 
 
+
         public List<ExternalProductAPIs.Product> SelectProducts(CustomerParameters CustomerParameters)
         {
 
@@ -768,6 +782,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             return product;
         }
+
         public List<ExternalProductAPIs.ProductPaymentMethods> GetPaymentPriority(int productCode)
         {
 
@@ -798,6 +813,35 @@ namespace LP.WSC.Core.POPlanServices
             return productPaymentMethods;
         }
 
+        public List<ExternalProductAPIs.Product> GetProductsByCategory(string productCategory)
+        {
+
+            List<ExternalProductAPIs.Product> product = new List<ExternalProductAPIs.Product>();
+            try
+            {
+                if (_products == null || _products.Count() == 0)
+                {
+                    using (ExternalProductAPIs.ExternalProductAPIsClient client = new ExternalProductAPIs.ExternalProductAPIsClient())
+                    {
+                        _products = client.GetActiveProducts();
+                    }
+                    product = _products.Where(x => x.ProductAttributes.FirstOrDefault(p => p.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value.ToLower() == productCategory.ToLower()).ToList();
+                }
+                else
+                {
+                    product = _products.Where(x => x.ProductAttributes.FirstOrDefault(p => p.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value.ToLower() == productCategory.ToLower()).ToList();
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetActiveProducts-GetProductsByCategory", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetActiveProducts-GetProductsByCategory", "", ex);
+            }
+            return product;
+        }
 
         public string GetProductCategory(int productCode)
         {
@@ -811,20 +855,19 @@ namespace LP.WSC.Core.POPlanServices
             }
             catch (FaultException<ResultCode> ex)
             {
-                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetPaymentPriority", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetProductCategory", "", ex);
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetPaymentPriority", "", ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProducts-GetProductCategory", "", ex);
             }
             return productCategory;
         }
 
-
         public bool IsCardPriority(int productCode)
         {
             var paymentsPriority = GetPaymentPriority(productCode);
-            if (Convert.ToInt32(paymentsPriority?.OrderBy(x => x.Priority)?.Where(p => !exceptPaymentId.Contains((int)p.PaymentMethodId) && p.OverrideSREAction == 0)?.FirstOrDefault()?.PaymentMethodId) ==(int)POPlanServicesDataContract.POPaymentMethods.CreditCard)
+            if (Convert.ToInt32(paymentsPriority?.OrderBy(x => x.Priority)?.Where(p => !exceptPaymentId.Contains((int)p.PaymentMethodId) && p.OverrideSREAction == 0)?.FirstOrDefault()?.PaymentMethodId) == (int)POPlanServicesDataContract.POPaymentMethods.CreditCard)
             {
                 return true;
             }
@@ -838,7 +881,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                   return client.IsCustomerSubscribedToPlan(msisdn,null);
+                    return client.IsCustomerSubscribedToPlan(msisdn, null);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -854,7 +897,6 @@ namespace LP.WSC.Core.POPlanServices
             }
             return false;
         }
-
 
         private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {
@@ -875,7 +917,6 @@ namespace LP.WSC.Core.POPlanServices
                     return DefaultProduct;
             }
         }
-
 
         public int GetProductCode(Registration user)
         {

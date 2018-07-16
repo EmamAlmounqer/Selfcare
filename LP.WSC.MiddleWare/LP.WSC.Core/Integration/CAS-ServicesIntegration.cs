@@ -45,23 +45,23 @@ namespace LP.WSC.Core.Integration
         {
             try
             {
-            using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
-            {
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
 
                     IdVerificationRequest response = new IdVerificationRequest();
-                CASService.IDVerificationRequest request = new CASService.IDVerificationRequest();
+                    CASService.IDVerificationRequest request = new CASService.IDVerificationRequest();
                     request.Customer = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = CASEnumsGender.Unknown };
-                request.Source = CASService.CASEnumsSource.SelfCareApp;//selfcare
+                    request.Source = CASService.CASEnumsSource.SelfCareApp;//selfcare
                     request.Process = CASService.CASEnumsProcess.IDVerification;//activtion or verifecation only
-                BusinessBaseResponse result = client.RequestIDVerification(request);
-                if (result.Code != "0"&&result.Code!="36")//36 ==> has been reached the maximum number of activate Sims 
+                    BusinessBaseResponse result = client.RequestIDVerification(request);
+                    if (result.Code != "0" && result.Code != "36")//36 ==> has been reached the maximum number of activate Sims 
                     {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CAS-VerificationRequest", "ErrorCode: " + result.Code + " message: " + result.Message);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CAS-VerificationRequest", "ErrorCode: " + result.Code + " message: " + result.Message);
                         PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_RequestIDVerification11, SendEmailPRTGAndCriticalError.Type.generalError, null, result.Code, result.Message, 0);
                     }
-                return new IdVerificationRequest() { Code = result.Code, Message = result.Message };
+                    return new IdVerificationRequest() { Code = result.Code, Message = result.Message };
+                }
             }
-        }
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_RequestIDVerification11, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
@@ -72,7 +72,7 @@ namespace LP.WSC.Core.Integration
 
 
 
-        public UpdateIDResponse ChangeCustomerIdentity(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth,CASEnumsGender gender, string refernceCode)
+        public UpdateIDResponse ChangeCustomerIdentity(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string refernceCode)
         {
             UpdateIDResponse response = new UpdateIDResponse();
 
@@ -98,16 +98,16 @@ namespace LP.WSC.Core.Integration
                         PersonalPhoto = null,
                         Gender = gender,
                         Source = CASEnumsSource.SelfCareApp,//selfcare
-                        RequestAppName= "SelfCare",
-                        RequestAppHost="10.10.10.10",
-                        RefernceCode=refernceCode
+                        RequestAppName = "SelfCare",
+                        RequestAppHost = "10.10.10.10",
+                        RefernceCode = refernceCode
 
                     };
                     response = client.ChangeCustomerIdentity(request);
                     if (response.Code != "0")
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("CAS-ChangeCustomerIdentity", "ErrorCode: " + response.Code + " message: " + response.Message);
-                        
+
                     }
                     return response;
                 }
@@ -147,7 +147,7 @@ namespace LP.WSC.Core.Integration
                         Source = CASEnumsSource.SelfCareApp,//selfcare
                         RequestAppName = "SelfCare",
                         RequestAppHost = "10.10.10.10",
-                        RefernceCode=refernceCode
+                        RefernceCode = refernceCode
 
                     };
                     response = client.UpdateCustomerIdentity(request);
@@ -166,7 +166,7 @@ namespace LP.WSC.Core.Integration
             }
         }
 
-        public BusinessBaseResponse ResubmitPortINDocuments(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender,string MSISDN,string externalMSISDN,int @operator)
+        public BusinessBaseResponse ResubmitPortINDocuments(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string MSISDN, string externalMSISDN, int @operator)
         {
             BusinessBaseResponse response = new BusinessBaseResponse();
 
@@ -186,7 +186,7 @@ namespace LP.WSC.Core.Integration
                             Operator = @operator
                         },
                         Email = email,
-                        CustomerDetails = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = gender}
+                        CustomerDetails = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = gender }
 
                     };
                     response = client.ResubmitPortINDocuments(request);
@@ -210,17 +210,17 @@ namespace LP.WSC.Core.Integration
             BusinessBaseResponse NumberChangeResult = null;
             try
             {
-            using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
-            {
-                NumberChangeResult = client.NumberChange(NumberChangeRequestobj);
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
+                    NumberChangeResult = client.NumberChange(NumberChangeRequestobj);
                     if (NumberChangeResult.Code != "0")
                     {
                         PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_NumberChange, SendEmailPRTGAndCriticalError.Type.generalError, null, NumberChangeResult.Code, NumberChangeResult.Message, 0);
                         LP.WSC.Core.Logs.Logs.IntegrationError("CAS-NumberChange", "ErrorCode: " + NumberChangeResult.Code + " message: " + NumberChangeResult.Message);
                     }
                 }
-            return NumberChangeResult;
-        }
+                return NumberChangeResult;
+            }
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_NumberChange, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
@@ -235,12 +235,12 @@ namespace LP.WSC.Core.Integration
             try
             {
 
-            using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
-            {
-                ActivationResult = client.ActivateSIM(ActivationSIMRequestobj);
-                if (ActivationResult.Code != "0")
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
+                    ActivationResult = client.ActivateSIM(ActivationSIMRequestobj);
+                    if (ActivationResult.Code != "0")
                     {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CAS-ActivateSIM", "ErrorCode: " + ActivationResult.Code + " message: " + ActivationResult.Message);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CAS-ActivateSIM", "ErrorCode: " + ActivationResult.Code + " message: " + ActivationResult.Message);
                         PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_ActivateSIM, SendEmailPRTGAndCriticalError.Type.generalError, null, ActivationResult.Code, ActivationResult.Message, 0);
                     }
                 }
@@ -249,8 +249,8 @@ namespace LP.WSC.Core.Integration
             catch (Exception ex)
             {
                 PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_ActivateSIM, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
-            return ActivationResult;
-        }
+                return ActivationResult;
+            }
         }
 
 
@@ -260,14 +260,14 @@ namespace LP.WSC.Core.Integration
             try
             {
 
-            using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
-            {
-                BusinessBaseResponse = client.SubmitPortInRequest(email);
-                if (BusinessBaseResponse.Code != "0")
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
+                    BusinessBaseResponse = client.SubmitPortInRequest(email);
+                    if (BusinessBaseResponse.Code != "0")
                     {
                         PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_NumberChange, SendEmailPRTGAndCriticalError.Type.generalError, null, BusinessBaseResponse.Code, BusinessBaseResponse.Message, 0);
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CAS-SubmitPortInRequest", "ErrorCode: " + BusinessBaseResponse.Code + " message: " + BusinessBaseResponse.Message);
-            }
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CAS-SubmitPortInRequest", "ErrorCode: " + BusinessBaseResponse.Code + " message: " + BusinessBaseResponse.Message);
+                    }
                 }
             }
             catch (Exception ex)
@@ -284,13 +284,13 @@ namespace LP.WSC.Core.Integration
             try
             {
 
-            using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
-            {
-                BusinessBaseResponse = client.GetVideoVerificationSession(VideoVerificationRequestobj);
-                if (BusinessBaseResponse.Code != "0")
+                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                {
+                    BusinessBaseResponse = client.GetVideoVerificationSession(VideoVerificationRequestobj);
+                    if (BusinessBaseResponse.Code != "0")
                     {
                         PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_GetVideoVerificationSession, SendEmailPRTGAndCriticalError.Type.generalError, null, BusinessBaseResponse.Code, BusinessBaseResponse.Message, 0);
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CAS-GetVideoVerificationSession", "ErrorCode: " + BusinessBaseResponse.Code + " message: " + BusinessBaseResponse.Message);
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CAS-GetVideoVerificationSession", "ErrorCode: " + BusinessBaseResponse.Code + " message: " + BusinessBaseResponse.Message);
                     }
                 }
             }
@@ -340,7 +340,7 @@ namespace LP.WSC.Core.Integration
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-UpdateCustomerEmail", "ex: " + ex.Message + " message: " + ex.StackTrace, "newEmail="+ newEmail);
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-UpdateCustomerEmail", "ex: " + ex.Message + " message: " + ex.StackTrace, "newEmail=" + newEmail);
                 //  PRTGAndCriticalError(IntegrationChannel.CAS, IntegrationAPIName.CAS_GetVideoVerificationSession, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, string.Empty, 0);
                 return false;
             }
@@ -358,7 +358,7 @@ namespace LP.WSC.Core.Integration
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-NotifyOfActivationCompletion", " msisdn: " + msisdn,ex);
+                LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-NotifyOfActivationCompletion", " msisdn: " + msisdn, ex);
             }
 
         }
@@ -400,13 +400,13 @@ namespace LP.WSC.Core.Integration
         }
 
 
-        public CustomerMSISDNResponse GetCustomerNumberStatus(string msisdn,string crmCustomerID)
+        public CustomerMSISDNResponse GetCustomerNumberStatus(string msisdn, string crmCustomerID)
         {
             try
             {
                 using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
                 {
-                    return client.GetCustomerNumberStatus(msisdn,crmCustomerID);
+                    return client.GetCustomerNumberStatus(msisdn, crmCustomerID);
                 }
             }
             catch (Exception ex)
@@ -417,6 +417,22 @@ namespace LP.WSC.Core.Integration
 
         }
 
+        //public BusinessBaseResponse ChangeProduct(string msisdn, string newProductCode)
+        //{
+        //    try
+        //    {
+        //        using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+        //        {
+        //            return client.ChangeProduct(msisdn, newProductCode);
+        //        }
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        LP.WSC.Core.Logs.Logs.ESBErrorLogs("CAS-ChangeProduct", "msisdn: " + msisdn, ex);
+        //        return new CustomerMSISDNResponse();
+        //    }
+        //}
+
         private void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {
             using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
@@ -426,7 +442,7 @@ namespace LP.WSC.Core.Integration
         }
 
 
-        
+
 
     }
 }

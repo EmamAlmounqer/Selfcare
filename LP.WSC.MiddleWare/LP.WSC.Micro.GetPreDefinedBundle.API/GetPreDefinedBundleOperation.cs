@@ -37,6 +37,30 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
+
+
+
+        public GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(string productCodes)
+        {
+            GetPreDefinedBundle GetPreDefinedBundleObj = new GetPreDefinedBundle();
+            GetPreDefinedBundlesByProductCodeResponse Response = new GetPreDefinedBundlesByProductCodeResponse();
+            int RegId = -1;
+            string responseCode = "-1";
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, out responseCode);
+            if (responseCode == "-1")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+            }
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+        }
     }
 }
    

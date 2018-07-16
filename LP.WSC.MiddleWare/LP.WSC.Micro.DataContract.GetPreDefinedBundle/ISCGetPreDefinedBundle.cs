@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/GetPreDefinedBundle/V1")]
-   public interface IGetPreDefinedBundle
+    public interface IGetPreDefinedBundle
     {
         [OperationContract()]
         [WebInvoke(Method = "GET",
@@ -47,6 +47,9 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
     {
         [OperationContract]
         GetPreDefinedBundlesResponse GetPreDefinedBundles(string MSISDN);
+
+        [OperationContract]
+        GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(int productCode);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/GetPreDefinedBundle/V2")]
@@ -57,6 +60,12 @@ namespace LP.WSC.Micro.DataContract.GetPreDefinedBundle
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPreDefinedBundle?MSISDN={MSISDN}")]
         GetPreDefinedBundlesResponse GetPreDefinedBundles(string MSISDN);
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetPreDefinedBundlesByProductCode?productCodes={productCodes}")]
+        GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(string productCodes);
     }
 
 }

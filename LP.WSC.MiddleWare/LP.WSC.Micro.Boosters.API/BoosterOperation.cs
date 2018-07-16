@@ -242,7 +242,7 @@ namespace LP.WSC.Micro.Boosters.API
             int code;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                Response.ServiceTypesLowBalanceLevels = boosterObj.ServiceTypesLowBalanceLevels(MSISDN, Convert.ToInt32(ClientContext.Instance["RegId"]), out code);
+                Response.ServiceTypesLowBalanceLevels = boosterObj.ServiceTypesLowBalanceLevels(MSISDN, Convert.ToInt32(/*HttpClientContext.Get("RegId")*/ClientContext.Instance["RegId"]), out code);
                 if (code == 0)
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

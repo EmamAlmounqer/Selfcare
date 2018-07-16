@@ -18,9 +18,9 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
     [RoutePrefix("")]
     public class ChangePlansController : ApiControllerMaster
     {
-        [Route("ChangePlan")]
-        [HttpGet]
-        public ChangePlanResponse ChangePlan(string MSISDN, string newID)
+        [Route("Plan")]
+        [HttpPost]
+        public ChangePlanResponse Plan(string MSISDN, string newID)
         {
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
@@ -80,6 +80,9 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                 }
                 catch (Exception ex)
                 {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
                     boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }

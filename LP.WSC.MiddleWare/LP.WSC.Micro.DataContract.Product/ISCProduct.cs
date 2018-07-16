@@ -21,7 +21,8 @@ namespace LP.WSC.Micro.DataContract.Product
         GetProductResponse SelectAndSaveProduct(Dictionary<string, string> customerDetails);
         [OperationContract]
         GetProductResponse GetProduct(int ProductId);
-
+        [OperationContract]
+        ProductsByCategorynResponse GetProductsByAttribute(string productAttribute);
     }
 
     [ServiceContract(Namespace = "http://www.leading-point.com/WSCWebAPI/Product/V1")]
@@ -50,6 +51,12 @@ namespace LP.WSC.Micro.DataContract.Product
          ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetProduct?ProductId={ProductId}")]
         GetProductResponse GetProduct(int ProductId);
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetProductsByAttribute?productAttribute={productAttribute}")]
+        ProductsByCategorynResponse GetProductsByAttribute(string productAttribute);
 
     }
 }

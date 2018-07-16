@@ -12,6 +12,8 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
 using System.ServiceModel;
+using RestSharp;
+using LP.WSC.Core.SessionsManagement;
 namespace LP.WSC.Micro.PlanPause.API
 {
     public class PlanPause
@@ -41,11 +43,11 @@ namespace LP.WSC.Micro.PlanPause.API
                         #region --------- cancel Schedule Termination ----------
                         if (registration.IsTerminationScheduled == true)
                         {
-                            //if (!CancelScheduleTermination())
-                            //{
-                            //    responseCode = -4;
-                            //    return false;
-                            //}
+                            if (!CancelScheduleTermination())
+                            {
+                                responseCode = -4;
+                                return false;
+                            }
                             registration.ScheduledActionDate = null;
                             db.SaveChanges();
                         }
@@ -349,33 +351,45 @@ namespace LP.WSC.Micro.PlanPause.API
         }
 
 
-        //public bool CancelScheduleTermination()
-        //{
-        //    try
-        //    {
-        //        using (Termination.SCTerminationClient client = new Termination.SCTerminationClient())
-        //        {
-        //            string SecTokn = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
-        //            string UserIP = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
-        //            string LoginId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
-        //            string DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
-        //            string SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionID"] ?? "";
-        //            using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
-        //            {
-        //                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
-        //                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
-        //                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
-        //                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SessionID", SessionID);
-        //                System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
-        //                return client.CancelTermination().Response.IsSuccess;
-        //            }
-        //        }
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        LP.WSC.Core.Logs.Logs.Error(ex, "PlanPause-CancelScheduleTermination");
-        //        return false;
-        //    }
-        //}
+        public bool CancelScheduleTermination()
+        {
+            try
+            {
+                //using (Termination.SCTerminationClient client = new Termination.SCTerminationClient())
+                //{
+                //    string SecTokn = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SecTokn"] ?? "";
+                //    string UserIP = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["UserIP"] ?? "";
+                //    string LoginId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["LoginId"] ?? "";
+                //    string DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] ?? "";
+                //    string SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionID"] ?? "";
+                //    using (OperationContextScope scop = new OperationContextScope(client.InnerChannel))
+                //    {
+                //        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("LoginId", LoginId);
+                //        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SecTokn", SecTokn);
+                //        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("UserIP", UserIP);
+                //        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("SessionID", SessionID);
+                //        System.ServiceModel.Web.WebOperationContext.Current.OutgoingRequest.Headers.Add("Virgin-Device-Id", DeviceId);
+                //        return client.CancelTermination().Response.IsSuccess;
+                //    }
+                //}
+                IRestResponse response = null;
+                RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseURL"]);
+                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["TerminationApiURL"], Method.POST);
+                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                request.AddHeader("Loginid", (string)HttpClientContext.Get("LoginId"));
+                request.AddHeader("Sectokn", (string)HttpClientContext.Get("SecTokn"));
+                request.AddHeader("Userip", (string)HttpClientContext.Get("UserIP"));
+                request.AddHeader("Virgin-Device-Id", (string)HttpClientContext.Get("Virgin-Device-Id"));
+                response = client.Execute(request);
+                if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                    return true;
+                return false;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, "PlanPause-CancelScheduleTermination");
+                return false;
+            }
+        }
     }
 }

@@ -16,9 +16,9 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
 
     public class GetRoamingPlansController : ApiControllerMaster
     {
-        [Route("GetRoamingDataPlans")]
+        [Route("Data")]
         [HttpGet]
-        public RomaingRatingResponse GetRoamingDataPlans()
+        public RomaingRatingResponse Data()
         {
 
             var outParam = new Dictionary<string, object>();
@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                         returnParam = opration.GetRoamingDataPlans();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetRoamingDataPlans");
-                        return returnParam;
+                      //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -92,9 +92,9 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                 }
             }
         }
-        [Route("GetCurrentRoamingDataPlans")]
+        [Route("Current")]
         [HttpGet]
-        public CurrentPlansResponse GetCurrentRoamingDataPlans(string MSISDN)
+        public CurrentPlansResponse Current(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
@@ -109,7 +109,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API.Controllers
                         returnParam = opration.GetCurrentRoamingDataPlans(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentRoamingDataPlans");
-                        return returnParam;
+                       // return returnParam;
                     }
                 }
                 catch (FaultException ex)

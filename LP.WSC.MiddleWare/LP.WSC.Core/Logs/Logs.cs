@@ -75,10 +75,10 @@ namespace LP.WSC.Core.Logs
                     string InvokedMethodName = ClientContext.InvokedMethodName();
                     if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
                         InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
-                    LogObj.Channel = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"] ?? "";
+                    LogObj.Channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
                     LogObj.DateTime = DateTime.Now;
                     LogObj.Server = GetCurrentHostIP();
-                    LogObj.SessionID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"];
+                    LogObj.SessionID = (string)HttpClientContext.Get("SessionId")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"]*/;
                     if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                     {
                         LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);

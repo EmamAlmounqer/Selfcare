@@ -7,9 +7,10 @@ using System.Threading.Tasks;
 
 namespace LP.WSC.Core.POPlanServices
 {
-    public class POPlanServicesDataContract {
+    public class POPlanServicesDataContract
+    {
 
-        public enum ResultCodeStatus 
+        public enum ResultCodeStatus
         {
 
             [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -47,7 +48,9 @@ namespace LP.WSC.Core.POPlanServices
         public enum ProductKeys
         {
             ProductCategory,
-            UIProductCategory
+            UIProductCategory,
+            CommitmentPeriodMonths,
+            CommitmentAvgDiscountPercent
         }
 
 

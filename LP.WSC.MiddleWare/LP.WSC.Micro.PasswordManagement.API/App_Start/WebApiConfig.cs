@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 routeTemplate: "{id}",
                 defaults: new
                 {
-                    controller = "SetPassword",
+                    controller = "PasswordManagement",
                     id = RouteParameter.Optional
                 }
             );

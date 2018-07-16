@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="g75YtkFoR5P7E69fvGfpL/UWC1I=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="b6f0Fb/Kpr1jQOf7aJA9SXciY3g=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="wsHttpBinding" name="WSHttpBinding_IPlanService">
       <properties>
@@ -127,10 +127,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="WSHttpBinding_IPlanService" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService">
+    <endpoint name="WSHttpBinding_IPlanService" contract="POPlanServices.IPlanService" bindingType="wsHttpBinding" address="http://10.4.1.38/Virgin.UAE.SRE.Services/PlanService.svc" bindingConfiguration="WSHttpBinding_IPlanService">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.6.1.55/Virgin.UAE.SRE.Wrapper/PlanService.svc</serializedValue>
+          <serializedValue>http://10.4.1.38/Virgin.UAE.SRE.Services/PlanService.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />

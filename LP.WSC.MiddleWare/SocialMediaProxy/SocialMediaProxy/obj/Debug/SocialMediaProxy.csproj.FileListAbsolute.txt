@@ -225,3 +225,4 @@ D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\System.Iden
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Zlib.Portable.xml
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.dll
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.pdb
+D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.csprojResolveAssemblyReference.cache

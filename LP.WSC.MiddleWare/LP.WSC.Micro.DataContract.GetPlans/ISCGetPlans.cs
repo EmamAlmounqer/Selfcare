@@ -13,14 +13,14 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     [ServiceContract]
     public interface ISCGetPlans
     {
-      [OperationContract]
-      CurrentPlansResponse GetCurrentPlans(string MSISDN);
-      [OperationContract]
-      AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
-      [OperationContract]
-      PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs);
-      [OperationContract]
-      AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes);
+        [OperationContract]
+        CurrentPlansResponse GetCurrentPlans(string MSISDN);
+        [OperationContract]
+        AvailablePlansResponse GetAvailablePlans(string MSISDN, string serviceTypes);
+        [OperationContract]
+        PackagePriceResponse GetPackagePrice(string MSISDN, string subscriptionTypeIDs);
+        [OperationContract]
+        AvailablePlansWithBundlesResponse GetAvailablePlansWithBundles(string MSISDN, string serviceTypes);
 
     }
 
@@ -156,6 +156,10 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         NextPlansRenewal GetNextPlanRenewal(string MSISDN);
         [OperationContract]
         IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN);
+        [OperationContract]
+        AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool IncludeVanityPlan);
+        [OperationContract]
+        RecommendedPlansResponse GetRecommendedPlans(string MSISDN);
 
     }
 
@@ -197,6 +201,20 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         ResponseFormat = WebMessageFormat.Json,
         BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "IsEligibleForDoublingDataOffer?MSISDN={MSISDN}")]
         IsEligibleForDoublingDataOffer IsEligibleForDoublingDataOffer(string MSISDN);
+
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetAvailablePlansByProductCode?productCodes={productCodes}&serviceTypes={serviceTypes}&IncludeVanityPlan={IncludeVanityPlan}")]
+        AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool IncludeVanityPlan);
+
+
+        [OperationContract()]
+        [WebInvoke(Method = "GET",
+        ResponseFormat = WebMessageFormat.Json,
+        BodyStyle = WebMessageBodyStyle.Bare, UriTemplate = "GetRecommendedPlans?MSISDN={MSISDN}")]
+        RecommendedPlansResponse GetRecommendedPlans(string MSISDN);
 
     }
 

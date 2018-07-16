@@ -315,7 +315,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 }
             }
         }
-        [Route("GetCreditCardInfo")]
+        [Route("Info")]
         [HttpGet]
         public CreditCardInfo GetCreditCardInfo()
         {

@@ -197,10 +197,15 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             int result = 0;
             string Email = null;
             int regId = -1;
-            if (ClientContext.Instance != null && (!string.IsNullOrEmpty(HttpClientContext.Get("Email")) || !string.IsNullOrEmpty(HttpClientContext.Get("RegId"))))
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             {
                 Email = ClientContext.Instance["Email"];
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else if ((!string.IsNullOrEmpty(HttpClientContext.Get("Email")) || !string.IsNullOrEmpty(HttpClientContext.Get("RegId"))))
+            {
+                Email = HttpClientContext.Get("Email");
+                regId = Convert.ToInt32(HttpClientContext.Get("RegId"));
             }
 
             BookedNumber bookingnumber = new BookedNumber();

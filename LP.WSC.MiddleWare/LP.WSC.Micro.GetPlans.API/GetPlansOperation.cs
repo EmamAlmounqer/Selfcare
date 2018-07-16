@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
-
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPlans;
@@ -212,6 +211,52 @@ namespace LP.WSC.Micro.GetPlans.API
             else if (responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
+        }
+
+
+        public AvailablePlansByProductCodeResponse GetAvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan)
+        {
+            AvailablePlansByProductCodeResponse Response = new AvailablePlansByProductCodeResponse();
+            string Email = null;
+            int regId = -1;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            GetPlans getPlansObj = new GetPlans();
+            string responseCode = "-1";
+            Response.AvailablePlansWithPackagesPricing = getPlansObj.GetAvailablePlansByProductCodeAsync(productCodes, includeVanityPlan, regId, serviceTypes, out responseCode);
+            if (responseCode == "-1")
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
+            }
+            if (Response != null && responseCode == "000")
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (responseCode == "-999")
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Response;
+
+        }
+
+
+        public RecommendedPlansResponse GetRecommendedPlans(string MSISDN)
+        {
+            GetPlans getPlansObj = new GetPlans();
+            RecommendedPlansResponse recommendedPlansResponse = new RecommendedPlansResponse();
+            ResponseCode responseCode;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                recommendedPlansResponse.RecommendedPlans = getPlansObj.GetRecommendedPlans(MSISDN, regId, out responseCode);
+                recommendedPlansResponse.Response = (new ValidationMsg())[responseCode].Result;
+            }
+            else
+            {
+                recommendedPlansResponse.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return recommendedPlansResponse;
+            }
+            return recommendedPlansResponse;
         }
     }
 }

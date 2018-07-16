@@ -16,9 +16,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
     [RoutePrefix("")]
     public class BoosterController : ApiControllerMaster
     {
-        [Route("GetBoosters")]
+        [Route("Available")]
         [HttpGet]
-        public GetBoostersResponse GetBoosters(string MSISDN, string serviceType)
+        public GetBoostersResponse Available(string MSISDN, string serviceType)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "serviceType", serviceType } };
@@ -164,9 +164,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
-        [Route("GetRecommendedBooster")]
+        [Route("RecommendedBooster")]
         [HttpGet]
-        public GetRecommendedBoosterResponse GetRecommendedBooster(string MSISDN, string serviceTypes)
+        public GetRecommendedBoosterResponse RecommendedBooster(string MSISDN, string serviceTypes)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "serviceTypes", serviceTypes } };
@@ -238,9 +238,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
-        [Route("ServiceTypesLowBalanceLevels")]
+        [Route("LowBalanceFlag")]
         [HttpGet]
-        public ServiceTypesLowBalanceLevelsResponse ServiceTypesLowBalanceLevels(string MSISDN)
+        public ServiceTypesLowBalanceLevelsResponse LowBalanceFlag(string MSISDN)
         {
           
             var outParam = new Dictionary<string, object>();
@@ -313,9 +313,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
-        [Route("SubscribeBooster")]
-        [HttpGet]
-        public SubscribeBoosterResponse SubscribeBooster(string MSISDN, string planID)
+        [Route("Subscripe")]
+        [HttpPost]
+        public SubscribeBoosterResponse Subscripe(string MSISDN, string planID)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "planID", planID } };
@@ -387,9 +387,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
-        [Route("GetUpSellingBooster")]
+        [Route("UpSellingBooster")]
         [HttpGet]
-        public GetUpSellingBoosterResponse GetUpSellingBooster(string MSISDN)
+        public GetUpSellingBoosterResponse UpSellingBooster(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };

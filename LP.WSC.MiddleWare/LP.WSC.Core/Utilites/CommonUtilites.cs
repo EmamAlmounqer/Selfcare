@@ -1558,7 +1558,8 @@ namespace LP.WSC.Core.Utilites
 
         public static bool CustomerIsUnderage(string birthDate)
         {
-            DateTime birthdate = DateTime.ParseExact(birthDate, "dd/MM/yyyy HH:mm:ss", null);
+            DateTime birthdate = DateTime.ParseExact(birthDate, "yyyy-MM-ddTHH:mm:ss", CultureInfo.InvariantCulture, DateTimeStyles.AdjustToUniversal);
+
             var today = DateTime.Today;
             int age = today.Year - birthdate.Year;
             if (age >= Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MinCustomerAge).Value) && age <= Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MinRecurringPaymentAge).Value))
