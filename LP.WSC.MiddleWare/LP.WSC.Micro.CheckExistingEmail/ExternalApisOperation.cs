@@ -3,6 +3,8 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.ExternalApis;
 using LP.WSC.Core.Utilites;
 using System;
+using LP.WSC.DataAccess;
+using System.Linq;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -661,6 +663,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
+
         public CustomerAge GetCustomerAge(string email)
         {
             CustomerAge customerageobj = new CustomerAge();
@@ -844,6 +847,18 @@ namespace LP.WSC.Micro.ExternalApis
             TerminationAccounts response = new TerminationAccounts();
             response.TerminationResult = externalApi.TerminationAccounts(accounts);
             response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return response;
+        }
+
+        public booleanResult CancelReservation(string MSISDN)
+        {
+            var responseCode = new ResponseCode();
+            var externalApi = new ExternalApis();
+            externalApi.CancelReservation(MSISDN);
+            booleanResult response = new booleanResult
+            {
+                Response = (new ValidationMsg())[responseCode].Result
+            };
             return response;
         }
     }

@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             planRare.Validity = "1 month";
             planRare.IsChangeBase = true;
             planRare.Name = "Bandelha 4 GB";
-            planRare.Type = "Data";
+            planRare.Type = "DATA";
             planRare.Unit = "GB";
             planRare.Value = 0;
 
@@ -64,7 +64,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             planLegendary.Validity = "2 month";
             planLegendary.IsChangeBase = true;
             planLegendary.Name = "Bandelha 6 GB";
-            planLegendary.Type = "Data";
+            planLegendary.Type = "DATA";
             planLegendary.Unit = "GB";
             planLegendary.Value = 0;
 
@@ -85,7 +85,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             planExotic.Validity = "3 month";
             planExotic.IsChangeBase = true;
             planExotic.Name = "Bandelha 10 GB";
-            planExotic.Type = "Data";
+            planExotic.Type = "DATA";
             planExotic.Unit = "GB";
             planExotic.Value = 0;
 

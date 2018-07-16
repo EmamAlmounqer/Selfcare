@@ -94,7 +94,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
         }
         [Route("Plans")]
         [HttpGet]
-        public AvailablePlansResponse Plans([FromUri]string MSISDN, [FromUri]string serviceTypes, [FromUri]bool includeVanityPlan)
+        public AvailablePlansResponse Plans(string MSISDN, string serviceTypes, bool includeVanityPlan)
         {
 
             var outParam = new Dictionary<string, object>();

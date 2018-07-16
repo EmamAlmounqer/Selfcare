@@ -94,7 +94,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         }
         [Route("SaveSelected")]
         [HttpPost]
-        public SaveSelectedPlanResponse SaveSelected([FromUri]string selectedSubscriptionTypeIDs)
+        public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs)
         {
 
             var outParam = new Dictionary<string, object>();

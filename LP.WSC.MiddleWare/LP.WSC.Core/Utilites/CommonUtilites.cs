@@ -689,7 +689,7 @@ namespace LP.WSC.Core.Utilites
                 {
                     CRMWrapper CRMIntegration = new CRMWrapper();
                     Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
-
+                   
                     string message = string.Empty;
                     CheckBlackList checkBlackList = new CheckBlackList();
                     bool result = checkBlackList.BlackListChecking(user.CustomerID, out message);
@@ -722,6 +722,7 @@ namespace LP.WSC.Core.Utilites
                 }
                 #endregion
 
+                string StrRegId = RegId.ToString();
 
                 Booked_Numbers number = db.Booked_Numbers.OrderByDescending(p => p.ReservationTime).FirstOrDefault(p => p.RegId == RegId && ((p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.BookingExpiryDate > DateTime.Now) || (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1)));
                 if (number == null)
@@ -732,7 +733,7 @@ namespace LP.WSC.Core.Utilites
                     status = (int)FlowStatus.NoNumberSelected;
                     return status;
                 }
-                else if (!db.UserSelectedPlan.Any(p => p.RegId == RegId) && !db.UserSelectedBundle.Any(p => p.RegId == RegId.ToString()))
+                else if (!db.UserSelectedPlan.Any(p => p.RegId == RegId) && !db.UserSelectedBundle.Any(p => p.RegId == StrRegId))
                 {
                     status = (int)FlowStatus.NoPlanSelected;
                     return status;

@@ -146,5 +146,11 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         SendVerificationCodeForVVIPCustomerResponse GenerateVerificationCodeForVVIPCustomer(string email);
 
+        [OperationContract]
+        booleanResult CancelReservation(string MSISDN);
+
+
+
+
     }
 }

@@ -16,7 +16,7 @@ namespace Documents_For_Url
             routes.MapRoute(
                 name: "Default",
                 url: "{controller}/{action}/{id}",
-                defaults: new { controller = "Home", action = "CompanyEmployees", id = UrlParameter.Optional }
+                defaults: new { controller = "Home", action = "DocumentationDetails", id = UrlParameter.Optional }
             );
         }
     }

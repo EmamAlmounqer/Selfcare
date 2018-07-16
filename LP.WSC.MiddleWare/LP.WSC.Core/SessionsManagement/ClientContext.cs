@@ -553,7 +553,7 @@ namespace LP.WSC.Core.SessionsManagement
         public static T GetObject<T>(string key) where T : new()
         {
             if (HttpContext.Current != null)
-                return HttpContext.Current.Items[key] == null ? new T() : (T)HttpContext.Current.Items[key]; //return ((string)HttpClientContext.Get(key) ?? "");
+                return HttpContext.Current.Items[key] == null ? new T() : (T)HttpContext.Current.Items[key]; //return ((string)HttpClientContext.Get(key) ?? ""); HttpContext.Current.Items[key] == null ? new T() : (T)HttpContext.Current.Items[key];
             else
                 return new T();
         }

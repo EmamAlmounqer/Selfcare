@@ -100,7 +100,7 @@ namespace LP.WSC.Micro.Login.API
             Response.Result.Status = StatusCode.Valid;
             int scheduledaction = 0;
             UserProfileData = null;
-            string NewSessionId = ClientContext.Instance["APISessionId"];// HttpContext.Current.Items["APISessionId"].ToString();
+            string NewSessionId = HttpClientContext.Get("APISessionId");//  ClientContext.Instance["APISessionId"]  HttpContext.Current.Items["APISessionId"].ToString(); HttpClientContext.Get("APISessionId")
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
@@ -319,6 +319,8 @@ namespace LP.WSC.Micro.Login.API
                         //}
                         //ServRegister.booleanResult regresult = Client.Register(Email, null, Lang, ChannelID, DeviceID, isSocial);
                         //request.AddHeader("Content-Type", "application/json");
+                      
+                        //request.AddParameter("sessionId",   WSCAPISession.WSCAPISessionID);
                         request.AddParameter("Email", Email, ParameterType.QueryString);
                         request.AddParameter("password", "", ParameterType.QueryString);
                         request.AddParameter("lang", Lang, ParameterType.QueryString);

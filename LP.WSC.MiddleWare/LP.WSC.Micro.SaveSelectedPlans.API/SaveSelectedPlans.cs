@@ -69,12 +69,13 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                 using (WSCEntities db = new WSCEntities())
                 {
+                string StrRegID = RegID.ToString();
                     if (RegID != 0)
                     {
-                        var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == RegID.ToString());
+                        var saveBundle = db.UserSelectedBundle.FirstOrDefault(x => x.DeviceId == deviceId && x.RegId == StrRegID);
                         if (saveBundle != null)
                         {
-                            db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.RegId == RegID.ToString()).ToList());
+                            db.UserSelectedBundle.RemoveRange(db.UserSelectedBundle.Where(x => x.RegId == StrRegID).ToList());
                         }
                     }
                     else

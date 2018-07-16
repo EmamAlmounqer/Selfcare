@@ -12,6 +12,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class booleanResult : ReturnResponse
     {
     }
+
     [Serializable]
     [DataContract]
     public class RegisterResponse : ReturnResponse
@@ -926,6 +927,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
+    
+
     [Serializable]
     [DataContract]
     public class SendVerificationCodeForVVIPCustomerResponse : ReturnResponse
@@ -935,5 +938,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string URLGeneratedForVerification { set; get; }
     }
+
+
+    
 
 }
