@@ -689,7 +689,7 @@ namespace LP.WSC.Core.Utilites
                 {
                     CRMWrapper CRMIntegration = new CRMWrapper();
                     Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
-                   
+
                     string message = string.Empty;
                     CheckBlackList checkBlackList = new CheckBlackList();
                     bool result = checkBlackList.BlackListChecking(user.CustomerID, out message);
@@ -1379,7 +1379,7 @@ namespace LP.WSC.Core.Utilites
                     NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest UpdateCustomerPreferencesRequestobj = new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest
                     {
                         Email = newEamil ?? userreg.Email,
-                        DeviceId = userdevices.Select(x => x.ID).ToList(),
+                        DeviceId = userdevices.Count() > 0 ? userdevices.Select(x => x.ID).ToList() : new List<string>() { DeviceId },
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
                         MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
@@ -1569,7 +1569,7 @@ namespace LP.WSC.Core.Utilites
                 return false;
         }
 
-        public static async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, int responseStatusCode = 8, int systemCallerId = 1)
+        public static async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
             using (WSCEntities db = new WSCEntities())
             {

@@ -31,8 +31,8 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             Parallel.Invoke(
              () =>
              {
-                 if(!skipFreeNumber) numberCollection = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, vanityLevelIDs.ToIntegerList().Where(p => !GoldAndSilverVanityLevelIDs.Contains(p)).ToArray(), pageSize); },
-              () => { GetGoldAndSilverNumbers = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, GoldAndSilverVanityLevelIDs.ToArray(), rand); }
+                 /*if(!skipFreeNumber)*/ numberCollection = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize); }
+              //() => { GetGoldAndSilverNumbers = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, GoldAndSilverVanityLevelIDs.ToArray(), rand); }
             );
 
             List <LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> AvailableNumberList = new List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers>();

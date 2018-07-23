@@ -42,6 +42,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public Promotion Promotion { set; get; }
+
     }
 
 
@@ -63,7 +64,12 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string Validity { get; set; }
         [DataMember]
         public double Value { get; set; }
-
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+        [DataMember]
+        public int SubscriptionID { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
 
     }
 
@@ -73,6 +79,79 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
     {
         [DataMember]
         public List<SavedPlan> SavePlans { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumber
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public int VanityLevelID { set; get; }
+        [DataMember]
+        public string Cateogry { set; get; }
+        [DataMember]
+        public decimal Price { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumberOld
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+        [DataMember]
+        public int NumberStatus { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public string InTransferTo { set; get; }
+        [DataMember]
+        public int TransferStatus { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public int? OperatorId { set; get; }
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class ConfirmationResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<SavedPlan> SavedPlans { set; get; }
+        [DataMember]
+        public BookedNumber NumberDetails { set; get; }
+        [DataMember]
+        public decimal TotalAmountVatIncluded { set; get; }
+        [DataMember]
+        public decimal TotalAmountVatExcluded { set; get; }
+        [DataMember]
+        public decimal VATAmount { set; get; }
     }
 
 
@@ -150,6 +229,6 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [EnumMember]
         RefererCode = 4,
         [EnumMember]
-        Recurring=5
+        Recurring = 5
     }
 }

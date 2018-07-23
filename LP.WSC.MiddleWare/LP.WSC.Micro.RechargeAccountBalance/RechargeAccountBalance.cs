@@ -18,8 +18,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
     public class RechargeAccountBalance
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
-        private int MaximumAllowedWalletAmount =Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
-        private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"]??"200");
+        private int MaximumAllowedWalletAmount = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
+        private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
 
         /// <summary>
         /// One Time Recharge By Card In the wallet
@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                         responseCode = 30;
                         return false;
                     }
-                  
+
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Amount_From_Card);
                     if (amount > 0)
                     {
@@ -84,11 +84,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             result = false;
                             return result;
                         }
-                        
+
                         int Code = CreditManagementAPIs.GetAccountData(MSISDN, out accountDetails);
                         if (Code == CreditManagementAPIs.NobillSuccessCode)
                         {
-                            if(Convert.ToDecimal(accountDetails.Balance) + amount > MaximumAllowedWalletAmount)
+                            if (Convert.ToDecimal(accountDetails.Balance) + amount > MaximumAllowedWalletAmount)
                             {
                                 responseCode = 31;
                                 result = false;
@@ -226,7 +226,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public PaymentOneTimeResults OneTimeRechargeByCardOnline(string CVV, string MSISDN, decimal amount, int regId,bool skipPendingPaymentCheck, out int responseCode)
+        public PaymentOneTimeResults OneTimeRechargeByCardOnline(string CVV, string MSISDN, decimal amount, int regId, bool skipPendingPaymentCheck, out int responseCode)
         {
             PaymentOneTimeResults paymentonetimeresults = new PaymentOneTimeResults();
             string ChannelID = "Web";
@@ -307,7 +307,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             responseCode = 26;
                             return paymentonetimeresults;
                         }
-                        if(paymentsmanagement.CheckPendingPayments((int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge, regId, skipPendingPaymentCheck))
+                        if (paymentsmanagement.CheckPendingPayments((int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge, regId, skipPendingPaymentCheck))
                         {
                             responseCode = 31;
                             return paymentonetimeresults;
@@ -339,8 +339,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             CreationDate = DateTime.Now,
                             RegId = regId,
                             PAYID = paymentresponse.PAYID,
-                            OrderID= paymentresponse.OrderId,
-                            PaymentStatus=(int)Core.Utilites.PaymentStatus.Initiated
+                            OrderID = paymentresponse.OrderId,
+                            PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
 
                         };
                         db.ServicePayment.Add(servicepayment);
@@ -358,7 +358,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, amount, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
                                 if (responseCode == 0)
                                 {
-                                    if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db,(int)ServiceStatus.Success))
+                                    if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
                                     {
                                         oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
                                         db.SaveChanges();
@@ -456,7 +456,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                                 if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
                                 {
                                     onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
-                                    Task.Run(async () => await CommonUtilites.CallNotification("RechargeBalance", new PostEventData(), userReg.Email, 8));
+                                    Task.Run(async () => await CommonUtilites.CallNotification("RechargeBalance", new PostEventData(), userReg.Email));
                                     db.SaveChanges();
                                     return true;
                                 }
@@ -578,7 +578,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     responseCode = -3;
                     return false;
                 }
-                if(spendLimitValue > Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MaxSpendLimit).Value))
+                if (spendLimitValue > Convert.ToInt32(CommonUtilites.GetBusinessSettingsByID((int)eBusinessSettings.MaxSpendLimit).Value))
                 {
                     responseCode = -5;
                     return false;
@@ -635,7 +635,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                 paymentTransaction.IsServiceDelivered = true;
                 paymentTransaction.Status = paymentOnlineStatus;
                 paymentTransaction.UpdateStatusDate = DateTime.Now;
-                paymentTransaction.PaymentStatus= (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+                paymentTransaction.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
                 paymentTransaction.IsConfirmed = true;
                 result = true;
             }
@@ -656,7 +656,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         {
             using (ExternalApis.SCExternalApisClient client = new ExternalApis.SCExternalApisClient())
             {
-                client.UpdateServiceStatusAsync(new ExternalApis.ServiceStatusObj { status = status , transactionID=paymentTransactionId});
+                client.UpdateServiceStatusAsync(new ExternalApis.ServiceStatusObj { status = status, transactionID = paymentTransactionId });
             }
             return true;
         }
@@ -693,7 +693,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             planPrice = GetPackagesPricing(planList);
                             if (planPrice == 0)
                             {
-                                resultCode = Client.GetAvailableServices(new List<int>() { 1, 3, 4 },null, out availableServices);
+                                resultCode = Client.GetAvailableServices(new List<int>() { 1, 3, 4 }, null, out availableServices);
                                 foreach (PlanServices.Service item in availableServices)
                                 {
                                     if (planList.Any(p => p == item.Id))
@@ -732,6 +732,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                 }
                 return 0;
             }
-        }   
+        }
     }
 }

@@ -66,6 +66,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal PriceVATExc { get; set; }
         [DataMember]
         public decimal VATPercentage { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
 
     }
     [Serializable]

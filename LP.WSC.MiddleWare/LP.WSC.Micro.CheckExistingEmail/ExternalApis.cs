@@ -228,7 +228,8 @@ namespace LP.WSC.Micro.ExternalApis
                             SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
                             if (bookednumbers.PromotionID != null)
                             {
-                                SavedPlanResponseObj.Promotion = GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount);
+                                SavedPlanResponseObj.Promotion = new List<Promotion>();
+                                SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                 promoCode = bookednumbers;
                             }
                             if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
@@ -262,8 +263,13 @@ namespace LP.WSC.Micro.ExternalApis
                                         MSISDN = refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber
                                     };
 
-                                    SavedPlanResponseObj.Promotion.PromotionDetails.Add("Email", refererCustomerDetails.Email);
-                                    SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
+                                    Promotion promo = new Promotion();
+                                    promo.PromotionDetails.Add("Email", refererCustomerDetails.Email);
+                                    promo.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
+                                    SavedPlanResponseObj.Promotion = new List<Promotion>();
+                                    SavedPlanResponseObj.Promotion.Add(promo);
+                                    //SavedPlanResponseObj.Promotion.PromotionDetails.Add("Email", refererCustomerDetails.Email);
+                                    //SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                 }
                             }
 
@@ -341,7 +347,9 @@ namespace LP.WSC.Micro.ExternalApis
                 List<BookedNumber> response = new List<BookedNumber>();
                 foreach (var number in numbers)
                 {
-
+                    VanityLevels vanitydetails = new VanityLevels();
+                    if (number.VanityLevelId.HasValue)
+                        vanitydetails = context.VanityLevels.Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : "";
@@ -353,7 +361,11 @@ namespace LP.WSC.Micro.ExternalApis
                         ReservationDate = reservationDate,
                         StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
-                        PromoCode = number?.PromoCode?.Code
+                        PromoCode = number?.PromoCode?.Code,
+                        VanityID = number.VanityLevelId,
+                        VanityDesc = vanitydetails.Description,
+                        VanityPrice = vanitydetails.Price
+
                     };
                     response.Add(bookedNumber);
                 }
@@ -481,6 +493,7 @@ namespace LP.WSC.Micro.ExternalApis
                     else
                     {
                         CustomerDetailsResponseobj.CustomerID = UserReg.CustomerID;
+                        CustomerDetailsResponseobj.AccountNo = UserReg.AccountNumber;
                     }
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
@@ -505,7 +518,7 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
-                   
+
 
                     return CustomerDetailsResponseobj;
                 }
@@ -3231,7 +3244,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
 
                 result.Email = email;
-                result.URLGeneratedForVerification = _URLForVerificationVVIP + verficationCode+"&email="+ email;
+                result.URLGeneratedForVerification = _URLForVerificationVVIP + verficationCode + "&email=" + email;
 
                 #endregion --------- Generate verficationCode ----------
             }
@@ -3240,7 +3253,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult VVIPSignUp(string msisdn,string email)
+        public booleanResult VVIPSignUp(string msisdn, string email)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -3324,8 +3337,8 @@ namespace LP.WSC.Micro.ExternalApis
                 db.Booked_Numbers.Add(booked_numbers);
                 db.SaveChanges();
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
-            } 
-            else if(numberResponse.Number.BookingStatus == 2)
+            }
+            else if (numberResponse.Number.BookingStatus == 2)
             {
                 if (ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(productCode, msisdn, regId, db))
                 {

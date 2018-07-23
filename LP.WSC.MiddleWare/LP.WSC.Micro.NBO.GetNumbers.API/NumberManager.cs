@@ -31,10 +31,10 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
             AvailableNumbers Lucky = new AvailableNumbers();
             if (!searchPattern.Contains(PATTERN_SYMBOL))
             {
-                if (searchPattern.Length < 6)
-                {
-                    searchPattern = STAR + searchPattern + STAR;
-                }
+                //if (searchPattern.Length < 6)
+                //{
+                searchPattern = STAR + searchPattern + STAR;
+                //}
                 numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
             }
             else

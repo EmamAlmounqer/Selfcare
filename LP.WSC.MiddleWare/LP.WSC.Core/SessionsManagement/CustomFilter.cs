@@ -444,9 +444,9 @@ namespace LP.WSC.Core.SessionsManagement
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");
                     }
-                    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Email")))//ClientContext.Instance["Email"] != null
                     {
-                        uniqueDeviceId = ClientContext.Instance["Email"].Trim();
+                        uniqueDeviceId = HttpClientContext.Get("Email").Trim();
                     }
                     else
                     {

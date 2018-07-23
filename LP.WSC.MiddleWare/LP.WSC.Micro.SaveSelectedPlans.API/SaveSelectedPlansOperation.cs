@@ -5,7 +5,7 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
-
+using System.Configuration;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -76,7 +76,6 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             return Response;
         }
 
-
         public SavedPlanResponse GetSavedPlans()
         {
             SavedPlanResponse Response = new SavedPlanResponse();
@@ -99,6 +98,62 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             if (Response != null && responseCode == 0)
             {
+
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Response;
+            }
+            else if (responseCode == -1)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Nosavedplanforthisuser].Result;
+                return Response;
+            }
+            if (responseCode == 3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+            }
+
+
+        }
+
+        public ConfirmationResponse Confirmation()
+        {
+            ConfirmationResponse Response = new ConfirmationResponse();
+
+            int RegID = 0;
+            if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
+            {
+                RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+
+            //else
+            //{
+            //    Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return Response;
+            //}
+
+
+            SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
+            int responseCode = -1;
+            Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
+
+            BookedNumber details = new BookedNumber();
+            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID).FirstOrDefault();
+            if (Response.NumberDetails == null)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                return Response;
+            }
+            if (Response != null && responseCode == 0)
+            {
+                Response.TotalAmountVatExcluded = (decimal)Response.SavedPlans.Sum(p => p.OriginalPriceVATExc) + Response.NumberDetails.Price;
+                Response.VATAmount = Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]) / 100;
+                Response.TotalAmountVatIncluded = Response.TotalAmountVatExcluded + Response.VATAmount;
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;

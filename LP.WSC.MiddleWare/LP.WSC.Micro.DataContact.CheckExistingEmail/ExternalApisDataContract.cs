@@ -76,6 +76,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string CustomerID { set; get; }
         [DataMember]
+        public string AccountNo { set; get; }
+        [DataMember]
         public int? IDType { set; get; }
         [DataMember]
         public DateTime? RegistrationDate { set; get; }
@@ -117,6 +119,13 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public LP.WSC.Core.Utilites.ReservationType StatusID { set; get; }
         [DataMember]
         public string PromoCode { set; get; }
+        [DataMember]
+        public int? VanityID { set; get; }
+        [DataMember]
+        public decimal VanityPrice { set; get; }
+        [DataMember]
+        public string VanityDesc { set; get; }
+
     }
 
     [Serializable]
@@ -132,7 +141,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         RefererCode = 4,
         [EnumMember]
-        Recurring=5,
+        Recurring = 5,
     }
 
     [Serializable]
@@ -157,7 +166,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     [DataContract]
     public class Bundle
     {
-        [DataMember (IsRequired =false)]
+        [DataMember(IsRequired = false)]
         public string Ids { set; get; }
         [DataMember]
         public bool? IsDiscounted { set; get; }
@@ -174,7 +183,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public Dictionary<string, string> PromotionDetails { set; get; }
 
-        public Promotion(): base()
+        public Promotion() : base()
         {
             PromotionDetails = new Dictionary<string, string>();
         }
@@ -226,7 +235,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public bool? IsProductB { set; get; }
         [DataMember]
-        public Promotion Promotion { set; get; }
+        public List<Promotion> Promotion { set; get; }
         [DataMember]
         public string NumberToChange { set; get; }
         [DataMember]
@@ -901,7 +910,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
-    public  class TerminationAccounts: ReturnResponse
+    public class TerminationAccounts : ReturnResponse
     {
         [DataMember]
         public List<TerminationResult> TerminationResult { set; get; }
@@ -912,7 +921,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     public class TerminationResult : ReturnResponse
     {
         [DataMember]
-        public string Email { set; get;}
+        public string Email { set; get; }
 
     }
 
@@ -927,7 +936,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
-    
+
 
     [Serializable]
     [DataContract]
@@ -940,6 +949,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     }
 
 
-    
+
 
 }
