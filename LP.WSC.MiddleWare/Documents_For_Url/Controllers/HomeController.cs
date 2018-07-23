@@ -8,24 +8,24 @@ using Documents_For_Url.Models;
 
 namespace Documents_For_Url.Controllers
 {
-    
+
     public class HomeController : Controller
     {
         protected List<DocumentationDetails1> urls;
         // GET: DocumentationPages
         public VMWSCEntities db = new VMWSCEntities();
-      
+
         public ActionResult Index()
         {
             return View();
         }
         public ActionResult DocumentationDetails(string Version)
         {
-            List<DocumentationDetails1> list = new List<DocumentationDetails1> ();
+            List<DocumentationDetails1> list = new List<DocumentationDetails1>();
 
             urls = db.DocumentationPages.AsEnumerable().GroupBy(p => new
-            { microService = p.Microservice, version = p.Version, module = p.Module }).Select(g => new DocumentationDetails1
-            { Module = g.Key.module, Microservice = g.Key.microService, Version = g.Key.version, Description = g.Select(desc => desc.Description).FirstOrDefault(), URL = g.Select(ur => ur.URL).FirstOrDefault(), APIs = string.Join(",", g.Select(kvp => kvp.API)).AsEnumerable().ToString() }).ToList();
+            { module = p.Module, microService = p.Microservice, version = p.Version }).Select(g => new DocumentationDetails1
+            { Module = g.Key.module, Microservice = g.Key.microService, Version = g.Key.version, Description = g.Select(desc => desc.Description).FirstOrDefault(), URL = g.Select(ur => ur.URL).FirstOrDefault(), APIs = string.Join(",", g.Select(kvp => kvp.API)).AsEnumerable().ToString() }).OrderBy(l => l.Module).ThenBy(x => x.Microservice).ThenBy(x => x.APIs).ToList();
             return View(urls);
         }
         public ActionResult About()

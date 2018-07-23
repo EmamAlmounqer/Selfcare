@@ -19,7 +19,7 @@ using System.Data;
 using LP.WSC.Core;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using System.ServiceModel.Web;
-
+using RestSharp;
 namespace LP.WSC.Micro.ExternalApis
 {
 
@@ -493,7 +493,7 @@ namespace LP.WSC.Micro.ExternalApis
                     else
                     {
                         CustomerDetailsResponseobj.CustomerID = UserReg.CustomerID;
-                        CustomerDetailsResponseobj.AccountNo = UserReg.AccountNumber;
+                        CustomerDetailsResponseobj.AccountID = UserReg.AccountNumber;
                     }
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
@@ -518,7 +518,7 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
-
+                   
 
                     return CustomerDetailsResponseobj;
                 }
@@ -675,11 +675,21 @@ namespace LP.WSC.Micro.ExternalApis
                 var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
                 if (userreg == null)
                 {
-                    using (Register_Service.SCRegisterClient Client = new Register_Service.SCRegisterClient())
-                    {
-                        var result = Client.Register(email, string.Empty, string.Empty, channelId, string.Empty, false);
+                    IRestResponse response = null;
+                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-                        if (result.Response.IsSuccess == true)
+                    request.AddParameter("Email",email, ParameterType.QueryString);
+                    request.AddParameter("password","", ParameterType.QueryString);
+                    request.AddParameter("lang","", ParameterType.QueryString);
+                    request.AddParameter("ChannelID",channelId, ParameterType.QueryString);
+                    request.AddParameter("DeviceID","", ParameterType.QueryString);
+                    request.AddParameter("isSocial",false, ParameterType.QueryString);
+                    response = client.Execute(request);
+
+
+                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
                         {
                             var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                             CustomerId = newreg.CustomerID;
@@ -694,7 +704,7 @@ namespace LP.WSC.Micro.ExternalApis
                             return CustomerId;
                         }
                     }
-                }
+                
                 else if (!userreg.IsActive)
                 {
                     responseCode = -4;
@@ -1663,10 +1673,23 @@ namespace LP.WSC.Micro.ExternalApis
                 var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
                 if (userreg == null)
                 {
-                    using (Register_Service.SCRegisterClient Client = new Register_Service.SCRegisterClient())
-                    {
-                        var result = Client.Register(email, string.Empty, string.Empty, "DST", string.Empty, false);
-                        if (result.Response.IsSuccess == true)
+                    
+                        IRestResponse response = null;
+                        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
+                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                        request.AddParameter("Email", email, ParameterType.QueryString);
+                        request.AddParameter("password", "", ParameterType.QueryString);
+                        request.AddParameter("lang", "", ParameterType.QueryString);
+                        request.AddParameter("ChannelID", "DST", ParameterType.QueryString);
+                        request.AddParameter("DeviceID", "", ParameterType.QueryString);
+                        request.AddParameter("isSocial", false, ParameterType.QueryString);
+                        response = client.Execute(request);
+
+
+                        if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                           
                         {
                             var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                             CustomerId = newreg.CustomerID;
@@ -1682,7 +1705,7 @@ namespace LP.WSC.Micro.ExternalApis
                             return CustomerId;
                         }
                     }
-                }
+                
                 else if (!userreg.IsActive)
                 {
                     responseCode = -4;
@@ -3337,7 +3360,7 @@ namespace LP.WSC.Micro.ExternalApis
                 db.Booked_Numbers.Add(booked_numbers);
                 db.SaveChanges();
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
-            }
+            } 
             else if (numberResponse.Number.BookingStatus == 2)
             {
                 if (ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(productCode, msisdn, regId, db))

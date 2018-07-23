@@ -99,6 +99,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public bool CustomerHasSIM { set; get; }
         [DataMember]
         public string ProductCode { set; get; }
+        [DataMember]
+        public string AccountID { set; get; }
 
     }
     [Serializable]

@@ -91,11 +91,13 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                         return false;
                     }
 
-                    if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId, MSISDN))
-                    {
-                        responseCode = 11;
-                        return false;
-                    }
+
+                    //Commented out by Adham -- will be checked later with promotions release 
+                    //if (!ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(RegId, MSISDN))
+                    //{
+                    //    responseCode = 11;
+                    //    return false;
+                    //}
 
                     responseCode = Reserve(MSISDN, registrationTbl, Email, lang, db, true, out _bookingCode, out reservationDate);
                     return true;
@@ -296,7 +298,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 #endregion
 
                 bookedNumber.BookingCode = RandomNumbers.NumberBookingCode;
-                bookedNumber.ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(RandomNumbers.ReservationTime.Value.ToUniversalTime().ToString()));
+                bookedNumber.ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(RandomNumbers.ReservationTime.Value.ToString()));
                 bookedNumber.PUKCode = ViewPUKcode(RandomNumbers.BookedNumber);
                 bookedNumber.InTransferTo = externalNumber;
                 bookedNumber.MSISDN = RandomNumbers.BookedNumber;
@@ -402,7 +404,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             }
             _bookingCode = booked_numbers.NumberBookingCode;
-            ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(booked_numbers.ReservationTime.Value.ToUniversalTime().ToString()));
+            ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(booked_numbers.ReservationTime.Value.ToString()));
             return 0;
         }
 
@@ -648,10 +650,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     {
                         BookingCode = bookednumbers.NumberBookingCode,
                         BookingStatus = ReservationType.initial,
-                        ExpiryDate = bookednumbers.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(bookednumbers.BookingExpiryDate.Value.ToUniversalTime().ToString())) : string.Empty,
+                        ExpiryDate = bookednumbers.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(bookednumbers.BookingExpiryDate.Value.ToString())) : string.Empty,
                         MSISDN = bookednumbers.BookedNumber,
                         NumberStatus = 1,
-                        ReservationDate = bookednumbers.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(bookednumbers.ReservationTime.Value.ToUniversalTime().ToString())) : string.Empty,
+                        ReservationDate = bookednumbers.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(bookednumbers.ReservationTime.Value.ToString())) : string.Empty,
                         Status = 1,
                         StatusDesc = Convert.ToString(ReservationType.initial),
                         SubscriptionStatus = 0,

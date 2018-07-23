@@ -56,10 +56,10 @@ namespace LP.WSC.Micro.GetUserProfile.API
                         msisdn = GetActivatedNumber(user.ID);
                         Core.CRMIntegration.ReadCustomerResponse customerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
-                       
-                        
+
+
                         userdata = new UserProfileData()
-                        { 
+                        {
                             EmailAddress = email,
                             IsEmailVerified = user.IsEmailVerified,
                             force_3ds = Convert.ToBoolean(Force_3ds),
@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.GetUserProfile.API
                         {
                             if (customerData.StatusCode == (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
                             {
-                                userdata.BirthDate = customerData.Data.birthdate;
+                                userdata.BirthDate = DateTime.ParseExact(customerData.Data.birthdate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss");
                                 userdata.SpokenLanguage = customerData.Data.languagepreference;
                                 userdata.FirstName = customerData.Data.firstname;
                                 userdata.LastName = customerData.Data.lastname;
@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.GetUserProfile.API
                                     userdata.nationality = customerData.Data.nationality;
                                 if (!(user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || user.AccountStatus == (int)AccountStatus.AccountRecovery))
                                 {
-                                    userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "dd/MM/yyyy HH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
+                                    userdata.IDExpiryDate = customerData.Data.expirydate != null ? DateTime.ParseExact(customerData.Data.expirydate, "yyyy-MM-ddTHH:mm:ss", null).ToString("dd-MM-yyyy HH:mm:ss") : null;
                                     if (userdata.IDExpiryDate != null && customerData.Data.verificationdate != null)
                                     {
                                         var checkidstatus = CommonUtilites.CheckIdStatus(msisdn, customerData.Data.verificationdate, customerData.Data.expirydate, userdata.IDType, customerData.Data.contactid);
@@ -213,12 +213,12 @@ namespace LP.WSC.Micro.GetUserProfile.API
             {
                 int regid = Convert.ToInt32(ClientContext.Instance["RegId"]);
                 Core.CRMIntegration.ReadCustomerResponse customerData;
-                // Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
-                //if (customerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
-                //{
-                //    Response.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
-                //    return Response;
-                //}
+                Response.Status = (int)CommonUtilites.GetFlowStatus(regid, out customerData);
+                if (customerData.StatusCode != Convert.ToInt32(Core.CRMIntegration.CRMEnums.CRM_Response.Success))
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.CRMGeneralError].Result;
+                    return Response;
+                }
                 using (WSCEntities db = new WSCEntities())
                 {
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
