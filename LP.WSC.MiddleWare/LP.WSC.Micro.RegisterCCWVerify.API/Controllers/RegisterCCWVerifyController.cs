@@ -78,7 +78,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -153,7 +153,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -228,7 +228,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -377,7 +377,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -452,7 +452,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -527,7 +527,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -608,7 +608,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess || returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {

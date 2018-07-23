@@ -91,6 +91,9 @@ namespace LP.WSC.Micro.DataContract.NBO.VanityDetails
         [DataMember]
         public int Value { get; set; }
 
+        [DataMember]
+        public string ChargingType { get; set; }
+
         #endregion Public Properties
 
     }

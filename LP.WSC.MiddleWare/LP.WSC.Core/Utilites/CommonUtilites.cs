@@ -689,7 +689,7 @@ namespace LP.WSC.Core.Utilites
                 {
                     CRMWrapper CRMIntegration = new CRMWrapper();
                     Response = CRMWrapper.ReadCustomer(new ReadCustomerRequest() { contactid = user.CustomerID });
-                   
+
                     string message = string.Empty;
                     CheckBlackList checkBlackList = new CheckBlackList();
                     bool result = checkBlackList.BlackListChecking(user.CustomerID, out message);
@@ -986,7 +986,9 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             case (int)FlowStatusFlags.IDDetailsUploaded:
 
-                                if (!string.IsNullOrEmpty(Response?.Data?.idnumber) && enableuploaddocument)
+                                //if (!string.IsNullOrEmpty(Response?.Data?.idnumber) && enableuploaddocument)
+                                //    flowStatusFlags.Add(item.FlagsName, true);
+                                if (user.Booked_Numbers.Any(p => p.ReservationStatus == 3 && p.BookingStatus == 1))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1117,7 +1119,7 @@ namespace LP.WSC.Core.Utilites
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
                                 else
-                                    flowStatusFlags.Add(item.FlagsName, false);
+                                    flowStatusFlags.Add(item.FlagsName, true);
 
                                 break;
                             case (int)FlowStatusFlags.CustomerBlacklisted:
@@ -1134,7 +1136,8 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
                             case (int)FlowStatusFlags.IsCreditCardSkipped:
-                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == FlowStatusFlags.IsCreditCardSkipped.ToString()))
+                                string flagCode = FlowStatusFlags.IsCreditCardSkipped.ToString();
+                                if (db.CustomerFlowStatusFlags.Count() > 0 && db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == flagCode))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

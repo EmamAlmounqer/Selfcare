@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                         returnParam = opration.CancelTermination();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CancelTermination");
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                         returnParam = opration.ScheduleAccountTermination();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ScheduleAccountTermination");
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -179,7 +179,7 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                         returnParam = opration.TerminationAccount();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "TerminationAccount");
-                        return returnParam;
+                       // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -252,7 +252,7 @@ namespace LP.WSC.Micro.Termination.API.Controllers
                         returnParam = opration.TerminationReason(email, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "TerminationReason");
-                        return returnParam;
+                       // return returnParam;
                     }
                 }
                 catch (FaultException ex)

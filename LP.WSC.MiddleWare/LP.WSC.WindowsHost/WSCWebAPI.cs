@@ -53,10 +53,10 @@ namespace VMKSAWSCWindowsHost
             {
                 _sessionSocialUpdate.Start();
 
-              //  _sessionManagmentThread.Start();
-         
+                _sessionManagmentThread.Start();
 
-            // _sessionperationNumberBooking.Start();
+
+                _sessionperationNumberBooking.Start();
 
                 LPLogger.Information(ServiceName + " Started successfully.");
 

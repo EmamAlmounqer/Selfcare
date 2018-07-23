@@ -531,16 +531,16 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 ResultCode resultCode;
                 services = planServices.GetServices(new ServiceRequest { ProductCode = planServices.GetProductCode(regId) }, out resultCode);
                 services = services.Where(x => planIDs.Contains(x.Id)).ToList();
-                List<int> lDoubleDataIDs = DoubleDataIDs.ToIntegerList();
-                var doubleDataAllow = lDoubleDataIDs.Where(x => planIDs.Contains(x)).ToList();
-                if (doubleDataAllow.Count() > 0)
-                {
-                    HttpClientContext.Add("IsDoubleData", "True");
-                }
-                else
-                {
-                    HttpClientContext.Add("IsDoubleData", "False");
-                }
+                //List<int> lDoubleDataIDs = DoubleDataIDs.ToIntegerList();
+                //var doubleDataAllow = lDoubleDataIDs.Where(x => planIDs.Contains(x)).ToList();
+                //if (doubleDataAllow.Count() > 0)
+                //{
+                //    HttpClientContext.Add("IsDoubleData", "True");
+                //}
+                //else
+                //{
+                //    HttpClientContext.Add("IsDoubleData", "False");
+                //}
                 if (services.Any(x => x.ChargingType == eServiceChargingType.Booster) && services.Any(x => x.ServiceType == eServiceType.DATA_SOCIAL))
                 {
                     if (planWithPromo)

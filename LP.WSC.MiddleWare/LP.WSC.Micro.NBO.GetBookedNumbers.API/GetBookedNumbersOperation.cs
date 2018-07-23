@@ -104,11 +104,11 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                 string reservationDate = string.Empty;
                 if (status == LP.WSC.Core.Utilites.ReservationType.initial)
                 {
-                    reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToUniversalTime().ToString())) : "";
+                    reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : "";
                 }
                 else
                 {
-                    reservationDate = number.CommitReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.CommitReservationTime.Value.ToUniversalTime().ToString())) : "";
+                    reservationDate = number.CommitReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.CommitReservationTime.Value.ToString())) : "";
                 }
                 if (number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && number.BookingStatus == 1)
                 {
@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                 {
                     MSISDN = number.BookedNumber != null ? number.BookedNumber : string.Empty,
                     BookingCode = number.NumberBookingCode,
-                    ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToUniversalTime().ToString())) : "",
+                    ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToString())) : "",
                     ReservationDate = reservationDate,
                     StatusDesc = status.ToString(),
                     TagName = number.TagName,
@@ -186,7 +186,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             {
                 LP.WSC.Core.Utilites.ReservationType status = number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial ? LP.WSC.Core.Utilites.ReservationType.initial : LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber;
                 string reservationDate = string.Empty;
-                reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToUniversalTime().ToString())) : string.Empty;
+                reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : string.Empty;
                 var GetSubscriptionDataObj = GetSubscriptionData(number);
                 int Numberstatus = GetStatus(number);
                 string inTransferTo;
@@ -196,7 +196,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                 {
                     MSISDN = number.BookedNumber != null ? number.BookedNumber : string.Empty,
                     BookingCode = number.NumberBookingCode,
-                    ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToUniversalTime().ToString())) : string.Empty,
+                    ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToString())) : string.Empty,
                     ReservationDate = reservationDate,
                     StatusDesc = status.ToString(),
                     TagName = number.TagName,
@@ -523,11 +523,11 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                         string reservationDate = string.Empty;
                         if (reservationType == (int)LP.WSC.Core.Utilites.ReservationType.initial)
                         {
-                            reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToUniversalTime().ToString())) : "";
+                            reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : "";
                         }
                         else
                         {
-                            reservationDate = number.CommitReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.CommitReservationTime.Value.ToUniversalTime().ToString())) : "";
+                            reservationDate = number.CommitReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.CommitReservationTime.Value.ToString())) : "";
                         }
                         if (number.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && number.BookingStatus == 1)
                         {
@@ -543,7 +543,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                         {
                             MSISDN = number.BookedNumber != null ? number.BookedNumber : string.Empty,
                             BookingCode = number.NumberBookingCode,
-                            ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToUniversalTime().ToString())) : "",
+                            ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToString())) : "",
                             ReservationDate = reservationDate,
                             StatusDesc = status.ToString(),
                             SubscriptionStatus = GetSubscriptionDataObj.SubscriptionStatus,
