@@ -439,6 +439,9 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "Latitude", Value = HttpClientContext.Get("Latitude") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DP_Verification_VVIP_URL")))
                         postEventData.EventParam.Add(new EventParam() { Name = "DP_Verification_VVIP_URL", Value = HttpClientContext.Get("DP_Verification_VVIP_URL") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "iscreditcardskipped", Value = HttpClientContext.Get("iscreditcardskipped") });
+
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
@@ -455,21 +458,24 @@ namespace LP.WSC.Core.SessionsManagement
                             uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                         }
                     }
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "FlowStatusFlag")
                     {
-                        CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)).GetAwaiter().GetResult();
-                        postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)));
-                    }
-                    else
-                    {
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)));
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
+                        {
+                            CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
+                            postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
+                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                        }
+                        else
+                        {
+                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                        }
                     }
                 }
             }
         }
 
-        private async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, int responseStatusCode = 8, int systemCallerId = 1)
+        private async Task<bool> CallNotification(string apiName, PostEventData postEventData, string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
             using (WSCEntities db = new WSCEntities())
             {

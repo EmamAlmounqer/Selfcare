@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     else
                     {
-                        CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
+                        5CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
                         db.SaveChanges();
                         responseCode = ResponseCode.PaymentError;
                         return CreditCard;

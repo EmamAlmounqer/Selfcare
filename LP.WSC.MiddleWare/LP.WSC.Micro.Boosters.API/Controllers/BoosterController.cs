@@ -313,9 +313,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 }
             }
         }
-        [Route("Subscripe")]
+        [Route("Subscribe")]
         [HttpPost]
-        public SubscribeBoosterResponse Subscripe(string MSISDN, string planID)
+        public SubscribeBoosterResponse Subscribe(string MSISDN, string planID)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "planID", planID } };
