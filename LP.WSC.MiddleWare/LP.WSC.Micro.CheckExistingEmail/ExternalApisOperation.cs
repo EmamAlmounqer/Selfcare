@@ -226,7 +226,7 @@ namespace LP.WSC.Micro.ExternalApis
             RegisterResponse booleanResultobj = new RegisterResponse();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            booleanResultobj.CustomerId = ExternalApisObj.Register(email, "", "", productCode, out responseCode);
+            booleanResultobj = ExternalApisObj.Register(email, "", "", productCode, out responseCode);
             if (responseCode == 0)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;

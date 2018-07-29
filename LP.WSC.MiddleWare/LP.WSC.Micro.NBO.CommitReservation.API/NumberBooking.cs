@@ -365,12 +365,12 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             booked_numbers.BookingExpiryDate = commitexpiryDate;
             db.SaveChanges();
             HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-            if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                HttpClientContext.Add("uniqueDeviceId", WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
-            else
-            {
-                HttpClientContext.Add("uniqueDeviceId", booked_numbers.Registration.DeviceId);
-            }
+            //if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+            //    HttpClientContext.Add("uniqueDeviceId", WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
+            //else
+            //{
+            //    HttpClientContext.Add("uniqueDeviceId", booked_numbers.Registration.DeviceId);
+            //}
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
             LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });

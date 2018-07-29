@@ -518,7 +518,9 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
-                   
+                    
+
+
 
                     return CustomerDetailsResponseobj;
                 }
@@ -606,6 +608,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 MSISDN = numberCollection.Numbers[0].Value;
                                 if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
                                 DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+
                                 string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
                                 Booked_Numbers RandomNumbers = new Booked_Numbers();
                                 RandomNumbers.RegId = registrationTbl.ID;
@@ -661,19 +664,21 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public string Register(string email, string password, string lang, string productCode, out int responseCode, string channelId = "DST")
+        public RegisterResponse Register(string email, string password, string lang, string productCode, out int responseCode, string channelId = "DST")
         {
+            RegisterResponse RegisterResponseobj = new RegisterResponse();
             string CustomerId = string.Empty;
+            string AccountNumber = string.Empty;
             bool verifiEmail = VerifiEmailAddress(email);
             if (!verifiEmail)
             {
                 responseCode = -3;
-                return CustomerId;
+                return null;
             }
             using (WSCEntities db = new WSCEntities())
             {
                 var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
-                if (userreg == null)
+                if (userreg == null )
                 {
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
@@ -691,29 +696,33 @@ namespace LP.WSC.Micro.ExternalApis
 
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                         {
-                            var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
-                            CustomerId = newreg.CustomerID;
+                        var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                        RegisterResponseobj.CustomerId = newreg.CustomerID;
+                        RegisterResponseobj.AccountNo = newreg.AccountNumber;
                             newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
                             db.SaveChanges();
                             responseCode = 0;
-                            return CustomerId;
+                            return RegisterResponseobj;
                         }
                         else
                         {
                             responseCode = -1;
-                            return CustomerId;
+                            return RegisterResponseobj;
                         }
                     }
                 
                 else if (!userreg.IsActive)
                 {
                     responseCode = -4;
-                    return CustomerId;
+                    return RegisterResponseobj;
                 }
                 else
                 {
                     responseCode = -2;
-                    return CustomerId;
+                    
+                    RegisterResponseobj.CustomerId = userreg.CustomerID;
+                    RegisterResponseobj.AccountNo = userreg.AccountNumber;
+                    return RegisterResponseobj;
                 }
             }
         }

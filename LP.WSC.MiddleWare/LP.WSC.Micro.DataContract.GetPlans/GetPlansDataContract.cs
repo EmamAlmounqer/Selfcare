@@ -113,6 +113,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int PlanVanity { get; set; }
         [DataMember]
         public int ProductCode { get; set; }
+       
 
     }
 
@@ -212,6 +213,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string NextPaymentDate { get; set; }
         [DataMember]
         public int NextRenewalProductCode { get; set; }
+
 
     }
 
