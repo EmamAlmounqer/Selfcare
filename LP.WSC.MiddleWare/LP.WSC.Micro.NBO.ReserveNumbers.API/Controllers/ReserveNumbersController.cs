@@ -107,7 +107,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API.Controllers
         /// <param name="lang">language</param>
         /// <returns></returns>
         [HttpGet]
-        public ReservationRandomResponse ReserveRandomForMNP([FromUri]string externalNumber, [FromUri]int operatorId, [FromUri]string lang)
+        [Route("ReserveRandomForMNP")]
+        public ReservationRandomResponse ReserveRandomForMNP(string externalNumber, int operatorId, string lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "externalNumber", externalNumber }, { "operatorId", operatorId } };

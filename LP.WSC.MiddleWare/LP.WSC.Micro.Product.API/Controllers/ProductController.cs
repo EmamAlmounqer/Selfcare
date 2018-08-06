@@ -406,7 +406,7 @@ namespace LP.WSC.Micro.Product.API.Controllers
                         returnParam = opration.GetProductsByCategory(productAttribute);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetProductsByCategory");
-                        return returnParam;
+                       // return returnParam;
                     }
                 }
                 catch (FaultException ex)

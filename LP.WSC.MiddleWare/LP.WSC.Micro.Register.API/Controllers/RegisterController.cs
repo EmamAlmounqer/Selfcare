@@ -173,7 +173,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
         /// <param name="RegistarionId">registration Id</param>
         /// <returns></returns>
         [Route("SendVerifyCodeToEmail")]
-        [HttpGet]
+        [HttpPost]
         public booleanResult SendVerifyCodeToEmail(string Email, int? RegistarionId)
         {
             var outParam = new Dictionary<string, object>();
@@ -181,6 +181,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
             param.Add("Email", Email);
             param.Add("RegistarionId", RegistarionId);
             booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -189,44 +190,58 @@ namespace LP.WSC.Micro.Register.API.Controllers
                     returnParam.Response = wscOperation.SendVerifyCodeToEmail(Email, RegistarionId, string.Empty);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "SendVerifyCodeToEmail");
-                    return returnParam;
+                   // return returnParam;
 
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    returnParam.Response.ErrorMessage = ex.Message;
 
-                    return returnParam;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
                     returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (UnAuthorizedException e)
                 {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
                     returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-
-                    return returnParam;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (Exception ex)
                 {
-
-
                     returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    //          returnParam.Response.ErrorMessage = ex.Message;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
             }
