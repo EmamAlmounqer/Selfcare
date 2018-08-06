@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                         returnParam = opration.GetSpendinglimit(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSpendinglimit");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -109,7 +109,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                         returnParam = opration.RechargeBalance(MSISDN, amount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RechargeBalance");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                         returnParam = opration.RechargeBalanceOnlinePayment(CVV, MSISDN, amount, skipPendingPaymentCheck);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RechargeBalanceOnlinePayment");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -228,8 +228,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess)
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     return SendResponse(returnParam, HttpStatusCode.OK);
+                }
                 else
                 {
                     faildresponse = new WebAPIResponse();

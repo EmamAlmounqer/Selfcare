@@ -25,7 +25,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
         private static string[] _acceptedEmailStatus = ConfigurationManager.AppSettings["AcceptedEmailStatus"].Split('|');
         DataContract.UpdateEmail.APIResponse APIResultResponse = null;
 
-        public bool UpdateEmailRequest(string currentEmail, out ResponseCode responseCode)
+        public bool UpdateEmailRequest(string newEmail, string currentEmail, out ResponseCode responseCode)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -34,6 +34,36 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 int blockDurationInMin = 0;
 
                 #region ---------Validations----------
+                RegexUtilities regUtil = new RegexUtilities();
+                if (!regUtil.IsValidEmail(newEmail))
+                {
+                    responseCode = ResponseCode.InvalidEmail;
+                    return false;
+                }
+                else
+                {
+                    VerifiEmailAddress(newEmail);
+                }
+                if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
+                {
+                    responseCode = ResponseCode.InvalidEmail;
+                    return false;
+                }
+                if (currentEmail.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase))
+                {
+                    responseCode = ResponseCode.PleaseUseDifferentEmail;
+                    return false;
+                }
+                else if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active)))
+                {
+                    responseCode = ResponseCode.ThisEmailIsAlreadyInUse;
+                    return false;
+                }
+                else if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive)))
+                {
+                    responseCode = ResponseCode.YourEmailAlreadyTerminated;
+                    return false;
+                }
 
                 if (user == null)
                 {
@@ -64,6 +94,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                     {
                         Code = verficationCode,
                         Email = user.Email,
+                        NewEmail = newEmail,
                         RegId = user.ID,
                         RequestDate = DateTime.Now,
                         CodeExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_VerficationCodeExpiryPeriod)),
@@ -89,13 +120,13 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                 #region ---------Generate Deeplink & Notification Parameters----------
 
-                DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
-                List<@params> param = new List<@params>();
-                param.Add(new @params { key = "email", value = user.Email });
-                param.Add(new @params { key = "code", value = verficationCode });
+               //DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                //List<@params> param = new List<@params>();
+                //param.Add(new @params { key = "email", value = user.Email });
+                //param.Add(new @params { key = "code", value = verficationCode });
 
-                string Url = deepLinkingGeneration.GetDeepLinking("change_email", "change_email", param);
-                HttpClientContext.Add("URl_UpdateEmail_DP", Url);
+                //string Url = deepLinkingGeneration.GetDeepLinking("change_email", "change_email", param);
+                HttpClientContext.Add("VerficationCode", verficationCode);
                 HttpClientContext.Add("uniqueDeviceId", currentEmail);
                 HttpClientContext.Add("MSISDN", userNumber.BookedNumber);
 
@@ -113,7 +144,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
             return r;
         }
 
-        public bool ConfirmUpdateEmail(string code, string currentEmail, string newEmail, out ResponseCode responseCode)
+        public bool ConfirmUpdateEmail(string code, string currentEmail, out ResponseCode responseCode)
         {
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
@@ -130,37 +161,33 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
                 #region ---------Validations----------
+                if (updateEmailRequest == null)
+                {
+                    responseCode = ResponseCode.VerificationCodeHasBeenExpired;
+                    return false;
+                }
 
-                if (!regUtil.IsValidEmail(newEmail))
+                if (!regUtil.IsValidEmail(updateEmailRequest.NewEmail))
                 {
                     responseCode = ResponseCode.InvalidEmail;
                     return false;
                 }
                 else
                 {
-                    VerifiEmailAddress(newEmail);
+                    VerifiEmailAddress(updateEmailRequest.NewEmail);
                 }
                 if (!_acceptedEmailStatus.Contains(APIResultResponse.result.ToLower()))
                 {
                     responseCode = ResponseCode.InvalidEmail;
                     return false;
                 }
-                if (updateEmailRequest == null)
-                {
-                    responseCode = ResponseCode.VerificationCodeHasBeenExpired;
-                    return false;
-                }
-                else if (currentEmail.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase))
-                {
-                    responseCode = ResponseCode.PleaseUseDifferentEmail;
-                    return false;
-                }
-                else if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active)))
+
+                else if (db.Registration.Any(p => p.Email.Equals(updateEmailRequest.NewEmail, StringComparison.CurrentCultureIgnoreCase) && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active)))
                 {
                     responseCode = ResponseCode.ThisEmailIsAlreadyInUse;
                     return false;
                 }
-                else if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive)))
+                else if (db.Registration.Any(p => p.Email.Equals(updateEmailRequest.NewEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive)))
                 {
                     responseCode = ResponseCode.YourEmailAlreadyTerminated;
                     return false;
@@ -187,7 +214,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                 if (ActiveNumber != null)
                 {
-                    iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, newEmail);
+                    iSEmailUpdatedInCAS = CAS.UpdateCustomerEmail(ActiveNumber.BookedNumber, updateEmailRequest.NewEmail);
                 }
 
                 #endregion ---------Update email in CAS & SRE----------
@@ -230,10 +257,10 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = currentEmail });
                         parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
                         parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
-                        parameterList.Add(new EventParam() { Name = "NewEmail", Value = newEmail });
-                        notification.CallNotification(InvokedMethodName, currentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
+                        parameterList.Add(new EventParam() { Name = "NewEmail", Value = updateEmailRequest.NewEmail });
+                        notification.CallNotification("ConfirmUpdateEmail", currentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
 
-                        if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail", null, newEmail))
+                        if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail", null, updateEmailRequest.NewEmail))
                         {
                             LP.Core.Utilities.Logging.LPLogger.Error("UpdateNotificationFailed,UpdateEmail");
                             iSEmailUpdatedInNotificationEngine = false;
@@ -241,17 +268,17 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                         DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                         List<@params> param = new List<@params>();
-                        param.Add(new @params { key = "email", value = newEmail });
+                        param.Add(new @params { key = "email", value = updateEmailRequest.NewEmail });
                         param.Add(new @params { key = "code", value = verficationCode });
                         string Url = deepLinkingGeneration.GetDeepLinking("profile", "verify_email_only", param);
 
                         parameterList = new List<EventParam>();
                         parameterList.Add(new EventParam() { Name = "URL_VerificationCode_DP", Value = Url });
-                        parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = newEmail });
+                        parameterList.Add(new EventParam() { Name = "uniqueDeviceId", Value = updateEmailRequest.NewEmail });
                         parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "TRUE" });
                         parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
                         parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
-                        notification.CallNotification(InvokedMethodName, newEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
+                        notification.CallNotification("ConfirmUpdateEmail", updateEmailRequest.NewEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
                     }
 
                     #endregion ---------Send-Notification And Update Email----------
@@ -263,7 +290,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         #region ---------Update email in selfCare DB----------
                         if (updateEmailRequest.NewEmail == null)
                         {
-                            updateEmailRequest.NewEmail = newEmail;
+                            updateEmailRequest.NewEmail = updateEmailRequest.NewEmail;
                             updateEmailRequest.UpdateEmailDate = DateTime.Now;
                         }
                         else
@@ -275,15 +302,15 @@ namespace LP.WSC.Micro.UpdateEmail.API
                                 RegId = user.ID,
                                 RequestDate = DateTime.Now,
                                 CodeExpiryDate = updateEmailRequest.CodeExpiryDate,
-                                NewEmail = newEmail,
+                                NewEmail = updateEmailRequest.NewEmail,
                                 UpdateEmailDate = DateTime.Now
                             });
                         }
-                        user.Email = newEmail;
+                        user.Email = updateEmailRequest.NewEmail;
                         user.IsEmailVerified = false;
                         foreach (var item in bookednumber)
                         {
-                            item.Email = newEmail;
+                            item.Email = updateEmailRequest.NewEmail;
                         }
                         string CurrentsessionID = ClientContext.APISessionId();
                         CommonSession.ClearSessionsDBExceptSessionID(currentEmail, CurrentsessionID);
@@ -291,7 +318,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         var currentSession = db.WSCAPISession.OrderByDescending(p => p.ID).FirstOrDefault(z => z.APIKey == "Email" && (z.APIValue == currentEmail) && z.WSCAPISessionID == CurrentsessionID);
                         if (currentSession != null)
                         {
-                            currentSession.APIValue = newEmail;
+                            currentSession.APIValue = updateEmailRequest.NewEmail;
                         }
                         db.SaveChanges();
 
@@ -299,13 +326,13 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                         #region ---------Update email in TaxInvoiceSystem----------
 
-                        TaxInvoiceSystemWrapper.Customer(new Core.TaxInvoiceSystemIntegration.CustomerRequest { CRMCustomerID = user.CustomerID, Email = newEmail, MSISDN = ActiveNumber.BookedNumber, Name = readCustomerObj?.Data?.firstname });
+                        TaxInvoiceSystemWrapper.Customer(new Core.TaxInvoiceSystemIntegration.CustomerRequest { CRMCustomerID = user.CustomerID, Email = updateEmailRequest.NewEmail, MSISDN = ActiveNumber.BookedNumber, Name = readCustomerObj?.Data?.firstname });
 
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
                         #region ---------Update email in CRM----------
 
-                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, oldemail = currentEmail, accountid = user.AccountNumber });
+                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, oldemail = currentEmail, accountid = user.AccountNumber });
 
                         #endregion ---------Update email in CRM----------
                     }

@@ -329,6 +329,13 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             db.CustomerFlowStatusFlags.Add(customerFlowStatusFlags);
                         }
                         db.SaveChanges();
+
+                        if (flagCode.ToLower() == "iscreditcardskipped")
+                        {
+                            HttpClientContext.Add("iscreditcardskipped", value);
+                            HttpClientContext.Add("ResponseCode", "CreditCardSkipped_" + (value == true ? "Set" : "UnSet"));
+                        }
+
                         return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                     }
                     else

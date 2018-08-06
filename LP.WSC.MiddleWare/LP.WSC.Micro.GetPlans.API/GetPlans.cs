@@ -160,6 +160,8 @@ namespace LP.WSC.Micro.GetPlans.API
         public NextPlansRenewal GetNextPlanRenewal(string MSISDN, int regId, out string responseCode)
         {
             NextPlansRenewal result = new NextPlansRenewal();
+            List<int> IsChangeBaseList = new List<int>();
+            PlanPrice planPrice = null;
 
             using (WSCEntities db = new WSCEntities())
             {
@@ -193,7 +195,17 @@ namespace LP.WSC.Micro.GetPlans.API
                         result.RenewalPaymentPending = GetPendingPayments((int)eServiceTypes.RetryRenewal, regId);
                         result.NextPaymentDate = String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(nextrenewaldetails?.NextPaymentDate.ToString()));
                         result.NextRenewalProductCode = nextrenewaldetails.NextRenewalProductCode;
-                        // result.ChargingType= Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), nextrenewaldetails.ChargingType);
+
+                        //using (POPlanServices POclient = new POPlanServices())
+                        //{
+                        //    ResultCode priceResultCode;
+
+                        //    planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = , CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out priceResultCode);
+                        //    if (priceResultCode.ErrorCode == "000")
+                        //    {
+                        //        result.PackagePrice = planPrice.NetCost;
+                        //    }
+                        //}
                         return result;
                     }
                     else
@@ -442,6 +454,7 @@ namespace LP.WSC.Micro.GetPlans.API
             ResultCode resultCode = new ResultCode();
             CustomerSubscriptionInfo currents = null;
             List<int> IsChangeBaseList = new List<int>();
+            List<int> NextPlansList = new List<int>();
             List<int> terminatedlist = new List<int>();
             AvailablePlansResponse availableAllPlans = new AvailablePlansResponse();
             AvailablePlansResponse availableAllPlansVanity = new AvailablePlansResponse();
@@ -514,7 +527,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         foreach (var planType in plantypes)
                         {
 
-                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID && (x.ServiceStatus != eSubscriptionStatus.Failed)).ToList();
+                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID /*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
                             if (currentplan.Count == 0)
                             {
                                 subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
@@ -604,6 +617,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.VATPercentage = AvailablePlans.VATPercentage;
                                             subscriptionPlan.NextRenew.PriceVATExc = AvailablePlans.PriceVATExc;
                                             subscriptionPlan.NextRenew.ChargingType = AvailablePlans.ChargingType;
+                                            NextPlansList.Add(subscription.FutureServiceID);
                                         }
                                         else
                                         {
@@ -622,7 +636,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 subscriptionPlan.NextRenew.Value = ConvertMillisecondsToMinutes(subscription.InitialBalance);
                                             }
+                                            NextPlansList.Add(subscription.CurrentServiceID);
                                         }
+
                                     }
 
 
@@ -668,6 +684,21 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (priceResultCode.ErrorCode == "000")
                     {
                         CurrentPlansResponseobj.PackagePrice = planPrice.NetCost;
+                    }
+
+                    if (IsChangeBase)
+                    {
+                        ResultCode renewPriceResultCode;
+                        planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);
+                        if (priceResultCode.ErrorCode == "000")
+                        {
+                            CurrentPlansResponseobj.NextRenewalPackagePrice = planPrice.NetCost;
+                        }
+
+                    }
+                    else
+                    {
+                        CurrentPlansResponseobj.NextRenewalPackagePrice = CurrentPlansResponseobj.PackagePrice;
                     }
                 }
 

@@ -100,6 +100,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal PackagePrice { get; set; }
         [DataMember]
+        public decimal NextRenewalPackagePrice { get; set; }
+        [DataMember]
         public bool IsPlanPaused { get; set; }
         [DataMember]
         public int LimitedSpeedBalance { get; set; }
@@ -201,6 +203,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     {
         [DataMember]
         public string Date { get; set; }
+        [DataMember]
+        public decimal PackagePrice { get; set; }
         [DataMember]
         public bool IsLastRenewalFailed { get; set; }
         [DataMember]

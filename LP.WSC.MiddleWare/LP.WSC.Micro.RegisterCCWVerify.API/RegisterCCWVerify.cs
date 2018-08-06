@@ -16,7 +16,9 @@ using LP.Core.Utilities.Logging;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.PlanServices;
 using System.Runtime.Remoting.Messaging;
-
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 
 namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
@@ -245,72 +247,106 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     }
                     Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                     bool isPlanPaid = Convert.ToBoolean(planServices.GetProductByCode(Convert.ToInt32(number?.Registration.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x?.Key?.ToLower() == Core.Utilites.FlowStatusFlags.IsPlanPaid.ToString().ToLower())?.Value);
-                    List<Core.POPlanServices.Service> Services = null;
-                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == regId);
+                    //List<Core.POPlanServices.Service> Services = null;
+                    //UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == regId);
                     string plansList = string.Empty;
 
-                    if (userSelectedPlan == null || string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
-                    {
-                        responseCode = ResponseCode.NoPlansSelected;
-                        return CreditCard;
-                    }
-                    if (number?.VanityLevelId == (int)VanityLevelId.Gold || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Gold))
-                    {
-                        PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheGoldPlanIDs).Value ?? "";
-                        if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).SequenceEqual(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
-                        {
-                            userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
-                        }
-                        if (number?.PromotionID != null)
-                        {
-                            number.PromotionID = null;
-                            number.IDNumber = null;
-                        }
-                    }
-                    else if (number?.VanityLevelId == (int)VanityLevelId.Silver || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Silver))
-                    {
-                        PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheSilverPlanIDs).Value ?? "";
-                        if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).Equals(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
-                        {
-                            userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
-                        }
-                        if (number?.PromotionID != null)
-                        {
-                            number.PromotionID = null;
-                            number.IDNumber = null;
-                        }
-                    }
-                    db.SaveChanges();
+                    //if (userSelectedPlan == null || string.IsNullOrEmpty(userSelectedPlan.SubscriptionTypeIDs))
+                    //{
+                    //    responseCode = ResponseCode.NoPlansSelected;
+                    //    return CreditCard;
+                    //}
+                    //if (number?.VanityLevelId == (int)VanityLevelId.Gold || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Gold))
+                    //{
+                    //    PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheGoldPlanIDs).Value ?? "";
+                    //    if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).SequenceEqual(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
+                    //    {
+                    //        userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
+                    //    }
+                    //    if (number?.PromotionID != null)
+                    //    {
+                    //        number.PromotionID = null;
+                    //        number.IDNumber = null;
+                    //    }
+                    //}
+                    //else if (number?.VanityLevelId == (int)VanityLevelId.Silver || (initialToChangeNumber != null && initialToChangeNumber?.VanityLevelId == (int)VanityLevelId.Silver))
+                    //{
+                    //    PlanVanityIDs = CommonUtilites.GetBusinessSettingsByID(BusinessSettingsIDforTheSilverPlanIDs).Value ?? "";
+                    //    if (!((PlanVanityIDs.ToIntegerList()).OrderByDescending(p => p).Equals(userSelectedPlan.SubscriptionTypeIDs.ToIntegerList().OrderByDescending(p => p))))
+                    //    {
+                    //        userSelectedPlan.SubscriptionTypeIDs = PlanVanityIDs;
+                    //    }
+                    //    if (number?.PromotionID != null)
+                    //    {
+                    //        number.PromotionID = null;
+                    //        number.IDNumber = null;
+                    //    }
+                    //}
+                    //db.SaveChanges();
 
-                    Services = planServices.GetServices(new ServiceRequest { MSISDN = number?.BookedNumber, ProductCode = planServices.GetProductCode(regId) }, out resultCode);
-                    List<int> PlanIDs = new List<int>();
-                    amount = GetPlanPrice(regId, Services, userReg.Email, userReg.AccountNumber, out PlanIDs);
-                    if (amount == -1)
+                    //Services = planServices.GetServices(new ServiceRequest { MSISDN = number?.BookedNumber, ProductCode = planServices.GetProductCode(regId) }, out resultCode);
+                    //List<int> PlanIDs = new List<int>();
+                    //amount = GetPlanPrice(regId, Services, userReg.Email, userReg.AccountNumber, out PlanIDs);
+                    //if (amount == -1)
+                    //{
+                    //    responseCode = ResponseCode.FAILED;
+                    //    return CreditCard;
+                    //}
+                    //foreach (int item in PlanIDs.OrderBy(p => p))
+                    //{
+                    //    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
+                    //        plansList += "-";
+                    //    if (Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
+                    //        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA).Name;
+                    //}
+                    //foreach (int item in PlanIDs.OrderBy(p => p))
+                    //{
+                    //    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
+                    //        plansList += "-";
+                    //    if (Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
+                    //        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA).Name;
+                    //}
+                    //HttpClientContext.Add("uniqueDeviceId", emailAddresss);
+                    //deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                    //string ChannelID = "Android";
+
+                    string DeviceID = string.Empty;
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
                     {
-                        responseCode = ResponseCode.FAILED;
-                        return CreditCard;
+                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
                     }
-                    foreach (int item in PlanIDs.OrderBy(p => p))
+
+                    IRestResponse response = null;
+                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["ConfirmationApiURL"], Method.GET);
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                    request.AddHeader("Channelid", ChannelID);
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddHeader("Virgin-Device-Id", DeviceID);
+
+                    response = client.Execute(request);
+                    var summaryResponse = JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);
+
+                    decimal paymentAmount = 0;
+                    bool isPlansSelected = false;
+                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
-                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
-                            plansList += "-";
-                        if (Services.Any(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA))
-                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == Core.POPlanServices.eServiceType.DATA).Name;
+                        paymentAmount = summaryResponse.TotalAmountVatIncluded;
+                        isPlansSelected = summaryResponse.SavedPlans.Count() > 0;
+                        plansList = summaryResponse.NumberDetails.Cateogry;
+                        plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
                     }
-                    foreach (int item in PlanIDs.OrderBy(p => p))
-                    {
-                        if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
-                            plansList += "-";
-                        if (Services.Any(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA))
-                            plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != Core.POPlanServices.eServiceType.DATA).Name;
-                    }
-                    HttpClientContext.Add("uniqueDeviceId", emailAddresss);
-                    deviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
-                    if (PlanIDs.Count == 0 || PlanIDs == null)
-                    {
-                        responseCode = ResponseCode.NoPlansSelected;
-                        return CreditCard;
-                    }
+
+                    //if (PlanIDs.Count == 0 || PlanIDs == null)
+                    //if (!isPlansSelected)
+                    //{
+                    //    responseCode = ResponseCode.NoPlansSelected;
+                    //    return CreditCard;
+                    //}
                     if (string.IsNullOrEmpty(emailAddresss))
                     {
                         responseCode = ResponseCode.EmailIsNullOrEmpty;
@@ -322,8 +358,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         currentCreditCardId = credit.CreditID;
                     }
-                    var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD } };
-                    if (amount <= 0 || isPlanPaid)
+                    var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = paymentAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD } };
+                    if (paymentAmount <= 0 || isPlanPaid)
                         return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, customerName, out responseCode);
                     else
                         paymentresponse = paymentgateway.RegisterCreditCardWithPayment(ALIAS, "", "", customerName, "", "", emailAddresss, userIp, Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD.ToString() + "_" + number.BookedNumber + "_" + plansList, lstpayment.ToArray(), userReg.AccountNumber, ChannelID);
@@ -766,11 +802,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
             }
             return planPrice.NetCost;
         }
-        private Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
+        private Core.PlanServices.Promotion GetPromotionEquation(PromoDiscount promoDiscount, int regId)
         {
             Core.POPlanServices.ResultCode resultCode;
             PromotionBenefit promotionBenefit;
-            Promotion promotion = new Promotion();
+            Core.PlanServices.Promotion promotion = new Core.PlanServices.Promotion();
             using (POPlanServices client = new POPlanServices())
             {
                 promotionBenefit = client.CheckAbilityForPromotion(client.GetProductCode(regId), (int)promoDiscount.PricingEquationID, string.Empty, new List<int>(), out resultCode);

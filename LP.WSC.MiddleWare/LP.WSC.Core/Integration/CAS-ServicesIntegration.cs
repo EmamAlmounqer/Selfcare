@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.CASService;
 using LP.WSC.Core.SendEmailPRTGAndCriticalError;
+using LP.WSC.Core.ActvationService;
 
 namespace LP.WSC.Core.Integration
 {
@@ -12,26 +13,26 @@ namespace LP.WSC.Core.Integration
     {
         public IdVerificationResponse IsIdVerification(string customerId)
         {
-            using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+            using (ActvationService.ActivationServiceClient client = new ActvationService.ActivationServiceClient())
             {
                 try
                 {
                     int customerStatus = 2;
-                    CASService.IDVerificationResponse result = client.IsCustomerIDVerified(customerId);
+                    ActvationService.IdVerificationResponse result = client.IsIdVerified(customerId);
                     //if (result.Code != "0")
                     //  LP.WSC.Core.Logs.Logs.IntegrationError("CAS-IsCustomerIDVerified", "ErrorCode: " + result.Code + " message: " + result.Message);
                     bool isVerified = false;
-                    if (result.CustomerStatus == CustomerStatus.Verified)
+                    if (result.CustomerStatus == (int)CustomerStatus.Verified)
                     {
                         isVerified = true;
                         customerStatus = 0;
                     }
-                    else if (result.CustomerStatus == CustomerStatus.Expired)
+                    else if (result.CustomerStatus == (int)CustomerStatus.Expired)
                     {
                         isVerified = true;
                         customerStatus = 1;
                     }
-                    return new IdVerificationResponse() { Code = result.Code, Isverified = isVerified, LastDate = result.LastSuccessVerificationDate, Message = result.Message, CustomerStatus = customerStatus };
+                    return new IdVerificationResponse() { Code = result.Code, Isverified = isVerified, LastDate = result.LastDate, Message = result.Message, CustomerStatus = customerStatus };
                 }
                 catch (Exception ex)
                 {
@@ -332,9 +333,9 @@ namespace LP.WSC.Core.Integration
         {
             try
             {
-                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                using (ActvationService.ActivationServiceClient client = new ActvationService.ActivationServiceClient())
                 {
-                    client.UpdateCustomerEmail(msisdn, newEmail);
+                    client.UpdateEmail(msisdn, newEmail);
                     return true;
                 }
             }

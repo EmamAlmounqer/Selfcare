@@ -58,15 +58,15 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         }
                         if (objThreshold.MinimumRechargeBalance > 0)
                         {
-                            string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
-                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(counterID));
+                            //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
+                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = Convert.ToDecimal(Convert.ToDouble(10));
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
                         }
                         else
                         {
-                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = objThreshold.MinimumRechargeBalance;
+                            GetAutoRechargeDetailsResponseObj.MinimumRechargeBalance = 10;
                             GetAutoRechargeDetailsResponseObj.RechargeAmount = objThreshold.Amount;
                             GetAutoRechargeDetailsResponseObj.AutoRechargeStatus = objThreshold.IsActive == 1 ? true : false;
                             GetAutoRechargeDetailsResponseObj.Response.IsSuccess = true;
@@ -154,75 +154,75 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 };
                                 db.Threshold.Add(objThreshold);
                                 db.SaveChanges();
-                                int result = NobillCustomerDetails.AddCustomerService(MSISDN, "CS.LBT_Ctr");
-                                if (result == 0)
-                                {
-                                    resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(minimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
-                                    if (resultFinal == true)
-                                    {
+                                //int result = NobillCustomerDetails.AddCustomerService(MSISDN, "CS.LBT_Ctr");
+                                //if (result == 0)
+                                //{
+                                //    resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(minimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
+                                //    if (resultFinal == true)
+                                //    {
 
-                                        response = 0;
-                                        resultFinal = true;
-                                    }
-                                    else
-                                    {
-                                        db.Threshold.Remove(objThreshold);
-                                        db.SaveChanges();
-                                        response = -1;
-                                        resultFinal = false;
-                                    }
-                                }
-                                else
-                                {
-                                    db.Threshold.Remove(objThreshold);
-                                    db.SaveChanges();
-                                    response = -13;
-                                    resultFinal = false;
-                                }
+                                //        response = 0;
+                                //        resultFinal = true;
+                                //    }
+                                //    else
+                                //    {
+                                //        db.Threshold.Remove(objThreshold);
+                                //        db.SaveChanges();
+                                //        response = -1;
+                                //        resultFinal = false;
+                                //    }
+                                //}
+                                //else
+                                //{
+                                //    db.Threshold.Remove(objThreshold);
+                                //    db.SaveChanges();
+                                //    response = -13;
+                                //    resultFinal = false;
+                                //}
                             }
                             else
                             {
-                                if (CheckThreshold.Amount == 0)
-                                {
-                                    int result = NobillCustomerDetails.AddCustomerService(MSISDN, "CS.LBT_Ctr");
-                                }
-                                string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
-                                ChangeminimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance) - Convert.ToInt16(Convert.ToDouble(counterID));
-                                resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(ChangeminimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
-                                if (resultFinal == true)
-                                {
-                                    CheckThreshold.LastUpdate = DateTime.Now;
-                                    CheckThreshold.Amount = Amount;
-                                    CheckThreshold.IsActive = 1;
-                                    CheckThreshold.MinimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance);
-                                    db.SaveChanges();
-                                    response = 0;
-                                    resultFinal = true;
-                                    if (Amount == 0)
-                                    {
-                                        int result = NobillCustomerDetails.RemoveCustomerService(MSISDN, "CS.LBT_Ctr");
-                                        if (result == 0)
-                                        {
-                                            CheckThreshold.MinimumRechargeBalance = 0;
-                                            CheckThreshold.IsActive = 0;
-                                            HttpClientContext.Add("ResponseCode", "9");
-                                            db.SaveChanges();
-                                            response = 0;
-                                            resultFinal = true;
-                                        }
-                                        else
-                                        {
-                                            response = -14;
-                                            resultFinal = false;
-                                        }
-                                    }
+                                //if (CheckThreshold.Amount == 0)
+                                //{
+                                //    int result = NobillCustomerDetails.AddCustomerService(MSISDN, "CS.LBT_Ctr");
+                                //}
+                                //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
+                                //ChangeminimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance) - Convert.ToInt16(Convert.ToDouble(counterID));
+                                //resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(ChangeminimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
+                                //if (resultFinal == true)
+                                //{
+                                CheckThreshold.LastUpdate = DateTime.Now;
+                                CheckThreshold.Amount = Amount;
+                                CheckThreshold.IsActive = 1;
+                                CheckThreshold.MinimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance);
+                                db.SaveChanges();
+                                response = 0;
+                                resultFinal = true;
+                                //if (Amount == 0)
+                                //{
+                                //    int result = NobillCustomerDetails.RemoveCustomerService(MSISDN, "CS.LBT_Ctr");
+                                //    if (result == 0)
+                                //    {
+                                //        CheckThreshold.MinimumRechargeBalance = 0;
+                                //        CheckThreshold.IsActive = 0;
+                                //        HttpClientContext.Add("ResponseCode", "9");
+                                //        db.SaveChanges();
+                                //        response = 0;
+                                //        resultFinal = true;
+                                //    }
+                                //    else
+                                //    {
+                                //        response = -14;
+                                //        resultFinal = false;
+                                //    }
+                                //}
 
-                                }
-                                else
-                                {
-                                    response = -1;
-                                    resultFinal = false;
-                                }
+                                //}
+                                //else
+                                //{
+                                //    response = -1;
+                                //    resultFinal = false;
+                                //}
 
                             }
                         }

@@ -416,6 +416,18 @@ namespace LP.WSC.Micro.Boosters.API
                 data.Type = "bytes";
                 return data;
             }
+            else if (unit == eMeasurementUnit.Minutes)
+            {
+                data.Size = size;
+                data.Type = "minutes";
+                return data;
+            }
+            else if (unit == eMeasurementUnit.Seconds)
+            {
+                data.Size = size;
+                data.Type = "seconds";
+                return data;
+            }
             return new SizeType();
         }
     }
