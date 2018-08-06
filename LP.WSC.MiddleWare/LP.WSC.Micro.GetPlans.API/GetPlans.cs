@@ -399,6 +399,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? service.InitialValue : orignalSize;
                         purchasablePlan.VATPercentage = service.VATPercentage;
                         purchasablePlan.PriceVATExc = service.CostVATExc;
+                        purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -491,6 +492,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         List<CustomerService> CustomerServices = new List<CustomerService>();
                         Booked_Numbers bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
                         CurrentPlansResponseobj.ProductCode = Convert.ToInt32(bookedNumber?.Registration?.ProductCode);
+
                         if (bookedNumber != null && bookedNumber.VanityLevelId >= (int)VanityLevelId.Bronze)
                         {
 
@@ -525,7 +527,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         foreach (var planType in plantypes)
                         {
 
-                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID && (x.ServiceStatus != eSubscriptionStatus.Failed)).ToList();
+                            var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID /*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
                             if (currentplan.Count == 0)
                             {
                                 subscriptionPlan.IsNextRenewalPlanSameToCurrent = true;
@@ -584,7 +586,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     isBooster = subscription.IsBooster,
                                     PriceVATExc = subscription.ServiceCostVATExc,
                                     VATPercentage = subscription.VATPercentage,
-                                    ChargingType 
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType)
 
                                 }
                                 );
@@ -614,6 +616,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.IsChangeBase = false;
                                             subscriptionPlan.NextRenew.VATPercentage = AvailablePlans.VATPercentage;
                                             subscriptionPlan.NextRenew.PriceVATExc = AvailablePlans.PriceVATExc;
+                                            subscriptionPlan.NextRenew.ChargingType = AvailablePlans.ChargingType;
                                             NextPlansList.Add(subscription.FutureServiceID);
                                         }
                                         else
@@ -628,6 +631,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.IsChangeBase = IsChangeBase;
                                             subscriptionPlan.NextRenew.VATPercentage = subscription.VATPercentage;
                                             subscriptionPlan.NextRenew.PriceVATExc = subscription.ServiceCostVATExc;
+                                            subscriptionPlan.NextRenew.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType);
                                             if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                             {
                                                 subscriptionPlan.NextRenew.Value = ConvertMillisecondsToMinutes(subscription.InitialBalance);

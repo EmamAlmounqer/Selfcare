@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.Login.API
     public class LoginOperation : OperationBase
     {
 
-        private string InitialReservePeriod = ConfigurationManager.AppSettings["InitialReservePeriod"];
+        private string ExtendedInitialReservePeriod = ConfigurationManager.AppSettings["ExtendedInitialReservePeriod"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string ReservationCustomerNumber = System.Configuration.ConfigurationManager.AppSettings["RESERVATION_CUSTOMERNO"];
         private int MaximumCountOfReservedNumbers = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumCountOfReservedNumbers"]);
@@ -225,7 +225,7 @@ namespace LP.WSC.Micro.Login.API
                         }
                         if (user.RefererCode == null && UserProfileData.FlowStatus == (int)FlowStatus.SIMActivated)
                         {
-                            UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
+                            //UserProfileData.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((CustomerData.Data.firstname + CustomerData.Data.lastname).Replace(" ", ""), user.ID);
                         }
                         else
                         {
@@ -319,7 +319,7 @@ namespace LP.WSC.Micro.Login.API
                         //}
                         //ServRegister.booleanResult regresult = Client.Register(Email, null, Lang, ChannelID, DeviceID, isSocial);
                         //request.AddHeader("Content-Type", "application/json");
-                      
+
                         //request.AddParameter("sessionId",   WSCAPISession.WSCAPISessionID);
                         request.AddParameter("Email", Email, ParameterType.QueryString);
                         request.AddParameter("password", "", ParameterType.QueryString);
@@ -801,9 +801,11 @@ namespace LP.WSC.Micro.Login.API
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
+                DateTime InitialexpiryDate = Intervalfun(ExtendedInitialReservePeriod);
                 foreach (Booked_Numbers item in db.Booked_Numbers.Where(p => p.RegId == user.ID && p.Email == null && p.Registration.Email != ""))
                 {
                     item.Email = user.Email;
+                    item.BookingExpiryDate = InitialexpiryDate;
                 }
                 db.SaveChanges();
                 // get pending bookings for the device id
@@ -838,22 +840,22 @@ namespace LP.WSC.Micro.Login.API
                         }
                     }
                 }
-                List<Booked_Numbers> numberWithPaidPlan = user.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(p => p.ID).ToList();
-                foreach (Booked_Numbers item in numberWithPaidPlan)
-                {
-                    int responseCode = -1;
-                    if (!Core.ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(item.RegId ?? 0, item.BookedNumber))
-                    {
-                        responseCode = NumberBookingAPIs.UnReserveNumber(item.BookedNumber);
-                        if (responseCode == 0)
-                        {
-                            Core.ValidateVanityNumberWithPlans.CancelUserSelectedPlan(item.RegId ?? 0);
-                            item.ReservationStatus = (int)ReservationType.autoCancel;
-                            item.CancelReservationTime = DateTime.Now;
-                            db.SaveChanges();
-                        }
-                    }
-                }
+                //List<Booked_Numbers> numberWithPaidPlan = user.Booked_Numbers.Where(p => p.RegId == regId && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial)).OrderByDescending(p => p.ID).ToList();
+                //foreach (Booked_Numbers item in numberWithPaidPlan)
+                //{
+                //    int responseCode = -1;
+                //    if (!Core.ValidateVanityNumberWithPlans.ValidateNumberWithPaidPlan(item.RegId ?? 0, item.BookedNumber))
+                //    {
+                //        responseCode = NumberBookingAPIs.UnReserveNumber(item.BookedNumber);
+                //        if (responseCode == 0)
+                //        {
+                //            Core.ValidateVanityNumberWithPlans.CancelUserSelectedPlan(item.RegId ?? 0);
+                //            item.ReservationStatus = (int)ReservationType.autoCancel;
+                //            item.CancelReservationTime = DateTime.Now;
+                //            db.SaveChanges();
+                //        }
+                //    }
+                //}
             }
         }
 

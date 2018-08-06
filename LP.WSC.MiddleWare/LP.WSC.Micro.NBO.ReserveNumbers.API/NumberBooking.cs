@@ -626,6 +626,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     }
                     responseCode = Reserve(MSISDN, registrationTbl, registrationTbl.Email, "en", db, false, out _bookingCode, out ReservationDate, true);
                     HttpClientContext.Add("BookingCode", _bookingCode);
+                    HttpClientContext.Add("BookedNumber", MSISDN);
                     bookedNumber = GetUserInitialBookedNumbers(registrationTbl.ID);
                     return true;
                 }

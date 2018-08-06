@@ -546,7 +546,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
             throw new NotImplementedException();
         }
         [Route("RemoveCreditCard")]
-        [HttpGet]
+        [HttpPost]
         public booleanResult RemoveCreditCard()
         {
             var outParam = new Dictionary<string, object>();

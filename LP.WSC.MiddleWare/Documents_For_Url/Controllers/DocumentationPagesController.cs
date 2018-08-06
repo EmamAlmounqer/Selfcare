@@ -7,6 +7,7 @@ using System.Net;
 using System.Web;
 using System.Web.Mvc;
 using Documents_For_Url;
+using System.Runtime;
 
 
 
@@ -42,18 +43,19 @@ namespace Documents_For_Url.Controllers
         //    public string URL { get; set; }
         //}
         //// GET: DocumentationPages
-        public ActionResult Index()
-        {
+        //public ActionResult Index()
+        ////{
 
 
 
-            urls = db.DocumentationPages.AsEnumerable().GroupBy(p => new
-            { microService = p.Microservice, version = p.Version, module = p.Module }).Select(g => new DocumentationDetails
-            { Module = g.Key.module, Microservice = g.Key.microService, Version = g.Key.version, Description = g.Select(desc => desc.Description).FirstOrDefault(), URL = g.Select(ur => ur.URL).FirstOrDefault(), APIs = string.Join(",", g.Select(kvp => kvp.API)).AsEnumerable().ToString() }).ToList();
+        ////    urls = db.DocumentationPages.AsEnumerable().GroupBy(p => new
+        ////    { microService = p.Microservice, version = p.Version, module = p.Module }).Select(g => new DocumentationDetails
+        ////    { Module = g.Key.module, Microservice = g.Key.microService, Version = g.Key.version, Description = g.Select(desc => desc.Description).FirstOrDefault(), URL = g.Select(ur => ur.URL).FirstOrDefault(), APIs = string.Join(",", g.Select(kvp => kvp.API)).AsEnumerable().ToString() }).ToList();
 
 
-            return View(urls);
-        }
+        ////    return View(urls);
+       
+        //}
 
         //[HttpGet]
         //public ActionResult Modules([DataSourceRequest] DataSourceRequest request)

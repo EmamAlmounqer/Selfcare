@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.CASService;
 using LP.WSC.Core.SendEmailPRTGAndCriticalError;
+using LP.WSC.Core.ActvationService;
 
 namespace LP.WSC.Core.Integration
 {
@@ -332,9 +333,9 @@ namespace LP.WSC.Core.Integration
         {
             try
             {
-                using (CASService.ActivationSIMClient client = new CASService.ActivationSIMClient())
+                using (ActvationService.ActivationServiceClient client = new ActvationService.ActivationServiceClient())
                 {
-                    client.UpdateCustomerEmail(msisdn, newEmail);
+                    client.UpdateEmail(msisdn, newEmail);
                     return true;
                 }
             }

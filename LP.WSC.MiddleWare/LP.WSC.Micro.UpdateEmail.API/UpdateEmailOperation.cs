@@ -10,7 +10,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
 {
     public class UpdateEmailOperation : OperationBase
     {
-        public booleanResult UpdateEmailRequest()
+        public booleanResult UpdateEmailRequest(string newEmail)
         {
             booleanResult Response = new booleanResult();
             string Email = null;
@@ -25,12 +25,12 @@ namespace LP.WSC.Micro.UpdateEmail.API
             }
             UpdateEmail UpdateEmailObj = new UpdateEmail();
             var responseCode = new ResponseCode();
-            bool result = UpdateEmailObj.UpdateEmailRequest(Email, out responseCode);
+            bool result = UpdateEmailObj.UpdateEmailRequest(newEmail, Email, out responseCode);
             Response.Response = (new ValidationMsg())[responseCode].Result;
             return Response;
         }
 
-        public booleanResult ConfirmUpdateEmail(string code, string newEmail)
+        public booleanResult ConfirmUpdateEmail(string code/*, string newEmail*/)
         {
             booleanResult Response = new booleanResult();
             string Email = null;
@@ -45,7 +45,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
             }
             UpdateEmail UpdateEmailObj = new UpdateEmail();
             var responseCode = new ResponseCode();
-            bool result = UpdateEmailObj.ConfirmUpdateEmail(code, Email, newEmail, out responseCode);
+            bool result = UpdateEmailObj.ConfirmUpdateEmail(code, Email/*, newEmail*/, out responseCode);
             Response.Response = (new ValidationMsg())[responseCode].Result;
             return Response;
         }

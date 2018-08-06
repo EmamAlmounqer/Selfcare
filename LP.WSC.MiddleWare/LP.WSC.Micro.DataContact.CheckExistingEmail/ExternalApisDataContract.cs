@@ -19,6 +19,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
     {
         [DataMember]
         public string CustomerId { set; get; }
+        [DataMember]
+        public string AccountNo { set; get; }
     }
 
     [Serializable]

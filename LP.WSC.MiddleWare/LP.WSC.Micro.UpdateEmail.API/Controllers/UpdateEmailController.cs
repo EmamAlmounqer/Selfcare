@@ -21,10 +21,10 @@ namespace LP.WSC.Micro.UpdateEmail.API.Controllers
         /// <returns></returns>
         [Route("Request")]
         [HttpPost]
-        public booleanResult Request()
+        public booleanResult Request(string newEmail)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { };
+            var param = new Dictionary<string, object> { { "newEmail", newEmail } };
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -33,10 +33,10 @@ namespace LP.WSC.Micro.UpdateEmail.API.Controllers
                 {
                     using (UpdateEmailOperation opration = new UpdateEmailOperation())
                     {
-                        returnParam = opration.UpdateEmailRequest();
+                        returnParam = opration.UpdateEmailRequest(newEmail);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "UpdateEmailRequest");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -99,10 +99,10 @@ namespace LP.WSC.Micro.UpdateEmail.API.Controllers
         /// <returns></returns>
         [Route("Confirm")]
         [HttpPost]
-        public booleanResult Confirm(string code, string newEmail)
+        public booleanResult Confirm(string code/*, string newEmail*/)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Code", code }, { "newEmail", newEmail } };
+            var param = new Dictionary<string, object> { { "Code", code }/*, { "newEmail", newEmail }*/ };
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -111,10 +111,10 @@ namespace LP.WSC.Micro.UpdateEmail.API.Controllers
                 {
                     using (UpdateEmailOperation opration = new UpdateEmailOperation())
                     {
-                        returnParam = opration.ConfirmUpdateEmail(code, newEmail);
+                        returnParam = opration.ConfirmUpdateEmail(code);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmUpdateEmail");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
