@@ -42,7 +42,7 @@ namespace LP.WSC.Core.Integration
             }
         }
 
-        public IdVerificationRequest VerificationRequest(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth)
+        public IdVerificationRequest VerificationRequest(string customerID, List<CASService.Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth)
         {
             try
             {
@@ -51,7 +51,7 @@ namespace LP.WSC.Core.Integration
 
                     IdVerificationRequest response = new IdVerificationRequest();
                     CASService.IDVerificationRequest request = new CASService.IDVerificationRequest();
-                    request.Customer = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = CASEnumsGender.Unknown };
+                    request.Customer = new CASService.CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = CASEnumsGender.Unknown };
                     request.Source = CASService.CASEnumsSource.SelfCareApp;//selfcare
                     request.Process = CASService.CASEnumsProcess.IDVerification;//activtion or verifecation only
                     BusinessBaseResponse result = client.RequestIDVerification(request);
@@ -73,7 +73,7 @@ namespace LP.WSC.Core.Integration
 
 
 
-        public UpdateIDResponse ChangeCustomerIdentity(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string refernceCode)
+        public UpdateIDResponse ChangeCustomerIdentity(string customerID, List<CASService.Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string refernceCode)
         {
             UpdateIDResponse response = new UpdateIDResponse();
 
@@ -120,7 +120,7 @@ namespace LP.WSC.Core.Integration
             }
         }
 
-        public UpdateIDResponse UpdateCustomerIdentity(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string refernceCode)
+        public UpdateIDResponse UpdateCustomerIdentity(string customerID, List<CASService.Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string refernceCode)
         {
             UpdateIDResponse response = new UpdateIDResponse();
 
@@ -167,7 +167,7 @@ namespace LP.WSC.Core.Integration
             }
         }
 
-        public BusinessBaseResponse ResubmitPortINDocuments(string customerID, List<Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string MSISDN, string externalMSISDN, int @operator)
+        public BusinessBaseResponse ResubmitPortINDocuments(string customerID, List<CASService.Document> documents, string email, string firstName, DateTime idExpiryDate, DateTime idIssueDate, string idNumber, CASEnumsIDType idTypeId, string lastName, string nationalityCode, bool renewIDAutomatically, DateTime DateOfBirth, CASEnumsGender gender, string MSISDN, string externalMSISDN, int @operator)
         {
             BusinessBaseResponse response = new BusinessBaseResponse();
 
@@ -187,7 +187,7 @@ namespace LP.WSC.Core.Integration
                             Operator = @operator
                         },
                         Email = email,
-                        CustomerDetails = new CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = gender }
+                        CustomerDetails = new CASService.CustomerInfo() { CustomerID = customerID, Documents = documents, Email = email, FirstName = firstName, IDExpiryDate = idExpiryDate, IDIssueDate = idIssueDate, IDNumber = idNumber, IDType = idTypeId, LastName = lastName, NationalityCode = nationalityCode, RenewIDAutomatically = renewIDAutomatically, DateOfBirth = DateOfBirth, PersonalPhoto = null, Gender = gender }
 
                     };
                     response = client.ResubmitPortINDocuments(request);

@@ -653,7 +653,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
         /// <param name="paymentTransactionId"></param>
         /// <param name="status"></param>
         /// <returns></returns>
-        public bool UpdateServiceAndConfirmDeliveryOnlinePayment(int paymentTransactionId, ExternalApis.ServiceStatus status)
+        public bool UpdateServiceAndConfirmDeliveryOnlinePayment(int paymentTransactionId, ExternalApis.ServiceStatus status)l
         {
             using (ExternalApis.SCExternalApisClient client = new ExternalApis.SCExternalApisClient())
             {
