@@ -266,8 +266,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.DiscountedPrice = (float)planprice.NetCost;
                             result.DiscountPercentage = (float)planprice.DiscountPercent;
                             result.DiscountValue = (float)planprice.DiscountAmount;
-                            result.OriginalPrice = (float)planprice.TotalCost;
-                            result.OriginalPriceVATExc = planprice.TotalCostVATExc;
+                            result.OriginalPrice = (float)planprice.NetCost;
+                            result.OriginalPriceVATExc = planprice.NetCostVATExc;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
 
@@ -700,7 +700,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         MSISDN = number.BookedNumber,
                         VanityLevelID = vanity.VanityID,
                         Cateogry = vanity.VanitLevel,
-                        Price = vanity.Price
+                        Price = vanity.Price,
+                        PriceWithoutPlan = vanity.PriceWithoutPlan
                     };
                     response.Add(bookedNumber);
                 }

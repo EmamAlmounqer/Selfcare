@@ -9,10 +9,10 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-      <xsd:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPaymentAPIs_GetSavedCardById_InputMessage">
@@ -802,7 +802,7 @@
   </wsdl:binding>
   <wsdl:service name="PaymentAPIs">
     <wsdl:port name="BasicHttpBinding_IPaymentAPIs" binding="tns:BasicHttpBinding_IPaymentAPIs">
-      <soap:address location="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
+      <soap:address location="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

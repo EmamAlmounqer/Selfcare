@@ -199,7 +199,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN,uid, channel);
+                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid/*,channel*/);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
@@ -227,7 +227,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items,uid,channel);
+                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items,uid/*,channel*/);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;

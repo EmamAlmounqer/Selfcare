@@ -74,8 +74,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 }
                 else return (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                 string DeviceId = string.Empty;
-                if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                    DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                    DeviceId = HttpClientContext.Get("Virgin-Device-Id");
                 else
                 {
                     if (user != null && !string.IsNullOrEmpty(user.DeviceId))

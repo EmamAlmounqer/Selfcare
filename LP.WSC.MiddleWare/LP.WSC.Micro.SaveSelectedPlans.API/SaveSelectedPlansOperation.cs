@@ -151,7 +151,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
             if (Response != null && responseCode == 0)
             {
-                Response.TotalAmountVatExcluded = (decimal)Response.SavedPlans.Sum(p => p.OriginalPriceVATExc) + Response.NumberDetails.Price;
+                decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                Response.TotalAmountVatExcluded = planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price);
                 Response.VATAmount = Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]) / 100;
                 Response.TotalAmountVatIncluded = Response.TotalAmountVatExcluded + Response.VATAmount;
 

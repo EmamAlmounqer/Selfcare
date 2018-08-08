@@ -34,7 +34,7 @@
           <Property Name="SourceLineNumber" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC_UAT.dbo.AuditLogBackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="AuditLogBackUp">
           <Key>
             <PropertyRef Name="Id" />
@@ -711,7 +711,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.AuditLogBackUp' does not have a prim
           <Property Name="Key" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC_UAT.dbo.NobillRechargeConfiguration' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="NobillRechargeConfiguration">
           <Key>
             <PropertyRef Name="ID" />
@@ -784,7 +784,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NobillRechargeConfiguration' does no
           <Property Name="Rating" Type="int" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="NumberSwap">
           <Key>
             <PropertyRef Name="NumberSwapRequestID" />
@@ -1558,7 +1558,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Key>
             <PropertyRef Name="Id" />
           </Key>
-          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="VanityID" Type="int" Nullable="false" />
           <Property Name="Description" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="Price" Type="decimal" Precision="18" Scale="3" Nullable="false" />
@@ -1575,6 +1575,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="CRMDiscountPlanID" Type="nvarchar" MaxLength="250" Nullable="false" />
           <Property Name="VanitLevel" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="PriceWithoutPlan" Type="decimal" Precision="18" Scale="3" Nullable="false" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -1682,6 +1683,18 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Principal>
             <Dependent Role="AccountStatementHistory">
               <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Booked_Numbers_Booked_Numbers">
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
+          <End Role="Booked_Numbers1" Type="Self.Booked_Numbers" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers1">
+              <PropertyRef Name="ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -1934,6 +1947,18 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Principal>
             <Dependent Role="DeliveryRequest">
               <PropertyRef Name="NumberBookingID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_DeliveryRequest_DeliveryRequest">
+          <End Role="DeliveryRequest" Type="Self.DeliveryRequest" Multiplicity="1" />
+          <End Role="DeliveryRequest1" Type="Self.DeliveryRequest" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="DeliveryRequest">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="DeliveryRequest1">
+              <PropertyRef Name="ID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3069,6 +3094,10 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
           </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
+          </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_BookingStatus" Association="Self.FK_Booked_Numbers_BookingStatus">
             <End Role="BookingStatus" EntitySet="BookingStatus" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -3152,6 +3181,10 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <AssociationSet Name="FK_DeliveryRequest_Booked_Numbers" Association="Self.FK_DeliveryRequest_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+          </AssociationSet>
+          <AssociationSet Name="FK_DeliveryRequest_DeliveryRequest" Association="Self.FK_DeliveryRequest_DeliveryRequest">
+            <End Role="DeliveryRequest" EntitySet="DeliveryRequest" />
+            <End Role="DeliveryRequest1" EntitySet="DeliveryRequest" />
           </AssociationSet>
           <AssociationSet Name="FK_DeliveryRequest_Registration" Association="Self.FK_DeliveryRequest_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -3526,7 +3559,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <EntitySet Name="SubscripthionPlan" EntityType="VMWSCModel.SubscripthionPlan" />
           <EntitySet Name="TransactionStatus" EntityType="VMWSCModel.TransactionStatus" />
           <EntitySet Name="UniqueNumber" EntityType="VMWSCModel.UniqueNumber" />
-          <EntitySet Name="VanityLevels" EntityType="VMWSCModel.VanityLevels" />
           <EntitySet Name="Verification" EntityType="VMWSCModel.Verification" />
           <EntitySet Name="VerifyEmail" EntityType="VMWSCModel.VerifyEmail" />
           <EntitySet Name="WebToolLog" EntityType="VMWSCModel.WebToolLog" />
@@ -3787,10 +3819,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             <End Role="Salutation" EntitySet="Salutation" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="VMWSCModel.FK_Booked_Numbers_VanityLevels">
-            <End Role="VanityLevels" EntitySet="VanityLevels" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
           <AssociationSet Name="FK_LostSIMsLogs_Booked_Numbers" Association="VMWSCModel.FK_LostSIMsLogs_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="LostSIMsLogs" EntitySet="LostSIMsLogs" />
@@ -4015,6 +4043,11 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           </AssociationSet>
           <EntitySet Name="FlowStatusFlags" EntityType="VMWSCModel.FlowStatusFlags" />
           <EntitySet Name="SCMethods" EntityType="VMWSCModel.SCMethods" />
+          <EntitySet Name="VanityLevels" EntityType="VMWSCModel.VanityLevels" />
+          <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="VMWSCModel.FK_Booked_Numbers_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -4698,29 +4731,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Type="String" Name="Number" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Type="Int32" Name="VanityLevelId" />
           <Property Type="Boolean" Name="IsReserved" />
-        </EntityType>
-        <EntityType Name="VanityLevels">
-          <Key>
-            <PropertyRef Name="Id" />
-          </Key>
-          <Property Type="Int32" Name="Id" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Type="Int32" Name="VanityID" Nullable="false" />
-          <Property Type="String" Name="Description" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="Decimal" Name="Price" Nullable="false" Precision="18" Scale="3" />
-          <Property Type="String" Name="InitialPeriod" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="ExtendPeriod" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="CommitPeriod" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="Notification" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="OfferDescription" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="CommitmentPeriod" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="Decimal" Name="Discount" Nullable="false" Precision="18" Scale="2" />
-          <Property Type="Int32" Name="EventID" Nullable="false" />
-          <Property Type="String" Name="ExpectedSubscriptionType" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="Int32" Name="RefundPeriod" />
-          <Property Type="String" Name="CRMDiscountPlanID" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Type="String" Name="VanitLevel" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Type="Boolean" Name="IsActive" Nullable="false" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Booked_Numbers_VanityLevels" FromRole="VanityLevels" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -5931,7 +5941,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <NavigationProperty Name="Province1" Relationship="VMWSCModel.FK_Booked_Numbers_Province" FromRole="Booked_Numbers" ToRole="Province" />
           <NavigationProperty Name="ReservationStatus1" Relationship="VMWSCModel.FK_Booked_Numbers_ReservationStatus" FromRole="Booked_Numbers" ToRole="ReservationStatus" />
           <NavigationProperty Name="Salutation1" Relationship="VMWSCModel.FK_Booked_Numbers_Salutation" FromRole="Booked_Numbers" ToRole="Salutation" />
-          <NavigationProperty Name="VanityLevels" Relationship="VMWSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
           <NavigationProperty Name="LostSIMsLogs" Relationship="VMWSCModel.FK_LostSIMsLogs_Booked_Numbers" FromRole="Booked_Numbers" ToRole="LostSIMsLogs" />
           <NavigationProperty Name="MNPStaging" Relationship="VMWSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
           <NavigationProperty Name="ShipmentDetails" Relationship="VMWSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
@@ -5940,6 +5949,7 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <NavigationProperty Name="DeliveryRequest" Relationship="VMWSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
           <NavigationProperty Name="ServicePayment" Relationship="VMWSCModel.FK_Booked_Numbers_PaymentTransactions" FromRole="Booked_Numbers" ToRole="ServicePayment" />
           <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
+          <NavigationProperty Name="VanityLevels" Relationship="VMWSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_BookingStatus">
           <End Type="VMWSCModel.BookingStatus" Role="BookingStatus" Multiplicity="0..1" />
@@ -6034,18 +6044,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
             </Principal>
             <Dependent Role="Booked_Numbers">
               <PropertyRef Name="Salutation" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_VanityLevels">
-          <End Type="VMWSCModel.VanityLevels" Role="VanityLevels" Multiplicity="0..1" />
-          <End Type="VMWSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="VanityLevels">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="VanityLevelId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -7076,6 +7074,42 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
           <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="POFunctionKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="VanityLevels">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="VanityID" Type="Int32" Nullable="false" />
+          <Property Name="Description" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="InitialPeriod" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="ExtendPeriod" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="CommitPeriod" Type="String" Nullable="false" MaxLength="11" FixedLength="false" Unicode="true" />
+          <Property Name="Notification" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="OfferDescription" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CommitmentPeriod" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Discount" Type="Decimal" Nullable="false" Precision="18" Scale="2" />
+          <Property Name="EventID" Type="Int32" Nullable="false" />
+          <Property Name="ExpectedSubscriptionType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RefundPeriod" Type="Int32" />
+          <Property Name="CRMDiscountPlanID" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="VanitLevel" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="PriceWithoutPlan" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Booked_Numbers_VanityLevels" FromRole="VanityLevels" ToRole="Booked_Numbers" />
+        </EntityType>
+        <Association Name="FK_Booked_Numbers_VanityLevels">
+          <End Type="VMWSCModel.VanityLevels" Role="VanityLevels" Multiplicity="0..1" />
+          <End Type="VMWSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="VanityLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -7736,29 +7770,6 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
                 <ScalarProperty Name="IsReserved" ColumnName="IsReserved" />
                 <ScalarProperty Name="VanityLevelId" ColumnName="VanityLevelId" />
                 <ScalarProperty Name="Number" ColumnName="Number" />
-                <ScalarProperty Name="Id" ColumnName="Id" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="VanityLevels">
-            <EntityTypeMapping TypeName="VMWSCModel.VanityLevels">
-              <MappingFragment StoreEntitySet="VanityLevels">
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
-                <ScalarProperty Name="VanitLevel" ColumnName="VanitLevel" />
-                <ScalarProperty Name="CRMDiscountPlanID" ColumnName="CRMDiscountPlanID" />
-                <ScalarProperty Name="RefundPeriod" ColumnName="RefundPeriod" />
-                <ScalarProperty Name="ExpectedSubscriptionType" ColumnName="ExpectedSubscriptionType" />
-                <ScalarProperty Name="EventID" ColumnName="EventID" />
-                <ScalarProperty Name="Discount" ColumnName="Discount" />
-                <ScalarProperty Name="CommitmentPeriod" ColumnName="CommitmentPeriod" />
-                <ScalarProperty Name="OfferDescription" ColumnName="OfferDescription" />
-                <ScalarProperty Name="Notification" ColumnName="Notification" />
-                <ScalarProperty Name="CommitPeriod" ColumnName="CommitPeriod" />
-                <ScalarProperty Name="ExtendPeriod" ColumnName="ExtendPeriod" />
-                <ScalarProperty Name="InitialPeriod" ColumnName="InitialPeriod" />
-                <ScalarProperty Name="Price" ColumnName="Price" />
-                <ScalarProperty Name="Description" ColumnName="Description" />
-                <ScalarProperty Name="VanityID" ColumnName="VanityID" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -8863,6 +8874,30 @@ warning 6002: The table/view 'VMWSC_UAT.dbo.NumberSwap' does not have a primary 
               <MappingFragment StoreEntitySet="SCMethods">
                 <ScalarProperty Name="POFunctionKey" ColumnName="POFunctionKey" />
                 <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VanityLevels">
+            <EntityTypeMapping TypeName="VMWSCModel.VanityLevels">
+              <MappingFragment StoreEntitySet="VanityLevels">
+                <ScalarProperty Name="PriceWithoutPlan" ColumnName="PriceWithoutPlan" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="VanitLevel" ColumnName="VanitLevel" />
+                <ScalarProperty Name="CRMDiscountPlanID" ColumnName="CRMDiscountPlanID" />
+                <ScalarProperty Name="RefundPeriod" ColumnName="RefundPeriod" />
+                <ScalarProperty Name="ExpectedSubscriptionType" ColumnName="ExpectedSubscriptionType" />
+                <ScalarProperty Name="EventID" ColumnName="EventID" />
+                <ScalarProperty Name="Discount" ColumnName="Discount" />
+                <ScalarProperty Name="CommitmentPeriod" ColumnName="CommitmentPeriod" />
+                <ScalarProperty Name="OfferDescription" ColumnName="OfferDescription" />
+                <ScalarProperty Name="Notification" ColumnName="Notification" />
+                <ScalarProperty Name="CommitPeriod" ColumnName="CommitPeriod" />
+                <ScalarProperty Name="ExtendPeriod" ColumnName="ExtendPeriod" />
+                <ScalarProperty Name="InitialPeriod" ColumnName="InitialPeriod" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="VanityID" ColumnName="VanityID" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>

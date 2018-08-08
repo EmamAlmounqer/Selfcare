@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="6eba4a6c99fd4f638e568625625ebcaf" Name="Diagram1" ZoomLevel="46">
+      <Diagram DiagramId="6eba4a6c99fd4f638e568625625ebcaf" Name="Diagram1" ZoomLevel="101">
         <EntityTypeShape EntityType="VMWSCModel.AuditLog" Width="1.5" PointX="8.75" PointY="8.75" />
         <EntityTypeShape EntityType="VMWSCModel.AuditLogBackUp" Width="1.5" PointX="10.75" PointY="4.75" />
         <EntityTypeShape EntityType="VMWSCModel.BlockingInfo" Width="1.5" PointX="10.75" PointY="9.75" />
@@ -60,7 +60,6 @@
         <EntityTypeShape EntityType="VMWSCModel.SubscripthionPlan" Width="1.5" PointX="16.75" PointY="13.75" />
         <EntityTypeShape EntityType="VMWSCModel.TransactionStatus" Width="1.5" PointX="3" PointY="31.5" />
         <EntityTypeShape EntityType="VMWSCModel.UniqueNumber" Width="1.5" PointX="16.75" PointY="17.75" />
-        <EntityTypeShape EntityType="VMWSCModel.VanityLevels" Width="1.5" PointX="6.75" PointY="82.5" />
         <EntityTypeShape EntityType="VMWSCModel.Verification" Width="1.5" PointX="3" PointY="74.5" />
         <EntityTypeShape EntityType="VMWSCModel.VerifyEmail" Width="1.5" PointX="3" PointY="68.125" />
         <EntityTypeShape EntityType="VMWSCModel.WebToolLog" Width="1.5" PointX="18.75" PointY="0.75" />
@@ -168,7 +167,6 @@
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_Province" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_ReservationStatus" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_Salutation" />
-        <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_VanityLevels" />
         <AssociationConnector Association="VMWSCModel.FK_LostSIMsLogs_Booked_Numbers" />
         <AssociationConnector Association="VMWSCModel.FK_MNPStaging_Booked_Numbers1" />
         <AssociationConnector Association="VMWSCModel.FK_ShipmentDetails_Booked_Numbers" />
@@ -246,6 +244,8 @@
         <AssociationConnector Association="VMWSCModel.FK_CustomerFlowStatusFlags_Registration" />
         <EntityTypeShape EntityType="VMWSCModel.FlowStatusFlags" Width="1.5" PointX="7.375" PointY="24.75" />
         <EntityTypeShape EntityType="VMWSCModel.SCMethods" Width="1.5" PointX="17.375" PointY="24.75" />
+        <EntityTypeShape EntityType="VMWSCModel.VanityLevels" Width="1.5" PointX="19.375" PointY="25" />
+        <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_VanityLevels" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

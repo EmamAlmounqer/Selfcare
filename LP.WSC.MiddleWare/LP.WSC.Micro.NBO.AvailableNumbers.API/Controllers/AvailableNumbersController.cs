@@ -18,7 +18,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers.API.Controllers
     {
         [Route("Available")]
         [HttpGet]
-        public AvailableNumbersWithVanityLevelResponse Available([FromUri]int pageSize, [FromUri] string vanityLevelIDs)
+        public AvailableNumbersWithVanityLevelResponse Available(int pageSize, string vanityLevelIDs)
         {
 
             var outParam = new Dictionary<string, object>();
