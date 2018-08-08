@@ -15,12 +15,12 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
     [RoutePrefix("")]
     public class PlanPauseController : ApiControllerMaster
     {
-        [Route("Schedule")]
+        [Route("Plan")]
         [HttpPost]
-        public booleanResult Schedule(string autoResumePlanDate)
+        public booleanResult Schedule(/*string autoResumePlanDate*/)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "autoResumePlanDate", autoResumePlanDate } };
+            var param = new Dictionary<string, object> { { "autoResumePlanDate", null/*autoResumePlanDate*/ } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
                 {
                     using (PlanPauseOperation opration = new PlanPauseOperation())
                     {
-                        returnParam = opration.SchedulePausePlan(autoResumePlanDate);
+                        returnParam = opration.SchedulePausePlan(null);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SchedulePausePlan");
                       //  return returnParam;
