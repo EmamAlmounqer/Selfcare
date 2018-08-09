@@ -1,13 +1,13 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.26430.15
+# Visual Studio 14
+VisualStudioVersion = 14.0.23107.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataContracts", "LP.WSC.DataContracts\LP.WSC.DataContracts.csproj", "{50C844D6-C547-4863-8BB6-4B629B58ACF5}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.WindowsHost", "LP.WSC.WindowsHost\LP.WSC.WindowsHost.csproj", "{69C969EB-0A33-4B43-8331-B527BEA2D7E8}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Documents_For_Url", "Documents_For_Url\Documents_For_Url.csproj", "{69C969EB-0A33-4B43-8331-B527BEA2D7E8}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.Core.Utilities", "2.CoreModules\Utilities\LP.Core.Utilities.csproj", "{9C09DCA5-682F-4DD2-A18A-9D8DAF98A76C}"
 EndProject
@@ -911,13 +911,13 @@ Global
 		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Debug|x64.ActiveCfg = Debug|Any CPU
-		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Debug|x86.ActiveCfg = Debug|x86
-		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Debug|x86.Build.0 = Debug|x86
+		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Debug|x86.Build.0 = Debug|Any CPU
 		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Release|Any CPU.Build.0 = Release|Any CPU
 		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Release|x64.ActiveCfg = Release|Any CPU
-		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Release|x86.ActiveCfg = Release|x86
-		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Release|x86.Build.0 = Release|x86
+		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Release|x86.ActiveCfg = Release|Any CPU
+		{69C969EB-0A33-4B43-8331-B527BEA2D7E8}.Release|x86.Build.0 = Release|Any CPU
 		{9C09DCA5-682F-4DD2-A18A-9D8DAF98A76C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{9C09DCA5-682F-4DD2-A18A-9D8DAF98A76C}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{9C09DCA5-682F-4DD2-A18A-9D8DAF98A76C}.Debug|x64.ActiveCfg = Debug|x64
@@ -4382,7 +4382,7 @@ Global
 		{B79BFD1B-0AB9-4E40-922D-9BA7AEE4A486} = {583A610D-5AAD-42B4-8DB4-0897FD03C504}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal
