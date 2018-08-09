@@ -538,7 +538,7 @@ namespace LP.WSC.Core.ActvationService {
         private string CountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<byte[]> CustomerDocumentsField;
+        private byte[][] CustomerDocumentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime DoBField;
@@ -632,7 +632,7 @@ namespace LP.WSC.Core.ActvationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<byte[]> CustomerDocuments {
+        public byte[][] CustomerDocuments {
             get {
                 return this.CustomerDocumentsField;
             }
@@ -1162,7 +1162,7 @@ namespace LP.WSC.Core.ActvationService {
         private string DealerCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<byte[]> DocumentsField;
+        private byte[][] DocumentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string EMAILField;
@@ -1286,7 +1286,7 @@ namespace LP.WSC.Core.ActvationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<byte[]> Documents {
+        public byte[][] Documents {
             get {
                 return this.DocumentsField;
             }
@@ -2526,7 +2526,7 @@ namespace LP.WSC.Core.ActvationService {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.ActvationService.ChangeOfOwnerRequest> lstChangeOfOwnerField;
+        private LP.WSC.Core.ActvationService.ChangeOfOwnerRequest[] lstChangeOfOwnerField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int totalCountField;
@@ -2542,7 +2542,7 @@ namespace LP.WSC.Core.ActvationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.ChangeOfOwnerRequest> lstChangeOfOwner {
+        public LP.WSC.Core.ActvationService.ChangeOfOwnerRequest[] lstChangeOfOwner {
             get {
                 return this.lstChangeOfOwnerField;
             }
@@ -2996,7 +2996,7 @@ namespace LP.WSC.Core.ActvationService {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductDC> ProductsField;
+        private LP.WSC.Core.ActvationService.ProductDC[] ProductsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -3035,7 +3035,7 @@ namespace LP.WSC.Core.ActvationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductDC> Products {
+        public LP.WSC.Core.ActvationService.ProductDC[] Products {
             get {
                 return this.ProductsField;
             }
@@ -3070,7 +3070,7 @@ namespace LP.WSC.Core.ActvationService {
         private double DealerCommissionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<string> DetailsField;
+        private string[] DetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IDField;
@@ -3108,7 +3108,7 @@ namespace LP.WSC.Core.ActvationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<string> Details {
+        public string[] Details {
             get {
                 return this.DetailsField;
             }
@@ -3791,7 +3791,7 @@ namespace LP.WSC.Core.ActvationService {
         private string CountryCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.ActvationService.Document> DocumentsField;
+        private LP.WSC.Core.ActvationService.Document[] DocumentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.ActvationService.FingerPrint FingerprintField;
@@ -3838,7 +3838,7 @@ namespace LP.WSC.Core.ActvationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.Document> Documents {
+        public LP.WSC.Core.ActvationService.Document[] Documents {
             get {
                 return this.DocumentsField;
             }
@@ -4753,7 +4753,7 @@ namespace LP.WSC.Core.ActvationService {
         private string CurrentOwnerIDTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Collections.Generic.List<LP.WSC.Core.ActvationService.Document> DocumentsField;
+        private LP.WSC.Core.ActvationService.Document[] DocumentsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.ActvationService.FingerPrint FingerprintField;
@@ -4832,7 +4832,7 @@ namespace LP.WSC.Core.ActvationService {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.Document> Documents {
+        public LP.WSC.Core.ActvationService.Document[] Documents {
             get {
                 return this.DocumentsField;
             }
@@ -5831,28 +5831,28 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<int> GetDealerActivationCountForTodayAsync(string dealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDailyActivations", ReplyAction="http://tempuri.org/IActivationService/GetDailyActivationsResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.DealerActivation> GetDailyActivations(System.DateTime reportDate);
+        LP.WSC.Core.ActvationService.DealerActivation[] GetDailyActivations(System.DateTime reportDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetDailyActivations", ReplyAction="http://tempuri.org/IActivationService/GetDailyActivationsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.DealerActivation>> GetDailyActivationsAsync(System.DateTime reportDate);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.DealerActivation[]> GetDailyActivationsAsync(System.DateTime reportDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdTypeList", ReplyAction="http://tempuri.org/IActivationService/GetIdTypeListResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract> GetIdTypeList(LP.WSC.Core.ActvationService.EngineLanguage language);
+        LP.WSC.Core.ActvationService.IdTypeContract[] GetIdTypeList(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetIdTypeList", ReplyAction="http://tempuri.org/IActivationService/GetIdTypeListResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract>> GetIdTypeListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.IdTypeContract[]> GetIdTypeListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCountryList", ReplyAction="http://tempuri.org/IActivationService/GetCountryListResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract> GetCountryList(LP.WSC.Core.ActvationService.EngineLanguage language);
+        LP.WSC.Core.ActvationService.CountryContract[] GetCountryList(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCountryList", ReplyAction="http://tempuri.org/IActivationService/GetCountryListResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract>> GetCountryListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.CountryContract[]> GetCountryListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGenderList", ReplyAction="http://tempuri.org/IActivationService/GetGenderListResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.GenderContract> GetGenderList(LP.WSC.Core.ActvationService.EngineLanguage language);
+        LP.WSC.Core.ActvationService.GenderContract[] GetGenderList(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetGenderList", ReplyAction="http://tempuri.org/IActivationService/GetGenderListResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.GenderContract>> GetGenderListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.GenderContract[]> GetGenderListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetLoggedInUserClass", ReplyAction="http://tempuri.org/IActivationService/GetLoggedInUserClassResponse")]
         LP.WSC.Core.ActvationService.RequesterClass GetLoggedInUserClass();
@@ -5861,22 +5861,22 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.RequesterClass> GetLoggedInUserClassAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivations", ReplyAction="http://tempuri.org/IActivationService/GetActivationsResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.ActivationContract> GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
+        LP.WSC.Core.ActvationService.ActivationContract[] GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivations", ReplyAction="http://tempuri.org/IActivationService/GetActivationsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ActivationContract>> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ActivationContract[]> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationCounters", ReplyAction="http://tempuri.org/IActivationService/GetActivationCountersResponse")]
-        System.Collections.Generic.List<int> GetActivationCounters(System.Collections.Generic.List<System.Tuple<System.DateTime, System.DateTime>> Dates, string DealerCode);
+        int[] GetActivationCounters(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationCounters", ReplyAction="http://tempuri.org/IActivationService/GetActivationCountersResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<int>> GetActivationCountersAsync(System.Collections.Generic.List<System.Tuple<System.DateTime, System.DateTime>> Dates, string DealerCode);
+        System.Threading.Tasks.Task<int[]> GetActivationCountersAsync(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCommissionReport", ReplyAction="http://tempuri.org/IActivationService/GetCommissionReportResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.CommissionReport> GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo);
+        LP.WSC.Core.ActvationService.CommissionReport[] GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetCommissionReport", ReplyAction="http://tempuri.org/IActivationService/GetCommissionReportResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.CommissionReport>> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.CommissionReport[]> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVirginKitStatus", ReplyAction="http://tempuri.org/IActivationService/GetVirginKitStatusResponse")]
         LP.WSC.Core.ActvationService.GetVirginKitStatusResponse GetVirginKitStatus(LP.WSC.Core.ActvationService.GetVirginKitStatusRequest request);
@@ -5898,10 +5898,10 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<float> GetAccountBalanceAsync(string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityList", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract> GetNationalityList(LP.WSC.Core.ActvationService.EngineLanguage language);
+        LP.WSC.Core.ActvationService.CountryContract[] GetNationalityList(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetNationalityList", ReplyAction="http://tempuri.org/IActivationService/GetNationalityListResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract>> GetNationalityListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Core.ActvationService.EngineLanguage language);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequest", ReplyAction="http://tempuri.org/IActivationService/GetFailedOwnerChangeRequestResponse")]
         LP.WSC.Core.ActvationService.ChangeOfOwnerResponse GetFailedOwnerChangeRequest(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand);
@@ -5910,10 +5910,10 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ChangeOfOwnerResponse> GetFailedOwnerChangeRequestAsync(int PageNumber, int PageSize, string DealerCode, string MSISDN, System.Nullable<int> Brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProducts", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC> GetAvailableProducts(LP.WSC.Core.ActvationService.ProductSellingRequest request);
+        LP.WSC.Core.ActvationService.ProductCategoryDC[] GetAvailableProducts(LP.WSC.Core.ActvationService.ProductSellingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProducts", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC>> GetAvailableProductsAsync(LP.WSC.Core.ActvationService.ProductSellingRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ProductCategoryDC[]> GetAvailableProductsAsync(LP.WSC.Core.ActvationService.ProductSellingRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVASCOActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetVASCOActivationDetailsResponse")]
         LP.WSC.Core.ActvationService.GetVASCOActivationDetailsResponse GetVASCOActivationDetails(LP.WSC.Core.ActvationService.GetVASCOActivationDetailsRequest request);
@@ -5936,10 +5936,10 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<bool> LoginToSematiAsync(LP.WSC.Core.ActvationService.SematiLoginRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LogFingerprintNFIQTrials", ReplyAction="http://tempuri.org/IActivationService/LogFingerprintNFIQTrialsResponse")]
-        bool LogFingerprintNFIQTrials(System.Collections.Generic.List<LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo> trials);
+        bool LogFingerprintNFIQTrials(LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo[] trials);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/LogFingerprintNFIQTrials", ReplyAction="http://tempuri.org/IActivationService/LogFingerprintNFIQTrialsResponse")]
-        System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(System.Collections.Generic.List<LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo> trials);
+        System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo[] trials);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/MobileTrasnfer", ReplyAction="http://tempuri.org/IActivationService/MobileTrasnferResponse")]
         void MobileTrasnfer(string idNumber, string idTypeCode, string msisdn, string hijriIdExpiryDate, string hijriVisaIssueDate, string countryCode, string APICallerId);
@@ -5984,16 +5984,16 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<bool> NotifyFirstActivityEventAsync(string accountNo, System.DateTime notificationTimeStamp);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequest", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestResponse")]
-        bool ResubmitRejectedRequest(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments);
+        bool ResubmitRejectedRequest(string msisdn, string idNumber, byte[][] lstResubmissionDocuments);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequest", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestResponse")]
-        System.Threading.Tasks.Task<bool> ResubmitRejectedRequestAsync(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments);
+        System.Threading.Tasks.Task<bool> ResubmitRejectedRequestAsync(string msisdn, string idNumber, byte[][] lstResubmissionDocuments);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirgin", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirginResponse")]
-        bool ResubmitRejectedRequestVirgin(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments);
+        bool ResubmitRejectedRequestVirgin(string msisdn, string idNumber, byte[][] lstResubmissionDocuments);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirgin", ReplyAction="http://tempuri.org/IActivationService/ResubmitRejectedRequestVirginResponse")]
-        System.Threading.Tasks.Task<bool> ResubmitRejectedRequestVirginAsync(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments);
+        System.Threading.Tasks.Task<bool> ResubmitRejectedRequestVirginAsync(string msisdn, string idNumber, byte[][] lstResubmissionDocuments);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/RollBackActivation", ReplyAction="http://tempuri.org/IActivationService/RollBackActivationResponse")]
         void RollBackActivation();
@@ -6002,10 +6002,10 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task RollBackActivationAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChangeResponse")]
-        int ReSubmitFailedOwnershipChange(System.Collections.Generic.List<int> FailedMethodSteps, int OwnerChangeId);
+        int ReSubmitFailedOwnershipChange(int[] FailedMethodSteps, int OwnerChangeId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/ReSubmitFailedOwnershipChangeResponse")]
-        System.Threading.Tasks.Task<int> ReSubmitFailedOwnershipChangeAsync(System.Collections.Generic.List<int> FailedMethodSteps, int OwnerChangeId);
+        System.Threading.Tasks.Task<int> ReSubmitFailedOwnershipChangeAsync(int[] FailedMethodSteps, int OwnerChangeId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ReplaceSIM", ReplyAction="http://tempuri.org/IActivationService/ReplaceSIMResponse")]
         LP.WSC.Core.ActvationService.ReplaceSIMResponse ReplaceSIM(LP.WSC.Core.ActvationService.ReplaceSIMRequest request);
@@ -6035,10 +6035,10 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<bool> SendEmailAsync(string from, string to, string title, string body, string APICallerId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchLogs", ReplyAction="http://tempuri.org/IActivationService/SearchLogsResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.ErrorLog> SearchLogs(string LogType, string DealerCode, string Description, string Details);
+        LP.WSC.Core.ActvationService.ErrorLog[] SearchLogs(string LogType, string DealerCode, string Description, string Details);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SearchLogs", ReplyAction="http://tempuri.org/IActivationService/SearchLogsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ErrorLog>> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ErrorLog[]> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/SubmitOwnershipChange", ReplyAction="http://tempuri.org/IActivationService/SubmitOwnershipChangeResponse")]
         bool SubmitOwnershipChange(LP.WSC.Core.ActvationService.OwnerChangeRequest request, bool throwBizException);
@@ -6079,10 +6079,10 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.VerifyVirginVanityNumberResponse> VerifyVirginVanityNumberAsync(LP.WSC.Core.ActvationService.VerifyVirginVanityNumberRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyIMSI", ReplyAction="http://tempuri.org/IActivationService/VerifyIMSIResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.IMSIStatus> VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange);
+        LP.WSC.Core.ActvationService.IMSIStatus[] VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyIMSI", ReplyAction="http://tempuri.org/IActivationService/VerifyIMSIResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.IMSIStatus>> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.IMSIStatus[]> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateUpateIdentityMaster", ReplyAction="http://tempuri.org/IActivationService/ValidateUpateIdentityMasterResponse")]
         LP.WSC.Core.ActvationService.ValidateUpateIdentityMasterResponse ValidateUpateIdentityMaster(LP.WSC.Core.ActvationService.ValidateUpateIdentityMasterRequest request);
@@ -6099,10 +6099,10 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.VerifyCustomerIdResponse> VerifyCustomerIdAsync(LP.WSC.Core.ActvationService.VerifyCustomerIdRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerSubscriptionsResponse")]
-        System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, System.Collections.Generic.List<LP.WSC.Core.ActvationService.VerifyCustomerSubscription> lstVerifyCustomerSubscriptions);
+        System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, LP.WSC.Core.ActvationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyCustomerSubscriptions", ReplyAction="http://tempuri.org/IActivationService/VerifyCustomerSubscriptionsResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, System.Collections.Generic.List<LP.WSC.Core.ActvationService.VerifyCustomerSubscription> lstVerifyCustomerSubscriptions);
+        System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, LP.WSC.Core.ActvationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/VerifyVirginCustomerId", ReplyAction="http://tempuri.org/IActivationService/VerifyVirginCustomerIdResponse")]
         LP.WSC.Core.ActvationService.VerifyVirginCustomerIdResponse VerifyVirginCustomerId(LP.WSC.Core.ActvationService.VerifyVirginCustomerIdRequest request);
@@ -6139,23 +6139,23 @@ namespace LP.WSC.Core.ActvationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.UmrahOperationResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.Objects.DataClasses.EntityObject))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.Objects.DataClasses.StructuralObject))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<byte[]>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(byte[][]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.Dictionary<string, string>))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<int>))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<string>))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.ErrorLog>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(int[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(string[]))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ErrorLog[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ErrorLog))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.AbstractAddOn))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.AbstractFields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKey))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<System.Data.Entity.Core.EntityKeyMember>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKeyMember[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Data.Entity.Core.EntityKeyMember))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<System.Tuple<System.DateTime, System.DateTime>>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Tuple<System.DateTime, System.DateTime>[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Tuple<System.DateTime, System.DateTime>))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.DataContracts.ReservationInfo))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.DataContracts.AvailableSubscription>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.DataContracts.AvailableSubscription[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.DataContracts.AvailableSubscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.Subscription>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.Subscription[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.Subscription))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.None))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ProductAddOn))]
@@ -6164,7 +6164,7 @@ namespace LP.WSC.Core.ActvationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.Fields))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.Email))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.Promotion))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.VanityRatePlan>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VanityRatePlan[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VanityRatePlan))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.SubscriptionMigrationProcess))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ChangeSubscriptionTypeResponse))]
@@ -6174,47 +6174,47 @@ namespace LP.WSC.Core.ActvationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.FingerPrint))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ActivationPlanDetails))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VASCOActivationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.CustomerSubscription>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.CustomerSubscription[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.CustomerSubscription))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.DeliveryContract>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.DeliveryContract[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.DeliveryContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.DealerActivation>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.DealerActivation[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.DealerActivation))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.IdTypeContract[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.IdTypeContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.CountryContract[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.CountryContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.GenderContract>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.GenderContract[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.GenderContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.ActivationContract>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ActivationContract[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ActivationContract))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.CommissionReport>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.CommissionReport[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.CommissionReport))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ChangeOfOwnerResponse))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.ChangeOfOwnerRequest>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ChangeOfOwnerRequest[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ChangeOfOwnerRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ProductSellingRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ProductCategoryDC[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ProductCategoryDC))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductDC>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ProductDC[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ProductDC))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VASCOActivationDetail))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.SematiLoginRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.SubscriptionInfo))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.QualityMetrics))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.SIMReplacementRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.Document>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.Document[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.Document))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.OwnerChangeRequest))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.UmrahActivationRequest))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VerifyVirginVanityNumber))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.IMSIStatus>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.IMSIStatus[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.IMSIStatus))]
-        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(System.Collections.Generic.List<LP.WSC.Core.ActvationService.VerifyCustomerSubscription>))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VerifyCustomerSubscription[]))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VerifyCustomerSubscription))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VerifyVirginCustomerId))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.AddOns))]
@@ -6237,30 +6237,30 @@ namespace LP.WSC.Core.ActvationService {
         System.Threading.Tasks.Task<string> WriteToLocalFolderAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract> GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
+        LP.WSC.Core.ActvationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSI", ReplyAction="http://tempuri.org/IActivationService/GetAllowedIDTypesByIMSIResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract>> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
             "nse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC> GetAvailableProductsBySubscriptionType(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request);
+        LP.WSC.Core.ActvationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionType", ReplyAction="http://tempuri.org/IActivationService/GetAvailableProductsBySubscriptionTypeRespo" +
             "nse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC>> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ProductCategoryDC[]> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionTypes", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionTypesResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.Subscription> GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
+        LP.WSC.Core.ActvationService.Subscription[] GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetSubscriptionTypes", ReplyAction="http://tempuri.org/IActivationService/GetSubscriptionTypesResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.Subscription>> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.Subscription[]> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityActivationRatePlan", ReplyAction="http://tempuri.org/IActivationService/GetVanityActivationRatePlanResponse")]
-        System.Collections.Generic.List<LP.WSC.Core.ActvationService.VanityRatePlan> GetVanityActivationRatePlan(string idType);
+        LP.WSC.Core.ActvationService.VanityRatePlan[] GetVanityActivationRatePlan(string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetVanityActivationRatePlan", ReplyAction="http://tempuri.org/IActivationService/GetVanityActivationRatePlanResponse")]
-        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.VanityRatePlan>> GetVanityActivationRatePlanAsync(string idType);
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.VanityRatePlan[]> GetVanityActivationRatePlanAsync(string idType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/IsIdVerified", ReplyAction="http://tempuri.org/IActivationService/IsIdVerifiedResponse")]
         LP.WSC.Core.ActvationService.IdVerificationResponse IsIdVerified(string customerID);
@@ -6472,7 +6472,7 @@ namespace LP.WSC.Core.ActvationService {
         public bool CheckCustomerSubscriptionsResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.CustomerSubscription> lstCustomerSubscription;
+        public LP.WSC.Core.ActvationService.CustomerSubscription[] lstCustomerSubscription;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
         public string responseCode;
@@ -6480,7 +6480,7 @@ namespace LP.WSC.Core.ActvationService {
         public CheckCustomerSubscriptionsResponse() {
         }
         
-        public CheckCustomerSubscriptionsResponse(bool CheckCustomerSubscriptionsResult, System.Collections.Generic.List<LP.WSC.Core.ActvationService.CustomerSubscription> lstCustomerSubscription, string responseCode) {
+        public CheckCustomerSubscriptionsResponse(bool CheckCustomerSubscriptionsResult, LP.WSC.Core.ActvationService.CustomerSubscription[] lstCustomerSubscription, string responseCode) {
             this.CheckCustomerSubscriptionsResult = CheckCustomerSubscriptionsResult;
             this.lstCustomerSubscription = lstCustomerSubscription;
             this.responseCode = responseCode;
@@ -6549,7 +6549,7 @@ namespace LP.WSC.Core.ActvationService {
     public partial class DeliveryReportResponse {
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.DeliveryContract> DeliveryReportResult;
+        public LP.WSC.Core.ActvationService.DeliveryContract[] DeliveryReportResult;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
         public int totalCount;
@@ -6557,7 +6557,7 @@ namespace LP.WSC.Core.ActvationService {
         public DeliveryReportResponse() {
         }
         
-        public DeliveryReportResponse(System.Collections.Generic.List<LP.WSC.Core.ActvationService.DeliveryContract> DeliveryReportResult, int totalCount) {
+        public DeliveryReportResponse(LP.WSC.Core.ActvationService.DeliveryContract[] DeliveryReportResult, int totalCount) {
             this.DeliveryReportResult = DeliveryReportResult;
             this.totalCount = totalCount;
         }
@@ -6811,12 +6811,12 @@ namespace LP.WSC.Core.ActvationService {
         public int totalRecharges;
         
         [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse> lstUmrahIMSIActivationResponses;
+        public LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses;
         
         public UmrahBatchActivationResponse() {
         }
         
-        public UmrahBatchActivationResponse(LP.WSC.Core.ActvationService.UmrahOperationResponse UmrahBatchActivationResult, int totalRecharges, System.Collections.Generic.List<LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse> lstUmrahIMSIActivationResponses) {
+        public UmrahBatchActivationResponse(LP.WSC.Core.ActvationService.UmrahOperationResponse UmrahBatchActivationResult, int totalRecharges, LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses) {
             this.UmrahBatchActivationResult = UmrahBatchActivationResult;
             this.totalRecharges = totalRecharges;
             this.lstUmrahIMSIActivationResponses = lstUmrahIMSIActivationResponses;
@@ -7109,7 +7109,7 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.CheckCustomerSubscriptions(request);
         }
         
-        public bool CheckCustomerSubscriptions(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, bool throwBizException, out System.Collections.Generic.List<LP.WSC.Core.ActvationService.CustomerSubscription> lstCustomerSubscription, out string responseCode) {
+        public bool CheckCustomerSubscriptions(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, bool throwBizException, out LP.WSC.Core.ActvationService.CustomerSubscription[] lstCustomerSubscription, out string responseCode) {
             LP.WSC.Core.ActvationService.CheckCustomerSubscriptionsRequest inValue = new LP.WSC.Core.ActvationService.CheckCustomerSubscriptionsRequest();
             inValue.objCustomerInfo = objCustomerInfo;
             inValue.throwBizException = throwBizException;
@@ -7160,7 +7160,7 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.DeliveryReport(request);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.DeliveryContract> DeliveryReport(string IMSI, string DealerCode, LP.WSC.Core.ActvationService.PhysicalFormStatus physicalFormStatus, string SalesPerson, System.DateTime DateFrom, System.DateTime DateTo, LP.WSC.Core.ActvationService.DeliveryDateFilter deliveryDateFilter, int PageID, int RecordCount, string SortBy, LP.WSC.Core.ActvationService.SortDeliveryOrder orderType, out int totalCount) {
+        public LP.WSC.Core.ActvationService.DeliveryContract[] DeliveryReport(string IMSI, string DealerCode, LP.WSC.Core.ActvationService.PhysicalFormStatus physicalFormStatus, string SalesPerson, System.DateTime DateFrom, System.DateTime DateTo, LP.WSC.Core.ActvationService.DeliveryDateFilter deliveryDateFilter, int PageID, int RecordCount, string SortBy, LP.WSC.Core.ActvationService.SortDeliveryOrder orderType, out int totalCount) {
             LP.WSC.Core.ActvationService.DeliveryReportRequest inValue = new LP.WSC.Core.ActvationService.DeliveryReportRequest();
             inValue.IMSI = IMSI;
             inValue.DealerCode = DealerCode;
@@ -7198,35 +7198,35 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.GetDealerActivationCountForTodayAsync(dealerCode);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.DealerActivation> GetDailyActivations(System.DateTime reportDate) {
+        public LP.WSC.Core.ActvationService.DealerActivation[] GetDailyActivations(System.DateTime reportDate) {
             return base.Channel.GetDailyActivations(reportDate);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.DealerActivation>> GetDailyActivationsAsync(System.DateTime reportDate) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.DealerActivation[]> GetDailyActivationsAsync(System.DateTime reportDate) {
             return base.Channel.GetDailyActivationsAsync(reportDate);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract> GetIdTypeList(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public LP.WSC.Core.ActvationService.IdTypeContract[] GetIdTypeList(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetIdTypeList(language);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract>> GetIdTypeListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.IdTypeContract[]> GetIdTypeListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetIdTypeListAsync(language);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract> GetCountryList(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public LP.WSC.Core.ActvationService.CountryContract[] GetCountryList(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetCountryList(language);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract>> GetCountryListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.CountryContract[]> GetCountryListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetCountryListAsync(language);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.GenderContract> GetGenderList(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public LP.WSC.Core.ActvationService.GenderContract[] GetGenderList(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetGenderList(language);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.GenderContract>> GetGenderListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.GenderContract[]> GetGenderListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetGenderListAsync(language);
         }
         
@@ -7238,27 +7238,27 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.GetLoggedInUserClassAsync();
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.ActivationContract> GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
+        public LP.WSC.Core.ActvationService.ActivationContract[] GetActivations(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetActivations(DealerCode, dtFrom, dtTo);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ActivationContract>> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ActivationContract[]> GetActivationsAsync(string DealerCode, System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetActivationsAsync(DealerCode, dtFrom, dtTo);
         }
         
-        public System.Collections.Generic.List<int> GetActivationCounters(System.Collections.Generic.List<System.Tuple<System.DateTime, System.DateTime>> Dates, string DealerCode) {
+        public int[] GetActivationCounters(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode) {
             return base.Channel.GetActivationCounters(Dates, DealerCode);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<int>> GetActivationCountersAsync(System.Collections.Generic.List<System.Tuple<System.DateTime, System.DateTime>> Dates, string DealerCode) {
+        public System.Threading.Tasks.Task<int[]> GetActivationCountersAsync(System.Tuple<System.DateTime, System.DateTime>[] Dates, string DealerCode) {
             return base.Channel.GetActivationCountersAsync(Dates, DealerCode);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.CommissionReport> GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo) {
+        public LP.WSC.Core.ActvationService.CommissionReport[] GetCommissionReport(System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetCommissionReport(dtFrom, dtTo);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.CommissionReport>> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.CommissionReport[]> GetCommissionReportAsync(System.DateTime dtFrom, System.DateTime dtTo) {
             return base.Channel.GetCommissionReportAsync(dtFrom, dtTo);
         }
         
@@ -7295,11 +7295,11 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.GetAccountBalanceAsync(msisdn);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract> GetNationalityList(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public LP.WSC.Core.ActvationService.CountryContract[] GetNationalityList(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetNationalityList(language);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.CountryContract>> GetNationalityListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.CountryContract[]> GetNationalityListAsync(LP.WSC.Core.ActvationService.EngineLanguage language) {
             return base.Channel.GetNationalityListAsync(language);
         }
         
@@ -7311,11 +7311,11 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.GetFailedOwnerChangeRequestAsync(PageNumber, PageSize, DealerCode, MSISDN, Brand);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC> GetAvailableProducts(LP.WSC.Core.ActvationService.ProductSellingRequest request) {
+        public LP.WSC.Core.ActvationService.ProductCategoryDC[] GetAvailableProducts(LP.WSC.Core.ActvationService.ProductSellingRequest request) {
             return base.Channel.GetAvailableProducts(request);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC>> GetAvailableProductsAsync(LP.WSC.Core.ActvationService.ProductSellingRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ProductCategoryDC[]> GetAvailableProductsAsync(LP.WSC.Core.ActvationService.ProductSellingRequest request) {
             return base.Channel.GetAvailableProductsAsync(request);
         }
         
@@ -7361,11 +7361,11 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.LoginToSematiAsync(request);
         }
         
-        public bool LogFingerprintNFIQTrials(System.Collections.Generic.List<LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo> trials) {
+        public bool LogFingerprintNFIQTrials(LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo[] trials) {
             return base.Channel.LogFingerprintNFIQTrials(trials);
         }
         
-        public System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(System.Collections.Generic.List<LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo> trials) {
+        public System.Threading.Tasks.Task<bool> LogFingerprintNFIQTrialsAsync(LP.WSC.Core.ActvationService.FingerprintNFIQTrialInfo[] trials) {
             return base.Channel.LogFingerprintNFIQTrialsAsync(trials);
         }
         
@@ -7425,19 +7425,19 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.NotifyFirstActivityEventAsync(accountNo, notificationTimeStamp);
         }
         
-        public bool ResubmitRejectedRequest(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments) {
+        public bool ResubmitRejectedRequest(string msisdn, string idNumber, byte[][] lstResubmissionDocuments) {
             return base.Channel.ResubmitRejectedRequest(msisdn, idNumber, lstResubmissionDocuments);
         }
         
-        public System.Threading.Tasks.Task<bool> ResubmitRejectedRequestAsync(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments) {
+        public System.Threading.Tasks.Task<bool> ResubmitRejectedRequestAsync(string msisdn, string idNumber, byte[][] lstResubmissionDocuments) {
             return base.Channel.ResubmitRejectedRequestAsync(msisdn, idNumber, lstResubmissionDocuments);
         }
         
-        public bool ResubmitRejectedRequestVirgin(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments) {
+        public bool ResubmitRejectedRequestVirgin(string msisdn, string idNumber, byte[][] lstResubmissionDocuments) {
             return base.Channel.ResubmitRejectedRequestVirgin(msisdn, idNumber, lstResubmissionDocuments);
         }
         
-        public System.Threading.Tasks.Task<bool> ResubmitRejectedRequestVirginAsync(string msisdn, string idNumber, System.Collections.Generic.List<byte[]> lstResubmissionDocuments) {
+        public System.Threading.Tasks.Task<bool> ResubmitRejectedRequestVirginAsync(string msisdn, string idNumber, byte[][] lstResubmissionDocuments) {
             return base.Channel.ResubmitRejectedRequestVirginAsync(msisdn, idNumber, lstResubmissionDocuments);
         }
         
@@ -7449,11 +7449,11 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.RollBackActivationAsync();
         }
         
-        public int ReSubmitFailedOwnershipChange(System.Collections.Generic.List<int> FailedMethodSteps, int OwnerChangeId) {
+        public int ReSubmitFailedOwnershipChange(int[] FailedMethodSteps, int OwnerChangeId) {
             return base.Channel.ReSubmitFailedOwnershipChange(FailedMethodSteps, OwnerChangeId);
         }
         
-        public System.Threading.Tasks.Task<int> ReSubmitFailedOwnershipChangeAsync(System.Collections.Generic.List<int> FailedMethodSteps, int OwnerChangeId) {
+        public System.Threading.Tasks.Task<int> ReSubmitFailedOwnershipChangeAsync(int[] FailedMethodSteps, int OwnerChangeId) {
             return base.Channel.ReSubmitFailedOwnershipChangeAsync(FailedMethodSteps, OwnerChangeId);
         }
         
@@ -7517,11 +7517,11 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.SendEmailAsync(from, to, title, body, APICallerId);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.ErrorLog> SearchLogs(string LogType, string DealerCode, string Description, string Details) {
+        public LP.WSC.Core.ActvationService.ErrorLog[] SearchLogs(string LogType, string DealerCode, string Description, string Details) {
             return base.Channel.SearchLogs(LogType, DealerCode, Description, Details);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ErrorLog>> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ErrorLog[]> SearchLogsAsync(string LogType, string DealerCode, string Description, string Details) {
             return base.Channel.SearchLogsAsync(LogType, DealerCode, Description, Details);
         }
         
@@ -7562,7 +7562,7 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.UmrahBatchActivation(request);
         }
         
-        public LP.WSC.Core.ActvationService.UmrahOperationResponse UmrahBatchActivation(LP.WSC.Core.ActvationService.UmrahActivationRequest objUmrahActivationRequest, out int totalRecharges, out System.Collections.Generic.List<LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse> lstUmrahIMSIActivationResponses) {
+        public LP.WSC.Core.ActvationService.UmrahOperationResponse UmrahBatchActivation(LP.WSC.Core.ActvationService.UmrahActivationRequest objUmrahActivationRequest, out int totalRecharges, out LP.WSC.Core.ActvationService.UmrahIMSIActivationResponse[] lstUmrahIMSIActivationResponses) {
             LP.WSC.Core.ActvationService.UmrahBatchActivationRequest inValue = new LP.WSC.Core.ActvationService.UmrahBatchActivationRequest();
             inValue.objUmrahActivationRequest = objUmrahActivationRequest;
             LP.WSC.Core.ActvationService.UmrahBatchActivationResponse retVal = ((LP.WSC.Core.ActvationService.IActivationService)(this)).UmrahBatchActivation(inValue);
@@ -7592,11 +7592,11 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.VerifyVirginVanityNumberAsync(request);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.IMSIStatus> VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange) {
+        public LP.WSC.Core.ActvationService.IMSIStatus[] VerifyIMSI(string fromIMSI, string toIMSI, bool verifyRange) {
             return base.Channel.VerifyIMSI(fromIMSI, toIMSI, verifyRange);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.IMSIStatus>> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.IMSIStatus[]> VerifyIMSIAsync(string fromIMSI, string toIMSI, bool verifyRange) {
             return base.Channel.VerifyIMSIAsync(fromIMSI, toIMSI, verifyRange);
         }
         
@@ -7637,11 +7637,11 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.VerifyCustomerIdAsync(request);
         }
         
-        public System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, System.Collections.Generic.List<LP.WSC.Core.ActvationService.VerifyCustomerSubscription> lstVerifyCustomerSubscriptions) {
+        public System.Collections.Generic.Dictionary<string, string> VerifyCustomerSubscriptions(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, LP.WSC.Core.ActvationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions) {
             return base.Channel.VerifyCustomerSubscriptions(objCustomerInfo, lstVerifyCustomerSubscriptions);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, System.Collections.Generic.List<LP.WSC.Core.ActvationService.VerifyCustomerSubscription> lstVerifyCustomerSubscriptions) {
+        public System.Threading.Tasks.Task<System.Collections.Generic.Dictionary<string, string>> VerifyCustomerSubscriptionsAsync(LP.WSC.Core.ActvationService.CustomerInfo objCustomerInfo, LP.WSC.Core.ActvationService.VerifyCustomerSubscription[] lstVerifyCustomerSubscriptions) {
             return base.Channel.VerifyCustomerSubscriptionsAsync(objCustomerInfo, lstVerifyCustomerSubscriptions);
         }
         
@@ -7696,35 +7696,35 @@ namespace LP.WSC.Core.ActvationService {
             return base.Channel.WriteToLocalFolderAsync();
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract> GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
+        public LP.WSC.Core.ActvationService.IdTypeContract[] GetAllowedIDTypesByIMSI(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
             return base.Channel.GetAllowedIDTypesByIMSI(IMSI, language, brand);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.IdTypeContract>> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.IdTypeContract[]> GetAllowedIDTypesByIMSIAsync(string IMSI, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
             return base.Channel.GetAllowedIDTypesByIMSIAsync(IMSI, language, brand);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC> GetAvailableProductsBySubscriptionType(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request) {
+        public LP.WSC.Core.ActvationService.ProductCategoryDC[] GetAvailableProductsBySubscriptionType(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request) {
             return base.Channel.GetAvailableProductsBySubscriptionType(request);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.ProductCategoryDC>> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ProductCategoryDC[]> GetAvailableProductsBySubscriptionTypeAsync(LP.WSC.Core.ActvationService.ProductSellingBySubscriptionTypeRequest request) {
             return base.Channel.GetAvailableProductsBySubscriptionTypeAsync(request);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.Subscription> GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
+        public LP.WSC.Core.ActvationService.Subscription[] GetSubscriptionTypes(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
             return base.Channel.GetSubscriptionTypes(imsi, dealerCode, customerIdType, language, brand);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.Subscription>> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.Subscription[]> GetSubscriptionTypesAsync(string imsi, string dealerCode, string customerIdType, LP.WSC.Core.ActvationService.EngineLanguage language, LP.WSC.Core.ActvationService.BrandsEnum brand) {
             return base.Channel.GetSubscriptionTypesAsync(imsi, dealerCode, customerIdType, language, brand);
         }
         
-        public System.Collections.Generic.List<LP.WSC.Core.ActvationService.VanityRatePlan> GetVanityActivationRatePlan(string idType) {
+        public LP.WSC.Core.ActvationService.VanityRatePlan[] GetVanityActivationRatePlan(string idType) {
             return base.Channel.GetVanityActivationRatePlan(idType);
         }
         
-        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ActvationService.VanityRatePlan>> GetVanityActivationRatePlanAsync(string idType) {
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.VanityRatePlan[]> GetVanityActivationRatePlanAsync(string idType) {
             return base.Channel.GetVanityActivationRatePlanAsync(idType);
         }
         

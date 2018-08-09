@@ -192,77 +192,77 @@ namespace LP.WSC.Micro.ActivationSIM.API
         /// </summary>
         /// <param name="regId"></param>
         /// <returns></returns>
-        //public string GetPostSignupProcessingStatus(int regId)
-        //{
-        //    PostSignupProcessingStatus status = PostSignupProcessingStatus.NotStarted;
-        //    using (WSCEntities db = new WSCEntities())
-        //    {
-        //        Booked_Numbers onjInitalForChangeRervation = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.InitialToChangeNumber && p.BookingExpiryDate >= DateTime.Now);
-        //        bool IsCustomerSubscribed = false;
-        //        if (onjInitalForChangeRervation == null)
-        //        {
-        //            Booked_Numbers objCurrentActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-        //            if (objCurrentActiveNumber != null)
-        //            {
-        //                try
-        //                {
-        //                    if (_SREWrapperFlag)
-        //                    {
-        //                        ResultCode resultCode;
-        //                        using (POPlanServices client = new POPlanServices())
-        //                        {
-        //                            if (client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, out resultCode))
-        //                            {
-        //                                status = PostSignupProcessingStatus.Completed;
-        //                            }
-        //                            else
-        //                            {
-        //                                status = PostSignupProcessingStatus.InProgress;
-        //                            }
-        //                        }
-        //                    }
-        //                    else
-        //                    {
-        //                        using (PlanServices.PlanServiceClient client = new PlanServices.PlanServiceClient())
-        //                        {
-                                  
-        //                            client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, null , out IsCustomerSubscribed);
-        //                            if (IsCustomerSubscribed)
-        //                            {
-        //                                status = PostSignupProcessingStatus.Completed;
-        //                            }
-        //                            else
-        //                            {
-        //                                status = PostSignupProcessingStatus.InProgress;
-        //                            }
-        //                        }
-        //                    }
-        //                }
-        //                catch (Exception ex)
-        //                {
-        //                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //                    status = PostSignupProcessingStatus.Failed;
-        //                }
-        //            }
-        //            else
-        //            {
-        //                status = PostSignupProcessingStatus.NotStarted;
-        //            }
-        //        }
-        //        else
-        //        {
-        //            if (onjInitalForChangeRervation.IsExtended.HasValue && onjInitalForChangeRervation.IsExtended.Value)
-        //            {
-        //                status = PostSignupProcessingStatus.Failed;
-        //            }
-        //            else
-        //            {
-        //                status = PostSignupProcessingStatus.InProgress;
-        //            }
-        //        }
-        //    }
-        //    return status.ToString();
-        //}
+        public string GetPostSignupProcessingStatus(int regId)
+        {
+            PostSignupProcessingStatus status = PostSignupProcessingStatus.NotStarted;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Booked_Numbers onjInitalForChangeRervation = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.InitialToChangeNumber && p.BookingExpiryDate >= DateTime.Now);
+                bool IsCustomerSubscribed = false;
+                if (onjInitalForChangeRervation == null)
+                {
+                    Booked_Numbers objCurrentActiveNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (objCurrentActiveNumber != null)
+                    {
+                        try
+                        {
+                            if (_SREWrapperFlag)
+                            {
+                                ResultCode resultCode;
+                                using (POPlanServices client = new POPlanServices())
+                                {
+                                    if (client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, out resultCode))
+                                    {
+                                        status = PostSignupProcessingStatus.Completed;
+                                    }
+                                    else
+                                    {
+                                        status = PostSignupProcessingStatus.InProgress;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                using (PlanServices.PlanServiceClient client = new PlanServices.PlanServiceClient())
+                                {
+
+                                    IsCustomerSubscribed = client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber,null);
+                                    if (IsCustomerSubscribed)
+                                    {
+                                        status = PostSignupProcessingStatus.Completed;
+                                    }
+                                    else
+                                    {
+                                        status = PostSignupProcessingStatus.InProgress;
+                                    }
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            LP.WSC.Core.Logs.Logs.Error(ex, null);
+                            status = PostSignupProcessingStatus.Failed;
+                        }
+                    }
+                    else
+                    {
+                        status = PostSignupProcessingStatus.NotStarted;
+                    }
+                }
+                else
+                {
+                    if (onjInitalForChangeRervation.IsExtended.HasValue && onjInitalForChangeRervation.IsExtended.Value)
+                    {
+                        status = PostSignupProcessingStatus.Failed;
+                    }
+                    else
+                    {
+                        status = PostSignupProcessingStatus.InProgress;
+                    }
+                }
+            }
+            return status.ToString();
+        }
 
         public ResponseCode ReactivateAccount(string email, string msisdn)
         {

@@ -25,6 +25,7 @@
     <SccProvider>SAK</SccProvider>
     <TargetFrameworkProfile />
     <UseGlobalApplicationHostFile />
+    <Use64BitIISExpress />
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -224,7 +225,7 @@
     <Content Include="Service References\Plan_Services\LP.WSC.Micro.RegisterCCWVerify.Plan_Services.SubscriptionRecommendedPlans.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="packages.config" />
+    <None Include="packages.config" />
     <None Include="Service References\Plan_Services\PlanServices.wsdl" />
     <None Include="Service References\Plan_Services\PlanServices.xsd">
       <SubType>Designer</SubType>

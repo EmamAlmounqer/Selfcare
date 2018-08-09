@@ -5,7 +5,9 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContact.ExternalApis;
 using VMSA.Common.AuditLog;
 using LP.WSC.Core.Utilites;
-
+using System.ServiceModel.Web;
+using System.Linq;
+using RestSharp;
 namespace LP.WSC.Micro.ExternalApis
 {
     public class SCExternalApis : ISCExternalApis
@@ -2139,7 +2141,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction,string autoResumePlanDate)
+        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -2355,7 +2357,7 @@ namespace LP.WSC.Micro.ExternalApis
         public booleanResult IsAccountRecovery(string email)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Email", email }};
+            var param = new Dictionary<string, object> { { "Email", email } };
             var returnParam = new booleanResult();
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -2451,7 +2453,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public booleanResult VVIPSignUp(string  msisdn, string email)
+        public booleanResult VVIPSignUp(string msisdn, string email)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "msisdn", msisdn }, { "email", email } };
@@ -2698,12 +2700,12 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     var externalApisOperation = new ExternalApisOperation();
-                    
-                        returnParam = externalApisOperation.CancelReservation(MSISDN);
-                        outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CancelReservation");
-                        return returnParam;
-                    
+
+                    returnParam = externalApisOperation.CancelReservation(MSISDN);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "CancelReservation");
+                    return returnParam;
+
                 }
                 catch (FaultException ex)
                 {
@@ -2735,6 +2737,152 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 return returnParam;
             }
+        }
+
+
+        public booleanResult NotifyNobillTrigger(string MSISDN, string NotificationId, Dictionary<string, string> Parameters)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "NotificationId", NotificationId }, { "Parameters", Parameters } };
+            booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    var externalApisOperation = new ExternalApisOperation();
+                    // wallet update trigger
+                    if (NotificationId.ToLower() == "Wallet_Usage".ToLower())
+                    {
+                        // get the trigger balance
+                        decimal triggerBalance = 0.0M;
+                        if (Parameters.ContainsKey("RemainingBalance"))
+                        {
+                            decimal.TryParse(Parameters["RemainingBalance"], out triggerBalance);
+                        }
+
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("OperationName", NotificationId);
+
+                        using (LP.WSC.DataAccess.WSCEntities db = new LP.WSC.DataAccess.WSCEntities())
+                        {
+                            var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
+
+                            if (bookedNumber == null)
+                                return returnParam;
+
+                            //Get the registration
+                            var registration = bookedNumber.Registration;
+                            //Set the receiver details
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", registration.Email);
+
+
+
+                            DataAccess.UserCreditCard userCreditCard = null;
+                            DataAccess.Threshold itemThreshold = null;
+
+                            if (triggerBalance == 10 || triggerBalance == 20)
+                            {
+                                //Get credit card of the customer
+                                userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == bookedNumber.RegId && ccr.IsActive);
+
+                                //check if the customer set auto recharge setting
+                                itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == bookedNumber.RegId);
+                            }
+                            switch (triggerBalance)
+                            {
+                                case 10:
+
+
+                                    if (userCreditCard == null || itemThreshold == null)
+                                    {
+                                        // auto-recharge is not there, send notification (DKN-63)
+                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.1");
+                                        return returnParam;
+                                    }
+
+                                    // auto-recharge is there, check if the customer card support offline payment
+                                    var paymentgateway = new PaymentGateWayAPIs();
+
+                                    var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                    if (cardInfo.CreditCardBlockedMethodID == 1)
+                                    {
+                                        // send doesn't support offline notification (DKN-70)
+                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
+                                    }
+
+                                    //do auto recharge
+                                    bool isSuccessPayment = false;
+                                    var paymentResponseCode = string.Empty;
+
+                                    TriggerAutoRecharge(MSISDN); //need to get the response and send the notification upon
+
+                                    //success :) do nothing
+
+                                    if (isSuccessPayment && paymentResponseCode == "10") //failed auto-recharge
+                                    {
+                                        //failed due to offline payment related reason, send notification (DKN-70) 
+                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
+                                    }
+                                    break;
+
+                                case 20:
+
+                                    if (userCreditCard == null || itemThreshold == null)
+                                    {
+                                        // send doesn't support offline notification (DKN-62)
+                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
+                                    }
+
+                                    break;
+                                default:
+                                    // bs send  notification 
+                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
+                                    break;
+                            }
+                        }
+                    }
+
+                    return returnParam;
+
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                }
+
+            }
+            return returnParam;
+        }
+        private async void TriggerAutoRecharge(string msisdn)
+        {
+            var client = new RestClient("http://10.4.1.39/SCAPI/AutoRechargeDetails/v1/AutomaticRechargeFromCard?MSISDN=966590001953");
+            var request = new RestRequest(Method.GET);
+            request.AddHeader("Sectokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
+            request.AddHeader("Userip", "00.1.0.0");
+            IRestResponse response = client.Execute(request);
         }
     }
 }

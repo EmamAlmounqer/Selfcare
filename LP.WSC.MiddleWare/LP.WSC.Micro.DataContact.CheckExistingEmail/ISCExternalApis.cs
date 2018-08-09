@@ -149,7 +149,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult CancelReservation(string MSISDN);
 
-
+        [OperationContract]
+        booleanResult NotifyNobillTrigger(string MSISDN, string NotificationId, Dictionary<string, string> Parameters);
 
 
     }

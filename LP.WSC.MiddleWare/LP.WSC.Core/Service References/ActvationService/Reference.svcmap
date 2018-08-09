@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="155b9f49-c3a6-4a7e-a436-fe72f137f9a9" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="90f6bc1a-b07e-4688-83f4-a99767d28888" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -9,9 +9,7 @@
     <GenerateInternalTypes>false</GenerateInternalTypes>
     <GenerateMessageContracts>false</GenerateMessageContracts>
     <NamespaceMappings />
-    <CollectionMappings>
-      <CollectionMapping TypeName="System.Collections.Generic.List`1" Category="List" />
-    </CollectionMappings>
+    <CollectionMappings />
     <GenerateSerializableTypes>true</GenerateSerializableTypes>
     <Serializer>Auto</Serializer>
     <UseSerializerForFaults>true</UseSerializerForFaults>
@@ -24,22 +22,22 @@
     <MetadataSource Address="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="ActivationService.xsd" MetadataType="Schema" ID="7c0ce7ee-e282-4df3-8969-45295ac75935" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd11" />
-    <MetadataFile FileName="ActivationService1.xsd" MetadataType="Schema" ID="cf1796cf-5e82-4862-ac05-8d3b9aaa7065" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd3" />
-    <MetadataFile FileName="ActivationService2.xsd" MetadataType="Schema" ID="36d66aea-0c4d-47cf-b83d-d8320eed2dec" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd1" />
-    <MetadataFile FileName="ActivationService3.xsd" MetadataType="Schema" ID="a24aacde-bac6-4d2f-8629-2d23099b3215" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd9" />
-    <MetadataFile FileName="ActivationService4.xsd" MetadataType="Schema" ID="fd357730-0ad9-467b-b103-6bf563396ca9" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd4" />
-    <MetadataFile FileName="ActivationService5.xsd" MetadataType="Schema" ID="a861f3ea-19bb-4ea1-9aa4-5a1d03f8d750" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd0" />
-    <MetadataFile FileName="ActivationService6.xsd" MetadataType="Schema" ID="edf1e679-1bb1-4275-8138-4c7e503b83ea" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd8" />
-    <MetadataFile FileName="ActivationService7.xsd" MetadataType="Schema" ID="434c53ad-963a-44b4-831c-a4f648b6c0fc" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd13" />
-    <MetadataFile FileName="ActivationService8.xsd" MetadataType="Schema" ID="0da43590-7b47-4375-8631-56d23ac2751e" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd10" />
-    <MetadataFile FileName="ActivationService.disco" MetadataType="Disco" ID="c74b999f-4c31-478c-ae31-9aea3dd64fcb" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?disco" />
-    <MetadataFile FileName="ActivationService9.xsd" MetadataType="Schema" ID="fd6ccba5-868c-4822-a02b-b8bd4eb88364" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd7" />
-    <MetadataFile FileName="ActivationService10.xsd" MetadataType="Schema" ID="a52c4de7-7c56-4548-80fa-4abb6b592627" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd5" />
-    <MetadataFile FileName="ActivationService11.xsd" MetadataType="Schema" ID="17c9549e-158f-4b04-b008-62b3895f9a40" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd12" />
-    <MetadataFile FileName="ActivationService.wsdl" MetadataType="Wsdl" ID="cc4087d6-0105-43b0-9333-c047e3f271ca" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?wsdl" />
-    <MetadataFile FileName="ActivationService12.xsd" MetadataType="Schema" ID="dd4ab0a0-f35f-4808-b563-eea590e05d60" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd6" />
-    <MetadataFile FileName="ActivationService13.xsd" MetadataType="Schema" ID="7383b589-898a-4ac3-83c5-8f3827da2255" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd2" />
+    <MetadataFile FileName="ActivationService.xsd" MetadataType="Schema" ID="273819f8-c4eb-4d97-8602-f493031a2055" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd11" />
+    <MetadataFile FileName="ActivationService1.xsd" MetadataType="Schema" ID="d32a1eed-d538-4493-991d-18419cddbd18" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd3" />
+    <MetadataFile FileName="ActivationService2.xsd" MetadataType="Schema" ID="3393efdf-c576-4b6f-bc9c-59011b60795c" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd1" />
+    <MetadataFile FileName="ActivationService3.xsd" MetadataType="Schema" ID="45a38244-8deb-4009-a33d-745e3f766391" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd9" />
+    <MetadataFile FileName="ActivationService4.xsd" MetadataType="Schema" ID="e993f295-c14c-4fa5-abab-f1002f15b213" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd4" />
+    <MetadataFile FileName="ActivationService5.xsd" MetadataType="Schema" ID="cfc1aedd-d195-440b-895f-1be937f0da98" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd0" />
+    <MetadataFile FileName="ActivationService6.xsd" MetadataType="Schema" ID="f956c14b-3356-474f-9cf6-6acb274c0aa0" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd8" />
+    <MetadataFile FileName="ActivationService7.xsd" MetadataType="Schema" ID="51bca8cd-17a7-4755-af9c-8390ea91209d" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd13" />
+    <MetadataFile FileName="ActivationService8.xsd" MetadataType="Schema" ID="f25fccf9-a35c-49fa-a0ca-6e755af391d8" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd10" />
+    <MetadataFile FileName="ActivationService.disco" MetadataType="Disco" ID="511e0ba2-8913-463c-8595-0419f369800b" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?disco" />
+    <MetadataFile FileName="ActivationService9.xsd" MetadataType="Schema" ID="444fcf49-3845-482e-8b99-592f3466a8be" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd7" />
+    <MetadataFile FileName="ActivationService10.xsd" MetadataType="Schema" ID="61f4210b-9d4f-497e-8e22-49695c38f984" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd5" />
+    <MetadataFile FileName="ActivationService11.xsd" MetadataType="Schema" ID="83889daa-7cda-46d4-8250-36769531d8c8" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd12" />
+    <MetadataFile FileName="ActivationService.wsdl" MetadataType="Wsdl" ID="9ed9d1f5-98aa-41d1-a276-40510b8b08a7" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?wsdl" />
+    <MetadataFile FileName="ActivationService12.xsd" MetadataType="Schema" ID="7639b7fb-f740-4c1d-a92e-35c9df27f694" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd6" />
+    <MetadataFile FileName="ActivationService13.xsd" MetadataType="Schema" ID="aa9d44f4-6c4c-4ff1-a941-57914a47b17a" SourceId="1" SourceUrl="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

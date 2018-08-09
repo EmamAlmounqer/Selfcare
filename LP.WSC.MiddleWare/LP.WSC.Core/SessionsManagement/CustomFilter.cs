@@ -333,6 +333,9 @@ namespace LP.WSC.Core.SessionsManagement
                 //}
             }
             catch { };
+            //Check if there is a custom operation
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("OperationName")))
+                operationName = HttpClientContext.Get("OperationName");
 
             string items = string.Empty;
             List<string> strList = NotificationAPIs.ToString().Split(',').ToList();
