@@ -20,6 +20,7 @@ using LP.WSC.Core;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using System.ServiceModel.Web;
 using RestSharp;
+
 namespace LP.WSC.Micro.ExternalApis
 {
 
@@ -518,7 +519,7 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
-                    
+
 
 
 
@@ -678,39 +679,39 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
-                if (userreg == null )
+                if (userreg == null)
                 {
                     IRestResponse response = null;
                     RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
                     RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-                    request.AddParameter("Email",email, ParameterType.QueryString);
-                    request.AddParameter("password","", ParameterType.QueryString);
-                    request.AddParameter("lang","", ParameterType.QueryString);
-                    request.AddParameter("ChannelID",channelId, ParameterType.QueryString);
-                    request.AddParameter("DeviceID","", ParameterType.QueryString);
-                    request.AddParameter("isSocial",false, ParameterType.QueryString);
+                    request.AddParameter("Email", email, ParameterType.QueryString);
+                    request.AddParameter("password", "", ParameterType.QueryString);
+                    request.AddParameter("lang", "", ParameterType.QueryString);
+                    request.AddParameter("ChannelID", channelId, ParameterType.QueryString);
+                    request.AddParameter("DeviceID", "", ParameterType.QueryString);
+                    request.AddParameter("isSocial", false, ParameterType.QueryString);
                     response = client.Execute(request);
 
 
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                        {
+                    {
                         var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                         RegisterResponseobj.CustomerId = newreg.CustomerID;
                         RegisterResponseobj.AccountNo = newreg.AccountNumber;
-                            newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
-                            db.SaveChanges();
-                            responseCode = 0;
-                            return RegisterResponseobj;
-                        }
-                        else
-                        {
-                            responseCode = -1;
-                            return RegisterResponseobj;
-                        }
+                        newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
+                        db.SaveChanges();
+                        responseCode = 0;
+                        return RegisterResponseobj;
                     }
-                
+                    else
+                    {
+                        responseCode = -1;
+                        return RegisterResponseobj;
+                    }
+                }
+
                 else if (!userreg.IsActive)
                 {
                     responseCode = -4;
@@ -719,7 +720,7 @@ namespace LP.WSC.Micro.ExternalApis
                 else
                 {
                     responseCode = -2;
-                    
+
                     RegisterResponseobj.CustomerId = userreg.CustomerID;
                     RegisterResponseobj.AccountNo = userreg.AccountNumber;
                     return RegisterResponseobj;
@@ -1168,13 +1169,81 @@ namespace LP.WSC.Micro.ExternalApis
 
         public string DeepLinkingGeneratorById(int operationId, string email, out int responseCode)
         {
-            DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
-            List<@params> param = new List<@params>();
             string Url = string.Empty;
             bool flag = false;
-            param.Add(new @params { key = "email", value = email });
+            int regId = 0;
+            string verficationCode = string.Empty;
+            string BookedNumber = string.Empty;
+            Registration user = null;
+            booleanResult booleanResult = new booleanResult();
+
             using (WSCEntities db = new WSCEntities())
             {
+                #region ---------Getting User Details----------
+                if (!string.IsNullOrEmpty(email))
+                {
+                    user = db.Registration.FirstOrDefault(x => x.Email.Equals(email, StringComparison.OrdinalIgnoreCase) && x.IsActive);
+                    if (user.IsEmailVerified)
+                    {
+                        responseCode = (int)ResponseCode.Success;
+                    }
+                }
+                else
+                {
+                     
+                    responseCode = (int)ResponseCode.NotRegisteredInWSC;
+
+                }
+                regId = user.ID;
+                #endregion ---------Getting User Details----------
+
+                #region --------- Check Is User Blocked ----------
+
+                int blockDurationInMin = 0;
+                if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
+                {
+
+                    responseCode = (int)ResponseCode.Blocked;
+                }
+
+                #endregion --------- Check Is User Blocked ----------
+
+                #region --------- Generate verficationCode ----------
+
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode);
+                if (ExistVerification != null)
+                    verficationCode = ExistVerification.Code;
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    //ADD RECORD TO VERFICATION TABLE
+                    Verification verficationTbl = (new Verification
+                    {
+                        RegID = regId,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCode,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                        Status = 1
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+
+                #endregion --------- Generate verficationCode ----------
+
+
+                #region Pin Generation
+
+                DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                List<@params> param = new List<@params>();
+                HttpClientContext.Add("uniqueDeviceId", email);
+                param.Add(new @params { key = "email", value = email });
+                param.Add(new @params { key = "code", value = verficationCode });
+
+                #endregion
+
+
                 var deeplinkparam = db.DeepLinkingParams.FirstOrDefault(x => x.ID == operationId);
                 if (deeplinkparam != null)
                 {
@@ -1207,18 +1276,20 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                 }
 
-            }
-            if (flag)
-            {
-                responseCode = 0;
-                return Url;
-            }
-            else
-            {
-                responseCode = -1;
-                return Url;
+
+                if (flag)
+                {
+                    responseCode = 0;
+                    return Url;
+                }
+                else
+                {
+                    responseCode = -1;
+                    return Url;
+                }
             }
         }
+
 
         public List<CreditCardIDAndMSISDN> GetMSISDNsByCreditCardIDs(List<int> CreditCardIDs)
         {
@@ -1682,39 +1753,39 @@ namespace LP.WSC.Micro.ExternalApis
                 var userreg = db.Registration.FirstOrDefault(x => x.Email == email);
                 if (userreg == null)
                 {
-                    
-                        IRestResponse response = null;
-                        RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
-                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-                        request.AddParameter("Email", email, ParameterType.QueryString);
-                        request.AddParameter("password", "", ParameterType.QueryString);
-                        request.AddParameter("lang", "", ParameterType.QueryString);
-                        request.AddParameter("ChannelID", "DST", ParameterType.QueryString);
-                        request.AddParameter("DeviceID", "", ParameterType.QueryString);
-                        request.AddParameter("isSocial", false, ParameterType.QueryString);
-                        response = client.Execute(request);
+                    IRestResponse response = null;
+                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRegisterURL"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RegisterApiURL"], Method.POST);
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+
+                    request.AddParameter("Email", email, ParameterType.QueryString);
+                    request.AddParameter("password", "", ParameterType.QueryString);
+                    request.AddParameter("lang", "", ParameterType.QueryString);
+                    request.AddParameter("ChannelID", "DST", ParameterType.QueryString);
+                    request.AddParameter("DeviceID", "", ParameterType.QueryString);
+                    request.AddParameter("isSocial", false, ParameterType.QueryString);
+                    response = client.Execute(request);
 
 
-                        if (response.StatusCode == System.Net.HttpStatusCode.OK)
-                           
-                        {
-                            var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
-                            CustomerId = newreg.CustomerID;
-                            newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
-                            CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = CustomerId, mobilephone = contactNumber });
-                            responseCode = 0;
-                            db.SaveChanges();
-                            return CustomerId;
-                        }
-                        else
-                        {
-                            responseCode = -1;
-                            return CustomerId;
-                        }
+                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
+
+                    {
+                        var newreg = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                        CustomerId = newreg.CustomerID;
+                        newreg.ProductCode = string.IsNullOrEmpty(productCode) ? DefaultProduct : productCode;
+                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { contactid = CustomerId, mobilephone = contactNumber });
+                        responseCode = 0;
+                        db.SaveChanges();
+                        return CustomerId;
                     }
-                
+                    else
+                    {
+                        responseCode = -1;
+                        return CustomerId;
+                    }
+                }
+
                 else if (!userreg.IsActive)
                 {
                     responseCode = -4;
@@ -3225,7 +3296,7 @@ namespace LP.WSC.Micro.ExternalApis
             SendVerificationCodeForVVIPCustomerResponse result = new SendVerificationCodeForVVIPCustomerResponse();
             using (WSCEntities db = new WSCEntities())
             {
-                #region ---------Getting User Details----------
+#region ---------Getting User Details----------
 
 
                 if (string.IsNullOrEmpty(email))
@@ -3240,9 +3311,9 @@ namespace LP.WSC.Micro.ExternalApis
                     return result;
                 }
                 regId = user.ID;
-                #endregion ---------Getting User Details----------
+#endregion ---------Getting User Details----------
 
-                #region --------- Check Is User Blocked ----------
+#region --------- Check Is User Blocked ----------
 
                 int blockDurationInMin = 0;
                 if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
@@ -3251,9 +3322,9 @@ namespace LP.WSC.Micro.ExternalApis
                     return result;
                 }
 
-                #endregion --------- Check Is User Blocked ----------
+#endregion --------- Check Is User Blocked ----------
 
-                #region --------- Generate verficationCode ----------
+#region --------- Generate verficationCode ----------
 
                 Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCodeForVVIP);
                 if (ExistVerification != null)
@@ -3278,7 +3349,7 @@ namespace LP.WSC.Micro.ExternalApis
                 result.Email = email;
                 result.URLGeneratedForVerification = _URLForVerificationVVIP + verficationCode + "&email=" + email;
 
-                #endregion --------- Generate verficationCode ----------
+#endregion --------- Generate verficationCode ----------
             }
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
@@ -3369,7 +3440,7 @@ namespace LP.WSC.Micro.ExternalApis
                 db.Booked_Numbers.Add(booked_numbers);
                 db.SaveChanges();
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
-            } 
+            }
             else if (numberResponse.Number.BookingStatus == 2)
             {
                 if (ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(productCode, msisdn, regId, db))
@@ -3401,6 +3472,7 @@ namespace LP.WSC.Micro.ExternalApis
                 return new booleanResult { Response = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyReserved].Result };
             }
         }
+
         public booleanResult CancelReservation(string MSISDN)
         {
             booleanResult Result = new booleanResult();
@@ -3512,4 +3584,5 @@ namespace LP.WSC.Micro.ExternalApis
         }
     }
 }
+
 

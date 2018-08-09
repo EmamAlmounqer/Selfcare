@@ -94,6 +94,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         [DataMember]
         public decimal Price { set; get; }
 
+        public decimal PriceWithoutPlan { set; get; }
+
     }
 
     [Serializable]

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-  <xs:import schemaLocation="http://10.6.1.55/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+  <xs:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="GetSavedCardById">
     <xs:complexType>
       <xs:sequence>
@@ -165,7 +165,6 @@
         <xs:element minOccurs="0" name="userIp" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="serviceName_MSISDN" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -587,7 +586,6 @@
         <xs:element minOccurs="0" name="serviceName_MSISDN" nillable="true" type="xs:string" />
         <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q36:ArrayOfPaymentItem" />
         <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

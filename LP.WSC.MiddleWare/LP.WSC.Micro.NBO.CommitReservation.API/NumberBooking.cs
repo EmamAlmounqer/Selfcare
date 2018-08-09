@@ -325,7 +325,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     responseCode = 2;
                     return commitResult;
                 }
-                if (!CommonUtilites.UpdateNotification(regId, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"], "UpdatePortInMSISDN", externalNumber))
+                if (!CommonUtilites.UpdateNotification(regId,  HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/, "UpdatePortInMSISDN", externalNumber))
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("commitReservationForMNP-UpdateNotification", "false");
                 }

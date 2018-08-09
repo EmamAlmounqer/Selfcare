@@ -58,7 +58,7 @@ namespace LP.WSC.Micro.RegisterDevice.API.Controllers
             }
         [HttpPost]
         [Route("Register")]
-        public booleanResult Register([FromUri]string Token)
+        public booleanResult Register(string Token)
             {
                 string DeviceID = string.Empty;
                 if (!string.IsNullOrWhiteSpace((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))

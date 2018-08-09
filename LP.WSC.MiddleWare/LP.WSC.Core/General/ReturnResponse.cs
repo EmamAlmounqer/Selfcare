@@ -45,6 +45,7 @@ namespace LP.WSC.Core.General
     public abstract class ReturnResponse
     {
 #if BuiltForWCF
+
         [DataMember]
         public ResponseResult Response { get; set; }
 

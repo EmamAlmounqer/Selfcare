@@ -54,7 +54,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             foreach (NobillCommunicator.NumberManagementCalls.Number item in numberList)
             {
                 string num = "0" + item.Value.Substring(3);
-                AvailableNumbersList.Add(new LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers() { phoneNumber = num , VanityLevel = item.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : item.Category });
+                AvailableNumbersList.Add(new LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers() { phoneNumber = num , VanityLevel = /*item.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free :*/ item.Category });
             }
             return AvailableNumbersList;
         }

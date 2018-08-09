@@ -100,25 +100,25 @@ namespace LP.WSC.Micro.ActivationSIM.API
             }
         }
 
-        public GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus()
-        {
+        //public GetPostSignupProcessingStatusResult GetPostSignupProcessingStatus()
+        //{
 
-            GetPostSignupProcessingStatusResult result = new GetPostSignupProcessingStatusResult();
-            Activation_SIM objActivation_SIM = new Activation_SIM();
-            string status = string.Empty;
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
-                status = objActivation_SIM.GetPostSignupProcessingStatus(Convert.ToInt32(ClientContext.Instance["RegId"]));
-                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                result.Status = status;
-                return result;
-            }
-            else
-            {
-                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return result;
-            }
-        }
+        //    GetPostSignupProcessingStatusResult result = new GetPostSignupProcessingStatusResult();
+        //    Activation_SIM objActivation_SIM = new Activation_SIM();
+        //    string status = string.Empty;
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        status = objActivation_SIM.GetPostSignupProcessingStatus(Convert.ToInt32(ClientContext.Instance["RegId"]));
+        //        result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //        result.Status = status;
+        //        return result;
+        //    }
+        //    else
+        //    {
+        //        result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return result;
+        //    }
+        //}
 
         public booleanResult ReactivateAccount(string email, string msisdn)
         {
