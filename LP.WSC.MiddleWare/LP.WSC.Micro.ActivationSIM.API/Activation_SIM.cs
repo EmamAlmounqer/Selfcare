@@ -223,10 +223,10 @@ namespace LP.WSC.Micro.ActivationSIM.API
                             }
                             else
                             {
-                                using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+                                using (PlanServices.PlanServiceClient client = new PlanServices.PlanServiceClient())
                                 {
-                                  
-                                    client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, null , out IsCustomerSubscribed);
+
+                                    IsCustomerSubscribed = client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber,null);
                                     if (IsCustomerSubscribed)
                                     {
                                         status = PostSignupProcessingStatus.Completed;

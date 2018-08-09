@@ -12,7 +12,7 @@ namespace LP.WSC.Core.SessionsManagement
         Json,
         Xml
     }
-
+    
     public class CommonSessionVar
     {
         public bool _FinishGetSession { get; set; }
