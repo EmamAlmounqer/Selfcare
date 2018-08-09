@@ -33,7 +33,7 @@ namespace LP.WSC.Core.General
                 if (string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     HttpClientContext.Add("ResponseCode", ((WebAPIResponse)Convert.ChangeType(response, typeof(WebAPIResponse))).ErrorCode.ToString());
 
-                ////throw new HttpResponseException(badResponse);
+               throw new HttpResponseException(badResponse);
 
             }
 

@@ -287,8 +287,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
             string screenName = string.Empty;
             bool isUserLoggedin = false;
             string deviceID = string.Empty;
-            if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                deviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+            if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                deviceID = HttpClientContext.Get("Virgin-Device-Id");
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 isUserLoggedin = true;
@@ -355,8 +355,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     responseCode = -1;
                 }
                 string DeviceId = string.Empty;
-                if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                    DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
+                    DeviceId = HttpClientContext.Get("Virgin-Device-Id");
                 else
                     DeviceId = registrationTbl.DeviceId;
                 HttpClientContext.Add("uniqueDeviceId", Email);

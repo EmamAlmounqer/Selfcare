@@ -53,9 +53,9 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             {
                 RegId = int.Parse(ClientContext.Instance["RegId"]);
             }
-            else if (!string.IsNullOrEmpty(ClientContext.Instance["Virgin-Device-Id"]))
+            else if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")/*ClientContext.Instance["Virgin-Device-Id"]*/))
             {
-                DeviceID = ClientContext.Instance["Virgin-Device-Id"];
+                DeviceID = HttpClientContext.Get("Virgin-Device-Id");
                 using (WSCEntities db = new WSCEntities())
                 {
                     var user = db.Registration.FirstOrDefault(x => x.DeviceId == DeviceID && x.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
