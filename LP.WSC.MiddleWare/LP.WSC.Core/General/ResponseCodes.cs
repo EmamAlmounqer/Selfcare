@@ -2206,6 +2206,16 @@ namespace LP.WSC.Core.General
         [Description("This Functionality Is Restricted")]
         [WSCEnumAttribute("-575")]
         ThisFunctionalityIsRestricted,
+        [Description("Transfer to is not a VM customer")]
+        [WSCEnumAttribute("-575")]
+        TransferToIsNOTVMCust,
+
+        [Description("Amount to be transfered is greated than wallet")]
+        [WSCEnumAttribute("-576")]
+        AmountLargerThanWallet,
+        [Description("Amount is not allowed")]
+        [WSCEnumAttribute("-577")]
+        AmountIsNotAllowed,
     }
 
     public class ValidationMsg

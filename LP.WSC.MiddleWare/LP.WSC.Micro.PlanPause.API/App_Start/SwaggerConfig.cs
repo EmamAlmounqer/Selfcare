@@ -2,6 +2,11 @@ using System.Web.Http;
 using WebActivatorEx;
 using LP.WSC.Micro.PlanPause.API;
 using Swashbuckle.Application;
+using System;
+using System.Xml.XPath;
+using Swashbuckle.Swagger;
+using System.Collections.Generic;
+using System.Web.Http.Description;
 
 [assembly: PreApplicationStartMethod(typeof(SwaggerConfig), "Register")]
 
@@ -36,8 +41,8 @@ namespace LP.WSC.Micro.PlanPause.API
 
                         // If you want the output Swagger docs to be indented properly, enable the "PrettyPrint" option.
                         //
-                        //c.PrettyPrint();
-
+                        c.PrettyPrint();
+                        c.OperationFilter(() => new AddRequiredHeaderParameter());
                         // If your API has multiple versions, use "MultipleApiVersions" instead of "SingleApiVersion".
                         // In this case, you must provide a lambda that tells Swashbuckle which actions should be
                         // included in the docs for a given API version. Like "SingleApiVersion", each call to "Version"
@@ -61,12 +66,12 @@ namespace LP.WSC.Micro.PlanPause.API
                         //c.BasicAuth("basic")
                         //    .Description("Basic HTTP Authentication");
                         //
-						// NOTE: You must also configure 'EnableApiKeySupport' below in the SwaggerUI section
-                        //c.ApiKey("apiKey")
-                        //    .Description("API Key Authentication")
-                        //    .Name("apiKey")
+                        // NOTE: You must also configure 'EnableApiKeySupport' below in the SwaggerUI section
+                        //c.ApiKey("apikey")
+                        //    .Description("api key authentication")
+                        //    .Name("apikey")
                         //    .In("header");
-                        //
+                        ////
                         //c.OAuth2("oauth2")
                         //    .Description("OAuth2 Implicit Grant")
                         //    .Flow("implicit")
@@ -101,7 +106,7 @@ namespace LP.WSC.Micro.PlanPause.API
                         // those comments into the generated docs and UI. You can enable this by providing the path to one or
                         // more Xml comment files.
                         //
-                        //c.IncludeXmlComments(GetXmlCommentsPath());
+                        c.IncludeXmlComments(GetXmlCommentsPath());
 
                         // Swashbuckle makes a best attempt at generating Swagger compliant JSON schemas for the various types
                         // exposed in your API. However, there may be occasions when more control of the output is needed.
@@ -248,8 +253,77 @@ namespace LP.WSC.Micro.PlanPause.API
                         // If your API supports ApiKey, you can override the default values.
                         // "apiKeyIn" can either be "query" or "header"
                         //
-                        //c.EnableApiKeySupport("apiKey", "header");
+                        c.EnableApiKeySupport("apiKey", "header");
                     });
+        }
+        private static string GetXmlCommentsPath()
+        {
+            return String.Format(@"{0}\bin\LP.WSC.Micro.PlanPause.API.xml", AppDomain.CurrentDomain.BaseDirectory);
+        }
+        //private static void addApiKeyAuthorization()
+        //{
+        //    var key = encodeURIComponent($('#input_apiKey')[0].value);
+        //    if (key && key.trim() != "")
+        //    {
+
+        //        key = "Bearer " + key;
+
+        //        var apiKeyAuth = new SwaggerClient.ApiKeyAuthorization("Authorization", key, "header");
+        //        window.swaggerUi.api.clientAuthorizations.add("key", apiKeyAuth);
+        //        log("added key " + key);
+        //    }
+        //}
+    }
+    public class AddRequiredHeaderParameter : IOperationFilter
+    {
+        public void Apply(Operation operation, SchemaRegistry schemaRegistry, ApiDescription apiDescription)
+        {
+            if (operation.parameters == null)
+                operation.parameters = new List<Parameter>();
+
+            operation.parameters.Add(new Parameter
+            {
+                name = "Userip",
+                @in = "header",
+                type = "string",
+                required = false
+            });
+            operation.parameters.Add(new Parameter
+            {
+                name = "Sessionid",
+                @in = "header",
+                type = "string",
+                required = true
+            });
+            operation.parameters.Add(new Parameter
+            {
+                name = "Channelid",
+                @in = "header",
+                type = "string",
+                required = true
+            });
+            operation.parameters.Add(new Parameter
+            {
+                name = "Virgin-Device-Id",
+                @in = "header",
+                type = "string",
+                required = true
+            });
+            operation.parameters.Add(new Parameter
+            {
+                name = "Loginid",
+                @in = "header",
+                type = "string",
+                required = true
+            });
+            operation.parameters.Add(new Parameter
+            {
+                name = "Sectokn",
+                @in = "header",
+                type = "string",
+                required = true
+            });
+
         }
     }
 }

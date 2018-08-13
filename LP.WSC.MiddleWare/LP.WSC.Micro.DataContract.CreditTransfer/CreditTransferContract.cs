@@ -8,12 +8,21 @@ using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.DataContract.CreditTransfer
 {
+    /// <summary>
+    /// 
+    /// </summary>
     [Serializable]
     [DataContract]
     public class CreditTransferOTPRequest
     {
+        /// <summary>
+        /// Amount that need to be transfered
+        /// </summary>
         [DataMember]
         public decimal Amount { get; set; }
+        /// <summary>
+        /// Customer who will get the money, it should be VM customer. Format 
+        /// </summary>
         [DataMember]
         public string TransferTo { get; set; }
     }

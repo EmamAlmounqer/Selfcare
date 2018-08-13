@@ -8,15 +8,23 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using System.ServiceModel;
 using LP.WSC.Micro.DataContract.PlanPause;
-
+using Swashbuckle.Swagger.Annotations;
 
 namespace LP.WSC.Micro.PlanPause.API.Controllers
 {
     [RoutePrefix("")]
     public class PlanPauseController : ApiControllerMaster
     {
+        /// <summary>
+        /// Schedule customer plan pause
+        /// </summary>
+        /// <returns>HTTP Response, OK means the pause plans is scheduled.</returns>
         [Route("Plan")]
         [HttpPost]
+        [SwaggerResponse(400, "Invalid request")]
+        [SwaggerResponse(341, "No reserved number")]
+        [SwaggerResponse(580, "Promo code not exist or expired")]
+        [SwaggerResponse(579, "Promo code already reserved")]
         public booleanResult Schedule(/*string autoResumePlanDate*/)
         {
             var outParam = new Dictionary<string, object>();
@@ -34,7 +42,7 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
                         returnParam = opration.SchedulePausePlan(null);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SchedulePausePlan");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -109,7 +117,7 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
                         returnParam = opration.ResumePausedPlan(planIDs, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ResumePausedPlan");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -184,7 +192,7 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
                         returnParam = opration.CancelSchedulePausePlan();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CancelSchedulePausePlan");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)

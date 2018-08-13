@@ -10,6 +10,7 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CreditTransfer;
 using LP.WSC.Core.SessionsManagement;
+using Swashbuckle.Swagger.Annotations;
 
 namespace LP.WSC.Micro.CreditTransfer.API.Controllers
 {
@@ -17,8 +18,16 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
 
     public class CreditTransferController : ApiControllerMaster
     {
+        /// <summary>
+        /// This API used to validate the credit transfer initial inputs, and send OTP to the customer
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [Route("Verification")]
         [HttpPost]
+        [SwaggerResponse(575, "Transfer to is not a VM customer")]
+        [SwaggerResponse(576, "Amount to be transfered is greated than wallet")]
+        [SwaggerResponse(577, "Amount is not allowed")]
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
             var param = new Dictionary<string, object>();
@@ -26,7 +35,7 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
             param.Add("transferTo", request.TransferTo);
             var outParam = new Dictionary<string, object>();
 
-            
+
             VerificationResult boolResult = new VerificationResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
@@ -100,8 +109,19 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
             }
 
         }
+
+
+        /// <summary>
+        /// This API used to complete the credit transfer operation. It uses the same input of the verification with addtional OTP
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [Route("Transfer")]
         [HttpPost]
+        [SwaggerResponse(575, "Transfer to is not a VM customer")]
+        [SwaggerResponse(576, "Amount to be transfered is greated than wallet")]
+        [SwaggerResponse(577, "Amount is not allowed")]
+        [SwaggerResponse(7076, "Verification code has been expired.")]
         public TransferResult Transfer(CreditTransferRequest request)
         {
             var param = new Dictionary<string, object>();
