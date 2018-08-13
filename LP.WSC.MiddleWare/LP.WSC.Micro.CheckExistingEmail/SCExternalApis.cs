@@ -8,10 +8,14 @@ using LP.WSC.Core.Utilites;
 using System.ServiceModel.Web;
 using System.Linq;
 using RestSharp;
+using System.Configuration;
+using Newtonsoft.Json;
+
 namespace LP.WSC.Micro.ExternalApis
 {
     public class SCExternalApis : ISCExternalApis
     {
+        private static string _baseAutorechargeURL = ConfigurationManager.AppSettings["SCAPIBaseAutoRechargeURL"];
         /// <summary>
         /// if the email already registered
         /// </summary>
@@ -2811,13 +2815,12 @@ namespace LP.WSC.Micro.ExternalApis
 
                                     //do auto recharge
                                     bool isSuccessPayment = false;
-                                    var paymentResponseCode = string.Empty;
 
-                                    TriggerAutoRecharge(MSISDN); //need to get the response and send the notification upon
+                                    var paymentResponseCode = TriggerAutoRecharge(MSISDN); //need to get the response and send the notification upon
 
                                     //success :) do nothing
 
-                                    if (isSuccessPayment && paymentResponseCode == "10") //failed auto-recharge
+                                    if (isSuccessPayment && paymentResponseCode == 10) //failed auto-recharge
                                     {
                                         //failed due to offline payment related reason, send notification (DKN-70) 
                                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
@@ -2876,13 +2879,24 @@ namespace LP.WSC.Micro.ExternalApis
             }
             return returnParam;
         }
-        private async void TriggerAutoRecharge(string msisdn)
+        private int TriggerAutoRecharge(string msisdn)
         {
-            var client = new RestClient("http://10.4.1.39/SCAPI/AutoRechargeDetails/v1/AutomaticRechargeFromCard?MSISDN=966590001953");
+            int responseCode = 0;
+            var client = new RestClient(string.Format(_baseAutorechargeURL, msisdn));
             var request = new RestRequest(Method.GET);
             request.AddHeader("Sectokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
             request.AddHeader("Userip", "00.1.0.0");
             IRestResponse response = client.Execute(request);
+
+            if (!response.IsSuccessful)
+            {
+                var errorResponse = JsonConvert.DeserializeObject<WebAPIResponse>(response.Content);
+                if (errorResponse != null)
+                {
+                    responseCode = errorResponse.ErrorCode;
+                }
+            }
+            return responseCode;
         }
     }
 }
