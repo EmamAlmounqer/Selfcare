@@ -54,6 +54,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
+
                         msisdn = GetActivatedNumber(user);
                         Core.CRMIntegration.ReadCustomerResponse customerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
@@ -69,6 +70,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
                             FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
+                            
+
 
                         };
 
@@ -170,6 +173,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                     }
                 }
                 logindata.Profile = userdata;
+                logindata.SessionID = HttpClientContext.Get("APISessionId");
                 validationMsg = new ValidationMsg();
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
             }

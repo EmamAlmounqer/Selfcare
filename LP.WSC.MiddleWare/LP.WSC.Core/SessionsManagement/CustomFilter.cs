@@ -139,7 +139,7 @@ namespace LP.WSC.Core.SessionsManagement
             var MethodName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 1];
             AfterCall(MethodName);
             //ClientContext.ClearSession(HttpClientContext.Get("APISessionId")?.ToString());
-            //CallContext.FreeNamedDataSlot("APISessionId");
+            //CallContext.FreeNamedDataSlot("apisessionid");
             //CallContext.FreeNamedDataSlot("IsSuccess");
             //CallContext.FreeNamedDataSlot("MethodName");
             //CallContext.FreeNamedDataSlot("SecTokn");

@@ -223,7 +223,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 {
                     #region ---------Send-Notification And Update Email----------
 
-                    string deviceId = string.IsNullOrEmpty(user.DeviceId) ? System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"] : user.DeviceId;
+                    string deviceId = string.IsNullOrEmpty(user.DeviceId) ? HttpClientContext.Get("Virgin-Device-Id") : user.DeviceId;
 
                     if (!string.IsNullOrWhiteSpace(deviceId))
                     {

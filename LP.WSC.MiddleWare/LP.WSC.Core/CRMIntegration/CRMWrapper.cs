@@ -11,7 +11,7 @@ using System.Net.Http.Headers;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-
+using System.Web.Http;
 namespace LP.WSC.Core.CRMIntegration
 {
     public class CRMWrapper
@@ -74,7 +74,7 @@ namespace LP.WSC.Core.CRMIntegration
             client.BaseAddress = new Uri(_baseAddress);
             client.DefaultRequestHeaders.Accept.Clear();
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/UpdateCustomer");
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/UpdateCustomer");
 
             var JsonObjDMSDocument = JsonConvert.SerializeObject(UpdateCustomerRequest);
             request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -106,7 +106,7 @@ namespace LP.WSC.Core.CRMIntegration
             client.BaseAddress = new Uri(_baseAddress);
             client.DefaultRequestHeaders.Accept.Clear();
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "UpdateNewEmail");
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/UpdateEmail");
 
             var JsonObjDMSDocument = JsonConvert.SerializeObject(updateNewEmailRequest);
             request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -140,7 +140,7 @@ namespace LP.WSC.Core.CRMIntegration
             client.BaseAddress = new Uri(_baseAddress);
             client.DefaultRequestHeaders.Accept.Clear();
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/AddAccounts");
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/AddAccounts");
 
             var JsonObjDMSDocument = JsonConvert.SerializeObject(oAddAccounts);
             request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -261,7 +261,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/CreateTroubleTicket");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/CreateTroubleTicket");
 
                 var JsonObjDMSDocument = JsonConvert.SerializeObject(oTroubleTicke);
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -299,7 +299,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/UpdateOnboardingStatus");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/UpdateOnboardingProcess");
 
                 var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -339,7 +339,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "API/VirginWebAPIs/OutgoingintlPAYG");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/OutgoingintlPAYG");
 
                 //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -376,7 +376,7 @@ namespace LP.WSC.Core.CRMIntegration
             client.BaseAddress = new Uri(_baseAddress);
             client.DefaultRequestHeaders.Accept.Clear();
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "API/VirginWebAPIs/RoamingintlPAYG2");
+            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/RoamingintlPAYG2");
 
             //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
             //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -417,7 +417,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "API/VirginWebAPIs/RoamingDataPlans2");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/RoamingDataPlans2");
 
                 //var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
                 //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -456,7 +456,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/UpdateSubscription");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/UpdateSubscription");
 
                 var JsonObjDMSDocument = JsonConvert.SerializeObject(oUpdateSubscriptionRequest);
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
@@ -494,7 +494,7 @@ namespace LP.WSC.Core.CRMIntegration
                 client.BaseAddress = new Uri(_baseAddress);
                 client.DefaultRequestHeaders.Accept.Clear();
                 client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "API/VirginWebAPIs/ReactivateCustomer");
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/ReactivateCustomer");
 
                 var JsonObjDMSDocument = JsonConvert.SerializeObject(oReactivateCustomerRequest);
                 request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
