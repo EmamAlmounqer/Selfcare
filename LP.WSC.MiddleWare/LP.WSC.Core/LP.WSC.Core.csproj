@@ -84,6 +84,9 @@
     <Reference Include="Microsoft.ServiceModel.Web">
       <HintPath>..\External\Microsoft.ServiceModel.Web.dll</HintPath>
     </Reference>
+    <Reference Include="Microsoft.Web.Infrastructure, Version=1.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.1.0.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
       <Private>True</Private>
@@ -94,6 +97,9 @@
     </Reference>
     <Reference Include="SocialMediaProxy">
       <HintPath>..\External\SocialMediaProxy.dll</HintPath>
+    </Reference>
+    <Reference Include="Swashbuckle.Core, Version=1.0.0.0, Culture=neutral, PublicKeyToken=cd1bb07a5ac7c7bc, processorArchitecture=MSIL">
+      <HintPath>..\packages\Swashbuckle.Core.5.6.0\lib\net40\Swashbuckle.Core.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Activities" />
@@ -133,13 +139,18 @@
     <Reference Include="System.Data" />
     <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml" />
+    <Reference Include="WebActivatorEx, Version=2.0.0.0, Culture=neutral, PublicKeyToken=7b26dc2a43f6a0d4, processorArchitecture=MSIL">
+      <HintPath>..\packages\WebActivatorEx.2.0\lib\net40\WebActivatorEx.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <ItemGroup>
     <Compile Include="ApiControllerMaster.cs" />
+    <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="CRMIntegration\CRMContract.cs" />
     <Compile Include="CRMIntegration\CRMWrapper.cs" />
     <Compile Include="DMSIntegration\DMSContract.cs" />
     <Compile Include="DMSIntegration\DMSWrapper.cs" />
+    <Compile Include="General\BaseSwaggerConfig.cs" />
     <Compile Include="General\CustomExceptions.cs" />
     <Compile Include="General\ActionMonitoringModule.cs" />
     <Compile Include="General\OperationBase.cs" />
