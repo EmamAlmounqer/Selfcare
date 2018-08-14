@@ -266,3 +266,4 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debu
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.csproj.CopyComplete
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.dll
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.pdb
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Documentation.xml

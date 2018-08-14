@@ -10,7 +10,7 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CreditTransfer;
 using LP.WSC.Core.SessionsManagement;
-using Swashbuckle.Swagger.Annotations;
+
 
 namespace LP.WSC.Micro.CreditTransfer.API.Controllers
 {
@@ -25,9 +25,9 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         /// <returns></returns>
         [Route("Verification")]
         [HttpPost]
-        [SwaggerResponse(575, "Transfer to is not a VM customer")]
-        [SwaggerResponse(576, "Amount to be transfered is greated than wallet")]
-        [SwaggerResponse(577, "Amount is not allowed")]
+        [APIResponse(575, "Transfer to is not a VM customer")]
+        [APIResponse(576, "Amount to be transfered is greated than wallet")]
+        [APIResponse(577, "Amount is not allowed")]
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
             var param = new Dictionary<string, object>();
@@ -118,10 +118,10 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         /// <returns></returns>
         [Route("Transfer")]
         [HttpPost]
-        [SwaggerResponse(575, "Transfer to is not a VM customer")]
-        [SwaggerResponse(576, "Amount to be transfered is greated than wallet")]
-        [SwaggerResponse(577, "Amount is not allowed")]
-        [SwaggerResponse(7076, "Verification code has been expired.")]
+        [APIResponse(575, "Transfer to is not a VM customer")]
+        [APIResponse(576, "Amount to be transfered is greated than wallet")]
+        [APIResponse(577, "Amount is not allowed")]
+        [APIResponse(7076, "Verification code has been expired.")]
         public TransferResult Transfer(CreditTransferRequest request)
         {
             var param = new Dictionary<string, object>();
