@@ -34,3 +34,4 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.csproj.CoreCompileInputs.cache
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\class\bin\Debug\Documentation.xml

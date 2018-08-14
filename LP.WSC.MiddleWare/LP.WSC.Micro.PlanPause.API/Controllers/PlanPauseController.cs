@@ -8,7 +8,7 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using System.ServiceModel;
 using LP.WSC.Micro.DataContract.PlanPause;
-using Swashbuckle.Swagger.Annotations;
+
 
 namespace LP.WSC.Micro.PlanPause.API.Controllers
 {
@@ -21,10 +21,10 @@ namespace LP.WSC.Micro.PlanPause.API.Controllers
         /// <returns>HTTP Response, OK means the pause plans is scheduled.</returns>
         [Route("Plan")]
         [HttpPost]
-        [SwaggerResponse(400, "Invalid request")]
-        [SwaggerResponse(341, "No reserved number")]
-        [SwaggerResponse(580, "Promo code not exist or expired")]
-        [SwaggerResponse(579, "Promo code already reserved")]
+        [APIResponse(400, "Invalid request")]
+        [APIResponse(341, "No reserved number")]
+        [APIResponse(580, "Promo code not exist or expired")]
+        [APIResponse(579, "Promo code already reserved")]
         public booleanResult Schedule(/*string autoResumePlanDate*/)
         {
             var outParam = new Dictionary<string, object>();
