@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                             return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
                         }
                     }
-                    Verification verficationTbl = registration.Verification.OrderByDescending(p => p.ID).FirstOrDefault();
+                    Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword).OrderByDescending(p => p.ID).FirstOrDefault();
                     if (verficationTbl != null)
                     {
                         if (verficationTbl.Code == code)
