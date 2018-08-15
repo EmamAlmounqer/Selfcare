@@ -291,3 +291,4 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContra
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.pdb
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojAssemblyReference.cache
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csproj.CoreCompileInputs.cache
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojResolveAssemblyReference.cache

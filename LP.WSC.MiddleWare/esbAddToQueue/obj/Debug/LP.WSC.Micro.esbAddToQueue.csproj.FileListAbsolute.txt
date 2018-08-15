@@ -559,3 +559,6 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\LP.Core.Utilities.dll.co
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Net.Http.Formatting.xml
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\Newtonsoft.Json.xml
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.csproj.CopyComplete
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.csprojResolveAssemblyReference.cache
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.dll
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.pdb
