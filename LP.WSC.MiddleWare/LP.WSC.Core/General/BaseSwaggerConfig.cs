@@ -72,9 +72,19 @@ namespace LP.WSC.Core.General
     }
     public class BaseSwaggerConfig : AddRequiredHeaderParameter
     {
+        private static char[] urlSeperators = { '\\' };
         protected static string GetXmlCommentsPath()
         {
             return $@"{AppDomain.CurrentDomain.BaseDirectory}\bin\Documentation.xml";
         }
+        protected static string GetMicroServiceName()
+        {
+            return AppDomain.CurrentDomain.BaseDirectory.Split(urlSeperators, StringSplitOptions.RemoveEmptyEntries).Last();
+        }
+        protected static string GetMicroServiceVersion()
+        {
+            return "v1";
+        }
     }
+
 }

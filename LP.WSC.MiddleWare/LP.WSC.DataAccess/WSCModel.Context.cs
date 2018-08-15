@@ -165,5 +165,10 @@ namespace LP.WSC.DataAccess
         public DbSet<FlowStatusFlags> FlowStatusFlags { get; set; }
         public DbSet<SCMethods> SCMethods { get; set; }
         public DbSet<VanityLevels> VanityLevels { get; set; }
+        public DbSet<AddOn> AddOn { get; set; }
+        public DbSet<AddOnDetails> AddOnDetails { get; set; }
+        public DbSet<AddOnType> AddOnType { get; set; }
+        public DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
+        public DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
     }
 }
