@@ -40,6 +40,14 @@ namespace LP.WSC.Micro.DataContract.CreditTransfer
 
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class ValidatenResult : ReturnResponse
+    {
+
+
+    }
     [Serializable]
     [DataContract]
     public class TransferResult : ReturnResponse

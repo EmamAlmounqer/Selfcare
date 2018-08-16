@@ -73,6 +73,7 @@
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceModel.Web" />
     <Reference Include="System.Web.DynamicData" />
@@ -100,6 +101,25 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.disco" />
+    <None Include="Connected Services\CreditTransferService\configuration91.svcinfo" />
+    <None Include="Connected Services\CreditTransferService\configuration.svcinfo" />
+    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.API.CreditTransferService.TransferCreditWithoutPinforSCResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ValidateTransferInputsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Connected Services\CreditTransferService\LP.WSC.Micro.CreditTransfer.API.CreditTransferService.VirginTransferCreditResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Connected Services\CreditTransferService\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config">
       <SubType>Designer</SubType>
@@ -108,6 +128,11 @@
   <ItemGroup>
     <Compile Include="App_Start\SwaggerConfig.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
+    <Compile Include="Connected Services\CreditTransferService\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\CreditTransferController.cs" />
     <Compile Include="CreditTransfer.cs" />
     <Compile Include="CreditTransferOperation.cs" />
@@ -119,6 +144,16 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.wsdl" />
+    <None Include="Connected Services\CreditTransferService\CreditTransferService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\CreditTransferService\CreditTransferService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -156,6 +191,12 @@
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\CreditTransferService\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

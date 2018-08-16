@@ -2629,7 +2629,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         VerificationCode = 5,
         [EnumMember]
-        VerificationCodeForVVIP = 6,
+        CreditTransfer=6
     }
 
     [Serializable]

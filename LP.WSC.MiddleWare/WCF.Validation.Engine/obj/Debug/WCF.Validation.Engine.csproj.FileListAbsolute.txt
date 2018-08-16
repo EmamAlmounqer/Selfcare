@@ -30,3 +30,9 @@ D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.c
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 D:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.dll
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validation.Engine.pdb
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb

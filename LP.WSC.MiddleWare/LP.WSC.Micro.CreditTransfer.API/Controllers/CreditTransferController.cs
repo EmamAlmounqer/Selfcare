@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
     public class CreditTransferController : ApiControllerMaster
     {
         /// <summary>
-        /// This API used to validate the credit transfer initial inputs, and send OTP to the customer
+        /// Validate the credit transfer initial inputs, and send OTP to the customer
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         [APIResponse(575, "Transfer to is not a VM customer")]
         [APIResponse(576, "Amount to be transfered is greated than wallet")]
         [APIResponse(577, "Amount is not allowed")]
+        [APIResponse(578, "Invalid sender subscription number status")]
         public VerificationResult Verification(CreditTransferOTPRequest request)
         {
             var param = new Dictionary<string, object>();
@@ -35,20 +36,20 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
             param.Add("transferTo", request.TransferTo);
             var outParam = new Dictionary<string, object>();
 
-
+           
             VerificationResult boolResult = new VerificationResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
             {
                 try
                 {
-                    using (CreditTransferOperation Verification = new CreditTransferOperation())
+                    using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
                     {
 
-                        //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
+                       boolResult = creditTransferOperation.Verification(request);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Verification");
-                        boolResult.Response.Code = 8;
+                        //boolResult.Response.Code = 8;
                     }
 
                 }
@@ -109,13 +110,102 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
             }
 
         }
-
-
         /// <summary>
-        /// This API used to complete the credit transfer operation. It uses the same input of the verification with addtional OTP
+        /// Validate the credit transfer params without sending OTP. Its input is optional, so the passed values would be validated.
         /// </summary>
         /// <param name="request"></param>
         /// <returns></returns>
+        //[Route("Validate")]
+        //[HttpPost]
+        //[APIResponse(575, "Transfer to is not a VM customer")]
+        //[APIResponse(576, "Amount to be transfered is greated than wallet")]
+        //[APIResponse(577, "Amount is not allowed")]
+        //public ValidatenResult Validate(CreditTransferOTPRequest request)
+       
+        //{
+        //    var param = new Dictionary<string, object>();
+        //    param.Add("amount", request.Amount);
+        //    param.Add("transferTo", request.TransferTo);
+        //    var outParam = new Dictionary<string, object>();
+
+
+        //    ValidatenResult boolResult = new ValidatenResult();
+        //    WebAPIResponse faildresponse;
+        //    using (Audit audit = new Audit(param, () => boolResult))
+        //    {
+        //        try
+        //        {
+        //            using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
+        //            {
+
+        //                boolResult = creditTransferOperation.Validate(request);
+        //                outParam.Add("boolResult", boolResult);
+        //                audit.NotifyOutputParameters(outParam, "", "Validate");
+        //                boolResult.Response.Code = 8;
+        //            }
+
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+        //            boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = boolResult.Response.Code;
+        //            faildresponse.ErrorMessage = ex.Message;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = boolResult.Response.Code;
+        //            faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = boolResult.Response.Code;
+        //            faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = boolResult.Response.Code;
+        //            faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+        //            boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //        }
+
+        //        if (boolResult.Response.Code == 8)
+        //            return SendResponse(boolResult, HttpStatusCode.OK);
+        //        else
+        //        {
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = boolResult.Response.Code;
+        //            faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //            return boolResult;
+        //        }
+        //    }
+        //}
+        ///// <summary>
+        ///// Complete the credit transfer operation. It uses the same input of the verification with addtional OTP
+        ///// </summary>
+        ///// <param name="request"></param>
+        ///// <returns></returns>
         [Route("Transfer")]
         [HttpPost]
         [APIResponse(575, "Transfer to is not a VM customer")]
@@ -136,13 +226,13 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
             {
                 try
                 {
-                    using (CreditTransferOperation Verification = new CreditTransferOperation())
+                    using (CreditTransferOperation TransferOperation = new CreditTransferOperation())
                     {
 
-                        //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
+                        boolResult = TransferOperation.Transfer(request);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Verification");
-                        boolResult.Response.Code = 8;
+                        
                     }
 
                 }

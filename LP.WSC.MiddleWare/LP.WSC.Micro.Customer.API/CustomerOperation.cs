@@ -5,6 +5,8 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.Customer;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -130,6 +132,25 @@ namespace LP.WSC.Micro.Customer.API
             TerminatedAccountMSISDNResponse Response = new TerminatedAccountMSISDNResponse();
             Response = _customerObj.GetTerminatedAccountMSISDN(email);
             return Response;
+        }
+
+        public ValidateMSISDNResponse ValidateMSISDN(string MSISDN) {
+            CustomerData customerDataDetails;
+            ValidateMSISDNResponse Response =new ValidateMSISDNResponse();
+            int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
+            if (customerDetails != 0)
+            {
+          
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return Response;
+
+            }
+            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
+
+
+
+
         }
     }
 }
