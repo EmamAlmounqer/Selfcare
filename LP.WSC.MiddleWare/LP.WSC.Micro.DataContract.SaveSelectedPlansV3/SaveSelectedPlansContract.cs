@@ -5,6 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.General;
 using System.Runtime.Serialization;
+using LP.WSC.Micro.DataContract.Extras;
 
 namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
 {
@@ -146,6 +147,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
     {
         [DataMember]
         public List<SavedPlan> SavedPlans { set; get; }
+        [DataMember] public List<Extra> Extras { get; set; }
         [DataMember]
         public BookedNumber NumberDetails { set; get; }
         [DataMember]

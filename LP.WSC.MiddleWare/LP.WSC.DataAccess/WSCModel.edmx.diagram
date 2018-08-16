@@ -246,6 +246,19 @@
         <EntityTypeShape EntityType="VMWSCModel.SCMethods" Width="1.5" PointX="17.375" PointY="24.75" />
         <EntityTypeShape EntityType="VMWSCModel.VanityLevels" Width="1.5" PointX="19.375" PointY="25" />
         <AssociationConnector Association="VMWSCModel.FK_Booked_Numbers_VanityLevels" />
+        <EntityTypeShape EntityType="VMWSCModel.AddOn" Width="1.5" PointX="18" PointY="122.5" />
+        <EntityTypeShape EntityType="VMWSCModel.AddOnDetails" Width="1.5" PointX="18" PointY="119.375" />
+        <EntityTypeShape EntityType="VMWSCModel.AddOnType" Width="1.5" PointX="15.75" PointY="123" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSelectedAddOns" Width="1.5" PointX="18" PointY="116" />
+        <EntityTypeShape EntityType="VMWSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="20.25" PointY="116" />
+        <AssociationConnector Association="VMWSCModel.FK_AddOn_AddOn" />
+        <AssociationConnector Association="VMWSCModel.FK_AddOnDetails_AddOn" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOns_Registration" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails1" />
+        <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns1" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

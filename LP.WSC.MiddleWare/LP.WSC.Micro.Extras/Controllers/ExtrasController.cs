@@ -28,19 +28,19 @@ namespace LP.WSC.Micro.Extras.Controllers
 
             var param = new Dictionary<string, object>();
             var outParam = new Dictionary<string, object>();
-            ListResult boolResult = new ListResult();
+            ListResult listResult = new ListResult();
             WebAPIResponse faildresponse;
-            using (Audit audit = new Audit(param, () => boolResult))
+            using (Audit audit = new Audit(param, () => listResult))
             {
                 try
                 {
                     using (ExtrasOperation List = new ExtrasOperation())
                     {
-
-                        //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
-                        outParam.Add("boolResult", boolResult);
+                        //listResult.Extras = new List<ExtraLookup>() { new ExtraLookup() { Type = "Recharge", Price = 0.0m, Value = null } };
+                        listResult = ExtrasOperation.List();
+                        outParam.Add("listResult", listResult);
                         audit.NotifyOutputParameters(outParam, "", "List");
-                        boolResult.Response.Code = 8;
+                        listResult.Response.Code = 8;
                     }
 
                 }
@@ -48,35 +48,35 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    listResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorCode = listResult.Response.Code;
                     faildresponse.ErrorMessage = ex.Message;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                 }
                 catch (SessionTimeOutException stoe)
                 {
                     LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    listResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = boolResult.Response.Code;
-                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    faildresponse.ErrorCode = listResult.Response.Code;
+                    faildresponse.ErrorMessage = listResult.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (UnAuthorizedException e)
                 {
-                    boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    listResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = boolResult.Response.Code;
-                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    faildresponse.ErrorCode = listResult.Response.Code;
+                    faildresponse.ErrorMessage = listResult.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
-                    boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    listResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = boolResult.Response.Code;
-                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    faildresponse.ErrorCode = listResult.Response.Code;
+                    faildresponse.ErrorMessage = listResult.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (Exception ex)
@@ -84,19 +84,19 @@ namespace LP.WSC.Micro.Extras.Controllers
                     audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    listResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (boolResult.Response.Code == 8)
-                    return SendResponse(boolResult, HttpStatusCode.OK);
+                if (listResult.Response.Code == 8)
+                    return SendResponse(listResult, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = boolResult.Response.Code;
-                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    faildresponse.ErrorCode = listResult.Response.Code;
+                    faildresponse.ErrorMessage = listResult.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    return boolResult;
+                    return listResult;
                 }
 
 
@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.Extras.Controllers
         [Route("Selection")]
         [HttpPost]
         [APIResponse(400, "Bad request")]
-        public ReturnResponse SaveSelection(SelectionRequest request)
+        public SelectionResult SaveSelection(SelectionRequest request)
         {
 
             var param = new Dictionary<string, object>();
@@ -127,6 +127,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                     {
 
                         //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
+                        boolResult = ExtrasOperation.SetSelection(request);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Selection");
                         boolResult.Response.Code = 8;
@@ -211,8 +212,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                 {
                     using (ExtrasOperation Selection = new ExtrasOperation())
                     {
-
-                        //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
+                        boolResult = ExtrasOperation.GetSelection();
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Selection");
                         boolResult.Response.Code = 8;
@@ -300,7 +300,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                     using (ExtrasOperation Summary = new ExtrasOperation())
                     {
 
-                        //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
+                        boolResult = ExtrasOperation.Summary();
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Summary");
                         boolResult.Response.Code = 8;
@@ -374,8 +374,8 @@ namespace LP.WSC.Micro.Extras.Controllers
         [Route("Payment")]
         [HttpPost]
         [APIResponse(579, "No selected extras")]
-        [APIResponse(580, "No credit card registered")]
-        public PaymentResult Payment()
+        [APIResponse(7095, "No credit card registered")]
+        public PaymentResult Payment(string cvv)
         {
 
             var param = new Dictionary<string, object>();
@@ -389,7 +389,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                     using (ExtrasOperation List = new ExtrasOperation())
                     {
 
-                        //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
+                        boolResult = ExtrasOperation.Payment(cvv);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Payment");
                         boolResult.Response.Code = 8;
