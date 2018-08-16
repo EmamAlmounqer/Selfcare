@@ -6,6 +6,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using System.Configuration;
+using LP.WSC.Micro.Extras.Controllers;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -155,6 +156,20 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.TotalAmountVatExcluded = planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price);
                 Response.VATAmount = Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]) / 100;
                 Response.TotalAmountVatIncluded = Response.TotalAmountVatExcluded + Response.VATAmount;
+
+                // Get Extras
+                //TODO please check this call to API call and remove the dll reference.
+                var summary = (new ExtrasController()).Summary();
+                if (summary != null)
+                {
+                    Response.Extras = summary.Extras;
+                    if (summary.CostVATex + summary.VATAmount > 0)
+                    {
+                        Response.TotalAmountVatExcluded += summary.CostVATex;
+                        Response.VATAmount += summary.VATAmount;
+                        Response.TotalAmountVatIncluded += summary.TotalCost;
+                    }
+                }
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;

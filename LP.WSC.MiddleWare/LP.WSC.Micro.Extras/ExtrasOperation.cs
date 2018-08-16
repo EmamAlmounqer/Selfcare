@@ -163,13 +163,14 @@ namespace LP.WSC.Micro.Extras
                 if (objSingupAddOns != null && objSingupAddOns.UserSelectedAddOnsDetails.Count > 0)
                 {
                     objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value }));
+
+
+                    var priceBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
+                    var valueBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+
+                    summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
+                    summary.VATAmount = summary.CostVATex * 0.05m;
                 }
-
-                var priceBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
-                var valueBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
-
-                summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
-                summary.VATAmount = summary.CostVATex * 0.05m;
             }
 
             summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -177,18 +178,70 @@ namespace LP.WSC.Micro.Extras
             return summary;
         }
 
-        internal static PaymentResult Payment()
+        internal static PaymentResult Payment(string cvv)
         {
 
-            PaymentResult Payment = new PaymentResult();
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            PaymentResult result = new PaymentResult();
+            int responseCode;
+
+            decimal amount = 0.0m;
+
+            var summaryResponse = Summary();
+
+            if (summaryResponse != null)
             {
-                HttpClientContext.Add("ResponseCode", "9");
+                amount = summaryResponse.TotalCost;
             }
 
-            Payment.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
 
-            return Payment;
+                result = Extras.PayForExtras(cvv, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), false, out responseCode);
+
+                if (responseCode == 0)
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                if (responseCode == 1)
+                    result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                else if (responseCode == 5)
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == 6)
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == -7)
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else if (responseCode == -8)
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                else if (responseCode == 16)
+                    result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+                else if (responseCode == 17)
+                    result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+                else if (responseCode == 25)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                }
+                else if (responseCode == 26)
+                    result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+                else if (responseCode == 27)
+                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                else if (responseCode == 28)
+                    result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                else if (responseCode == 29)
+                    result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                else if (responseCode == 30)
+                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                else if (responseCode == 31)
+                    result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+                else if (responseCode == 32)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+                else
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
+            }
+            return result;
+
         }
 
     }

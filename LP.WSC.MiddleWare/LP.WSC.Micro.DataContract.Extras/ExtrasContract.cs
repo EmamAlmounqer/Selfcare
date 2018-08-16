@@ -26,13 +26,19 @@ namespace LP.WSC.Micro.DataContract.Extras
 
     }
 
-
-
+  
     [Serializable]
     [DataContract]
     public class PaymentResult : ReturnResponse
     {
+        [DataMember]
+        public string Status { set; get; }
 
+        [DataMember]
+        public string HTML_ANSWER { get; set; }
+
+        [DataMember]
+        public string OrderID { get; set; }
     }
 
 
