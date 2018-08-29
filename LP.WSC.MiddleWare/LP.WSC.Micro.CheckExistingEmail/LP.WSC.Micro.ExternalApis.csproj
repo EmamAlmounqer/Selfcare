@@ -34,7 +34,7 @@
     <DefineConstants>TRACE;DEBUG;BuiltForWCF</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -43,7 +43,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -399,6 +399,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.CheckExistingEmail\LP.WSC.Micro.DataContact.ExternalApis.csproj">
       <Project>{dc8272d5-3ba4-4f39-af6a-9cba8cfad409}</Project>
       <Name>LP.WSC.Micro.DataContact.ExternalApis</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.Extras\LP.WSC.Micro.DataContract.Extras.csproj">
+      <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
+      <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.ReserveNumbers-v2\LP.WSC.Micro.NBO.ReserveNumbers.csproj">
       <Project>{a5f01782-cbb8-498d-a048-6312a2fa2c78}</Project>

@@ -298,7 +298,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 #endregion
 
                 bookedNumber.BookingCode = RandomNumbers.NumberBookingCode;
-                bookedNumber.ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(RandomNumbers.ReservationTime.Value.ToString()));
+                bookedNumber.ReservationDate = RandomNumbers.ReservationTime.ToWSCFormat();
                 bookedNumber.PUKCode = ViewPUKcode(RandomNumbers.BookedNumber);
                 bookedNumber.InTransferTo = externalNumber;
                 bookedNumber.MSISDN = RandomNumbers.BookedNumber;
@@ -307,7 +307,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 bookedNumber.OperatorId = operatorId;
                 bookedNumber.VanityLevelId = RandomNumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)RandomNumbers.VanityLevelId;
                 bookedNumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
-                bookedNumber.ExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Intervalfun(InitialReservePeriod).ToString()));
+                bookedNumber.ExpiryDate = Intervalfun(InitialReservePeriod).ToWSCFormat();
                 bookedNumber.Status = 1;
                 bookedNumber.TransferStatus = (int)MNPStatus.Pending;
                 bookedNumber.NumberStatus = 1;
@@ -404,7 +404,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             }
             _bookingCode = booked_numbers.NumberBookingCode;
-            ReservationDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(booked_numbers.ReservationTime.Value.ToString()));
+            ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
         }
 
@@ -651,10 +651,10 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     {
                         BookingCode = bookednumbers.NumberBookingCode,
                         BookingStatus = ReservationType.initial,
-                        ExpiryDate = bookednumbers.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(bookednumbers.BookingExpiryDate.Value.ToString())) : string.Empty,
+                        ExpiryDate = bookednumbers.BookingExpiryDate.ToWSCFormat(), // as per SA (Lope) request, the dates needed in ISO 8601 Format.
                         MSISDN = bookednumbers.BookedNumber,
                         NumberStatus = 1,
-                        ReservationDate = bookednumbers.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(bookednumbers.ReservationTime.Value.ToString())) : string.Empty,
+                        ReservationDate = bookednumbers.ReservationTime.ToWSCFormat(), // as per SA (Lope) request, the dates needed in ISO 8601 Format.
                         Status = 1,
                         StatusDesc = Convert.ToString(ReservationType.initial),
                         SubscriptionStatus = 0,

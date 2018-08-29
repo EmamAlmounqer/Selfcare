@@ -7,6 +7,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContact.ScheduledActions;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.GetScheduledActions.API
 {
@@ -34,7 +35,7 @@ namespace LP.WSC.Micro.GetScheduledActions.API
                         {
                             ScheduledAction = (int)eScheduledAction.Termination;
                             response.ScheduledAction = ScheduledAction;
-                            response.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                            response.ScheduledActionDate = user.ScheduledActionDate.ToWSCFormat();
                         }
                         else if (user.IsPlanPaused == true)
                         {
@@ -43,7 +44,7 @@ namespace LP.WSC.Micro.GetScheduledActions.API
                             {
                                 ScheduledAction = (int)eScheduledAction.Hibernation;
                                 response.ScheduledAction = ScheduledAction;
-                                response.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                                response.ScheduledActionDate = user.ScheduledActionDate.ToWSCFormat();
                             }
                         }
                     }

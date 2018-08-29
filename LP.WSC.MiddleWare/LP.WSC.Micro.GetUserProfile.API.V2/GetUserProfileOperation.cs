@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             IsEmailVerified = user.IsEmailVerified,
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
-                            JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
+                            JoiningDate = user.DateTime.ToWSCFormat(),
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
                             FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
@@ -144,7 +144,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                     {
                                         scheduledaction = (int)eScheduledAction.Termination;
                                         userdata.ScheduledAction = scheduledaction;
-                                        userdata.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                                        userdata.ScheduledActionDate = user.ScheduledActionDate.ToWSCFormat();
                                     }
                                     else if (user.IsPlanPaused == true)
                                     {
@@ -153,7 +153,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                         {
                                             scheduledaction = (int)eScheduledAction.Hibernation;
                                             userdata.ScheduledAction = scheduledaction;
-                                            userdata.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                                            userdata.ScheduledActionDate = user.ScheduledActionDate.ToWSCFormat();
                                         }
                                     }
                                 }

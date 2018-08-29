@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                         boolResult = ExtrasOperation.Summary();
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Summary");
-                        boolResult.Response.Code = 8;
+       
                     }
 
                 }
@@ -374,7 +374,7 @@ namespace LP.WSC.Micro.Extras.Controllers
         [Route("Payment")]
         [HttpPost]
         [APIResponse(579, "No selected extras")]
-        [APIResponse(7095, "No credit card registered")]
+        [APIResponse(7099, "No credit card registered")]
         public PaymentResult Payment(string cvv)
         {
 
@@ -392,7 +392,6 @@ namespace LP.WSC.Micro.Extras.Controllers
                         boolResult = ExtrasOperation.Payment(cvv);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Payment");
-                        boolResult.Response.Code = 8;
                     }
 
                 }

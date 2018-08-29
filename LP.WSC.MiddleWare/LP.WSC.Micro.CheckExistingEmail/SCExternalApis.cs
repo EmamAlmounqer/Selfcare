@@ -2599,7 +2599,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
         public SendVerificationCodeForVVIPCustomerResponse GenerateVerificationCodeForVVIPCustomer(string email)
         {
             var outParam = new Dictionary<string, object>();
@@ -2646,7 +2645,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
 
         public TerminationAccounts TerminationAccounts(List<AccountDetails> accounts)
         {

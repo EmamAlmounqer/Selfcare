@@ -44,6 +44,11 @@ namespace LP.WSC.Micro.Extras
                             responseCode = 25;
                             return paymentonetimeresults;
                         }
+                        if (objSingupAddOns == null || objSingupAddOns.UserSelectedAddOnsDetails.Count == 0)
+                        {
+                            responseCode = 33;//No extras selected
+                            return paymentonetimeresults;
+                        }
                         if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
                         {
                             responseCode = 26;

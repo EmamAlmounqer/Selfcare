@@ -13,7 +13,7 @@ using VMSA.Common.AuditLog;
 namespace LP.WSC.Micro.Customer.API.Controllers
 {
     [RoutePrefix("")]
-    public class CustomeController : ApiControllerMaster
+    public class CustomerController : ApiControllerMaster
     {
        
         [Route("GetCustomerNumbers")]

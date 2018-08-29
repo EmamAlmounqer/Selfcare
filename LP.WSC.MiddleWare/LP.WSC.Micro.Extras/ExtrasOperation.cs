@@ -8,6 +8,7 @@ using System.Text.RegularExpressions;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContract.Extras;
+using System.Configuration;
 
 namespace LP.WSC.Micro.Extras
 {
@@ -33,9 +34,9 @@ namespace LP.WSC.Micro.Extras
             }
 
             //Add the root types
-            addOns.Where(p => p.IsRootItem).ToList().ForEach(p => extras.Add(new ExtraLookup() { Price = p.Price, Type = p.AddOnType.Name }));
+            addOns.Where(p => p.IsRootItem).ToList().ForEach(p => extras.Add(new Extra() { Price = p.Price, Type = p.AddOnType.Name }));
             //Add the detailed types
-            addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => extras.Add(new ExtraLookup() { Price = d.Price, Type = p.AddOnType.Name, Value = d.Value })));
+            addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => extras.Add(new Extra() { Price = d.Price, Type = p.AddOnType.Name, Value = d.Value })));
 
             return extras;
         }
@@ -50,11 +51,11 @@ namespace LP.WSC.Micro.Extras
 
             RefreshAddOns();
 
-            List.Extras = new List<ExtraLookup>();
+            List.Extras = new List<Extra>();
             //Add the root types
-            _addOns.Where(p => p.IsRootItem).ToList().ForEach(p => List.Extras.Add(new ExtraLookup() { Price = p.Price, Type = p.AddOnType.Name }));
+            _addOns.Where(p => p.IsRootItem).ToList().ForEach(p => List.Extras.Add(new Extra() { Price = p.Price, Type = p.AddOnType.Name }));
             //Add the detailed types
-            _addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => List.Extras.Add(new ExtraLookup() { Price = d.Price, Type = p.AddOnType.Name, Value = d.Value })));
+            _addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => List.Extras.Add(new Extra() { Price = d.Price, Type = p.AddOnType.Name, Value = d.Value })));
 
             List.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
@@ -162,18 +163,23 @@ namespace LP.WSC.Micro.Extras
 
                 if (objSingupAddOns != null && objSingupAddOns.UserSelectedAddOnsDetails.Count > 0)
                 {
-                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value }));
+                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price }));
 
 
                     var priceBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
                     var valueBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
 
                     summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
-                    summary.VATAmount = summary.CostVATex * 0.05m;
+                    summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                    summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                {
+                    summary.Response = (new ValidationMsg())[ResponseCode.NoSelectedExtras].Result;
                 }
             }
 
-            summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
 
             return summary;
         }
@@ -187,7 +193,11 @@ namespace LP.WSC.Micro.Extras
             decimal amount = 0.0m;
 
             var summaryResponse = Summary();
-
+            if(!summaryResponse.Response.IsSuccess)
+            {
+                result.Response = summaryResponse.Response;
+                return result;
+            }
             if (summaryResponse != null)
             {
                 amount = summaryResponse.TotalCost;
@@ -232,8 +242,11 @@ namespace LP.WSC.Micro.Extras
                     result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
                 else if (responseCode == 32)
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+                else if (responseCode == 33)
+                    result.Response = (new ValidationMsg())[ResponseCode.NoSelectedExtras].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+
             }
             else
             {

@@ -217,6 +217,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId);
+                        var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                         if (saveplan != null)
                         {
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
@@ -275,6 +276,7 @@ namespace LP.WSC.Micro.ExternalApis
                             }
 
                         }
+
                         var savebundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId.ToString());
                         if (savebundle != null)
                         {
@@ -285,6 +287,23 @@ namespace LP.WSC.Micro.ExternalApis
                             };
 
                         }
+
+                        //Fill extras part
+                        if (extras != null && extras.UserSelectedAddOnsDetails.Count > 0)
+                        {
+                            if (SavedPlanResponseObj == null) SavedPlanResponseObj = new SavedPlanResponse();
+                            SavedPlanResponseObj.ExtrasSummary = new DataContract.Extras.SummaryResult() { Extras = new List<DataContract.Extras.Extra>(), Response = SavedPlanResponseObj.Response };
+                            extras.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price }));
+
+
+                            var priceBaseAddOnsPrice = extras.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
+                            var valueBaseAddOnsPrice = extras.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+
+                            SavedPlanResponseObj.ExtrasSummary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
+                            SavedPlanResponseObj.ExtrasSummary.VATAmount = SavedPlanResponseObj.ExtrasSummary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                        }
+
+
 
                         var numbertochange = db.Booked_Numbers.FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ReservationStatus == (int)ReservationType.InitialToChangeNumber);
                         if (usercard != null)
@@ -353,12 +372,12 @@ namespace LP.WSC.Micro.ExternalApis
                         vanitydetails = context.VanityLevels.Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
-                    reservationDate = number.ReservationTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.ReservationTime.Value.ToString())) : "";
+                    reservationDate = number.ReservationTime.ToWSCFormat();
                     BookedNumber bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
                         BookingCode = number.NumberBookingCode,
-                        ExpiryDate = number.BookingExpiryDate.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(number.BookingExpiryDate.Value.ToString())) : "",
+                        ExpiryDate = number.BookingExpiryDate.ToWSCFormat(),
                         ReservationDate = reservationDate,
                         StatusDesc = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
                         StatusID = number.BookingStatus == 1 && number.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
@@ -1190,7 +1209,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
                 else
                 {
-                     
+
                     responseCode = (int)ResponseCode.NotRegisteredInWSC;
 
                 }
@@ -3287,6 +3306,8 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResult;
         }
 
+
+
         public SendVerificationCodeForVVIPCustomerResponse SendVerificationCodeForVVIPCustomer(string email)
         {
             int regId = 0;
@@ -3296,7 +3317,7 @@ namespace LP.WSC.Micro.ExternalApis
             SendVerificationCodeForVVIPCustomerResponse result = new SendVerificationCodeForVVIPCustomerResponse();
             using (WSCEntities db = new WSCEntities())
             {
-#region ---------Getting User Details----------
+                #region ---------Getting User Details----------
 
 
                 if (string.IsNullOrEmpty(email))
@@ -3311,9 +3332,9 @@ namespace LP.WSC.Micro.ExternalApis
                     return result;
                 }
                 regId = user.ID;
-#endregion ---------Getting User Details----------
+                #endregion ---------Getting User Details----------
 
-#region --------- Check Is User Blocked ----------
+                #region --------- Check Is User Blocked ----------
 
                 int blockDurationInMin = 0;
                 if (Core.Utilites.CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.SendVerificationCode, out blockDurationInMin))
@@ -3322,11 +3343,11 @@ namespace LP.WSC.Micro.ExternalApis
                     return result;
                 }
 
-#endregion --------- Check Is User Blocked ----------
+                #endregion --------- Check Is User Blocked ----------
 
-#region --------- Generate verficationCode ----------
+                #region --------- Generate verficationCode ----------
 
-                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCodeForVVIP);
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode);
                 if (ExistVerification != null)
                     verficationCode = ExistVerification.Code;
                 else
@@ -3338,7 +3359,7 @@ namespace LP.WSC.Micro.ExternalApis
                         RegID = regId,
                         Code = verficationCode,
                         CodeDateTime = DateTime.Now,
-                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCodeForVVIP,
+                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCode,
                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_verficationCodeForVVIPExpiryPeriod)),
                         Status = 1
                     });
@@ -3349,13 +3370,11 @@ namespace LP.WSC.Micro.ExternalApis
                 result.Email = email;
                 result.URLGeneratedForVerification = _URLForVerificationVVIP + verficationCode + "&email=" + email;
 
-#endregion --------- Generate verficationCode ----------
+                #endregion --------- Generate verficationCode ----------
             }
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
-
-
         public booleanResult VVIPSignUp(string msisdn, string email)
         {
             using (WSCEntities db = new WSCEntities())
@@ -3372,7 +3391,6 @@ namespace LP.WSC.Micro.ExternalApis
 
             }
         }
-
         public booleanResult UpdateProduct(string productCode, string email)
         {
             using (WSCEntities db = new WSCEntities())

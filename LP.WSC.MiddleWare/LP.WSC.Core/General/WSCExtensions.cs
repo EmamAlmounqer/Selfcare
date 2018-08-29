@@ -1,6 +1,7 @@
 ﻿using LP.WSC.Core.Utilites;
 using System;
 using System.Collections.Generic;
+using System.Configuration;
 using System.Globalization;
 using System.IO;
 using System.Linq;
@@ -20,7 +21,7 @@ namespace LP.WSC.Core.General
         private static string separator = "|";
         private const int PASSWORD_MIN_LENGTH = 6;
         private const int PASSWORD_MAX_LENGTH = 14;
-
+        private static string _wscDateFormat = ConfigurationManager.AppSettings["WSCDateFormat"] ?? "yyyy-MM-dd'T'HH:mm:ss'Z'";
         public static string GetWSCBankEnum<T>(this T type)
         {
             return GetAttributeValue(type, (WSCEnumAttribute a) => a.Value);
@@ -249,6 +250,38 @@ namespace LP.WSC.Core.General
             }
             return rs.ToString();
 
+        }
+        public static string ToWSCFormat(this DateTime dateTime, bool localTime = false)
+        {
+            string formated = string.Empty;
+            if (dateTime != null)
+            {
+                if (localTime)
+                {
+                    formated = dateTime.ToString(_wscDateFormat);
+                }
+                else
+                {
+                    formated = dateTime.ToUniversalTime().ToString(_wscDateFormat);
+                }
+            }
+            return formated;
+        }
+        public static string ToWSCFormat(this DateTime? dateTime, bool localTime = false)
+        {
+            string formated = string.Empty;
+            if (dateTime != null && dateTime.HasValue)
+            {
+                if (localTime)
+                {
+                    formated = dateTime.Value.ToString(_wscDateFormat);
+                }
+                else
+                {
+                    formated = dateTime.Value.ToUniversalTime().ToString(_wscDateFormat);
+                }
+            }
+            return formated;
         }
     }
 }

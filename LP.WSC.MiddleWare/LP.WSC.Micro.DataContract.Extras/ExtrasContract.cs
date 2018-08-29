@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.DataContract.Extras
 
     }
 
-  
+
     [Serializable]
     [DataContract]
     public class PaymentResult : ReturnResponse
@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.DataContract.Extras
     public class SummaryResult : ReturnResponse
     {
         [DataMember] public List<Extra> Extras { get; set; }
-        [DataMember] public decimal TotalCost { get { return VATAmount + CostVATex; } }
+        [DataMember] public decimal TotalCost { get { return VATAmount + CostVATex; } set { } }
         [DataMember] public decimal VATAmount { get; set; }
         [DataMember] public decimal CostVATex { get; set; }
     }
@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.DataContract.Extras
     public class ListResult : ReturnResponse
     {
         [DataMember]
-        public List<ExtraLookup> Extras { get; set; }
+        public List<Extra> Extras { get; set; }
     }
     [Serializable]
     [DataContract]
@@ -67,11 +67,6 @@ namespace LP.WSC.Micro.DataContract.Extras
         public string Type { get; set; }
         [DataMember]
         public string Value { get; set; }
-    }
-    [Serializable]
-    [DataContract]
-    public class ExtraLookup : Extra
-    {
         [DataMember]
         public decimal Price { get; set; }
     }
