@@ -61,8 +61,11 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 }
                 int AmountRiyal = Convert.ToInt32(request.Amount);
                 //format the number of the transfer to
-                request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
-               
+                if (!request.TransferTo.StartsWith(COUNTRY_CODE))
+                {
+                    request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
+                }
+              
                 // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
 
                 //Validate the Credit transfer inputs through CreditTransferService : ValidateTransferInputs
@@ -243,8 +246,14 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     }
                 }
                 int AmountRiyal = Convert.ToInt32(request.Amount);
+
             //format the number of the transfer to
-            request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
+            if (!request.TransferTo.StartsWith(COUNTRY_CODE))
+            {
+                request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
+            }
+            
+            string MSISDN = request.TransferTo.ToString();
             // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
             TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                 //Validate the Credit transfer inputs through CreditTransferService : ValidateTransferInputs
@@ -281,7 +290,10 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
                         return transferResult;
                     }
+                
+                int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
 
+                    transferResult.NewWalletBalance =Convert.ToDecimal(accountData.Balance);
                     transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return transferResult;
                 }

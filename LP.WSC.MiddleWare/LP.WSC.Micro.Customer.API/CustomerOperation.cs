@@ -7,6 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.Customer;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -138,6 +139,11 @@ namespace LP.WSC.Micro.Customer.API
         {
             CustomerData customerDataDetails;
             ValidateMSISDNResponse Response = new ValidateMSISDNResponse();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+           
             int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
                         if (customerDetails != 0)
                            {
