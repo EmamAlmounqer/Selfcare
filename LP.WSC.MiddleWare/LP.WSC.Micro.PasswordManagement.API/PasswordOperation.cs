@@ -82,6 +82,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         DeviceId = user.DeviceId;
                 }
                 HttpClientContext.Add("uniqueDeviceId", DeviceId);
+                HttpClientContext.Add("ResponseCode", "Changed");
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }
         }
@@ -235,6 +236,10 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                     verficationTbl.Status = 2;
                                     verficationTbl.UpdateTime = DateTime.Now;
                                     db.SaveChanges();
+
+                                    //for notification call in case of reset or OTP
+                                    HttpClientContext.Add("ResponseCode", "Changed");
+
                                     if (string.IsNullOrEmpty(verficationTbl.Registration.Password))
                                     {
                                         Booked_Numbers bookedNumber = verficationTbl.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == verficationTbl.Registration.ID && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit));
