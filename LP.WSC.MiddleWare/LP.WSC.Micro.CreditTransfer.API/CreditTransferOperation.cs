@@ -146,7 +146,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 string Url = deepLinkingGeneration.GetDeepLinking("profile", "Credit Transfer OTP", param);
                 HttpClientContext.Add("URl_VerificationCode_DP", Url);
                 HttpClientContext.Add("VerficationCode", verficationCode);
-
+            
 
                 #endregion ---------Generate Deeplink & Notification Parameters----------
 
@@ -273,7 +273,6 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     return transferResult;
                 }
 
-                HttpClientContext.Add("uniqueDeviceId", currentCustomerMSISDN);
                 transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return transferResult;
             }
