@@ -465,9 +465,9 @@ namespace LP.WSC.Micro.Customer.API.Controllers
         /// </summary>
        /// <param name="request"></param>
        /// <returns></returns>
-       [Route("ValidateMSISDN")]
+        [Route("ValidateMSISDN")]
         [HttpPost]
-       public ValidateMSISDNResponse ValidateMSISDN(string MSISDN)
+        public ValidateMSISDNResponse ValidateMSISDN(string MSISDN)
        {
 
             var outParam = new Dictionary<string, object>();
@@ -543,12 +543,10 @@ namespace LP.WSC.Micro.Customer.API.Controllers
 
 
 
+       }
 
 
-        }
-
-
-         }
+    }
 
         
-   }
+}
