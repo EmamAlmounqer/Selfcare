@@ -188,12 +188,12 @@ namespace LP.WSC.Micro.GetPlans.API
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
 
-                        result.Date = String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString()));
+                        result.Date = nextrenewaldetails.NextRenewalDate.ToWSCFormat();
                         result.IsLastRenewalFailed = IsPlanPaused ? false : islastrenewalfailed;
                         result.isLastPaymentFailedDueToNonRecurringCard = IsPlanPaused ? false : isLastPaymentFailedDueToNonRecurringCard;
                         result.IsPlanPaused = IsPlanPaused;
                         result.RenewalPaymentPending = GetPendingPayments((int)eServiceTypes.RetryRenewal, regId);
-                        result.NextPaymentDate = String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime(nextrenewaldetails?.NextPaymentDate.ToString()));
+                        result.NextPaymentDate =nextrenewaldetails?.NextPaymentDate.ToWSCFormat();
                         result.NextRenewalProductCode = nextrenewaldetails.NextRenewalProductCode;
 
                         //using (POPlanServices POclient = new POPlanServices())
@@ -210,7 +210,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     }
                     else
                     {
-                        result.Date = String.Format("{0:dd-MM-yyyy hh:mm:ss}", Convert.ToDateTime("2017-02-01 12:00:00 AM"));
+                        result.Date = Convert.ToDateTime("2017-02-01 12:00:00 AM").ToWSCFormat();
                         result.IsLastRenewalFailed = IsPlanPaused == true ? false : islastrenewalfailed;
                         result.IsPlanPaused = IsPlanPaused;
                         responseCode = "000";
@@ -516,8 +516,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             CurrentPlansResponseobj.IsLimitedSpeed = currents.FUPDetails.IsFUPUsageStarted;
                             CurrentPlansResponseobj.LimitedSpeedBalance = Convert.ToInt32(currents.FUPDetails.FUPBalance);
                         }
-                        CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate != null ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(currents.AutomaticResumePlanDate?.ToString())) : null;
-                        CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate != null ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(currents.HibernateStartDate?.ToString())) : null;
+                        CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
+                        CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         //foreach (var current in currents.CustomerServices)
                         //{
                         //    if (current.IsSocial)
@@ -581,7 +581,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Validity = subscription.ExpiresOn.Year == 9999 ? Validity : subscription.ExpiresOn.ToString(),
                                     Value = string.IsNullOrEmpty(orignalSize.ToString()) ? subscription.InitialBalance : orignalSize,
                                     Price = (float)subscription.ServiceCost,
-                                    ExpiryDate = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(subscription.ExpiresOn.ToUniversalTime().ToString())),
+                                    ExpiryDate = subscription.ExpiresOn.ToWSCFormat(),
                                     IsChangeBase = (IsPlanPaused == true) ? true : IsChangeBase,
                                     isBooster = subscription.IsBooster,
                                     PriceVATExc = subscription.ServiceCostVATExc,

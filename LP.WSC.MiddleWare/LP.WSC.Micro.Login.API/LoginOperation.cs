@@ -146,7 +146,7 @@ namespace LP.WSC.Micro.Login.API
                             isPasswordSet = isPasswordSet,
                             UID = user.ID,
                             #region UpdateProfile
-                            JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "",
+                            JoiningDate = user.DateTime.ToWSCFormat(),
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out CustomerData, true),
                             force_3ds = Convert.ToBoolean(Force_3ds),
@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.Login.API
                             {
                                 scheduledaction = (int)eScheduledAction.Termination;
                                 UserProfileData.ScheduledAction = scheduledaction;
-                                UserProfileData.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                                UserProfileData.ScheduledActionDate = user.ScheduledActionDate.ToWSCFormat();
                             }
                             else if (user.IsPlanPaused == true)
                             {
@@ -181,7 +181,7 @@ namespace LP.WSC.Micro.Login.API
                                 {
                                     scheduledaction = (int)eScheduledAction.Hibernation;
                                     UserProfileData.ScheduledAction = scheduledaction;
-                                    UserProfileData.ScheduledActionDate = string.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.ScheduledActionDate.Value.ToUniversalTime().ToString()));
+                                    UserProfileData.ScheduledActionDate = user.ScheduledActionDate.Value.ToWSCFormat();
                                 }
                             }
                         }
@@ -1054,7 +1054,7 @@ namespace LP.WSC.Micro.Login.API
                 {
                     ClientContext.Instance.Add("AppVersion", (string)HttpClientContext.Get("AppVersion"));
                 }
-                userdata.JoiningDate = user.DateTime.HasValue ? String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(user.DateTime.Value.ToUniversalTime().ToString())) : "";
+                userdata.JoiningDate = user.DateTime.ToWSCFormat();
                 userdata.force_3ds = Convert.ToBoolean(Force_3ds);
                 userdata.RefererCode = user?.PromoCode?.Code;
                 Core.CRMIntegration.ReadCustomerResponse CustomerData;

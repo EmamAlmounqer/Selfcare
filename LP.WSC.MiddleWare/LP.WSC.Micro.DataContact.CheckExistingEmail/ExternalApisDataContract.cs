@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Runtime.Serialization;
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
-
+using LP.WSC.Micro.DataContract.Extras;
 
 namespace LP.WSC.Micro.DataContact.ExternalApis
 {
@@ -207,6 +207,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     public enum PromotionType
     {
+
         [EnumMember]
         DiscountEquation = 1,
         [EnumMember]
@@ -248,6 +249,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public RefererCustomer RefererCustomer { set; get; }
         [DataMember]
         public string ProductCode { set; get; }
+
+        [DataMember] public SummaryResult ExtrasSummary { get; set; }
     }
 
 

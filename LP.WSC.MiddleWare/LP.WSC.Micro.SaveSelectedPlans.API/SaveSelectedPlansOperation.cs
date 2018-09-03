@@ -6,11 +6,14 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using System.Configuration;
+using RestSharp;
+using LP.WSC.Micro.DataContract.Extras;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
     public class SaveSelectedPlansOperation : OperationBase
     {
+        private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
         public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs)
         {
             SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
@@ -153,8 +156,25 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             {
                 decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
                 Response.TotalAmountVatExcluded = planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price);
-                Response.VATAmount = Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]) / 100;
+                Response.VATAmount = Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
                 Response.TotalAmountVatIncluded = Response.TotalAmountVatExcluded + Response.VATAmount;
+
+
+                Response.NumberDetails.Price = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price);
+                // Get Extras
+
+                var summary = GetSummary();
+                if (summary != null)
+                {
+                    Response.Extras = summary.Extras;
+                    if (summary.CostVATex + summary.VATAmount > 0)
+                    {
+                        Response.TotalAmountVatExcluded += summary.CostVATex;
+                        Response.VATAmount += summary.VATAmount;
+                        Response.TotalAmountVatIncluded += summary.TotalCost;
+                    }
+                }
+
 
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 return Response;
@@ -177,6 +197,24 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
         }
-
+        private SummaryResult GetSummary()
+        {
+            SummaryResult summaryResult = null;
+            var client = new RestClient(_summaryAPIURL);
+            var request = new RestRequest(Method.GET);
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Content-Type", "application/json");
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            IRestResponse response = client.Execute(request);
+            if (response.IsSuccessful)
+            {
+                summaryResult = Newtonsoft.Json.JsonConvert.DeserializeObject<SummaryResult>(response.Content);
+            }
+            return summaryResult;
+        }
     }
 }

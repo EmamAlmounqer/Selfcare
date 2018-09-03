@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 {
                     LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                     transaction.ServiceTypeDetails = null;
-                    transaction.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.TransactionDateTime).ToUniversalTime().ToString()));
+                    transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
                     transaction.Amount = Convert.ToDouble(item.Amount);
                     if (item.PaymentService == Core.wsPaymentGateWay.Services.OneTimeRecharge)
                     {
@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         string GroupingKey = Guid.NewGuid().ToString();
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                         transaction.ServiceType = ePaymentMethodServiceType.Plans.ToString();
-                        transaction.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.ActionDateTime).ToUniversalTime().ToString()));
+                        transaction.Datetime = Convert.ToDateTime(item.ActionDateTime).ToWSCFormat();
                         TotalAmount = TotalAmount + item.PaymentHistory.Where(p => p.PaidAmount > 0).Sum(p => Convert.ToDouble(p.PaidAmount));
                         if (item.Services.Count == 1 && (item.Action.ToLower() == SREPaymentActions.DirectSubscribe || item.Action.ToLower() == SREPaymentActions.Subscribe))
                         {

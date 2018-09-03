@@ -1256,7 +1256,7 @@ namespace LP.WSC.Core.General
         TheBookingCodeAndExternalNumberDoesNotHaveSameReference,
 
 
-      
+
 
         [Description("You can't cancel your own number.")]
         [WSCEnumAttribute("-2043")]
@@ -2192,7 +2192,7 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-572")]
         AfterSaleActionIsNotAllowedSincePaymentInProgress,
 
-     
+
         [Description("Please Enter Valid Flag Code.")]
         [WSCEnumAttribute("-573")]
         PleaseEnterValidFlagCode,
@@ -2213,9 +2213,12 @@ namespace LP.WSC.Core.General
         [Description("Amount to be transfered is greated than wallet")]
         [WSCEnumAttribute("-576")]
         AmountLargerThanWallet,
-        [Description("Amount is not allowed")]
-        [WSCEnumAttribute("-577")]
-        AmountIsNotAllowed,
+        [Description("No selected extras")]
+        [WSCEnumAttribute("-579")]
+        NoSelectedExtras,
+        [Description("Invalid sender subscription number status")]
+        [WSCEnumAttribute("-578")]
+        InvalidCTSenderStatus,
     }
 
     public class ValidationMsg

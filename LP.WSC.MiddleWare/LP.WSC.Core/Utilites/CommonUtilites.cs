@@ -2366,7 +2366,8 @@ namespace LP.WSC.Core.Utilites
         SubscribeRoaming = 17,
         SubscribeResumePlan = 18,
         RetryRenewal = 19,
-        VerifyCCWithPayment = 20
+        VerifyCCWithPayment = 20,
+        ExtrasPayment = 21
 
     }
 
@@ -2629,8 +2630,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         VerificationCode = 5,
         [EnumMember]
-        VerificationCodeForVVIP = 6,
-        CreditTransfer = 7,
+        CreditTransfer=6
     }
 
     [Serializable]

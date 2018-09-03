@@ -41,6 +41,7 @@ namespace LP.WSC.DataAccess
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
             this.NPSLogs = new HashSet<NPSLogs>();
             this.CustomerFlowStatusFlags = new HashSet<CustomerFlowStatusFlags>();
+            this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
         }
     
         public int ID { get; set; }
@@ -95,5 +96,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<UpdateEmailRequest> UpdateEmailRequest { get; set; }
         public virtual ICollection<NPSLogs> NPSLogs { get; set; }
         public virtual ICollection<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
+        public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
     }
 }

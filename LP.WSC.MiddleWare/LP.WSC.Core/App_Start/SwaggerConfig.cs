@@ -36,7 +36,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         // hold additional metadata for an API. Version and title are required but you can also provide
                         // additional fields by chaining methods off SingleApiVersion.
                         //
-                        c.SingleApiVersion("v1", "LP.WSC.Micro.CreditTransfer.API");
+                        c.SingleApiVersion(GetMicroServiceVersion(), GetMicroServiceName());
 
                         // If you want the output Swagger docs to be indented properly, enable the "PrettyPrint" option.
                         //

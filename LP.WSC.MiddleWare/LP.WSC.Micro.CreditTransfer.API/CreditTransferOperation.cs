@@ -6,6 +6,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using System.Text.RegularExpressions;
 using LP.WSC.DataAccess;
+using LP.WSC.NobillCommunicator;
 using LP.WSC.Micro.DataContract.CreditTransfer;
 using LP.WSC.NobillCommunicator;
 using System.Configuration;
@@ -292,6 +293,10 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     }
                 
                 int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
+                    //dynamic messages
+                    transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
+                    return transferResult;
+                }
 
                     transferResult.NewWalletBalance =Convert.ToDecimal(accountData.Balance);
                     transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;

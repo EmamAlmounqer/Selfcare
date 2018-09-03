@@ -15,6 +15,33 @@
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="AccountStatementDate" Type="date" Nullable="false" />
         </EntityType>
+        <EntityType Name="AddOn">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="TypeID" Type="int" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="IsRootItem" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AddOnDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="AddOnID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="AddOnType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="AuditLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -1517,6 +1544,27 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="ChannelID" Type="int" Nullable="false" />
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
         </EntityType>
+        <EntityType Name="UserSelectedAddOns">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="ProcessID" Type="tinyint" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" Nullable="false" />
+          <Property Name="StatusId" Type="int" Nullable="false" />
+          <Property Name="ServicePaymentId" Type="int" />
+        </EntityType>
+        <EntityType Name="UserSelectedAddOnsDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserSelectedAddOnID" Type="int" Nullable="false" />
+          <Property Name="AddOnID" Type="int" Nullable="false" />
+          <Property Name="AddOnDetailID" Type="int" />
+          <Property Name="Value" Type="varchar" MaxLength="50" />
+        </EntityType>
         <EntityType Name="UserSelectedBundle">
           <Key>
             <PropertyRef Name="ID" />
@@ -1683,6 +1731,30 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Principal>
             <Dependent Role="AccountStatementHistory">
               <PropertyRef Name="RegId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AddOn_AddOn">
+          <End Role="AddOnType" Type="Self.AddOnType" Multiplicity="1" />
+          <End Role="AddOn" Type="Self.AddOn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOnType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AddOn">
+              <PropertyRef Name="TypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AddOnDetails_AddOn">
+          <End Role="AddOn" Type="Self.AddOn" Multiplicity="1" />
+          <End Role="AddOnDetails" Type="Self.AddOnDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOn">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AddOnDetails">
+              <PropertyRef Name="AddOnID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2814,6 +2886,54 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_UserSelectedAddOns_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
+          <End Role="UserSelectedAddOns" Type="Self.UserSelectedAddOns" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOns">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_AddOn">
+          <End Role="AddOn" Type="Self.AddOn" Multiplicity="1" />
+          <End Role="UserSelectedAddOnsDetails" Type="Self.UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOn">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="AddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_AddOnDetails">
+          <End Role="AddOnDetails" Type="Self.AddOnDetails" Multiplicity="0..1" />
+          <End Role="UserSelectedAddOnsDetails" Type="Self.UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOnDetails">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="AddOnDetailID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+          <End Role="UserSelectedAddOns" Type="Self.UserSelectedAddOns" Multiplicity="1" />
+          <End Role="UserSelectedAddOnsDetails" Type="Self.UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedAddOns">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="UserSelectedAddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_UserSelectedPlan_ServicePayment">
           <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
           <End Role="UserSelectedPlan" Type="Self.UserSelectedPlan" Multiplicity="*" />
@@ -2904,6 +3024,9 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
         </Function>
         <EntityContainer Name="VMWSCModelStoreContainer">
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AddOnDetails" EntityType="Self.AddOnDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AddOnType" EntityType="Self.AddOnType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AuditLog" EntityType="Self.AuditLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="BlockingInfo" EntityType="Self.BlockingInfo" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Booked_Numbers" EntityType="Self.Booked_Numbers" Schema="dbo" store:Type="Tables" />
@@ -3028,6 +3151,8 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="UserCreditCard" EntityType="Self.UserCreditCard" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserDevices" EntityType="Self.UserDevices" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserNotificationPermissions" EntityType="Self.UserNotificationPermissions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserSelectedAddOns" EntityType="Self.UserSelectedAddOns" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="UserSelectedAddOnsDetails" EntityType="Self.UserSelectedAddOnsDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedBundle" EntityType="Self.UserSelectedBundle" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedPlan" EntityType="Self.UserSelectedPlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSignature" EntityType="Self.UserSignature" Schema="dbo" store:Type="Tables" />
@@ -3093,6 +3218,14 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_AccountStatementHistory_Registration" Association="Self.FK_AccountStatementHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AddOn_AddOn" Association="Self.FK_AddOn_AddOn">
+            <End Role="AddOnType" EntitySet="AddOnType" />
+            <End Role="AddOn" EntitySet="AddOn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AddOnDetails_AddOn" Association="Self.FK_AddOnDetails_AddOn">
+            <End Role="AddOn" EntitySet="AddOn" />
+            <End Role="AddOnDetails" EntitySet="AddOnDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -3469,6 +3602,22 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_UserNotificationPermissions_Registration1" Association="Self.FK_UserNotificationPermissions_Registration1">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserNotificationPermissions" EntitySet="UserNotificationPermissions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOns_Registration" Association="Self.FK_UserSelectedAddOns_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOn" Association="Self.FK_UserSelectedAddOnsDetails_AddOn">
+            <End Role="AddOn" EntitySet="AddOn" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOnDetails" Association="Self.FK_UserSelectedAddOnsDetails_AddOnDetails">
+            <End Role="AddOnDetails" EntitySet="AddOnDetails" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="Self.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_UserSelectedPlan_ServicePayment" Association="Self.FK_UserSelectedPlan_ServicePayment">
             <End Role="ServicePayment" EntitySet="ServicePayment" />
@@ -4047,6 +4196,43 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="VMWSCModel.FK_Booked_Numbers_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
+          <EntitySet Name="AddOn" EntityType="VMWSCModel.AddOn" />
+          <EntitySet Name="AddOnDetails" EntityType="VMWSCModel.AddOnDetails" />
+          <EntitySet Name="AddOnType" EntityType="VMWSCModel.AddOnType" />
+          <EntitySet Name="UserSelectedAddOns" EntityType="VMWSCModel.UserSelectedAddOns" />
+          <EntitySet Name="UserSelectedAddOnsDetails" EntityType="VMWSCModel.UserSelectedAddOnsDetails" />
+          <AssociationSet Name="FK_AddOn_AddOn" Association="VMWSCModel.FK_AddOn_AddOn">
+            <End Role="AddOnType" EntitySet="AddOnType" />
+            <End Role="AddOn" EntitySet="AddOn" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AddOnDetails_AddOn" Association="VMWSCModel.FK_AddOnDetails_AddOn">
+            <End Role="AddOn" EntitySet="AddOn" />
+            <End Role="AddOnDetails" EntitySet="AddOnDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOn" Association="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOn">
+            <End Role="AddOn" EntitySet="AddOn" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOnDetails" Association="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails">
+            <End Role="AddOnDetails" EntitySet="AddOnDetails" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOns_Registration" Association="VMWSCModel.FK_UserSelectedAddOns_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOnDetails1" Association="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails1">
+            <End Role="AddOnDetails" EntitySet="AddOnDetails" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns1" Association="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns1">
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AuditLog">
@@ -6676,6 +6862,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <NavigationProperty Name="UpdateEmailRequest" Relationship="VMWSCModel.FK_UpdateEmailRequest_Registration" FromRole="Registration" ToRole="UpdateEmailRequest" />
           <NavigationProperty Name="NPSLogs" Relationship="VMWSCModel.FK_NPSLogs_Registration1" FromRole="Registration" ToRole="NPSLogs" />
           <NavigationProperty Name="CustomerFlowStatusFlags" Relationship="VMWSCModel.FK_CustomerFlowStatusFlags_Registration" FromRole="Registration" ToRole="CustomerFlowStatusFlags" />
+          <NavigationProperty Name="UserSelectedAddOns" Relationship="VMWSCModel.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
         </EntityType>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
@@ -7107,6 +7294,165 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Principal>
             <Dependent Role="Booked_Numbers">
               <PropertyRef Name="VanityLevelId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AddOn">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TypeID" Type="Int32" Nullable="false" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="IsRootItem" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="AddOnType" Relationship="VMWSCModel.FK_AddOn_AddOn" FromRole="AddOn" ToRole="AddOnType" />
+          <NavigationProperty Name="AddOnDetails" Relationship="VMWSCModel.FK_AddOnDetails_AddOn" FromRole="AddOn" ToRole="AddOnDetails" />
+          <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOn" FromRole="AddOn" ToRole="UserSelectedAddOnsDetails" />
+        </EntityType>
+        <EntityType Name="AddOnDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="AddOnID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Price" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AddOn" Relationship="VMWSCModel.FK_AddOnDetails_AddOn" FromRole="AddOnDetails" ToRole="AddOn" />
+          <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails" FromRole="AddOnDetails" ToRole="UserSelectedAddOnsDetails" />
+          <NavigationProperty Name="UserSelectedAddOnsDetails1" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails1" FromRole="AddOnDetails" ToRole="UserSelectedAddOnsDetails" />
+        </EntityType>
+        <EntityType Name="AddOnType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AddOn" Relationship="VMWSCModel.FK_AddOn_AddOn" FromRole="AddOnType" ToRole="AddOn" />
+        </EntityType>
+        <EntityType Name="UserSelectedAddOns">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="ProcessID" Type="Byte" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="ServicePaymentId" Type="Int32" />
+          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_UserSelectedAddOns_Registration" FromRole="UserSelectedAddOns" ToRole="Registration" />
+          <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOns" ToRole="UserSelectedAddOnsDetails" />
+          <NavigationProperty Name="UserSelectedAddOnsDetails1" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns1" FromRole="UserSelectedAddOns" ToRole="UserSelectedAddOnsDetails" />
+        </EntityType>
+        <EntityType Name="UserSelectedAddOnsDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserSelectedAddOnID" Type="Int32" Nullable="false" />
+          <Property Name="AddOnID" Type="Int32" Nullable="false" />
+          <Property Name="AddOnDetailID" Type="Int32" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="AddOn" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOn" FromRole="UserSelectedAddOnsDetails" ToRole="AddOn" />
+          <NavigationProperty Name="AddOnDetails" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails" FromRole="UserSelectedAddOnsDetails" ToRole="AddOnDetails" />
+          <NavigationProperty Name="UserSelectedAddOns" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOnsDetails" ToRole="UserSelectedAddOns" />
+          <NavigationProperty Name="AddOnDetails1" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails1" FromRole="UserSelectedAddOnsDetails" ToRole="AddOnDetails" />
+          <NavigationProperty Name="UserSelectedAddOns1" Relationship="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns1" FromRole="UserSelectedAddOnsDetails" ToRole="UserSelectedAddOns" />
+        </EntityType>
+        <Association Name="FK_AddOn_AddOn">
+          <End Type="VMWSCModel.AddOnType" Role="AddOnType" Multiplicity="1" />
+          <End Type="VMWSCModel.AddOn" Role="AddOn" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOnType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AddOn">
+              <PropertyRef Name="TypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AddOnDetails_AddOn">
+          <End Type="VMWSCModel.AddOn" Role="AddOn" Multiplicity="1" />
+          <End Type="VMWSCModel.AddOnDetails" Role="AddOnDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOn">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AddOnDetails">
+              <PropertyRef Name="AddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_AddOn">
+          <End Type="VMWSCModel.AddOn" Role="AddOn" Multiplicity="1" />
+          <End Type="VMWSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOn">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="AddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_AddOnDetails">
+          <End Type="VMWSCModel.AddOnDetails" Role="AddOnDetails" Multiplicity="1" />
+          <End Type="VMWSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOnDetails">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="UserSelectedAddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOns_Registration">
+          <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="VMWSCModel.UserSelectedAddOns" Role="UserSelectedAddOns" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOns">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+          <End Type="VMWSCModel.UserSelectedAddOns" Role="UserSelectedAddOns" Multiplicity="0..1" />
+          <End Type="VMWSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedAddOns">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="AddOnDetailID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_AddOnDetails1">
+          <End Type="VMWSCModel.AddOnDetails" Role="AddOnDetails" Multiplicity="0..1" />
+          <End Type="VMWSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOnDetails">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="AddOnDetailID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns1">
+          <End Type="VMWSCModel.UserSelectedAddOns" Role="UserSelectedAddOns" Multiplicity="1" />
+          <End Type="VMWSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedAddOns">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="UserSelectedAddOnID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -8899,6 +9245,59 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
                 <ScalarProperty Name="Description" ColumnName="Description" />
                 <ScalarProperty Name="VanityID" ColumnName="VanityID" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AddOn">
+            <EntityTypeMapping TypeName="VMWSCModel.AddOn">
+              <MappingFragment StoreEntitySet="AddOn">
+                <ScalarProperty Name="IsRootItem" ColumnName="IsRootItem" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="TypeID" ColumnName="TypeID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AddOnDetails">
+            <EntityTypeMapping TypeName="VMWSCModel.AddOnDetails">
+              <MappingFragment StoreEntitySet="AddOnDetails">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="AddOnID" ColumnName="AddOnID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AddOnType">
+            <EntityTypeMapping TypeName="VMWSCModel.AddOnType">
+              <MappingFragment StoreEntitySet="AddOnType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserSelectedAddOns">
+            <EntityTypeMapping TypeName="VMWSCModel.UserSelectedAddOns">
+              <MappingFragment StoreEntitySet="UserSelectedAddOns">
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="ProcessID" ColumnName="ProcessID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserSelectedAddOnsDetails">
+            <EntityTypeMapping TypeName="VMWSCModel.UserSelectedAddOnsDetails">
+              <MappingFragment StoreEntitySet="UserSelectedAddOnsDetails">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="AddOnDetailID" ColumnName="AddOnDetailID" />
+                <ScalarProperty Name="AddOnID" ColumnName="AddOnID" />
+                <ScalarProperty Name="UserSelectedAddOnID" ColumnName="UserSelectedAddOnID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

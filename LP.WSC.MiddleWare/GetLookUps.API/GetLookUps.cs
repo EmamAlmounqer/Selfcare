@@ -6,7 +6,7 @@ using LP.WSC.Core.POPlanServices;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.GetLookUps;
 using System.Configuration;
-
+using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.GetLookUps.API
 {
@@ -96,7 +96,7 @@ namespace LP.WSC.Micro.GetLookUps.API
 
         public GetCurrentDateTimeResponse GetCurrentDateTime()
         {
-            return new GetCurrentDateTimeResponse() { LocalDateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now), UTCDateTime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", DateTime.Now.ToUniversalTime()) };
+            return new GetCurrentDateTimeResponse() { LocalDateTime = DateTime.Now.ToWSCFormat(true), UTCDateTime = DateTime.Now.ToWSCFormat() };
         }
 
         private string GetEventPaymentDetails(int eventId)

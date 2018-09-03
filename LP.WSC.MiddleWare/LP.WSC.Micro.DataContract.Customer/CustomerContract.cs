@@ -15,6 +15,13 @@ namespace LP.WSC.Micro.DataContract.Customer
 
     }
 
+    [Serializable]
+    [DataContract]
+    public class ValidateMSISDNResponse : ReturnResponse
+    {
+
+    }
+   
 
     [Serializable]
     [DataContract]

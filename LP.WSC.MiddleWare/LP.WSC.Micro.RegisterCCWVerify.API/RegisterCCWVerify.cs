@@ -647,7 +647,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                 ID = credit.CreditID,
                                 ALIAS = creditCard.ALIAS,
                                 HolderName = creditCard.HolderName,
-                                ExpiryDate = CreditCardExpiryFormat(ExpiryDate),
+                                ExpiryDate = ExpiryDate.ToWSCFormat(),// CreditCardExpiryFormat(ExpiryDate),
                                 CARDNO = creditCard.CARDNO,
                                 CardType = creditCard.CardType,
                                 SupportRecurringPayment = POPlanServices.IsCardPriority(POPlanServices.GetProductCode(regId)) ? creditCard.CreditCardBlockedMethodID != 0 ? false : true : false,

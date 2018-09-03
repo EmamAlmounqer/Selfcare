@@ -392,3 +392,4 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.pdb
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.csprojAssemblyReference.cache
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.csproj.CoreCompileInputs.cache
+D:\SelfCare\selfcare\LP.WSC.MiddleWare\WebApplication1\obj\Debug\WebSiteAPIs.csprojResolveAssemblyReference.cache

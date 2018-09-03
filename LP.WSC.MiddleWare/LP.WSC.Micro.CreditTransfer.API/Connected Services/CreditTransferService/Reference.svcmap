@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="1c742f54-91b6-4af9-9df5-573ed7d2a05a" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="f62c03bd-c9ce-4531-8282-3d436d79f82d" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
   <ClientOptions>
     <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
     <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
@@ -22,11 +22,11 @@
     <MetadataSource Address="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="CreditTransferService.xsd" MetadataType="Schema" ID="9a7667c4-f38e-4509-96cc-931e98012d45" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?xsd=xsd2" />
-    <MetadataFile FileName="CreditTransferService1.xsd" MetadataType="Schema" ID="3011cf8d-eb39-4ed4-b75b-dee62242b69c" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?xsd=xsd0" />
-    <MetadataFile FileName="CreditTransferService.wsdl" MetadataType="Wsdl" ID="67705829-c00e-4524-b773-45a1147a98b9" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?wsdl" />
-    <MetadataFile FileName="CreditTransferService2.xsd" MetadataType="Schema" ID="eff70e8f-6246-4ee8-8b47-aaa50c542132" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?xsd=xsd1" />
-    <MetadataFile FileName="CreditTransferService.disco" MetadataType="Disco" ID="73ecb9bb-0c84-445f-8d19-46d7b05350d4" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?disco" />
+    <MetadataFile FileName="CreditTransferService.xsd" MetadataType="Schema" ID="0742b1de-118a-4433-aa26-3ee035e7dacb" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?xsd=xsd2" />
+    <MetadataFile FileName="CreditTransferService1.xsd" MetadataType="Schema" ID="c4ab071a-e5e3-48e6-a619-a6847774c0fc" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?xsd=xsd0" />
+    <MetadataFile FileName="CreditTransferService.wsdl" MetadataType="Wsdl" ID="8df6f54c-fa1f-449e-9382-52fcd83b3b4d" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?wsdl" />
+    <MetadataFile FileName="CreditTransferService2.xsd" MetadataType="Schema" ID="3986d8eb-0cb0-429f-b1d0-15fda2c5e02e" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?xsd=xsd1" />
+    <MetadataFile FileName="CreditTransferService.disco" MetadataType="Disco" ID="ed2a15fd-77bd-4b5e-bdde-a5e83743fc21" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?disco" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

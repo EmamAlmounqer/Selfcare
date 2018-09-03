@@ -8,33 +8,108 @@ using System.Text.RegularExpressions;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Micro.DataContract.Extras;
+using System.Configuration;
 
 namespace LP.WSC.Micro.Extras
 {
     public class ExtrasOperation : OperationBase
     {
-
-        internal ListResult List()
+        private static List<AddOn> _addOns = null;
+        private static void RefreshAddOns()
         {
-            
+            if (_addOns == null || _addOns.Count == 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    _addOns = db.AddOn.Include("AddOnDetails").Include("AddOnType").ToList();
+                }
+            }
+        }
+        private static List<Extra> GetExtras(List<AddOn> addOns)
+        {
+            List<Extra> extras = new List<Extra>();
+            if (addOns == null)
+            {
+                return null;
+            }
+
+            //Add the root types
+            addOns.Where(p => p.IsRootItem).ToList().ForEach(p => extras.Add(new Extra() { Price = p.Price, Type = p.AddOnType.Name }));
+            //Add the detailed types
+            addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => extras.Add(new Extra() { Price = d.Price, Type = p.AddOnType.Name, Value = d.Value })));
+
+            return extras;
+        }
+        internal static ListResult List()
+        {
+
             ListResult List = new ListResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 HttpClientContext.Add("ResponseCode", "9");
             }
 
+            RefreshAddOns();
+
+            List.Extras = new List<Extra>();
+            //Add the root types
+            _addOns.Where(p => p.IsRootItem).ToList().ForEach(p => List.Extras.Add(new Extra() { Price = p.Price, Type = p.AddOnType.Name }));
+            //Add the detailed types
+            _addOns.Where(p => !p.IsRootItem).ToList().ForEach(p => p.AddOnDetails.ToList().ForEach(d => List.Extras.Add(new Extra() { Price = d.Price, Type = p.AddOnType.Name, Value = d.Value })));
+
             List.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
             return List;
         }
 
-        internal SelectionResult Selection()
+        internal static SelectionResult SetSelection(SelectionRequest request)
         {
 
             SelectionResult Selection = new SelectionResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                HttpClientContext.Add("ResponseCode", "9");
+
+            }
+
+            RefreshAddOns();
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                // List the selected types
+                var lstSelectedTypes = request.Extras.Select(e => e.Type).ToList();
+                //validate the passed types
+                if (lstSelectedTypes.Any(p => !_addOns.Any(a => p == a.AddOnType.Name)))
+                {
+                    // Error, invalid add on type 
+                    HttpClientContext.Add("ResponseCode", "900");
+                }
+                //Get the selected add ons 
+                var selectedAddOns = _addOns.Join(request.Extras, a => a.AddOnType.Name, e => e.Type, (a, e) => new { AddOn = a, Value = e.Value }).ToList();
+
+                //Get the customer already selected add ons
+                var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+
+                //Remove the un selected Add ons in case it is not paid
+
+                if (customerAddOns != null && customerAddOns.ServicePaymentId == null)
+                {
+                    db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
+                    db.UserSelectedAddOns.Remove(customerAddOns);
+                }
+
+                // Add signup add on selection
+
+                // TODO: get the details ID when we have ones.
+                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1 };
+                userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                selectedAddOns.ForEach(p => userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                {
+                    AddOnID = p.AddOn.ID,
+                    Value = p.Value
+                }));
+                db.UserSelectedAddOns.Add(userAddOn);
+                db.SaveChanges();
             }
 
             Selection.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -42,37 +117,147 @@ namespace LP.WSC.Micro.Extras
             return Selection;
         }
 
-        
-
-        internal SummaryResult Summary()
+        internal static SelectionResult GetSelection()
         {
 
-            SummaryResult Summary = new SummaryResult();
+            SelectionResult selection = new SelectionResult();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                HttpClientContext.Add("ResponseCode", "9");
+            }
+            RefreshAddOns();
+
+
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            selection.Extras = new List<Extra>();
+            using (WSCEntities db = new WSCEntities())
+            {
+                var lstCustomerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).ToList();
+
+                if (lstCustomerAddOns.Count > 0)
+                {
+                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = d.Value })));
+                }
+            }
+
+            selection.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            return selection;
+        }
+
+
+        internal static SummaryResult Summary()
+        {
+
+            SummaryResult summary = new SummaryResult();
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 HttpClientContext.Add("ResponseCode", "9");
             }
 
-            Summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-
-            return Summary;
-        }
-
-        internal PaymentResult Payment()
-        {
-
-            PaymentResult Payment = new PaymentResult();
-            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            summary.Extras = new List<Extra>();
+            using (WSCEntities db = new WSCEntities())
             {
-                HttpClientContext.Add("ResponseCode", "9");
+                var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+
+                if (objSingupAddOns != null && objSingupAddOns.UserSelectedAddOnsDetails.Count > 0)
+                {
+                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price }));
+
+
+                    var priceBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
+                    var valueBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+
+                    summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
+                    summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                    summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                {
+                    summary.Response = (new ValidationMsg())[ResponseCode.NoSelectedExtras].Result;
+                }
             }
 
-            Payment.Response = (new ValidationMsg())[ResponseCode.Success].Result;
 
-            return Payment;
+
+            return summary;
+        }
+
+        internal static PaymentResult Payment(string cvv)
+        {
+
+            PaymentResult result = new PaymentResult();
+            int responseCode;
+
+            decimal amount = 0.0m;
+
+            var summaryResponse = Summary();
+            if(!summaryResponse.Response.IsSuccess)
+            {
+                result.Response = summaryResponse.Response;
+                return result;
+            }
+            if (summaryResponse != null)
+            {
+                amount = summaryResponse.TotalCost;
+            }
+
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+
+                result = Extras.PayForExtras(cvv, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), false, out responseCode);
+
+                if (responseCode == 0)
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                if (responseCode == 1)
+                    result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;
+                else if (responseCode == 5)
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == 6)
+                    result.Response = (new ValidationMsg())[ResponseCode.PaymentDeclined].Result;
+                else if (responseCode == -7)
+                    result.Response = (new ValidationMsg())[ResponseCode.INSUFFICIENTFUNDS].Result;
+                else if (responseCode == -8)
+                    result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
+                else if (responseCode == 16)
+                    result.Response = (new ValidationMsg())[ResponseCode.EmailIsNullOrEmpty].Result;
+                else if (responseCode == 17)
+                    result.Response = (new ValidationMsg())[ResponseCode.Invalidamount].Result;
+                else if (responseCode == 25)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                }
+                else if (responseCode == 26)
+                    result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+                else if (responseCode == 27)
+                    result.Response = (new ValidationMsg())[ResponseCode.Spendlimitreached].Result;
+                else if (responseCode == 28)
+                    result.Response = (new ValidationMsg())[ResponseCode.chargeActivityBlocked].Result;
+                else if (responseCode == 29)
+                    result.Response = (new ValidationMsg())[ResponseCode.UnknownErrorFromNobil].Result;
+                else if (responseCode == 30)
+                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                else if (responseCode == 31)
+                    result.Response = (new ValidationMsg())[ResponseCode.PendingPayments].Result;
+                else if (responseCode == 32)
+                    result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
+                else if (responseCode == 33)
+                    result.Response = (new ValidationMsg())[ResponseCode.NoSelectedExtras].Result;
+                else
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
+            }
+            return result;
+
         }
 
     }
 
-    }
+}
 

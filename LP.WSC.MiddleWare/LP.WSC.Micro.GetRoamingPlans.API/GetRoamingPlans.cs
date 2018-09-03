@@ -8,6 +8,7 @@ using LP.WSC.DataAccess;
 using System.Configuration;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.General;
 
 namespace LP.WSC.Micro.GetRoamingPlans.API
 {
@@ -189,7 +190,7 @@ namespace LP.WSC.Micro.GetRoamingPlans.API
                                         Name = item.ServiceNameEn,
                                         Price = (float)item.ServiceCost,
                                         IsActive = DateTime.Compare(item.ExpiresOn.Date, DateTime.MaxValue.Date) != 0 ? true : false,
-                                        ExpiryDate = DateTime.Compare(item.ExpiresOn.Date, DateTime.MaxValue.Date) == 0 ? string.Empty : String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(item.ExpiresOn.ToUniversalTime().ToString())),
+                                        ExpiryDate = DateTime.Compare(item.ExpiresOn.Date, DateTime.MaxValue.Date) == 0 ? string.Empty : item.ExpiresOn.ToWSCFormat(),
                                         Remaining = remainingsize.Size,
                                         SubscriptionID = item.Id,
                                         Type = plantype.FirstOrDefault(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_ROM).Name,
