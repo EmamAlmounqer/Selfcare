@@ -23,7 +23,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,ConfirmRegistrationOTP,ResetPasswordOTP";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -447,6 +447,8 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "iscreditcardskipped", Value = HttpClientContext.Get("iscreditcardskipped") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VerficationCode")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VerficationCode", Value = HttpClientContext.Get("VerficationCode") });
+
+                   
 
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))

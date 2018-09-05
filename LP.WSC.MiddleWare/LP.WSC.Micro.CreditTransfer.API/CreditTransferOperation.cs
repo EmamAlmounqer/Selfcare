@@ -292,19 +292,18 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         return transferResult;
                     }
                 
-                int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
-                    //dynamic messages
-                    transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
-                    return transferResult;
+              
+                  
+                  
                 }
-
+                    int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
                     transferResult.NewWalletBalance =Convert.ToDecimal(accountData.Balance);
                     transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     return transferResult;
                 }
             }
         }
-    }
+   
 
 
     

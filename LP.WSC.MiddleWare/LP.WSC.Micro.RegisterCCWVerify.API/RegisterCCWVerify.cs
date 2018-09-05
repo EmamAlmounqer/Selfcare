@@ -152,7 +152,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (CreditCardInfo != null)
                         {
                             DateTime expiryDate = DateTime.Parse(CreditCardInfo.ExpiryDate);
-                            string ExpiryDate = expiryDate.ToString("dd/MM/yyyy HH:mm:ss");
+                            string ExpiryDate = expiryDate.ToString("dd/MM/yyyy HH:mm:ss"); 
                             HttpClientContext.Add("Card_ExpiryDate", ExpiryDate);
                         }
                         userReg.IsSubscribed = true;

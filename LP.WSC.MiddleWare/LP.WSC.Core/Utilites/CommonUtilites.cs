@@ -2630,7 +2630,11 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         VerificationCode = 5,
         [EnumMember]
-        CreditTransfer=6
+        CreditTransfer=6,
+        [EnumMember]
+        ConfirmRegistrationOTP = 7,
+        [EnumMember]
+        ResetPasswordOTP=8
     }
 
     [Serializable]

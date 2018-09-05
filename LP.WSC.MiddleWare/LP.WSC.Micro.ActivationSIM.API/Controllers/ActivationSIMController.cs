@@ -89,8 +89,9 @@ namespace LP.WSC.Micro.ActivationSIM.API.Controllers
                 }
             }
         }
-        [Route("DeactivateSIM")]
+        [Route("Verification")]
         [HttpPost]
+        [Route("DeactivateSIM")]
         public booleanResult DeactivateSIM(string MSISDN, string reason)
         {
             var outParam = new Dictionary<string, object>();
