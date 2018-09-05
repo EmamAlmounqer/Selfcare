@@ -23,8 +23,8 @@ namespace LP.WSC.Core.SessionsManagement
     {
         private string[] inputParameterNames;
         private string[] outputParameterNames;
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"]?? "http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
-private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination";        
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"]?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
+private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger";        
         public ParameterInspection(string[] inputParameterNames, string[] outputParameterNames)
         {
             this.inputParameterNames = inputParameterNames;
@@ -168,13 +168,13 @@ private string NotificationAPIs = System.Configuration.ConfigurationManager.AppS
                      }
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                     {
-                        CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)).GetAwaiter().GetResult();
+                        CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
                         postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)));
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
                     }
                     else
                     {
-                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, Convert.ToInt32(ResponseCode)));
+                        Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
                     }
                 }
             }
@@ -366,7 +366,7 @@ private string NotificationAPIs = System.Configuration.ConfigurationManager.AppS
             return "127.0.0.1";
         }
 
-        private async Task<bool> CallNotification(string apiName, PostEventData postEventData,string uniqueDeviceId, int responseStatusCode = 8, int systemCallerId = 1)
+        private async Task<bool> CallNotification(string apiName, PostEventData postEventData,string uniqueDeviceId, string responseStatusCode = "8", int systemCallerId = 1)
         {
             using (WSCEntities db = new WSCEntities())
             {
