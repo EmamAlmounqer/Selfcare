@@ -145,6 +145,10 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
     [DataContract]
     public class ConfirmationResponse : ReturnResponse
     {
+        public ConfirmationResponse()
+        {
+            Extras = new List<Extra>();
+        }
         [DataMember]
         public List<SavedPlan> SavedPlans { set; get; }
         [DataMember] public List<Extra> Extras { get; set; }

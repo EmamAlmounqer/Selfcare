@@ -136,7 +136,8 @@ namespace LP.WSC.Micro.Extras
 
                 if (lstCustomerAddOns.Count > 0)
                 {
-                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = d.Value })));
+                    decimal rechargeValue = 0m;
+                    lstCustomerAddOns.ForEach(p => p.UserSelectedAddOnsDetails.ToList().ForEach(d => selection.Extras.Add(new Extra() { Type = d.AddOn.AddOnType.Name, Value = d.Value, Price = (d.AddOn.Price == 0 && decimal.TryParse(d.Value, out rechargeValue) ? rechargeValue : d.AddOn.Price) })));
                 }
             }
 
@@ -163,7 +164,8 @@ namespace LP.WSC.Micro.Extras
 
                 if (objSingupAddOns != null && objSingupAddOns.UserSelectedAddOnsDetails.Count > 0)
                 {
-                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price }));
+                    decimal rechargeValue = 0m;
+                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price) }));
 
 
                     var priceBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
@@ -193,7 +195,7 @@ namespace LP.WSC.Micro.Extras
             decimal amount = 0.0m;
 
             var summaryResponse = Summary();
-            if(!summaryResponse.Response.IsSuccess)
+            if (!summaryResponse.Response.IsSuccess)
             {
                 result.Response = summaryResponse.Response;
                 return result;
