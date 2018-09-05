@@ -15,7 +15,7 @@ namespace LP.WSC.Micro.ExternalApis
 {
     public class SCExternalApis : ISCExternalApis
     {
-        private static string _baseAutorechargeURL = ConfigurationManager.AppSettings["SCAPIBaseAutoRechargeURL"];
+        private static string _autoRechargeServiceURL = ConfigurationManager.AppSettings["AutoRechargeServiceURL"];
         /// <summary>
         /// if the email already registered
         /// </summary>
@@ -2780,12 +2780,18 @@ namespace LP.WSC.Micro.ExternalApis
 
                             DataAccess.UserCreditCard userCreditCard = null;
                             DataAccess.Threshold itemThreshold = null;
+                            LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse userCreditCardDetails = null;
 
                             if (triggerBalance == 10 || triggerBalance == 20)
                             {
                                 //Get credit card of the customer
                                 userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == bookedNumber.RegId && ccr.IsActive);
 
+                                if (userCreditCard != null && userCreditCard.ID > 0)
+                                {
+                                    //Get card details from payment gateway
+                                    userCreditCardDetails = (new PaymentGateWayAPIs()).GetSavedCard(userCreditCard.CreditID.ToString(), eCardBy.Id);
+                                }
                                 //check if the customer set auto recharge setting
                                 itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == bookedNumber.RegId);
                             }
@@ -2794,7 +2800,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 case 10:
 
 
-                                    if (userCreditCard == null || itemThreshold == null)
+                                    if (itemThreshold == null)
                                     {
                                         // auto-recharge is not there, send notification (DKN-63)
                                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.1");
@@ -2802,13 +2808,12 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
 
                                     // auto-recharge is there, check if the customer card support offline payment
-                                    var paymentgateway = new PaymentGateWayAPIs();
 
-                                    var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
-                                    if (cardInfo.CreditCardBlockedMethodID == 1)
+                                    if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
                                     {
                                         // send doesn't support offline notification (DKN-70)
                                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
+                                        return returnParam;
                                     }
 
                                     //do auto recharge
@@ -2827,10 +2832,13 @@ namespace LP.WSC.Micro.ExternalApis
 
                                 case 20:
 
-                                    if (userCreditCard == null || itemThreshold == null)
+                                    if (itemThreshold != null && userCreditCardDetails != null)
                                     {
-                                        // send doesn't support offline notification (DKN-62)
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
+                                        if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
+                                        {
+                                            // send doesn't support offline notification (DKN-69)
+                                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
+                                        }
                                     }
 
                                     break;
@@ -2880,7 +2888,7 @@ namespace LP.WSC.Micro.ExternalApis
         private int TriggerAutoRecharge(string msisdn)
         {
             int responseCode = 0;
-            var client = new RestClient(string.Format(_baseAutorechargeURL, msisdn));
+            var client = new RestClient(string.Format(_autoRechargeServiceURL, msisdn));
             var request = new RestRequest(Method.GET);
             request.AddHeader("Sectokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
             request.AddHeader("Userip", "00.1.0.0");

@@ -15,7 +15,7 @@ namespace LP.WSC.Core.NotificationIntegration
 {
     public class NotificationWrapper
     {
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
         public bool  UpdateCustomerPreferences( NotificationContract.UpdateCustomerPreferencesRequest objUpdateCustomerPreferencesRequest)
         {
