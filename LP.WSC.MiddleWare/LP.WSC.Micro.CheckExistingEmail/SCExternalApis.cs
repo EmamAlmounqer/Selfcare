@@ -2795,9 +2795,9 @@ namespace LP.WSC.Micro.ExternalApis
                                 //check if the customer set auto recharge setting
                                 itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == bookedNumber.RegId);
                             }
-                            switch (triggerBalance)
+                            switch (triggerBalance.ToString())
                             {
-                                case 10:
+                                case "10":
 
 
                                     if (itemThreshold == null)
@@ -2830,7 +2830,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
                                     break;
 
-                                case 20:
+                                case "20":
 
                                     if (itemThreshold != null && userCreditCardDetails != null)
                                     {

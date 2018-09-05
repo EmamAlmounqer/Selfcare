@@ -499,13 +499,30 @@
   </xs:complexType>
   <xs:element name="AddOns" nillable="true" type="tns:AddOns" />
   <xs:complexType name="IdVerificationResponse">
+    <xs:complexContent mixed="false">
+      <xs:extension base="tns:MainResponse">
+        <xs:sequence>
+          <xs:element minOccurs="0" name="CustomerStatus" type="xs:int" />
+          <xs:element minOccurs="0" name="Isverified" type="xs:boolean" />
+          <xs:element minOccurs="0" name="LastDate" nillable="true" type="xs:dateTime" />
+        </xs:sequence>
+      </xs:extension>
+    </xs:complexContent>
+  </xs:complexType>
+  <xs:element name="IdVerificationResponse" nillable="true" type="tns:IdVerificationResponse" />
+  <xs:complexType name="MainResponse">
     <xs:sequence>
       <xs:element minOccurs="0" name="Code" nillable="true" type="xs:string" />
-      <xs:element minOccurs="0" name="CustomerStatus" type="xs:int" />
-      <xs:element minOccurs="0" name="Isverified" type="xs:boolean" />
-      <xs:element minOccurs="0" name="LastDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="Message" nillable="true" type="xs:string" />
     </xs:sequence>
   </xs:complexType>
-  <xs:element name="IdVerificationResponse" nillable="true" type="tns:IdVerificationResponse" />
+  <xs:element name="MainResponse" nillable="true" type="tns:MainResponse" />
+  <xs:complexType name="ActivationDetailsResponse">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="CRMAccountID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="CRMCustomerID" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ActivationDetailsResponse" nillable="true" type="tns:ActivationDetailsResponse" />
 </xs:schema>

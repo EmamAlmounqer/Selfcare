@@ -24,4 +24,27 @@ namespace LP.WSC.Micro.DataContact.CheckEmail
         [DataMember]
         public string Name { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class CheckMSISDNResponse : ReturnResponse
+    {
+        public CheckMSISDNResponse()
+        {
+            Status = new CheckMSISDNStatus();
+        }
+        [DataMember]
+        public CheckMSISDNStatus Status { set; get; }
+    }
+    [Serializable]
+    [DataContract]
+    public class CheckMSISDNStatus
+    {
+        [DataMember]
+        public int? Code { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+    }
 }

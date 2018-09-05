@@ -16,12 +16,6 @@ D:\MVP\Selfcare\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.Send
 D:\MVP\Selfcare\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.csproj.CoreCompileInputs.cache
 D:\MVP\Selfcare\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
 D:\MVP\Selfcare\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll.config
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.csprojResolveAssemblyReference.cache
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
-D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\class\obj\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
 D:\MVP\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll.config
 D:\MVP\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.dll
 D:\MVP\LP.WSC.MiddleWare\class\bin\Debug\LP.WSC.Micro.DataContract.SendEmailPRTGAndCriticalError.pdb
