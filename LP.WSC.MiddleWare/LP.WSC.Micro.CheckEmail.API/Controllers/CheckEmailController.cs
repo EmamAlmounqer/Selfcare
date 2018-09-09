@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
         /// <returns></returns>
         [Route("Email")]
         [HttpPost]
-        public CheckEmailResponse Email([FromUri]string email)
+        public CheckEmailResponse Email(string email)
         {
             var param = new Dictionary<string, object>();
             param.Add("email", email);
@@ -104,13 +104,14 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
                 }
             }
         }
+        [Route("MSISDN")]
         [HttpPost]
-        public CheckEmailResponse MSISDN([FromUri]string email)
+        public CheckMSISDNResponse MSISDN(string msisdn)
         {
             var param = new Dictionary<string, object>();
-            param.Add("email", email);
+            param.Add("msisdn", msisdn);
             var outParam = new Dictionary<string, object>();
-            CheckEmailResponse returnParam = new CheckEmailResponse();
+            CheckMSISDNResponse returnParam = new CheckMSISDNResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -118,9 +119,9 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
                 {
                     using (CheckEmailOpreation checkEmailOpreation = new CheckEmailOpreation())
                     {
-                        returnParam = checkEmailOpreation.CheckEmail(email);
+                        returnParam = checkEmailOpreation.CheckMSISDN(msisdn);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "CheckEmail");
+                        audit.NotifyOutputParameters(outParam, "", "Checkmsisdn");
                         //return returnParam;
                     }
                 }

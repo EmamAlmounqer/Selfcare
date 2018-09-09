@@ -1656,6 +1656,18 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="ScannedDocumentPageID" Type="nvarchar" MaxLength="50" />
         </EntityType>
+        <EntityType Name="VerificationOTP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
+          <Property Name="Code" Type="nvarchar" MaxLength="10" />
+          <Property Name="CodeDateTime" Type="datetime" />
+          <Property Name="ExpiryDate" Type="datetime" />
+          <Property Name="Status" Type="int" />
+          <Property Name="UpdateTime" Type="datetime" />
+        </EntityType>
         <EntityType Name="VerifyEmail">
           <Key>
             <PropertyRef Name="ID" />
@@ -2910,18 +2922,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_UserSelectedAddOnsDetails_AddOnDetails">
-          <End Role="AddOnDetails" Type="Self.AddOnDetails" Multiplicity="0..1" />
-          <End Role="UserSelectedAddOnsDetails" Type="Self.UserSelectedAddOnsDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AddOnDetails">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UserSelectedAddOnsDetails">
-              <PropertyRef Name="AddOnDetailID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
           <End Role="UserSelectedAddOns" Type="Self.UserSelectedAddOns" Multiplicity="1" />
           <End Role="UserSelectedAddOnsDetails" Type="Self.UserSelectedAddOnsDetails" Multiplicity="*" />
@@ -3159,6 +3159,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="VanityLevels" EntityType="Self.VanityLevels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Verification" EntityType="Self.Verification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VerificationDetails" EntityType="Self.VerificationDetails" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VerificationOTP" EntityType="Self.VerificationOTP" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VerifyEmail" EntityType="Self.VerifyEmail" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WebToolLog" EntityType="Self.WebToolLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WhiteListEmails" EntityType="Self.WhiteListEmails" Schema="dbo" store:Type="Tables" />
@@ -3609,10 +3610,6 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           </AssociationSet>
           <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOn" Association="Self.FK_UserSelectedAddOnsDetails_AddOn">
             <End Role="AddOn" EntitySet="AddOn" />
-            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOnDetails" Association="Self.FK_UserSelectedAddOnsDetails_AddOnDetails">
-            <End Role="AddOnDetails" EntitySet="AddOnDetails" />
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="Self.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
@@ -4234,6 +4231,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
+          <EntitySet Name="VerificationOTP" EntityType="VMWSCModel.VerificationOTP" />
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -7456,6 +7454,18 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="VerificationOTP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Code" Type="String" MaxLength="10" FixedLength="false" Unicode="true" />
+          <Property Name="CodeDateTime" Type="DateTime" Precision="3" />
+          <Property Name="ExpiryDate" Type="DateTime" Precision="3" />
+          <Property Name="Status" Type="Int32" />
+          <Property Name="UpdateTime" Type="DateTime" Precision="3" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9297,6 +9307,19 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
                 <ScalarProperty Name="AddOnDetailID" ColumnName="AddOnDetailID" />
                 <ScalarProperty Name="AddOnID" ColumnName="AddOnID" />
                 <ScalarProperty Name="UserSelectedAddOnID" ColumnName="UserSelectedAddOnID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VerificationOTP">
+            <EntityTypeMapping TypeName="VMWSCModel.VerificationOTP">
+              <MappingFragment StoreEntitySet="VerificationOTP">
+                <ScalarProperty Name="UpdateTime" ColumnName="UpdateTime" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="CodeDateTime" ColumnName="CodeDateTime" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

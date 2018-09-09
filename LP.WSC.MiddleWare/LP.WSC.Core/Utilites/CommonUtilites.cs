@@ -2632,7 +2632,7 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         CreditTransfer=6,
         [EnumMember]
-        ConfirmRegistrationOTP = 7,
+        SendOTPCodeToMSISDN = 7,
         [EnumMember]
         ResetPasswordOTP=8
     }

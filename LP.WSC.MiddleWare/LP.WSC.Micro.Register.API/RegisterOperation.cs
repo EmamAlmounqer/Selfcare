@@ -189,8 +189,8 @@ namespace LP.WSC.Micro.Register.API
                 using (WSCEntities db = new WSCEntities())
                 {
 
-                    var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus== 3 );
-                    var user = db.Registration.FirstOrDefault(y => y.ID==user1.RegId);
+                    var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
+                    var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
                     if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
                     {
                         regId = user.ID;
@@ -221,21 +221,93 @@ namespace LP.WSC.Micro.Register.API
 
 
                         #endregion --------- Save Registration OTP and Generate verficationCode ----------
-                        
+
 
                         HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
                         HttpClientContext.Add("VerficationCode", verficationCode);
 
                         return (new ValidationMsg())[ResponseCode.Success].Result;
 
                     }
 
-                return (new ValidationMsg())[ResponseCode.FAILED].Result;
+                    return (new ValidationMsg())[ResponseCode.ThisNumberAlreadyRegistered].Result;
 
                 }
 
 
-               
+
+
+            }
+            return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+
+        }
+
+        public ResponseResult SendOTPCodeToMSISDN(string MSISDN)
+        {
+            int regId;
+            string verficationCode = string.Empty;
+            NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
+            ResponseResult Response = new ResponseResult();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+
+            int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
+            if (customerDetails == 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
+                    var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
+                    if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
+                    {
+                        regId = user.ID;
+
+                        #region --------- Save Registration OTP and Generate verficationCode ----------
+
+
+                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP);
+                        if (ExistVerification != null)
+                            verficationCode = ExistVerification.Code;
+                        else
+                        {
+                            verficationCode = CommonUtilites.GeneratePin();
+                            //ADD RECORD TO VERFICATION TABLE
+                            Verification verficationTbl = (new Verification
+                            {
+                                RegID = regId,
+                                Code = verficationCode,
+                                CodeDateTime = DateTime.Now,
+                                MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP,
+                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                                Status = 1
+                            });
+                            db.Verification.Add(verficationTbl);
+                            db.SaveChanges();
+                        }
+
+
+
+                        #endregion --------- Save Registration OTP and Generate verficationCode ----------
+
+
+                        HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                        HttpClientContext.Add("VerficationCode", verficationCode);
+
+                        return (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    }
+
+                    return (new ValidationMsg())[ResponseCode.ThisNumberAlreadyRegistered].Result;
+
+                }
+
+
+
 
             }
             return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -244,4 +316,4 @@ namespace LP.WSC.Micro.Register.API
     }
 }
 
-    
+

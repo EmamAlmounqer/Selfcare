@@ -523,6 +523,9 @@
     <Compile Include="VerificationDetails.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="VerificationOTP.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="VerifyEmail.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
