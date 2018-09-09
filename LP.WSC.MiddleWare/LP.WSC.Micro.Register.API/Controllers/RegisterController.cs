@@ -247,141 +247,194 @@ namespace LP.WSC.Micro.Register.API.Controllers
             }
         }
 
-        [Route("ConfirmRegistrationOTP")]
+        //[Route("ConfirmRegistrationOTP")]
+        //[HttpPost]
+        //public booleanResult ConfirmRegistrationOTP(string MSISDN)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object>();
+        //    param.Add("MSISDN", MSISDN);
+        //    booleanResult returnParam = new booleanResult();
+        //    WebAPIResponse faildresponse;
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            RegisterOperation _sendregistrationOTP = new RegisterOperation();
+        //            returnParam.Response = _sendregistrationOTP.ConfirmRegistrationOTP(MSISDN);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "ConfirmRegistrationOTP");
+        //            // return returnParam;
+
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = ex.Message;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //        }
+
+        //        if (returnParam.Response.Code == 8)
+        //            return SendResponse(returnParam, HttpStatusCode.OK);
+        //        else
+        //        {
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //            return returnParam;
+        //        }
+        //    }
+        //}
+
+        //[Route("SendOTPCodeToMSISDN")]
+        //[HttpPost]
+        //public booleanResult SendOTPCodeToMSISDN(string MSISDN)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object>();
+        //    param.Add("MSISDN", MSISDN);
+        //    booleanResult returnParam = new booleanResult();
+        //    WebAPIResponse faildresponse;
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            RegisterOperation _sendregistrationOTP = new RegisterOperation();
+        //            returnParam.Response = _sendregistrationOTP.SendOTPCodeToMSISDN(MSISDN);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "ConfirmRegistrationOTP");
+        //            // return returnParam;
+
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = ex.Message;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //        }
+
+        //        if (returnParam.Response.Code == 8)
+        //            return SendResponse(returnParam, HttpStatusCode.OK);
+        //        else
+        //        {
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //            return returnParam;
+        //        }
+        //    }
+        //}
+        [Route("RegisterByMSISDN")]
         [HttpPost]
-        public booleanResult ConfirmRegistrationOTP(string MSISDN)
+        public booleanResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang, string ChannelID, string DeviceID)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
+            param.Add("password", password);
+            param.Add("lang", lang ?? string.Empty);
+            param.Add("ChannelID", ChannelID ?? string.Empty);
+            param.Add("DeviceID", DeviceID ?? string.Empty);
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-                    RegisterOperation _sendregistrationOTP = new RegisterOperation();
-                    returnParam.Response = _sendregistrationOTP.ConfirmRegistrationOTP(MSISDN);
+                    RegisterOperation wscOperation = new RegisterOperation();
+
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ConfirmRegistrationOTP");
+                    audit.NotifyOutputParameters(outParam, "", "RegisterBYMSISDN");
+                    returnParam = wscOperation.RegisterByMSISDN(MSISDN, Email, password, OTP, lang, ChannelID, DeviceID);
                     // return returnParam;
 
                 }
-                catch (FaultException ex)
+                catch (Exception ex)
+
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = ex.Message;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (UnAuthorizedException e)
-                {
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (Exception ex)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                }
+                    //booleanResult result = new booleanResult();
+                    //LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //return result;
 
-                if (returnParam.Response.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
-                else
-                {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    return returnParam;
-                }
-            }
-        }
-
-        [Route("SendOTPCodeToMSISDN")]
-        [HttpPost]
-        public booleanResult SendOTPCodeToMSISDN(string MSISDN)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object>();
-            param.Add("MSISDN", MSISDN);
-            booleanResult returnParam = new booleanResult();
-            WebAPIResponse faildresponse;
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    RegisterOperation _sendregistrationOTP = new RegisterOperation();
-                    returnParam.Response = _sendregistrationOTP.SendOTPCodeToMSISDN(MSISDN);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ConfirmRegistrationOTP");
-                    // return returnParam;
 
                 }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (UnAuthorizedException e)
-                {
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
-                }
-                catch (Exception ex)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                }
-
                 if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
