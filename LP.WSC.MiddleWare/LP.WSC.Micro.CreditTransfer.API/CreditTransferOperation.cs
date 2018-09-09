@@ -291,10 +291,12 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
                         return transferResult;
                     }
-                
-              
-                  
-                  
+                //Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer).OrderByDescending(p => p.ID).FirstOrDefault();
+                //if (verficationTbl != null)
+
+
+
+
                 }
                     int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
                     transferResult.NewWalletBalance =Convert.ToDecimal(accountData.Balance);
