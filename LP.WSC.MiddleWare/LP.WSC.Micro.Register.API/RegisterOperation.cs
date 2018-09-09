@@ -168,5 +168,102 @@ namespace LP.WSC.Micro.Register.API
                 return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
             }
         }
+
+        public booleanResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang, string ChannelID, string DeviceID)
+        {
+            Registration reg = new Registration();
+            Registration regUsingDeviceID = null;
+            int RegistarionId = 0;
+            booleanResult result = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    //AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
+                    //if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                    //    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //    return result;
+                    //}
+                    //reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
+                    //if (reg == null)
+                    //{
+
+                    //check verificatioon otp
+
+                    //check email
+                    Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+
+                    Core.ActvationService.ActivationDetailsResponse activationResponse = client.GetActivationDetails(MSISDN);
+                    if (!string.IsNullOrEmpty(activationResponse.CRMCustomerID))
+                    {
+                        reg = new Registration()
+                        {
+                            Email = Email,
+                            AcountStatus = (int)StatusCode.RegisteredInWSC,
+                            DateTime = DateTime.Now,
+                            IsActive = true,
+                            ChannelID = ChannelID,
+                            Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                            DeviceId = DeviceID,
+                            AccountNumber = activationResponse.CRMAccountID,
+                            CustomerID = activationResponse.CRMCustomerID
+                        };
+                        reg.Booked_Numbers.Add(
+                            new Booked_Numbers()
+                            {
+                                BookedNumber = MSISDN,
+                                BookingStatus = (int)BookingQueueStatus.RequestedAndActivated,
+                                ReservationStatus = (int)ReservationType.commit,
+                                Email = Email,
+                                RedemptionTime = DateTime.Now
+                            }
+                        );
+                        db.Registration.Add(reg);
+                        db.SaveChanges();
+                        RegistarionId = reg.ID;
+                    }
+                    else
+                    {
+                        result.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                        return result;
+                    }
+
+                    //if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                    //{
+                    //    reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
+                    //    reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                    //}
+                    //else
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                    //    result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                    //    return result;
+                    //}
+
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    result.Response = validationMsg[ResponseCode.LpGeneralerror].Result;
+                    return result;
+                }
+                string BookedNumber = string.Empty;
+                if (regUsingDeviceID != null)
+                {
+                    Booked_Numbers number = regUsingDeviceID.Booked_Numbers.FirstOrDefault(p => p.RegId == regUsingDeviceID.ID && p.ReservationStatus == (int)ReservationType.initial);
+                    if (number != null)
+                        BookedNumber = number.BookedNumber;
+                    HttpClientContext.Add("BookedNumber", BookedNumber);
+                }
+                CommonUtilites.UpdateNotification(reg.ID, Email, "Register");
+                //CommonUtilites.CallNotification("Register", null, Email, "Register");
+            }
+            HttpClientContext.Add("uniqueDeviceId", DeviceID);
+            result.Response = validationMsg[ResponseCode.Success].Result;
+            return result;
+        }
     }
 }

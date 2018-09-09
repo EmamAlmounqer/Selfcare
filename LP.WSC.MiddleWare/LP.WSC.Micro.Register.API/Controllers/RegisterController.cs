@@ -246,5 +246,58 @@ namespace LP.WSC.Micro.Register.API.Controllers
                 }
             }
         }
+        [Route("RegisterByMSISDN")]
+        [HttpPost]
+        public booleanResult RegisterByMSISDN(string MSISDN, string password, string lang, string ChannelID, string DeviceID)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN);
+            param.Add("password", password);
+            param.Add("lang", lang ?? string.Empty);
+            param.Add("ChannelID", ChannelID ?? string.Empty);
+            param.Add("DeviceID", DeviceID ?? string.Empty);
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    RegisterOperation wscOperation = new RegisterOperation();
+
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "RegisterBYMSISDN");
+                    returnParam = wscOperation.RegisterByMSISDN(MSISDN, password, lang, ChannelID, DeviceID);
+                    // return returnParam;
+
+                }
+                catch (Exception ex)
+
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    //booleanResult result = new booleanResult();
+                    //LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //return result;
+
+
+                }
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
     }
 }
