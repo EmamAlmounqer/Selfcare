@@ -7,6 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.Customer;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.Customer.API
 {
@@ -134,23 +135,29 @@ namespace LP.WSC.Micro.Customer.API
             return Response;
         }
 
-        public ValidateMSISDNResponse ValidateMSISDN(string MSISDN) {
+        public ValidateMSISDNResponse ValidateMSISDN(string MSISDN)
+        {
             CustomerData customerDataDetails;
-            ValidateMSISDNResponse Response =new ValidateMSISDNResponse();
-            int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
-            if (customerDetails != 0)
+            ValidateMSISDNResponse Response = new ValidateMSISDNResponse();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
             {
-          
-                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                return Response;
-
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
-            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            return Response;
-
-
-
-
-        }
+           
+            int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
+                        if (customerDetails != 0)
+                           {
+               
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                                return Response;
+                
+                            }
+           Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                       return Response;
+           
+           
+           
+           
+                   }
     }
 }

@@ -36,7 +36,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+<DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -45,7 +45,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
+<DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -140,6 +140,7 @@
     </Content>
     <Content Include="LoggingConfiguration.config" />
     <None Include="Properties\PublishProfiles\ESBSubscrber.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -167,6 +168,10 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContact.NBOCommitReservation\LP.WSC.Micro.DataContact.NBO.CommitReservation.csproj">
       <Project>{f8c4ecd7-8027-4dd9-8bdf-51e209f78c6b}</Project>
       <Name>LP.WSC.Micro.DataContact.NBO.CommitReservation</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentManagement\LP.WSC.Micro.DataContract.PaymentManagement.csproj">
+      <Project>{810f1d69-2065-464a-aff1-dfeda1455ae9}</Project>
+      <Name>LP.WSC.Micro.DataContract.PaymentManagement</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.CommitReservation\LP.WSC.Micro.NBO.CommitReservation.csproj">
       <Project>{e05ff71b-e269-415a-aba6-e0ce49a8a5a2}</Project>

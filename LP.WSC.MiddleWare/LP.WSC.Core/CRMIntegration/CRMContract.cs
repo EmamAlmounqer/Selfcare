@@ -37,7 +37,10 @@ namespace LP.WSC.Core.CRMIntegration
             StatusCode = (int)CRMEnums.CRM_Response.Failed;
         }
     }
-
+   public class SendRegistrationOTP
+    {
+        public int StatusCode { get; set; }
+    }
     public class UpdateSubscriptionResponse
     {
         public int StatusCode { get; set; }

@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         private string _VVIP_ProductCategoryValue = ConfigurationManager.AppSettings["VVIP_ProductCategoryValue"];
         private string _productCategoryKey = ConfigurationManager.AppSettings["ProductCategoryKey"];
         private bool _SREWrapperFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SREWrapperFlag"] ?? "false");
+        private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
 
 
 
@@ -150,6 +151,7 @@ namespace LP.WSC.Micro.CheckEmail.API
 
         public CheckMSISDNResponse CheckMSISDN(string MSISDN)
         {
+            string verficationCode = string.Empty;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckMSISDNResponse checkmsisdnresp = new CheckMSISDNResponse()
             {
@@ -162,11 +164,11 @@ namespace LP.WSC.Micro.CheckEmail.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                var BookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber.Equals(MSISDN, StringComparison.CurrentCultureIgnoreCase) && z.ReservationStatus == (int)ReservationType.commit).LastOrDefault();
+                var BookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber.Equals(MSISDN, StringComparison.CurrentCultureIgnoreCase) && z.ReservationStatus == (int)ReservationType.commit).FirstOrDefault();
 
                 if (BookedNumber != null)
                 {
-                    var user = db.Registration.Where(z => z.ID.Equals(BookedNumber.ID) && z.IsActive == true).FirstOrDefault();
+                    var user = db.Registration.Where(z => z.ID == BookedNumber.RegId && z.IsActive == true).FirstOrDefault();
 
                     if (user != null)
                     {
@@ -222,6 +224,30 @@ namespace LP.WSC.Micro.CheckEmail.API
                     if (!string.IsNullOrEmpty(response.CRMCustomerID))
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+
+
+                        VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN);
+                        if (ExistVerification != null)
+                            verficationCode = ExistVerification.Code;
+                        else
+                        {
+                            verficationCode = CommonUtilites.GeneratePin();
+                            //ADD RECORD TO VERFICATION TABLE
+                            VerificationOTP verficationOTPTbl = (new VerificationOTP
+                            {
+                                MSISDN = MSISDN,
+                                Code = verficationCode,
+                                CodeDateTime = DateTime.Now,
+                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                                Status = 1
+                            });
+                            db.VerificationOTP.Add(verficationOTPTbl);
+                            db.SaveChanges();
+                        }
+
+                        HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                        HttpClientContext.Add("VerficationCode", verficationCode);
 
                     }
                     else

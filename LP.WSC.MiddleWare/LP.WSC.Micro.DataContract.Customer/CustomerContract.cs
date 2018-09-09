@@ -182,6 +182,14 @@ namespace LP.WSC.Micro.DataContract.Customer
             ProductPaymentMethods = new List<ProductPaymentMethod>();
         }
     }
+
+    //[Serializable]
+    //[DataContract]
+    //public class ValidateMSISDNResponse : ReturnResponse
+    //{
+
+    //}
+   
     [DataContract]
     [Serializable]
     public class ProductPaymentMethod

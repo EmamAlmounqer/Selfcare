@@ -170,5 +170,6 @@ namespace LP.WSC.DataAccess
         public DbSet<AddOnType> AddOnType { get; set; }
         public DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         public DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
+        public DbSet<VerificationOTP> VerificationOTP { get; set; }
     }
 }

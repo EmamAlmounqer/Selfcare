@@ -1061,6 +1061,12 @@ namespace LP.WSC.Micro.Login.API
                 userdata.FlowStatus = (int)CommonUtilites.GetFlowStatusLight(user.ID, out CustomerData);
                 userdata.isSocialLogin = false;
                 logindata.Profile = userdata;
+                if (userdata.FirstName == null && userdata.LastName == null)
+                {
+                    userdata.FirstName = string.Empty;
+                    userdata.LastName = string.Empty;
+                }
+              
                 logindata.Profile.UID = GetRegIdByDeviceId(deviceId);
                 logindata.SessionID = logindata.ValidationResponse.SessionID;
                 logindata.SessionID = NewSessionId;
@@ -1072,6 +1078,7 @@ namespace LP.WSC.Micro.Login.API
                 ClientContext.Instance.Add("IsConnected", "True");
                 ClientContext.Instance.Add("IsSocialLogin", "False");
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
+              
                 return logindata;
             }
         }

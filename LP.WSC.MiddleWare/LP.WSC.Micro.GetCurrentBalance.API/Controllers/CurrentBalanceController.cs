@@ -9,13 +9,23 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetCurrentBalance;
 using VMSA.Common.AuditLog;
+using Swashbuckle.Swagger.Annotations;
+
 namespace LP.WSC.Micro.GetCurrentBalance.API.Controllers
 {
     [RoutePrefix("")]
     public class CurrentBalanceController : ApiControllerMaster
     {
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>
         [Route("Current")]
         [HttpGet]
+        [SwaggerResponse(575, "Transfer to is not a VM customer")]
+        [SwaggerResponse(576, "Amount to be transfered is greated than wallet")]
+        [SwaggerResponse(577, "Amount is not allowed")]
         public CurrentBalanceResponse Current(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();

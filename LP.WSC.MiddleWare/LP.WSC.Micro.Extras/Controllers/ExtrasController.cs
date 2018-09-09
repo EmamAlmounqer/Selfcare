@@ -126,11 +126,11 @@ namespace LP.WSC.Micro.Extras.Controllers
                     using (ExtrasOperation Selection = new ExtrasOperation())
                     {
 
-                        //returnParam.Response = CreditTransferOperation.Verification(request.Amount, request.TransferTo);
+                       
                         boolResult = ExtrasOperation.SetSelection(request);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Selection");
-                        boolResult.Response.Code = 8;
+                       
                     }
 
                 }

@@ -10,12 +10,9 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.CreditTransfer;
 using LP.WSC.Core.SessionsManagement;
-
-
 namespace LP.WSC.Micro.CreditTransfer.API.Controllers
 {
     [RoutePrefix("")]
-
     public class CreditTransferController : ApiControllerMaster
     {
         /// <summary>
@@ -36,7 +33,6 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
             param.Add("transferTo", request.TransferTo);
             var outParam = new Dictionary<string, object>();
 
-           
             VerificationResult boolResult = new VerificationResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
@@ -45,18 +41,15 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                 {
                     using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
                     {
-
-                       boolResult = creditTransferOperation.Verification(request);
+                        boolResult = creditTransferOperation.Verification(request);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Verification");
                         //boolResult.Response.Code = 8;
                     }
-
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = boolResult.Response.Code;
@@ -92,11 +85,9 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                 {
                     audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
-
                 if (boolResult.Response.Code == 8)
                     return SendResponse(boolResult, HttpStatusCode.OK);
                 else
@@ -108,7 +99,6 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                     return boolResult;
                 }
             }
-
         }
         /// <summary>
         /// Validate the credit transfer params without sending OTP. Its input is optional, so the passed values would be validated.
@@ -121,14 +111,12 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         //[APIResponse(576, "Amount to be transfered is greated than wallet")]
         //[APIResponse(577, "Amount is not allowed")]
         //public ValidatenResult Validate(CreditTransferOTPRequest request)
-       
+
         //{
         //    var param = new Dictionary<string, object>();
         //    param.Add("amount", request.Amount);
         //    param.Add("transferTo", request.TransferTo);
         //    var outParam = new Dictionary<string, object>();
-
-
         //    ValidatenResult boolResult = new ValidatenResult();
         //    WebAPIResponse faildresponse;
         //    using (Audit audit = new Audit(param, () => boolResult))
@@ -137,18 +125,15 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         //        {
         //            using (CreditTransferOperation creditTransferOperation = new CreditTransferOperation())
         //            {
-
         //                boolResult = creditTransferOperation.Validate(request);
         //                outParam.Add("boolResult", boolResult);
         //                audit.NotifyOutputParameters(outParam, "", "Validate");
         //                boolResult.Response.Code = 8;
         //            }
-
         //        }
         //        catch (FaultException ex)
         //        {
         //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-
         //            boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
         //            faildresponse = new WebAPIResponse();
         //            faildresponse.ErrorCode = boolResult.Response.Code;
@@ -184,11 +169,9 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
         //        {
         //            audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
         //            LP.WSC.Core.Logs.Logs.Error(ex, null);
-
         //            boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
         //            LP.WSC.Core.Logs.Logs.Error(ex, null);
         //        }
-
         //        if (boolResult.Response.Code == 8)
         //            return SendResponse(boolResult, HttpStatusCode.OK);
         //        else
@@ -219,7 +202,6 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
             param.Add("transferTo", request.TransferTo);
             param.Add("verificatinCode", request.VerificationCode);
             var outParam = new Dictionary<string, object>();
-
             TransferResult boolResult = new TransferResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
@@ -228,18 +210,15 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                 {
                     using (CreditTransferOperation TransferOperation = new CreditTransferOperation())
                     {
-
                         boolResult = TransferOperation.Transfer(request);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Verification");
-                        
-                    }
 
+                    }
                 }
                 catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = boolResult.Response.Code;
@@ -275,11 +254,9 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                 {
                     audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-
                     boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
-
                 if (boolResult.Response.Code == 8)
                     return SendResponse(boolResult, HttpStatusCode.OK);
                 else
@@ -291,8 +268,6 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                     return boolResult;
                 }
             }
-
         }
     }
 }
-

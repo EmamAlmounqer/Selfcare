@@ -404,7 +404,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     {
                         if (verficationTbl.ExpiryDate > DateTime.Now && verficationTbl.Status == 1)
                         {
-                            if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCodeForVVIP)
+                            if (verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode || verficationTbl.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode)
                             {
                                 verficationTbl.Registration.IsEmailVerified = true;
                                 db.SaveChanges();
@@ -569,7 +569,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
                 #region --------- Generate verficationCode ----------
 
-                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCodeForVVIP);
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.VerificationCode);
                 if (ExistVerification != null)
                     verficationCode = ExistVerification.Code;
                 else
@@ -581,7 +581,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         RegID = regId,
                         Code = verficationCode,
                         CodeDateTime = DateTime.Now,
-                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCodeForVVIP,
+                        MonitoredProcessID = (int)MonitoredProcesses.VerificationCode,
                         ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(_verficationCodeForVVIPExpiryPeriod)),
                         Status = 1
                     });
@@ -603,5 +603,49 @@ namespace LP.WSC.Micro.PasswordManagement.API
             result = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
+
+        public ResponseResult ResetPasswordOTP(string MSISDN)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                int regId;
+                string verficationCode = string.Empty;
+                ResponseResult Response = new ResponseResult();
+                var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
+                var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
+                //if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
+                //{
+                    regId = user.ID;
+                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
+                    if (ExistVerification != null)
+                        verficationCode = ExistVerification.Code;
+                    else
+                    {
+                        verficationCode = CommonUtilites.GeneratePin();
+                        //ADD RECORD TO VERFICATION TABLE
+                        Verification verficationTbl = (new Verification
+                        {
+                            RegID = regId,
+                            Code = verficationCode,
+                            CodeDateTime = DateTime.Now,
+                            MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP,
+                            ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                            Status = 1
+                        });
+                        db.Verification.Add(verficationTbl);
+                        db.SaveChanges();
+                    }
+                    HttpClientContext.Add("ResponseCode", "OTP");
+                    HttpClientContext.Add("VerficationCode", verficationCode);
+
+                    return (new ValidationMsg())[ResponseCode.Success].Result;
+
+                //}
+
+                return (new ValidationMsg())[ResponseCode.FAILED].Result;
+
+            }
+        }
     }
 }
+
