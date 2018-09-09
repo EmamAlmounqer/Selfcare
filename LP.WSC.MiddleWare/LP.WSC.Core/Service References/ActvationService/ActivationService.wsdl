@@ -439,6 +439,12 @@
   <wsdl:message name="IActivationService_UpdateEmail_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateEmailResponse" />
   </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDetails" />
+  </wsdl:message>
+  <wsdl:message name="IActivationService_GetActivationDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetActivationDetailsResponse" />
+  </wsdl:message>
   <wsdl:portType name="IActivationService">
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
@@ -715,6 +721,10 @@
     <wsdl:operation name="UpdateEmail">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/UpdateEmail" message="tns:IActivationService_UpdateEmail_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/UpdateEmailResponse" message="tns:IActivationService_UpdateEmail_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationDetails" message="tns:IActivationService_GetActivationDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationDetailsResponse" message="tns:IActivationService_GetActivationDetails_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IActivationService" type="tns:IActivationService">
@@ -1334,6 +1344,15 @@
     </wsdl:operation>
     <wsdl:operation name="UpdateEmail">
       <soap12:operation soapAction="http://tempuri.org/IActivationService/UpdateEmail" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetActivationDetails">
+      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDetails" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
                     returnParam.Response = wscOperation.ConfirmRegistrationEmail(Email, Key);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ConfirmRegistrationEmail");
-                   // return returnParam;
+                    // return returnParam;
                 }
 
                 catch (FaultException ex)
@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "Register");
                     returnParam = wscOperation.Register(Email, password, lang, ChannelID, DeviceID, isSocial);
-                   // return returnParam;
+                    // return returnParam;
 
                 }
                 catch (Exception ex)
@@ -147,10 +147,10 @@ namespace LP.WSC.Micro.Register.API.Controllers
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = ex.Message;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-        //booleanResult result = new booleanResult();
-        //LP.WSC.Core.Logs.Logs.Error(ex, null);
-        //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-        //return result;
+                    //booleanResult result = new booleanResult();
+                    //LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //return result;
 
 
                 }
@@ -190,7 +190,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
                     returnParam.Response = wscOperation.SendVerifyCodeToEmail(Email, RegistarionId, string.Empty);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "SendVerifyCodeToEmail");
-                   // return returnParam;
+                    // return returnParam;
 
                 }
                 catch (FaultException ex)

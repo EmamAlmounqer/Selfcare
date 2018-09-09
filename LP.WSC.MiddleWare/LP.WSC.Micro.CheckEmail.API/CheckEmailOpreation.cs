@@ -147,6 +147,95 @@ namespace LP.WSC.Micro.CheckEmail.API
                 }
             }
         }
+
+        public CheckMSISDNResponse CheckMSISDN(string MSISDN)
+        {
+            string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+            CheckMSISDNResponse checkmsisdnresp = new CheckMSISDNResponse()
+            {
+                Response = (new ValidationMsg())[ResponseCode.Success].Result
+            };
+            ResponseResult status = null;
+            RegexUtilities regUtil = new RegexUtilities();
+
+            string email = null;
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var BookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber.Equals(MSISDN, StringComparison.CurrentCultureIgnoreCase) && z.ReservationStatus == (int)ReservationType.commit).LastOrDefault();
+
+                if (BookedNumber != null)
+                {
+                    var user = db.Registration.Where(z => z.ID.Equals(BookedNumber.ID) && z.IsActive == true).FirstOrDefault();
+
+                    if (user != null)
+                    {
+                        email = user.Email;
+
+                        //if (DeviceId != null)
+                        //{
+                        //    new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, DeviceId, "CheckEmail")).Start();
+                        //}
+                        if (user != null && user.TerminationDate != null)
+                        {
+                            status = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+                        }
+                        else if (user.IsEmailVerified == false && string.IsNullOrEmpty(user.Password) && !SkipVerificationEmail)
+                        {
+                            status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
+                        }
+                        else if (!string.IsNullOrEmpty(user.Password))
+                        {
+                            status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                        }
+                        else
+                        {
+                            if (_SREWrapperFlag)
+                            {
+                                // because of this story(BA-8780)
+                                using (POPlanServices client = new POPlanServices())
+                                {
+                                    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                                    if (client.GetProductByCode(client.GetProductCode(user), out resultCode).ProductAttributes.Any(p => p.Key == _productCategoryKey && p.Value == _VVIP_ProductCategoryValue))
+                                    {
+                                        status = (new ValidationMsg())[ResponseCode.VVIP_PasswordIsNotSet].Result;
+                                    }
+                                    else
+                                    {
+                                        status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                            }
+
+                        }
+                    }
+                }
+                else
+                {
+                    Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+
+                    Core.ActvationService.ActivationDetailsResponse response = client.GetActivationDetails(MSISDN);
+                    if (!string.IsNullOrEmpty(response.CRMCustomerID))
+                    {
+                        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+
+                    }
+                    else
+                    {
+                        status = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                    }
+                }
+            }
+
+            checkmsisdnresp.Status.Code = status.Code;
+            checkmsisdnresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
+            checkmsisdnresp.Status.Email = email;
+            return checkmsisdnresp;
+        }
     }
     internal class APIResponse
     {

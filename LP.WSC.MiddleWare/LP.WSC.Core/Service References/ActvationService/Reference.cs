@@ -5627,24 +5627,16 @@ namespace LP.WSC.Core.ActvationService {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="IdVerificationResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="MainResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
     [System.SerializableAttribute()]
-    public partial class IdVerificationResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.IdVerificationResponse))]
+    public partial class MainResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CodeField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int CustomerStatusField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool IsverifiedField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.Nullable<System.DateTime> LastDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MessageField;
@@ -5671,6 +5663,44 @@ namespace LP.WSC.Core.ActvationService {
                 }
             }
         }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Message {
+            get {
+                return this.MessageField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
+                    this.MessageField = value;
+                    this.RaisePropertyChanged("Message");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="IdVerificationResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class IdVerificationResponse : LP.WSC.Core.ActvationService.MainResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CustomerStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsverifiedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> LastDateField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int CustomerStatus {
@@ -5710,16 +5740,71 @@ namespace LP.WSC.Core.ActvationService {
                 }
             }
         }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActivationDetailsResponse", Namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts")]
+    [System.SerializableAttribute()]
+    public partial class ActivationDetailsResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Message {
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CRMAccountIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CRMCustomerIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
-                return this.MessageField;
+                return this.extensionDataField;
             }
             set {
-                if ((object.ReferenceEquals(this.MessageField, value) != true)) {
-                    this.MessageField = value;
-                    this.RaisePropertyChanged("Message");
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CRMAccountID {
+            get {
+                return this.CRMAccountIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CRMAccountIDField, value) != true)) {
+                    this.CRMAccountIDField = value;
+                    this.RaisePropertyChanged("CRMAccountID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CRMCustomerID {
+            get {
+                return this.CRMCustomerIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CRMCustomerIDField, value) != true)) {
+                    this.CRMCustomerIDField = value;
+                    this.RaisePropertyChanged("CRMCustomerID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
                 }
             }
         }
@@ -6219,6 +6304,8 @@ namespace LP.WSC.Core.ActvationService {
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.VerifyVirginCustomerId))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.AddOns))]
         [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.IdVerificationResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.MainResponse))]
+        [System.ServiceModel.ServiceKnownTypeAttribute(typeof(LP.WSC.Core.ActvationService.ActivationDetailsResponse))]
         string ValidateGeoLocationTest(string dealerCode, object request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/ValidateGeoLocationTest", ReplyAction="http://tempuri.org/IActivationService/ValidateGeoLocationTestResponse")]
@@ -6273,6 +6360,12 @@ namespace LP.WSC.Core.ActvationService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/UpdateEmail", ReplyAction="http://tempuri.org/IActivationService/UpdateEmailResponse")]
         System.Threading.Tasks.Task UpdateEmailAsync(string MSISDN, string newEmail);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsResponse")]
+        LP.WSC.Core.ActvationService.ActivationDetailsResponse GetActivationDetails(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IActivationService/GetActivationDetails", ReplyAction="http://tempuri.org/IActivationService/GetActivationDetailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ActivationDetailsResponse> GetActivationDetailsAsync(string MSISDN);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -7742,6 +7835,14 @@ namespace LP.WSC.Core.ActvationService {
         
         public System.Threading.Tasks.Task UpdateEmailAsync(string MSISDN, string newEmail) {
             return base.Channel.UpdateEmailAsync(MSISDN, newEmail);
+        }
+        
+        public LP.WSC.Core.ActvationService.ActivationDetailsResponse GetActivationDetails(string MSISDN) {
+            return base.Channel.GetActivationDetails(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.ActvationService.ActivationDetailsResponse> GetActivationDetailsAsync(string MSISDN) {
+            return base.Channel.GetActivationDetailsAsync(MSISDN);
         }
     }
 }
