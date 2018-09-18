@@ -356,6 +356,11 @@ namespace LP.WSC.Micro.Login.API
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
             RegexUtilities regUtil = new RegexUtilities();
+            if(string.IsNullOrWhiteSpace(Email))
+            {
+                logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
+                return logindata;
+            }
             if (string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
             {
                 logindata.Response = validationMsg[ResponseCode.VirginDeviceIdShouldBeProvided].Result;
@@ -1066,7 +1071,7 @@ namespace LP.WSC.Micro.Login.API
                     userdata.FirstName = string.Empty;
                     userdata.LastName = string.Empty;
                 }
-              
+
                 logindata.Profile.UID = GetRegIdByDeviceId(deviceId);
                 logindata.SessionID = logindata.ValidationResponse.SessionID;
                 logindata.SessionID = NewSessionId;
@@ -1078,7 +1083,7 @@ namespace LP.WSC.Micro.Login.API
                 ClientContext.Instance.Add("IsConnected", "True");
                 ClientContext.Instance.Add("IsSocialLogin", "False");
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
-              
+
                 return logindata;
             }
         }
@@ -1134,18 +1139,20 @@ namespace LP.WSC.Micro.Login.API
 
         public string GetEmailByMSISD(string MSISDN)
         {
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+
             using (WSCEntities db = new WSCEntities())
             {
-                return db.Registration.Where(z => z.PrimaryMSISDN.Equals(MSISDN, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault().Email;
+               Booked_Numbers msisdn = db.Booked_Numbers.Where(z=>z.BookedNumber==MSISDN && z.ReservationStatus== (int)ReservationType.commit).FirstOrDefault();
+                if (msisdn!=null){
+                    var email = db.Registration.Where(z => z.ID == msisdn.RegId).FirstOrDefault().Email;
+                    return email;
+                }
 
-                //if (user != null)
-                //{
-                //    if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
-                //    {
-
-
-                //    }
-                //}
+                return null;
             }
         }
 

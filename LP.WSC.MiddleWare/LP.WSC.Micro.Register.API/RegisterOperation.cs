@@ -12,6 +12,9 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using RestSharp;
+using System.Web.Script.Serialization;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.Register.API
 {
@@ -104,7 +107,7 @@ namespace LP.WSC.Micro.Register.API
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                CommonUtilites.UpdateNotification(reg.ID, Email, "Register");
+                CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register");
                 //CommonUtilites.CallNotification("Register", null, Email, "Register");
             }
             HttpClientContext.Add("uniqueDeviceId", DeviceID);
@@ -239,12 +242,12 @@ namespace LP.WSC.Micro.Register.API
 
         //}
 
-        public booleanResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang, string ChannelID, string DeviceID)
+        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang, string ChannelID, string DeviceID)
         {
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
-            booleanResult result = new booleanResult();
+            ResponseResult result = new ResponseResult();
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -262,42 +265,91 @@ namespace LP.WSC.Micro.Register.API
                     //{
 
                     //check verificatioon otp
-
-                    //check email
-                    Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
-
-                    Core.ActvationService.ActivationDetailsResponse activationResponse = client.GetActivationDetails(MSISDN);
-                    if (!string.IsNullOrEmpty(activationResponse.CRMCustomerID))
+                    bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+                    string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
+                    VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN).FirstOrDefault();
+                    if ((allowTestOTP && TestOTP == OTP) || verficationOTPTbl != null)
                     {
-                        reg = new Registration()
+                        if ((allowTestOTP && TestOTP == OTP) || (verficationOTPTbl.Code == OTP && verficationOTPTbl.ExpiryDate > DateTime.Now && verficationOTPTbl.Status == 1))
                         {
-                            Email = Email,
-                            AcountStatus = (int)StatusCode.RegisteredInWSC,
-                            DateTime = DateTime.Now,
-                            IsActive = true,
-                            ChannelID = ChannelID,
-                            Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
-                            DeviceId = DeviceID,
-                            AccountNumber = activationResponse.CRMAccountID,
-                            CustomerID = activationResponse.CRMCustomerID
-                        };
-                        reg.Booked_Numbers.Add(
-                            new Booked_Numbers()
+
+
+                            IRestResponse response = null;
+                            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckApiURL"], Method.POST);
+                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            request.AddHeader("Channelid", ChannelID);
+                            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                            request.AddParameter("Email", Email, ParameterType.QueryString);
+
+                            response = client1.Execute(request);
+
+                            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                            if (checkResponse.ErrorCode == "-3")
                             {
-                                BookedNumber = MSISDN,
-                                BookingStatus = (int)BookingQueueStatus.RequestedAndActivated,
-                                ReservationStatus = (int)ReservationType.commit,
-                                Email = Email,
-                                RedemptionTime = DateTime.Now
+                                Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+
+                                Core.ActvationService.ActivationDetailsResponse activationResponse = client.GetActivationDetails(MSISDN);
+                                if (!string.IsNullOrEmpty(activationResponse.CRMCustomerID))
+                                {
+                                    reg = new Registration()
+                                    {
+                                        Email = Email,
+                                        AcountStatus = (int)StatusCode.RegisteredInWSC,
+                                        DateTime = DateTime.Now,
+                                        IsActive = true,
+                                        ChannelID = ChannelID,
+                                        Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                                        DeviceId = DeviceID,
+                                        AccountNumber = activationResponse.CRMAccountID,
+                                        CustomerID = activationResponse.CRMCustomerID
+                                    };
+                                    reg.Booked_Numbers.Add(
+                                        new Booked_Numbers()
+                                        {
+                                            BookedNumber = MSISDN,
+                                            BookingStatus = 0,
+                                            ReservationStatus = (int)ReservationType.commit,
+                                            Email = Email,
+                                            RedemptionTime = DateTime.Now,
+                                            UserIP = HttpClientContext.Get("UserIP")
+                                        }
+                                    );
+                                    db.Registration.Add(reg);
+                                    db.SaveChanges();
+                                    RegistarionId = reg.ID;
+                                }
+
                             }
-                        );
-                        db.Registration.Add(reg);
-                        db.SaveChanges();
-                        RegistarionId = reg.ID;
+                            else
+                            {
+                                result.Code = int.Parse(checkResponse.ErrorCode);
+                                result.ErrorMessage = checkResponse.ErrorMessage;
+                                result.IsSuccess = false;
+                                return result;
+                            }
+
+
+
+
+                        }
+                        else
+                        {
+                            result = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return result;
+                        }
+
+
                     }
                     else
                     {
-                        result.Response = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                        result = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
                         return result;
                     }
 
@@ -317,7 +369,7 @@ namespace LP.WSC.Micro.Register.API
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    result.Response = validationMsg[ResponseCode.LpGeneralerror].Result;
+                    result = validationMsg[ResponseCode.LpGeneralerror].Result;
                     return result;
                 }
                 string BookedNumber = string.Empty;
@@ -328,11 +380,11 @@ namespace LP.WSC.Micro.Register.API
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                CommonUtilites.UpdateNotification(reg.ID, Email, "Register");
+                CommonUtilites.UpdateNotification(reg.ID, DeviceID/*Email*/, "Register");
                 //CommonUtilites.CallNotification("Register", null, Email, "Register");
             }
             HttpClientContext.Add("uniqueDeviceId", DeviceID);
-            result.Response = validationMsg[ResponseCode.Success].Result;
+            result = validationMsg[ResponseCode.Success].Result;
             return result;
         }
 

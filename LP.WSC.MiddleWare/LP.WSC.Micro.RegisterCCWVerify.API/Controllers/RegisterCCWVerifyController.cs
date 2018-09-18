@@ -105,11 +105,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 {
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
-
+                        System.Threading.Thread.Sleep(15000);
                         returnParam = opration.ConfirmRegisterCreditCardWithVerificationPayFort(orderId, status);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmRegisterCCWVerify");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         returnParam = opration.RegisterCCWVerifyPayPal(addNewCreditCard);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RegisterCCWVerification_PayPal");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -333,7 +333,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         returnParam = opration.GetCreditCardInfo();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCreditCardInfo");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -408,7 +408,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         returnParam = opration.CheckCCEligibility(ALIAS, fortResponse);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CheckCCEligibility");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -483,7 +483,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         returnParam = opration.PayForPlansWithCCRegistration(ALIAS, CVV, customerName);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PayForPlansWithCCRegistration");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -564,7 +564,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                         returnParam = opration.RemoveCreditCard();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "RemoveCreditCard");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)

@@ -93,6 +93,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
             }
 
         }
+
         [Route("ResetPasswordEmail")]
         [HttpPost]
         public booleanResult ResetPasswordEmail(string email)
@@ -242,6 +243,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                 }
             }
         }
+
         [Route("VerificationCodeVVIP")]
         [HttpPost]
         public booleanResult VerificationCodeVVIP(string email)
@@ -316,6 +318,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                 }
             }
         }
+
         // [AspNetCompatibilityRequirements(RequirementsMode = AspNetCompatibilityRequirementsMode.Required)]
         //private validationmsg validationmsg;
 
@@ -398,6 +401,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                 }
             }
         }
+
         [Route("Verify")]
         [HttpPost]
         public booleanResult Verify(string Password)
@@ -472,6 +476,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                 }
             }
         }
+
         [Route("ValidateVerificationCode")]
         [HttpPost]
         public booleanResult ValidateVerificationCode(string code, string email)

@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
         private string GetGoldAndSilverVanityLevelIDs = ConfigurationManager.AppSettings["GetGoldAndSilverVanityLevelIDs"];
         internal List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> GetAvailableNumbers( int pageSize, string vanityLevelIDs, int pageNumber =1)
         {
-            Random rnd = new Random();
+            //Random rnd = new Random();
             bool skipFreeNumber = true;
             NobillCommunicator.NumberManagementCalls.Response numberCollection=new NobillCommunicator.NumberManagementCalls.Response();
             NobillCommunicator.NumberManagementCalls.Response GetGoldAndSilverNumbers =new  NobillCommunicator.NumberManagementCalls.Response();
@@ -25,8 +25,8 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             if (vanityLevelIDs.ToIntegerList().Any(p => !GoldAndSilverVanityLevelIDs.Contains(p)))
             {
                 skipFreeNumber = false;
-                 rand = rnd.Next(1, 4);
-                pageSize = pageSize - rand;
+                 //rand = rnd.Next(1, 4);
+                //pageSize = pageSize - rand;
             }
             Parallel.Invoke(
              () =>

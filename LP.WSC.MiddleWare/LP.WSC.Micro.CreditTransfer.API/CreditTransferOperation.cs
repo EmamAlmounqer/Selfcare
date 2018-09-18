@@ -126,7 +126,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     else
                     {
                         verficationCode = CommonUtilites.GeneratePin();
-                        //ADD RECORD TO VERFICATION TABLE
+                        //ADD RECORD TO VERFICATION TABLED:\MVP\LP.WSC.MiddleWare\LP.WSC.Micro.CreditTransfer.API\Global.asax
                         Verification verficationTbl = (new Verification
                         {
                             RegID = regId,
@@ -224,9 +224,10 @@ namespace LP.WSC.Micro.CreditTransfer.API
             //}
 
 
-            public TransferResult Transfer(CreditTransferOTPRequest request)
+            public TransferResult Transfer(CreditTransferRequest request)
             {
-                string verficationCode = string.Empty;
+            TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+            string verficationCode = string.Empty;
                 CustomerData customerDataDetails;
                 AccountData accountData = null;
                 ResponseCode responseCode;
@@ -238,8 +239,14 @@ namespace LP.WSC.Micro.CreditTransfer.API
                 if (string.IsNullOrWhiteSpace(currentCustomerMSISDN))
                 {
                     using (WSCEntities db = new WSCEntities())
-                    {
-                        var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                    { 
+                     Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                     if (verficationTbl == null)
+                      {
+                        transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                        return transferResult;
+                      }
+                    var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
                         if (bookedNumber != null)
                         {
                             currentCustomerMSISDN = bookedNumber.BookedNumber;
@@ -256,7 +263,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
             
             string MSISDN = request.TransferTo.ToString();
             // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
-            TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+          
                 //Validate the Credit transfer inputs through CreditTransferService : ValidateTransferInputs
                
                 using (CreditTransferService.CreditTransferServiceClient client = new CreditTransferService.CreditTransferServiceClient())
@@ -291,13 +298,11 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
                         return transferResult;
                     }
-                //Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.CreditTransfer).OrderByDescending(p => p.ID).FirstOrDefault();
-                //if (verficationTbl != null)
+              
 
 
 
-
-                }
+            }
                     int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
                     transferResult.NewWalletBalance =Convert.ToDecimal(accountData.Balance);
                     transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;

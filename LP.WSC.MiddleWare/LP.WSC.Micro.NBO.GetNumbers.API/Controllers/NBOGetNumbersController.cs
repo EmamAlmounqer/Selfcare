@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API.Controllers
         /// <returns></returns>
         [Route("SearchNumber")]
         [HttpGet]
-        public SearchNumbersWithVanityLevelResponse SearchNumber([FromUri]string searchPattern, [FromUri]string MNCCode, [FromUri]int pageSize, [FromUri]int pageNumber, [FromUri]string vanityLevelIDs, [FromUri]bool containClosetNumbers = false)
+        public SearchNumbersWithVanityLevelResponse SearchNumber(string searchPattern, string MNCCode, int pageSize, int pageNumber, string vanityLevelIDs, bool containClosetNumbers = false)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
