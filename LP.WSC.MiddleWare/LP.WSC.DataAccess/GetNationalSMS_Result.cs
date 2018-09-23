@@ -10,7 +10,7 @@
 namespace LP.WSC.DataAccess
 {
     using System;
-    
+
     public partial class GetNationalSMS_Result
     {
         public int ID { get; set; }
@@ -33,5 +33,7 @@ namespace LP.WSC.DataAccess
         public string internalreferenceid { get; set; }
         public Nullable<decimal> usedcountervaluesamount { get; set; }
         public Nullable<int> CallZone { get; set; }
+        public string countertypename { get; set; }
+
     }
 }

@@ -188,7 +188,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #endregion ---------Remove Duplicate Records----------
 
-            List<Plan> UsagePlan = new List<Plan>();
+            List<UsageHistorySummary> UsagePlan = new List<UsageHistorySummary>();
             List<LP.WSC.DataAccess.PlanType> planType = null;
             using (WSCEntities db = new WSCEntities())
             {
@@ -202,7 +202,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
                 call_Sum_Duration = TimeSpan.FromMilliseconds((GetDWHData.LocalCalls).Sum(p => p.duration).Value);
             }
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
@@ -219,7 +219,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
                 Internationalcall_Sum_Duration = TimeSpan.FromMilliseconds(GetDWHData.InitCalls.Sum(p => p.duration).Value);
             }
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Internationalcall_RoamOut_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
                 }
             }
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
@@ -262,7 +262,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Internationalcall_RoamIn_Sum_Duration += TimeSpan.FromMilliseconds(Convert.ToDouble(duration));
                 }
             }
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
@@ -280,7 +280,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 SMS_Count = GetDWHData.LocalSMSs.Count.ToString();
                 GetDWHData.RoamInCalls.Sum(p => Convert.ToDecimal(p.amount)).ToString();
             }
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_LCL).Name,
@@ -297,7 +297,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
                 InternationalSMS_Count = GetDWHData.InitSMSs.Count.ToString();
             }
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_INT).Name,
@@ -314,7 +314,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
                 RoamingSMS_Count = GetDWHData.RoamSMSs.Count.ToString();
             }
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.SMS_ROM).Name,
@@ -333,7 +333,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 SocialData_Sum_Duration = long.Parse(GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).Sum(p => p.usedquota).ToString());
             }
             SizeType data = GetSizeType(Convert.ToDouble(Data_Sum_Duration));
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
@@ -341,7 +341,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 Value = data.Size
             });
             SizeType SocialData = GetSizeType(Convert.ToDouble(SocialData_Sum_Duration));
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_SOCIAL).Name,
@@ -359,7 +359,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 RoamingData_Sum_Duration = long.Parse(GetDWHData.RoamData.Sum(p => p.usedquota).ToString());
             }
             SizeType RoamingData = GetSizeType(Convert.ToDouble(RoamingData_Sum_Duration));
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
                 Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
@@ -371,21 +371,21 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------Recharge & CreditTransfer & Adjustment----------
 
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = "Recharge",
                 Type = "Recharge",
                 Unit = "dhs",
                 Value = 0
             });
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = "CreditTransfer",
                 Type = "CreditTransfer",
                 Unit = "dhs",
                 Value = 0
             });
-            UsagePlan.Add(new DataContract.GetPlans.Plan()
+            UsagePlan.Add(new UsageHistorySummary()
             {
                 Name = "Adjustment",
                 Type = "Adjustment",

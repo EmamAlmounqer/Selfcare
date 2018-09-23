@@ -10,7 +10,7 @@
 namespace LP.WSC.DataAccess
 {
     using System;
-    
+
     public partial class GetDataUsage_Result
     {
         public int ID { get; set; }
@@ -39,5 +39,6 @@ namespace LP.WSC.DataAccess
         public string additionalinfo3 { get; set; }
         public string internalreferenceid { get; set; }
         public Nullable<int> CallZone { get; set; }
+        public string countertypename { get; set; }
     }
 }

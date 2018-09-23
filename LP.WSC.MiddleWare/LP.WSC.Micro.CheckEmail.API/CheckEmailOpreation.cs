@@ -149,7 +149,7 @@ namespace LP.WSC.Micro.CheckEmail.API
             }
         }
 
-        public CheckMSISDNResponse CheckMSISDN(string MSISDN)
+        public CheckMSISDNResponse CheckMSISDN(string MSISDN, bool SendOTP)
         {
             string verficationCode = string.Empty;
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
@@ -225,29 +225,35 @@ namespace LP.WSC.Micro.CheckEmail.API
                     {
                         status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
 
-
-                        VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN);
-                        if (ExistVerification != null)
-                            verficationCode = ExistVerification.Code;
-                        else
+                        if (SendOTP)
                         {
-                            verficationCode = CommonUtilites.GeneratePin();
-                            //ADD RECORD TO VERFICATION TABLE
-                            VerificationOTP verficationOTPTbl = (new VerificationOTP
+                            VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN);
+                            if (ExistVerification != null)
+                                verficationCode = ExistVerification.Code;
+                            else
                             {
-                                MSISDN = MSISDN,
-                                Code = verficationCode,
-                                CodeDateTime = DateTime.Now,
-                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                Status = 1
-                            });
-                            db.VerificationOTP.Add(verficationOTPTbl);
-                            db.SaveChanges();
+                                verficationCode = CommonUtilites.GeneratePin();
+                                //ADD RECORD TO VERFICATION TABLE
+                                VerificationOTP verficationOTPTbl = (new VerificationOTP
+                                {
+                                    MSISDN = MSISDN,
+                                    Code = verficationCode,
+                                    CodeDateTime = DateTime.Now,
+                                    ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                                    Status = 1
+                                });
+                                db.VerificationOTP.Add(verficationOTPTbl);
+                                db.SaveChanges();
+                            }
+
+                            HttpClientContext.Add("ResponseCode", "OTP");
+                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                            HttpClientContext.Add("VerficationCode", verficationCode);
+
+                            status = (new ValidationMsg())[ResponseCode.Success].Result;
                         }
 
-                        HttpClientContext.Add("ResponseCode", "OTP");
-                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                        HttpClientContext.Add("VerficationCode", verficationCode);
+
 
                     }
                     else
@@ -257,7 +263,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                 }
             }
 
-            checkmsisdnresp.Status.Code = status.Code;
+            checkmsisdnresp.Status.Code = status.Code == 21 ? 8 : status.Code;
             checkmsisdnresp.Status.Name = status.IsSuccess ? status.SuccessMessage : status.ErrorMessage;
             checkmsisdnresp.Status.Email = email;
             return checkmsisdnresp;
