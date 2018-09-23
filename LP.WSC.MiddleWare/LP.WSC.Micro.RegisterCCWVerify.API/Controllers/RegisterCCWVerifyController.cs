@@ -105,7 +105,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API.Controllers
                 {
                     using (RegisterCCWVerifyOperation opration = new RegisterCCWVerifyOperation())
                     {
-                        System.Threading.Thread.Sleep(15000);
+                        //System.Threading.Thread.Sleep(15000);
                         returnParam = opration.ConfirmRegisterCreditCardWithVerificationPayFort(orderId, status);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmRegisterCCWVerify");

@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API.Controllers
                         returnParam = opration.GetDeliverSIMTripInformation(deliveryBookingID);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetDeliveryTripInformation");
-                        return returnParam;
+                       
                     }
                 }
                 catch (FaultException ex)
@@ -116,7 +116,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API.Controllers
                         returnParam = opration.GetDeliverSIMTripTracking(deliveryBookingID);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetDeliverSIMTripTracking");
-                        return returnParam;
+                       
                     }
                 }
                 catch (FaultException ex)
@@ -197,7 +197,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API.Controllers
                         returnParam = opration.GetETAforDeliverSIMNow(longitude, latitude);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetETAforDeliverSIMNow");
-                        return returnParam;
+                       
                     }
                 }
                 catch (FaultException ex)

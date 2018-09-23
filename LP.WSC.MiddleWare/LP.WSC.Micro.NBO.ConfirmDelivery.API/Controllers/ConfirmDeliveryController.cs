@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                         returnParam = opration.ConfirmDeliverSIMNowCancellation(deliverybookingID, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmDeliverNowCancellation");
-                        return returnParam;
+                       
                     }
                 }
                 catch (FaultException ex)
@@ -130,7 +130,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                         returnParam = opration.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, customerHasSIM);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmDeliveryNow");
-                        return returnParam;
+                        
                     }
                 }
                 catch (FaultException ex)
@@ -212,7 +212,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                         returnParam = opration.CancelDeliveryOnlinePayment(deliverybookingID, CVV, reason);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CancelDeliveryOnlinePayment");
-                        return returnParam;
+                       
                     }
                 }
                 catch (FaultException ex)

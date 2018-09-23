@@ -384,7 +384,6 @@ D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\LP.WSC.DataContracts.dll.config
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\VMSA.Common.pdb
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\VMSA.Common.dll.config
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\WCF.Validation.Engine.pdb
-D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\EntityFramework.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\LP.Core.Utilities.pdb
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\LP.Core.Utilities.dll.config
@@ -497,3 +496,4 @@ D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\LP.WSC.Micro.DataContract.esbAddToQue
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\EntityFramework.SqlServer.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Newtonsoft.Json.xml
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.xml

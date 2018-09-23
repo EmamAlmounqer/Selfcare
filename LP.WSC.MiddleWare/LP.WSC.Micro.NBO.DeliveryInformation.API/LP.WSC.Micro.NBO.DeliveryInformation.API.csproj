@@ -84,14 +84,14 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryCommunicator.activateOrderResult.datasource">
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryCommunicator.BookingsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryCommunicator.BookingsResponse.datasource">
+    <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryCommunicator.activateOrderResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryCommunicator.BookingsResponse1.datasource">
@@ -112,21 +112,24 @@
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.DeliveryInformation.API.DeliveryCommunicator.TripInformationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <Content Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
@@ -146,9 +149,13 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
-      <SubType>Designer</SubType>
-    </None>
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.BookingsResponse.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.CarryDataContracts.activateOrderResult.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.ProductsResponse.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.ResponseResult.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.TimeResponse.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.TrackInformationResponse.datasource" />
+    <Content Include="Properties\DataSources\CallDeliveryAPIs.TripInformationResponse.datasource" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -163,9 +170,6 @@
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Connected Services\DeliveryCommunicator\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\2.CoreModules\Utilities\LP.Core.Utilities.csproj">
@@ -192,6 +196,9 @@
       <Project>{f0d471b9-2d0f-4842-8694-94f41819c603}</Project>
       <Name>LP.WSC.Micro.DataContract.NBO.DeliveryInformation</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\DeliveryCommunicator\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

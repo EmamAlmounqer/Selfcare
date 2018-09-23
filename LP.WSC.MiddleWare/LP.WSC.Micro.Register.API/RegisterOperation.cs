@@ -242,16 +242,19 @@ namespace LP.WSC.Micro.Register.API
 
         //}
 
-        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang, string ChannelID, string DeviceID)
+        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang/*, string ChannelID, string DeviceID*/)
         {
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
             ResponseResult result = new ResponseResult();
+            string ChannelID = HttpClientContext.Get("ChannelID");
+            string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
+                    
                     regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     //AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                     //if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
@@ -263,7 +266,10 @@ namespace LP.WSC.Micro.Register.API
                     //reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
                     //if (reg == null)
                     //{
-
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
+                    {
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
                     //check verificatioon otp
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
@@ -272,7 +278,19 @@ namespace LP.WSC.Micro.Register.API
                     {
                         if ((allowTestOTP && TestOTP == OTP) || (verficationOTPTbl.Code == OTP && verficationOTPTbl.ExpiryDate > DateTime.Now && verficationOTPTbl.Status == 1))
                         {
+                            var ExsistingNumber = db.Booked_Numbers.Where(z => z.BookedNumber.Equals(MSISDN, StringComparison.CurrentCultureIgnoreCase) && z.ReservationStatus == (int)ReservationType.commit).FirstOrDefault();
+                            var exisitingReg = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive == true);
 
+                            if (ExsistingNumber != null)
+                            {
+                                result = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyRegistered].Result;
+                                return result;
+                            }
+                            else if (exisitingReg != null)
+                            {
+                                result = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                return result;
+                            }
 
                             IRestResponse response = null;
                             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);

@@ -396,15 +396,15 @@ namespace LP.WSC.Micro.Register.API.Controllers
         //}
         [Route("RegisterByMSISDN")]
         [HttpPost]
-        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang, string ChannelID, string DeviceID)
+        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("password", password);
             param.Add("lang", lang ?? string.Empty);
-            param.Add("ChannelID", ChannelID ?? string.Empty);
-            param.Add("DeviceID", DeviceID ?? string.Empty);
+            //param.Add("ChannelID", ChannelID ?? string.Empty);
+            //param.Add("DeviceID", DeviceID ?? string.Empty);
             ResponseResult returnParam = new ResponseResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -415,7 +415,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "RegisterBYMSISDN");
-                    returnParam = wscOperation.RegisterByMSISDN(MSISDN, Email, password, OTP, lang, ChannelID, DeviceID);
+                    returnParam = wscOperation.RegisterByMSISDN(MSISDN, Email, password, OTP, lang);
                     // return returnParam;
 
                 }

@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs , /* string productCode,*/ out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
@@ -185,7 +185,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                             RegId = -1,
                             DeviceId = deviceId,
-                            IsProductB = Convert.ToBoolean(IsProductB)
+                            IsProductB = Convert.ToBoolean(IsProductB),
+                            //ProductCode = productCode
+
 
                         };
 

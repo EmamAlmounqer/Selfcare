@@ -94,7 +94,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
         }
         [Route("SaveSelected")]
         [HttpPost]
-        public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs)
+        public SaveSelectedPlanResponse SaveSelected(string selectedSubscriptionTypeIDs/*,string productCode*/)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = opration.SaveSelectedPlans(selectedSubscriptionTypeIDs);
+                        returnParam = opration.SaveSelectedPlans(selectedSubscriptionTypeIDs/* , productCode*/);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SaveSelectedPlans");
                         // return returnParam;
