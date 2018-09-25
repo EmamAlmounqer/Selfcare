@@ -1660,7 +1660,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Key>
             <PropertyRef Name="ID" />
           </Key>
-          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="MSISDN" Type="varchar" MaxLength="50" />
           <Property Name="Code" Type="nvarchar" MaxLength="10" />
           <Property Name="CodeDateTime" Type="datetime" />
