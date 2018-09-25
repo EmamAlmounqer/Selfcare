@@ -29,8 +29,8 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus.API.Controllers
             try
             {
                 CheckDeliveryStatusOpreation opration = new CheckDeliveryStatusOpreation();
-                //   returnParam = opration.CheckStatus(deliverybookingID, regId);
-                return SendResponse(returnParam, HttpStatusCode.OK);
+                 returnParam = opration.CheckStatus(deliverybookingID, regId);
+                //return SendResponse(returnParam, HttpStatusCode.OK);
 
             }
             catch (FaultException ex)

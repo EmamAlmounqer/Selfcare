@@ -19,15 +19,15 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://localhost/DeliveryService/DeliveryCommunicator.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="DeliveryCommunicator.xsd" MetadataType="Schema" ID="b4da5a43-2e2b-4077-943c-de5d695694ee" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd3" />
-    <MetadataFile FileName="DeliveryCommunicator.disco" MetadataType="Disco" ID="8de08469-0515-45bf-bdb3-73ad70673412" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?disco" />
-    <MetadataFile FileName="DeliveryCommunicator1.xsd" MetadataType="Schema" ID="86b90420-3195-464d-a809-0c649ff41f53" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd0" />
-    <MetadataFile FileName="DeliveryCalls.wsdl" MetadataType="Wsdl" ID="83cc903d-7ec0-49ba-a5ba-79f6e5cd2e72" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?wsdl" />
-    <MetadataFile FileName="DeliveryCommunicator2.xsd" MetadataType="Schema" ID="1afbfcd7-2eb6-43c9-98af-5886912166b5" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd2" />
-    <MetadataFile FileName="DeliveryCommunicator3.xsd" MetadataType="Schema" ID="224f5080-ab42-4b39-aaff-43704ccb1000" SourceId="1" SourceUrl="http://10.4.1.39/SCAPI/DeliveryService/DeliveryCommunicator.svc?xsd=xsd1" />
+    <MetadataFile FileName="DeliveryCommunicator1.disco" MetadataType="Disco" ID="b13abdc8-ce55-4f10-82af-b300c86dfd55" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?disco" />
+    <MetadataFile FileName="DeliveryCalls1.wsdl" MetadataType="Wsdl" ID="36b461b1-f299-4073-b422-4f0b5b3bd918" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?wsdl" />
+    <MetadataFile FileName="DeliveryCommunicator4.xsd" MetadataType="Schema" ID="2bf9be11-a8f4-4dee-8715-7d84ee540b75" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd1" />
+    <MetadataFile FileName="DeliveryCommunicator41.xsd" MetadataType="Schema" ID="c223284b-e302-460f-ac17-4c4e83f88c1e" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd0" />
+    <MetadataFile FileName="DeliveryCommunicator42.xsd" MetadataType="Schema" ID="7fde7166-03aa-40da-a643-9fb254092e9b" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd3" />
+    <MetadataFile FileName="DeliveryCommunicator43.xsd" MetadataType="Schema" ID="c642fdd0-2ccc-45e3-976f-e763ee12d9a0" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

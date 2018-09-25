@@ -692,20 +692,37 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             using (WSCEntities context = new WSCEntities())
             {
-                numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && x.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit) && (x.BookingExpiryDate > DateTime.Now || x.BookingExpiryDate == null)).ToList<Booked_Numbers>();
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                 foreach (Booked_Numbers number in numbers)
                 {
                     vanity = context.VanityLevels.Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
-                    BookedNumber bookedNumber = new BookedNumber()
-                    {
-                        MSISDN = number.BookedNumber,
-                        VanityLevelID = vanity.VanityID,
-                        Cateogry = vanity.VanitLevel,
-                        Price = vanity.Price,
-                        PriceWithoutPlan = vanity.PriceWithoutPlan
-                    };
-                    response.Add(bookedNumber);
+                    //if (vanity == null)
+                    //{
+
+                    //    BookedNumber bookedNumberWvanity = new BookedNumber()
+                    //    {
+                    //        MSISDN = number.BookedNumber,
+                    //        VanityLevelID = 1,
+                    //        Cateogry = "Free",
+                    //        Price = 0,
+                    //        PriceWithoutPlan = 30
+                    //    };
+                    //    response.Add(bookedNumberWvanity);
+                    //}
+                    //else
+                    //{
+                        BookedNumber bookedNumber = new BookedNumber()
+                        {
+                            MSISDN = number.BookedNumber,
+                            VanityLevelID = vanity.VanityID,
+                            Cateogry = vanity.VanitLevel,
+                            Price = vanity.Price,
+                            PriceWithoutPlan = vanity.PriceWithoutPlan
+                        };
+                        response.Add(bookedNumber);
+                    //};
+                    
                 }
             }
 

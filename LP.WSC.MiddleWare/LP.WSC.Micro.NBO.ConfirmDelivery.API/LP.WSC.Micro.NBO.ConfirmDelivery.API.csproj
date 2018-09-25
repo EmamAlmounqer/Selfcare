@@ -96,10 +96,10 @@
     <Reference Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls.wsdl" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Connected Services\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Connected Services\DeliveryCommunicator\configuration.svcinfo" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCalls1.wsdl" />
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.disco" />
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.BookingsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -124,6 +124,18 @@
     <Content Include="Connected Services\DeliveryCommunicator\LP.WSC.Micro.NBO.ConfirmDelivery.API.DeliveryCommunicator.TripInformationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Connected Services\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -160,18 +172,6 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\DeliveryCommunicator\DeliveryCommunicator3.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <Content Include="Properties\DataSources\CallDeliveryAPIs.BookingsResponse.datasource" />
     <Content Include="Properties\DataSources\CallDeliveryAPIs.CarryDataContracts.activateOrderResult.datasource" />
     <Content Include="Properties\DataSources\CallDeliveryAPIs.ProductsResponse.datasource" />

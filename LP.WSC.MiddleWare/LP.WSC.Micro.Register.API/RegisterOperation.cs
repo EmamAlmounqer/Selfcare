@@ -273,7 +273,7 @@ namespace LP.WSC.Micro.Register.API
                     //check verificatioon otp
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
-                    VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN).FirstOrDefault();
+                    VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now).FirstOrDefault();
                     if ((allowTestOTP && TestOTP == OTP) || verficationOTPTbl != null)
                     {
                         if ((allowTestOTP && TestOTP == OTP) || (verficationOTPTbl.Code == OTP && verficationOTPTbl.ExpiryDate > DateTime.Now && verficationOTPTbl.Status == 1))
@@ -336,7 +336,8 @@ namespace LP.WSC.Micro.Register.API
                                             ReservationStatus = (int)ReservationType.commit,
                                             Email = Email,
                                             RedemptionTime = DateTime.Now,
-                                            UserIP = HttpClientContext.Get("UserIP")
+                                            UserIP = HttpClientContext.Get("UserIP"),
+                                            VanityLevelId=1
                                         }
                                     );
                                     db.Registration.Add(reg);
