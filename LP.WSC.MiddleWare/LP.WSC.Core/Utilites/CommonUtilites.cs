@@ -1386,13 +1386,13 @@ namespace LP.WSC.Core.Utilites
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
                         MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
-                        userChannelPermission = new NotificationIntegration.NotificationContract.UserChannelPermission()
-                        {
-                            Informative_EmailIsEnable = true,
-                            Informative_PushIsEnable = true,
-                            Informative_SMSIsEnable = true
+                        //userChannelPermission = new NotificationIntegration.NotificationContract.UserChannelPermission()
+                        //{
+                        //    Informative_EmailIsEnable = true,
+                        //    Informative_PushIsEnable = true,
+                        //    Informative_SMSIsEnable = true
 
-                        },
+                        //},
 
                         //InAppIsEnable = true,
                         //PushIsEnable = true,

@@ -34,7 +34,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -43,7 +43,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -85,13 +85,19 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="DeliveryCommunicator.svc" />
-    <None Include="Service References\esbAddToQueue\esbAddToQueue.disco" />
     <None Include="Service References\esbAddToQueue\configuration91.svcinfo" />
     <None Include="Service References\esbAddToQueue\configuration.svcinfo" />
+    <None Include="Service References\esbAddToQueue\esbAddToQueue2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\esbAddToQueue\esbAddToQueue21.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\esbAddToQueue\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
+    <None Include="Service References\esbAddToQueue\esbAddToQueue1.disco" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>
@@ -110,13 +116,7 @@
   <ItemGroup>
     <None Include="Properties\PublishProfiles\DeliveryProxy.pubxml" />
     <None Include="Properties\PublishProfiles\DeliveryService.pubxml" />
-    <None Include="Service References\esbAddToQueue\esbAddToQueue.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\esbAddToQueue\esbAddToQueue1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\esbAddToQueue\SCesbAddToQueue.wsdl" />
+    <None Include="Service References\esbAddToQueue\SCesbAddToQueue1.wsdl" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

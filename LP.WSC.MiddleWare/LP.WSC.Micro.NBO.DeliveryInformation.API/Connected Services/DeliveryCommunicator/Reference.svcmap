@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="e5a75346-7eeb-4f49-91bf-9d9640f3c31c" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>false</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/DeliveryService/DeliveryCommunicator.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="DeliveryCommunicator1.disco" MetadataType="Disco" ID="86d1884c-bdfb-4533-85c2-38fec87d6cb9" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?disco" />
+    <MetadataFile FileName="DeliveryCalls1.wsdl" MetadataType="Wsdl" ID="bbb0ab27-57d7-4473-ba18-c8ea44833c6b" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?wsdl" />
+    <MetadataFile FileName="DeliveryCommunicator4.xsd" MetadataType="Schema" ID="d3d19f8b-7be2-4699-8f13-9746160e6bff" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd1" />
+    <MetadataFile FileName="DeliveryCommunicator41.xsd" MetadataType="Schema" ID="d17c9d65-bd4e-4624-8b21-d4c2d78e50a3" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd0" />
+    <MetadataFile FileName="DeliveryCommunicator42.xsd" MetadataType="Schema" ID="ae2a3701-c261-4517-8ba8-c705487c566d" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd3" />
+    <MetadataFile FileName="DeliveryCommunicator43.xsd" MetadataType="Schema" ID="3b4bf653-b47c-4c0c-8bf1-58fee1bab0e3" SourceId="1" SourceUrl="http://localhost/DeliveryService/DeliveryCommunicator.svc?xsd=xsd2" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

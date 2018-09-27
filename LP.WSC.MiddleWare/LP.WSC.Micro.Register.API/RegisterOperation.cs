@@ -12,6 +12,9 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.CRMIntegration;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
+using RestSharp;
+using System.Web.Script.Serialization;
+using Newtonsoft.Json;
 
 namespace LP.WSC.Micro.Register.API
 {
@@ -104,7 +107,7 @@ namespace LP.WSC.Micro.Register.API
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                CommonUtilites.UpdateNotification(reg.ID, Email, "Register");
+                CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register");
                 //CommonUtilites.CallNotification("Register", null, Email, "Register");
             }
             HttpClientContext.Add("uniqueDeviceId", DeviceID);
@@ -172,147 +175,309 @@ namespace LP.WSC.Micro.Register.API
             }
         }
 
-        public ResponseResult ConfirmRegistrationOTP(string MSISDN)
+        //public ResponseResult ConfirmRegistrationOTP(string MSISDN)
+        //{
+        //    int regId;
+        //    string verficationCode = string.Empty;
+        //    NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
+        //    ResponseResult Response = new ResponseResult();
+        //    if (!MSISDN.StartsWith(COUNTRY_CODE))
+        //    {
+        //        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+        //    }
+
+        //    int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
+        //    if (customerDetails == 0)
+        //    {
+        //        using (WSCEntities db = new WSCEntities())
+        //        {
+
+        //            var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
+        //            var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
+        //            if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
+        //            {
+        //                regId = user.ID;
+
+        //                #region --------- Save Registration OTP and Generate verficationCode ----------
+
+
+        //                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP);
+        //                if (ExistVerification != null)
+        //                    verficationCode = ExistVerification.Code;
+        //                else
+        //                {
+        //                    verficationCode = CommonUtilites.GeneratePin();
+        //                    //ADD RECORD TO VERFICATION TABLE
+        //                    Verification verficationTbl = (new Verification
+        //                    {
+        //                        RegID = regId,
+        //                        Code = verficationCode,
+        //                        CodeDateTime = DateTime.Now,
+        //                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP,
+        //                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+        //                        Status = 1
+        //                    });
+        //                    db.Verification.Add(verficationTbl);
+        //                    db.SaveChanges();
+        //                }
+
+
+
+        //                #endregion --------- Save Registration OTP and Generate verficationCode ----------
+
+
+        //                HttpClientContext.Add("ResponseCode", "OTP");
+        //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+        //                HttpClientContext.Add("VerficationCode", verficationCode);
+
+        //                return (new ValidationMsg())[ResponseCode.Success].Result;
+
+        //            }
+
+        //            return (new ValidationMsg())[ResponseCode.ThisNumberAlreadyRegistered].Result;
+        //        }
+        //        return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+
+        //    }
+
+        //}
+
+        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang/*, string ChannelID, string DeviceID*/)
         {
-            int regId;
-            string verficationCode = string.Empty;
-            NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
-            ResponseResult Response = new ResponseResult();
-            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            Registration reg = new Registration();
+            Registration regUsingDeviceID = null;
+            int RegistarionId = 0;
+            ResponseResult result = new ResponseResult();
+            string ChannelID = HttpClientContext.Get("ChannelID");
+            string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
+            using (WSCEntities db = new WSCEntities())
             {
-                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            }
-
-            int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
-            if (customerDetails == 0)
-            {
-                using (WSCEntities db = new WSCEntities())
+                try
                 {
-
-                    var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
-                    var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
-                    if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
+                    
+                    regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
+                    //AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
+                    //if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                    //    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //    return result;
+                    //}
+                    //reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
+                    //if (reg == null)
+                    //{
+                    if (!MSISDN.StartsWith(COUNTRY_CODE))
                     {
-                        regId = user.ID;
+                        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    }
+                    //check verificatioon otp
+                    bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+                    string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
+                    VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now).FirstOrDefault();
+                    if ((allowTestOTP && TestOTP == OTP) || verficationOTPTbl != null)
+                    {
+                        if ((allowTestOTP && TestOTP == OTP) || (verficationOTPTbl.Code == OTP && verficationOTPTbl.ExpiryDate > DateTime.Now && verficationOTPTbl.Status == 1))
+                        {
+                            var ExsistingNumber = db.Booked_Numbers.Where(z => z.BookedNumber.Equals(MSISDN, StringComparison.CurrentCultureIgnoreCase) && z.ReservationStatus == (int)ReservationType.commit).FirstOrDefault();
+                            var exisitingReg = db.Registration.FirstOrDefault(p => p.Email == Email && p.IsActive == true);
 
-                        #region --------- Save Registration OTP and Generate verficationCode ----------
+                            if (ExsistingNumber != null)
+                            {
+                                result = (new ValidationMsg())[ResponseCode.PhoneNumberAlreadyRegistered].Result;
+                                return result;
+                            }
+                            else if (exisitingReg != null)
+                            {
+                                result = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
+                                return result;
+                            }
+
+                            IRestResponse response = null;
+                            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckApiURL"], Method.POST);
+                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            request.AddHeader("Channelid", ChannelID);
+                            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                            request.AddParameter("Email", Email, ParameterType.QueryString);
+
+                            response = client1.Execute(request);
+
+                            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                            if (checkResponse.ErrorCode == "-3")
+                            {
+                                Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+
+                                Core.ActvationService.ActivationDetailsResponse activationResponse = client.GetActivationDetails(MSISDN);
+                                if (!string.IsNullOrEmpty(activationResponse.CRMCustomerID))
+                                {
+                                    reg = new Registration()
+                                    {
+                                        Email = Email,
+                                        AcountStatus = (int)StatusCode.RegisteredInWSC,
+                                        DateTime = DateTime.Now,
+                                        IsActive = true,
+                                        ChannelID = ChannelID,
+                                        Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                                        DeviceId = DeviceID,
+                                        AccountNumber = activationResponse.CRMAccountID,
+                                        CustomerID = activationResponse.CRMCustomerID
+                                    };
+                                    reg.Booked_Numbers.Add(
+                                        new Booked_Numbers()
+                                        {
+                                            BookedNumber = MSISDN,
+                                            BookingStatus = 0,
+                                            ReservationStatus = (int)ReservationType.commit,
+                                            Email = Email,
+                                            RedemptionTime = DateTime.Now,
+                                            UserIP = HttpClientContext.Get("UserIP"),
+                                            VanityLevelId=1
+                                        }
+                                    );
+                                    db.Registration.Add(reg);
+                                    db.SaveChanges();
+                                    RegistarionId = reg.ID;
+                                }
+
+                            }
+                            else
+                            {
+                                result.Code = int.Parse(checkResponse.ErrorCode);
+                                result.ErrorMessage = checkResponse.ErrorMessage;
+                                result.IsSuccess = false;
+                                return result;
+                            }
 
 
-                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP);
-                        if (ExistVerification != null)
-                            verficationCode = ExistVerification.Code;
+
+
+                        }
                         else
                         {
-                            verficationCode = CommonUtilites.GeneratePin();
-                            //ADD RECORD TO VERFICATION TABLE
-                            Verification verficationTbl = (new Verification
-                            {
-                                RegID = regId,
-                                Code = verficationCode,
-                                CodeDateTime = DateTime.Now,
-                                MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP,
-                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                Status = 1
-                            });
-                            db.Verification.Add(verficationTbl);
-                            db.SaveChanges();
+                            result = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
+                            return result;
                         }
 
 
-
-                        #endregion --------- Save Registration OTP and Generate verficationCode ----------
-
-
-                        HttpClientContext.Add("ResponseCode", "OTP");
-                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                        HttpClientContext.Add("VerficationCode", verficationCode);
-
-                        return (new ValidationMsg())[ResponseCode.Success].Result;
-
                     }
-
-                    return (new ValidationMsg())[ResponseCode.ThisNumberAlreadyRegistered].Result;
-
-                }
-
-
-
-
-            }
-            return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-
-        }
-
-        public ResponseResult SendOTPCodeToMSISDN(string MSISDN)
-        {
-            int regId;
-            string verficationCode = string.Empty;
-            NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
-            ResponseResult Response = new ResponseResult();
-            if (!MSISDN.StartsWith(COUNTRY_CODE))
-            {
-                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-            }
-
-            int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
-            if (customerDetails == 0)
-            {
-                using (WSCEntities db = new WSCEntities())
-                {
-
-                    var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
-                    var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
-                    if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
+                    else
                     {
-                        regId = user.ID;
-
-                        #region --------- Save Registration OTP and Generate verficationCode ----------
-
-
-                        Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP);
-                        if (ExistVerification != null)
-                            verficationCode = ExistVerification.Code;
-                        else
-                        {
-                            verficationCode = CommonUtilites.GeneratePin();
-                            //ADD RECORD TO VERFICATION TABLE
-                            Verification verficationTbl = (new Verification
-                            {
-                                RegID = regId,
-                                Code = verficationCode,
-                                CodeDateTime = DateTime.Now,
-                                MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP,
-                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                Status = 1
-                            });
-                            db.Verification.Add(verficationTbl);
-                            db.SaveChanges();
-                        }
-
-
-
-                        #endregion --------- Save Registration OTP and Generate verficationCode ----------
-
-
-                        HttpClientContext.Add("ResponseCode", "OTP");
-                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                        HttpClientContext.Add("VerficationCode", verficationCode);
-
-                        return (new ValidationMsg())[ResponseCode.Success].Result;
-
+                        result = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                        return result;
                     }
 
-                    return (new ValidationMsg())[ResponseCode.ThisNumberAlreadyRegistered].Result;
+                    //if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
+                    //{
+                    //    reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
+                    //    reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                    //}
+                    //else
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
+                    //    result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                    //    return result;
+                    //}
 
                 }
-
-
-
-
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    result = validationMsg[ResponseCode.LpGeneralerror].Result;
+                    return result;
+                }
+                string BookedNumber = string.Empty;
+                if (regUsingDeviceID != null)
+                {
+                    Booked_Numbers number = regUsingDeviceID.Booked_Numbers.FirstOrDefault(p => p.RegId == regUsingDeviceID.ID && p.ReservationStatus == (int)ReservationType.initial);
+                    if (number != null)
+                        BookedNumber = number.BookedNumber;
+                    HttpClientContext.Add("BookedNumber", BookedNumber);
+                }
+                CommonUtilites.UpdateNotification(reg.ID, DeviceID/*Email*/, "Register");
+                //CommonUtilites.CallNotification("Register", null, Email, "Register");
             }
-            return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-
+            HttpClientContext.Add("uniqueDeviceId", DeviceID);
+            result = validationMsg[ResponseCode.Success].Result;
+            return result;
         }
+
+
+        //public ResponseResult SendOTPCodeToMSISDN(string MSISDN)
+        //{
+        //    int regId;
+        //    string verficationCode = string.Empty;
+        //    NobillCommunicator.VMNobillAPIs.CustomerData customerDataDetails;
+        //    ResponseResult Response = new ResponseResult();
+        //    if (!MSISDN.StartsWith(COUNTRY_CODE))
+        //    {
+        //        MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+        //    }
+
+        //    int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
+        //    if (customerDetails == 0)
+        //    {
+        //        using (WSCEntities db = new WSCEntities())
+        //        {
+
+        //            var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
+        //            var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
+        //            if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
+        //            {
+        //                regId = user.ID;
+
+        //                #region --------- Save Registration OTP and Generate verficationCode ----------
+
+
+        //                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP);
+        //                if (ExistVerification != null)
+        //                    verficationCode = ExistVerification.Code;
+        //                else
+        //                {
+        //                    verficationCode = CommonUtilites.GeneratePin();
+        //                    //ADD RECORD TO VERFICATION TABLE
+        //                    Verification verficationTbl = (new Verification
+        //                    {
+        //                        RegID = regId,
+        //                        Code = verficationCode,
+        //                        CodeDateTime = DateTime.Now,
+        //                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ConfirmRegistrationOTP,
+        //                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+        //                        Status = 1
+        //                    });
+        //                    db.Verification.Add(verficationTbl);
+        //                    db.SaveChanges();
+        //                }
+
+
+
+        //                #endregion --------- Save Registration OTP and Generate verficationCode ----------
+
+
+        //                HttpClientContext.Add("ResponseCode", "OTP");
+        //                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+        //                HttpClientContext.Add("VerficationCode", verficationCode);
+
+        //                return (new ValidationMsg())[ResponseCode.Success].Result;
+
+        //            }
+
+        //            return (new ValidationMsg())[ResponseCode.ThisNumberAlreadyRegistered].Result;
+
+        //        }
+
+
+
+
+        //    }
+        //    return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+
+        //}
     }
 }
 

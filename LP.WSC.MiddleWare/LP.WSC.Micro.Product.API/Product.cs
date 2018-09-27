@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.Product.API
                         ProductResult = new DataContract.Product.Product()
                         {
                             CustomerProfile = product?.INProfile?.CustomerProfile,
-                            CurrencyDesc = "AED",
+                            CurrencyDesc = "SAR",
                             EndDateTime = product?.EndDate.ToWSCFormat(),
                             Name = product.Name,
                             ProductCode = product.ProductCode,
@@ -70,7 +70,7 @@ namespace LP.WSC.Micro.Product.API
                             ProductResult = new DataContract.Product.Product()
                             {
                                 CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "AED",
+                                CurrencyDesc = "SAR",
                                 EndDateTime = product?.EndDate.ToWSCFormat(),
                                 Name = product.Name,
                                 ProductCode = product.ProductCode,
@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.Product.API
                             ProductResult = new DataContract.Product.Product()
                             {
                                 CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "AED",
+                                CurrencyDesc = "SAR",
                                 EndDateTime = product?.EndDate.ToWSCFormat(),
                                 Name = product.Name,
                                 ProductCode = product.ProductCode,
@@ -200,7 +200,7 @@ namespace LP.WSC.Micro.Product.API
                             productResult = new DataContract.Product.Product()
                             {
                                 CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "AED",
+                                CurrencyDesc = "SAR",
                                 EndDateTime = product?.EndDate.ToWSCFormat(),
                                 Name = product.Name,
                                 ProductCode = product.ProductCode,
