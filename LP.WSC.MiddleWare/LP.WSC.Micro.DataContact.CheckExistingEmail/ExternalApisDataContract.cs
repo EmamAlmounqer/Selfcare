@@ -150,6 +150,21 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
+    public enum TriggerType
+    {
+        [EnumMember]
+        Renew = 1,
+        [EnumMember]
+        BeforeRenew = 2,
+        [EnumMember]
+        Terminate = 3,
+        [EnumMember]
+        Suspend = 4,
+        
+    }
+
+    [Serializable]
+    [DataContract]
     public class BookedNumberResponse : ReturnResponse
     {
         [DataMember]

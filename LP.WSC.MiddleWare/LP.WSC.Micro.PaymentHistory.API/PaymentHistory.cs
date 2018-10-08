@@ -43,10 +43,10 @@ namespace LP.WSC.Micro.PaymentHistory.API
         /// <param name="fromDate">from date</param>
         /// <param name="toDate">to date</param>
         /// <returns></returns>
-        public Core.wsPaymentGateWay.PaymentTransaction[] _PaymentHistory(List<int> creditCardIDs, DateTime fromDate, DateTime toDate)
+        public Core.wsPaymentGateWay.PaymentTransaction[] _PaymentHistory(List<int> creditCardIDs,string uid, DateTime fromDate, DateTime toDate)
         {
             var paymentgateway = new PaymentGateWayAPIs();
-            Core.wsPaymentGateWay.PaymentTransaction[] PaymentHistory = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), fromDate, toDate);
+            Core.wsPaymentGateWay.PaymentTransaction[] PaymentHistory = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(),uid, fromDate, toDate);
             return PaymentHistory.Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed && p.PaymentService != Core.wsPaymentGateWay.Services.PLAN_SUBSCRIPTION).ToArray();
         }
     }

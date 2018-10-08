@@ -4488,7 +4488,7 @@ Global
 		{B7D909F2-8E1A-4BC7-B75D-D18683CF35A9} = {7D2675D5-A38A-4F95-9773-7E5154FD51B5}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
+		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
 	EndGlobalSection
 EndGlobal

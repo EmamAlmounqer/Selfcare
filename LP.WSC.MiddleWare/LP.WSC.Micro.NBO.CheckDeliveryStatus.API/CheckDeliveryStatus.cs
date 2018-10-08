@@ -202,6 +202,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus.API
                     {
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)HomeDeliveryStatus.DriverHere;
+
                     }
                     if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                     {

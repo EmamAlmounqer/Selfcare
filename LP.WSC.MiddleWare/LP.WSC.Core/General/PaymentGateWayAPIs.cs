@@ -198,8 +198,8 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-
-                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid/*,channel*/);
+                    //TODO:Adham to send the right values for skipcreditcard as callbackdata
+                    var response = client.RegisterCreditCardWithVerification(invalidCreditCardID, ALIAS, CARDNO, CardType, HolderName, ExpiryDate, emailAddresss, userIp, serviceName_MSISDN, uid, channel, "false");
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
@@ -227,7 +227,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items,uid/*,channel*/);
+                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items,uid, channel);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
@@ -653,7 +653,7 @@ namespace LP.WSC.Core.General
         }
 
 
-        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, DateTime fromDate, System.DateTime toDate)
+        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs,string uid, DateTime fromDate, System.DateTime toDate)
         {
             try
             {
@@ -664,7 +664,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.GetPaymentTransactionsAllStatuses(creditCardIDs, fromDate, toDate);
+                    var response = client.GetPaymentTransactionsAllStatuses(creditCardIDs, uid, fromDate, toDate);
                     if (response == null)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatuses", "creditCardIDs=" + creditCardIDs);

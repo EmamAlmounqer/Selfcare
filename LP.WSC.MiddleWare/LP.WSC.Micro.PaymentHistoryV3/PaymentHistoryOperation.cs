@@ -50,6 +50,25 @@ namespace LP.WSC.Micro.PaymentHistoryV3
                 return Response;
             }
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            Registration user;
+            using (WSCEntities db = new WSCEntities())
+            {
+                user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+                if (user != null)
+                {
+                    Booked_Numbers number = user.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN);
+                    if (number == null)
+                    {
+                        Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Response;
+                    }
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Response;
+                }
+            }
             using (WSCEntities db = new WSCEntities())
             {
                 Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
@@ -70,7 +89,7 @@ namespace LP.WSC.Micro.PaymentHistoryV3
             {
                 creditCardIDs = db.UserCreditCard.Where(p => p.RegID == regId).Select(x => x.CreditID).ToList();
             }
-            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistory(creditCardIDs, FromDate, ToDate))
+            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistory(creditCardIDs, user.AccountNumber, FromDate, ToDate))
             {
                 if (Convert.ToDouble(item.Amount) > 0)
                 {

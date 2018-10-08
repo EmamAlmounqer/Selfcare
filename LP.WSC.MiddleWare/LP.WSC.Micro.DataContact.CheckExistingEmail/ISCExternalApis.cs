@@ -152,6 +152,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult NotifyNobillTrigger(string MSISDN, string NotificationId, Dictionary<string, string> Parameters);
 
+        [OperationContract]
+        booleanResult HandleSRETrigger(string MSISDN, string TriggerType, Dictionary<string, string> Parameters);
+
 
     }
 }

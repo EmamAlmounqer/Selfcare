@@ -200,6 +200,8 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                     {
                         delivery.DriverHereDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)HomeDeliveryStatus.DriverHere;
+
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryDriverArrived");
                     }
                     if (delivery.TripEndedDateTime == null && status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower())
                     {
@@ -211,6 +213,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus
                         delivery.DeliveryClosingReason = (int)ClosingReason.CanceledByDriver;
                         delivery.ClosedDateTime = DateTime.Now;
                         delivery.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "DeliveryCancelledByDriver");
                         if (!string.IsNullOrEmpty(DriverCancelationReason))
                         {
                             delivery.DriverCancelationReason = DriverCancelationReason;

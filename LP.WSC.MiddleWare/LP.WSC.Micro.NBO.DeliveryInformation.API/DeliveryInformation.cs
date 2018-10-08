@@ -324,7 +324,8 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    if (string.IsNullOrWhiteSpace(deliveryBookingID))
+                    
+                        if (string.IsNullOrWhiteSpace(deliveryBookingID))
                     {
                         deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regid && (p.RequestStatus == (int)DeliveryRequestStatus.Confirmed || p.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery) && !string.IsNullOrEmpty(p.CareemBookingID));
                         if (deliveryRequest != null)
@@ -343,6 +344,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     if (string.IsNullOrEmpty(TripInformationResponseobj.code))
                     {
                         var deliveryrequest = db.DeliveryRequest.FirstOrDefault(x => x.CareemBookingID == deliveryBookingID);
+                        
                         if (TripInformationResponseobj.driver_details != null)
                         {
 
@@ -363,7 +365,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                                 Model = TripInformationResponseobj.vehicle_details.model,
                             };
                         }
-
+                        
                         GetDeliverSIMTripInformationobj = new GetDeliveryTripInformationResponse()
                         {
                             DeliveryBookingId = deliveryBookingID,

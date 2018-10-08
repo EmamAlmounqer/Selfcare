@@ -39,7 +39,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -48,7 +48,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -104,9 +104,9 @@
     </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Net.Http" />
-    <Reference Include="System.Net.Http.Formatting, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+    <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
-      <HintPath>..\DeliveryService\bin\System.Net.Http.Formatting.dll</HintPath>
+      <HintPath>..\LP.WSC.Micro.NBO.AvailableNumbers.API\bin\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
     <Reference Include="System.Net.Http.WebRequest" />
     <Reference Include="System.Runtime.Serialization" />
@@ -141,23 +141,11 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TrackInformationResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TripInformationResponse.datasource" />
     <None Include="Properties\PublishProfiles\CheckDeliveryStatus.pubxml" />
-    <None Include="Service References\DeliveryCommunicator\DeliveryCalls1.wsdl" />
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+    <None Include="Service References\DeliveryCommunicator\DeliveryCalls.wsdl" />
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.NBO.CheckDeliveryStatus.DeliveryCommunicator.BookingsResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator41.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator42.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator43.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.NBO.CheckDeliveryStatus.DeliveryCommunicator.activateOrderResult.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -179,6 +167,18 @@
     <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.NBO.CheckDeliveryStatus.DeliveryCommunicator.TripInformationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator3.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
