@@ -40,5 +40,6 @@ namespace LP.WSC.DataAccess
         public string internalreferenceid { get; set; }
         public Nullable<decimal> usedcountervaluesamount { get; set; }
         public Nullable<int> CallZone { get; set; }
+        public string countertypename { get; set; }
     }
 }

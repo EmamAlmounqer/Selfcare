@@ -11,7 +11,19 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     public class UsageHistorySummaryResponse : ReturnResponse
     {
         [DataMember]
-        public List<Plan> UsageHistorySummary { set; get; }
+        public List<UsageHistorySummary> UsageHistorySummary { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class UsageHistoryDetailsResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<Calls_Details> Calls { set; get; }
+        [DataMember]
+        public List<Data_Details> Data { set; get; }
+        [DataMember]
+        public List<SMS_Details> SMS { set; get; }
     }
     [Serializable]
     [DataContract]
@@ -25,5 +37,81 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         LastMonth = 1,
         CurrentMonth = 2,
         AllTime = 3
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Calls_Details
+    {
+        //[DataMember]
+        //public string Name { get; set; }
+        //[DataMember]
+        //public string Type { get; set; }
+        [DataMember]
+        public double Duration { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public DateTime? Timestamp { get; set; }
+        [DataMember]
+        public string TrafficRecordType { get; set; }
+        [DataMember]
+        public string Destination { get; set; }
+        [DataMember]
+        public decimal Cost { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Data_Details
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public string Source { get; set; }
+        [DataMember]
+        public decimal? Cost { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class SMS_Details
+    {
+        //[DataMember]
+        //public string Name { get; set; }
+        //[DataMember]
+        //public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public DateTime? Timestamp { get; set; }
+        [DataMember]
+        public string Destination { get; set; }
+        [DataMember]
+        public decimal Cost { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class UsageHistorySummary
+    {
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public string Source { get; set; }
+
     }
 }

@@ -146,7 +146,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
 
             BookedNumber details = new BookedNumber();
-            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID).FirstOrDefault();
+            List<SubscriptionType> Promotions = new List<SubscriptionType>();
+            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions).FirstOrDefault();
+            Response.Promotions = Promotions;
             if (Response.NumberDetails == null)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;

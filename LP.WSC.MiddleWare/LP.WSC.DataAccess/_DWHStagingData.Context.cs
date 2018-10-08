@@ -216,5 +216,39 @@ namespace LP.WSC.DataAccess
     
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetRoamOutCalls_Result>("GetRoamOutCalls", msisdnParameter, fromDateParameter, toDateParameter);
         }
+    
+        public virtual int GetCallHistory(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetCallHistory", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual int GetSMSHistory(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetSMSHistory", msisdnParameter, fromDateParameter, toDateParameter);
+        }
     }
 }

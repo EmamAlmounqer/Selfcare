@@ -234,27 +234,27 @@ namespace LP.WSC.Micro.CheckEmail.API
                         if (sendOTP)
                         {
                             VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
-                            if (ExistVerification != null)
-                                verficationCode = ExistVerification.Code;
-                            else
+                        if (ExistVerification != null)
+                            verficationCode = ExistVerification.Code;
+                        else
+                        {
+                            verficationCode = CommonUtilites.GeneratePin();
+                            //ADD RECORD TO VERFICATION TABLE
+                            VerificationOTP verficationOTPTbl = (new VerificationOTP
                             {
-                                verficationCode = CommonUtilites.GeneratePin();
-                                //ADD RECORD TO VERFICATION TABLE
-                                VerificationOTP verficationOTPTbl = (new VerificationOTP
-                                {
-                                    MSISDN = MSISDN,
-                                    Code = verficationCode,
-                                    CodeDateTime = DateTime.Now,
-                                    ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                    Status = 1
-                                });
-                                db.VerificationOTP.Add(verficationOTPTbl);
-                                db.SaveChanges();
-                            }
+                                MSISDN = MSISDN,
+                                Code = verficationCode,
+                                CodeDateTime = DateTime.Now,
+                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                                Status = 1
+                            });
+                            db.VerificationOTP.Add(verficationOTPTbl);
+                            db.SaveChanges();
+                        }
 
-                            HttpClientContext.Add("ResponseCode", "OTP");
-                            HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                            HttpClientContext.Add("VerficationCode", verficationCode);
+                        HttpClientContext.Add("ResponseCode", "OTP");
+                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                        HttpClientContext.Add("VerficationCode", verficationCode);
 
                             status = (new ValidationMsg())[ResponseCode.Success].Result;
                         }
