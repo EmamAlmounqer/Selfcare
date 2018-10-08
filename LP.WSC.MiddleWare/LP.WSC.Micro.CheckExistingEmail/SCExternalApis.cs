@@ -2798,12 +2798,11 @@ namespace LP.WSC.Micro.ExternalApis
                             switch (triggerBalance.ToString())
                             {
                                 case "10":
-
-
+                                     
                                     if (itemThreshold == null)
                                     {
                                         // auto-recharge is not there, send notification (DKN-63)
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.1");
+                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.AutoRechargeNotSet");
                                         return returnParam;
                                     }
 
@@ -2812,7 +2811,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
                                     {
                                         // send doesn't support offline notification (DKN-70)
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
+                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
                                         return returnParam;
                                     }
 
@@ -2826,7 +2825,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     if (isSuccessPayment && paymentResponseCode == 10) //failed auto-recharge
                                     {
                                         //failed due to offline payment related reason, send notification (DKN-70) 
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
+                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10SAR.OfflinePaymentNotSupported");
                                     }
                                     break;
 
@@ -2837,14 +2836,14 @@ namespace LP.WSC.Micro.ExternalApis
                                         if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
                                         {
                                             // send doesn't support offline notification (DKN-69)
-                                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
+                                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{triggerBalance}SAR");
                                         }
                                     }
 
                                     break;
                                 default:
                                     // bs send  notification 
-                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
+                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{triggerBalance}SAR");
                                     break;
                             }
                         }

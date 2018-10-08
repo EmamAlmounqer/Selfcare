@@ -273,7 +273,7 @@ namespace LP.WSC.Micro.Register.API
                     //check verificatioon otp
                     bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
                     string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
-                    VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN).FirstOrDefault();
+                    VerificationOTP verficationOTPTbl = db.VerificationOTP.Where(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now).FirstOrDefault();
                     if ((allowTestOTP && TestOTP == OTP) || verficationOTPTbl != null)
                     {
                         if ((allowTestOTP && TestOTP == OTP) || (verficationOTPTbl.Code == OTP && verficationOTPTbl.ExpiryDate > DateTime.Now && verficationOTPTbl.Status == 1))
@@ -311,38 +311,39 @@ namespace LP.WSC.Micro.Register.API
 
                             if (checkResponse.ErrorCode == "-3")
                             {
-                    Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+                                Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
 
-                    Core.ActvationService.ActivationDetailsResponse activationResponse = client.GetActivationDetails(MSISDN);
-                    if (!string.IsNullOrEmpty(activationResponse.CRMCustomerID))
-                    {
-                        reg = new Registration()
-                        {
-                            Email = Email,
-                            AcountStatus = (int)StatusCode.RegisteredInWSC,
-                            DateTime = DateTime.Now,
-                            IsActive = true,
-                            ChannelID = ChannelID,
-                            Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
-                            DeviceId = DeviceID,
-                            AccountNumber = activationResponse.CRMAccountID,
-                            CustomerID = activationResponse.CRMCustomerID
-                        };
-                        reg.Booked_Numbers.Add(
-                            new Booked_Numbers()
-                            {
-                                BookedNumber = MSISDN,
+                                Core.ActvationService.ActivationDetailsResponse activationResponse = client.GetActivationDetails(MSISDN);
+                                if (!string.IsNullOrEmpty(activationResponse.CRMCustomerID))
+                                {
+                                    reg = new Registration()
+                                    {
+                                        Email = Email,
+                                        AcountStatus = (int)StatusCode.RegisteredInWSC,
+                                        DateTime = DateTime.Now,
+                                        IsActive = true,
+                                        ChannelID = ChannelID,
+                                        Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                                        DeviceId = DeviceID,
+                                        AccountNumber = activationResponse.CRMAccountID,
+                                        CustomerID = activationResponse.CRMCustomerID
+                                    };
+                                    reg.Booked_Numbers.Add(
+                                        new Booked_Numbers()
+                                        {
+                                            BookedNumber = MSISDN,
                                             BookingStatus = 0,
-                                ReservationStatus = (int)ReservationType.commit,
-                                Email = Email,
+                                            ReservationStatus = (int)ReservationType.commit,
+                                            Email = Email,
                                             RedemptionTime = DateTime.Now,
-                                            UserIP = HttpClientContext.Get("UserIP")
-                            }
-                        );
-                        db.Registration.Add(reg);
-                        db.SaveChanges();
-                        RegistarionId = reg.ID;
-                    }
+                                            UserIP = HttpClientContext.Get("UserIP"),
+                                            VanityLevelId=1
+                                        }
+                                    );
+                                    db.Registration.Add(reg);
+                                    db.SaveChanges();
+                                    RegistarionId = reg.ID;
+                                }
 
                             }
                             else
@@ -357,8 +358,8 @@ namespace LP.WSC.Micro.Register.API
 
 
                         }
-                    else
-                    {
+                        else
+                        {
                             result = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                             return result;
                         }
