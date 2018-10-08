@@ -14,7 +14,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
     public class SaveSelectedPlansOperation : OperationBase
     {
         private static string _summaryAPIURL = ConfigurationManager.AppSettings["SummaryAPIURL"];
-        public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs)
+        public SaveSelectedPlanResponse SaveSelectedPlans(string selectedSubscriptionTypeIDs /*,string productCode*/)
         {
             SaveSelectedPlanResponse Response = new SaveSelectedPlanResponse();
 
@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             SaveSelectedPlans SaveSelectedPlansObj = new SaveSelectedPlans();
             int responseCode = -1;
-            Response = SaveSelectedPlansObj.SaveUserSelectedPlans(RegID, selectedSubscriptionTypeIDs, out responseCode);
+            Response = SaveSelectedPlansObj.SaveUserSelectedPlans(RegID, selectedSubscriptionTypeIDs/*, productCode*/, out responseCode);
             if (Response != null && responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -146,7 +146,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             Response.SavedPlans = SaveSelectedPlansObj.GetSavedPlans(RegID, out responseCode);
 
             BookedNumber details = new BookedNumber();
-            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID).FirstOrDefault();
+            List<SubscriptionType> Promotions = new List<SubscriptionType>();
+            Response.NumberDetails = SaveSelectedPlansObj.GetNumberDetails(RegID, out Promotions).FirstOrDefault();
+            Response.Promotions = Promotions;
             if (Response.NumberDetails == null)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;

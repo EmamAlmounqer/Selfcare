@@ -3,6 +3,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Web;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.NBO.VanityDetails.API
 {
@@ -12,7 +13,42 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
         internal List<VanityDetailsData> GetVanityDetails()
         {
             List<VanityDetailsData> result = new List<VanityDetailsData>();
-            VanityDetailsData vanityFree = new VanityDetailsData();
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<VanityLevels> levels = db.VanityLevels.Include("VanityLevelPromotions").ToList();
+
+                foreach (VanityLevels level in levels)
+                {
+                    VanityDetailsData vanity = new VanityDetailsData();
+
+                    vanity.Commitment = level.CommitmentPeriod;
+                    vanity.Price = level.Price;
+                    vanity.Name = level.VanitLevel;
+                    vanity.VanityID = level.Id;
+
+                    foreach (VanityLevelPromotions promo in level.VanityLevelPromotions)
+                    {
+                        VanityPlansDetails promotion = new VanityPlansDetails();
+
+                        promotion.ID = promo.ID;
+                        promotion.Price = promo.Price;
+                        promotion.SubscriptionID = promo.SubscriptionID;
+                        promotion.Validity = promo.Validity;
+                        promotion.IsChangeBase = promo.IsChangeBase;
+                        promotion.Name = promo.Name;
+                        promotion.Type = promo.Type;
+                        promotion.Unit = promo.Unit;
+                        promotion.Value = int.Parse(promo.Value);
+                        promotion.ChargingType = promo.ChargingType;
+
+                        vanity.Plans.Add(promotion);
+                    }
+                    result.Add(vanity);
+                }
+            }
+            //List<VanityDetailsData> result = new List<VanityDetailsData>();
+            //VanityDetailsData vanityFree = new VanityDetailsData();
             //VanityPlansDetails planFree = new VanityPlansDetails();
 
             //planFree.ID = 0;
@@ -25,133 +61,133 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             //planFree.Unit = "GB";
             //planFree.Value = 0;
 
-          
+
             //vanityFree.Plans.Add(planFree);
 
-            vanityFree.Commitment = "";
-            vanityFree.Price = 0;
-            vanityFree.Name = "Free";
-            vanityFree.VanityID = 1;
-            result.Add(vanityFree);
+            //vanityFree.Commitment = "";
+            //vanityFree.Price = 0;
+            //vanityFree.Name = "Free";
+            //vanityFree.VanityID = 1;
+            //result.Add(vanityFree);
 
-            VanityDetailsData vanityRare = new VanityDetailsData();
-            VanityPlansDetails planRare = new VanityPlansDetails();
+            //VanityDetailsData vanityRare = new VanityDetailsData();
+            //VanityPlansDetails planRare = new VanityPlansDetails();
 
-            planRare.ID = 0;
-            planRare.Price = 0;
-            planRare.SubscriptionID = 11;
-            planRare.Validity = "1 month";
-            planRare.IsChangeBase = true;
-            planRare.Name = "Bandelha 4 GB";
-            planRare.Type = "DATA";
-            planRare.Unit = "GB";
-            planRare.Value = 4;
-            planRare.ChargingType = "RenewableBundle";
-
-
-          VanityPlansDetails planRare_Copy = new VanityPlansDetails();
-            planRare_Copy.ID = 1;
-            planRare_Copy.Price = 0;
-            planRare_Copy.SubscriptionID = 11;
-            planRare_Copy.Validity = "1 month";
-            planRare_Copy.IsChangeBase = true;
-            planRare_Copy.Name = "Bandelha 4 Local Minutes";
-            planRare_Copy.Type = "VOICE-LCL";
-            planRare_Copy.Unit = "Minute";
-            planRare_Copy.Value = 20;
-            planRare_Copy.ChargingType = "RenewableBundle";
-
-            vanityRare.Commitment = "Free 3 Months";
-            vanityRare.Price = 400;
-            vanityRare.Name = "Rare";
-            vanityRare.VanityID = 2;
-
-           
-
-           
+            //planRare.ID = 0;
+            //planRare.Price = 0;
+            //planRare.SubscriptionID = 11;
+            //planRare.Validity = "1 month";
+            //planRare.IsChangeBase = true;
+            //planRare.Name = "Bandelha 4 GB";
+            //planRare.Type = "DATA";
+            //planRare.Unit = "GB";
+            //planRare.Value = 4;
+            //planRare.ChargingType = "RenewableBundle";
 
 
-            vanityRare.Plans.Add(planRare);
-            vanityRare.Plans.Add(planRare_Copy);
+            //VanityPlansDetails planRare_Copy = new VanityPlansDetails();
+            //planRare_Copy.ID = 1;
+            //planRare_Copy.Price = 0;
+            //planRare_Copy.SubscriptionID = 11;
+            //planRare_Copy.Validity = "1 month";
+            //planRare_Copy.IsChangeBase = true;
+            //planRare_Copy.Name = "Bandelha 4 Local Minutes";
+            //planRare_Copy.Type = "VOICE-LCL";
+            //planRare_Copy.Unit = "Minute";
+            //planRare_Copy.Value = 20;
+            //planRare_Copy.ChargingType = "RenewableBundle";
 
-            result.Add(vanityRare);
-
-            
-
-
-            VanityDetailsData vanityLegendary = new VanityDetailsData();
-            VanityPlansDetails planLegendary = new VanityPlansDetails();
-
-            planLegendary.ID = 0;
-            planLegendary.Price = 0;
-            planLegendary.SubscriptionID = 12;
-            planLegendary.Validity = "2 month";
-            planLegendary.IsChangeBase = true;
-            planLegendary.Name = "Bandelha 6 GB";
-            planLegendary.Type = "DATA";
-            planLegendary.Unit = "GB";
-            planLegendary.Value = 6;
-            planLegendary.ChargingType = "RenewableBundle";
-
-
-            VanityPlansDetails planLegendary_Copy = new VanityPlansDetails();
-            planLegendary_Copy.ID = 0;
-            planLegendary_Copy.Price = 0;
-            planLegendary_Copy.SubscriptionID = 12;
-            planLegendary_Copy.Validity = "2 month";
-            planLegendary_Copy.IsChangeBase = true;
-            planLegendary_Copy.Name = "Bandelha 6 Local Minutess";
-            planLegendary_Copy.Type = "VOICE-LCL";
-            planLegendary_Copy.Unit = "MINUTE";
-            planLegendary_Copy.Value = 50;
-            planLegendary_Copy.ChargingType = "RenewableBundle";
+            //vanityRare.Commitment = "Free 3 Months";
+            //vanityRare.Price = 400;
+            //vanityRare.Name = "Rare";
+            //vanityRare.VanityID = 2;
 
 
 
-            vanityLegendary.Commitment = "Free 3 Months";
-            vanityLegendary.Price = 1000;
-            vanityLegendary.Name = "Legendary";
-            vanityLegendary.VanityID = 3;
-            vanityLegendary.Plans.Add(planLegendary);
-            vanityLegendary.Plans.Add(planLegendary_Copy);
 
-            result.Add(vanityLegendary);
 
-            VanityDetailsData vanityExotic = new VanityDetailsData();
-            VanityPlansDetails planExotic = new VanityPlansDetails();
 
-            planExotic.ID = 0;
-            planExotic.Price = 0;
-            planExotic.SubscriptionID = 13;
-            planExotic.Validity = "3 month";
-            planExotic.IsChangeBase = true;
-            planExotic.Name = "Bandelha 10 GB";
-            planExotic.Type = "DATA";
-            planExotic.Unit = "GB";
-            planExotic.Value = 10;
-            planExotic.ChargingType = "RenewableBundle";
+            //vanityRare.Plans.Add(planRare);
+            //vanityRare.Plans.Add(planRare_Copy);
 
-            VanityPlansDetails planExotic_Copy = new VanityPlansDetails();
-            planExotic_Copy.ID = 0;
-            planExotic_Copy.Price = 0;
-            planExotic_Copy.SubscriptionID = 13;
-            planExotic_Copy.Validity = "3 month";
-            planExotic_Copy.IsChangeBase = true;
-            planExotic_Copy.Name = "Bandelha 10 Local Minutes";
-            planExotic_Copy.Type = "VOICE-LCL";
-            planExotic_Copy.Unit = "MINUTE";
-            planExotic_Copy.Value = 100;
-            planExotic_Copy.ChargingType = "RenewableBundle";
+            //result.Add(vanityRare);
 
-            vanityExotic.Commitment = "Free 3 Months";
-            vanityExotic.Price = 2000;
-            vanityExotic.Name = "Exotic";
-            vanityExotic.VanityID = 4;
-            vanityExotic.Plans.Add(planExotic);
-            vanityExotic.Plans.Add(planExotic_Copy);
-            result.Add(vanityExotic);
 
-            
+
+
+            //VanityDetailsData vanityLegendary = new VanityDetailsData();
+            //VanityPlansDetails planLegendary = new VanityPlansDetails();
+
+            //planLegendary.ID = 0;
+            //planLegendary.Price = 0;
+            //planLegendary.SubscriptionID = 12;
+            //planLegendary.Validity = "2 month";
+            //planLegendary.IsChangeBase = true;
+            //planLegendary.Name = "Bandelha 6 GB";
+            //planLegendary.Type = "DATA";
+            //planLegendary.Unit = "GB";
+            //planLegendary.Value = 6;
+            //planLegendary.ChargingType = "RenewableBundle";
+
+
+            //VanityPlansDetails planLegendary_Copy = new VanityPlansDetails();
+            //planLegendary_Copy.ID = 0;
+            //planLegendary_Copy.Price = 0;
+            //planLegendary_Copy.SubscriptionID = 12;
+            //planLegendary_Copy.Validity = "2 month";
+            //planLegendary_Copy.IsChangeBase = true;
+            //planLegendary_Copy.Name = "Bandelha 6 Local Minutess";
+            //planLegendary_Copy.Type = "VOICE-LCL";
+            //planLegendary_Copy.Unit = "MINUTE";
+            //planLegendary_Copy.Value = 50;
+            //planLegendary_Copy.ChargingType = "RenewableBundle";
+
+
+
+            //vanityLegendary.Commitment = "Free 3 Months";
+            //vanityLegendary.Price = 1000;
+            //vanityLegendary.Name = "Legendary";
+            //vanityLegendary.VanityID = 3;
+            //vanityLegendary.Plans.Add(planLegendary);
+            //vanityLegendary.Plans.Add(planLegendary_Copy);
+
+            //result.Add(vanityLegendary);
+
+            //VanityDetailsData vanityExotic = new VanityDetailsData();
+            //VanityPlansDetails planExotic = new VanityPlansDetails();
+
+            //planExotic.ID = 0;
+            //planExotic.Price = 0;
+            //planExotic.SubscriptionID = 13;
+            //planExotic.Validity = "3 month";
+            //planExotic.IsChangeBase = true;
+            //planExotic.Name = "Bandelha 10 GB";
+            //planExotic.Type = "DATA";
+            //planExotic.Unit = "GB";
+            //planExotic.Value = 10;
+            //planExotic.ChargingType = "RenewableBundle";
+
+            //VanityPlansDetails planExotic_Copy = new VanityPlansDetails();
+            //planExotic_Copy.ID = 0;
+            //planExotic_Copy.Price = 0;
+            //planExotic_Copy.SubscriptionID = 13;
+            //planExotic_Copy.Validity = "3 month";
+            //planExotic_Copy.IsChangeBase = true;
+            //planExotic_Copy.Name = "Bandelha 10 Local Minutes";
+            //planExotic_Copy.Type = "VOICE-LCL";
+            //planExotic_Copy.Unit = "MINUTE";
+            //planExotic_Copy.Value = 100;
+            //planExotic_Copy.ChargingType = "RenewableBundle";
+
+            //vanityExotic.Commitment = "Free 3 Months";
+            //vanityExotic.Price = 2000;
+            //vanityExotic.Name = "Exotic";
+            //vanityExotic.VanityID = 4;
+            //vanityExotic.Plans.Add(planExotic);
+            //vanityExotic.Plans.Add(planExotic_Copy);
+            //result.Add(vanityExotic);
+
+
 
             return result;
 

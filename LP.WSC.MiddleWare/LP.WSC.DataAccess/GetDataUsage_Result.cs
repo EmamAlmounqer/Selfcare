@@ -10,7 +10,7 @@
 namespace LP.WSC.DataAccess
 {
     using System;
-
+    
     public partial class GetDataUsage_Result
     {
         public int ID { get; set; }

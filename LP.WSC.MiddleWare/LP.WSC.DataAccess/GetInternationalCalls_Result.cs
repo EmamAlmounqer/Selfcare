@@ -41,6 +41,5 @@ namespace LP.WSC.DataAccess
         public Nullable<decimal> usedcountervaluesamount { get; set; }
         public Nullable<int> CallZone { get; set; }
         public string countertypename { get; set; }
-
     }
 }

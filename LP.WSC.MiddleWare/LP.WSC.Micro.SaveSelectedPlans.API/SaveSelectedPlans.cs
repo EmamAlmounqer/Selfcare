@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, /* string productCode,*/ out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
@@ -185,7 +185,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                             RegId = -1,
                             DeviceId = deviceId,
-                            IsProductB = Convert.ToBoolean(IsProductB)
+                            IsProductB = Convert.ToBoolean(IsProductB),
+                            //ProductCode = productCode
+
 
                         };
 
@@ -681,20 +683,24 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             return service;
         }
 
-        public List<BookedNumber> GetNumberDetails(int RegId)
+        public List<BookedNumber> GetNumberDetails(int RegId, out List<SubscriptionType> promotions)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<BookedNumber> response = new List<BookedNumber>();
 
             VanityLevels vanity = new VanityLevels();
 
+            List<SubscriptionType> plans = new List<SubscriptionType>();
+
             using (WSCEntities context = new WSCEntities())
             {
+
+
                 numbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && x.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                 foreach (Booked_Numbers number in numbers)
                 {
-                    vanity = context.VanityLevels.Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
                     BookedNumber bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber,
@@ -703,10 +709,26 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         Price = vanity.Price,
                         PriceWithoutPlan = vanity.PriceWithoutPlan
                     };
+
+                    foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
+                    {
+                        SubscriptionType plan = new SubscriptionType();
+                        plan.ID = promo.ID;
+                        plan.Name = promo.Name;
+                        plan.Price = float.Parse(promo.Price.ToString());
+                        plan.Type = promo.Type;
+                        plan.Unit = promo.Unit;
+                        plan.Validity = promo.Validity;
+                        plan.Value = double.Parse(promo.Value);
+                        plan.ChargingType = promo.ChargingType;
+                        plan.SubscriptionID = promo.SubscriptionID;
+                        plans.Add(plan);
+                    }
+
                     response.Add(bookedNumber);
                 }
             }
-
+            promotions = plans;
             return response;
         }
 

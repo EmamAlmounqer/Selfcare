@@ -260,6 +260,8 @@
         <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOnsDetails_AddOnDetails1" />
         <AssociationConnector Association="VMWSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns1" />
         <EntityTypeShape EntityType="VMWSCModel.VerificationOTP" Width="1.5" PointX="25.375" PointY="10.75" />
+        <EntityTypeShape EntityType="VMWSCModel.VanityLevelPromotions" Width="1.5" PointX="21.625" PointY="25.875" />
+        <AssociationConnector Association="VMWSCModel.FK_VanityLevelPromotions_VanityLevels" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

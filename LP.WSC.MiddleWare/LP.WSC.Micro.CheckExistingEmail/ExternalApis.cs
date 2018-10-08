@@ -384,7 +384,9 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = number?.PromoCode?.Code,
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = vanitydetails.Price
+                        VanityPrice = vanitydetails.Price,
+                        VanityNobillCS = vanitydetails.NOBILL_CS_Name
+
 
                     };
                     response.Add(bookedNumber);

@@ -100,7 +100,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "planTypes", planTypes }, { "MSISDN", MSISDN }, { "filterId", filterId }, };
-            UsageHistorySummaryResponse returnParam = new UsageHistorySummaryResponse();
+            UsageHistoryDetailsResponse returnParam = new UsageHistoryDetailsResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -108,10 +108,10 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                 {
                     using (GetUsageHistoryOperation opration = new GetUsageHistoryOperation())
                     {
-                        returnParam = opration.GetUsageHistorySummary(planTypes, MSISDN, filterId);
+                        returnParam = opration.GetUsageHistoryDetails(planTypes, MSISDN, filterId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetUsageHistorySummary");
-                        // return returnParam;
+                        //return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -157,7 +157,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
 
                 if (returnParam.Response.Code == 8)
                     //TODO: Adham
-                    return SendResponse(new UsageHistoryDetailsResponse(), HttpStatusCode.OK);
+                    return SendResponse(returnParam, HttpStatusCode.OK);
                     //return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
@@ -165,8 +165,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    //return returnParam;
-                    return new UsageHistoryDetailsResponse();
+                    return returnParam;
+                    //return new UsageHistoryDetailsResponse();
                 }
             }
         }

@@ -17,6 +17,7 @@ namespace LP.WSC.DataAccess
         public VanityLevels()
         {
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.VanityLevelPromotions = new HashSet<VanityLevelPromotions>();
         }
     
         public int Id { get; set; }
@@ -37,7 +38,9 @@ namespace LP.WSC.DataAccess
         public string VanitLevel { get; set; }
         public bool IsActive { get; set; }
         public decimal PriceWithoutPlan { get; set; }
+        public string NOBILL_CS_Name { get; set; }
     
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual ICollection<VanityLevelPromotions> VanityLevelPromotions { get; set; }
     }
 }

@@ -89,6 +89,9 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         /// <returns></returns>
         public History GetDWHData(UserAccountHistoryRequest request)
         {
+
+            //TODO: Aham to remove the following line on the time of provisioning integration
+            request.MSISDN = "966570001122";
             History DataHistory = new History();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
@@ -114,7 +117,36 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             return DataHistory;
         }
 
+        public History_Details GetDWHData_Details(UserAccountHistoryRequest request, string type)
+        {
+            //TODO: Aham to remove the following line on the time of provisioning integration
+            request.MSISDN = "966570001122";
+            History_Details DataHistory = new History_Details();
+            DataHistory.Data = new List<GetDataUsage_Result>();
+            DataHistory.RoamData = new List<GetRoamingDataUsage_Result>();
+            DataHistory.CallsHistory = new List<GetCallHistory_Result>();
+            DataHistory.SMSHistory = new List<GetSMSHistory_Result>();
+
+
+            System.Threading.Tasks.Task.WaitAll(new System.Threading.Tasks.Task[] {
+                //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeLocalCalls){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.LocalCalls = db.Database.SqlQuery<GetLocalCalls_Result>("exec GetLocalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
+                //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeInternationalCalls){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.InitCalls = db.Database.SqlQuery<GetInternationalCalls_Result>("exec GetInternationalCalls @msisdn,@fromDate,@toDate WITH RECOMPILE  ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } }}),
+                //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeRoamInCalls){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamInCalls = db.Database.SqlQuery<GetRoamInCalls_Result>("exec GetRoamInCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } }}),
+                //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeRoamOutCalls){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamOutCalls = db.Database.SqlQuery<GetRoamOutCalls_Result>("exec GetRoamOutCalls @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } }}),
+                //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeNationalSMS){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.LocalSMSs = db.Database.SqlQuery<GetNationalSMS_Result>("exec GetNationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
+                //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeInternationalSMS){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.InitSMSs = db.Database.SqlQuery<GetInternationalSMS_Result>("exec GetInternationalSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
+                //System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeRoamingSMS){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamSMSs = db.Database.SqlQuery<GetRoamingSMS_Result>("exec GetRoamingSMS @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
+                System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeDataUsage){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.Data = db.Database.SqlQuery<GetDataUsage_Result>("exec GetDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
+                System.Threading.Tasks.Task.Factory.StartNew(() => {if(_includeRoamingDataUsage){ using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.RoamData = db.Database.SqlQuery<GetRoamingDataUsage_Result>("exec GetRoamingDataUsage @msisdn,@fromDate,@toDate WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate)).ToList(); } } }),
+                System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.CallsHistory = db.Database.SqlQuery<GetCallHistory_Result>("exec GetCallHistory @msisdn,@fromDate,@toDate,@ServiceType WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate), new SqlParameter("ServiceType", type)).ToList(); } }),
+                System.Threading.Tasks.Task.Factory.StartNew(() => { using (DWHStagingDataEntities db = new DWHStagingDataEntities()) { DataHistory.SMSHistory = db.Database.SqlQuery<GetSMSHistory_Result>("exec GetSMSHistory @msisdn,@fromDate,@toDate,@ServiceType WITH RECOMPILE ", new SqlParameter("msisdn", request.MSISDN), new SqlParameter("fromDate", request.fromDate), new SqlParameter("toDate", request.toDate), new SqlParameter("ServiceType", type)).ToList(); } })
+        });
+            return DataHistory;
+        }
+
     }
+
+
     public class History
     {
         public List<GetLocalCalls_Result> LocalCalls { get; set; }
@@ -126,5 +158,13 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         public List<GetRoamingSMS_Result> RoamSMSs { get; set; }
         public List<GetDataUsage_Result> Data { get; set; }
         public List<GetRoamingDataUsage_Result> RoamData { get; set; }
+    }
+
+    public class History_Details
+    {
+        public List<GetDataUsage_Result> Data { get; set; }
+        public List<GetRoamingDataUsage_Result> RoamData { get; set; }
+        public List<GetCallHistory_Result> CallsHistory { get; set; }
+        public List<GetSMSHistory_Result> SMSHistory { get; set; }
     }
 }

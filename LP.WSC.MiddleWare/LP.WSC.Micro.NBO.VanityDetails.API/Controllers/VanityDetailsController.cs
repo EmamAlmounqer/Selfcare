@@ -87,7 +87,6 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API.Controllers
         }
 
         #endregion Public Methods
-
     }
 
 }

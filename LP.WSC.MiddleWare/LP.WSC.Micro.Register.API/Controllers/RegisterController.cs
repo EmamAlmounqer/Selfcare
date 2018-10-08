@@ -396,16 +396,16 @@ namespace LP.WSC.Micro.Register.API.Controllers
         //}
         [Route("RegisterByMSISDN")]
         [HttpPost]
-        public booleanResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang, string ChannelID, string DeviceID)
+        public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN);
             param.Add("password", password);
             param.Add("lang", lang ?? string.Empty);
-            param.Add("ChannelID", ChannelID ?? string.Empty);
-            param.Add("DeviceID", DeviceID ?? string.Empty);
-            booleanResult returnParam = new booleanResult();
+            //param.Add("ChannelID", ChannelID ?? string.Empty);
+            //param.Add("DeviceID", DeviceID ?? string.Empty);
+            ResponseResult returnParam = new ResponseResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -415,7 +415,7 @@ namespace LP.WSC.Micro.Register.API.Controllers
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "RegisterBYMSISDN");
-                    returnParam = wscOperation.RegisterByMSISDN(MSISDN, Email, password, OTP, lang, ChannelID, DeviceID);
+                    returnParam = wscOperation.RegisterByMSISDN(MSISDN, Email, password, OTP, lang);
                     // return returnParam;
 
                 }
@@ -423,9 +423,9 @@ namespace LP.WSC.Micro.Register.API.Controllers
 
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    returnParam = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorCode = returnParam.Code;
                     faildresponse.ErrorMessage = ex.Message;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     //booleanResult result = new booleanResult();
@@ -435,13 +435,13 @@ namespace LP.WSC.Micro.Register.API.Controllers
 
 
                 }
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Code;
+                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

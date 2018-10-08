@@ -126,11 +126,11 @@ namespace LP.WSC.Micro.Extras.Controllers
                     using (ExtrasOperation Selection = new ExtrasOperation())
                     {
 
-                       
+
                         boolResult = ExtrasOperation.SetSelection(request);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Selection");
-                       
+
                     }
 
                 }
@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                         boolResult = ExtrasOperation.Summary();
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Summary");
-       
+
                     }
 
                 }
@@ -439,7 +439,7 @@ namespace LP.WSC.Micro.Extras.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (boolResult.Response.Code == 8)
+                if (boolResult.Response.IsSuccess)
                     return SendResponse(boolResult, HttpStatusCode.OK);
                 else
                 {

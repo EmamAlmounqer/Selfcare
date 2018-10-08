@@ -8,25 +8,30 @@
         <Function Name="BlockSubscriber" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
         </Function>
+        <Function Name="GetCallHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
         <Function Name="GetDataUsage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetInternationalCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetInternationalSMS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetLocalCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetLocalCallsNumberChange" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
@@ -35,8 +40,8 @@
         </Function>
         <Function Name="GetNationalSMS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetNumberChangeHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="true" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
@@ -50,23 +55,28 @@
         </Function>
         <Function Name="GetRoamInCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetRoamingDataUsage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetRoamingSMS" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetRoamOutCalls" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
-          <Parameter Name="fromDate" Type="date" Mode="In" />
-          <Parameter Name="toDate" Type="date" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetSMSHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <EntityContainer Name="DWHStagingDataModelStoreContainer" />
       </Schema></edmx:StorageModels>
@@ -133,6 +143,16 @@
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
           </FunctionImport>
+          <FunctionImport Name="GetCallHistory">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetSMSHistory">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
         </EntityContainer>
         <ComplexType Name="GetDataUsage_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -161,6 +181,7 @@
           <Property Type="String" Name="additionalinfo3" Nullable="true" MaxLength="200" />
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetInternationalCalls_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -190,6 +211,7 @@
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetInternationalSMS_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -212,6 +234,7 @@
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetLocalCalls_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -241,6 +264,7 @@
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetLocalCallsNumberChange_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -292,6 +316,7 @@
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetRoamInCalls_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -321,6 +346,7 @@
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetRoamingDataUsage_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -349,6 +375,7 @@
           <Property Type="String" Name="additionalinfo3" Nullable="true" MaxLength="200" />
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetRoamingSMS_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -371,6 +398,7 @@
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetRoamOutCalls_Result">
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -400,6 +428,29 @@
           <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
           <Property Type="Decimal" Name="usedcountervaluesamount" Nullable="true" Precision="18" Scale="0" />
           <Property Type="Int32" Name="CallZone" Nullable="true" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="GetCallHistory_Result" >
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="calltype" Nullable="false" />
+          <Property Type="DateTime" Name="localtimestamp" Nullable="false" />
+          <Property Type="String" Name="ano" Nullable="false" />
+          <Property Type="String" Name="cno" Nullable="false" />
+          <Property Type="Int32" Name="duration" Nullable="false" />
+          <Property Type="Decimal" Name="amount" Nullable="false" />
+          <Property Type="String" Name="tariff" Nullable="false" />
+          <Property Type="Int32" Name="CallZone" Nullable="false" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="GetSMSHistory_Result" >
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="calltype" Nullable="false" />
+          <Property Type="DateTime" Name="localtimestamp" Nullable="false" />
+          <Property Type="String" Name="ano" Nullable="false" />
+          <Property Type="Decimal" Name="amount" Nullable="false" />
+          <Property Type="String" Name="tariff" Nullable="false" />
+          <Property Type="Int32" Name="CallZone" Nullable="false" />
+          <Property Type="String" Name="countertypename" Nullable="false" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -722,6 +773,8 @@
               </ComplexTypeMapping>
             </ResultMapping>
           </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetCallHistory" FunctionName="DWHStagingDataModel.Store.GetCallHistory" />
+          <FunctionImportMapping FunctionImportName="GetSMSHistory" FunctionName="DWHStagingDataModel.Store.GetSMSHistory" />
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

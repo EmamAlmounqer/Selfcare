@@ -1602,6 +1602,22 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="RegId" Type="int" />
           <Property Name="OperationType" Type="int" />
         </EntityType>
+        <EntityType Name="VanityLevelPromotions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="VanityLevelID" Type="int" Nullable="false" />
+          <Property Name="Price" Type="decimal" Precision="18" Scale="2" Nullable="false" />
+          <Property Name="SubscriptionID" Type="int" Nullable="false" />
+          <Property Name="Validity" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsChangeBase" Type="bit" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Type" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Unit" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Value" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ChargingType" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="VanityLevels">
           <Key>
             <PropertyRef Name="Id" />
@@ -1624,6 +1640,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="VanitLevel" Type="nvarchar" MaxLength="50" Nullable="false" />
           <Property Name="IsActive" Type="bit" Nullable="false" />
           <Property Name="PriceWithoutPlan" Type="decimal" Precision="18" Scale="3" Nullable="false" />
+          <Property Name="NOBILL_CS_Name" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -2958,6 +2975,18 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_VanityLevelPromotions_VanityLevels">
+          <End Role="VanityLevels" Type="Self.VanityLevels" Multiplicity="1" />
+          <End Role="VanityLevelPromotions" Type="Self.VanityLevelPromotions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="VanityLevelPromotions">
+              <PropertyRef Name="VanityLevelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Verification_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="Verification" Type="Self.Verification" Multiplicity="*" />
@@ -3156,6 +3185,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="UserSelectedBundle" EntityType="Self.UserSelectedBundle" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSelectedPlan" EntityType="Self.UserSelectedPlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UserSignature" EntityType="Self.UserSignature" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="VanityLevelPromotions" EntityType="Self.VanityLevelPromotions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VanityLevels" EntityType="Self.VanityLevels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Verification" EntityType="Self.Verification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="VerificationDetails" EntityType="Self.VerificationDetails" Schema="dbo" store:Type="Tables" />
@@ -3623,6 +3653,10 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_UserSignature_Registration" Association="Self.FK_UserSignature_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserSignature" EntitySet="UserSignature" />
+          </AssociationSet>
+          <AssociationSet Name="FK_VanityLevelPromotions_VanityLevels" Association="Self.FK_VanityLevelPromotions_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="VanityLevelPromotions" EntitySet="VanityLevelPromotions" />
           </AssociationSet>
           <AssociationSet Name="FK_Verification_Registration" Association="Self.FK_Verification_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -4232,6 +4266,11 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
           <EntitySet Name="VerificationOTP" EntityType="VMWSCModel.VerificationOTP" />
+          <EntitySet Name="VanityLevelPromotions" EntityType="VMWSCModel.VanityLevelPromotions" />
+          <AssociationSet Name="FK_VanityLevelPromotions_VanityLevels" Association="VMWSCModel.FK_VanityLevelPromotions_VanityLevels">
+            <End Role="VanityLevels" EntitySet="VanityLevels" />
+            <End Role="VanityLevelPromotions" EntitySet="VanityLevelPromotions" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="AuditLog">
           <Key>
@@ -7282,6 +7321,8 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="IsActive" Type="Boolean" Nullable="false" />
           <Property Name="PriceWithoutPlan" Type="Decimal" Nullable="false" Precision="18" Scale="3" />
           <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Booked_Numbers_VanityLevels" FromRole="VanityLevels" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="VanityLevelPromotions" Relationship="VMWSCModel.FK_VanityLevelPromotions_VanityLevels" FromRole="VanityLevels" ToRole="VanityLevelPromotions" />
+          <Property Name="NOBILL_CS_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_VanityLevels">
           <End Type="VMWSCModel.VanityLevels" Role="VanityLevels" Multiplicity="0..1" />
@@ -7466,6 +7507,35 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Status" Type="Int32" />
           <Property Name="UpdateTime" Type="DateTime" Precision="3" />
         </EntityType>
+        <EntityType Name="VanityLevelPromotions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="VanityLevelID" Type="Int32" Nullable="false" />
+          <Property Name="SubscriptionID" Type="Int32" Nullable="false" />
+          <Property Name="Validity" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IsChangeBase" Type="Boolean" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Unit" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Value" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ChargingType" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="VanityLevels" Relationship="VMWSCModel.FK_VanityLevelPromotions_VanityLevels" FromRole="VanityLevelPromotions" ToRole="VanityLevels" />
+          <Property Name="Price" Type="Decimal" Precision="18" Scale="2" Nullable="false" />
+        </EntityType>
+        <Association Name="FK_VanityLevelPromotions_VanityLevels">
+          <End Type="VMWSCModel.VanityLevels" Role="VanityLevels" Multiplicity="1" />
+          <End Type="VMWSCModel.VanityLevelPromotions" Role="VanityLevelPromotions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="VanityLevels">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="VanityLevelPromotions">
+              <PropertyRef Name="VanityLevelID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -9237,6 +9307,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySetMapping Name="VanityLevels">
             <EntityTypeMapping TypeName="VMWSCModel.VanityLevels">
               <MappingFragment StoreEntitySet="VanityLevels">
+                <ScalarProperty Name="NOBILL_CS_Name" ColumnName="NOBILL_CS_Name" />
                 <ScalarProperty Name="PriceWithoutPlan" ColumnName="PriceWithoutPlan" />
                 <ScalarProperty Name="IsActive" ColumnName="IsActive" />
                 <ScalarProperty Name="VanitLevel" ColumnName="VanitLevel" />
@@ -9320,6 +9391,23 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
                 <ScalarProperty Name="CodeDateTime" ColumnName="CodeDateTime" />
                 <ScalarProperty Name="Code" ColumnName="Code" />
                 <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="VanityLevelPromotions">
+            <EntityTypeMapping TypeName="VMWSCModel.VanityLevelPromotions">
+              <MappingFragment StoreEntitySet="VanityLevelPromotions">
+                <ScalarProperty Name="Price" ColumnName="Price" />
+                <ScalarProperty Name="ChargingType" ColumnName="ChargingType" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Unit" ColumnName="Unit" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="IsChangeBase" ColumnName="IsChangeBase" />
+                <ScalarProperty Name="Validity" ColumnName="Validity" />
+                <ScalarProperty Name="SubscriptionID" ColumnName="SubscriptionID" />
+                <ScalarProperty Name="VanityLevelID" ColumnName="VanityLevelID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
