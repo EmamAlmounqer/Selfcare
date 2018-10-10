@@ -2958,17 +2958,17 @@ namespace LP.WSC.Micro.ExternalApis
 
        
 
-        public void OnbordingRefund(string msisdn)
+        public void OnbordingRefund(string email)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", msisdn } };
+            var param = new Dictionary<string, object> { { "MSISDN", email } };
             booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
             using (Audit audit = new Audit(param, () => returnParam))
                 try
             {
                     var externalApisOperation = new ExternalApisOperation();
 
-                    externalApisOperation.OnbordingRefund(msisdn);
+                    externalApisOperation.OnbordingRefund(email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "OnbordingRefund");
                 }

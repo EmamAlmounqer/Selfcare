@@ -5,6 +5,7 @@ using LP.WSC.Core.Utilites;
 using System;
 using LP.WSC.DataAccess;
 using System.Linq;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -875,7 +876,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
 
                 int regId = 0;
-              
+
                 using (WSCEntities db = new WSCEntities())
                 {
 
@@ -899,7 +900,7 @@ namespace LP.WSC.Micro.ExternalApis
                             return Result;
                         }
                     }
-                
+
                 }
             }
             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "0");
@@ -909,11 +910,38 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
-        public void OnbordingRefund(string MSISDN)
+        public void OnbordingRefund(string email)
         {
+            LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
+            Core.CASService.BusinessBaseResponse NumberChangeResult = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                int regId = registration.ID;
 
+                if (registration != null)
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    if (bookednumber != null)
+                    {
+                       
+                            //UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                            registration.IsActive = false;
+                            registration.TerminationDate = DateTime.Now;
+                            registration.AccountStatus = (int)AccountStatus.Terminated;
+                            //usercreditcard.IsActive = false;
+                            //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                            //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                            db.SaveChanges();
+
+                        
+                    }
+                }
+
+
+            }
         }
     }
-
-
 }
+
+

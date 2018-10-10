@@ -2231,7 +2231,7 @@ namespace LP.WSC.Micro.ExternalApis
                 MSISDN = number != null ? number.BookedNumber : string.Empty;
                 using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
                 {
-                    allPaymentTransactions = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), fromDate, toDate).Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed).ToArray();
+                    allPaymentTransactions = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), user.ID.ToString(), fromDate, toDate).Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed).ToArray();
                 }
                 #region Recharge and AutomaticRecharge
                 foreach (Core.wsPaymentGateWay.PaymentTransaction item in allPaymentTransactions)
@@ -2850,9 +2850,9 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                     client.ApplyCustomerPlansScheduleStatus(MSISDN, scheduledActions, null, 0);
-                    
-                       
+                    client.ApplyCustomerPlansScheduleStatus(MSISDN, scheduledActions, null, 0);
+
+
 
                     //if (resultcode.MessageDetails == ResultCodeStatus.Success.ToString())
                     //{ }

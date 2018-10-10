@@ -252,6 +252,9 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
             {
                 try
                 {
+                    returnParam.Response.Code = -00100;
+                    returnParam.Response.ErrorMessage = "Don't call me again";
+                    throw new FaultException("Don't call me again");
                     using (BoosterOperation opration = new BoosterOperation())
                     {
                         returnParam = opration.ServiceTypesLowBalanceLevels(MSISDN);

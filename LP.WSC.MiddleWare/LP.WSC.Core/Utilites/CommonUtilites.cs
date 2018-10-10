@@ -940,7 +940,7 @@ namespace LP.WSC.Core.Utilites
                         {
                             case (int)FlowStatusFlags.NumberSelected:
                                 //// check on expiryDate
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now) )
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
