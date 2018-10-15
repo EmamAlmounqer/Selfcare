@@ -126,6 +126,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
         public ConfirmationResponse Confirmation()
         {
+
+            decimal multiplier = (decimal)Math.Pow(10, 2);
+
             ConfirmationResponse Response = new ConfirmationResponse();
 
             int RegID = 0;
@@ -157,9 +160,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             if (Response != null && responseCode == 0)
             {
                 decimal planCost = (decimal)Response.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
-                Response.TotalAmountVatExcluded = planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price);
-                Response.VATAmount = Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
-                Response.TotalAmountVatIncluded = Response.TotalAmountVatExcluded + Response.VATAmount;
+                Response.TotalAmountVatExcluded = Math.Ceiling(((planCost + (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price)) * multiplier)) / multiplier;
+                Response.VATAmount = Math.Ceiling(((Response.TotalAmountVatExcluded * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
 
 
                 Response.NumberDetails.Price = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price);
@@ -172,8 +175,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                     if (summary.CostVATex + summary.VATAmount > 0)
                     {
                         Response.TotalAmountVatExcluded += summary.CostVATex;
-                        Response.VATAmount += summary.VATAmount;
-                        Response.TotalAmountVatIncluded += summary.TotalCost;
+                        Response.VATAmount += Math.Ceiling((summary.VATAmount * multiplier)) / multiplier;
+                        Response.TotalAmountVatIncluded += Math.Ceiling((summary.TotalCost * multiplier)) / multiplier;
                     }
                 }
 
@@ -199,6 +202,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
 
         }
+
         private SummaryResult GetSummary()
         {
             SummaryResult summaryResult = null;
