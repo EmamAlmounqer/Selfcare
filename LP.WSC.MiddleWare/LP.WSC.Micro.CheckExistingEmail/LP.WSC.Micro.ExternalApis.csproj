@@ -53,6 +53,14 @@
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\LP.WSC.Micro.RegisterCCWVerify\bin\Microsoft.Practices.EnterpriseLibrary.Logging.Configuration.Design.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design, Version=4.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\LP.WSC.Micro.Boosters.API\bin\Microsoft.Practices.EnterpriseLibrary.Logging.Database.Configuration.Design.dll</HintPath>
+    </Reference>
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
@@ -316,6 +324,46 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\Register_Service\Register1.disco" />
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.CustomerSubscriptionInfo.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.EventCharging.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.LowBalanceService.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PlanPrice.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PredefinedPlan.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.Service.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.SubscriptionActionHistory.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\SREServes\PlanService.disco" />
+    <None Include="Service References\SREServes\configuration91.svcinfo" />
+    <None Include="Service References\SREServes\configuration.svcinfo" />
+    <None Include="Service References\SREServes\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Web.config">
       <SubType>Designer</SubType>
     </Content>
@@ -346,6 +394,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\SREServes\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
   </ItemGroup>
   <ItemGroup>
     <Content Include="LoggingConfiguration.config" />
@@ -363,6 +416,25 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\Register_Service\SCRegister1.wsdl" />
+    <None Include="Service References\SREServes\PlanService.wsdl" />
+    <None Include="Service References\SREServes\PlanService.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SREServes\PlanService1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SREServes\PlanService2.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SREServes\PlanService3.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SREServes\PlanService4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\SREServes\PlanService5.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>
@@ -386,11 +458,8 @@
       <Name>CallDeliveryAPIs</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
-      <Project>
-        {31e06681-30a3-422c-8760-b9ef7ef49947}
-      </Project>
+      <Project>{31e06681-30a3-422c-8760-b9ef7ef49947}</Project>
       <Name>LP.WSC.Core</Name>
-      <Properties>DefineConstants=TRACE;DEBUG;BuiltForWCF</Properties>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
       <Project>{96215213-995d-4b4e-a81d-f3d983a5cab0}</Project>
@@ -421,6 +490,7 @@
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
     <WCFMetadataStorage Include="Service References\Register_Service\" />
+    <WCFMetadataStorage Include="Service References\SREServes\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

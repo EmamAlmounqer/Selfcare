@@ -152,6 +152,12 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult NotifyNobillTrigger(string MSISDN, string NotificationId, Dictionary<string, string> Parameters);
 
+        [OperationContract]
+        booleanResult HandleSRETrigger(string msisdn, string triggerType, Dictionary<string, string> Parameters);
+
+        [OperationContract]
+        void OnbordingRefund(string email);
+
 
     }
 }

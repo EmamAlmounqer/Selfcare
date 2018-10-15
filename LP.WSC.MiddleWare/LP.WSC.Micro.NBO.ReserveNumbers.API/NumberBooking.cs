@@ -395,7 +395,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.BookingExpiryDate = InitialexpiryDate;
             booked_numbers.Email = Email;
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
-            booked_numbers.VanityLevelId = numberResponse.Number.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category;
+            booked_numbers.VanityLevelId = numberResponse.Number.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
             db.Booked_Numbers.Add(booked_numbers);
             db.SaveChanges();

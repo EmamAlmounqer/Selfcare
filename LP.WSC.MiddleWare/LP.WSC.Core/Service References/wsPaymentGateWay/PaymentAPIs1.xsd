@@ -165,6 +165,8 @@
         <xs:element minOccurs="0" name="userIp" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="serviceName_MSISDN" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="callbackData" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -450,6 +452,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q26="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="creditCardIDs" nillable="true" type="q26:ArrayOfint" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="fromDateTime" type="xs:dateTime" />
         <xs:element minOccurs="0" name="toDateTime" type="xs:dateTime" />
       </xs:sequence>
@@ -466,6 +469,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q28="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="creditCardIDs" nillable="true" type="q28:ArrayOfint" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="fromDateTime" type="xs:dateTime" />
         <xs:element minOccurs="0" name="toDateTime" type="xs:dateTime" />
       </xs:sequence>
@@ -586,6 +590,7 @@
         <xs:element minOccurs="0" name="serviceName_MSISDN" nillable="true" type="xs:string" />
         <xs:element xmlns:q36="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q36:ArrayOfPaymentItem" />
         <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="channel" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -673,6 +678,81 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="GetCardBlockingByIDResult" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogVoucherRecharge">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="amount" type="xs:decimal" />
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="callbackData" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogVoucherRechargeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="LogVoucherRechargeResult" nillable="true" type="q42:VoucherClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVoucherTransactions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="uIDs" nillable="true" type="q43:ArrayOfstring" />
+        <xs:element minOccurs="0" name="fromDateTime" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="toDateTime" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetVoucherTransactionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="GetVoucherTransactionsResult" nillable="true" type="q44:ArrayOfPaymentTransaction" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogPayment">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="orderID" nillable="true" type="xs:string" />
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="paymentMetodID" type="q45:eMethodID" />
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="cardBrand" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="cardNo" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="alias" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="uid" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="orderDescription" nillable="true" type="xs:string" />
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="items" nillable="true" type="q46:ArrayOfPaymentItem" />
+        <xs:element minOccurs="0" name="callbackData" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="LogPaymentResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="LogPaymentResult" nillable="true" type="q47:PaymentClientResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdatePaymentStatus">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="paymentTransactionID" type="xs:int" />
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" minOccurs="0" name="statusID" type="q48:PaymentStatus" />
+        <xs:element minOccurs="0" name="paymentID" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="errorID" type="xs:int" />
+        <xs:element minOccurs="0" name="errorDesc" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdatePaymentStatusResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="UpdatePaymentStatusResult" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

@@ -24,7 +24,7 @@ namespace LP.WSC.Core.SessionsManagement
         private string[] inputParameterNames;
         private string[] outputParameterNames;
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"]?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
-private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger";        
+private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,NotifyNobillTrigger,HandleSRETrigger";        
         public ParameterInspection(string[] inputParameterNames, string[] outputParameterNames)
         {
             this.inputParameterNames = inputParameterNames;

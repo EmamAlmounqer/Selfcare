@@ -189,42 +189,44 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
                                 //ChangeminimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance) - Convert.ToInt16(Convert.ToDouble(counterID));
                                 //resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(ChangeminimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
-                                //if (resultFinal == true)
-                                //{
-                                CheckThreshold.LastUpdate = DateTime.Now;
-                                CheckThreshold.Amount = Amount;
-                                CheckThreshold.IsActive = 1;
-                                CheckThreshold.MinimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance);
-                                db.SaveChanges();
-                                response = 0;
-                                resultFinal = true;
-                                //if (Amount == 0)
-                                //{
-                                //    int result = NobillCustomerDetails.RemoveCustomerService(MSISDN, "CS.LBT_Ctr");
-                                //    if (result == 0)
-                                //    {
-                                //        CheckThreshold.MinimumRechargeBalance = 0;
-                                //        CheckThreshold.IsActive = 0;
-                                //        HttpClientContext.Add("ResponseCode", "9");
-                                //        db.SaveChanges();
-                                //        response = 0;
-                                //        resultFinal = true;
-                                //    }
-                                //    else
-                                //    {
-                                //        response = -14;
-                                //        resultFinal = false;
-                                //    }
-                                //}
+                                if (AutoRechargeStatus == true && Amount!=0)
+                                {
+                                    CheckThreshold.LastUpdate = DateTime.Now;
+                                    CheckThreshold.Amount = Amount;
+                                    CheckThreshold.IsActive = 1;
+                                    CheckThreshold.MinimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance);
+                                    db.SaveChanges();
+                                    response = 0;
+                                    resultFinal = true;
+                                }
+                                else
+                                {
 
-                                //}
-                                //else
-                                //{
-                                //    response = -1;
-                                //    resultFinal = false;
-                                //}
-
+                                    //int result = NobillCustomerDetails.RemoveCustomerService(MSISDN, "CS.LBT_Ctr");
+                                    //if (result == 0)
+                                    //{
+                                    CheckThreshold.MinimumRechargeBalance = 0;
+                                    CheckThreshold.IsActive = 0;
+                                    HttpClientContext.Add("ResponseCode", "9");
+                                    db.SaveChanges();
+                                    response = 0;
+                                    resultFinal = true;
+                                    //}
+                                    //else
+                                    //{
+                                    //    response = -14;
+                                    //    resultFinal = false;
+                                    //}
+                                }
                             }
+
+                            //        else
+                            //        {
+                            //        response = -1;
+                            //        resultFinal = false;
+                            //    }
+                            //}
+
                         }
                         else
                         {

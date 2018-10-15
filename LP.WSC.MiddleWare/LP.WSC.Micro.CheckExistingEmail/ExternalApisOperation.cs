@@ -5,6 +5,7 @@ using LP.WSC.Core.Utilites;
 using System;
 using LP.WSC.DataAccess;
 using System.Linq;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -861,5 +862,86 @@ namespace LP.WSC.Micro.ExternalApis
             };
             return response;
         }
+
+        public booleanResult HandleSRETrigger(string MSISDN, string trigertype)
+        {
+            booleanResult Result = new booleanResult();
+            if (trigertype == TriggerType.BeforeRenew.ToString())
+            {
+                LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "BeforeRenew");
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
+            else if (trigertype == TriggerType.Renew.ToString())
+            {
+
+                int regId = 0;
+
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                    if (bookedNumber != null)
+                    {
+                        regId = (int)bookedNumber.RegId;
+                        var threshold = db.Threshold.FirstOrDefault(p => p.RegId == regId);
+
+                        if (threshold != null && threshold.IsActive == 1)
+                        {
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "Renew-withAutoTopup");
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+                        else
+                        {
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "Renew-WithoutAutoTopup");
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+                    }
+
+                }
+            }
+            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "0");
+            Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            return Result;
+
+
+        }
+
+        public void OnbordingRefund(string email)
+        {
+            LP.WSC.Core.Integration.CAS_ServicesIntegration CAS_ServicesIntegrationobj = new Core.Integration.CAS_ServicesIntegration();
+            Core.CASService.BusinessBaseResponse NumberChangeResult = null;
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                int regId = registration.ID;
+
+                if (registration != null)
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    if (bookednumber != null)
+                    {
+                       
+                            //UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                            registration.IsActive = false;
+                            registration.TerminationDate = DateTime.Now;
+                            registration.AccountStatus = (int)AccountStatus.Terminated;
+                            //usercreditcard.IsActive = false;
+                            //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                            //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                            db.SaveChanges();
+
+                        
+                    }
+                }
+
+
+            }
+        }
     }
 }
+
+

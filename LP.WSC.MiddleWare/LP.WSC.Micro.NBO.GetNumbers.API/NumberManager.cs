@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.NBO.GetNumbers.API
                 AvailableNumbers AvailableNumber = new AvailableNumbers();
 
                 string num = "0" + item.Value.Substring(3);
-                AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num, VanityLevel = item.Category == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : item.Category });
+                AvailableNumbersList.Add(new AvailableNumbers() { phoneNumber = num, VanityLevel = item.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : item.Category*/ });
             }
             return AvailableNumbersList;
         }

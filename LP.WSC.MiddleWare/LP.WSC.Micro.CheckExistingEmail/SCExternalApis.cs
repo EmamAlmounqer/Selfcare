@@ -2885,116 +2885,23 @@ namespace LP.WSC.Micro.ExternalApis
             return returnParam;
         }
 
-        public booleanResult HandleSRETrigger(string MSISDN, string TriggerType, Dictionary<string, string> Parameters)
+        public booleanResult HandleSRETrigger(string msisdn, string triggerType, Dictionary<string, string> parameters)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "NotificationId", NotificationId }, { "Parameters", Parameters } };
+            var param = new Dictionary<string, object> { { "MSISDN", msisdn }, { "TriggerType", triggerType }, { "Parameters", parameters } };
             booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
                     var externalApisOperation = new ExternalApisOperation();
-                    // wallet update trigger
-                    if (NotificationId.ToLower() == "Wallet_Usage".ToLower())
-                    {
-                        // get the trigger balance
-                        decimal triggerBalance = 0.0M;
-                        if (Parameters.ContainsKey("RemainingBalance"))
-                        {
-                            decimal.TryParse(Parameters["RemainingBalance"], out triggerBalance);
-                        }
 
-                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("OperationName", NotificationId);
-
-                        using (LP.WSC.DataAccess.WSCEntities db = new LP.WSC.DataAccess.WSCEntities())
-                        {
-                            var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
-
-                            if (bookedNumber == null)
-                                return returnParam;
-
-                            //Get the registration
-                            var registration = bookedNumber.Registration;
-                            //Set the receiver details
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", registration.Email);
-
-
-
-                            DataAccess.UserCreditCard userCreditCard = null;
-                            DataAccess.Threshold itemThreshold = null;
-                            LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse userCreditCardDetails = null;
-
-                            if (triggerBalance == 10 || triggerBalance == 20)
-                            {
-                                //Get credit card of the customer
-                                userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == bookedNumber.RegId && ccr.IsActive);
-
-                                if (userCreditCard != null && userCreditCard.ID > 0)
-                                {
-                                    //Get card details from payment gateway
-                                    userCreditCardDetails = (new PaymentGateWayAPIs()).GetSavedCard(userCreditCard.CreditID.ToString(), eCardBy.Id);
-                                }
-                                //check if the customer set auto recharge setting
-                                itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == bookedNumber.RegId);
-                            }
-                            switch (triggerBalance.ToString())
-                            {
-                                case "10":
-
-
-                                    if (itemThreshold == null)
-                                    {
-                                        // auto-recharge is not there, send notification (DKN-63)
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.1");
-                                        return returnParam;
-                                    }
-
-                                    // auto-recharge is there, check if the customer card support offline payment
-
-                                    if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
-                                    {
-                                        // send doesn't support offline notification (DKN-70)
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
-                                        return returnParam;
-                                    }
-
-                                    //do auto recharge
-                                    bool isSuccessPayment = false;
-
-                                    var paymentResponseCode = TriggerAutoRecharge(MSISDN); //need to get the response and send the notification upon
-
-                                    //success :) do nothing
-
-                                    if (isSuccessPayment && paymentResponseCode == 10) //failed auto-recharge
-                                    {
-                                        //failed due to offline payment related reason, send notification (DKN-70) 
-                                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "10.2");
-                                    }
-                                    break;
-
-                                case "20":
-
-                                    if (itemThreshold != null && userCreditCardDetails != null)
-                                    {
-                                        if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
-                                        {
-                                            // send doesn't support offline notification (DKN-69)
-                                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
-                                        }
-                                    }
-
-                                    break;
-                                default:
-                                    // bs send  notification 
-                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", triggerBalance);
-                                    break;
-                            }
-                        }
-                    }
-
+                    returnParam = externalApisOperation.HandleSRETrigger(msisdn , triggerType);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "HandleSRETrigger");
                     return returnParam;
 
+                
                 }
                 catch (FaultException ex)
                 {
@@ -3047,6 +2954,49 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
             return responseCode;
+        }
+
+       
+
+        public void OnbordingRefund(string email)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", email } };
+            booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
+            using (Audit audit = new Audit(param, () => returnParam))
+                try
+            {
+                    var externalApisOperation = new ExternalApisOperation();
+
+                    externalApisOperation.OnbordingRefund(email);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "OnbordingRefund");
+                }
+            catch (FaultException ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+            }
+            catch (SessionTimeOutException stoe)
+            {
+                LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+            }
+            catch (UnAuthorizedException e)
+            {
+                LP.WSC.Core.Logs.Logs.Error(e, null);
+                returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+            }
+            catch (LoginIdExpireException)
+            {
+                returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+            }
         }
     }
 }

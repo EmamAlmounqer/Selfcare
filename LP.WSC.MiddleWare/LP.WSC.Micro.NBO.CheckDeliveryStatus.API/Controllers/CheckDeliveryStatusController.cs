@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus.API.Controllers
         /// <param name="regId">registration Id</param>
         [Route("Check")]
         [HttpPost]
-        public CheckStatusResponse CheckStatus(string deliverybookingID, string regId)
+        public void CheckStatus(string deliverybookingID, string regId)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "deliverybookingID", deliverybookingID }, { "regId", regId } };
@@ -74,16 +74,7 @@ namespace LP.WSC.Micro.NBO.CheckDeliveryStatus.API.Controllers
                 LP.WSC.Core.Logs.Logs.Error(ex, null);
             }
 
-            if (returnParam.Response.Code == 8)
-                return SendResponse(returnParam, HttpStatusCode.OK);
-            else
-            {
-                faildresponse = new WebAPIResponse();
-                faildresponse.ErrorCode = returnParam.Response.Code;
-                faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                return returnParam;
-            }
+           
         }
     }
 }

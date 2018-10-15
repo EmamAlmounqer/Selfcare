@@ -2231,7 +2231,7 @@ namespace LP.WSC.Micro.ExternalApis
                 MSISDN = number != null ? number.BookedNumber : string.Empty;
                 using (PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs())
                 {
-                    allPaymentTransactions = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), fromDate, toDate).Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed).ToArray();
+                    allPaymentTransactions = paymentgateway.GetPaymentTransactionsAllStatuses(creditCardIDs.ToArray(), user.ID.ToString(), fromDate, toDate).Where(p => p.PaymentStatus == Core.wsPaymentGateWay.PaymentStatus.PaymentConfirmed).ToArray();
                 }
                 #region Recharge and AutomaticRecharge
                 foreach (Core.wsPaymentGateWay.PaymentTransaction item in allPaymentTransactions)
@@ -2489,33 +2489,27 @@ namespace LP.WSC.Micro.ExternalApis
         private bool GetNextPlanRenewal(string MSISDN, out string nextRenewalDate)
         {
             nextRenewalDate = string.Empty;
-            PlanServices.ResultCode resultcode = null;
-            DateTime NextRenewalDate;
-            bool IsLastRenewalFailed;
+
             bool IsHibernate = false;
-            using (PlanServices.PlanServicesClient planservice = new PlanServices.PlanServicesClient())
+
+            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
             {
                 try
                 {
-                    resultcode = planservice.GetNextRenewalDateV2(MSISDN, out IsLastRenewalFailed, out NextRenewalDate, out IsHibernate);
-                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                    var response = client.GetNextRenewalDetails(MSISDN, 0);
+                    if (response != null)
                     {
-                        nextRenewalDate = NextRenewalDate.ToString();
-                        return IsHibernate;
-
-                    }
-                    else
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextRenewalDate", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
-                        return IsHibernate;
+                        nextRenewalDate = response.NextRenewalDate.ToWSCFormat();
+                        IsHibernate = response.IsPaused;
                     }
                 }
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("PlanPause-GetNextPlanRenewal", " ex: " + ex);
-                    return IsHibernate;
+
                 }
             }
+            return IsHibernate;
         }
 
         private PlanServices.NextRenewalDetails GetNextPlanRenewalDetail(string MSISDN)
@@ -2667,11 +2661,12 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (!string.IsNullOrEmpty(autoResumePlanDate))
                                 {
                                     DateTime resumeplandate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(autoResumePlanDate));
+
                                     result = ApplyCustomerPlansScheduleStatusWithAutoCancel(msisdn, resumeplandate);
                                 }
                                 else
                                 {
-                                    result = ApplyCustomerPlansScheduleStatus(msisdn, PlanServices.eScheduledActions.Hibernate);
+                                    result = ApplyCustomerPlansScheduleStatus(msisdn, SREServes.eAutoRenewalScheduledActions.Hibernate);
                                 }
                                 if (result)
                                 {
@@ -2718,7 +2713,7 @@ namespace LP.WSC.Micro.ExternalApis
                             nextrenewaldetails = GetNextPlanRenewalDetail(number.BookedNumber);
                             if (!string.IsNullOrEmpty(nextrenewaldetails.NextRenewalDate.ToString()))
                             {
-                                if (ApplyCustomerPlansScheduleStatus(number.BookedNumber, PlanServices.eScheduledActions.Suspend))
+                                if (ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServes.eAutoRenewalScheduledActions.Suspend))
                                 {
                                     if (nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.Failed || nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.FailedAndOfflinePaymentNotSupported || nextrenewaldetails.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
                                     {
@@ -2848,30 +2843,36 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        private bool ApplyCustomerPlansScheduleStatus(string MSISDN, PlanServices.eScheduledActions scheduledActions)
+        private bool ApplyCustomerPlansScheduleStatus(string MSISDN, SREServes.eAutoRenewalScheduledActions scheduledActions)
         {
-            PlanServices.ResultCode resultcode = null;
-            using (PlanServices.PlanServicesClient client = new PlanServices.PlanServicesClient())
+            SREServes.ResultCode resultcode = null;
+            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
             {
                 try
                 {
-                    resultcode = client.ApplyCustomerPlansScheduleStatus(MSISDN, scheduledActions);
-                    if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
-                    {
-                        return true;
-                    }
-                    else
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Termination-SuspendCustomerSubscriptions", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
-                        return false;
-                    }
+                    client.ApplyCustomerPlansScheduleStatus(MSISDN, scheduledActions, null, 0);
+
+
+
+                    //if (resultcode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    //{ }
+                    //else
+                    //{
+                    //    LP.WSC.Core.Logs.Logs.IntegrationError("Termination-SuspendCustomerSubscriptions", "ErrorCode=" + resultcode.ErrorCode + ",Message=" + resultcode.Message + ",MessageDetails=" + resultcode.MessageDetails);
+                    //    return false;
+                    //}
                 }
-                catch (Exception ex)
+                //catch(System.ServiceModel.FaultException faultException)
+                //{
+                //    //resultcode = (SREServes.ResultCode)faultException.
+                //}
+                catch (Exception ex) when (ex is Exception || ex is System.ServiceModel.FaultException)
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("Termination-SuspendCustomerSubscriptions", " ex: " + ex);
                     return false;
                 }
             }
+            return true;
         }
 
         private bool ApplyCustomerPlansScheduleStatusWithAutoCancel(string MSISDN, DateTime autoCancelDate)

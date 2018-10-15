@@ -940,7 +940,7 @@ namespace LP.WSC.Core.Utilites
                         {
                             case (int)FlowStatusFlags.NumberSelected:
                                 //// check on expiryDate
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit))
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now) )
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1142,8 +1142,12 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
-                            default:
-                                flowStatusFlags.Add(item.FlagsName, false);
+
+                               default:
+                                if(db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                  flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
                         }
@@ -2062,7 +2066,10 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         IsPlanPaid = 23,
         [EnumMember]
-        IsCreditCardSkipped = 24
+        IsCreditCardSkipped = 24,
+       
+        
+ 
     }
     public enum ScannedDocumentPageID
     {

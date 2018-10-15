@@ -60,13 +60,24 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         }
                     }
                 }
+
                 int AmountRiyal = Convert.ToInt32(request.Amount);
                 //format the number of the transfer to
                 if (!request.TransferTo.StartsWith(COUNTRY_CODE))
                 {
                     request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
                 }
+
+                int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
+                if (customerDetails != 0)
+                {
+
+                    verificationResult.Response = (new ValidationMsg())[ResponseCode.InvalidVirginUser].Result;
+                    return verificationResult;
+
+                }
               
+
                 // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
 
                 //Validate the Credit transfer inputs through CreditTransferService : ValidateTransferInputs

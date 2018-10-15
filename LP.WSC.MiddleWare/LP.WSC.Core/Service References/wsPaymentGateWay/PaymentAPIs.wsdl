@@ -261,6 +261,30 @@
   <wsdl:message name="IPaymentAPIs_GetCardBlockingByID_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetCardBlockingByIDResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_LogVoucherRecharge_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogVoucherRecharge" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_LogVoucherRecharge_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogVoucherRechargeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetVoucherTransactions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetVoucherTransactions" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetVoucherTransactions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetVoucherTransactionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_LogPayment_InputMessage">
+    <wsdl:part name="parameters" element="tns:LogPayment" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_LogPayment_OutputMessage">
+    <wsdl:part name="parameters" element="tns:LogPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_UpdatePaymentStatus_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePaymentStatus" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_UpdatePaymentStatus_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdatePaymentStatusResponse" />
+  </wsdl:message>
   <wsdl:portType name="IPaymentAPIs">
     <wsdl:operation name="GetSavedCardById">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetSavedCardById" message="tns:IPaymentAPIs_GetSavedCardById_InputMessage" />
@@ -425,6 +449,22 @@
     <wsdl:operation name="GetCardBlockingByID">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetCardBlockingByID" message="tns:IPaymentAPIs_GetCardBlockingByID_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetCardBlockingByIDResponse" message="tns:IPaymentAPIs_GetCardBlockingByID_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogVoucherRecharge">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/LogVoucherRecharge" message="tns:IPaymentAPIs_LogVoucherRecharge_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/LogVoucherRechargeResponse" message="tns:IPaymentAPIs_LogVoucherRecharge_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetVoucherTransactions">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetVoucherTransactions" message="tns:IPaymentAPIs_GetVoucherTransactions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetVoucherTransactionsResponse" message="tns:IPaymentAPIs_GetVoucherTransactions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="LogPayment">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/LogPayment" message="tns:IPaymentAPIs_LogPayment_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/LogPaymentResponse" message="tns:IPaymentAPIs_LogPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePaymentStatus">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatus" message="tns:IPaymentAPIs_UpdatePaymentStatus_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatusResponse" message="tns:IPaymentAPIs_UpdatePaymentStatus_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IPaymentAPIs" type="tns:IPaymentAPIs">
@@ -792,6 +832,42 @@
     </wsdl:operation>
     <wsdl:operation name="GetCardBlockingByID">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetCardBlockingByID" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogVoucherRecharge">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/LogVoucherRecharge" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetVoucherTransactions">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetVoucherTransactions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="LogPayment">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/LogPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdatePaymentStatus">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatus" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

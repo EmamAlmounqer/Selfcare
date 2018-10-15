@@ -443,7 +443,7 @@ namespace DeliveryService
                         RegID = regId,
                         NumberBookingID = bookedNumberId,
                         MobileNumber = mobileNumber,
-                        NavigationInstructions = navigationInstruction,
+                        NavigationInstructions = navigationInstruction ?? string.Empty,
                         CustomerName = customerName,
                         CareemBookingID = booking_id,
                         DriverName = TripInformationResponseobj.driver_details.driver_name ?? "unknown driver_name",
@@ -468,7 +468,7 @@ namespace DeliveryService
                     SaveDeliveryRequest.RegID = regId;
                     SaveDeliveryRequest.NumberBookingID = bookedNumberId;
                     SaveDeliveryRequest.MobileNumber = mobileNumber;
-                    SaveDeliveryRequest.NavigationInstructions = navigationInstruction;
+                    SaveDeliveryRequest.NavigationInstructions = navigationInstruction ??string.Empty;
                     SaveDeliveryRequest.CustomerName = customerName;
                     SaveDeliveryRequest.CareemBookingID = booking_id ?? string.Empty;
                     SaveDeliveryRequest.DriverName = TripInformationResponseobj.driver_details.driver_name ?? "unknown driver_name";

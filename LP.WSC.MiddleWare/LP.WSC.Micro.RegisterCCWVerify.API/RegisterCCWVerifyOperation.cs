@@ -102,6 +102,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                 Result.Response = (new ValidationMsg())[ResponseCode.TransactionBlockedByFraud].Result;
             else
                 Result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+               
+
+
 
 
             return Result;

@@ -87,6 +87,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         CreditCard.Response.ErrorMessage = paymentresponse.NCERRORPLUS;
                         responseCode = ResponseCode.PaymentError;
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
                     }
                     if (Convert.ToInt32(paymentresponse.STATUS) == 0)
                     {
@@ -179,6 +180,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         CreditCard.Response.ErrorMessage = paymentresponse.NCERRORPLUS;
                         responseCode = ResponseCode.PaymentError;
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
                         db.SaveChanges();
                     }
                     CreditCard.Status = paymentresponse.STATUS;
@@ -404,6 +406,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
                         db.SaveChanges();
                         responseCode = ResponseCode.PaymentError;
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
                         return CreditCard;
                     }
                 }
@@ -606,11 +609,13 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (Convert.ToInt32(status) == (int)ePaymentResponse.InsufficientFunds || Convert.ToInt32(status) == 3029)
                     {
                         responseCode = -1;
+                        HttpClientContext.Add("ResponseCode", "InsufficientFunds");
                         return false;
                     }
                     else if (Convert.ToInt32(status) == (int)ePaymentResponse.TransactionBlockedByFraud)
                     {
                         responseCode = -8;
+                        HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
                         return false;
                     }
                     else
