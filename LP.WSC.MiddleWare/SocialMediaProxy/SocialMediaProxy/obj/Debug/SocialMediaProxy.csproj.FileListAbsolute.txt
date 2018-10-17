@@ -268,3 +268,4 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debu
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\obj\Debug\SocialMediaProxy.pdb
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Documentation.xml
 D:\MVP\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Documentation.xml
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\SocialMediaProxy\SocialMediaProxy\bin\Debug\Documentation.xml

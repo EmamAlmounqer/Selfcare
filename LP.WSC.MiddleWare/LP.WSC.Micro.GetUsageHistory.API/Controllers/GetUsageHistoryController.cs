@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                         returnParam = opration.GetUsageHistorySummary(planTypes, MSISDN, filterId);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetUsageHistorySummary");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                     {
                         returnParam = opration.GetUsageHistoryDetails(planTypes, MSISDN, filterId);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetUsageHistorySummary");
+                        audit.NotifyOutputParameters(outParam, "", "GetUsageHistoryDetails");
                         //return returnParam;
                     }
                 }
@@ -155,10 +155,86 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
-                    //TODO: Adham
+                if (returnParam.Response.IsSuccess)
                     return SendResponse(returnParam, HttpStatusCode.OK);
-                    //return SendResponse(returnParam, HttpStatusCode.OK);
+                else if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                    //return new UsageHistoryDetailsResponse();
+                }
+            }
+        }
+        [Route("DailySummary")]
+        [HttpGet]
+        public UsageDailyDetails_Response DailySummary(string planTypes, string MSISDN, int filterId)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "planTypes", planTypes }, { "MSISDN", MSISDN }, { "filterId", filterId }, };
+            UsageDailyDetails_Response returnParam = new UsageDailyDetails_Response();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetUsageHistoryOperation opration = new GetUsageHistoryOperation())
+                    {
+                        returnParam = opration.GetUsageDailyDetails(planTypes, MSISDN, filterId);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "GetUsageDailyDetails");
+                        //return returnParam;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Response.IsSuccess)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();
