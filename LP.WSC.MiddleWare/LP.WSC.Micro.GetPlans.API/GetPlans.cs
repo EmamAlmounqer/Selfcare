@@ -509,8 +509,8 @@ namespace LP.WSC.Micro.GetPlans.API
                             CurrentPlansResponseobj.PlanVanity = (int)VanityLevelId.Free;
                         }
                         var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
-                        IsPlanPaused = currents.IsHibernateRequested;
-
+                        IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested  : currents.NextRenewalDetails.IsPaused;
+                        
                         if (currents.FUPDetails != null)
                         {
                             CurrentPlansResponseobj.IsLimitedSpeed = currents.FUPDetails.IsFUPUsageStarted;

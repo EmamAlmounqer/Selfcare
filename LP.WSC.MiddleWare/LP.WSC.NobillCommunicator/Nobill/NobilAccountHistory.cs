@@ -408,6 +408,9 @@ namespace LP.WSC.NobillCommunicator
             public string InternalReferenceId { get; set; }
             [DataMember]
             public int ServiceID { get; set; }
+            [DataMember]
+            public string CounterTypeName { get; set; }
+
         }
         [Serializable]
         [DataContract]

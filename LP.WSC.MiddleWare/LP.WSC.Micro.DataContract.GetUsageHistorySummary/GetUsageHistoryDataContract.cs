@@ -52,7 +52,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public string Unit { get; set; }
         [DataMember]
-        public DateTime? Timestamp { get; set; }
+        public string Timestamp { get; set; }
         [DataMember]
         public string TrafficRecordType { get; set; }
         [DataMember]
@@ -92,7 +92,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public string Unit { get; set; }
         [DataMember]
-        public DateTime? Timestamp { get; set; }
+        public string Timestamp { get; set; }
         [DataMember]
         public string Destination { get; set; }
         [DataMember]
@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     public class DailyDetails_Data
     {
         [DataMember]
-        public DateTime Timestamp { get; set; }
+        public string Timestamp { get; set; }
         [DataMember]
         public double Value { get; set; }
         [DataMember]
