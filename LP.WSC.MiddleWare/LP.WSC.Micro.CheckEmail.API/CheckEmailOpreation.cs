@@ -226,40 +226,50 @@ namespace LP.WSC.Micro.CheckEmail.API
                 {
                     Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
 
-                    Core.ActvationService.ActivationDetailsResponse response = client.GetActivationDetails(MSISDN);
-                    if (response != null && !string.IsNullOrEmpty(response.CRMCustomerID))
-                    {
-                        status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                    //Core.ActvationService.ActivationDetailsResponse response = client.GetActivationDetails(MSISDN);
 
-                        if (sendOTP)
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN);
+                    if (!string.IsNullOrWhiteSpace(NobillAccountNo))
+                    {
+                        Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
+                        if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
                         {
-                            VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
-                        if (ExistVerification != null)
-                            verficationCode = ExistVerification.Code;
+                            status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+                            email = CRMResp.EmailAddress;
+                            if (sendOTP)
+                            {
+                                VerificationOTP ExistVerification = db.VerificationOTP.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.MSISDN == MSISDN && p.ExpiryDate > DateTime.Now && p.Status == 1/* && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.SendOTPCodeToMSISDN*/);
+                                if (ExistVerification != null)
+                                    verficationCode = ExistVerification.Code;
+                                else
+                                {
+                                    verficationCode = CommonUtilites.GeneratePin();
+                                    //ADD RECORD TO VERFICATION TABLE
+                                    VerificationOTP verficationOTPTbl = (new VerificationOTP
+                                    {
+                                        MSISDN = MSISDN,
+                                        Code = verficationCode,
+                                        CodeDateTime = DateTime.Now,
+                                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                                        Status = 1
+                                    });
+                                    db.VerificationOTP.Add(verficationOTPTbl);
+                                    db.SaveChanges();
+                                }
+
+                                HttpClientContext.Add("ResponseCode", "OTP");
+                                HttpClientContext.Add("uniqueDeviceId", MSISDN);
+                                HttpClientContext.Add("VerficationCode", verficationCode);
+
+                                status = (new ValidationMsg())[ResponseCode.Success].Result;
+                            }
+
+
+                        }
                         else
                         {
-                            verficationCode = CommonUtilites.GeneratePin();
-                            //ADD RECORD TO VERFICATION TABLE
-                            VerificationOTP verficationOTPTbl = (new VerificationOTP
-                            {
-                                MSISDN = MSISDN,
-                                Code = verficationCode,
-                                CodeDateTime = DateTime.Now,
-                                ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                                Status = 1
-                            });
-                            db.VerificationOTP.Add(verficationOTPTbl);
-                            db.SaveChanges();
+                            status = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
                         }
-
-                        HttpClientContext.Add("ResponseCode", "OTP");
-                        HttpClientContext.Add("uniqueDeviceId", MSISDN);
-                        HttpClientContext.Add("VerficationCode", verficationCode);
-
-                            status = (new ValidationMsg())[ResponseCode.Success].Result;
-                        }
-
-
                     }
                     else
                     {

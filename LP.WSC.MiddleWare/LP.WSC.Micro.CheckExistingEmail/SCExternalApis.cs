@@ -2457,6 +2457,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
+
         public booleanResult VVIPSignUp(string msisdn, string email)
         {
             var outParam = new Dictionary<string, object>();

@@ -531,6 +531,44 @@ namespace LP.WSC.Core.CRMIntegration
                 Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
             }
         }
+
+        public static ActivationDetailsResponse GetActivationDetails(string NobillAccountID)
+        {
+            ActivationDetailsResponse oActivationDetailsResponse = new ActivationDetailsResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Get, "CRMService/ActivationDetails/" + NobillAccountID);
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(oActivationDetailsResponse);
+                //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oActivationDetailsResponse = JsonConvert.DeserializeObject<ActivationDetailsResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetActivationDetails", "StatusCode: " + response.StatusCode);
+                }
+                if (oActivationDetailsResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetActivationDetails", "ErrorCode: " + oActivationDetailsResponse.StatusCode + " message: " + oActivationDetailsResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-GetActivationDetails", "ex: " + ex);
+            }
+            return oActivationDetailsResponse;
+        }
     }
 
     public class CRMHandler : HttpClientHandler
