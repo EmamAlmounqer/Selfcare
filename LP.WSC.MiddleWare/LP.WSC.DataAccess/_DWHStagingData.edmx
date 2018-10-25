@@ -441,6 +441,7 @@
           <Property Type="String" Name="tariff" Nullable="false" />
           <Property Type="Int32" Name="CallZone" Nullable="false" />
           <Property Type="String" Name="countertypename" Nullable="false" />
+          <Property Type="String" Name="internalreferenceid" Nullable="false" />
         </ComplexType>
         <ComplexType Name="GetSMSHistory_Result" >
           <Property Type="Int32" Name="ID" Nullable="false" />
@@ -451,6 +452,7 @@
           <Property Type="String" Name="tariff" Nullable="false" />
           <Property Type="Int32" Name="CallZone" Nullable="false" />
           <Property Type="String" Name="countertypename" Nullable="false" />
+          <Property Type="String" Name="internalreferenceid" Nullable="false" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
