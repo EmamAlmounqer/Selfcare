@@ -353,6 +353,7 @@ namespace LP.WSC.Micro.ExternalApis
         public List<BookedNumber> GetUserBookedNumbers(string Email, out int result)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            SREServes.PlanPrice price = new SREServes.PlanPrice();
             result = 0;
             using (WSCEntities context = new WSCEntities())
             {
@@ -367,6 +368,21 @@ namespace LP.WSC.Micro.ExternalApis
                 List<BookedNumber> response = new List<BookedNumber>();
                 foreach (var number in numbers)
                 {
+                    int SavedPlanResponseCode = 0;
+                    SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
+
+                    if (SavedPlanResponseCode == 0)
+                    {
+                        int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
+                        if (savedPlansIds != null)
+                        {
+                            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+                            {
+                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber } });
+                            }
+                        }
+                    }
+
                     VanityLevels vanitydetails = new VanityLevels();
                     if (number.VanityLevelId.HasValue)
                         vanitydetails = context.VanityLevels.Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
@@ -384,7 +400,7 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = number?.PromoCode?.Code,
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = vanitydetails.Price,
+                        VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name
 
 

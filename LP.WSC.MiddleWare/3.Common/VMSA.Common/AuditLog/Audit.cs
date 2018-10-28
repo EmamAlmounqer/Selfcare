@@ -89,7 +89,7 @@ namespace VMSA.Common.AuditLog
 
             //_headersToLog.ForEach(p => { _headersParams.Add(p, System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers[p] ?? ""); });
 
-         
+
             //try
             //{
             //    _conversationID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ConversationID"];
@@ -149,8 +149,8 @@ namespace VMSA.Common.AuditLog
                                 ConversationID = _conversationID,
                                 Headers = headers,
                                 Name = _methodName,
-                                Request = request??"",
-                                Response = response??"",
+                                Request = request ?? "",
+                                Response = response ?? "",
                                 TimeElapsed = (int)processStopwatch.ElapsedMilliseconds,
                                 Timestamp = DateTime.Now,
                                 Application = _application

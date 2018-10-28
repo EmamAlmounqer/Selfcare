@@ -175,7 +175,7 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
                     return returnParam;
                 }
 
-                if (returnParam.Status.Code == 8)
+                if (returnParam.Status.Code == -3)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 //else if (returnParam.Response.Code == 8)
                 //    return SendResponse(returnParam, HttpStatusCode.OK);
