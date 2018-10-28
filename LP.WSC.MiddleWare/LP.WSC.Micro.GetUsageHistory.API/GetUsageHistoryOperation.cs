@@ -72,6 +72,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
                         ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
                     }
+                   
                     else if (filterId == (int)FilterIdType.AllTime)
                     {
                         FromDate = user.DateTime ?? DateTime.Now;
@@ -112,7 +113,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-            request.MSISDN = msisdn;
+
+            request.MSISDN = "966570001122";
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 
@@ -207,7 +209,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             if (planTypes == ((int)Core.Utilites.PlanType.VOICE_LCL).ToString() || string.IsNullOrWhiteSpace(planTypes))
             {
                 Dictionary<string, int> GroupedLocalCalls = (GetDWHData.LocalCalls.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
-                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } /* { ChargingType = eServiceChargingType.NonRenewableBundle }*/ }).ToList()
+                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/  { ChargingType = eServiceChargingType.NonRenewableBundle } }).ToList()
                                                             .GroupBy(l => l.ServiceType.ChargingType)
                                                             .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
 
@@ -251,7 +253,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
 
                 Dictionary<string, int> GroupedInternationalCalls = (GetDWHData.InitCalls.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
-                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other }/* { ChargingType = eServiceChargingType.NonRenewableBundle }*/ }).ToList()
+                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle } }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
                                                         .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
                 if (GroupedInternationalCalls.Count > 0)
@@ -293,7 +295,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             if (planTypes == ((int)Core.Utilites.PlanType.VOICE_OUT_ROM).ToString() || string.IsNullOrWhiteSpace(planTypes))
             {
                 Dictionary<string, int> GroupedRoamOutCalls = (GetDWHData.RoamOutCalls.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
-                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+            }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
                                                         .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
                 if (GroupedRoamOutCalls.Count > 0)
@@ -339,7 +342,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             if (planTypes == ((int)Core.Utilites.PlanType.VOICE_IN_ROM).ToString() || string.IsNullOrWhiteSpace(planTypes))
             {
                 Dictionary<string, int> GroupedRoamInCalls = (GetDWHData.RoamInCalls.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
-                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+            }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
                                                         .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.duration).Value);
 
@@ -436,7 +440,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             if (planTypes == ((int)Core.Utilites.PlanType.DATA).ToString() || string.IsNullOrWhiteSpace(planTypes))
             {
                 Dictionary<string, long> GroupedData = (GetDWHData.Data.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
-                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+            }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
                                                         .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.usedquota).Value);
 
@@ -489,7 +494,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             if (planTypes == Core.Utilites.PlanType.DATA_ROM.ToString() || string.IsNullOrWhiteSpace(planTypes))
             {
                 Dictionary<string, long> GroupedRoamingData = (GetDWHData.RoamData.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
-                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                        .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+            }).ToList()
                                                         .GroupBy(l => l.ServiceType.ChargingType)
                                                         .ToDictionary(g => Enum.GetName(typeof(eServiceChargingType), g.Key), g => g.Sum(v => v.Calls.usedquota).Value);
                 if (GroupedRoamingData.Count > 0)
@@ -686,14 +692,39 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     }
                     else if (filterId == (int)FilterIdType.LastMonth && renewalHistoryList.Count >= 2)
                     {
+                        
                         FromDate = renewalHistoryList.Skip(1).FirstOrDefault().ActionDateTime;
                         ToDate = renewalHistoryList.FirstOrDefault().ActionDateTime;
                     }
+                    //else if (filterId == (int)FilterIdType.LastHalfHour)
+                    //{
+                    //    UsageHistoryDetailsResponse result = new UsageHistoryDetailsResponse();
+                    //    UserAccountHistoryRequest request = new UserAccountHistoryRequest();
+                    //    UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
+                    //    GetUsageHistory getUsageHistory = new GetUsageHistory();
+                    //    History NobillData = null;
+                    //    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    //    request.MSISDN = MSISDN;
+                    //    NobillRequest.MSISDN = request.MSISDN;
+                    //    DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                    //    if (varTime < DateTime.Now)
+                    //    {
+                           
+                    //        NobillRequest.fromDate = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
+                    //        NobillRequest.toDate = DateTime.Now;
+                    //        NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes)));
+                    //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //        return Response;
+                    //    }
+
+                    //}
+
                     else if (filterId == (int)FilterIdType.AllTime)
                     {
                         FromDate = user.DateTime ?? DateTime.Now;
                         ToDate = DateTime.Now;
                     }
+
                     else
                     {
                         if (filterId == (int)FilterIdType.LastMonth)
@@ -729,7 +760,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-            request.MSISDN = msisdn;
+            request.MSISDN = "966570001122";
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 
@@ -737,7 +768,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             request.eventType = eventtype;
             GetUsageHistory getUsageHistory = new GetUsageHistory();
             History_Details GetDWHData = new History_Details();
-            History NobillData = null;
+            History_Details NobillData = null;
 
             DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
             if (varTime < request.toDate)
@@ -746,7 +777,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 NobillRequest.fromDate = request.toDate.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
                 NobillRequest.toDate = request.toDate;
                 Parallel.Invoke(() => GetDWHData = getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))),
-                                () => NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
+                                () => NobillData = getUsageHistory.GetAccountHistoryDetailsByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
             }
             else
             {
@@ -766,17 +797,22 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     GetDWHData.RoamData.AddRange(NobillData.RoamData);
                     GetDWHData.RoamData = GetDWHData.RoamData.DistinctBy(p => p.internalreferenceid).ToList();
+                },
+                () =>
+                {
+                    GetDWHData.RoamData.AddRange(NobillData.RoamData);
+                    GetDWHData.RoamData = GetDWHData.RoamData.DistinctBy(p => p.internalreferenceid).ToList();
+                },
+                () =>
+                {
+                    GetDWHData.CallsHistory.AddRange(NobillData.CallsHistory);
+                    GetDWHData.CallsHistory = GetDWHData.CallsHistory.DistinctBy(p => p.internalreferenceid).ToList();
+                },
+                () =>
+                {
+                    GetDWHData.SMSHistory.AddRange(NobillData.SMSHistory);
+                    GetDWHData.SMSHistory = GetDWHData.SMSHistory.DistinctBy(p => p.internalreferenceid).ToList();
                 });
-                //() =>
-                //{
-                //    GetDWHData.RoamInCalls.AddRange(NobillData.RoamInCalls);
-                //    GetDWHData.RoamInCalls = GetDWHData.RoamInCalls.DistinctBy(p => p.internalreferenceid).ToList();
-                //},
-                //() =>
-                //{
-                //    GetDWHData.RoamOutCalls.AddRange(NobillData.RoamOutCalls);
-                //    GetDWHData.RoamOutCalls = GetDWHData.RoamOutCalls.DistinctBy(p => p.internalreferenceid).ToList();
-                //}
             }
 
             #endregion ---------Remove Duplicate Records----------
@@ -881,7 +917,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 });
             }
 
-            #endregion ---------GetRoamingDataUsage----------
+            #endregion ---------GetRoamingDataUsage---------
 
             result.Calls = Calls_UsagePlan;
             result.Data = Data_UsagePlan;
@@ -897,7 +933,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-            request.MSISDN = msisdn;
+            request.MSISDN = "966570001122";
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 
@@ -905,7 +941,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             request.eventType = eventtype;
             GetUsageHistory getUsageHistory = new GetUsageHistory();
             History_Details GetDWHData = new History_Details();
-            History NobillData = null;
+            History_Details NobillData = null;
 
             DateTime varTime = DateTime.Now.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
             if (varTime < request.toDate)
@@ -914,7 +950,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 NobillRequest.fromDate = request.toDate.AddMinutes(Convert.ToInt32(FetchDataFromNobillInMin) * -1);
                 NobillRequest.toDate = request.toDate;
                 Parallel.Invoke(() => GetDWHData = getUsageHistory.GetDWHData_Details(request, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))),
-                                () => NobillData = getUsageHistory.GetAccountHistoryByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
+                                () => NobillData = getUsageHistory.GetAccountHistoryDetailsByType(NobillRequest, Enum.GetName(typeof(Core.Utilites.PlanType), Enum.Parse(typeof(Core.Utilites.PlanType), planTypes))));
             }
             else
             {
@@ -923,8 +959,9 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------Remove Duplicate Records----------
 
-            if (NobillData != null)
+            if (NobillData != null  )
             {
+                
                 Parallel.Invoke(() =>
                 {
                     GetDWHData.Data.AddRange(NobillData.Data);
@@ -934,7 +971,17 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     GetDWHData.RoamData.AddRange(NobillData.RoamData);
                     GetDWHData.RoamData = GetDWHData.RoamData.DistinctBy(p => p.internalreferenceid).ToList();
-                });
+                },
+                () =>
+                {
+                    GetDWHData.CallsHistory.AddRange(NobillData.CallsHistory);
+                    GetDWHData.CallsHistory = GetDWHData.CallsHistory.DistinctBy(p => p.internalreferenceid).ToList();
+                },
+                () =>
+                 {
+                      GetDWHData.SMSHistory.AddRange(NobillData.SMSHistory);
+                      GetDWHData.SMSHistory = GetDWHData.SMSHistory.DistinctBy(p => p.internalreferenceid).ToList();
+                 });
                 //() =>
                 //{
                 //    GetDWHData.RoamInCalls.AddRange(NobillData.RoamInCalls);
@@ -966,8 +1013,9 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             }
 
             #region ---------Calls History----------
-            foreach (var call in GetDWHData.CallsHistory.Where(p => p.calltype == 0).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
-                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+            foreach (var call in GetDWHData.CallsHistory.Where(p => p.calltype == 0 ).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
+                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+        }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, p.Calls.localtimestamp.Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1012,7 +1060,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #region ---------SMS----------
 
             foreach (var call in GetDWHData.SMSHistory.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
-                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+        }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, p.Calls.localtimestamp.Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1073,7 +1122,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             //SizeType data = GetSizeType(Convert.ToDouble(Data_Sum_Duration));
 
             foreach (var record in GetDWHData.Data.Where(p => !DataSocialServiceIDs.Contains(p.serviceid ?? 0)).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
-                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/  { ChargingType = eServiceChargingType.NonRenewableBundle }
+        }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, DateTime.Parse(p.Calls.localtimestamp.ToString()).Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1112,7 +1162,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 }
             }
             foreach (var record in GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
-                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+        }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, DateTime.Parse(p.Calls.localtimestamp.ToString()).Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1171,7 +1222,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             //}
 
             foreach (var record in GetDWHData.RoamData.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
-                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() { ChargingType = eServiceChargingType.Other } }).ToList()
+                                                            .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? new Service() /*{ ChargingType = eServiceChargingType.Other }*/ { ChargingType = eServiceChargingType.NonRenewableBundle }
+        }).ToList()
                                                             .GroupBy(p => new { p.ServiceType.ChargingType, DateTime.Parse(p.Calls.localtimestamp.ToString()).Date }).Select(p => new
                                                             {
                                                                 timestamp = p.Key.Date,
@@ -1220,6 +1272,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             }
 
             #endregion ---------GetRoamingDataUsage----------
+            
+                       
 
             result.DailyHistory = Calls_UsagePlan;
             result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

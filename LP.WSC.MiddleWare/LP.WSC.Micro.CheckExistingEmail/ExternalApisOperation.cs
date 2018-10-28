@@ -868,9 +868,34 @@ namespace LP.WSC.Micro.ExternalApis
             booleanResult Result = new booleanResult();
             if (trigertype == TriggerType.BeforeRenew.ToString())
             {
-                LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "BeforeRenew");
-                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                return Result;
+
+                int regId = 0;
+
+                using (WSCEntities db = new WSCEntities())
+                {
+
+                    var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                    if (bookedNumber != null)
+                    {
+                        regId = (int)bookedNumber.RegId;
+                        var threshold = db.Threshold.FirstOrDefault(p => p.RegId == regId);
+
+                        if (threshold != null && threshold.IsActive == 1)
+                        {
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "BeforeRenew.1day.AutoTopup");
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+
+                        else
+                        {
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "BeforeRenew.1day.WithoutAutoTopup");
+                            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return Result;
+                        }
+                    }
+
+                }
             }
             else if (trigertype == TriggerType.Renew.ToString())
             {

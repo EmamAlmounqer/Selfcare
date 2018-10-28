@@ -29,8 +29,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     string DeviceId = string.Empty;
-                    if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-                        DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                    if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                        DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
                     else
                     {
                         using (WSCEntities db = new WSCEntities())
@@ -84,6 +84,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 if (string.IsNullOrEmpty(Response_Code))
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    
                     return Response;
                 }
                 else if (Response_Code == "BK-0001")

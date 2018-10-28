@@ -21,5 +21,6 @@ namespace LP.WSC.DataAccess
         public string tariff { get; set; }
         public int CallZone { get; set; }
         public string countertypename { get; set; }
+        public string internalreferenceid { get; set; }
     }
 }

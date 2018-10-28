@@ -309,42 +309,47 @@ namespace LP.WSC.Micro.Register.API
                             var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                             dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
 
+                            Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                             if (checkResponse.ErrorCode == "-3")
                             {
-                                Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN);
 
-                                Core.ActvationService.ActivationDetailsResponse activationResponse = client.GetActivationDetails(MSISDN);
-                                if (!string.IsNullOrEmpty(activationResponse.CRMCustomerID))
+                                if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
-                                    reg = new Registration()
-                                    {
-                                        Email = Email,
-                                        AcountStatus = (int)StatusCode.RegisteredInWSC,
-                                        DateTime = DateTime.Now,
-                                        IsActive = true,
-                                        ChannelID = ChannelID,
-                                        Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
-                                        DeviceId = DeviceID,
-                                        AccountNumber = activationResponse.CRMAccountID,
-                                        CustomerID = activationResponse.CRMCustomerID
-                                    };
-                                    reg.Booked_Numbers.Add(
-                                        new Booked_Numbers()
-                                        {
-                                            BookedNumber = MSISDN,
-                                            BookingStatus = 0,
-                                            ReservationStatus = (int)ReservationType.commit,
-                                            Email = Email,
-                                            RedemptionTime = DateTime.Now,
-                                            UserIP = HttpClientContext.Get("UserIP"),
-                                            VanityLevelId=1
-                                        }
-                                    );
-                                    db.Registration.Add(reg);
-                                    db.SaveChanges();
-                                    RegistarionId = reg.ID;
-                                }
+                                    Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
+                                    if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
 
+                                    {
+                                        reg = new Registration()
+                                        {
+                                            Email = Email,
+                                            AcountStatus = (int)StatusCode.RegisteredInWSC,
+                                            DateTime = DateTime.Now,
+                                            IsActive = true,
+                                            ChannelID = ChannelID,
+                                            Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
+                                            DeviceId = DeviceID,
+                                            AccountNumber = CRMResp.AccountNo,
+                                            CustomerID = CRMResp.ContactID
+                                        };
+                                        reg.Booked_Numbers.Add(
+                                            new Booked_Numbers()
+                                            {
+                                                BookedNumber = MSISDN,
+                                                BookingStatus = 1,
+                                                ReservationStatus = (int)ReservationType.commit,
+                                                Email = Email,
+                                                RedemptionTime = DateTime.Now,
+                                                UserIP = HttpClientContext.Get("UserIP"),
+                                                VanityLevelId = 1
+                                            }
+                                        );
+                                        db.Registration.Add(reg);
+                                        db.SaveChanges();
+                                        RegistarionId = reg.ID;
+                                    }
+
+                                }
                             }
                             else
                             {

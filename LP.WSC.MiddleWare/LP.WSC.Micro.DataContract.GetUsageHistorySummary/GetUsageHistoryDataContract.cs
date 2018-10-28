@@ -36,7 +36,9 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     {
         LastMonth = 1,
         CurrentMonth = 2,
-        AllTime = 3
+        AllTime = 3,
+       
+
     }
 
     [Serializable]
