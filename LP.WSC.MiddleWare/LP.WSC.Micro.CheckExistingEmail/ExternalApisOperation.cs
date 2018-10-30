@@ -863,7 +863,7 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
-        public booleanResult HandleSRETrigger(string MSISDN, string trigertype)
+        public booleanResult HandleSRETrigger(string MSISDN, string trigertype,string triggerKey)
         {
             booleanResult Result = new booleanResult();
             if (trigertype == TriggerType.BeforeRenew.ToString())
@@ -882,14 +882,14 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (threshold != null && threshold.IsActive == 1)
                         {
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "BeforeRenew.1day.AutoTopup");
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }
 
                         else
                         {
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "BeforeRenew.1day.WithoutAutoTopup");
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }

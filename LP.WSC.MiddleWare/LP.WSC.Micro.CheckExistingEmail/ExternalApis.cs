@@ -378,7 +378,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
                             {
-                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber } });
+                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber,ProductCode=int.Parse(UserReg.ProductCode) } });
                             }
                         }
                     }

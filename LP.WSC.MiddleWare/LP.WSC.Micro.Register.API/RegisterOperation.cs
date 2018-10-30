@@ -107,10 +107,10 @@ namespace LP.WSC.Micro.Register.API
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                CommonUtilites.UpdateNotification(reg.ID, DeviceID/*Email*/, "Register");
-                //CommonUtilites.CallNotification("Register", null, Email, "Register");
+               // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
+                CommonUtilites.CallNotification("Register", null, Email);
             }
-            HttpClientContext.Add("uniqueDeviceId", DeviceID);
+            HttpClientContext.Add("Email",/* DeviceID*/Email);
             result.Response = validationMsg[ResponseCode.Success].Result;
             return result;
         }

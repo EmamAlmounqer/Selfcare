@@ -206,6 +206,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 if (string.IsNullOrEmpty("0"))
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    HttpClientContext.Add("ResponseCode", "NoFees");
                     return Response;
                 }
                 else if (Response_Code == "1000")

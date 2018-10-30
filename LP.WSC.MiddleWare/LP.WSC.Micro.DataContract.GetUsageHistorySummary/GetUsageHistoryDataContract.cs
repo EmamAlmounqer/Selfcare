@@ -61,6 +61,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Destination { get; set; }
         [DataMember]
         public decimal Cost { get; set; }
+        [DataMember]
+        public string Source { get; set; }
     }
 
     [Serializable]
@@ -79,6 +81,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Source { get; set; }
         [DataMember]
         public decimal? Cost { get; set; }
+        [DataMember]
+        public string Timestamp { get; set; }
     }
 
     [Serializable]
@@ -99,6 +103,9 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Destination { get; set; }
         [DataMember]
         public decimal Cost { get; set; }
+        [DataMember]
+        public string Source { get; set; }
+       
     }
     [Serializable]
     [DataContract]

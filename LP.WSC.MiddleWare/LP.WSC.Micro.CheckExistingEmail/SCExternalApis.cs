@@ -2886,10 +2886,10 @@ namespace LP.WSC.Micro.ExternalApis
             return returnParam;
         }
 
-        public booleanResult HandleSRETrigger(string msisdn, string triggerType, Dictionary<string, string> parameters)
+        public booleanResult HandleSRETrigger(string msisdn, string triggerType,  Dictionary<string, string> parameters, string triggerKey)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", msisdn }, { "TriggerType", triggerType }, { "Parameters", parameters } };
+            var param = new Dictionary<string, object> { { "MSISDN", msisdn }, { "TriggerType", triggerType }, { "Parameters", parameters } ,{ "triggerKey", triggerKey } };
             booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -2897,7 +2897,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     var externalApisOperation = new ExternalApisOperation();
 
-                    returnParam = externalApisOperation.HandleSRETrigger(msisdn , triggerType);
+                    returnParam = externalApisOperation.HandleSRETrigger(msisdn , triggerType , triggerKey);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "HandleSRETrigger");
                     return returnParam;
