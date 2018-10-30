@@ -111,7 +111,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-            request.MSISDN = msisdn;
+            request.MSISDN = //msisdn;
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 
@@ -841,7 +841,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
                     Unit = data.Type,
                     Value = data.Size,
-                    Cost = record.amount
+                    Cost = record.amount,
                 });
             }
             foreach (GetDataUsage_Result record in GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).ToList())

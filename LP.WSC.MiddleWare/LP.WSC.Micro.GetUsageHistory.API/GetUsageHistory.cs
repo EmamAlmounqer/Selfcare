@@ -40,6 +40,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             DataHistory.RoamOutCalls = new List<GetRoamOutCalls_Result>();
             DataHistory.RoamSMSs = new List<GetRoamingSMS_Result>();
 
+
             foreach (NobilAccountHistory.UserAccountHistory item in finalData)
             {
                 if (item.eventTypeField == eEventType.call.ToString())
