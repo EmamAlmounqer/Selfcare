@@ -30,33 +30,8 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                 {
                     using (CustomerOperation opration = new CustomerOperation())
                     {
-                        returnParam = new CustomerNumbersResponseV2
-                        {
-                            Numbers = new List<NumberwithFamilyDetails> {
-                                new NumberwithFamilyDetails {
-                            MSISDN = "0577896541",
-                            Name = "Primary",
-                            Email = "Test@mailinator.com",
-                            AccessTypeID = 1,
-                            AccessTypeName = "Customer",
-                            IsPrimary = true },
-                                new NumberwithFamilyDetails {
-                            MSISDN = "0577741258",
-                            Name = "second Line of me",
-                            Email = "Test@mailinator.com",
-                            AccessTypeID = 1,
-                            AccessTypeName = "Customer",
-                            IsPrimary = false },
-                                new NumberwithFamilyDetails {
-                            MSISDN = "0577321456",
-                            Name = "Wife",
-                            Email = "Test2@mailinator.com",
-                            AccessTypeID = 2,
-                            AccessTypeName = "Owner",
-                            IsPrimary = false },
-                            }
-                        };
-                        //returnParam = opration.GetCustomerNumbers();
+
+                       // returnParam = opration.GetCustomerNumbers();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCustomerNumbersV2");
                         //  return returnParam;

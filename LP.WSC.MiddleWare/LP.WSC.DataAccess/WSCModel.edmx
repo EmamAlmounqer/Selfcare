@@ -5,6 +5,42 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="VMWSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.Access' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="Access">
+          <Key>
+            <PropertyRef Name="RegID" />
+            <PropertyRef Name="BookedNumberID" />
+            <PropertyRef Name="AccessTypeID" />
+          </Key>
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="BookedNumberID" Type="int" Nullable="false" />
+          <Property Name="AccessTypeID" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AccessOption">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="AccessType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="AccessTypeOptions">
+          <Key>
+            <PropertyRef Name="AccessTypeID" />
+            <PropertyRef Name="AccessOptionID" />
+          </Key>
+          <Property Name="AccessTypeID" Type="int" Nullable="false" />
+          <Property Name="AccessOptionID" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="AccountStatementHistory">
           <Key>
             <PropertyRef Name="Id" />
@@ -14,6 +50,17 @@
           <Property Name="DocumentId" Type="nvarchar(max)" Nullable="false" />
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="AccountStatementDate" Type="date" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="ActivationNumbers_BK">
+          <Key>
+            <PropertyRef Name="MSISDN" />
+            <PropertyRef Name="CRMCustomerID" />
+          </Key>
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="CRMCustomerID" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="NobillCustomerID" Type="varchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="AddOn">
           <Key>
@@ -140,6 +187,9 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="OperatorId" Type="int" />
           <Property Name="PromotionID" Type="int" />
           <Property Name="IsExtended" Type="bit" />
+          <Property Name="CRMAccountID" Type="int" />
+          <Property Name="IsPrimary" Type="bit" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -250,6 +300,25 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="EnglishDescription" Type="nvarchar" MaxLength="50" />
           <Property Name="ProvinceID" Type="int" Nullable="false" />
         </EntityType>
+        <EntityType Name="ClosingReasons">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Value" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="connected">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="UserName" Type="nvarchar" MaxLength="50" />
+          <Property Name="LoginID" Type="nvarchar" MaxLength="2500" />
+          <Property Name="DateTime" Type="datetime" />
+          <Property Name="ExpiryTime" Type="datetime" />
+        </EntityType>
         <EntityType Name="ConnectedUsers">
           <Key>
             <PropertyRef Name="ID" />
@@ -347,6 +416,18 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="Response" Type="nvarchar(max)" />
           <Property Name="MSISDN" Type="nvarchar" MaxLength="50" />
           <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+        </EntityType>
+        <EntityType Name="CustomerDelivaryErrors">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Source" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="RegId" Type="int" />
+          <Property Name="DateTime" Type="datetime" Nullable="false" />
+          <Property Name="Message" Type="nvarchar" MaxLength="2000" />
+          <Property Name="Data" Type="nvarchar(max)" />
+          <Property Name="Server" Type="varchar" MaxLength="20" Nullable="false" />
         </EntityType>
         <EntityType Name="CustomerFlowStatusFlags">
           <Key>
@@ -464,6 +545,13 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="DummyDriverOrderId" Type="nvarchar" MaxLength="50" />
           <Property Name="ServicePaymentId" Type="int" />
         </EntityType>
+        <EntityType Name="DeliveryRequestStatus">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="RequestStatus" Type="nvarchar" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="DeliveryRequestTracking">
           <Key>
             <PropertyRef Name="ID" />
@@ -475,6 +563,17 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="Longitude" Type="nvarchar" MaxLength="50" />
           <Property Name="Latitude" Type="nvarchar" MaxLength="50" />
           <Property Name="DateTime" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DeliveryServiceTransactionLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="MethodName" Type="nvarchar" MaxLength="100" />
+          <Property Name="RegId" Type="int" />
+          <Property Name="Request" Type="nvarchar(max)" />
+          <Property Name="Response" Type="nvarchar(max)" />
+          <Property Name="CreationDate" Type="datetime" />
         </EntityType>
         <EntityType Name="DeliveryTrackingStatus">
           <Key>
@@ -521,6 +620,33 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="AccessTaken" Type="nvarchar" MaxLength="50" />
           <Property Name="RegId" Type="int" />
         </EntityType>
+        <EntityType Name="DocumentationPage">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Module" Type="varchar" MaxLength="30" />
+          <Property Name="Module_Ordinal" Type="int" />
+          <Property Name="Microservice" Type="varchar" MaxLength="50" />
+          <Property Name="Microservice_Ordinal" Type="int" />
+          <Property Name="Version" Type="varchar" MaxLength="3" />
+          <Property Name="API" Type="varchar" MaxLength="50" />
+          <Property Name="API_Ordinal" Type="int" />
+          <Property Name="Description" Type="varchar(max)" />
+          <Property Name="URL" Type="varchar(max)" />
+        </EntityType>
+        <EntityType Name="DWHJobMoniter">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Table" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="FileName" Type="nvarchar" MaxLength="400" Nullable="false" />
+          <Property Name="FromDate" Type="datetime" Nullable="false" />
+          <Property Name="ToDate" Type="datetime" Nullable="false" />
+          <Property Name="Count" Type="int" Nullable="false" />
+          <Property Name="SyncDate" Type="datetime" Nullable="false" />
+        </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
             <PropertyRef Name="Id" />
@@ -544,6 +670,54 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="FlagsName" Type="nvarchar" MaxLength="150" />
           <Property Name="IsAllowedToChange" Type="bit" />
           <Property Name="IsVisible" Type="bit" />
+        </EntityType>
+        <EntityType Name="HDPAllowedPhoneNo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PhoneNo" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="IsActive" Type="bit" Nullable="false" />
+          <Property Name="CreatedDate" Type="datetime" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="250" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HDPAuditLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="PhoneNo" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Pin" Type="varchar" MaxLength="10" />
+          <Property Name="Operation" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Status" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Timestamp" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HDPConfiguration">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Key" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Value" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HDPGeneratedPin">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="HDPAllowedPhoneNoID" Type="int" Nullable="false" />
+          <Property Name="Pin" Type="varchar" MaxLength="10" Nullable="false" />
+          <Property Name="Status" Type="tinyint" Nullable="false" />
+          <Property Name="CreatedOn" Type="datetime" Nullable="false" />
+          <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
+          <Property Name="StatusTimestamp" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="HomeDeliveryStatus">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Value" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="HomeScreenNotification">
           <Key>
@@ -604,6 +778,22 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="ExecuteCount" Type="int" />
           <Property Name="NonExecuteCount" Type="int" />
         </EntityType>
+        <EntityType Name="Log">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Type" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Source" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="Message" Type="nvarchar" MaxLength="2000" Nullable="false" />
+          <Property Name="Details" Type="nvarchar(max)" />
+          <Property Name="Server" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="SessionID" Type="varchar" MaxLength="50" />
+          <Property Name="RegID" Type="int" />
+          <Property Name="Channel" Type="varchar" MaxLength="20" />
+          <Property Name="DateTime" Type="datetime" Nullable="false" />
+          <Property Name="Data" Type="nvarchar(max)" />
+        </EntityType>
         <EntityType Name="LoginProvider">
           <Key>
             <PropertyRef Name="Id" />
@@ -650,6 +840,20 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="EnglishTemplet" Type="nvarchar(max)" />
           <Property Name="ArabicTemplet" Type="nvarchar(max)" />
         </EntityType>
+        <EntityType Name="MethodTrace">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+          <Property Name="ConversationID" Type="varchar" MaxLength="50" />
+          <Property Name="Headers" Type="nvarchar" MaxLength="2000" />
+          <Property Name="Request" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Response" Type="nvarchar(max)" Nullable="false" />
+          <Property Name="Application" Type="varchar" MaxLength="50" />
+          <Property Name="TimeElapsed" Type="int" Nullable="false" />
+          <Property Name="Timestamp" Type="datetime" Nullable="false" />
+        </EntityType>
         <EntityType Name="MNPChangeNumberLog">
           <Key>
             <PropertyRef Name="Id" />
@@ -673,6 +877,14 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="RegId" Type="int" />
           <Property Name="BookedNumberId" Type="int" Nullable="false" />
           <Property Name="Status" Type="tinyint" />
+        </EntityType>
+        <EntityType Name="MNPStatuses">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Value" Type="int" />
         </EntityType>
         <EntityType Name="MonitoredProcess">
           <Key>
@@ -748,6 +960,11 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="NobillReservationExport">
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -856,6 +1073,13 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="CreationDate" Type="datetime" />
           <Property Name="ServicePaymentId" Type="int" />
           <Property Name="CheckPaymentDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="OperationType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="operation" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="PaymentBatchTransactions">
           <Key>
@@ -1001,6 +1225,24 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
           <Property Name="Status" Type="int" Nullable="false" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.PromoCode_Backup_25jan' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="PromoCode_Backup_25jan">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="PromoDiscountID" />
+            <PropertyRef Name="MaxNumberOfUses" />
+            <PropertyRef Name="ExpiryDate" />
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="PromoDiscountID" Type="int" Nullable="false" />
+          <Property Name="MaxNumberOfUses" Type="int" Nullable="false" />
+          <Property Name="ExpiryDate" Type="datetime" Nullable="false" />
+          <Property Name="Status" Type="int" Nullable="false" />
+        </EntityType>
         <EntityType Name="PromoDiscount">
           <Key>
             <PropertyRef Name="ID" />
@@ -1048,6 +1290,16 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="EnglishDescription" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="Province">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="ArabicDescription" Type="nvarchar" MaxLength="50" />
+          <Property Name="EnglishDescription" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="Province_BackUp">
           <Key>
             <PropertyRef Name="Id" />
           </Key>
@@ -1192,6 +1444,24 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="PhotoURL" Type="nvarchar" MaxLength="500" />
           <Property Name="BirhtDate" Type="datetime" />
           <Property Name="Gender" Type="nvarchar" MaxLength="1" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="RegLogDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="RegLoginProviderId" />
+            <PropertyRef Name="Datetime" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+          <Property Name="RegLoginProviderId" Type="int" Nullable="false" />
+          <Property Name="Username" Type="nvarchar" MaxLength="50" />
+          <Property Name="FirstName" Type="nvarchar" MaxLength="50" />
+          <Property Name="LastName" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
+          <Property Name="AvatarURL" Type="nvarchar" MaxLength="1000" />
+          <Property Name="Datetime" Type="datetime" Nullable="false" />
+          <Property Name="Token" Type="nvarchar(max)" />
         </EntityType>
         <EntityType Name="ReportCoverage">
           <Key>
@@ -1362,6 +1632,13 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Value" Type="nvarchar" MaxLength="200" Nullable="false" />
           <Property Name="CategoryID" Type="int" Nullable="false" />
         </EntityType>
+        <EntityType Name="SettingsCategory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="200" Nullable="false" />
+        </EntityType>
         <EntityType Name="SevereErrorNotification">
           <Key>
             <PropertyRef Name="ID" />
@@ -1460,6 +1737,30 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="OFFNetSMS" Type="nvarchar" MaxLength="50" />
           <Property Name="Data" Type="nvarchar" MaxLength="50" />
           <Property Name="CounterID" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="Temp_ActiveSIMCAS_BL">
+          <Key>
+            <PropertyRef Name="MSISDN" />
+            <PropertyRef Name="IMSI" />
+            <PropertyRef Name="ActivationDate" />
+          </Key>
+          <Property Name="MSISDN" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="IMSI" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ActivationDate" Type="datetime" Nullable="false" />
+          <Property Name="CustomerID" Type="nvarchar" MaxLength="50" />
+          <Property Name="Email" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="Threshold">
           <Key>
@@ -1742,6 +2043,18 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
           <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
+        <EntityType Name="WSCAPISession_19April">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CreationDate" Type="datetime" />
+          <Property Name="WSCAPISessionID" Type="nvarchar" MaxLength="50" />
+          <Property Name="APIKey" Type="nvarchar" MaxLength="100" />
+          <Property Name="APIValue" Type="nvarchar" MaxLength="500" />
+        </EntityType>
         <EntityType Name="WSCAPIUsers">
           <Key>
             <PropertyRef Name="UserName" />
@@ -1751,6 +2064,66 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="ChannelID" Type="nvarchar" MaxLength="50" />
           <Property Name="CreationDate" Type="datetime" />
         </EntityType>
+        <Association Name="FK_Access_AccessType">
+          <End Role="AccessType" Type="Self.AccessType" Multiplicity="1" />
+          <End Role="Access" Type="Self.Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccessType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="AccessTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Access_Booked_Numbers">
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
+          <End Role="Access" Type="Self.Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Access_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
+          <End Role="Access" Type="Self.Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccessTypeOptions_AccessOption">
+          <End Role="AccessOption" Type="Self.AccessOption" Multiplicity="1" />
+          <End Role="AccessTypeOptions" Type="Self.AccessTypeOptions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccessOption">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AccessTypeOptions">
+              <PropertyRef Name="AccessOptionID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_AccessTypeOptions_AccessType">
+          <End Role="AccessType" Type="Self.AccessType" Multiplicity="1" />
+          <End Role="AccessTypeOptions" Type="Self.AccessTypeOptions" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccessType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AccessTypeOptions">
+              <PropertyRef Name="AccessTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="AccountStatementHistory" Type="Self.AccountStatementHistory" Multiplicity="*" />
@@ -2132,6 +2505,18 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Principal>
             <Dependent Role="RegistrationLoginProviderDetails">
               <PropertyRef Name="RegLoginProviderId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo">
+          <End Role="HDPAllowedPhoneNo" Type="Self.HDPAllowedPhoneNo" Multiplicity="1" />
+          <End Role="HDPGeneratedPin" Type="Self.HDPGeneratedPin" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HDPAllowedPhoneNo">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HDPGeneratedPin">
+              <PropertyRef Name="HDPAllowedPhoneNoID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -2723,6 +3108,18 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Settings_CategoryId">
+          <End Role="SettingsCategory" Type="Self.SettingsCategory" Multiplicity="1" />
+          <End Role="Settings" Type="Self.Settings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SettingsCategory">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Settings">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_ShipmentDetails_Booked_Numbers">
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="1" />
           <End Role="ShipmentDetails" Type="Self.ShipmentDetails" Multiplicity="*" />
@@ -3052,6 +3449,8 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Parameter Name="Result" Type="bit" Mode="InOut" />
         </Function>
         <EntityContainer Name="VMWSCModelStoreContainer">
+          <EntitySet Name="AccessOption" EntityType="Self.AccessOption" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AccessType" EntityType="Self.AccessType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnDetails" EntityType="Self.AddOnDetails" Schema="dbo" store:Type="Tables" />
@@ -3070,6 +3469,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="ChangeNumberLog" EntityType="Self.ChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ChangeSpendingLimitLog" EntityType="Self.ChangeSpendingLimitLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="City" EntityType="Self.City" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ClosingReasons" EntityType="Self.ClosingReasons" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ConnectedUsers" EntityType="Self.ConnectedUsers" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Countries" EntityType="Self.Countries" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Country" EntityType="Self.Country" Schema="dbo" store:Type="Tables" />
@@ -3079,6 +3479,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="CreditCardRegistration" EntityType="Self.CreditCardRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CreditTransferLog" EntityType="Self.CreditTransferLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CRM_LogTransaction" EntityType="Self.CRM_LogTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="CustomerDelivaryErrors" EntityType="Self.CustomerDelivaryErrors" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerFlowStatusFlags" EntityType="Self.CustomerFlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerIdUpdate" EntityType="Self.CustomerIdUpdate" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="CustomerPreferencesLogs" EntityType="Self.CustomerPreferencesLogs" Schema="dbo" store:Type="Tables" />
@@ -3087,25 +3488,37 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="DeepLinkingParams" EntityType="Self.DeepLinkingParams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryCancellationReason" EntityType="Self.DeliveryCancellationReason" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequest" EntityType="Self.DeliveryRequest" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeliveryRequestStatus" EntityType="Self.DeliveryRequestStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryRequestTracking" EntityType="Self.DeliveryRequestTracking" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DeliveryServiceTransactionLog" EntityType="Self.DeliveryServiceTransactionLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeliveryTrackingStatus" EntityType="Self.DeliveryTrackingStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Denomination" EntityType="Self.Denomination" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DenominationLog" EntityType="Self.DenominationLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeviceRegistration" EntityType="Self.DeviceRegistration" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DocumentationPage" EntityType="Self.DocumentationPage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DWHJobMoniter" EntityType="Self.DWHJobMoniter" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HDPAllowedPhoneNo" EntityType="Self.HDPAllowedPhoneNo" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HDPAuditLog" EntityType="Self.HDPAuditLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HDPConfiguration" EntityType="Self.HDPConfiguration" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HDPGeneratedPin" EntityType="Self.HDPGeneratedPin" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HomeDeliveryStatus" EntityType="Self.HomeDeliveryStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HomeScreenNotification" EntityType="Self.HomeScreenNotification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HomeScreenNotificationButton" EntityType="Self.HomeScreenNotificationButton" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IDType" EntityType="Self.IDType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="Self.IncreaseCreditLimitByCardLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Latency" EntityType="Self.Latency" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Log" EntityType="Self.Log" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LoginProvider" EntityType="Self.LoginProvider" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LookUps" EntityType="Self.LookUps" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LookUpsTypes" EntityType="Self.LookUpsTypes" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="LostSIMsLogs" EntityType="Self.LostSIMsLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MessagesTemplates" EntityType="Self.MessagesTemplates" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MethodTrace" EntityType="Self.MethodTrace" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPChangeNumberLog" EntityType="Self.MNPChangeNumberLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MNPStaging" EntityType="Self.MNPStaging" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MNPStatuses" EntityType="Self.MNPStatuses" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoredProcess" EntityType="Self.MonitoredProcess" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoredProcessBlocking" EntityType="Self.MonitoredProcessBlocking" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="MonitoringType" EntityType="Self.MonitoringType" Schema="dbo" store:Type="Tables" />
@@ -3119,6 +3532,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="NotificationTypesChannels" EntityType="Self.NotificationTypesChannels" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="NPSLogs" EntityType="Self.NPSLogs" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="OneTimeRechargeByCardLog" EntityType="Self.OneTimeRechargeByCardLog" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="OperationType" EntityType="Self.OperationType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentBatchTransactions" EntityType="Self.PaymentBatchTransactions" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentStatus" EntityType="Self.PaymentStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PaymentTransactions" EntityType="Self.PaymentTransactions" Schema="dbo" store:Type="Tables" />
@@ -3164,6 +3578,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="ServicePayment" EntityType="Self.ServicePayment" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Services" EntityType="Self.Services" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Settings" EntityType="Self.Settings" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SettingsCategory" EntityType="Self.SettingsCategory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SevereErrorNotification" EntityType="Self.SevereErrorNotification" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ShipmentDetails" EntityType="Self.ShipmentDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SMSLog" EntityType="Self.SMSLog" Schema="dbo" store:Type="Tables" />
@@ -3172,6 +3587,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="SubscribeBilling" EntityType="Self.SubscribeBilling" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubscribeBillingTransaction" EntityType="Self.SubscribeBillingTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="SubscripthionPlan" EntityType="Self.SubscripthionPlan" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Threshold" EntityType="Self.Threshold" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TransactionStatus" EntityType="Self.TransactionStatus" Schema="dbo" store:Type="Tables" />
@@ -3197,6 +3613,26 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="WSCAPIRoles" EntityType="Self.WSCAPIRoles" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCAPISession" EntityType="Self.WSCAPISession" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="WSCAPIUsers" EntityType="Self.WSCAPIUsers" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Access" EntityType="Self.Access" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Access].[RegID] AS [RegID], 
+    [Access].[BookedNumberID] AS [BookedNumberID], 
+    [Access].[AccessTypeID] AS [AccessTypeID]
+    FROM [dbo].[Access] AS [Access]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="AccessTypeOptions" EntityType="Self.AccessTypeOptions" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [AccessTypeOptions].[AccessTypeID] AS [AccessTypeID], 
+    [AccessTypeOptions].[AccessOptionID] AS [AccessOptionID]
+    FROM [dbo].[AccessTypeOptions] AS [AccessTypeOptions]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="ActivationNumbers_BK" EntityType="Self.ActivationNumbers_BK" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [ActivationNumbers_BK].[MSISDN] AS [MSISDN], 
+    [ActivationNumbers_BK].[CRMCustomerID] AS [CRMCustomerID], 
+    [ActivationNumbers_BK].[NobillCustomerID] AS [NobillCustomerID]
+    FROM [dbo].[ActivationNumbers_BK] AS [ActivationNumbers_BK]</DefiningQuery>
+          </EntitySet>
           <EntitySet Name="AuditLogBackUp" EntityType="Self.AuditLogBackUp" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
     [AuditLogBackUp].[Id] AS [Id], 
@@ -3213,6 +3649,15 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
     [AuditLogBackUp].[SourceFilePath] AS [SourceFilePath], 
     [AuditLogBackUp].[SourceLineNumber] AS [SourceLineNumber]
     FROM [dbo].[AuditLogBackUp] AS [AuditLogBackUp]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="connected" EntityType="Self.connected" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [connected].[ID] AS [ID], 
+    [connected].[UserName] AS [UserName], 
+    [connected].[LoginID] AS [LoginID], 
+    [connected].[DateTime] AS [DateTime], 
+    [connected].[ExpiryTime] AS [ExpiryTime]
+    FROM [dbo].[connected] AS [connected]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -3246,6 +3691,74 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
     [NumberSwap].[RequestID] AS [RequestID]
     FROM [dbo].[NumberSwap] AS [NumberSwap]</DefiningQuery>
           </EntitySet>
+          <EntitySet Name="PromoCode_Backup_25jan" EntityType="Self.PromoCode_Backup_25jan" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [PromoCode_Backup_25jan].[ID] AS [ID], 
+    [PromoCode_Backup_25jan].[Code] AS [Code], 
+    [PromoCode_Backup_25jan].[PromoDiscountID] AS [PromoDiscountID], 
+    [PromoCode_Backup_25jan].[MaxNumberOfUses] AS [MaxNumberOfUses], 
+    [PromoCode_Backup_25jan].[ExpiryDate] AS [ExpiryDate], 
+    [PromoCode_Backup_25jan].[Status] AS [Status]
+    FROM [dbo].[PromoCode_Backup_25jan] AS [PromoCode_Backup_25jan]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Province_BackUp" EntityType="Self.Province_BackUp" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Province_BackUp].[Id] AS [Id], 
+    [Province_BackUp].[ArabicDescription] AS [ArabicDescription], 
+    [Province_BackUp].[EnglishDescription] AS [EnglishDescription]
+    FROM [dbo].[Province_BackUp] AS [Province_BackUp]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [RegLogDetails].[Id] AS [Id], 
+    [RegLogDetails].[RegLoginProviderId] AS [RegLoginProviderId], 
+    [RegLogDetails].[Username] AS [Username], 
+    [RegLogDetails].[FirstName] AS [FirstName], 
+    [RegLogDetails].[LastName] AS [LastName], 
+    [RegLogDetails].[Email] AS [Email], 
+    [RegLogDetails].[AvatarURL] AS [AvatarURL], 
+    [RegLogDetails].[Datetime] AS [Datetime], 
+    [RegLogDetails].[Token] AS [Token]
+    FROM [dbo].[RegLogDetails] AS [RegLogDetails]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="Self.Temp_ActiveSIMCAS_BL" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [Temp_ActiveSIMCAS_BL].[MSISDN] AS [MSISDN], 
+    [Temp_ActiveSIMCAS_BL].[IMSI] AS [IMSI], 
+    [Temp_ActiveSIMCAS_BL].[ActivationDate] AS [ActivationDate], 
+    [Temp_ActiveSIMCAS_BL].[CustomerID] AS [CustomerID], 
+    [Temp_ActiveSIMCAS_BL].[Email] AS [Email]
+    FROM [dbo].[Temp_ActiveSIMCAS_BL] AS [Temp_ActiveSIMCAS_BL]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="WSCAPISession_19April" EntityType="Self.WSCAPISession_19April" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [WSCAPISession_19April].[ID] AS [ID], 
+    [WSCAPISession_19April].[CreationDate] AS [CreationDate], 
+    [WSCAPISession_19April].[WSCAPISessionID] AS [WSCAPISessionID], 
+    [WSCAPISession_19April].[APIKey] AS [APIKey], 
+    [WSCAPISession_19April].[APIValue] AS [APIValue]
+    FROM [dbo].[WSCAPISession_19April] AS [WSCAPISession_19April]</DefiningQuery>
+          </EntitySet>
+          <AssociationSet Name="FK_Access_AccessType" Association="Self.FK_Access_AccessType">
+            <End Role="AccessType" EntitySet="AccessType" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Access_Booked_Numbers" Association="Self.FK_Access_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Access_Registration" Association="Self.FK_Access_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccessTypeOptions_AccessOption" Association="Self.FK_AccessTypeOptions_AccessOption">
+            <End Role="AccessOption" EntitySet="AccessOption" />
+            <End Role="AccessTypeOptions" EntitySet="AccessTypeOptions" />
+          </AssociationSet>
+          <AssociationSet Name="FK_AccessTypeOptions_AccessType" Association="Self.FK_AccessTypeOptions_AccessType">
+            <End Role="AccessType" EntitySet="AccessType" />
+            <End Role="AccessTypeOptions" EntitySet="AccessTypeOptions" />
+          </AssociationSet>
           <AssociationSet Name="FK_AccountStatementHistory_Registration" Association="Self.FK_AccountStatementHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
@@ -3373,6 +3886,10 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_Details_RegistrationLoginProvider" Association="Self.FK_Details_RegistrationLoginProvider">
             <End Role="RegistrationLoginProvider" EntitySet="RegistrationLoginProvider" />
             <End Role="RegistrationLoginProviderDetails" EntitySet="RegistrationLoginProviderDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo" Association="Self.FK_HDPGeneratedPin_HDPAllowedPhoneNo">
+            <End Role="HDPAllowedPhoneNo" EntitySet="HDPAllowedPhoneNo" />
+            <End Role="HDPGeneratedPin" EntitySet="HDPGeneratedPin" />
           </AssociationSet>
           <AssociationSet Name="FK_HomeScreenNotificationButton_HomeScreenNotification" Association="Self.FK_HomeScreenNotificationButton_HomeScreenNotification">
             <End Role="HomeScreenNotification" EntitySet="HomeScreenNotification" />
@@ -3569,6 +4086,10 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_ServicePayment_Services" Association="Self.FK_ServicePayment_Services">
             <End Role="Services" EntitySet="Services" />
             <End Role="ServicePayment" EntitySet="ServicePayment" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Settings_CategoryId" Association="Self.FK_Settings_CategoryId">
+            <End Role="SettingsCategory" EntitySet="SettingsCategory" />
+            <End Role="Settings" EntitySet="Settings" />
           </AssociationSet>
           <AssociationSet Name="FK_ShipmentDetails_Booked_Numbers" Association="Self.FK_ShipmentDetails_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -4270,6 +4791,57 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_VanityLevelPromotions_VanityLevels" Association="VMWSCModel.FK_VanityLevelPromotions_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="VanityLevelPromotions" EntitySet="VanityLevelPromotions" />
+          </AssociationSet>
+          <EntitySet Name="AccessOption" EntityType="VMWSCModel.AccessOption" />
+          <EntitySet Name="AccessType" EntityType="VMWSCModel.AccessType" />
+          <EntitySet Name="ClosingReasons" EntityType="VMWSCModel.ClosingReasons" />
+          <EntitySet Name="CustomerDelivaryErrors" EntityType="VMWSCModel.CustomerDelivaryErrors" />
+          <EntitySet Name="DeliveryRequestStatus" EntityType="VMWSCModel.DeliveryRequestStatus" />
+          <EntitySet Name="DeliveryServiceTransactionLog" EntityType="VMWSCModel.DeliveryServiceTransactionLog" />
+          <EntitySet Name="DocumentationPage" EntityType="VMWSCModel.DocumentationPage" />
+          <EntitySet Name="DWHJobMoniter" EntityType="VMWSCModel.DWHJobMoniter" />
+          <EntitySet Name="HDPAllowedPhoneNo" EntityType="VMWSCModel.HDPAllowedPhoneNo" />
+          <EntitySet Name="HDPAuditLog" EntityType="VMWSCModel.HDPAuditLog" />
+          <EntitySet Name="HDPConfiguration" EntityType="VMWSCModel.HDPConfiguration" />
+          <EntitySet Name="HDPGeneratedPin" EntityType="VMWSCModel.HDPGeneratedPin" />
+          <EntitySet Name="HomeDeliveryStatus" EntityType="VMWSCModel.HomeDeliveryStatus" />
+          <EntitySet Name="Log" EntityType="VMWSCModel.Log" />
+          <EntitySet Name="MethodTrace" EntityType="VMWSCModel.MethodTrace" />
+          <EntitySet Name="MNPStatuses" EntityType="VMWSCModel.MNPStatuses" />
+          <EntitySet Name="OperationType" EntityType="VMWSCModel.OperationType" />
+          <EntitySet Name="SettingsCategory" EntityType="VMWSCModel.SettingsCategory" />
+          <EntitySet Name="sysdiagrams" EntityType="VMWSCModel.sysdiagrams" />
+          <EntitySet Name="Access" EntityType="VMWSCModel.Access" />
+          <EntitySet Name="ActivationNumbers_BK" EntityType="VMWSCModel.ActivationNumbers_BK" />
+          <EntitySet Name="connected" EntityType="VMWSCModel.connected" />
+          <EntitySet Name="PromoCode_Backup_25jan" EntityType="VMWSCModel.PromoCode_Backup_25jan" />
+          <EntitySet Name="Province_BackUp" EntityType="VMWSCModel.Province_BackUp" />
+          <EntitySet Name="RegLogDetails" EntityType="VMWSCModel.RegLogDetails" />
+          <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="VMWSCModel.Temp_ActiveSIMCAS_BL" />
+          <EntitySet Name="WSCAPISession_19April" EntityType="VMWSCModel.WSCAPISession_19April" />
+          <AssociationSet Name="FK_Access_AccessType" Association="VMWSCModel.FK_Access_AccessType">
+            <End Role="AccessType" EntitySet="AccessType" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Access_Booked_Numbers" Association="VMWSCModel.FK_Access_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo" Association="VMWSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo">
+            <End Role="HDPAllowedPhoneNo" EntitySet="HDPAllowedPhoneNo" />
+            <End Role="HDPGeneratedPin" EntitySet="HDPGeneratedPin" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Access_Registration" Association="VMWSCModel.FK_Access_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Settings_CategoryId" Association="VMWSCModel.FK_Settings_CategoryId">
+            <End Role="SettingsCategory" EntitySet="SettingsCategory" />
+            <End Role="Settings" EntitySet="Settings" />
+          </AssociationSet>
+          <AssociationSet Name="AccessTypeOptions" Association="VMWSCModel.AccessTypeOptions">
+            <End Role="AccessOption" EntitySet="AccessOption" />
+            <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AuditLog">
@@ -5493,6 +6065,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Type="String" Name="Name" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Type="String" Name="Value" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
           <Property Type="Int32" Name="CategoryID" Nullable="false" />
+          <NavigationProperty Name="SettingsCategory" Relationship="VMWSCModel.FK_Settings_CategoryId" FromRole="Settings" ToRole="SettingsCategory" />
         </EntityType>
         <EntityType Name="SocialQueueHistory">
           <Key>
@@ -6173,6 +6746,10 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <NavigationProperty Name="ServicePayment" Relationship="VMWSCModel.FK_Booked_Numbers_PaymentTransactions" FromRole="Booked_Numbers" ToRole="ServicePayment" />
           <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
           <NavigationProperty Name="VanityLevels" Relationship="VMWSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
+          <Property Name="CRMAccountID" Type="Int32" />
+          <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
+          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Access" Relationship="VMWSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_BookingStatus">
           <End Type="VMWSCModel.BookingStatus" Role="BookingStatus" Multiplicity="0..1" />
@@ -6900,6 +7477,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <NavigationProperty Name="NPSLogs" Relationship="VMWSCModel.FK_NPSLogs_Registration1" FromRole="Registration" ToRole="NPSLogs" />
           <NavigationProperty Name="CustomerFlowStatusFlags" Relationship="VMWSCModel.FK_CustomerFlowStatusFlags_Registration" FromRole="Registration" ToRole="CustomerFlowStatusFlags" />
           <NavigationProperty Name="UserSelectedAddOns" Relationship="VMWSCModel.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
+          <NavigationProperty Name="Access" Relationship="VMWSCModel.FK_Access_Registration" FromRole="Registration" ToRole="Access" />
         </EntityType>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
@@ -7535,6 +8113,358 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
               <PropertyRef Name="VanityLevelID" />
             </Dependent>
           </ReferentialConstraint>
+        </Association>
+        <EntityType Name="AccessOption">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AccessType" Relationship="VMWSCModel.AccessTypeOptions" FromRole="AccessOption" ToRole="AccessType" />
+        </EntityType>
+        <EntityType Name="AccessType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Access" Relationship="VMWSCModel.FK_Access_AccessType" FromRole="AccessType" ToRole="Access" />
+          <NavigationProperty Name="AccessOption" Relationship="VMWSCModel.AccessTypeOptions" FromRole="AccessType" ToRole="AccessOption" />
+        </EntityType>
+        <EntityType Name="ClosingReasons">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Value" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="CustomerDelivaryErrors">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Source" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Message" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Server" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="DeliveryRequestStatus">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="RequestStatus" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="DeliveryServiceTransactionLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="MethodName" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="RegId" Type="Int32" />
+          <Property Name="Request" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Response" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="DocumentationPage">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Module" Type="String" MaxLength="30" FixedLength="false" Unicode="false" />
+          <Property Name="Module_Ordinal" Type="Int32" />
+          <Property Name="Microservice" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Microservice_Ordinal" Type="Int32" />
+          <Property Name="Version" Type="String" MaxLength="3" FixedLength="false" Unicode="false" />
+          <Property Name="API" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="API_Ordinal" Type="Int32" />
+          <Property Name="Description" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+          <Property Name="URL" Type="String" MaxLength="Max" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="DWHJobMoniter">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Table" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FileName" Type="String" Nullable="false" MaxLength="400" FixedLength="false" Unicode="true" />
+          <Property Name="FromDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ToDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Count" Type="Int32" Nullable="false" />
+          <Property Name="SyncDate" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="HDPAllowedPhoneNo">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PhoneNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="IsActive" Type="Boolean" Nullable="false" />
+          <Property Name="CreatedDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="250" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="HDPGeneratedPin" Relationship="VMWSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo" FromRole="HDPAllowedPhoneNo" ToRole="HDPGeneratedPin" />
+        </EntityType>
+        <EntityType Name="HDPAuditLog">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="PhoneNo" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Pin" Type="String" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Operation" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="HDPConfiguration">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Value" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="HDPGeneratedPin">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="HDPAllowedPhoneNoID" Type="Int32" Nullable="false" />
+          <Property Name="Pin" Type="String" Nullable="false" MaxLength="10" FixedLength="false" Unicode="false" />
+          <Property Name="Status" Type="Byte" Nullable="false" />
+          <Property Name="CreatedOn" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="StatusTimestamp" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="HDPAllowedPhoneNo" Relationship="VMWSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo" FromRole="HDPGeneratedPin" ToRole="HDPAllowedPhoneNo" />
+        </EntityType>
+        <EntityType Name="HomeDeliveryStatus">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Value" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Log">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Type" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Source" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Message" Type="String" Nullable="false" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Details" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Server" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="SessionID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="RegID" Type="Int32" />
+          <Property Name="Channel" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="DateTime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Data" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="MethodTrace">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ConversationID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="Headers" Type="String" MaxLength="2000" FixedLength="false" Unicode="true" />
+          <Property Name="Request" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Response" Type="String" Nullable="false" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Application" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="TimeElapsed" Type="Int32" Nullable="false" />
+          <Property Name="Timestamp" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="MNPStatuses">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Value" Type="Int32" />
+        </EntityType>
+        <EntityType Name="OperationType">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="operation" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="SettingsCategory">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="200" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Settings" Relationship="VMWSCModel.FK_Settings_CategoryId" FromRole="SettingsCategory" ToRole="Settings" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" Nullable="false" MaxLength="128" FixedLength="false" Unicode="true" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Access">
+          <Key>
+            <PropertyRef Name="RegID" />
+            <PropertyRef Name="BookedNumberID" />
+            <PropertyRef Name="AccessTypeID" />
+          </Key>
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="AccessTypeID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="AccessType" Relationship="VMWSCModel.FK_Access_AccessType" FromRole="Access" ToRole="AccessType" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Access_Booked_Numbers" FromRole="Access" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Access_Registration" FromRole="Access" ToRole="Registration" />
+        </EntityType>
+        <EntityType Name="ActivationNumbers_BK">
+          <Key>
+            <PropertyRef Name="MSISDN" />
+            <PropertyRef Name="CRMCustomerID" />
+          </Key>
+          <Property Name="MSISDN" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="CRMCustomerID" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="NobillCustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+        </EntityType>
+        <EntityType Name="connected">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LoginID" Type="String" MaxLength="2500" FixedLength="false" Unicode="true" />
+          <Property Name="DateTime" Type="DateTime" Precision="3" />
+          <Property Name="ExpiryTime" Type="DateTime" Precision="3" />
+        </EntityType>
+        <EntityType Name="PromoCode_Backup_25jan">
+          <Key>
+            <PropertyRef Name="ID" />
+            <PropertyRef Name="Code" />
+            <PropertyRef Name="PromoDiscountID" />
+            <PropertyRef Name="MaxNumberOfUses" />
+            <PropertyRef Name="ExpiryDate" />
+            <PropertyRef Name="Status" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="PromoDiscountID" Type="Int32" Nullable="false" />
+          <Property Name="MaxNumberOfUses" Type="Int32" Nullable="false" />
+          <Property Name="ExpiryDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Status" Type="Int32" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Province_BackUp">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="ArabicDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="EnglishDescription" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="RegLogDetails">
+          <Key>
+            <PropertyRef Name="Id" />
+            <PropertyRef Name="RegLoginProviderId" />
+            <PropertyRef Name="Datetime" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <Property Name="RegLoginProviderId" Type="Int32" Nullable="false" />
+          <Property Name="Username" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="FirstName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="LastName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="AvatarURL" Type="String" MaxLength="1000" FixedLength="false" Unicode="true" />
+          <Property Name="Datetime" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Token" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Temp_ActiveSIMCAS_BL">
+          <Key>
+            <PropertyRef Name="MSISDN" />
+            <PropertyRef Name="IMSI" />
+            <PropertyRef Name="ActivationDate" />
+          </Key>
+          <Property Name="MSISDN" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="IMSI" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ActivationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="CustomerID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Email" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="WSCAPISession_19April">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CreationDate" Type="DateTime" Precision="3" />
+          <Property Name="WSCAPISessionID" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="APIKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <Association Name="FK_Access_AccessType">
+          <End Type="VMWSCModel.AccessType" Role="AccessType" Multiplicity="1" />
+          <End Type="VMWSCModel.Access" Role="Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccessType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="AccessTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Access_Booked_Numbers">
+          <End Type="VMWSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="VMWSCModel.Access" Role="Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo">
+          <End Type="VMWSCModel.HDPAllowedPhoneNo" Role="HDPAllowedPhoneNo" Multiplicity="1" />
+          <End Type="VMWSCModel.HDPGeneratedPin" Role="HDPGeneratedPin" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HDPAllowedPhoneNo">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HDPGeneratedPin">
+              <PropertyRef Name="HDPAllowedPhoneNoID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Access_Registration">
+          <End Type="VMWSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="VMWSCModel.Access" Role="Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Settings_CategoryId">
+          <End Type="VMWSCModel.SettingsCategory" Role="SettingsCategory" Multiplicity="1" />
+          <End Type="VMWSCModel.Settings" Role="Settings" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="SettingsCategory">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Settings">
+              <PropertyRef Name="CategoryID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="AccessTypeOptions">
+          <End Type="VMWSCModel.AccessOption" Role="AccessOption" Multiplicity="*" />
+          <End Type="VMWSCModel.AccessType" Role="AccessType" Multiplicity="*" />
         </Association>
         </Schema>
     </edmx:ConceptualModels>
@@ -8842,6 +9772,9 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="VMWSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="IsPrimary" ColumnName="IsPrimary" />
+                <ScalarProperty Name="CRMAccountID" ColumnName="CRMAccountID" />
                 <ScalarProperty Name="IsExtended" ColumnName="IsExtended" />
                 <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
                 <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
@@ -9412,6 +10345,308 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="AccessOption">
+            <EntityTypeMapping TypeName="VMWSCModel.AccessOption">
+              <MappingFragment StoreEntitySet="AccessOption">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AccessType">
+            <EntityTypeMapping TypeName="VMWSCModel.AccessType">
+              <MappingFragment StoreEntitySet="AccessType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ClosingReasons">
+            <EntityTypeMapping TypeName="VMWSCModel.ClosingReasons">
+              <MappingFragment StoreEntitySet="ClosingReasons">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="CustomerDelivaryErrors">
+            <EntityTypeMapping TypeName="VMWSCModel.CustomerDelivaryErrors">
+              <MappingFragment StoreEntitySet="CustomerDelivaryErrors">
+                <ScalarProperty Name="Server" ColumnName="Server" />
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="Source" ColumnName="Source" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeliveryRequestStatus">
+            <EntityTypeMapping TypeName="VMWSCModel.DeliveryRequestStatus">
+              <MappingFragment StoreEntitySet="DeliveryRequestStatus">
+                <ScalarProperty Name="RequestStatus" ColumnName="RequestStatus" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DeliveryServiceTransactionLog">
+            <EntityTypeMapping TypeName="VMWSCModel.DeliveryServiceTransactionLog">
+              <MappingFragment StoreEntitySet="DeliveryServiceTransactionLog">
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="Response" ColumnName="Response" />
+                <ScalarProperty Name="Request" ColumnName="Request" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="MethodName" ColumnName="MethodName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DocumentationPage">
+            <EntityTypeMapping TypeName="VMWSCModel.DocumentationPage">
+              <MappingFragment StoreEntitySet="DocumentationPage">
+                <ScalarProperty Name="URL" ColumnName="URL" />
+                <ScalarProperty Name="Description" ColumnName="Description" />
+                <ScalarProperty Name="API_Ordinal" ColumnName="API_Ordinal" />
+                <ScalarProperty Name="API" ColumnName="API" />
+                <ScalarProperty Name="Version" ColumnName="Version" />
+                <ScalarProperty Name="Microservice_Ordinal" ColumnName="Microservice_Ordinal" />
+                <ScalarProperty Name="Microservice" ColumnName="Microservice" />
+                <ScalarProperty Name="Module_Ordinal" ColumnName="Module_Ordinal" />
+                <ScalarProperty Name="Module" ColumnName="Module" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DWHJobMoniter">
+            <EntityTypeMapping TypeName="VMWSCModel.DWHJobMoniter">
+              <MappingFragment StoreEntitySet="DWHJobMoniter">
+                <ScalarProperty Name="SyncDate" ColumnName="SyncDate" />
+                <ScalarProperty Name="Count" ColumnName="Count" />
+                <ScalarProperty Name="ToDate" ColumnName="ToDate" />
+                <ScalarProperty Name="FromDate" ColumnName="FromDate" />
+                <ScalarProperty Name="FileName" ColumnName="FileName" />
+                <ScalarProperty Name="Table" ColumnName="Table" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HDPAllowedPhoneNo">
+            <EntityTypeMapping TypeName="VMWSCModel.HDPAllowedPhoneNo">
+              <MappingFragment StoreEntitySet="HDPAllowedPhoneNo">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="CreatedDate" ColumnName="CreatedDate" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HDPAuditLog">
+            <EntityTypeMapping TypeName="VMWSCModel.HDPAuditLog">
+              <MappingFragment StoreEntitySet="HDPAuditLog">
+                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Operation" ColumnName="Operation" />
+                <ScalarProperty Name="Pin" ColumnName="Pin" />
+                <ScalarProperty Name="PhoneNo" ColumnName="PhoneNo" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HDPConfiguration">
+            <EntityTypeMapping TypeName="VMWSCModel.HDPConfiguration">
+              <MappingFragment StoreEntitySet="HDPConfiguration">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HDPGeneratedPin">
+            <EntityTypeMapping TypeName="VMWSCModel.HDPGeneratedPin">
+              <MappingFragment StoreEntitySet="HDPGeneratedPin">
+                <ScalarProperty Name="StatusTimestamp" ColumnName="StatusTimestamp" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="Pin" ColumnName="Pin" />
+                <ScalarProperty Name="HDPAllowedPhoneNoID" ColumnName="HDPAllowedPhoneNoID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HomeDeliveryStatus">
+            <EntityTypeMapping TypeName="VMWSCModel.HomeDeliveryStatus">
+              <MappingFragment StoreEntitySet="HomeDeliveryStatus">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Log">
+            <EntityTypeMapping TypeName="VMWSCModel.Log">
+              <MappingFragment StoreEntitySet="Log">
+                <ScalarProperty Name="Data" ColumnName="Data" />
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="Channel" ColumnName="Channel" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="SessionID" ColumnName="SessionID" />
+                <ScalarProperty Name="Server" ColumnName="Server" />
+                <ScalarProperty Name="Details" ColumnName="Details" />
+                <ScalarProperty Name="Message" ColumnName="Message" />
+                <ScalarProperty Name="Source" ColumnName="Source" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MethodTrace">
+            <EntityTypeMapping TypeName="VMWSCModel.MethodTrace">
+              <MappingFragment StoreEntitySet="MethodTrace">
+                <ScalarProperty Name="Timestamp" ColumnName="Timestamp" />
+                <ScalarProperty Name="TimeElapsed" ColumnName="TimeElapsed" />
+                <ScalarProperty Name="Application" ColumnName="Application" />
+                <ScalarProperty Name="Response" ColumnName="Response" />
+                <ScalarProperty Name="Request" ColumnName="Request" />
+                <ScalarProperty Name="Headers" ColumnName="Headers" />
+                <ScalarProperty Name="ConversationID" ColumnName="ConversationID" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MNPStatuses">
+            <EntityTypeMapping TypeName="VMWSCModel.MNPStatuses">
+              <MappingFragment StoreEntitySet="MNPStatuses">
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="OperationType">
+            <EntityTypeMapping TypeName="VMWSCModel.OperationType">
+              <MappingFragment StoreEntitySet="OperationType">
+                <ScalarProperty Name="operation" ColumnName="operation" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SettingsCategory">
+            <EntityTypeMapping TypeName="VMWSCModel.SettingsCategory">
+              <MappingFragment StoreEntitySet="SettingsCategory">
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="VMWSCModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="definition" ColumnName="definition" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="name" ColumnName="name" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Access">
+            <EntityTypeMapping TypeName="VMWSCModel.Access">
+              <MappingFragment StoreEntitySet="Access">
+                <ScalarProperty Name="AccessTypeID" ColumnName="AccessTypeID" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ActivationNumbers_BK">
+            <EntityTypeMapping TypeName="VMWSCModel.ActivationNumbers_BK">
+              <MappingFragment StoreEntitySet="ActivationNumbers_BK">
+                <ScalarProperty Name="NobillCustomerID" ColumnName="NobillCustomerID" />
+                <ScalarProperty Name="CRMCustomerID" ColumnName="CRMCustomerID" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="connected">
+            <EntityTypeMapping TypeName="VMWSCModel.connected">
+              <MappingFragment StoreEntitySet="connected">
+                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
+                <ScalarProperty Name="DateTime" ColumnName="DateTime" />
+                <ScalarProperty Name="LoginID" ColumnName="LoginID" />
+                <ScalarProperty Name="UserName" ColumnName="UserName" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="PromoCode_Backup_25jan">
+            <EntityTypeMapping TypeName="VMWSCModel.PromoCode_Backup_25jan">
+              <MappingFragment StoreEntitySet="PromoCode_Backup_25jan">
+                <ScalarProperty Name="Status" ColumnName="Status" />
+                <ScalarProperty Name="ExpiryDate" ColumnName="ExpiryDate" />
+                <ScalarProperty Name="MaxNumberOfUses" ColumnName="MaxNumberOfUses" />
+                <ScalarProperty Name="PromoDiscountID" ColumnName="PromoDiscountID" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Province_BackUp">
+            <EntityTypeMapping TypeName="VMWSCModel.Province_BackUp">
+              <MappingFragment StoreEntitySet="Province_BackUp">
+                <ScalarProperty Name="EnglishDescription" ColumnName="EnglishDescription" />
+                <ScalarProperty Name="ArabicDescription" ColumnName="ArabicDescription" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RegLogDetails">
+            <EntityTypeMapping TypeName="VMWSCModel.RegLogDetails">
+              <MappingFragment StoreEntitySet="RegLogDetails">
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="Datetime" ColumnName="Datetime" />
+                <ScalarProperty Name="AvatarURL" ColumnName="AvatarURL" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="LastName" ColumnName="LastName" />
+                <ScalarProperty Name="FirstName" ColumnName="FirstName" />
+                <ScalarProperty Name="Username" ColumnName="Username" />
+                <ScalarProperty Name="RegLoginProviderId" ColumnName="RegLoginProviderId" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Temp_ActiveSIMCAS_BL">
+            <EntityTypeMapping TypeName="VMWSCModel.Temp_ActiveSIMCAS_BL">
+              <MappingFragment StoreEntitySet="Temp_ActiveSIMCAS_BL">
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="CustomerID" ColumnName="CustomerID" />
+                <ScalarProperty Name="ActivationDate" ColumnName="ActivationDate" />
+                <ScalarProperty Name="IMSI" ColumnName="IMSI" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="WSCAPISession_19April">
+            <EntityTypeMapping TypeName="VMWSCModel.WSCAPISession_19April">
+              <MappingFragment StoreEntitySet="WSCAPISession_19April">
+                <ScalarProperty Name="APIValue" ColumnName="APIValue" />
+                <ScalarProperty Name="APIKey" ColumnName="APIKey" />
+                <ScalarProperty Name="WSCAPISessionID" ColumnName="WSCAPISessionID" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <AssociationSetMapping Name="AccessTypeOptions" TypeName="VMWSCModel.AccessTypeOptions" StoreEntitySet="AccessTypeOptions">
+            <EndProperty Name="AccessType">
+              <ScalarProperty Name="ID" ColumnName="AccessTypeID" />
+            </EndProperty>
+            <EndProperty Name="AccessOption">
+              <ScalarProperty Name="ID" ColumnName="AccessOptionID" />
+            </EndProperty>
+          </AssociationSetMapping>
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>
