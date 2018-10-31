@@ -409,6 +409,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                 verficationTbl.Registration.IsEmailVerified = true;
                                 db.SaveChanges();
                             }
+                            HttpClientContext.Add("ResponseCode", "8");
                             return (new ValidationMsg())[ResponseCode.Success].Result;
                         }
                         else
