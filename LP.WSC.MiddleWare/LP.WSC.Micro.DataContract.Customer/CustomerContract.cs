@@ -21,7 +21,7 @@ namespace LP.WSC.Micro.DataContract.Customer
     {
 
     }
-   
+
 
     [Serializable]
     [DataContract]
@@ -127,14 +127,14 @@ namespace LP.WSC.Micro.DataContract.Customer
         [EnumMember]
         RecurringData = 2,
         [EnumMember]
-        SignupDoubleData=3,
+        SignupDoubleData = 3,
         [EnumMember]
         BoosterDoubleData = 4,
         [EnumMember]
         Booster = 6,
         [EnumMember]
         DiscountAmount = 5,
-    }  
+    }
 
 
     [DataContract]
@@ -189,7 +189,7 @@ namespace LP.WSC.Micro.DataContract.Customer
     //{
 
     //}
-   
+
     [DataContract]
     [Serializable]
     public class ProductPaymentMethod
@@ -200,5 +200,37 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string Name { get; set; }
         [DataMember]
         public int Priority { get; set; }
+    }
+
+    [DataContract]
+    [Serializable]
+    public class NumberwithFamilyDetails
+    {
+        [DataMember]
+        public string MSISDN { get; set; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Email { get; set; }
+        [DataMember]
+        public int AccessTypeID { get; set; }
+        [DataMember]
+        public string AccessTypeName { get; set; }
+        [DataMember]
+        public bool IsPrimary { get; set; }
+    }
+
+
+    [Serializable]
+    [DataContract]
+    public class CustomerNumbersResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<NumberwithFamilyDetails> Numbers { get; set; }
+
+        public CustomerNumbersResponseV2() : base()
+        {
+            Numbers = new List<NumberwithFamilyDetails>();
+        }
     }
 }

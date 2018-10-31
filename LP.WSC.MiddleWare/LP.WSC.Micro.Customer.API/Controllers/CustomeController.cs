@@ -15,7 +15,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
     [RoutePrefix("")]
     public class CustomerController : ApiControllerMaster
     {
-       
+
         [Route("GetCustomerNumbers")]
         [HttpGet]
         public CustomerNumbersResponse GetCustomerNumbers()
@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                         returnParam = opration.GetCustomerNumbers();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCustomerNumbers");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -107,7 +107,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                         returnParam = opration.GetCustomerPromotions(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCustomerPromotions");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -180,7 +180,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                         returnParam = opration.GetCustomerSavedProduct();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCustomerSavedProduct");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -254,7 +254,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                         returnParam = opration.GetTerminatedAccountMSISDN(email);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetTerminatedAccountMSISDN");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -328,7 +328,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                         returnParam = opration.SaveCustomerProduct(productCode);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SaveCustomerProduct");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -404,7 +404,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                         returnParam = opration.SaveVATDetails(companyName, companyAddress, taxRegistrationNumber);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SaveVATDetails");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -467,7 +467,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
         /// <returns></returns>
         [Route("ValidateMSISDN")]
         [HttpPost]
-        public ValidateMSISDNResponse ValidateMSISDN (string MSISDN)
+        public ValidateMSISDNResponse ValidateMSISDN(string MSISDN)
         {
 
             var outParam = new Dictionary<string, object>();
@@ -546,15 +546,15 @@ namespace LP.WSC.Micro.Customer.API.Controllers
 
 
         }
-     /// <summary>
-       /// Validate the Custoumer MSISDN.
+        /// <summary>
+        /// Validate the Custoumer MSISDN.
         /// </summary>
-       /// <param name="request"></param>
-       /// <returns></returns>
-       
+        /// <param name="request"></param>
+        /// <returns></returns>
+
 
 
     }
 
-        
+
 }
