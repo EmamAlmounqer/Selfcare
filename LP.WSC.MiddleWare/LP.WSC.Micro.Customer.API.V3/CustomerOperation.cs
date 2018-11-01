@@ -107,25 +107,25 @@ namespace LP.WSC.Micro.Customer.API
             }
         }
 
-        //public CustomerNumbersResponse GetCustomerNumbers()
-        //{
-        //    CustomerNumbersResponseV2 Response = new CustomerNumbersResponseV2();
-        //    string Email = string.Empty;
-        //    ResponseCode responseCode;
-        //    int regId = -1;
-        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-        //    {
-        //        regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-        //        Response.Numbers = _customerObj.GetCustomerNumbers(regId, out responseCode);
-        //        Response.Response = (new ValidationMsg())[responseCode].Result;
-        //        return Response;
-        //    }
-        //    else
-        //    {
-        //        Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-        //        return Response;
-        //    }
-        //}
+        public CustomerNumbersResponseV2 GetCustomerNumbers()
+        {
+            CustomerNumbersResponseV2 Response = new CustomerNumbersResponseV2();
+            string Email = string.Empty;
+            ResponseCode responseCode;
+            int regId = -1;
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                Response.Numbers = _customerObj.GetCustomerNumbers(regId, out responseCode);
+                Response.Response = (new ValidationMsg())[responseCode].Result;
+                return Response;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+        }
 
 
         public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)

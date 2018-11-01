@@ -4,7 +4,7 @@
   <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
-      <Diagram DiagramId="6eba4a6c99fd4f638e568625625ebcaf" Name="Diagram1" ZoomLevel="108">
+      <Diagram DiagramId="6eba4a6c99fd4f638e568625625ebcaf" Name="Diagram1" ZoomLevel="82">
         <EntityTypeShape EntityType="VMWSCModel.AuditLog" Width="1.5" PointX="8.75" PointY="8.75" />
         <EntityTypeShape EntityType="VMWSCModel.AuditLogBackUp" Width="1.5" PointX="10.75" PointY="4.75" />
         <EntityTypeShape EntityType="VMWSCModel.BlockingInfo" Width="1.5" PointX="10.75" PointY="9.75" />

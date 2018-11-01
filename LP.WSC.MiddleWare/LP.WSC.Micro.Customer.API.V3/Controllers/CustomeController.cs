@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                     using (CustomerOperation opration = new CustomerOperation())
                     {
 
-                       // returnParam = opration.GetCustomerNumbers();
+                        returnParam = opration.GetCustomerNumbers();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCustomerNumbersV2");
                         //  return returnParam;

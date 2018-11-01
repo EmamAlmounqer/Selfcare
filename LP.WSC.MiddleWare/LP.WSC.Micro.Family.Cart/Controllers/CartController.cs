@@ -36,8 +36,8 @@ namespace LP.WSC.Micro.Family.Cart.Controllers
                         {
                             PaymnetAmount = 3240,
                             VatAmount = 162,
-                            TotalVatIncluded = 3402
-
+                            TotalVatIncluded = 3402,
+                            IsMonthTopUp=false
                         },
                         SimCards = new List<FamilySimCard> {
                             new FamilySimCard {

@@ -789,6 +789,10 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
             };
             FlowStatusFlages = new Dictionary<string, bool>();
         }
+        [DataMember]
+        public string OwnerName { get; set; }
+        [DataMember]
+        public string OwnerEmail { get; set; }
     }
     [Serializable]
     [DataContract]

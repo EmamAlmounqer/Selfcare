@@ -41,5 +41,7 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal VatAmount { set; get; }
         [DataMember]
         public decimal TotalVatIncluded { set; get; }
+        [DataMember]
+        public bool IsMonthTopUp { set; get; }
     }
 }

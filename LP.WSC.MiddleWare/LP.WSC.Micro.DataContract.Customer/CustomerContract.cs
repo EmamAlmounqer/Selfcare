@@ -218,8 +218,21 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string AccessTypeName { get; set; }
         [DataMember]
         public bool IsPrimary { get; set; }
+        [DataMember]
+        public List<string> RelatedNumber { get; set; }
     }
 
+    [Serializable]
+    [DataContract]
+    public enum eAccessType
+    {
+        [EnumMember]
+        customer = 1,
+        [EnumMember]
+        owner = 2,
+        [EnumMember]
+        user = 3
+    }
 
     [Serializable]
     [DataContract]

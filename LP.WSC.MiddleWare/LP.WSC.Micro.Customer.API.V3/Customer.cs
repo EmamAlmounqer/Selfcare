@@ -51,19 +51,29 @@ namespace LP.WSC.Micro.Customer.API
 
             }
 
-            public List<string> GetCustomerNumbers(int regID, out ResponseCode responseCode)
+            public List<NumberwithFamilyDetails>  GetCustomerNumbers(int regID, out ResponseCode responseCode)
             {
-                List<string> numbers = new List<string>();
+            List<string> numbers = new List<string>();
+            List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
+            List<NumberwithFamilyDetails> Numbers=new List<NumberwithFamilyDetails>();
+
                 using (WSCEntities db = new WSCEntities())
                 {
-                    CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+                 CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive );
+                string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
+                Access access = db.Access.FirstOrDefault(X => X.RegID == regID);
+                numbersWitheAcces = db.Booked_Numbers.Where(y => /*y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1 && */y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
+               // numbersWitheAcces.Add(db.Booked_Numbers.Where(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
+                if (registration != null)
+                {
 
-                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive );
-                    string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
-                    if (registration != null)
+                    foreach (Booked_Numbers number in numbersWitheAcces)
                     {
 
-                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
+                        Registration registrationforall = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
+                        Access accessforall = db.Access.FirstOrDefault(x => x.RegID == number.RegId);
+                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registrationforall?.CustomerID);
                         if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
                             numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
@@ -72,22 +82,45 @@ namespace LP.WSC.Micro.Customer.API
                                 if (item.MSISDN != bookedNumber)
                                     numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
                             }
-                            responseCode = ResponseCode.Success;
-                            return numbers;
                         }
-                        else
-                        {
-                            responseCode = ResponseCode.Success;
-                            return numbers;
-                        }
+                        NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
+                            numberwithfamilyDetails.RelatedNumber = numbers;
+                            numberwithfamilyDetails.MSISDN = number.BookedNumber;
+                            numberwithfamilyDetails.Name = registrationforall.PrimaryMSISDN;
+                            numberwithfamilyDetails.Email = registrationforall.Email;
+                            if (accessforall.AccessTypeID.ToString() == null) 
+                            {
+                                numberwithfamilyDetails.AccessTypeID = 1;
+                            }
+                            else
+                            {
+                                numberwithfamilyDetails.AccessTypeID = accessforall.AccessTypeID;
+                            }
+                            numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
+                            if (bookedNumber == number.BookedNumber)
+                            {
+                                numberwithfamilyDetails.IsPrimary = true;
+                            }
+                            else
+                            {
+                                numberwithfamilyDetails.IsPrimary = false;
+                            }
+
+                        Numbers.Add(numberwithfamilyDetails);
+                            
                     }
+                    
+                        responseCode = ResponseCode.Success;
+                        return Numbers;
+                        
+                } 
                     else
                     {
                         responseCode = ResponseCode.EmailNotregistered;
-                        return numbers;
+                        return Numbers;
                     }
 
-                }
+              }
 
 
             }
