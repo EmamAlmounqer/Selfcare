@@ -64,8 +64,11 @@ namespace LP.WSC.Micro.Customer.API
                 CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive );
                 Access access = db.Access.FirstOrDefault(X => X.RegID == regID);
-              
-                numbersWitheAcces = db.Booked_Numbers.Where(y =>y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
+                if (access != null) {
+                    numbersWitheAcces = db.Booked_Numbers.Where(y => y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
+                }
+               
+               
                 var primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
                 //numbersWitheAcces.Add(primaryNumber);
                 numbersWitheAcces.Insert(0, primaryNumber);
