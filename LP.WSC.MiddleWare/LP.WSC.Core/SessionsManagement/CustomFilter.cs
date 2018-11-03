@@ -23,7 +23,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,Set,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,RegisterByMSISDN";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -343,7 +343,7 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 items = strList.Find(item => item == operationName);
 
-                if (!string.IsNullOrEmpty(items))
+                if (!string.IsNullOrEmpty(items) || operationName== "Change")
                 {
                     //ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
 

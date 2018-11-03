@@ -596,9 +596,9 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                             HttpContext.Current.Items["UserIP"].ToString();
                         }
                         string DeviceId = string.Empty;
-                        if (!string.IsNullOrEmpty(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
+                        if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")))
                         {
-                            DeviceId = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                            DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
                         }
                         string ChannelID = "Web";
                         if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)

@@ -408,6 +408,7 @@ namespace LP.WSC.Micro.Register.API
                 //CommonUtilites.CallNotification("Register", null, Email, "Register");
             }
             HttpClientContext.Add("uniqueDeviceId", DeviceID);
+            HttpClientContext.Add("ResponseCode", "confirmedWelcome");
             result = validationMsg[ResponseCode.Success].Result;
             return result;
         }
