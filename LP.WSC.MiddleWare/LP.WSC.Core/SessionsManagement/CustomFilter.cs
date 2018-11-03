@@ -343,7 +343,7 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 items = strList.Find(item => item == operationName);
 
-                if (!string.IsNullOrEmpty(items) || operationName== "Change")
+                if (!string.IsNullOrEmpty(items) )
                 {
                     //ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
 
@@ -467,7 +467,22 @@ namespace LP.WSC.Core.SessionsManagement
                             uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                         }
                     }
-                     
+
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "FlowStatusFlag")
+                    {
+                        if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
+                        {
+                            CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
+                            postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
+                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                        }
+                        else
+                        {
+                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                        }
+                    }
+
                 }
             }
         }
