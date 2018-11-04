@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.Customer.API
 
             }
 
-            public List<NumberwithFamilyDetails>  GetCustomerNumbers(int regID, out ResponseCode responseCode)
+            public List<NumberwithFamilyDetails>GetCustomerNumbers(int regID, out ResponseCode responseCode)
             {
             List<string> numbers = new List<string>();
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
@@ -79,7 +79,7 @@ namespace LP.WSC.Micro.Customer.API
                     {
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
-                        Access accessForAll = db.Access.FirstOrDefault(x => x.RegID == number.RegId);
+                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
                         var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registrationForAll?.CustomerID);
                         if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
@@ -103,23 +103,39 @@ namespace LP.WSC.Micro.Customer.API
                             }
                            
                             numberwithfamilyDetails.Email = registrationForAll.Email;
-                            if (accessForAll.AccessTypeID.ToString() == null) 
-                            {
-                                numberwithfamilyDetails.AccessTypeID = 1;
-                            }
-                            else
-                            {
-                                numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
-                            }
-                            numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
-                            if (regID == number.RegId)
-                            {
-                                numberwithfamilyDetails.IsPrimary = true;
-                            }
-                            else
+                        try
+                        {
+                            numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
+                        }
+                        catch(Exception e)
+                        {
+                            numberwithfamilyDetails.AccessTypeID = 1;
+                        }
+                        //if (accessForAll.AccessTypeID.ToString() == null)
+                        //{
+                        //    numberwithfamilyDetails.AccessTypeID = 1;
+                        //}
+                        //else
+                        //{
+                        //    numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
+                        //}
+                        numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
+                        try
+                        {
+
+                            if (number.ID == accessForAll.BookedNumberID)
                             {
                                 numberwithfamilyDetails.IsPrimary = false;
                             }
+                            //numberwithfamilyDetails.IsPrimary = true;
+                        }
+                        catch(Exception e)
+                        {
+                           
+                                numberwithfamilyDetails.IsPrimary = true;
+                           
+                        }
+                           
 
                         Numbers.Add(numberwithfamilyDetails);
                             
