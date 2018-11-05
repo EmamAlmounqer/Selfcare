@@ -29,6 +29,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
             int scheduledaction = 0;
             LoginDatav2 logindata = new LoginDatav2();
             string msisdn = string.Empty;
+            string ownerN=null;
+            string onerE=null;
             int regId = -1;
             try
             {
@@ -51,12 +53,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                 using (WSCEntities db = new WSCEntities())
                 {
                     var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) || z.ID == regId) && z.IsActive == true).FirstOrDefault();
-                    var Accse = db.Access.Where(z => z.RegID == user.ID);
-                    if (Accse == null)
-                    {
-                        var ownerN = user.PrimaryMSISDN;
-                        var onerE = user.Email;
-                    }
+                   
                    
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
@@ -66,24 +63,37 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         Core.CRMIntegration.ReadCustomerResponse customerData;
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
-                        userdata = new UserProfileDataV2()
+                        userdata = new UserProfileDataV2();
+                        Access Accse = db.Access.FirstOrDefault(z => z.RegID == user.ID);
+                        if (Accse == null)
                         {
-                            EmailAddress = email,
-                            isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false,
-                            IsEmailVerified = user.IsEmailVerified,
-                            isPasswordSet = isPasswordSet,
-                            UID = user.ID,
-                            JoiningDate = user.DateTime.ToWSCFormat(),
-                            AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
-                            FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
-                            FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData),
-                            
-                            OwnerName = "",
-                            OwnerEmail=""
-                            
+                            ownerN = user.PrimaryMSISDN;
+                            onerE = user.Email;
+                        }
+                        else
+                        {
+                            Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Accse.RegID);
+                            ownerN= regidOwner.PrimaryMSISDN;
+                            onerE = regidOwner.Email;
+
+                        }
+                        userdata.EmailAddress = email;
+                        userdata.isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false;
+                        userdata.IsEmailVerified = user.IsEmailVerified;
+                        userdata.isPasswordSet = isPasswordSet;
+                        userdata.UID = user.ID;
+                        userdata.JoiningDate = user.DateTime.ToWSCFormat();
+                        userdata.AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList());
+                        userdata.FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData);
+                        userdata.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData);
+
+                        userdata.OwnerEmail = onerE;
+                        userdata.OwnerName = ownerN;
 
 
-                        };
+
+
+
 
                         using (PaymentGateWayAPIs payment = new PaymentGateWayAPIs())
                         {
