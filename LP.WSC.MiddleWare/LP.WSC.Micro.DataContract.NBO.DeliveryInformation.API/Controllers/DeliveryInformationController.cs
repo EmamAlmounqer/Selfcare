@@ -23,6 +23,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
         [HttpGet]
         public GetDeliveryTripInformationResponse GetDeliverSIMTripInformation(string deliveryBookingID)
         {
+            
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "deliveryBookingID", deliveryBookingID } };
             GetDeliveryTripInformationResponse returnParam = new GetDeliveryTripInformationResponse();

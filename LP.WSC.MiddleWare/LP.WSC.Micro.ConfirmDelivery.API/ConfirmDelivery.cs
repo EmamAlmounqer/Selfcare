@@ -28,6 +28,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private int NumberOfCancelDeliveryWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfCancelDeliveryWithoutFee"] ?? "5");
         private string InvoiceDescription = System.Configuration.ConfigurationManager.AppSettings["InvoiceDescription"];
+        private static int defaultProductID = Convert.ToInt32(ConfigurationManager.AppSettings["defaultProductID"] ?? "0");
+
         public ConfirmDeliveryResponse ConfirmDeliverSIMNow(double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int operation, int regId, string email, bool customerHasSIM, out string Response_Code)
         {
             ConfirmDeliveryResponse ConfirmDeliveryResponseobj = new ConfirmDeliveryResponse();
@@ -123,18 +125,21 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 
                     SaveDeliveryRequestId = SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode);
                     System.Diagnostics.Stopwatch sw_GetAvaiableCars = System.Diagnostics.Stopwatch.StartNew();
-                    ProductsResponseobj = Client.GetAvaiableCars(longitude, latitude, regId);
-                    sw_GetAvaiableCars.Stop();
-                    if (ProductsResponseobj == null)
+                    if (defaultProductID == 0)
                     {
-                        SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CouriersIsDisabled", DeliveryRequestStatus.Initial);
-                        Response_Code = "-9"; //courier is disabled
-                        LP.WSC.Core.Logs.Logs.CourierErrorLogs("GetAvaiableCars", "couriers is disabled" + ",Elapsed=" + sw_GetAvaiableCars.Elapsed.TotalMilliseconds, null);
-                        return ConfirmDeliveryResponseobj;
+                        ProductsResponseobj = Client.GetAvaiableCars(longitude, latitude, regId);
+                        sw_GetAvaiableCars.Stop();
+                        if (ProductsResponseobj == null)
+                        {
+                            SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CouriersIsDisabled", DeliveryRequestStatus.Initial);
+                            Response_Code = "-9"; //courier is disabled
+                            LP.WSC.Core.Logs.Logs.CourierErrorLogs("GetAvaiableCars", "couriers is disabled" + ",Elapsed=" + sw_GetAvaiableCars.Elapsed.TotalMilliseconds, null);
+                            return ConfirmDeliveryResponseobj;
+                        }
                     }
-                    if (string.IsNullOrEmpty(ProductsResponseobj.code))
+                    if (defaultProductID != 0 || string.IsNullOrEmpty(ProductsResponseobj.code))//we got a product
                     {
-                        int product_id = ProductsResponseobj.products.OrderBy(x => x.display_order).FirstOrDefault().product_id;
+                        int product_id = defaultProductID == 0 ? ProductsResponseobj.products.OrderBy(x => x.display_order).FirstOrDefault().product_id : defaultProductID;
                         TimeResponseobj = Client.GetETAInformation(latitude, longitude, product_id, regId);
                         if (string.IsNullOrEmpty(TimeResponseobj.code))
                         {

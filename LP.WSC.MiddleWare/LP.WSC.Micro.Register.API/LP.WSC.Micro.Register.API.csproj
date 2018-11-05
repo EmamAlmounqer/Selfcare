@@ -173,6 +173,10 @@
       <Project>{12051b69-4ef0-4de5-b229-ee67599f4546}</Project>
       <Name>LP.WSC.Micro.DataContact.Register</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetPlans\LP.WSC.Micro.DataContract.GetPlans.csproj">
+      <Project>{CA53DD85-3624-4440-A37C-EA5BDFDAC1EA}</Project>
+      <Name>LP.WSC.Micro.DataContract.GetPlans</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
