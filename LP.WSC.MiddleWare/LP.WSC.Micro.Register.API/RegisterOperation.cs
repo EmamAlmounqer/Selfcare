@@ -426,7 +426,8 @@ namespace LP.WSC.Micro.Register.API
                         var current = planServices.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
                         if (current == null)
                         {
-                            HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithoutPlan");
+                  
+                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithoutPlan");
                         }
                         else
                         {
