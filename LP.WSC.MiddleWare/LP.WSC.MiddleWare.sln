@@ -923,6 +923,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "v4", "v4", "{0C153703-9877-
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.GetUserProfile.API.V3", "LP.WSC.Micro.GetUserProfile.API.V3\LP.WSC.Micro.GetUserProfile.API.V3.csproj", "{E6D027BA-38C6-4A9C-A27F-FEBB9FB756A7}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.NBO.GetBookedNumbers.API.V2", "LP.WSC.Micro.NBO.GetBookedNumbers.API.V2\LP.WSC.Micro.NBO.GetBookedNumbers.API.V2.csproj", "{6505F4B9-BCE7-42EA-A568-430F94C76720}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -4135,6 +4137,18 @@ Global
 		{E6D027BA-38C6-4A9C-A27F-FEBB9FB756A7}.Release|x64.Build.0 = Release|Any CPU
 		{E6D027BA-38C6-4A9C-A27F-FEBB9FB756A7}.Release|x86.ActiveCfg = Release|Any CPU
 		{E6D027BA-38C6-4A9C-A27F-FEBB9FB756A7}.Release|x86.Build.0 = Release|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Debug|x64.Build.0 = Debug|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Debug|x86.Build.0 = Debug|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Release|x64.ActiveCfg = Release|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Release|x64.Build.0 = Release|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Release|x86.ActiveCfg = Release|Any CPU
+		{6505F4B9-BCE7-42EA-A568-430F94C76720}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
@@ -4576,9 +4590,10 @@ Global
 		{B6E5D33C-9FF3-4800-BF69-516189D9EF04} = {BF29E470-355E-4FA5-BEFD-0F374C5A93B7}
 		{0C153703-9877-4256-B40C-046103EC4FD6} = {9437BF2B-748E-4980-BF41-B0D16306EB24}
 		{E6D027BA-38C6-4A9C-A27F-FEBB9FB756A7} = {0C153703-9877-4256-B40C-046103EC4FD6}
+		{6505F4B9-BCE7-42EA-A568-430F94C76720} = {28E781F3-AE9E-42D0-A728-7BDCC412BAE0}
 	EndGlobalSection
 	GlobalSection(ExtensibilityGlobals) = postSolution
-		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 		SolutionGuid = {BE6E4E16-4E26-4F99-B7BF-ADAC85A8B4EF}
+		EnterpriseLibraryConfigurationToolBinariesPathV6 = packages\EnterpriseLibrary.Common.6.0.1304.0\lib\NET45;packages\EnterpriseLibrary.Data.6.0.1304.0\lib\NET45
 	EndGlobalSection
 EndGlobal
