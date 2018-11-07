@@ -131,6 +131,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string VanityDesc { set; get; }
         [DataMember]
         public string VanityNobillCS { set; get; }
+        [DataMember]
+        public decimal SimPrice { set; get; }
 
     }
 

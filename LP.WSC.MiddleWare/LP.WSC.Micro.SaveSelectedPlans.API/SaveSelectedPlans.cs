@@ -705,7 +705,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         VanityLevelID = vanity.VanityID,
                         Cateogry = vanity.VanitLevel,
                         Price = vanity.Price,
-                        PriceWithoutPlan = vanity.PriceWithoutPlan
+                        PriceWithoutPlan = vanity.PriceWithoutPlan,
+                        SimPrice = vanity.PriceWithoutPlan - vanity.Price
                     };
 
                     foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
@@ -725,7 +726,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     response.Add(bookedNumber);
                     //};
-                    
+
                 }
             }
             promotions = plans;
