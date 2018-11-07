@@ -400,7 +400,8 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = number?.PromoCode?.Code,
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
+                        VanityPrice = /*price.NetCost != 0 ? */vanitydetails.Price /*: vanitydetails.PriceWithoutPlan*/,
+                        SimPrice = vanitydetails.PriceWithoutPlan - vanitydetails.Price,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name
 
 
