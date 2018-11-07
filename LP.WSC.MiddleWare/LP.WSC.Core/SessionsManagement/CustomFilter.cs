@@ -459,6 +459,7 @@ namespace LP.WSC.Core.SessionsManagement
                     {
                         uniqueDeviceId = HttpClientContext.Get("Email").Trim();
                     }
+
                     else
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("uniqueDeviceId")))

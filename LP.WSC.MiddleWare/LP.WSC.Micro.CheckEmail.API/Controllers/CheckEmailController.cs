@@ -276,7 +276,7 @@ namespace LP.WSC.Micro.CheckEmail.API.Controllers
         }
         //[Route("OTP")]
         //[HttpPost]
-        //public CheckMSISDNResponse MSISDNWithOTP(string msisdn)
+        //public CheckMSISDNResponse MSISDNWithOTP1(string msisdn)
         //{
         //    var param = new Dictionary<string, object>();
         //    param.Add("msisdn", msisdn);

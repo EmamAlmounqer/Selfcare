@@ -1281,10 +1281,10 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private bool IsSuspendedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime NextPaymentDateField;
+        private System.Nullable<System.DateTime> NextPaymentDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime NextRenewalDateField;
+        private System.Nullable<System.DateTime> NextRenewalDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int NextRenewalProductCodeField;
@@ -1394,7 +1394,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime NextPaymentDate {
+        public System.Nullable<System.DateTime> NextPaymentDate {
             get {
                 return this.NextPaymentDateField;
             }
@@ -1407,7 +1407,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime NextRenewalDate {
+        public System.Nullable<System.DateTime> NextRenewalDate {
             get {
                 return this.NextRenewalDateField;
             }
@@ -2208,7 +2208,10 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         PAYG = 4,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Other = 5,
+        Promotion = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Other = 6,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

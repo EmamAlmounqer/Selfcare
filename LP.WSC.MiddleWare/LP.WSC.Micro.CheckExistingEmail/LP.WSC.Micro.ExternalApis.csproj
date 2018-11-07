@@ -452,9 +452,7 @@
       <Name>VMSA.Common</Name>
     </ProjectReference>
     <ProjectReference Include="..\CallDeliveryAPIs\CallDeliveryAPIs.csproj">
-      <Project>
-        {8D8EFA87-AE39-48BA-BDF3-7587893F54D9}
-      </Project>
+      <Project>{8d8efa87-ae39-48ba-bdf3-7587893f54d9}</Project>
       <Name>CallDeliveryAPIs</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">

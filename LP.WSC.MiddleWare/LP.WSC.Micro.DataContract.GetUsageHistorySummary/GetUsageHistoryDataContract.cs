@@ -36,7 +36,9 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     {
         LastMonth = 1,
         CurrentMonth = 2,
-        AllTime = 3
+        AllTime = 3,
+       
+
     }
 
     [Serializable]
@@ -52,13 +54,15 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public string Unit { get; set; }
         [DataMember]
-        public DateTime? Timestamp { get; set; }
+        public string Timestamp { get; set; }
         [DataMember]
         public string TrafficRecordType { get; set; }
         [DataMember]
         public string Destination { get; set; }
         [DataMember]
         public decimal Cost { get; set; }
+        [DataMember]
+        public string Source { get; set; }
     }
 
     [Serializable]
@@ -77,6 +81,8 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Source { get; set; }
         [DataMember]
         public decimal? Cost { get; set; }
+        [DataMember]
+        public string Timestamp { get; set; }
     }
 
     [Serializable]
@@ -92,11 +98,14 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         [DataMember]
         public string Unit { get; set; }
         [DataMember]
-        public DateTime? Timestamp { get; set; }
+        public string Timestamp { get; set; }
         [DataMember]
         public string Destination { get; set; }
         [DataMember]
         public decimal Cost { get; set; }
+        [DataMember]
+        public string Source { get; set; }
+       
     }
     [Serializable]
     [DataContract]
@@ -136,7 +145,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
     public class DailyDetails_Data
     {
         [DataMember]
-        public DateTime Timestamp { get; set; }
+        public string Timestamp { get; set; }
         [DataMember]
         public double Value { get; set; }
         [DataMember]

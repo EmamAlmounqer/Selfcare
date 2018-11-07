@@ -172,7 +172,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
         }
         [Route("DailySummary")]
         [HttpGet]
-        public UsageDailyDetails_Response DailySummary(string planTypes, string MSISDN, int filterId)
+        public UsageDailyDetails_Response DailySummary(string planTypes, string MSISDN, int filterId )
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "planTypes", planTypes }, { "MSISDN", MSISDN }, { "filterId", filterId }, };

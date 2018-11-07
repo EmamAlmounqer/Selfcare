@@ -195,8 +195,8 @@
       <xs:element minOccurs="0" name="HibernateStartDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="IsPaused" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSuspended" type="xs:boolean" />
-      <xs:element minOccurs="0" name="NextPaymentDate" type="xs:dateTime" />
-      <xs:element minOccurs="0" name="NextRenewalDate" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NextPaymentDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="NextRenewalDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="NextRenewalProductCode" type="xs:int" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
     </xs:sequence>
@@ -378,10 +378,17 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="Other">
+      <xs:enumeration value="Promotion">
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Other">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">6</EnumerationValue>
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>

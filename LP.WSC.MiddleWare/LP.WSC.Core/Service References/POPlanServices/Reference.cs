@@ -2267,6 +2267,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Promotion = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Other = 6,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
