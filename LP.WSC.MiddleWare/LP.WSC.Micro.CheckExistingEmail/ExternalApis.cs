@@ -362,7 +362,7 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     return new List<BookedNumber>();
                 }
-                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID &&( x.ReservationStatus == 1 || x.ReservationStatus==3)).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID &&( x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
 
 
                 List<BookedNumber> response = new List<BookedNumber>();
