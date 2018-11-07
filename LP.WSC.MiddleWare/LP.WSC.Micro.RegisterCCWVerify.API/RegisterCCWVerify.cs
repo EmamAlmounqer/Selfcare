@@ -334,6 +334,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     var summaryResponse = JsonConvert.DeserializeObject<ConfirmationResponse>(response.Content);
 
                     decimal paymentAmount = 0;
+                    var lstpayment = new List<PaymentItem>();
+                    decimal multiplier = (decimal)Math.Pow(10, 2);
                     bool isPlansSelected = false;
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
@@ -341,6 +343,35 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         isPlansSelected = summaryResponse.SavedPlans.Count() > 0;
                         plansList = summaryResponse.NumberDetails.Cateogry;
                         plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
+
+                        if (summaryResponse.SavedPlans != null && summaryResponse.SavedPlans.Count > 0)
+                        {
+                            decimal planCost = (decimal)summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc);
+                            decimal planFinalCost = Math.Ceiling((planCost * multiplier)) / multiplier;
+                            decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
+
+                            lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION });
+                        }
+                        if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
+                        {
+                            decimal ExtrasCost = (decimal)summaryResponse.Extras.Sum(p => p.Price);
+                            decimal ExtrasFinalCost = Math.Ceiling((ExtrasCost * multiplier)) / multiplier;
+                            decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
+
+                            lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge });
+                        }
+
+                        decimal NumberCost = isPlansSelected ? (decimal)summaryResponse.NumberDetails.Price : (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                        decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
+                        decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                        decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+
+                        if (NumberCostVatIncluded > 0)
+                            lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING });
+
+
                     }
 
                     //if (PlanIDs.Count == 0 || PlanIDs == null)
@@ -360,7 +391,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     {
                         currentCreditCardId = credit.CreditID;
                     }
-                    var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = paymentAmount, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.REGISTER_CREDIT_CARD } };
+
                     if (paymentAmount <= 0 || isPlanPaid)
                         return RegisterCCWVerificationPayFort(regId.ToString(), ALIAS, customerName, out responseCode);
                     else
