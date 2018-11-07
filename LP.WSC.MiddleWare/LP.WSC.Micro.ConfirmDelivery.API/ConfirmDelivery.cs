@@ -257,7 +257,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     }
                     if (!string.IsNullOrEmpty(BookingsResponseobj.booking_id))
                     {
-                        Client.BookingCancellation(BookingsResponseobj.booking_id, regId, "exception occurred");
+                      Client.BookingCancellation(BookingsResponseobj.booking_id, regId, "exception occurred");
                         Response_Code = "-2";
                         return ConfirmDeliveryResponseobj;
                     }
