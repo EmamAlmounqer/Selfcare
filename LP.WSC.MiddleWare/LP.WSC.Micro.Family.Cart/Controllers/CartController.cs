@@ -46,15 +46,18 @@ namespace LP.WSC.Micro.Family.Cart.Controllers
                                 NumberPrice = 1000,
                                 Allowance = 1240,
                                 total =2240,
-                                IsMonthlyTopup=false
-                            },
+                                IsMonthlyTopup=false,
+                                VanityId = 3
+
+    },
                             new FamilySimCard {
                                 Name = "Sameera",
                                 Number = "0575561645",
                                 NumberPrice = 0,
                                 Allowance = 1000,
                                 total =1000,
-                                IsMonthlyTopup=false
+                                IsMonthlyTopup=false,
+                                VanityId = 1
                             }
                         },
                         Response = new ResponseResult { Code = 8, IsSuccess = true }

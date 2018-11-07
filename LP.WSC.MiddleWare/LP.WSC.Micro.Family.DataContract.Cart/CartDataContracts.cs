@@ -33,6 +33,8 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal total { set; get; }
         [DataMember]
         public bool IsMonthlyTopup { set; get; }
+        [DataMember]
+        public int VanityId { set; get; }
     }
 
     public class CartTotal
