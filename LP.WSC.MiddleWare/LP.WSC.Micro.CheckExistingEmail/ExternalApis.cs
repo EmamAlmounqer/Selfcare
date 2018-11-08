@@ -401,7 +401,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = /*price.NetCost != 0 ? */vanitydetails.Price /*: vanitydetails.PriceWithoutPlan*/,
-                        SimPrice = vanitydetails.PriceWithoutPlan - vanitydetails.Price,
+                        SimPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan - vanitydetails.Price,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name
 
 
