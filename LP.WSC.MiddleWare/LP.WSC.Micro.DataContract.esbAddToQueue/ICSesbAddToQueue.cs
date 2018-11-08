@@ -11,5 +11,7 @@ namespace LP.WSC.Micro.DataContract.esbAddToQueue
 
         [OperationContract]
         bool AddScheduleAccountTermination(string email,DateTime scheduleDate);
+        [OperationContract]
+        bool ScheduleRecharge(string msisdn, int rechargeTypeID, DateTime scheduleDate);
     }
 }

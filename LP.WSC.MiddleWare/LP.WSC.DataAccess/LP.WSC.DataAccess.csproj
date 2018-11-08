@@ -487,6 +487,9 @@
     <Compile Include="ThresholdTransaction.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="ThresholdType.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="TransactionStatus.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

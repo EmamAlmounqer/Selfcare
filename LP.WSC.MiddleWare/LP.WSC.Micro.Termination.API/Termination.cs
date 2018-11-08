@@ -150,7 +150,7 @@ namespace LP.WSC.Micro.Termination.API
                                     else
                                     if (AddToQueue(registration.Email, DateTimeOffset.Parse(nextrenewaldetails.NextRenewalDate.ToString()).UtcDateTime))
                                     {
-                                        TimeSpan difference = nextrenewaldetails.NextRenewalDate - DateTime.Now;
+                                        TimeSpan difference = (nextrenewaldetails.NextRenewalDate != null && nextrenewaldetails.NextRenewalDate.HasValue ? DateTime.Now : nextrenewaldetails.NextRenewalDate.Value) - DateTime.Now;
                                         if (difference.TotalHours >= NumberOfHoursAfterTerminationRequested)
                                         {
                                             TimeSpan scheduleTime = TimeSpan.FromHours(NumberOfHoursAfterTerminationRequested);

@@ -497,3 +497,9 @@ D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\EntityFramework.SqlServer.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Newtonsoft.Json.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.xml
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\Documentation.xml
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\WebActivatorEx.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\Swashbuckle.Core.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\Microsoft.Web.Infrastructure.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.xml

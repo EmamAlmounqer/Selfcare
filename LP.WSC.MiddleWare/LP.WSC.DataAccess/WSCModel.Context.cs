@@ -172,5 +172,6 @@ namespace LP.WSC.DataAccess
         public DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public DbSet<VerificationOTP> VerificationOTP { get; set; }
         public DbSet<VanityLevelPromotions> VanityLevelPromotions { get; set; }
+        public DbSet<ThresholdType> ThresholdType { get; set; }
     }
 }

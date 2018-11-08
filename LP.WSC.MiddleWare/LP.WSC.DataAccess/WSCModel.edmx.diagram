@@ -262,6 +262,9 @@
         <EntityTypeShape EntityType="VMWSCModel.VerificationOTP" Width="1.5" PointX="25.375" PointY="10.75" />
         <EntityTypeShape EntityType="VMWSCModel.VanityLevelPromotions" Width="1.5" PointX="21.875" PointY="25.875" />
         <AssociationConnector Association="VMWSCModel.FK_VanityLevelPromotions_VanityLevels" />
+        <EntityTypeShape EntityType="VMWSCModel.ThresholdType" Width="1.5" PointX="25.375" PointY="3.875" />
+        <AssociationConnector Association="VMWSCModel.FK_Threshold_Registration1" />
+        <AssociationConnector Association="VMWSCModel.FK_Threshold_Booked_Numbers" />
         </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

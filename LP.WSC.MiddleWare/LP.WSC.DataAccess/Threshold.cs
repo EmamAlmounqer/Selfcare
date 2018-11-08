@@ -27,8 +27,12 @@ namespace LP.WSC.DataAccess
         public Nullable<int> CardId { get; set; }
         public Nullable<int> Status { get; set; }
         public int RegId { get; set; }
+        public int TypeID { get; set; }
+        public Nullable<int> BookedNumberID { get; set; }
     
         public virtual ICollection<ThresholdTransaction> ThresholdTransaction { get; set; }
         public virtual Registration Registration { get; set; }
+        public virtual ThresholdType ThresholdType { get; set; }
+        public virtual Booked_Numbers Booked_Numbers { get; set; }
     }
 }

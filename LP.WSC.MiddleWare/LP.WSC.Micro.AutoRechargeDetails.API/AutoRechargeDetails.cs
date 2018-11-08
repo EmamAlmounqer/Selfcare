@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId);
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.RegId == 1);
                     if (objThreshold != null)
                     {
 
@@ -150,6 +150,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     IsActive = 1,
                                     LastUpdate = DateTime.Now,
                                     CardId = userCreditCard.CreditID,
+                                    TypeID = 1
 
                                 };
                                 db.Threshold.Add(objThreshold);
@@ -189,7 +190,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 //string counterID = NobillCustomerDetailsObj.GetCounterValue(MSISDN, CounterID);
                                 //ChangeminimumRechargeBalance = Convert.ToDecimal(minimumRechargeBalance) - Convert.ToInt16(Convert.ToDouble(counterID));
                                 //resultFinal = NobillCustomerDetailsObj.AdjustCounterBalance(MSISDN, Convert.ToDecimal(ChangeminimumRechargeBalance), Convert.ToInt16(CounterID), adjustmentReason, "");
-                                if (AutoRechargeStatus == true && Amount!=0)
+                                if (AutoRechargeStatus == true && Amount != 0)
                                 {
                                     CheckThreshold.LastUpdate = DateTime.Now;
                                     CheckThreshold.Amount = Amount;
@@ -226,6 +227,109 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             //        resultFinal = false;
                             //    }
                             //}
+
+                        }
+                        else
+                        {
+                            response = -2;
+                            resultFinal = false;
+                        }
+                    }
+                    else
+                    {
+                        response = -3;
+                        resultFinal = false;
+                    }
+
+                }
+                else
+                {
+                    response = -5;
+                    resultFinal = false;
+                }
+                return resultFinal;
+            }
+        }
+        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount, int RegId, out int response)
+        {
+            NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
+            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            Threshold objThreshold = new Threshold();
+            bool resultFinal = false;
+            if (!MSISDN.StartsWith(COUNTRY_CODE)) { MSISDN = COUNTRY_CODE + MSISDN; }
+            using (WSCEntities db = new WSCEntities())
+            {
+                var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.RegId == RegId);
+                if (Booked_Numbers != null)
+                {
+                    response = -1;
+                    List<string> strList = WhiteListNumber.Split(',').ToList();
+                    if (strList != null)
+                    {
+                        string items = strList.Find(item => item == MSISDN);
+                        if (items == null)
+                        {
+                            if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
+                            {
+                                MSISDN = TestPhoneNumber;
+                            }
+                        }
+                    }
+                    if (db.UserCreditCard.Any(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1))
+                    {
+                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                        var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                        if (ExpiredCreditCard == 3)
+                        {
+                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 2);
+                            if (CheckThreshold == null)
+                            {
+                                if (amount == 0)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "9");
+                                    response = 0;
+                                    return true;
+                                }
+                                objThreshold = new Threshold()
+                                {
+                                    RegId = RegId,
+                                    Amount = amount,
+                                    MinimumRechargeBalance = 0,
+                                    IsActive = 1,
+                                    LastUpdate = DateTime.Now,
+                                    CardId = userCreditCard.CreditID,
+                                    TypeID = 2,
+                                    BookedNumberID = Booked_Numbers.ID
+                                };
+                                db.Threshold.Add(objThreshold);
+                                db.SaveChanges();
+
+                                //Schedule auto recharge
+                                using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
+                                {
+                                    bool scheduleResponse = client.ScheduleRecharge(MSISDN, 2, DateTime.Now.AddMonths(1)); //make the period configured based on the recharge type 
+                                    //TODO: log the response in the request context.
+                                }
+                            }
+                            else
+                            {
+                                CheckThreshold.LastUpdate = DateTime.Now;
+
+                                if (amount > 0)
+                                {
+                                    CheckThreshold.Amount = amount;
+
+                                    db.SaveChanges();
+
+                                }
+                                else // disable recharge
+                                {
+                                    CheckThreshold.IsActive = 0;
+                                    db.SaveChanges();
+                                }
+                                response = 0;
+                                resultFinal = true;
+                            }
 
                         }
                         else

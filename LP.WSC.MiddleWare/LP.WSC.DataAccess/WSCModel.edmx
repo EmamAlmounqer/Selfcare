@@ -140,6 +140,9 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="OperatorId" Type="int" />
           <Property Name="PromotionID" Type="int" />
           <Property Name="IsExtended" Type="bit" />
+          <Property Name="CRMAccountID" Type="int" />
+          <Property Name="IsPrimary" Type="bit" Nullable="false" />
+          <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -1473,6 +1476,8 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="CardId" Type="int" />
           <Property Name="Status" Type="int" />
           <Property Name="RegId" Type="int" Nullable="false" />
+          <Property Name="TypeID" Type="int" Nullable="false" />
+          <Property Name="BookedNumberID" Type="int" />
         </EntityType>
         <EntityType Name="ThresholdTransaction">
           <Key>
@@ -1484,6 +1489,13 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="PaymentTransactionId" Type="int" />
           <Property Name="StatusId" Type="int" />
           <Property Name="CheckPaymentDate" Type="datetime" />
+        </EntityType>
+        <EntityType Name="ThresholdType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <EntityType Name="TransactionStatus">
           <Key>
@@ -2843,15 +2855,27 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Threshold_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
+        <Association Name="FK_Threshold_Booked_Numbers">
+          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="0..1" />
           <End Role="Threshold" Type="Self.Threshold" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="Registration">
+            <Principal Role="Booked_Numbers">
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="Threshold">
-              <PropertyRef Name="RegId" />
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Threshold_Registration">
+          <End Role="ThresholdType" Type="Self.ThresholdType" Multiplicity="1" />
+          <End Role="Threshold" Type="Self.Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ThresholdType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="TypeID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3174,6 +3198,7 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySet Name="SubscripthionPlan" EntityType="Self.SubscripthionPlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Threshold" EntityType="Self.Threshold" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TransactionStatus" EntityType="Self.TransactionStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UniqueNumber" EntityType="Self.UniqueNumber" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UpdateEmailRequest" EntityType="Self.UpdateEmailRequest" Schema="dbo" store:Type="Tables" />
@@ -3610,8 +3635,12 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             <End Role="LookUpsTypes" EntitySet="LookUpsTypes" />
             <End Role="LookUps" EntitySet="LookUps" />
           </AssociationSet>
+          <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="Self.FK_Threshold_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Threshold" EntitySet="Threshold" />
+          </AssociationSet>
           <AssociationSet Name="FK_Threshold_Registration" Association="Self.FK_Threshold_Registration">
-            <End Role="Registration" EntitySet="Registration" />
+            <End Role="ThresholdType" EntitySet="ThresholdType" />
             <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
           <AssociationSet Name="FK_ThresholdTransaction_Threshold" Association="Self.FK_ThresholdTransaction_Threshold">
@@ -4270,6 +4299,15 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <AssociationSet Name="FK_VanityLevelPromotions_VanityLevels" Association="VMWSCModel.FK_VanityLevelPromotions_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="VanityLevelPromotions" EntitySet="VanityLevelPromotions" />
+          </AssociationSet>
+          <EntitySet Name="ThresholdType" EntityType="VMWSCModel.ThresholdType" />
+          <AssociationSet Name="FK_Threshold_Registration1" Association="VMWSCModel.FK_Threshold_Registration1">
+            <End Role="ThresholdType" EntitySet="ThresholdType" />
+            <End Role="Threshold" EntitySet="Threshold" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="VMWSCModel.FK_Threshold_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
           </EntityContainer>
         <EntityType Name="AuditLog">
@@ -5672,6 +5710,10 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Type="Int32" Name="RegId" Nullable="false" />
           <NavigationProperty Name="ThresholdTransaction" Relationship="VMWSCModel.FK_ThresholdTransaction_Threshold" FromRole="Threshold" ToRole="ThresholdTransaction" />
           <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Threshold_Registration" FromRole="Threshold" ToRole="Registration" />
+          <Property Name="TypeID" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="ThresholdType" Relationship="VMWSCModel.FK_Threshold_Registration1" FromRole="Threshold" ToRole="ThresholdType" />
+          <Property Name="BookedNumberID" Type="Int32" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Threshold_Booked_Numbers" FromRole="Threshold" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="ThresholdTransaction">
           <Key>
@@ -6173,6 +6215,10 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <NavigationProperty Name="ServicePayment" Relationship="VMWSCModel.FK_Booked_Numbers_PaymentTransactions" FromRole="Booked_Numbers" ToRole="ServicePayment" />
           <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
           <NavigationProperty Name="VanityLevels" Relationship="VMWSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
+          <Property Name="CRMAccountID" Type="Int32" />
+          <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
+          <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Threshold" Relationship="VMWSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_BookingStatus">
           <End Type="VMWSCModel.BookingStatus" Role="BookingStatus" Multiplicity="0..1" />
@@ -7536,6 +7582,38 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="ThresholdType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Threshold" Relationship="VMWSCModel.FK_Threshold_Registration1" FromRole="ThresholdType" ToRole="Threshold" />
+        </EntityType>
+        <Association Name="FK_Threshold_Registration1">
+          <End Type="VMWSCModel.ThresholdType" Role="ThresholdType" Multiplicity="1" />
+          <End Type="VMWSCModel.Threshold" Role="Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ThresholdType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="TypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Threshold_Booked_Numbers">
+          <End Type="VMWSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="0..1" />
+          <End Type="VMWSCModel.Threshold" Role="Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -8558,6 +8636,8 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySetMapping Name="Threshold">
             <EntityTypeMapping TypeName="VMWSCModel.Threshold">
               <MappingFragment StoreEntitySet="Threshold">
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="TypeID" ColumnName="TypeID" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="Status" ColumnName="Status" />
                 <ScalarProperty Name="CardId" ColumnName="CardId" />
@@ -8842,6 +8922,9 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="VMWSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="IsPrimary" ColumnName="IsPrimary" />
+                <ScalarProperty Name="CRMAccountID" ColumnName="CRMAccountID" />
                 <ScalarProperty Name="IsExtended" ColumnName="IsExtended" />
                 <ScalarProperty Name="PromotionID" ColumnName="PromotionID" />
                 <ScalarProperty Name="OperatorId" ColumnName="OperatorId" />
@@ -9408,6 +9491,14 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
                 <ScalarProperty Name="Validity" ColumnName="Validity" />
                 <ScalarProperty Name="SubscriptionID" ColumnName="SubscriptionID" />
                 <ScalarProperty Name="VanityLevelID" ColumnName="VanityLevelID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ThresholdType">
+            <EntityTypeMapping TypeName="VMWSCModel.ThresholdType">
+              <MappingFragment StoreEntitySet="ThresholdType">
+                <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

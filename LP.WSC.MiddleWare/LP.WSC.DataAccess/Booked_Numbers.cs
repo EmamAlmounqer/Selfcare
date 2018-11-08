@@ -20,6 +20,7 @@ namespace LP.WSC.DataAccess
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
+            this.Threshold = new HashSet<Threshold>();
         }
     
         public int ID { get; set; }
@@ -60,6 +61,9 @@ namespace LP.WSC.DataAccess
         public Nullable<int> OperatorId { get; set; }
         public Nullable<int> PromotionID { get; set; }
         public Nullable<bool> IsExtended { get; set; }
+        public Nullable<int> CRMAccountID { get; set; }
+        public bool IsPrimary { get; set; }
+        public string ProductCode { get; set; }
     
         public virtual BookingStatus BookingStatus1 { get; set; }
         public virtual City City1 { get; set; }
@@ -78,5 +82,6 @@ namespace LP.WSC.DataAccess
         public virtual ServicePayment ServicePayment { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
+        public virtual ICollection<Threshold> Threshold { get; set; }
     }
 }

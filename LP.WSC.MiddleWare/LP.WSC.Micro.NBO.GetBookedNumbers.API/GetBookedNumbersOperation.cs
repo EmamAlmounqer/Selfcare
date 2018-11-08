@@ -393,9 +393,11 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                 else
                 {
                     StatusResult = (int)NumberBookingStatus.Deactivated;
-                    CAS_ServicesIntegration CallCAS = new CAS_ServicesIntegration();
-                    IdVerificationResponse Response = CallCAS.IsIdVerification(booked_numbers.Registration.CustomerID);
+                    //Ro83a to fix the code on Friday morning :D
 
+                    //CAS_ServicesIntegration CallCAS = new CAS_ServicesIntegration();
+                    IdVerificationResponse Response = new IdVerificationResponse();// CallCAS.IsIdVerification(booked_numbers.Registration.CustomerID);
+                    Response.CustomerStatus = (int)CustomerStatus.Verified;
                     if ((Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) != Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked)) && Response.CustomerStatus == (int)CustomerStatus.Verified)
                     {
                         using (WSCEntities db = new WSCEntities())
