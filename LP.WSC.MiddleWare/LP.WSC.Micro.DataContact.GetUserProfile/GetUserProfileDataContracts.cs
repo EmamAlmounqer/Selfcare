@@ -629,6 +629,25 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
             Profile = new UserProfileData();
         }
     }
+
+    [Serializable]
+    [DataContract]
+    public class LoginDatav2 : ReturnResponse
+    {
+        public RegistrationValidationResponse ValidationResponse { get; set; }
+        [DataMember]
+        public UserProfileDataV2 Profile { get; set; }
+
+        [DataMember]
+        public string SessionID { get; set; }
+        [DataMember]
+        public string ReleaseBlockedTime { get; set; }
+        public LoginDatav2()
+        {
+            ValidationResponse = new RegistrationValidationResponse();
+            Profile = new UserProfileDataV2();
+        }
+    }
     [Serializable]
     [DataContract]
     public class RegistrationValidationResponse
@@ -789,7 +808,135 @@ namespace LP.WSC.Micro.DataContract.GetUserProfile
             };
             FlowStatusFlages = new Dictionary<string, bool>();
         }
+        [DataMember]
+        public string OwnerName { get; set; }
+        [DataMember]
+        public string OwnerEmail { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class UserProfileDataV2
+    {
+        [DataMember]
+        public int UID { get; set; }
+        [DataMember]
+        public decimal MaximumCreditTransferAmount { get; set; }
+        [DataMember]
+        public string EmailAddress { get; set; }
+        [DataMember]
+        public string AlternatePhone { get; set; }
+        [DataMember]
+        public string PUK1Code { get; set; }
+
+        public string WSCAccountPassword { get; set; }
+
+        public eDirectoryListing eIncludeInDirectoryListings { get; set; }
+
+        public eAcceptPromotionalEmail eAcceptPromotionalEmail { get; set; }
+
+        public eAcceptPromotionalSMS eAcceptPromotionalSMS { get; set; }
+
+        public eLanguage eMessagingLanguagePreference { get; set; }
+
+        public eLanguage eSpokenLanguage { get; set; }
+
+
+        [DataMember]
+        public string IncludeInDirectoryListings { get; set; }
+        [DataMember]
+        public string AcceptPromotionalEmail { get; set; }
+        [DataMember]
+        public string AcceptPromotionalSMS { get; set; }
+        [DataMember]
+        public string MessagingLanguagePreference { get; set; }
+        [DataMember]
+        public string SpokenLanguage { get; set; }
+        public string CreditTransferPassword { get; set; }
+        public eBalanceInfoNotification eBalanceInformation { get; set; }
+        public eMissedCallNotification eMissedCallNotificationStatus { get; set; }
+        [DataMember]
+        public string BalanceInformation { get; set; }
+        [DataMember]
+        public string MissedCallNotificationStatus { get; set; }
+        [DataMember]
+        public string FirstName { get; set; }
+        [DataMember]
+        public string LastName { get; set; }
+        [DataMember]
+        public string BirthDate { get; set; }
+        [DataMember]
+        public string AccountNumber { get; set; }
+        [DataMember]
+        public string PhotoURL { get; set; }
+        [DataMember]
+        public bool isSocialLogin { get; set; }
+        [DataMember]
+        public bool isPasswordSet { get; set; }
+        [DataMember]
+        public bool isSubscribed { get; set; }
+        [DataMember]
+        public string JoiningDate { get; set; }
+        [DataMember]
+        public bool AnyFrozenNumber { get; set; }
+        [DataMember]
+        public int FlowStatus { get; set; }
+        [DataMember]
+        public string nationality { get; set; }
+        [DataMember]
+        public string gender { get; set; }
+        [DataMember]
+        public bool force_3ds { get; set; }
+        [DataMember]
+        public int IDStatus { get; set; }
+        [DataMember]
+        public int IDType { get; set; }
+        [DataMember]
+        public string IDRenewDate { get; set; }
+        [DataMember]
+        public string IDExpiryDate { get; set; }
+        [DataMember]
+        public string SuspensionDate { get; set; }
+        [DataMember]
+        public string INTerminationDate { get; set; }
+        [DataMember]
+        public int ScheduledAction { get; set; }
+        [DataMember]
+        public string ScheduledActionDate { get; set; }
+        [DataMember]
+        public bool IsUnderRecurringPaymentAge { get; set; }
+        [DataMember]
+        public string RefererCode { get; set; }
+        [DataMember]
+        public VATDetails VATDetails { get; set; }
+
+        [DataMember]
+        public bool IsEmailVerified { get; set; }
+
+        [DataMember]
+        public string CardExpiryDate { get; set; }
+
+        [DataMember]
+        public Dictionary<string, bool> FlowStatusFlages { get; set; }
+
+        public UserProfileDataV2()
+            : base()
+        {
+            VATDetails = new VATDetails
+            {
+                TaxRegistrationNumber = string.Empty,
+                CompanyName = string.Empty,
+                CompanyAddress = string.Empty
+            };
+            FlowStatusFlages = new Dictionary<string, bool>();
+        }
+        [DataMember]
+        public string OwnerName { get; set; }
+        [DataMember]
+        public string OwnerEmail { get; set; }
+    }
+
+
     [Serializable]
     [DataContract]
     public class GetFlowStatusResponse : ReturnResponse

@@ -172,5 +172,32 @@ namespace LP.WSC.DataAccess
         public DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public DbSet<VerificationOTP> VerificationOTP { get; set; }
         public DbSet<VanityLevelPromotions> VanityLevelPromotions { get; set; }
+        public DbSet<AccessOption> AccessOption { get; set; }
+        public DbSet<AccessType> AccessType { get; set; }
+        public DbSet<ClosingReasons> ClosingReasons { get; set; }
+        public DbSet<CustomerDelivaryErrors> CustomerDelivaryErrors { get; set; }
+        public DbSet<DeliveryRequestStatus> DeliveryRequestStatus { get; set; }
+        public DbSet<DeliveryServiceTransactionLog> DeliveryServiceTransactionLog { get; set; }
+        public DbSet<DocumentationPage> DocumentationPage { get; set; }
+        public DbSet<DWHJobMoniter> DWHJobMoniter { get; set; }
+        public DbSet<HDPAllowedPhoneNo> HDPAllowedPhoneNo { get; set; }
+        public DbSet<HDPAuditLog> HDPAuditLog { get; set; }
+        public DbSet<HDPConfiguration> HDPConfiguration { get; set; }
+        public DbSet<HDPGeneratedPin> HDPGeneratedPin { get; set; }
+        public DbSet<HomeDeliveryStatus> HomeDeliveryStatus { get; set; }
+        public DbSet<Log> Log { get; set; }
+        public DbSet<MethodTrace> MethodTrace { get; set; }
+        public DbSet<MNPStatuses> MNPStatuses { get; set; }
+        public DbSet<OperationType> OperationType { get; set; }
+        public DbSet<SettingsCategory> SettingsCategory { get; set; }
+        public DbSet<sysdiagrams> sysdiagrams { get; set; }
+        public DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
+        public DbSet<connected> connected { get; set; }
+        public DbSet<PromoCode_Backup_25jan> PromoCode_Backup_25jan { get; set; }
+        public DbSet<Province_BackUp> Province_BackUp { get; set; }
+        public DbSet<RegLogDetails> RegLogDetails { get; set; }
+        public DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
+        public DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
+        public DbSet<Access> Access { get; set; }
     }
 }

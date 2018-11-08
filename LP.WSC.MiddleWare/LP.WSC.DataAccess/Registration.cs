@@ -42,6 +42,7 @@ namespace LP.WSC.DataAccess
             this.NPSLogs = new HashSet<NPSLogs>();
             this.CustomerFlowStatusFlags = new HashSet<CustomerFlowStatusFlags>();
             this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
+            this.Access = new HashSet<Access>();
         }
     
         public int ID { get; set; }
@@ -97,5 +98,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<NPSLogs> NPSLogs { get; set; }
         public virtual ICollection<CustomerFlowStatusFlags> CustomerFlowStatusFlags { get; set; }
         public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
+        public virtual ICollection<Access> Access { get; set; }
     }
 }

@@ -51,43 +51,107 @@ namespace LP.WSC.Micro.Customer.API
 
             }
 
-            public List<string> GetCustomerNumbers(int regID, out ResponseCode responseCode)
+            public List<NumberwithFamilyDetails>GetCustomerNumbers(int regID, out ResponseCode responseCode)
             {
-                List<string> numbers = new List<string>();
-                using (WSCEntities db = new WSCEntities())
-                {
-                    CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+            List<string> numbers = new List<string>();
+            List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
+          
+            List<NumberwithFamilyDetails> Numbers=new List<NumberwithFamilyDetails>();
 
-                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
-                    string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
-                    if (registration != null)
+               using (WSCEntities db = new WSCEntities())
+                {
+
+                CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive );
+                Access access = db.Access.FirstOrDefault(X => X.RegID == regID);
+                if (access != null) {
+                    numbersWitheAcces = db.Booked_Numbers.Where(y => y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
+                }
+               
+               
+                var primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
+                //numbersWitheAcces.Add(primaryNumber);
+                numbersWitheAcces.Insert(0, primaryNumber);
+                if (registration != null)
+                {
+
+                    foreach (Booked_Numbers number in numbersWitheAcces)
                     {
 
-                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
+                        Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
+                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registrationForAll?.CustomerID);
                         if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
-                            numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
+                            numbers.Add(number.BookedNumber.Remove(6, 3).Insert(6, "***"));
                             foreach (var item in numberList.ActivatedSIMs)
                             {
-                                if (item.MSISDN != bookedNumber)
+                                if (item.MSISDN != number.BookedNumber)
                                     numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
                             }
-                            responseCode = ResponseCode.Success;
-                            return numbers;
                         }
-                        else
+                        NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
+                            numberwithfamilyDetails.RelatedNumber = numbers;
+                            numberwithfamilyDetails.MSISDN = number.BookedNumber;
+                            if (registrationForAll.PrimaryMSISDN == null)
+                            {
+                             numberwithfamilyDetails.Name = string.Empty;
+                            }
+                            else
+                            {
+                             numberwithfamilyDetails.Name = registrationForAll.PrimaryMSISDN;
+                            }
+                           
+                            numberwithfamilyDetails.Email = registrationForAll.Email;
+                        try
                         {
-                            responseCode = ResponseCode.Success;
-                            return numbers;
+                            numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
                         }
+                        catch(Exception e)
+                        {
+                            numberwithfamilyDetails.AccessTypeID = 1;
+                        }
+                        //if (accessForAll.AccessTypeID.ToString() == null)
+                        //{
+                        //    numberwithfamilyDetails.AccessTypeID = 1;
+                        //}
+                        //else
+                        //{
+                        //    numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
+                        //}
+                        numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
+                        try
+                        {
+
+                            if (number.ID == accessForAll.BookedNumberID)
+                            {
+                                numberwithfamilyDetails.IsPrimary = false;
+                            }
+                            //numberwithfamilyDetails.IsPrimary = true;
+                        }
+                        catch(Exception e)
+                        {
+                           
+                                numberwithfamilyDetails.IsPrimary = true;
+                           
+                        }
+                           
+
+                        Numbers.Add(numberwithfamilyDetails);
+                            
                     }
+                    
+                        responseCode = ResponseCode.Success;
+                        return Numbers;
+                        
+                } 
                     else
                     {
                         responseCode = ResponseCode.EmailNotregistered;
-                        return numbers;
+                        return Numbers;
                     }
 
-                }
+              }
 
 
             }
