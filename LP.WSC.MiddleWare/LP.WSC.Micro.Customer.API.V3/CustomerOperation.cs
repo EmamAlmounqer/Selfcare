@@ -107,9 +107,9 @@ namespace LP.WSC.Micro.Customer.API
             }
         }
 
-        public CustomerNumbersResponse GetCustomerNumbers()
+        public CustomerNumbersResponseV2 GetCustomerNumbers()
         {
-            CustomerNumbersResponse Response = new CustomerNumbersResponse();
+            CustomerNumbersResponseV2 Response = new CustomerNumbersResponseV2();
             string Email = string.Empty;
             ResponseCode responseCode;
             int regId = -1;

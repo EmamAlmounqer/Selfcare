@@ -20,6 +20,10 @@ namespace LP.WSC.DataAccess
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
+<<<<<<< HEAD
+=======
+            this.Access = new HashSet<Access>();
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
             this.Threshold = new HashSet<Threshold>();
         }
     
@@ -82,6 +86,10 @@ namespace LP.WSC.DataAccess
         public virtual ServicePayment ServicePayment { get; set; }
         public virtual Registration Registration { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
+<<<<<<< HEAD
+=======
+        public virtual ICollection<Access> Access { get; set; }
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
         public virtual ICollection<Threshold> Threshold { get; set; }
     }
 }

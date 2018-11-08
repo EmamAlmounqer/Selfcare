@@ -53,7 +53,8 @@ namespace LP.WSC.Micro.Customer.API
 
             public List<string> GetCustomerNumbers(int regID, out ResponseCode responseCode)
             {
-                List<string> numbers = new List<string>();
+         
+            List<string> numbers = new List<string>();
                 using (WSCEntities db = new WSCEntities())
                 {
                     CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();

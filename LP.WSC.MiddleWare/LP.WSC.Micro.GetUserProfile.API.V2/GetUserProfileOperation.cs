@@ -69,7 +69,9 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             JoiningDate = user.DateTime.ToWSCFormat(),
                             AnyFrozenNumber = IsFrozenNumber(user.Booked_Numbers.Where(p => p.ReservationStatus == 3).ToList()),
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
-                            FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData)
+                            FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData),
+                            OwnerName = "",
+                            OwnerEmail=""
                             
 
 

@@ -49,6 +49,51 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
 
     [Serializable]
     [DataContract]
+    public class BookedNumberV2
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+        [DataMember]
+        public int NumberStatus { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public string InTransferTo { set; get; }
+        [DataMember]
+        public int TransferStatus { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public int? OperatorId { set; get; }
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
     public class BookedNumberOld
     {
         [DataMember]
@@ -87,6 +132,51 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public int MNPRecentStatus { set; get; }
         [DataMember]
         public int VanityLevelId { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class BookedNumberOldV2
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
+        [DataMember]
+        public string ReservationDate { set; get; }
+        [DataMember]
+        public string ExpiryDate { set; get; }
+        [DataMember]
+        public string StatusDesc { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public int SubscriptionStatus { set; get; }
+        [DataMember]
+        public int NumberStatus { set; get; }
+        [DataMember]
+        public LP.WSC.Core.Utilites.ReservationType BookingStatus { get; set; }
+        [DataMember]
+        public int SubscriptionStatusChangeDays { get; set; }
+        [DataMember]
+        public string PUKCode { set; get; }
+        [DataMember]
+        public string InTransferTo { set; get; }
+        [DataMember]
+        public int TransferStatus { set; get; }
+        [DataMember]
+        public int Status { set; get; }
+        [DataMember]
+        public int? OperatorId { set; get; }
+        [DataMember]
+        public bool IsCustomerAllowedToChangeNumber { set; get; }
+        [DataMember]
+        public int MNPRecentStatus { set; get; }
+        [DataMember]
+        public int VanityLevelId { set; get; }
+        [DataMember]
+        public string Email { set; get; }
     }
 
     [Serializable]
@@ -101,7 +191,7 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public int SubscriptionStatusChangeDays { get; set; }
       
     }
-
+    
     [Serializable]
     [DataContract]
     public class GetRandomNumberDetailsResponse : ReturnResponse
@@ -112,6 +202,18 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
             : base()
         {
             ListResult = new List<BookedNumberOld>();
+        }
+    }
+    [Serializable]
+    [DataContract]
+    public class GetRandomNumberDetailsResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberOldV2> ListResult { set; get; }
+        public GetRandomNumberDetailsResponseV2()
+            : base()
+        {
+            ListResult = new List<BookedNumberOldV2>();
         }
     }
 
@@ -127,6 +229,30 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
             ListResult = new List<BookedNumber>();
         }
     }
+    [Serializable]
+    [DataContract]
+    public class GetMyNumbersResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberV2> ListResult { set; get; }
+        public GetMyNumbersResponseV2()
+            : base()
+        {
+            ListResult = new List<BookedNumberV2>();
+        }
+    }
+    //[Serializable]
+    //[DataContract]
+    //public class GetMyNumbersResponse : ReturnResponse
+    //{
+    //    [DataMember]
+    //    public List<BookedNumber> ListResult { set; get; }
+    //    public GetMyNumbersResponse()
+    //        : base()
+    //    {
+    //        ListResult = new List<BookedNumber>();
+    //    }
+    //}
 
     [Serializable]
     [DataContract]
@@ -138,6 +264,18 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
             : base()
         {
             ListResult = new List<BookedNumberOld>();
+        }
+    }
+    [Serializable]
+    [DataContract]
+    public class CommitedBookingNumbersResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberOldV2> ListResult { set; get; }
+        public CommitedBookingNumbersResponseV2()
+            : base()
+        {
+            ListResult = new List<BookedNumberOldV2>();
         }
     }
 
@@ -157,6 +295,19 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
             : base()
         {
             ListResult = new List<BookedNumberOld>();
+        }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class InitialBookingNumbersResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<BookedNumberOldV2> ListResult { set; get; }
+        public InitialBookingNumbersResponseV2()
+            : base()
+        {
+            ListResult = new List<BookedNumberOldV2>();
         }
     }
 }

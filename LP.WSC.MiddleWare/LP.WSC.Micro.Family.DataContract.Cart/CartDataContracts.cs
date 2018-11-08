@@ -31,6 +31,10 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal Allowance { set; get; }
         [DataMember]
         public decimal total { set; get; }
+        [DataMember]
+        public bool IsMonthlyTopup { set; get; }
+        [DataMember]
+        public int VanityId { set; get; }
     }
 
     public class CartTotal
@@ -41,5 +45,6 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal VatAmount { set; get; }
         [DataMember]
         public decimal TotalVatIncluded { set; get; }
+        
     }
 }
