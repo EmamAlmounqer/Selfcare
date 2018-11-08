@@ -137,7 +137,8 @@ namespace LP.WSC.Core.SessionsManagement
         public override void OnActionExecuted(HttpActionExecutedContext filterContext)
         {
             var MethodName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 1];
-            AfterCall(MethodName);
+            var ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
+            AfterCall(MethodName, ControllerName);
             //ClientContext.ClearSession(HttpClientContext.Get("APISessionId")?.ToString());
             //CallContext.FreeNamedDataSlot("apisessionid");
             //CallContext.FreeNamedDataSlot("IsSuccess");
@@ -318,7 +319,7 @@ namespace LP.WSC.Core.SessionsManagement
             return new object();
         }
 
-        public void AfterCall(string operationName/*, object returnValue*/)
+        public void AfterCall(string operationName, string ControllerName/*, object returnValue*/)
         {
             PostEventData postEventData = new PostEventData();
             string ResponseCode = string.Empty;
@@ -343,7 +344,7 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 items = strList.Find(item => item == operationName);
 
-                if (!string.IsNullOrEmpty(items) )
+                if (!string.IsNullOrEmpty(items))
                 {
                     //ResponseCode = ((ReturnResponse)returnValue).Response.Code.ToString();
 
@@ -448,7 +449,7 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VerficationCode")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VerficationCode", Value = HttpClientContext.Get("VerficationCode") });
 
-                   
+
 
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
@@ -473,13 +474,13 @@ namespace LP.WSC.Core.SessionsManagement
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                         {
-                            CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
+                            //CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
                             postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode));
                         }
                         else
                         {
-                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode));
                         }
                     }
 

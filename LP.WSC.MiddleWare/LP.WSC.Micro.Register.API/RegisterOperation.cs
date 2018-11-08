@@ -110,8 +110,8 @@ namespace LP.WSC.Micro.Register.API
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-               // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
-                CommonUtilites.CallNotification("Register", null, Email);
+                // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
+                CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register", null, Email);
             }
             HttpClientContext.Add("Email",/* DeviceID*/Email);
             result.Response = validationMsg[ResponseCode.Success].Result;
@@ -256,7 +256,7 @@ namespace LP.WSC.Micro.Register.API
             ResponseResult result = new ResponseResult();
             string ChannelID = HttpClientContext.Get("ChannelID");
             string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
-           
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -320,7 +320,7 @@ namespace LP.WSC.Micro.Register.API
                             if (checkResponse.ErrorCode == "-3")
                             {
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN);
-                                
+
 
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
@@ -419,22 +419,22 @@ namespace LP.WSC.Micro.Register.API
 
             ///checking if this customer have plan or not for notification request
 
-           
-                    using (POPlanServices planServices = new POPlanServices())
-                    {
 
-                        var current = planServices.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                        if (current == null)
-                        {
-                  
+            using (POPlanServices planServices = new POPlanServices())
+            {
+
+                var current = planServices.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                if (current == null)
+                {
+
                     HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithoutPlan");
-                        }
-                        else
-                        {
-                            HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithPlan");
-                        }
+                }
+                else
+                {
+                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithPlan");
+                }
 
-                    }
+            }
 
 
 
