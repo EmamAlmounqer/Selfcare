@@ -191,7 +191,6 @@ namespace LP.WSC.DataAccess
         public DbSet<OperationType> OperationType { get; set; }
         public DbSet<SettingsCategory> SettingsCategory { get; set; }
         public DbSet<sysdiagrams> sysdiagrams { get; set; }
-        public DbSet<Access> Access { get; set; }
         public DbSet<ActivationNumbers_BK> ActivationNumbers_BK { get; set; }
         public DbSet<connected> connected { get; set; }
         public DbSet<PromoCode_Backup_25jan> PromoCode_Backup_25jan { get; set; }
@@ -199,5 +198,6 @@ namespace LP.WSC.DataAccess
         public DbSet<RegLogDetails> RegLogDetails { get; set; }
         public DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
+        public DbSet<Access> Access { get; set; }
     }
 }

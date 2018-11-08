@@ -21,6 +21,7 @@ namespace LP.WSC.DataAccess
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.Access = new HashSet<Access>();
+            this.Threshold = new HashSet<Threshold>();
         }
     
         public int ID { get; set; }
@@ -83,5 +84,6 @@ namespace LP.WSC.DataAccess
         public virtual Registration Registration { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
         public virtual ICollection<Access> Access { get; set; }
+        public virtual ICollection<Threshold> Threshold { get; set; }
     }
 }

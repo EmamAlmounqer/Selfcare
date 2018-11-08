@@ -16,14 +16,14 @@ namespace LP.WSC.DataAccess
     {
         public AccessType()
         {
-            this.Access = new HashSet<Access>();
             this.AccessOption = new HashSet<AccessOption>();
+            this.Access = new HashSet<Access>();
         }
     
         public int ID { get; set; }
         public string Name { get; set; }
     
-        public virtual ICollection<Access> Access { get; set; }
         public virtual ICollection<AccessOption> AccessOption { get; set; }
+        public virtual ICollection<Access> Access { get; set; }
     }
 }

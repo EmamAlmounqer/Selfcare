@@ -14,6 +14,7 @@ namespace LP.WSC.DataAccess
     
     public partial class Access
     {
+        public int AccessId { get; set; }
         public int RegID { get; set; }
         public int BookedNumberID { get; set; }
         public int AccessTypeID { get; set; }
