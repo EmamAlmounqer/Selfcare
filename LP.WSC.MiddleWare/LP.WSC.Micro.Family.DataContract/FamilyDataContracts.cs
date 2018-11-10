@@ -7,8 +7,7 @@ using LP.WSC.Core.General;
 using System.Runtime.Serialization;
 namespace LP.WSC.Micro.Family.DataContract
 {
-    public class FamilyDataContracts
-    {
+  
         [Serializable]
         [DataContract]
         public enum MonitoredProcesses
@@ -193,4 +192,4 @@ namespace LP.WSC.Micro.Family.DataContract
             Recurring = 5
         }
     }
-}
+

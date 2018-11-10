@@ -10,7 +10,7 @@ using System.ServiceModel.Activation;
 using System.ServiceModel;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.Family.DataContract;
-using static LP.WSC.Micro.Family.DataContract.FamilyDataContracts;
+
 
 namespace LP.WSC.Micro.Family.Controllers
 {

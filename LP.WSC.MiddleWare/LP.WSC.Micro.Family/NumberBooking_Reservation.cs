@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using LP.WSC.DataAccess;
-using static LP.WSC.Micro.Family.DataContract.FamilyDataContracts;
+using  LP.WSC.Micro.Family.DataContract;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
