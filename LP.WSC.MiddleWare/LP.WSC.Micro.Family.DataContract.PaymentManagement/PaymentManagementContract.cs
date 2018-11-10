@@ -34,6 +34,7 @@ namespace LP.WSC.Micro.Family.DataContract.PaymentManagement
         [DataMember]
         public PayLoad PayLoad { set; get; }
 
+
     }
     [Serializable]
     [DataContract]
