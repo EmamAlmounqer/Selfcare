@@ -424,17 +424,18 @@ namespace LP.WSC.Micro.Family
             //{
             //    //ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
+
             string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
             string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
-            
-           int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID).ID;
+            if(int.Parse(accessRegid) != registration.ID) { 
+            int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID).ID;
             Access acces = new Access();
             acces.RegID = int.Parse(accessRegid);
             acces.BookedNumberID = booked_id;
             acces.AccessTypeID = 1;
-            
             db.Access.Add(acces);
             db.SaveChanges();
+            }
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;

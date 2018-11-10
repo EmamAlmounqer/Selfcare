@@ -64,7 +64,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
                         userdata = new UserProfileDataV2();
-                        Access Accse = db.Access.FirstOrDefault(z => z.RegID == user.ID);
+                        int bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID).ID;
+                        Access Accse = db.Access.FirstOrDefault(z => z.RegID == user.ID && z.BookedNumberID == bookedNumber);
                         if (Accse == null)
                         {
                             ownerN = user.PrimaryMSISDN;

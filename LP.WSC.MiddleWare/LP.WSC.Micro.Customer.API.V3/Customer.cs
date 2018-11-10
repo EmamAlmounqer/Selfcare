@@ -65,7 +65,8 @@ namespace LP.WSC.Micro.Customer.API
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive );
                 Access access = db.Access.FirstOrDefault(X => X.RegID == regID);
                 if (access != null) {
-                    numbersWitheAcces = db.Booked_Numbers.Where(y => y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
+                   
+                    numbersWitheAcces = db.Booked_Numbers.Include("Booked_Numbers").Where(y => (y.ID == access.BookedNumberID )/*&& y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || (y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.initial)*/).ToList<Booked_Numbers>();
                 }
                
                
@@ -79,7 +80,7 @@ namespace LP.WSC.Micro.Customer.API
                     {
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
-                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID || regID == x.RegID);
                         var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registrationForAll?.CustomerID);
                         if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
@@ -103,14 +104,18 @@ namespace LP.WSC.Micro.Customer.API
                             }
                            
                             numberwithfamilyDetails.Email = registrationForAll.Email;
-                        try
+
+                        if (regID == accessForAll.RegID)
                         {
+                            numberwithfamilyDetails.AccessTypeID = 2;
+                        }
+                        else {
+
                             numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
+
                         }
-                        catch(Exception e)
-                        {
-                            numberwithfamilyDetails.AccessTypeID = 1;
-                        }
+
+
                         //if (accessForAll.AccessTypeID.ToString() == null)
                         //{
                         //    numberwithfamilyDetails.AccessTypeID = 1;
@@ -120,22 +125,19 @@ namespace LP.WSC.Micro.Customer.API
                         //    numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
                         //}
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
-                        try
-                        {
 
-                            if (number.ID == accessForAll.BookedNumberID)
-                            {
-                                numberwithfamilyDetails.IsPrimary = false;
-                            }
-                            //numberwithfamilyDetails.IsPrimary = true;
-                        }
-                        catch(Exception e)
+
+                        if (number.ID == accessForAll.BookedNumberID && regID != accessForAll.RegID)
                         {
-                           
-                                numberwithfamilyDetails.IsPrimary = true;
-                           
+                            numberwithfamilyDetails.IsPrimary = false;
                         }
-                           
+                        //numberwithfamilyDetails.IsPrimary = true;
+
+                        else {
+                            numberwithfamilyDetails.IsPrimary = true;
+                           }
+                      
+                    
 
                         Numbers.Add(numberwithfamilyDetails);
                             
