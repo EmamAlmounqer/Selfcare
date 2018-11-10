@@ -66,7 +66,7 @@ namespace LP.WSC.Micro.Customer.API
                 Access access = db.Access.FirstOrDefault(X => X.RegID == regID);
                 if (access != null) {
                    
-                    numbersWitheAcces = db.Booked_Numbers.Include("Booked_Numbers").Where(y => (y.ID == access.BookedNumberID )/*&& y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || (y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.initial)*/).ToList<Booked_Numbers>();
+                    numbersWitheAcces = db.Booked_Numbers.Where(y => (y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || (y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
                 }
                
                
