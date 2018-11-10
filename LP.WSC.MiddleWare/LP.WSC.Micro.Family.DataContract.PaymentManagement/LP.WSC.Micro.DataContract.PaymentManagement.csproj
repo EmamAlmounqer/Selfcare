@@ -4,7 +4,7 @@
   <PropertyGroup>
     <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
     <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
-    <ProjectGuid>{810F1D69-2065-464A-AFF1-DFEDA1455AE9}</ProjectGuid>
+    <ProjectGuid>{94B352D0-3D6E-417A-92BB-80BD8E7EEA3D}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>LP.WSC.Micro.DataContract.PaymentManagement</RootNamespace>
@@ -24,7 +24,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -33,7 +33,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)|$(Platform)' == 'Debug|x86'">
     <DebugSymbols>true</DebugSymbols>
@@ -66,7 +66,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ISCPaymentManagement.cs" />
     <Compile Include="PaymentManagementContract.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
   </ItemGroup>

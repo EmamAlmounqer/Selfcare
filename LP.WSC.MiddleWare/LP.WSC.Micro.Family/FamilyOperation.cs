@@ -7,7 +7,7 @@ using System.Net.Http;
 using System.Web.Http;
 using System.ServiceModel;
 using LP.WSC.Core.General;
-using  LP.WSC.Micro.Family.DataContract;
+using LP.WSC.Micro.Family.DataContract;
 using VMSA.Common.AuditLog;
 using System.Configuration;
 using LP.WSC.Core.SessionsManagement;

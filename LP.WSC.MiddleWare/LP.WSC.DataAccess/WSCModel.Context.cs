@@ -172,6 +172,9 @@ namespace LP.WSC.DataAccess
         public DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public DbSet<VerificationOTP> VerificationOTP { get; set; }
         public DbSet<VanityLevelPromotions> VanityLevelPromotions { get; set; }
+<<<<<<< HEAD
+        public DbSet<ThresholdType> ThresholdType { get; set; }
+=======
         public DbSet<AccessOption> AccessOption { get; set; }
         public DbSet<AccessType> AccessType { get; set; }
         public DbSet<ClosingReasons> ClosingReasons { get; set; }
@@ -199,5 +202,6 @@ namespace LP.WSC.DataAccess
         public DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
         public DbSet<Access> Access { get; set; }
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
     }
 }

@@ -262,6 +262,10 @@
         <EntityTypeShape EntityType="VMWSCModel.VerificationOTP" Width="1.5" PointX="25.375" PointY="10.75" />
         <EntityTypeShape EntityType="VMWSCModel.VanityLevelPromotions" Width="1.5" PointX="21.875" PointY="25.875" />
         <AssociationConnector Association="VMWSCModel.FK_VanityLevelPromotions_VanityLevels" />
+<<<<<<< HEAD
+        <EntityTypeShape EntityType="VMWSCModel.ThresholdType" Width="1.5" PointX="25.375" PointY="3.875" />
+        <AssociationConnector Association="VMWSCModel.FK_Threshold_Registration1" />
+=======
         <EntityTypeShape EntityType="VMWSCModel.AccessOption" Width="1.5" PointX="13.5" PointY="80.375" />
         <EntityTypeShape EntityType="VMWSCModel.AccessType" Width="1.5" PointX="15.75" PointY="80.375" />
         <EntityTypeShape EntityType="VMWSCModel.ClosingReasons" Width="1.5" PointX="25.375" PointY="3.75" />
@@ -295,6 +299,7 @@
         <AssociationConnector Association="VMWSCModel.FK_Access_AccessType" />
         <AssociationConnector Association="VMWSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="VMWSCModel.FK_Access_Registration" />
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
         <AssociationConnector Association="VMWSCModel.FK_Threshold_Booked_Numbers" />
         </Diagram>
     </edmx:Diagrams>

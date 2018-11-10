@@ -77,7 +77,7 @@ namespace LP.WSC.Micro.Family
                 string DeviceID = null;
 
                 RegId = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
-                
+
 
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId);
                 if (registrationTbl != null)
@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.Family
                 }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
-                  //  DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
+                    //  DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
                     registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId && string.IsNullOrEmpty(x.Email));
                     if (registrationTbl == null)
                     {
@@ -388,11 +388,11 @@ namespace LP.WSC.Micro.Family
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-            Dictionary<string, string> customerDetails=new Dictionary<string, string>();
+            Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["Process"] = "Family";
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
 
-            
+
 
 
 
@@ -413,12 +413,13 @@ namespace LP.WSC.Micro.Family
             {
                 booked_numbers.ProductCode = "2";
             }
-            else {
+            else
+            {
                 booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
             }
-           // booked_numbers.ProductCode = productList.FirstOrDefault().ToString();
+            // booked_numbers.ProductCode = productList.FirstOrDefault().ToString();
             db.Booked_Numbers.Add(booked_numbers);
-           
+
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{
@@ -433,6 +434,7 @@ namespace LP.WSC.Micro.Family
             acces.RegID = int.Parse(accessRegid);
             acces.BookedNumberID = booked_id;
             acces.AccessTypeID = 1;
+            
             db.Access.Add(acces);
             db.SaveChanges();
             }
@@ -572,7 +574,7 @@ namespace LP.WSC.Micro.Family
                 string _bookingCode = string.Empty;
                 bookedNumber = new BookedNumber();
                 int regId = -1;
-               // string deviceID = null;
+                // string deviceID = null;
                 responseCode = 0;
                 int RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
                 //  deviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
@@ -580,9 +582,10 @@ namespace LP.WSC.Micro.Family
                 {
                     regId = -1;
                 }
-                else {
+                else
+                {
                     regId = RegidByEmail;
-                     }
+                }
 
                 if (!string.IsNullOrEmpty(Email) || regId != -1)
                 {
@@ -679,7 +682,7 @@ namespace LP.WSC.Micro.Family
         public BookedNumber GetUserInitialBookedNumbers(int regId)
         {
 
-            BookedNumber bookednumber=new BookedNumber(); 
+            BookedNumber bookednumber = new BookedNumber();
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
@@ -690,21 +693,21 @@ namespace LP.WSC.Micro.Family
                 var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)) && x.BookingExpiryDate >= DateTime.Now);
                 if (bookednumbers != null)
                 {
-                     bookednumber = new BookedNumber();
+                    bookednumber = new BookedNumber();
 
-                        bookednumber.BookingCode = bookednumbers.NumberBookingCode;
-                        bookednumber.BookingStatus = ReservationType.initial;
-                        bookednumber.ExpiryDate = bookednumbers.BookingExpiryDate.ToWSCFormat();// as per SA (Lope) request, the dates needed in ISO 8601 Format.
-                        bookednumber.MSISDN = bookednumbers.BookedNumber;
-                        bookednumber.NumberStatus = 1;
-                        bookednumber.ReservationDate = bookednumbers.ReservationTime.ToWSCFormat(); // as per SA (Lope) request, the dates needed in ISO 8601 Format.
-                        bookednumber.Status = 1;
-                        bookednumber.StatusDesc = Convert.ToString(ReservationType.initial);
-                        bookednumber.SubscriptionStatus = 0;
-                        bookednumber.SubscriptionStatusChangeDays = 0;
-                        bookednumber.TransferStatus = 0;
-                        bookednumber.VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId;
-                        bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
+                    bookednumber.BookingCode = bookednumbers.NumberBookingCode;
+                    bookednumber.BookingStatus = ReservationType.initial;
+                    bookednumber.ExpiryDate = bookednumbers.BookingExpiryDate.ToWSCFormat();// as per SA (Lope) request, the dates needed in ISO 8601 Format.
+                    bookednumber.MSISDN = bookednumbers.BookedNumber;
+                    bookednumber.NumberStatus = 1;
+                    bookednumber.ReservationDate = bookednumbers.ReservationTime.ToWSCFormat(); // as per SA (Lope) request, the dates needed in ISO 8601 Format.
+                    bookednumber.Status = 1;
+                    bookednumber.StatusDesc = Convert.ToString(ReservationType.initial);
+                    bookednumber.SubscriptionStatus = 0;
+                    bookednumber.SubscriptionStatusChangeDays = 0;
+                    bookednumber.TransferStatus = 0;
+                    bookednumber.VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId;
+                    bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
                     if (productList.FirstOrDefault().ToString() == null)
                     {
                         bookednumber.ProductCode = "2";

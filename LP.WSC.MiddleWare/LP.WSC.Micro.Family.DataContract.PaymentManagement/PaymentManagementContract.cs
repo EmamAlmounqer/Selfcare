@@ -6,7 +6,7 @@ using System.Text;
 using System.Threading.Tasks;
 using LP.WSC.Core.General;
 
-namespace LP.WSC.Micro.DataContract.PaymentManagement
+namespace LP.WSC.Micro.Family.DataContract.PaymentManagement
 {
     [Serializable]
     [DataContract]
@@ -17,7 +17,7 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
 
     [Serializable]
     [DataContract]
-    public class SubmitPlanTransactionOnlinePaymentResult : ReturnResponse
+    public class SubmitFamilyTransactionOnlinePaymentResult : ReturnResponse
     {
         [DataMember]
         public string Status { set; get; }
@@ -33,6 +33,7 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
 
         [DataMember]
         public PayLoad PayLoad { set; get; }
+
 
     }
     [Serializable]
@@ -54,7 +55,7 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
     }
     [Serializable]
     [DataContract]
-    public class PaymentTransaction 
+    public class PaymentTransaction
     {
         [DataMember]
         public int ServiceType { set; get; }
@@ -103,6 +104,6 @@ namespace LP.WSC.Micro.DataContract.PaymentManagement
     }
 
 
-       
-    
+
+
 }
