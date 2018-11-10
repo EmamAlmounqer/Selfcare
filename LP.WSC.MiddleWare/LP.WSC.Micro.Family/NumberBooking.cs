@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Web;
 using LP.WSC.DataAccess;
-using static LP.WSC.Micro.Family.DataContract.FamilyDataContracts;
+using LP.WSC.Micro.Family.DataContract;
 using LP.WSC.Core.General;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.SessionsManagement;
@@ -50,11 +50,11 @@ namespace LP.WSC.Micro.Family
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
                 var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
-                if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.FamilyDataContracts.PromoDiscountType.RefererCode)
+                if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
                 {
                     HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
                 }
-                else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.FamilyDataContracts.PromoDiscountType.Recurring)
+                else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
                 {
                     HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
                 }
@@ -221,11 +221,11 @@ namespace LP.WSC.Micro.Family
                 booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (((n.ReservationStatus == (int)ReservationType.initial || n.ReservationStatus == (int)ReservationType.commit) && n.BookingExpiryDate > DateTime.Now) || (n.ReservationStatus == (int)ReservationType.commit && n.BookingStatus == 1))).FirstOrDefault();
                 ExternalNumber = db.Booked_Numbers.Where(n => n.BookedNumber == externalNumber && n.RegId == regId && (n.ReservationStatus == (int)ReservationType.MNPInitial) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.FamilyDataContracts.PromoDiscountType.RefererCode)
+                if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
                 {
                     HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
                 }
-                else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.FamilyDataContracts.PromoDiscountType.Recurring)
+                else if (booked_numbers != null && booked_numbers?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
                 {
                     HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(booked_numbers?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
                 }
@@ -325,7 +325,7 @@ namespace LP.WSC.Micro.Family
                     responseCode = 2;
                     return commitResult;
                 }
-                if (!CommonUtilites.UpdateNotification(regId,  HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/, "UpdatePortInMSISDN", externalNumber))
+                if (!CommonUtilites.UpdateNotification(regId, HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/, "UpdatePortInMSISDN", externalNumber))
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("commitReservationForMNP-UpdateNotification", "false");
                 }
