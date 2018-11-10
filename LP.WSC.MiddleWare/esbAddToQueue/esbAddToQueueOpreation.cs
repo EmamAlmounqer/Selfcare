@@ -35,6 +35,19 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             return true;
         }
 
+        public bool ScheduleRecharge(string msisdn,int rechargeTypeID, DateTime scheduleDate)
+        {
+            MessageSession message = null;
+            OperationContextScope scope = null;
+            IScheduledRecharge channel = GetChannel<IScheduledRecharge>(out message, out scope);
+            BrokeredMessageProperty property = new BrokeredMessageProperty();
+            property.ScheduledEnqueueTimeUtc = scheduleDate.ToUniversalTime();
+            //property.MessageId = email;
+            OperationContext.Current.OutgoingMessageProperties.Add(BrokeredMessageProperty.Name, property);
+            channel.Recharge(msisdn, rechargeTypeID);
+            ((IChannel)channel).Close();
+            return true;
+        }
         public T GetChannel<T>(out MessageSession message, out OperationContextScope scope)
         {
             message = null;
@@ -49,7 +62,10 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             {
                 _Onewayfactory = new ChannelFactory<T>("TerminationSubscriber");
             }
-
+            else  if(typeof(T) == typeof(IScheduledRecharge))
+            {
+                _Onewayfactory = new ChannelFactory<T>("ScheduledRecharge");
+            }
             var clientChannel = _Onewayfactory.CreateChannel();
             ((IChannel)clientChannel).Open();
 

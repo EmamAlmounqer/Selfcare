@@ -75,6 +75,7 @@
     <Reference Include="System.Net.Http.Formatting, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
       <HintPath>..\packages\Microsoft.AspNet.WebApi.Client.5.2.6\lib\net45\System.Net.Http.Formatting.dll</HintPath>
     </Reference>
+    <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
     <Reference Include="System.ServiceModel.Activation" />
     <Reference Include="System.ServiceModel.Web" />
@@ -103,6 +104,13 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
+    <None Include="Connected Services\esbAddToQueue\esbAddToQueue.disco" />
+    <None Include="Connected Services\esbAddToQueue\configuration91.svcinfo" />
+    <None Include="Connected Services\esbAddToQueue\configuration.svcinfo" />
+    <None Include="Connected Services\esbAddToQueue\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
     <Content Include="Global.asax" />
     <Content Include="Web.config" />
   </ItemGroup>
@@ -110,6 +118,11 @@
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="AutoRechargeDetails.cs" />
     <Compile Include="AutoRechargeDetailsOperation.cs" />
+    <Compile Include="Connected Services\esbAddToQueue\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Controllers\AutoRechargeDetailsController.cs" />
     <Compile Include="Global.asax.cs">
       <DependentUpon>Global.asax</DependentUpon>
@@ -119,6 +132,13 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
+    <None Include="Connected Services\esbAddToQueue\esbAddToQueue.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\esbAddToQueue\esbAddToQueue1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Connected Services\esbAddToQueue\SCesbAddToQueue.wsdl" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
@@ -156,6 +176,12 @@
       <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
       <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Connected Services\" />
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadataStorage Include="Connected Services\esbAddToQueue\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

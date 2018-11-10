@@ -402,3 +402,24 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAd
 D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.csprojResolveAssemblyReference.cache
 D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.dll
 D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.pdb
+<<<<<<< HEAD
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Documentation.xml
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\EntityFramework.SqlServer.dll
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\WebActivatorEx.dll
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Swashbuckle.Core.dll
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.dll
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Newtonsoft.Json.dll
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Microsoft.Web.Infrastructure.dll
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\LP.WSC.Micro.DataContract.esbAddToQueue.dll.config
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\EntityFramework.SqlServer.xml
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.xml
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Newtonsoft.Json.xml
+D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.xml
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\Documentation.xml
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\WebActivatorEx.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\Swashbuckle.Core.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\Microsoft.Web.Infrastructure.dll
+C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\bin\System.Web.Http.WebHost.xml
+=======
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f

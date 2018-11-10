@@ -1780,6 +1780,13 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="StatusId" Type="int" />
           <Property Name="CheckPaymentDate" Type="datetime" />
         </EntityType>
+        <EntityType Name="ThresholdType">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" Nullable="false" />
+          <Property Name="Name" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
         <EntityType Name="TransactionStatus">
           <Key>
             <PropertyRef Name="Id" />
@@ -3236,6 +3243,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
         </Association>
         <Association Name="FK_Threshold_Booked_Numbers">
           <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="0..1" />
+<<<<<<< HEAD
           <End Role="Threshold" Type="Self.Threshold" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Booked_Numbers">
@@ -3243,6 +3251,27 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Threshold">
               <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Threshold_Registration">
+          <End Role="ThresholdType" Type="Self.ThresholdType" Multiplicity="1" />
+          <End Role="Threshold" Type="Self.Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ThresholdType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="TypeID" />
+=======
+          <End Role="Threshold" Type="Self.Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="BookedNumberID" />
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3585,6 +3614,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Threshold" EntityType="Self.Threshold" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ThresholdTransaction" EntityType="Self.ThresholdTransaction" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ThresholdType" EntityType="Self.ThresholdType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="TransactionStatus" EntityType="Self.TransactionStatus" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UniqueNumber" EntityType="Self.UniqueNumber" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="UpdateEmailRequest" EntityType="Self.UpdateEmailRequest" Schema="dbo" store:Type="Tables" />
@@ -4121,6 +4151,13 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </AssociationSet>
           <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="Self.FK_Threshold_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+<<<<<<< HEAD
+            <End Role="Threshold" EntitySet="Threshold" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Threshold_Registration" Association="Self.FK_Threshold_Registration">
+            <End Role="ThresholdType" EntitySet="ThresholdType" />
+=======
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
             <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
           <AssociationSet Name="FK_ThresholdTransaction_Threshold" Association="Self.FK_ThresholdTransaction_Threshold">
@@ -4780,6 +4817,12 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="VanityLevelPromotions" EntitySet="VanityLevelPromotions" />
           </AssociationSet>
+<<<<<<< HEAD
+          <EntitySet Name="ThresholdType" EntityType="VMWSCModel.ThresholdType" />
+          <AssociationSet Name="FK_Threshold_Registration1" Association="VMWSCModel.FK_Threshold_Registration1">
+            <End Role="ThresholdType" EntitySet="ThresholdType" />
+            <End Role="Threshold" EntitySet="Threshold" />
+=======
           <EntitySet Name="AccessOption" EntityType="VMWSCModel.AccessOption" />
           <EntitySet Name="AccessType" EntityType="VMWSCModel.AccessType" />
           <EntitySet Name="ClosingReasons" EntityType="VMWSCModel.ClosingReasons" />
@@ -4830,6 +4873,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_Access_Registration" Association="VMWSCModel.FK_Access_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="Access" EntitySet="Access" />
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
           </AssociationSet>
           <AssociationSet Name="FK_Threshold_Booked_Numbers" Association="VMWSCModel.FK_Threshold_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -6238,6 +6282,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="ThresholdTransaction" Relationship="VMWSCModel.FK_ThresholdTransaction_Threshold" FromRole="Threshold" ToRole="ThresholdTransaction" />
           <NavigationProperty Name="Registration" Relationship="VMWSCModel.FK_Threshold_Registration" FromRole="Threshold" ToRole="Registration" />
           <Property Name="TypeID" Type="Int32" Nullable="false" />
+<<<<<<< HEAD
+          <NavigationProperty Name="ThresholdType" Relationship="VMWSCModel.FK_Threshold_Registration1" FromRole="Threshold" ToRole="ThresholdType" />
+=======
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
           <Property Name="BookedNumberID" Type="Int32" />
           <NavigationProperty Name="Booked_Numbers" Relationship="VMWSCModel.FK_Threshold_Booked_Numbers" FromRole="Threshold" ToRole="Booked_Numbers" />
         </EntityType>
@@ -6744,7 +6792,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="CRMAccountID" Type="Int32" />
           <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
           <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+<<<<<<< HEAD
+=======
           <NavigationProperty Name="Access" Relationship="VMWSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
           <NavigationProperty Name="Threshold" Relationship="VMWSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
         </EntityType>
         <Association Name="FK_Booked_Numbers_BookingStatus">
@@ -8110,11 +8161,29 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+<<<<<<< HEAD
+        <EntityType Name="ThresholdType">
+=======
         <EntityType Name="AccessOption">
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
           <Key>
             <PropertyRef Name="ID" />
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
+<<<<<<< HEAD
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="false" />
+          <NavigationProperty Name="Threshold" Relationship="VMWSCModel.FK_Threshold_Registration1" FromRole="ThresholdType" ToRole="Threshold" />
+        </EntityType>
+        <Association Name="FK_Threshold_Registration1">
+          <End Type="VMWSCModel.ThresholdType" Role="ThresholdType" Multiplicity="1" />
+          <End Type="VMWSCModel.Threshold" Role="Threshold" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ThresholdType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Threshold">
+              <PropertyRef Name="TypeID" />
+=======
           <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="AccessType" Relationship="VMWSCModel.AccessTypeOptions" FromRole="AccessOption" ToRole="AccessType" />
         </EntityType>
@@ -8458,6 +8527,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Access">
               <PropertyRef Name="RegID" />
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -10354,14 +10424,22 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+<<<<<<< HEAD
+          <EntitySetMapping Name="ThresholdType">
+            <EntityTypeMapping TypeName="VMWSCModel.ThresholdType">
+              <MappingFragment StoreEntitySet="ThresholdType">
+=======
           <EntitySetMapping Name="AccessOption">
             <EntityTypeMapping TypeName="VMWSCModel.AccessOption">
               <MappingFragment StoreEntitySet="AccessOption">
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
                 <ScalarProperty Name="Name" ColumnName="Name" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+<<<<<<< HEAD
+=======
           <EntitySetMapping Name="AccessType">
             <EntityTypeMapping TypeName="VMWSCModel.AccessType">
               <MappingFragment StoreEntitySet="AccessType">
@@ -10657,6 +10735,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
           </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

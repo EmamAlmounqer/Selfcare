@@ -27,5 +27,18 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             CheckDeliveryStatusOpreation checkDeliveryStatusOpreation = new CheckDeliveryStatusOpreation();
             return checkDeliveryStatusOpreation.AddScheduleAccountTermination(email, scheduleDate);
         }
+        /// <summary>
+        /// schedule a perioic recharge
+        /// </summary>
+        /// <param name="msisdn">Phone no that would be recharged.</param>
+        /// <param name="rechargeTypeId">Scheduled by customer, scheduled by parent</param>
+        /// <param name="scheduleDate">Date of the rechage</param>
+        /// <returns></returns>
+        public bool ScheduleRecharge(string msisdn,int rechargeTypeId,DateTime scheduleDate)
+        {
+            CheckDeliveryStatusOpreation checkDeliveryStatusOpreation = new CheckDeliveryStatusOpreation();
+            return checkDeliveryStatusOpreation.ScheduleRecharge(msisdn, rechargeTypeId, scheduleDate);
+
+        }
     }
 }

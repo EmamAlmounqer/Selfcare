@@ -32,6 +32,10 @@ namespace LP.WSC.DataAccess
     
         public virtual ICollection<ThresholdTransaction> ThresholdTransaction { get; set; }
         public virtual Registration Registration { get; set; }
+<<<<<<< HEAD
+        public virtual ThresholdType ThresholdType { get; set; }
+=======
+>>>>>>> 94f3ecb331e7ee119c8e6dd84460aa6318b4be3f
         public virtual Booked_Numbers Booked_Numbers { get; set; }
     }
 }
