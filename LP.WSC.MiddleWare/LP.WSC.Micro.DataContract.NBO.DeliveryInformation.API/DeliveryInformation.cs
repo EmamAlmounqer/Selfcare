@@ -279,6 +279,10 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         else
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DeliveryInProgress.ToString();
+                            if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == UPCOMING)))
+                            {
+                                GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.AssigningDriver.ToString();
+                            }
                             if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();
