@@ -110,8 +110,8 @@ namespace LP.WSC.Micro.Family
             {
                 try
                 {
-                   
-                    AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
+              
+                     AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email  });
                     if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
@@ -133,6 +133,8 @@ namespace LP.WSC.Micro.Family
                         };
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
+                            
+
                             reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
                             reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
                         }

@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
                     using (PaymentManagementOperation subscribePlansOperation = new PaymentManagementOperation())
                     {
 
-                        boolResult = new ConfirmOnlinePaymentTransactionResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };//subscribePlansOperation.ConfirmOnlinePaymentTransaction(orderId, status);
+                        boolResult = new ConfirmOnlinePaymentTransactionResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };/*subscribePlansOperation.ConfirmOnlinePaymentTransaction(orderId, status)*/;
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "Family_ConfirmOnlinePaymentTransaction");
                         //  return boolResult;
@@ -344,7 +344,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
                     {
 
 
-                        boolResult = new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };
+                        boolResult =  /*subscribePlansOperation.SubmitPlanTransactionOnlinePayment(MSISDN,CVV)*/new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransOnlinePayment");
                         //  return boolResult;

@@ -168,12 +168,12 @@ namespace LP.WSC.Micro.Extras
                     objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price) }));
 
 
-                    var priceBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
-                    var valueBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                    //var priceBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
+                    //var valueBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
 
-                    summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
-                    summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
-                    summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
+                    //summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                    //summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                 }
                 else
                 {

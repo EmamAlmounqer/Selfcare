@@ -53,9 +53,10 @@ namespace LP.WSC.Micro.Customer.API
 
             public List<NumberwithFamilyDetails>GetCustomerNumbers(int regID, out ResponseCode responseCode)
             {
+            
             List<string> numbers = new List<string>();
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
-          
+            List<Access> access = new List<Access>();
             List<NumberwithFamilyDetails> Numbers=new List<NumberwithFamilyDetails>();
 
                using (WSCEntities db = new WSCEntities())
@@ -63,10 +64,17 @@ namespace LP.WSC.Micro.Customer.API
 
                 CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive );
-                Access access = db.Access.FirstOrDefault(X => X.RegID == regID);
-                if (access != null) {
-                   
-                    numbersWitheAcces = db.Booked_Numbers.Where(y => (y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || (y.ID == access.BookedNumberID && y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                access = db.Access.Where(X => X.RegID == regID).ToList<Access>();
+                if (access != null)
+                {
+                    foreach (Access _acces in access) { 
+
+                       var numbersWitheAcces1 = db.Booked_Numbers.FirstOrDefault(y => (y.ID == _acces.BookedNumberID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1) || (y.ID == _acces.BookedNumberID && y.ReservationStatus == (int)ReservationType.autoCancel));
+                        if (numbersWitheAcces != null)
+                        {
+                            numbersWitheAcces.Add(numbersWitheAcces1);
+                        }
+                    }
                 }
                
                
@@ -105,7 +113,7 @@ namespace LP.WSC.Micro.Customer.API
                            
                             numberwithfamilyDetails.Email = registrationForAll.Email;
 
-                        if (regID == accessForAll.RegID)
+                        if (number.RegId == accessForAll.RegID  )
                         {
                             numberwithfamilyDetails.AccessTypeID = 2;
                         }
@@ -127,7 +135,7 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
 
 
-                        if (number.ID == accessForAll.BookedNumberID && regID != accessForAll.RegID)
+                        if (number.ID == accessForAll.BookedNumberID || number.RegId != accessForAll.RegID)
                         {
                             numberwithfamilyDetails.IsPrimary = false;
                         }
