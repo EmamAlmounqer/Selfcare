@@ -307,7 +307,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 //Schedule auto recharge
                                 using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
                                 {
-                                    bool scheduleResponse = client.ScheduleRecharge(MSISDN, 2, DateTime.Now.AddMonths(1)); //make the period configured based on the recharge type 
+                                    bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, DateTime.Now.AddMonths(1)); //make the period configured based on the recharge type 
                                     //TODO: log the response in the request context.
                                 }
                             }

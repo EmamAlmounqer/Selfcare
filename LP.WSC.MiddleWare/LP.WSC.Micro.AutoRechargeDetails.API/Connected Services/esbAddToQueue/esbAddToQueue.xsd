@@ -33,8 +33,7 @@
   <xs:element name="ScheduleRecharge">
     <xs:complexType>
       <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="rechargeTypeID" type="xs:int" />
+        <xs:element minOccurs="0" name="thresholdID" type="xs:int" />
         <xs:element minOccurs="0" name="scheduleDate" type="xs:dateTime" />
       </xs:sequence>
     </xs:complexType>

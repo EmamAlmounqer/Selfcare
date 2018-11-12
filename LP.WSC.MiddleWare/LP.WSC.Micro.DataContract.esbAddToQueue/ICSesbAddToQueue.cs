@@ -7,11 +7,11 @@ namespace LP.WSC.Micro.DataContract.esbAddToQueue
     public interface ICSesbAddToQueue
     {
         [OperationContract]
-        bool AddNewDeliveryToCheck(string DeliveryBookingId,string regId);
+        bool AddNewDeliveryToCheck(string DeliveryBookingId, string regId);
 
         [OperationContract]
-        bool AddScheduleAccountTermination(string email,DateTime scheduleDate);
+        bool AddScheduleAccountTermination(string email, DateTime scheduleDate);
         [OperationContract]
-        bool ScheduleRecharge(string msisdn, int rechargeTypeID, DateTime scheduleDate);
+        bool ScheduleRecharge(int thresholdID, DateTime scheduleDate);
     }
 }

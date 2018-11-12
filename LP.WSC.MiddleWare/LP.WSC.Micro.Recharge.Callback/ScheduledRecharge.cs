@@ -8,14 +8,28 @@ namespace LP.WSC.Micro.Recharge.Callback
 {
     public class ScheduledRecharge : IScheduledRecharge
     {
-        public void Recharge(string msisdn, int rechargeTypeId)
+        public void ScheduleRecharge(int thresholdID)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "msisdn", msisdn }, { "rechargeTypeId", rechargeTypeId } };
+            var param = new Dictionary<string, object> { { "thresholdID", thresholdID } };
             LP.WSC.Micro.DataContact.RechargeAccountBalance.booleanResult returnParam = new LP.WSC.Micro.DataContact.RechargeAccountBalance.booleanResult();
             try
             {
                 //TODO : create and call new method that do simply do a recharge but with option to specify the CC which might be parent or customer card.
+                // we need to make sure to retrive the threshold record by id, make sure that it is active. 
+
+
+                //if the threshold is active, schedule for next month.
+                if (false)
+                {
+                    using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
+                    {
+                        bool scheduleResponse = client.ScheduleRecharge(thresholdID, DateTime.Now.AddMonths(1)); //make the period configured based on the recharge type 
+                                                                                                                 //TODO: log the response in the request context.
+                    }
+                }
+
+
             }
             catch (FaultException ex)
             {

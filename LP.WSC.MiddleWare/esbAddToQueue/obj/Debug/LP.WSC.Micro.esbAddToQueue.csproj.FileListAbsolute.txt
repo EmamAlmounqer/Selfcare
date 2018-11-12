@@ -402,7 +402,6 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAd
 D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.csprojResolveAssemblyReference.cache
 D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.dll
 D:\SelfCare\selfcare\LP.WSC.MiddleWare\esbAddToQueue\obj\Debug\LP.WSC.Micro.esbAddToQueue.pdb
-<<<<<<< HEAD
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\Documentation.xml
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\EntityFramework.SqlServer.dll
 D:\MVP\LP.WSC.MiddleWare\esbAddToQueue\bin\WebActivatorEx.dll

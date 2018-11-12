@@ -14,6 +14,6 @@ namespace LP.WSC.Micro.Recharge.Callback
     {
         [OperationContract(IsOneWay = true, Action = "Recharge")]
         //[ReceiveContextEnabled(ManualControl = true)]
-        void Recharge(string msisdn,int rechargeTypeId);
+        void ScheduleRecharge(int thresholdID);
     }
 }
