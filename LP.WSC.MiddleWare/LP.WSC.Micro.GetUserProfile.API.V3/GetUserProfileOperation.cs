@@ -151,14 +151,14 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                         userdata.INTerminationDate = checkidstatus.INTerminationDate;
                                     }
                                 }
-                                if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
-                                {
-                                    userdata.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((customerData.Data.firstname + customerData.Data.lastname).Replace(" ", ""), user.ID);
-                                }
-                                else
-                                {
+                                //if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
+                                //{
+                                //    userdata.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((customerData.Data.firstname + customerData.Data.lastname).Replace(" ", ""), user.ID);
+                                //}
+                                //else
+                                //{
                                     userdata.RefererCode = user?.PromoCode?.Code;
-                                }
+                                //}
                                 if (user.ScheduledActionDate != null)
                                 {
                                     if (user.IsTerminationScheduled == true)

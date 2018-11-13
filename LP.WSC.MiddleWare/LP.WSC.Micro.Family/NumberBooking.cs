@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.Family
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private string DoubleDataIDs = System.Configuration.ConfigurationManager.AppSettings["DoubleDataIDs"];
-        public CommitResult commitReservation(string bookingCode, out int responseCode)
+        public CommitResult commitReservation(List<string> bookingCode, out int responseCode)
         {
             #region ----------- members ----------
             CommitResult commitResult = new CommitResult();
@@ -46,155 +46,159 @@ namespace LP.WSC.Micro.Family
             string Email = ClientContext.Instance["Email"].Trim();
             using (WSCEntities db = new WSCEntities())
             {
-                var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
-                UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
-                if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
+                foreach (string _bookingCode in bookingCode)
                 {
-                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                }
-                else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
-                {
-                    HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
-                }
-                if (bookednumbersisactive != null)
-                {
-                    HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
-                    if (registrationTbl.ChannelID.ToUpper() == "DST")
+                    var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == _bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
+                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+                    var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
+                    if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
                     {
-                        if (bookednumbersisactive.PromotionID != null)
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
-                        else
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                        HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
                     }
-                    else
+                    else if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.Recurring)
                     {
-                        if (bookednumbersisactive.PromotionID != null)
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                        else
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                        HttpClientContext.Add("DATABONUS", GetPlanById(Convert.ToInt32(Commitnumber?.PromoCode?.PromoDiscount.PlanID)).InitialValue.ToString());
                     }
-                    responseCode = 13;
-                    return commitResult;
-                }
-
-                #region ************************ fix change number error ************************
-
-                if (registrationTbl.ChannelID.ToUpper() == "DST" && registrationTbl.Booked_Numbers.Any(p => p.NumberBookingCode == bookingCode && p.ReservationStatus == (int)ReservationType.Termination) && registrationTbl.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1))
-                {
-                    responseCode = 0;
-                    HttpClientContext.Add("ResponseCode", "-1");
-                    return commitResult;
-                }
-
-                #endregion ************************ fix change number error ************************
-
-                booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regId && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
-                if (booked_numbers != null)
-                {
-                    bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
-                    if (registrationTbl.Password == null && !isSocialLogin)
+                    if (bookednumbersisactive != null)
                     {
-                        responseCode = 14;//NOT VERFIED USER
-                        return commitResult;
-                    }
-                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
-                    {
-
-                        responseCode = 7;
-                        return commitResult;
-                    }
-                    #region ---------- select email template ----------
-
-                    //string searchSmSkey = "BOOKING_MESSAGE";
-                    //string period = "";
-                    //searchSmSkey = "BOOKING_MESSAGE";
-                    //templet = getSmsTamplate(db, booked_numbers, searchSmSkey);
-                    //period = Intervalfun_GetDays(booked_numbers.VanityLevels.CommitPeriod).ToString();
-                    //templet = string.Format(templet, booked_numbers.BookedNumber, booked_numbers.NumberBookingCode, period);
-
-                    #endregion
-
-                    #region ---------------- members ------------------
-                    const int resType = (int)ReservationType.initial;
-                    const int commitResType = (int)ReservationType.commit;
-                    bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
-                    #endregion
-
-                    if (booked_numbers != null && !paymentProcessed)
-                    {
-                        #region ----------------- if reservation status is initial ------------------
-                        if (booked_numbers.ReservationStatus == resType)
+                        HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
+                        if (registrationTbl.ChannelID.ToUpper() == "DST")
                         {
-                            #region ----------------- if number is free committed directly --------------------
-                            Commit(booked_numbers, db, out MSISDN);
-                            if (booked_numbers.PromotionID != null)
+                            if (bookednumbersisactive.PromotionID != null)
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                            else
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                        }
+                        else
+                        {
+                            if (bookednumbersisactive.PromotionID != null)
                                 GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
                             else
                                 GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
-                            responseCode = 0;
-                            #endregion
                         }
+                        responseCode = 13;
+                        return commitResult;
+                    }
+
+                    #region ************************ fix change number error ************************
+
+                    if (registrationTbl.ChannelID.ToUpper() == "DST" && registrationTbl.Booked_Numbers.Any(p => p.NumberBookingCode == _bookingCode && p.ReservationStatus == (int)ReservationType.Termination) && registrationTbl.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1))
+                    {
+                        responseCode = 0;
+                        HttpClientContext.Add("ResponseCode", "-1");
+                        return commitResult;
+                    }
+
+                    #endregion ************************ fix change number error ************************
+
+                    booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode && n.RegId == regId && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                    if (booked_numbers != null)
+                    {
+                        bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
+                        if (registrationTbl.Password == null && !isSocialLogin)
+                        {
+                            responseCode = 14;//NOT VERFIED USER
+                            return commitResult;
+                        }
+                        if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
+                        {
+
+                            responseCode = 7;
+                            return commitResult;
+                        }
+                        #region ---------- select email template ----------
+
+                        //string searchSmSkey = "BOOKING_MESSAGE";
+                        //string period = "";
+                        //searchSmSkey = "BOOKING_MESSAGE";
+                        //templet = getSmsTamplate(db, booked_numbers, searchSmSkey);
+                        //period = Intervalfun_GetDays(booked_numbers.VanityLevels.CommitPeriod).ToString();
+                        //templet = string.Format(templet, booked_numbers.BookedNumber, booked_numbers.NumberBookingCode, period);
+
                         #endregion
 
-                        #region ------------------ if reservation status is committed --------------
-                        else if (booked_numbers.ReservationStatus == commitResType)
+                        #region ---------------- members ------------------
+                        const int resType = (int)ReservationType.initial;
+                        const int commitResType = (int)ReservationType.commit;
+                        bool paymentProcessed = paymentsManagement.IsPaymentProcessed(booked_numbers);
+                        #endregion
+
+                        if (booked_numbers != null && !paymentProcessed)
                         {
-                            if (booked_numbers.BookingStatus == 1)
+                            #region ----------------- if reservation status is initial ------------------
+                            if (booked_numbers.ReservationStatus == resType)
                             {
-                                HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-                                if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                    if (booked_numbers.PromotionID != null)
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                                #region ----------------- if number is free committed directly --------------------
+                                Commit(booked_numbers, db, out MSISDN);
+                                if (booked_numbers.PromotionID != null)
+                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                else
+                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                responseCode = 0;
+                                #endregion
+                            }
+                            #endregion
+
+                            #region ------------------ if reservation status is committed --------------
+                            else if (booked_numbers.ReservationStatus == commitResType)
+                            {
+                                if (booked_numbers.BookingStatus == 1)
+                                {
+                                    HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+                                    if (registrationTbl.ChannelID.ToUpper() == "DST")
+                                        if (booked_numbers.PromotionID != null)
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                                        else
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
                                     else
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                                    {
+                                        if (booked_numbers.PromotionID != null)
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                        else
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                    }
+                                    responseCode = 13;
+                                }
                                 else
                                 {
-                                    if (booked_numbers.PromotionID != null)
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                    if (registrationTbl.ChannelID.ToUpper() == "DST")
+                                        if (booked_numbers.PromotionID != null)
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                                        else
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
                                     else
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                    {
+                                        if (booked_numbers.PromotionID != null)
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                        else
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                    }
+                                    responseCode = 13;
                                 }
-                                responseCode = 13;
                             }
+                            #endregion
+                            #region ---------- if reservation status is not committed or initial --------
                             else
                             {
-                                if (registrationTbl.ChannelID.ToUpper() == "DST")
-                                    if (booked_numbers.PromotionID != null)
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
-                                    else
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
-                                else
-                                {
-                                    if (booked_numbers.PromotionID != null)
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                                    else
-                                        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
-                                }
-                                responseCode = 13;
+                                responseCode = 2;
                             }
+                            #endregion
                         }
-                        #endregion
-                        #region ---------- if reservation status is not committed or initial --------
-                        else
+                        else if (paymentProcessed)
                         {
-                            responseCode = 2;
+                            responseCode = 8;
                         }
-                        #endregion
                     }
-                    else if (paymentProcessed)
+                    else
                     {
-                        responseCode = 8;
+                        responseCode = 2;
+                        return commitResult;
                     }
+                   
                 }
-                else
-                {
-                    responseCode = 2;
-                    return commitResult;
-                }
-                return commitResult;
             }
+            return commitResult;
         }
 
         public CommitResult commitReservationForMNP(string bookingCode, string externalNumber, int Operator, out int responseCode)

@@ -434,7 +434,7 @@ namespace LP.WSC.Micro.Family
             acces.RegID = int.Parse(accessRegid);
             acces.BookedNumberID = booked_id;
             acces.AccessTypeID = 1;
-            
+            acces.TagName = "";
             db.Access.Add(acces);
             db.SaveChanges();
             }
@@ -576,11 +576,17 @@ namespace LP.WSC.Micro.Family
                 int regId = -1;
                 // string deviceID = null;
                 responseCode = 0;
-                int RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
+                //  int RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
                 //  deviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
-                if (RegidByEmail == 0)
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+                int RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
+
+                if (FatherRegidInt == RegidByEmail)
                 {
-                    regId = -1;
+                    regId = FatherRegidInt;
                 }
                 else
                 {
@@ -660,11 +666,11 @@ namespace LP.WSC.Micro.Family
                     //    db.Registration.Add(registrationTbl);
                     //    db.SaveChanges();
                     //}
-                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
-                    {
-                        responseCode = 9;
-                        return false;
-                    }
+                    //if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
+                    //{
+                    //    responseCode = 9;
+                    //    return false;
+                    //}
                     responseCode = Reserve(MSISDN, registrationTbl, registrationTbl.Email, "en", db, false, out _bookingCode, out ReservationDate, true);
                     HttpClientContext.Add("BookingCode", _bookingCode);
                     HttpClientContext.Add("BookedNumber", MSISDN);

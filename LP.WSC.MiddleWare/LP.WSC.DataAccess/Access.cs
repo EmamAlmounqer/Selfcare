@@ -18,6 +18,7 @@ namespace LP.WSC.DataAccess
         public int RegID { get; set; }
         public int BookedNumberID { get; set; }
         public int AccessTypeID { get; set; }
+        public string TagName { get; set; }
     
         public virtual AccessType AccessType { get; set; }
         public virtual Booked_Numbers Booked_Numbers { get; set; }

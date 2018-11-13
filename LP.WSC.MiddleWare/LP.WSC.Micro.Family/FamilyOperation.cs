@@ -24,13 +24,14 @@ using Newtonsoft.Json;
 namespace LP.WSC.Micro.Family
 {
     public class FamilyOperation : OperationBase
-    
+
     {
+        private string ExtendedInitialReservePeriod = ConfigurationManager.AppSettings["ExtendedInitialReservePeriod"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private ValidationMsg validationMsg = new ValidationMsg();
 
-        public CommitResult commitReservation(string bookingCode)
+        public CommitResult commitReservation(List<string> bookingCode)
         {
             CommitResult commitResult = new CommitResult();
             NumberBooking numberBookingObj = new NumberBooking();
@@ -100,8 +101,10 @@ namespace LP.WSC.Micro.Family
             return commitResult;
         }
 
-        public booleanResult Register(string Email, string lang, string ChannelID)
+        public booleanResult Register(List<string> Email, string lang, string ChannelID)
         {
+            DateTime InitialexpiryDate = Intervalfun(ExtendedInitialReservePeriod);
+            Booked_Numbers bookedNumber = new Booked_Numbers();
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
@@ -110,66 +113,98 @@ namespace LP.WSC.Micro.Family
             {
                 try
                 {
-              
-                     AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email  });
-                    if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
+                    foreach (string email in Email)
                     {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                        result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-                        return result;
-                    }
-                    reg = db.Registration.FirstOrDefault(x => x.Email == Email);
-                    if (reg == null)
-                    {
-                        reg = new Registration()
-                        {
-                            Email = Email,
-                            AcountStatus = (int)StatusCode.RegisteredInWSC,
-                            DateTime = DateTime.Now,
-                            IsActive = true,
-                            ChannelID = ChannelID,
-                           
-                            
-                        };
-                        if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
-                        {
-                            
 
-                            reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
-                            reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
+                        string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                        string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                        int FatherRegidInt = int.Parse(FatherRegid);
+                        var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+                        var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == email);
+
+                        if (checkEmail != null)
+                        {
+
+                            AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = email, accounttype = "Prepaid", contactid = FatherRegistration.CustomerID });
+                            if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                                return result;
+
+                            }
+                            reg = db.Registration.FirstOrDefault(x => x.Email == email);
+                            bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == reg.ID);
+                            bookedNumber.CRMAccountID = Int32.Parse(AddAccounts.Data.AccountNo);
+                            bookedNumber.BookingExpiryDate = InitialexpiryDate;
+                            db.SaveChanges();
                         }
+
                         else
                         {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                            result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                            return result;
+
+                            AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = email, accounttype = "PrePaid", contactid = FatherRegistration.CustomerID });
+                            // AddAccountsResponse AddAccount = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = Email,  accounttype = "PrePaid", contactid = FatherRegistration.CustomerID });
+                            if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+                            {
+                                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                                return result;
+                            }
+                            reg = db.Registration.FirstOrDefault(x => x.Email == email);
+                            if (reg == null)
+                            {
+                                reg = new Registration()
+                                {
+                                    Email = email,
+                                    AcountStatus = (int)StatusCode.RegisteredInWSC,
+                                    DateTime = DateTime.Now,
+                                    IsActive = true,
+                                    ChannelID = ChannelID,
+
+
+                                };
+                                if (AddAccounts.Data != null && AddAccounts.Data.AccountNo != null && AddAccounts.Data != null)
+                                {
+
+
+                                    reg.AccountNumber = AddAccounts.Data.AccountNo = AddAccounts.Data.AccountNo;
+                                    reg.CustomerID = FatherRegistration.CustomerID;
+                                }
+                                else
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                    result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                                    return result;
+                                }
+                                db.Registration.Add(reg);
+                            }
+                            else
+                            {
+                                reg.Email = email;
+                                reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
+                                reg.DateTime = DateTime.Now;
+                                reg.IsActive = true;
+                                reg.ChannelID = ChannelID;
+
+
+                                if (AddAccounts.Data != null && AddAccounts.Data.AccountNo != null && AddAccounts.Data != null)
+                                {
+                                    reg.AccountNumber = AddAccounts.Data.AccountNo = AddAccounts.Data.AccountNo;
+                                    reg.CustomerID = FatherRegistration.CustomerID;
+                                }
+                                else
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                                    result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
+                                    return result;
+                                }
+                            }
+
+                            db.SaveChanges();
+                            RegistarionId = reg.ID;
                         }
-                        db.Registration.Add(reg);
                     }
-                    else
-                    {
-                        reg.Email = Email;
-                        reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
-                        reg.DateTime = DateTime.Now;
-                        reg.IsActive = true;
-                        reg.ChannelID = ChannelID;
-                       
-                        
-                        if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
-                        {
-                            reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
-                            reg.CustomerID = AddCusomer.Data.ContactId = AddCusomer.Data.ContactId;
-                        }
-                        else
-                        {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddCusomer.StatusCode + " message: " + AddCusomer.Status, AddCusomer.Data);
-                            result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                            return result;
-                        }
-                    }
-                    
-                    db.SaveChanges();
-                    RegistarionId = reg.ID;
                 }
                 catch (Exception ex)
                 {
@@ -186,7 +221,7 @@ namespace LP.WSC.Micro.Family
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
                 // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
-                CommonUtilites.CallNotification("Register", null, Email);
+              //  CommonUtilites.CallNotification("Register", null, email);
             }
             HttpClientContext.Add("Email",/* DeviceID*/Email);
             result.Response = validationMsg[ResponseCode.Success].Result;
@@ -199,8 +234,8 @@ namespace LP.WSC.Micro.Family
             NumberBooking_Reservation numberBookingObj = new NumberBooking_Reservation();
             int result = 0;
             string bookingCode = string.Empty;
-           
-           // int regId = -1;
+
+            // int regId = -1;
             //if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             //{
             //    Email = ClientContext.Instance["Email"];
@@ -281,12 +316,12 @@ namespace LP.WSC.Micro.Family
             return Result;
         }
 
-        public ReservationRandomDetailsResponse ReservRandomNumber( string Email)
+        public ReservationRandomDetailsResponse ReservRandomNumber(string Email)
         {
             ReservationRandomDetailsResponse Result = new ReservationRandomDetailsResponse();
             NumberBooking_Reservation numberBookingObj = new NumberBooking_Reservation();
             int result = 0;
-           
+
             int regId = -1;
             //if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
             //{
@@ -365,5 +400,134 @@ namespace LP.WSC.Micro.Family
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;
             return Result;
         }
+
+        private DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+
+        public booleanResult SetPrimary(string MSISDN)
+        {
+            
+            List<Access> access = new List<Access>();
+            booleanResult result = new booleanResult();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    int FatherRegidInt = int.Parse(FatherRegid);
+                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+                    var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN);
+                    if(bookedNumberId==null)
+                    {
+                       
+                        result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
+                        return result;
+
+                    }
+                    else
+                    {
+                        access = db.Access.Where(x => x.RegID == FatherRegidInt).ToList<Access>();
+                        foreach (Access number in access)
+                        {
+                            if(number.BookedNumberID== bookedNumberId.ID)
+                            {
+                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.BookedNumberID);
+                                bookednumber.IsPrimary = true;
+                                db.SaveChanges();
+                            }
+                            else {
+
+                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.BookedNumberID);
+                                bookednumber.IsPrimary = false;
+                                db.SaveChanges();
+
+                            }
+                            
+                        }
+                        result.Response = validationMsg[ResponseCode.Success].Result;
+                        return result;
+
+                    }
+
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    result.Response = validationMsg[ResponseCode.LpGeneralerror].Result;
+                    return result;
+                }
+
+            }
+            return result;
+        }
+
+        public booleanResult UpdateTagName(string MSISDN, string Email, string TagName)
+        {
+            booleanResult result = new booleanResult();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+                try
+                {
+                    string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                    int FatherRegidInt = int.Parse(FatherRegid);
+                    var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit).ID;
+                   
+                        var assesRecord = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId && x.RegID == FatherRegidInt);
+                        if (assesRecord != null)
+                        {
+                            assesRecord.TagName = TagName;
+                            db.SaveChanges();
+                            result.Response = validationMsg[ResponseCode.Success].Result;
+
+                        }
+                        else
+                        {
+                            result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
+
+                        }
+
+                        return result;
+                   
+                    
+                }
+
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    result.Response = validationMsg[ResponseCode.LpGeneralerror].Result;
+                    return result;
+                }
+            }
+        }
+
     }
 }

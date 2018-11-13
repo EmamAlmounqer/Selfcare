@@ -135,15 +135,15 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
 
 
-                        if (number.ID == accessForAll.BookedNumberID || number.RegId != accessForAll.RegID)
-                        {
-                            numberwithfamilyDetails.IsPrimary = false;
-                        }
+                        //if (number.ID == accessForAll.BookedNumberID || number.RegId != accessForAll.RegID)
+                        //{
+                            numberwithfamilyDetails.IsPrimary = number.IsPrimary;
+                        //}
                         //numberwithfamilyDetails.IsPrimary = true;
 
-                        else {
-                            numberwithfamilyDetails.IsPrimary = true;
-                           }
+                        //else {
+                        //    numberwithfamilyDetails.IsPrimary = true;
+                        //   }
                       
                     
 
