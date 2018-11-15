@@ -387,14 +387,14 @@ namespace CallDeliveryAPIs.CarryDataContracts
         Carry = 1,
         Careem = 2,
     }
-  public enum DeliveryRequestStatus
+    public enum DeliveryRequestStatus
     {
         Initial = 1,
         WaitingToAssignToDelivery = 2,
-        Confirmed =3,
-        Canceled=4,
+        Confirmed = 3,
+        Canceled = 4,
         AutoCanceled = 5,
-        OldData=6
+        OldData = 6
     }
 
     public enum UIRequestStatus
@@ -404,8 +404,8 @@ namespace CallDeliveryAPIs.CarryDataContracts
         NoDriverAvailable = 3,
         CanceledByDriver = 4,
         NotOperatingInThisArea = 5,
-        DeliveryInProgress=6,
-        OutsideDeliveryTime=7,
+        DeliveryInProgress = 6,
+        OutsideDeliveryTime = 7,
         DriverArrived = 8
     }
 

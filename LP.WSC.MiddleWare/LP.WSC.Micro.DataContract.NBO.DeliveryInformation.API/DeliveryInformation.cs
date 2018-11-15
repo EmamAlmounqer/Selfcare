@@ -96,6 +96,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
             catch { }
 
             DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new DeliveryCommunicator.TrackInformationResponse();
+            DeliveryCommunicator.TripInformationResponse TripInformationResponseobj = new DeliveryCommunicator.TripInformationResponse();
             DeliveryTrackingStatus DeliveryTracking = null;
             using (WSCEntities db = new WSCEntities())
             {
@@ -188,6 +189,10 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     if (GetDataFromTrackingAPI)
                     {
                         TrackInformationResponseobj = Client.GetTrackInformation(deliveryBookingID, regId);
+
+                        if (TrackInformationResponseobj.code == "BK-0015")
+                            TripInformationResponseobj = Client.GetTripInformation(deliveryBookingID, regId);
+
                     }
                     else
                     {
@@ -205,6 +210,14 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         }
                     }
                     sw_GetTrackInformation.Stop();
+                    //if (TrackInformationResponseobj.code == "BK-0015")
+                    //{
+                    //    if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == UPCOMING)))
+                    //    {
+                    //        GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.AssigningDriver.ToString();
+                    //    }
+                    //    return GetDeliverSIMTripTrackingobj;
+                    //}
                     if (string.IsNullOrEmpty(TrackInformationResponseobj.code))
                     {
                         SaveDeliveryRequestTracking(TrackInformationResponseobj, regId);
@@ -279,6 +292,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                         else
                         {
                             GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DeliveryInProgress.ToString();
+
                             if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();

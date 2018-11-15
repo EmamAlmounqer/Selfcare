@@ -74,7 +74,7 @@ namespace LP.WSC.Core.Utilites
         // private string SENDER_EMAIL = ConfigurationManager.AppSettings.Get("EMAIL_SENDER_Address");
         private string SubjectArabic = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_AR");
         private string SubjectEnglish = ConfigurationManager.AppSettings.Get("EMAIL_SUBJECT_EN");
-
+        //private string UPCOMING = DeliveryCommunicator.del CallDeliveryAPIs.DeliverBookingStatus.UPCOMING.ToString().ToLower();
         #endregion =============== Members ================
 
 
@@ -898,6 +898,7 @@ namespace LP.WSC.Core.Utilites
                 #region CheckDeliveryInfo
                 bool enableuploaddocument = false;
                 bool IsTripEnded = false;
+                DeliveryCommunicator.TripInformationResponse tripInfo = new DeliveryCommunicator.TripInformationResponse();
                 bool isSocialLogin = false;
                 if (ClientContext.Instance != null && !string.IsNullOrEmpty(ClientContext.Instance["IsSocialLogin"]) && Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]))
                 {
@@ -916,6 +917,7 @@ namespace LP.WSC.Core.Utilites
                                 try
                                 {
                                     IsTripEnded = Client.IsTripEnded(delivery.CareemBookingID, RegId);
+                                    tripInfo = Client.GetTripInformation(delivery.CareemBookingID, RegId);
                                 }
                                 catch (Exception ex)
                                 {
@@ -940,7 +942,7 @@ namespace LP.WSC.Core.Utilites
                         {
                             case (int)FlowStatusFlags.NumberSelected:
                                 //// check on expiryDate
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now) )
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1003,6 +1005,13 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
+                            case (int)FlowStatusFlags.IsDeliveryRequested:
+                                if ((tripInfo.status.ToUpper() == "UPCOMING"))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
                             case (int)FlowStatusFlags.DeliveryInProgress:
 
                                 if (!IsTripEnded && delivery != null)
@@ -1011,6 +1020,7 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
+
                             case (int)FlowStatusFlags.DeliveryArrived:
 
                                 if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
@@ -1143,9 +1153,9 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
-                               default:
-                                if(db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
-                                  flowStatusFlags.Add(item.FlagsName, true);
+                            default:
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                    flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -2079,9 +2089,11 @@ namespace LP.WSC.Core.Utilites
         IsPlanPaid = 23,
         [EnumMember]
         IsCreditCardSkipped = 24,
-       
-        
- 
+        [EnumMember]
+        IsDeliveryRequested = 27,
+
+
+
     }
     public enum ScannedDocumentPageID
     {
