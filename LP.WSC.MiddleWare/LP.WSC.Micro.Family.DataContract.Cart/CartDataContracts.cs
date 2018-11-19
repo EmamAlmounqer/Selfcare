@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.DataContract.Cart
         [DataMember]
         public string Name { set; get; }
         [DataMember]
-        public string Number { set; get; }
+        public string MSISDN { set; get; }
         [DataMember]
         public decimal NumberPrice { set; get; }
         [DataMember]
@@ -35,7 +35,10 @@ namespace LP.WSC.Micro.DataContract.Cart
         public bool IsMonthlyTopup { set; get; }
         [DataMember]
         public int VanityId { set; get; }
+        [DataMember]
+        public string BookingCode { set; get; }
     }
+
 
     public class CartTotal
     {

@@ -675,38 +675,36 @@
     <Service Include="{508349B6-6B84-4DF5-91F0-309BEEBAD82D}" />
   </ItemGroup>
   <ItemGroup>
-    <EntityDeploy Include="WSCModel.edmx">
-      <Generator>EntityModelCodeGenerator</Generator>
-      <LastGenOutput>WSCModel.Designer.cs</LastGenOutput>
-    </EntityDeploy>
-  </ItemGroup>
-  <ItemGroup>
     <None Include="App.Config">
       <SubType>Designer</SubType>
     </None>
     <None Include="packages.config" />
-    <None Include="WSCModel.Context.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>WSCModel.edmx</DependentUpon>
-      <LastGenOutput>WSCModel.Context.cs</LastGenOutput>
-    </None>
-    <None Include="WSCModel.edmx.diagram">
-      <DependentUpon>WSCModel.edmx</DependentUpon>
-    </None>
-    <None Include="WSCModel.tt">
-      <Generator>TextTemplatingFileGenerator</Generator>
-      <DependentUpon>WSCModel.edmx</DependentUpon>
-      <LastGenOutput>WSCModel.cs</LastGenOutput>
-    </None>
     <EntityDeploy Include="_DWHStagingData.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
       <LastGenOutput>_DWHStagingData.Designer.cs</LastGenOutput>
     </EntityDeploy>
+    <EntityDeploy Include="WSCModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>WSCModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="WSCModel.edmx.diagram">
+      <DependentUpon>WSCModel.edmx</DependentUpon>
+    </None>
     <None Include="_DWHStagingData.edmx.diagram">
       <DependentUpon>_DWHStagingData.edmx</DependentUpon>
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="WSCModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>WSCModel.edmx</DependentUpon>
+      <LastGenOutput>WSCModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="WSCModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>WSCModel.edmx</DependentUpon>
+      <LastGenOutput>WSCModel.cs</LastGenOutput>
+    </Content>
     <Content Include="_DWHStagingData.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>_DWHStagingData.edmx</DependentUpon>

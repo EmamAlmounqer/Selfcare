@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             {
                 int response = -1;
                 AutoRechargeDetails autoRechargeDetails = new AutoRechargeDetails();
-                result.Response.IsSuccess = autoRechargeDetails.SetScheduleRechargeDetails(MSISDN, amount, Convert.ToInt32(ClientContext.Instance["RegId"]), out response);
+                result.Response.IsSuccess = autoRechargeDetails.SetScheduleRechargeDetails(MSISDN, amount, out response);
                 if (result.Response.IsSuccess = true && response == 0)
                 {
                     result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ReferenceGroup xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" ID="924285f8-b705-411c-94a5-c350d2eee819" xmlns="urn:schemas-microsoft-com:xml-wcfservicemap">
+  <ClientOptions>
+    <GenerateAsynchronousMethods>false</GenerateAsynchronousMethods>
+    <GenerateTaskBasedAsynchronousMethod>true</GenerateTaskBasedAsynchronousMethod>
+    <EnableDataBinding>true</EnableDataBinding>
+    <ExcludedTypes />
+    <ImportXmlTypes>false</ImportXmlTypes>
+    <GenerateInternalTypes>false</GenerateInternalTypes>
+    <GenerateMessageContracts>false</GenerateMessageContracts>
+    <NamespaceMappings />
+    <CollectionMappings />
+    <GenerateSerializableTypes>true</GenerateSerializableTypes>
+    <Serializer>Auto</Serializer>
+    <UseSerializerForFaults>true</UseSerializerForFaults>
+    <ReferenceAllAssemblies>true</ReferenceAllAssemblies>
+    <ReferencedAssemblies />
+    <ReferencedDataContractTypes />
+    <ServiceContractMappings />
+  </ClientOptions>
+  <MetadataSources>
+    <MetadataSource Address="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc" Protocol="http" SourceId="1" />
+  </MetadataSources>
+  <Metadata>
+    <MetadataFile FileName="esbAddToQueue.disco" MetadataType="Disco" ID="29e2e79f-e7e1-401b-bc22-2cb4e97687b6" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?disco" />
+    <MetadataFile FileName="SCesbAddToQueue.wsdl" MetadataType="Wsdl" ID="76e9fd67-2ef2-403a-b2a9-44089dbb57af" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?wsdl" />
+    <MetadataFile FileName="esbAddToQueue.xsd" MetadataType="Schema" ID="223d9bd8-be74-4f29-a7ce-2765d810a387" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?xsd=xsd0" />
+    <MetadataFile FileName="esbAddToQueue1.xsd" MetadataType="Schema" ID="b4560e43-34c4-4db1-a50c-fd75e90b9620" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.esbAddToQueue/esbAddToQueue.svc?xsd=xsd1" />
+  </Metadata>
+  <Extensions>
+    <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />
+    <ExtensionFile FileName="configuration.svcinfo" Name="configuration.svcinfo" />
+  </Extensions>
+</ReferenceGroup>

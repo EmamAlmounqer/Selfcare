@@ -28,10 +28,10 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.esbAddToQueue {
         System.Threading.Tasks.Task<bool> AddScheduleAccountTerminationAsync(string email, System.DateTime scheduleDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICSesbAddToQueue/ScheduleRecharge", ReplyAction="http://tempuri.org/ICSesbAddToQueue/ScheduleRechargeResponse")]
-        bool ScheduleRecharge(string msisdn, int rechargeTypeID, System.DateTime scheduleDate);
+        bool ScheduleRecharge(int thresholdID, System.DateTime scheduleDate);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICSesbAddToQueue/ScheduleRecharge", ReplyAction="http://tempuri.org/ICSesbAddToQueue/ScheduleRechargeResponse")]
-        System.Threading.Tasks.Task<bool> ScheduleRechargeAsync(string msisdn, int rechargeTypeID, System.DateTime scheduleDate);
+        System.Threading.Tasks.Task<bool> ScheduleRechargeAsync(int thresholdID, System.DateTime scheduleDate);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -77,12 +77,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API.esbAddToQueue {
             return base.Channel.AddScheduleAccountTerminationAsync(email, scheduleDate);
         }
         
-        public bool ScheduleRecharge(string msisdn, int rechargeTypeID, System.DateTime scheduleDate) {
-            return base.Channel.ScheduleRecharge(msisdn, rechargeTypeID, scheduleDate);
+        public bool ScheduleRecharge(int thresholdID, System.DateTime scheduleDate) {
+            return base.Channel.ScheduleRecharge(thresholdID, scheduleDate);
         }
         
-        public System.Threading.Tasks.Task<bool> ScheduleRechargeAsync(string msisdn, int rechargeTypeID, System.DateTime scheduleDate) {
-            return base.Channel.ScheduleRechargeAsync(msisdn, rechargeTypeID, scheduleDate);
+        public System.Threading.Tasks.Task<bool> ScheduleRechargeAsync(int thresholdID, System.DateTime scheduleDate) {
+            return base.Channel.ScheduleRechargeAsync(thresholdID, scheduleDate);
         }
     }
 }

@@ -7,7 +7,7 @@ using System.ServiceModel.Channels;
 
 namespace LP.WSC.Micro.NBO.esbAddToQueue
 {
-    public class CheckDeliveryStatusOpreation
+    public class ESBOpreation
     {
         public bool AddNewDeliveryToCheck(string deliverybookingID,string regId)
         {
@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             return true;
         }
 
-        public bool ScheduleRecharge(string msisdn,int rechargeTypeID, DateTime scheduleDate)
+        public bool ScheduleRecharge(int thresholdID, DateTime scheduleDate)
         {
             MessageSession message = null;
             OperationContextScope scope = null;
@@ -44,7 +44,7 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             property.ScheduledEnqueueTimeUtc = scheduleDate.ToUniversalTime();
             //property.MessageId = email;
             OperationContext.Current.OutgoingMessageProperties.Add(BrokeredMessageProperty.Name, property);
-            channel.Recharge(msisdn, rechargeTypeID);
+            channel.ScheduleRecharge(thresholdID);
             ((IChannel)channel).Close();
             return true;
         }

@@ -13,6 +13,6 @@ namespace LP.WSC.Micro.DataContract.CallBackService
     {
         [OperationContract(IsOneWay = true, Action = "Recharge")]
         //[ReceiveContextEnabled(ManualControl = true)]
-        void Recharge(string msisdn, int rechargeTypeId);
+        void ScheduleRecharge(int thresholdID);
     }
 }

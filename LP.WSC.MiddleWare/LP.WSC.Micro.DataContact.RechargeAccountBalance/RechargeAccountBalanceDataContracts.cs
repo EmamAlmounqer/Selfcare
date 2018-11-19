@@ -50,7 +50,8 @@ namespace LP.WSC.Micro.DataContact.RechargeAccountBalance
         PayPostPaidBill = 6,
         IncreaseCreditLimit = 7,
         VerifyCC = 8,
-        ExchangePP = 9
+        ExchangePP = 9,
+        TopUpForSubAccount = 10
 
     }
 

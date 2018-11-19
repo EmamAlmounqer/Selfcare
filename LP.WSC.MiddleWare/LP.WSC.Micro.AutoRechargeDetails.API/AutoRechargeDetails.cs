@@ -9,6 +9,7 @@ using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.wsPaymentGateWay;
 using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
 
 namespace LP.WSC.Micro.AutoRechargeDetails.API
 {
@@ -250,17 +251,27 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 return resultFinal;
             }
         }
-        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount, int RegId, out int response)
+        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount,  out int response)
         {
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             Threshold objThreshold = new Threshold();
             bool resultFinal = false;
-            if (!MSISDN.StartsWith(COUNTRY_CODE)) { MSISDN = COUNTRY_CODE + MSISDN; }
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
             using (WSCEntities db = new WSCEntities())
             {
-                var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.RegId == RegId);
-                if (Booked_Numbers != null)
+
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3) && x.BookingStatus == 1 || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
+                int RegId = (int)RegIdForMSISDN.RegId;
+                var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x =>( x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1) && x.RegId == RegId);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
+                if ((Booked_Numbers != null && access!=null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {
                     response = -1;
                     List<string> strList = WhiteListNumber.Split(',').ToList();
@@ -275,9 +286,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    if (db.UserCreditCard.Any(x => x.RegID == Booked_Numbers.RegId && x.IsActive && x.PaymentType == 1))
+                    if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
                     {
-                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
                         if (ExpiredCreditCard == 3)
                         {
@@ -295,7 +306,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     RegId = RegId,
                                     Amount = amount,
                                     MinimumRechargeBalance = 0,
-                                    IsActive = 1,
+                                    IsActive = 0,
                                     LastUpdate = DateTime.Now,
                                     CardId = userCreditCard.CreditID,
                                     TypeID = 2,
@@ -307,7 +318,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 //Schedule auto recharge
                                 using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
                                 {
-                                    bool scheduleResponse = client.ScheduleRecharge(MSISDN, 2, DateTime.Now.AddMonths(1)); //make the period configured based on the recharge type 
+                                    bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, DateTime.Now.AddMonths(1)); //make the period configured based on the recharge type 
                                     //TODO: log the response in the request context.
                                 }
                             }

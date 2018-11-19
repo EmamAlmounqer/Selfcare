@@ -29,8 +29,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
             int scheduledaction = 0;
             LoginDatav2 logindata = new LoginDatav2();
             string msisdn = string.Empty;
-            string ownerN=null;
-            string onerE=null;
+            string OwnerN = null;
+            string OWnerE = null;
             int regId = -1;
             try
             {
@@ -64,17 +64,18 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
                         userdata = new UserProfileDataV2();
-                        Access Accse = db.Access.FirstOrDefault(z => z.RegID == user.ID);
+                        int bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID).ID;
+                        Access Accse = db.Access.FirstOrDefault(z => z.RegID == user.ID && z.BookedNumberID == bookedNumber);
                         if (Accse == null)
                         {
-                            ownerN = user.PrimaryMSISDN;
-                            onerE = user.Email;
+                            OwnerN = user.PrimaryMSISDN;
+                            OWnerE = user.Email;
                         }
                         else
                         {
                             Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Accse.RegID);
-                            ownerN= regidOwner.PrimaryMSISDN;
-                            onerE = regidOwner.Email;
+                            OwnerN = regidOwner.PrimaryMSISDN;
+                            OWnerE = regidOwner.Email;
 
                         }
                         userdata.EmailAddress = email;
@@ -87,8 +88,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         userdata.FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData);
                         userdata.FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData);
 
-                        userdata.OwnerEmail = onerE;
-                        userdata.OwnerName = ownerN;
+                        userdata.OwnerEmail = OWnerE;
+                        userdata.OwnerName = OwnerN;
 
 
 
@@ -150,14 +151,14 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                         userdata.INTerminationDate = checkidstatus.INTerminationDate;
                                     }
                                 }
-                                if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
-                                {
-                                    userdata.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((customerData.Data.firstname + customerData.Data.lastname).Replace(" ", ""), user.ID);
-                                }
-                                else
-                                {
+                                //if (user.RefererCode == null && userdata.FlowStatus == (int)FlowStatus.SIMActivated)
+                                //{
+                                //    userdata.RefererCode = CommonUtilites.GenerateRefererCodeAndSave((customerData.Data.firstname + customerData.Data.lastname).Replace(" ", ""), user.ID);
+                                //}
+                                //else
+                                //{
                                     userdata.RefererCode = user?.PromoCode?.Code;
-                                }
+                                //}
                                 if (user.ScheduledActionDate != null)
                                 {
                                     if (user.IsTerminationScheduled == true)

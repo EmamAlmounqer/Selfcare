@@ -15,6 +15,9 @@ using System.ServiceModel;
 using System.Runtime.Remoting.Messaging;
 using LP.WSC.Core.POPlanServices;
 using LP.WSC.Core.ExternalProductAPIs;
+using RestSharp;
+using Newtonsoft.Json;
+using System.Configuration;
 
 namespace LP.WSC.Micro.Family
 {
@@ -39,6 +42,7 @@ namespace LP.WSC.Micro.Family
         {
             reservationDate = string.Empty;
             _bookingCode = string.Empty;
+            int regId = -1;
             if (string.IsNullOrEmpty(MSISDN))
             {
                 responseCode = 14;
@@ -61,6 +65,49 @@ namespace LP.WSC.Micro.Family
             MSISDN_returnFromNobill = "0" + MSISDN_returnFromNobill;
             using (WSCEntities db = new WSCEntities())
             {
+
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+                var RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email);
+                if (RegidByEmail == null)
+                {
+                    responseCode = 7;
+                    return false;
+                }
+                else if (FatherRegidInt == RegidByEmail.ID)
+                {
+                    regId = FatherRegidInt;
+                }
+                else
+                {
+                    regId = RegidByEmail.ID;
+                }
+
+                var CheckingNumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
+                if (CheckingNumbers != null && FatherRegidInt != regId)
+                {
+                    IRestResponse response = null;
+                    RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    request.AddParameter("MSISDN", CheckingNumbers.BookedNumber, ParameterType.QueryString);
+                    
+
+                    response = client1.Execute(request);
+
+                    var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                    dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                }
+
                 Booked_Numbers BookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && (p.ReservationStatus == (int)ReservationType.initial || p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.InitialToChangeNumber));
                 if (BookedNumber != null && (BookedNumber.ReservationStatus == (int)ReservationType.initial || BookedNumber.ReservationStatus == (int)ReservationType.InitialToChangeNumber))
                 {
@@ -73,13 +120,7 @@ namespace LP.WSC.Micro.Family
                     return false;
                 }
 
-                int RegId = -1;
-                string DeviceID = null;
-
-                RegId = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
-
-
-                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId);
+                Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (registrationTbl != null)
                 {
                     if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbers)
@@ -107,7 +148,7 @@ namespace LP.WSC.Micro.Family
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                 {
                     //  DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id");
-                    registrationTbl = db.Registration.FirstOrDefault(x => x.ID == RegId && string.IsNullOrEmpty(x.Email));
+                    registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId && string.IsNullOrEmpty(x.Email));
                     if (registrationTbl == null)
                     {
                         registrationTbl = new Registration
@@ -409,33 +450,39 @@ namespace LP.WSC.Micro.Family
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
             booked_numbers.VanityLevelId = numberResponse.Number.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
-            if (productList.FirstOrDefault().ProductCode.ToString() == null)
-            {
-                booked_numbers.ProductCode = "2";
-            }
-            else
-            {
-                booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-            }
+            //if (productList.FirstOrDefault().ProductCode.ToString() == null)
+            //{
+            //    booked_numbers.ProductCode = "2";
+            //}
+            //else
+            //{
+            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+            //}
             // booked_numbers.ProductCode = productList.FirstOrDefault().ToString();
             db.Booked_Numbers.Add(booked_numbers);
-
+            booked_numbers.Registration.ProductCode = booked_numbers.ProductCode;
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{
             //    //ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
+
             string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
             string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
+            if (int.Parse(accessRegid) != registration.ID)
+            {
+                int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
+                Access acces = new Access();
+                acces.RegID = int.Parse(accessRegid);
+                acces.BookedNumberID = booked_id;
+                acces.AccessTypeID = 1;
+                acces.TagName = "";
+                db.Access.Add(acces);
+                db.SaveChanges();
+            }
 
-            int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID).ID;
-            Access acces = new Access();
-            acces.RegID = int.Parse(accessRegid);
-            acces.BookedNumberID = booked_id;
-            acces.AccessTypeID = 1;
+           
 
-            db.Access.Add(acces);
-            db.SaveChanges();
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
@@ -574,17 +621,49 @@ namespace LP.WSC.Micro.Family
                 int regId = -1;
                 // string deviceID = null;
                 responseCode = 0;
-                int RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
+                //  int RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email).ID;
                 //  deviceID = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
-                if (RegidByEmail == 0)
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+                var RegidByEmail = db.Registration.FirstOrDefault(x => x.Email == Email);
+                if (RegidByEmail == null)
                 {
-                    regId = -1;
+                    responseCode = 7;
+                    return false;
+                }
+                else if (FatherRegidInt == RegidByEmail.ID)
+                {
+                    regId = FatherRegidInt;
                 }
                 else
                 {
-                    regId = RegidByEmail;
+                    regId = RegidByEmail.ID;
                 }
 
+                var CheckingNumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                //Checking If the Customer Not The owner Have Other Number Initial or Committed in the database 
+                if (CheckingNumbers != null && FatherRegidInt != regId)
+                {
+                    IRestResponse response = null;
+                    RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                    request.AddParameter("MSISDN", CheckingNumbers.BookedNumber, ParameterType.QueryString);
+                   
+
+                    response = client1.Execute(request);
+
+                    var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                    dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                }
                 if (!string.IsNullOrEmpty(Email) || regId != -1)
                 {
                     List<Booked_Numbers> accountRecoveryNumbers = db.Booked_Numbers.Where(p => p.RegId == regId && p.BookingStatus == 2 && p.Registration.AccountStatus == (int)AccountStatus.AccountRecovery).ToList();
@@ -658,11 +737,11 @@ namespace LP.WSC.Micro.Family
                     //    db.Registration.Add(registrationTbl);
                     //    db.SaveChanges();
                     //}
-                    if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
-                    {
-                        responseCode = 9;
-                        return false;
-                    }
+                    //if (registrationTbl.Booked_Numbers.Count(x => x.ReservationStatus == (int)ReservationType.commit) >= MaximumCountOfCommitReservedNumbers)
+                    //{
+                    //    responseCode = 9;
+                    //    return false;
+                    //}
                     responseCode = Reserve(MSISDN, registrationTbl, registrationTbl.Email, "en", db, false, out _bookingCode, out ReservationDate, true);
                     HttpClientContext.Add("BookingCode", _bookingCode);
                     HttpClientContext.Add("BookedNumber", MSISDN);

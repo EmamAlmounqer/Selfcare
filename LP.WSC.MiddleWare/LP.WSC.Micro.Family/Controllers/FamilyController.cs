@@ -11,6 +11,7 @@ using System.ServiceModel;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.Family.DataContract;
 
+
 namespace LP.WSC.Micro.Family.Controllers
 {
     [RoutePrefix("")]
@@ -18,13 +19,16 @@ namespace LP.WSC.Micro.Family.Controllers
     {
         [Route("Register")]
         [HttpPost]
-        public booleanResult Register(string Email, string lang, string ChannelID)
+        public booleanResult Register(string Email)
         {
+            string lang = "en";
+            string ChannelID = HttpClientContext.Get("ChannelID");
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("Email", Email);
             param.Add("lang", lang ?? string.Empty);
             param.Add("ChannelID", ChannelID ?? string.Empty);
+
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -304,11 +308,11 @@ namespace LP.WSC.Micro.Family.Controllers
 
         [Route("RemoveBooking")]
         [HttpPost]
-        public booleanResult RemoveBooking(string MSISDN, string Email)
+        public booleanResult RemoveBooking(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
-            param.Add("Email", Email);
+           // param.Add("Email", Email);
             param.Add("MSISDN", MSISDN ?? string.Empty);
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -320,7 +324,8 @@ namespace LP.WSC.Micro.Family.Controllers
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "RemoveBooking");
-                    returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
+                    returnParam = wscOperation.RemoveBooking(MSISDN);
+                    // returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
                     // return returnParam;
 
                 }
@@ -351,6 +356,7 @@ namespace LP.WSC.Micro.Family.Controllers
                     return returnParam;
                 }
             }
+        
         }
 
         [Route("UpdateTagName")]
@@ -372,7 +378,7 @@ namespace LP.WSC.Micro.Family.Controllers
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "FamilyUpdateTagName");
-                    returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
+                    returnParam = wscOperation.UpdateTagName(MSISDN, Email, TagName);
                     // return returnParam;
 
                 }
@@ -404,5 +410,113 @@ namespace LP.WSC.Micro.Family.Controllers
                 }
             }
         }
+
+        [Route("SetPrimary")]
+        [HttpPost]
+        public booleanResult SetPrimary(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN ?? string.Empty);
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (FamilyOperation opration = new FamilyOperation())
+                    {
+                        returnParam = opration.SetPrimary(MSISDN);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "commitReservation");
+                        //return returnParam;
+                    }
+                }
+
+
+                catch (Exception ex)
+
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = returnParam.Response;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    //booleanResult result = new booleanResult();
+                    //LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //return result;
+
+
+                }
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [Route("RequestTopUP")]
+        [HttpPost]
+        public booleanResult RequestTopUP(string MSISDN,int Amount)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>();
+            param.Add("MSISDN", MSISDN ?? string.Empty);
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (FamilyOperation opration = new FamilyOperation())
+                    {
+                        returnParam = opration.RequestTopUP(MSISDN, Amount);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "commitReservation");
+                        //return returnParam;
+                    }
+                }
+
+
+                catch (Exception ex)
+
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = returnParam.Response;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    //booleanResult result = new booleanResult();
+                    //LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //return result;
+
+
+                }
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+
+
+
     }
 }

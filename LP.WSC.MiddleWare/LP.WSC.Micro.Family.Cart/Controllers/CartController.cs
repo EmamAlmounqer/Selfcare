@@ -42,22 +42,26 @@ namespace LP.WSC.Micro.Family.Cart.Controllers
                         SimCards = new List<FamilySimCard> {
                             new FamilySimCard {
                                 Name = "Athena",
-                                Number = "0575564488",
+                                MSISDN = "966575564488",
+                                BookingCode="5V5EY2MJEY",
                                 NumberPrice = 1000,
                                 Allowance = 1240,
                                 total =2240,
                                 IsMonthlyTopup=false,
-                                VanityId = 3
+                                VanityId = 3,
+                               
 
     },
                             new FamilySimCard {
                                 Name = "Sameera",
-                                Number = "0575561645",
+                                MSISDN = "966575561645",
+                                BookingCode="WC3CCEQNRY",
                                 NumberPrice = 0,
                                 Allowance = 1000,
                                 total =1000,
                                 IsMonthlyTopup=false,
-                                VanityId = 1
+                                VanityId = 1,
+                               
                             }
                         },
                         Response = new ResponseResult { Code = 8, IsSuccess = true }

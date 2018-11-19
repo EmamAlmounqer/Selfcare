@@ -89,33 +89,33 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
             List<Booked_Numbers> externalNumbers = new List<Booked_Numbers>();
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
             List<Booked_Numbers> _externalNumbersAccess = new List<Booked_Numbers>();
-           
+
 
             bool isCustomerAssisted = false;
             using (WSCEntities context = new WSCEntities())
             {
-               
+
                 numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && x.ReservationStatus == (int)resType && x.BookingExpiryDate > DateTime.Now) || (x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1)).ToList<Booked_Numbers>();
-                Access numbersforAccess = context.Access.FirstOrDefault(z => z.RegID == RegId);
+                List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                 if (numbersforAccess != null)
                 {
-                    numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => (y.ID == numbersforAccess.BookedNumberID && y.ReservationStatus == (int)resType && y.BookingExpiryDate > DateTime.Now) || (y.ID == numbersforAccess.BookedNumberID && y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && y.BookingStatus == 1)).ToList<Booked_Numbers>();
+                    numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => (numbersforAccess.Contains(y.ID) && y.ReservationStatus == (int)resType && y.BookingExpiryDate > DateTime.Now) ||   (numbersforAccess.Contains(y.ID) && y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && y.BookingStatus == 1)).ToList<Booked_Numbers>();
                     numbers.AddRange(numbersWitheAcces);
                 }
-               
+
                 externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
-                Access externalNumbersAccess = context.Access.FirstOrDefault(z => z.RegID == RegId);
+                List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                 if (externalNumbersAccess != null)
                 {
-                    _externalNumbersAccess = context.Booked_Numbers.Where(y=> y.ID == externalNumbersAccess.BookedNumberID && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
+                    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
                     externalNumbers.AddRange(_externalNumbersAccess);
                 }
-               
+
                 if (!context.UserCreditCard.Any(p => p.RegID == RegId && p.IsActive) && numbers.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1))
                 {
                     isCustomerAssisted = true;
                 }
-                
+
             }
 
             List<BookedNumberOldV2> response = new List<BookedNumberOldV2>();
@@ -160,7 +160,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
                     OperatorId = operatorId,
-                    Email=number.Email
+                    Email = number.Email
                     //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
 
@@ -202,17 +202,17 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
             using (WSCEntities context = new WSCEntities())
             {
                 numbers = context.Booked_Numbers.Include("Registration").Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && x.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
-                Access numbersforAccess = context.Access.FirstOrDefault(z => z.RegID == RegId);
+                List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                 if (numbersforAccess != null)
                 {
-                    numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => y.ID == numbersforAccess.BookedNumberID && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
+                    numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
                     numbers.AddRange(numbersWitheAcces);
                 }
                 externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
-                Access externalNumbersAccess = context.Access.FirstOrDefault(z => z.RegID == RegId);
+                List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                 if (externalNumbersAccess != null)
                 {
-                    _externalNumbersAccess = context.Booked_Numbers.Where(y => y.ID == externalNumbersAccess.BookedNumberID && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
+                    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
                     externalNumbers.AddRange(_externalNumbersAccess);
                 }
             }
@@ -248,7 +248,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     InTransferTo = inTransferTo,
                     MNPRecentStatus = recentMNPStatus,
                     OperatorId = operatorId,
-                    Email=number.Email
+                    Email = number.Email
                     //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
 
@@ -590,10 +590,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
             using (WSCEntities context = new WSCEntities())
             {
                 externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
-                Access externalNumbersAccess = context.Access.FirstOrDefault(z => z.RegID == RegId);
+                List<int> externalNumbersAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                 if (externalNumbersAccess != null)
                 {
-                    _externalNumbersAccess = context.Booked_Numbers.Where(y => y.ID == externalNumbersAccess.BookedNumberID  && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
+                    _externalNumbersAccess = context.Booked_Numbers.Where(y => externalNumbersAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && y.BookingExpiryDate > DateTime.Now).ToList();
                     externalNumbers.AddRange(_externalNumbersAccess);
                 }
                 foreach (int reservationType in ListIDs)
@@ -601,10 +601,10 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     status = (LP.WSC.Core.Utilites.ReservationType)reservationType;
                     List<Booked_Numbers> numbers = new List<Booked_Numbers>();
                     numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && x.ReservationStatus == (int)status)).ToList<Booked_Numbers>();
-                    Access numbersforAccess = context.Access.FirstOrDefault(z => z.RegID == RegId);
+                    List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                     if (numbersforAccess != null)
                     {
-                        numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => (y.RegId == RegId && y.ReservationStatus == (int)status)).ToList<Booked_Numbers>();
+                        numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => (numbersforAccess.Contains(y.ID) && y.ReservationStatus == (int)status)).ToList<Booked_Numbers>();
                         numbers.AddRange(numbersWitheAcces);
                     }
 
@@ -650,7 +650,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                             InTransferTo = inTransferTo,
                             OperatorId = operatorId,
                             Email = number.Email
-                            
+
                             //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                         };
                         foreach (Booked_Numbers item in externalNumbers)
