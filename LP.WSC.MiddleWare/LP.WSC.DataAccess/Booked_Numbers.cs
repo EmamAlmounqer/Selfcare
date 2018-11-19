@@ -75,7 +75,6 @@ namespace LP.WSC.DataAccess
         public virtual City City1 { get; set; }
         public virtual IDType IDType1 { get; set; }
         public virtual Nationality Nationality1 { get; set; }
-        public virtual ServicePayment ServicePayment { get; set; }
         public virtual PromoCode PromoCode { get; set; }
         public virtual Province Province1 { get; set; }
         public virtual Registration Registration { get; set; }
@@ -92,5 +91,6 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
+        public virtual ServicePayment ServicePayment { get; set; }
     }
 }
