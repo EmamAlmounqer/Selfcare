@@ -812,6 +812,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ACCOUNT_DEPOSIT = 31,
+
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TopUpForSubAccount = 32,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]

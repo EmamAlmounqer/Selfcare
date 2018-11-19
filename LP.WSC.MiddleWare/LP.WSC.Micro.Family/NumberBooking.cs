@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.Family
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private string DoubleDataIDs = System.Configuration.ConfigurationManager.AppSettings["DoubleDataIDs"];
-        public CommitResult commitReservation(List<string> bookingCode, out int responseCode)
+        public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
             #region ----------- members ----------
             CommitResult commitResult = new CommitResult();
@@ -42,15 +42,23 @@ namespace LP.WSC.Micro.Family
             string templet = string.Empty;
             #endregion
 
-            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            string Email = ClientContext.Instance["Email"].Trim();
+           // int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+           // string Email = ClientContext.Instance["Email"].Trim();
             using (WSCEntities db = new WSCEntities())
             {
-                foreach (string _bookingCode in bookingCode)
-                {
-                    var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == _bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
-                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
+
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                
+
+                    var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                    int regid = (Int32)bookingNumber.RegId;
+                    var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regid);
+                    UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == FatherRegidInt);
+                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID);
+                if(access!=null || bookingNumber.RegId == FatherRegidInt) { 
                     var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
                     if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.PromoDiscountType.RefererCode)
                     {
@@ -66,16 +74,16 @@ namespace LP.WSC.Micro.Family
                         if (registrationTbl.ChannelID.ToUpper() == "DST")
                         {
                             if (bookednumbersisactive.PromotionID != null)
-                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regid);
                             else
-                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regid);
                         }
                         else
                         {
                             if (bookednumbersisactive.PromotionID != null)
-                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regid);
                             else
-                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regid);
                         }
                         responseCode = 13;
                         return commitResult;
@@ -83,7 +91,7 @@ namespace LP.WSC.Micro.Family
 
                     #region ************************ fix change number error ************************
 
-                    if (registrationTbl.ChannelID.ToUpper() == "DST" && registrationTbl.Booked_Numbers.Any(p => p.NumberBookingCode == _bookingCode && p.ReservationStatus == (int)ReservationType.Termination) && registrationTbl.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1))
+                    if (registrationTbl.ChannelID.ToUpper() == "DST" && registrationTbl.Booked_Numbers.Any(p => p.NumberBookingCode == bookingCode && p.ReservationStatus == (int)ReservationType.Termination) && registrationTbl.Booked_Numbers.Any(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1))
                     {
                         responseCode = 0;
                         HttpClientContext.Add("ResponseCode", "-1");
@@ -92,7 +100,7 @@ namespace LP.WSC.Micro.Family
 
                     #endregion ************************ fix change number error ************************
 
-                    booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == _bookingCode && n.RegId == regId && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                    booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regid && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                     if (booked_numbers != null)
                     {
                         bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
@@ -132,9 +140,9 @@ namespace LP.WSC.Micro.Family
                                 #region ----------------- if number is free committed directly --------------------
                                 Commit(booked_numbers, db, out MSISDN);
                                 if (booked_numbers.PromotionID != null)
-                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regid);
                                 else
-                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regid);
                                 responseCode = 0;
                                 #endregion
                             }
@@ -148,15 +156,15 @@ namespace LP.WSC.Micro.Family
                                     HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                                     if (registrationTbl.ChannelID.ToUpper() == "DST")
                                         if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regid);
                                         else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regid);
                                     else
                                     {
                                         if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regid);
                                         else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regid);
                                     }
                                     responseCode = 13;
                                 }
@@ -164,15 +172,15 @@ namespace LP.WSC.Micro.Family
                                 {
                                     if (registrationTbl.ChannelID.ToUpper() == "DST")
                                         if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regid);
                                         else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regid);
                                     else
                                     {
                                         if (booked_numbers.PromotionID != null)
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regid);
                                         else
-                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regid);
                                     }
                                     responseCode = 13;
                                 }
@@ -195,8 +203,13 @@ namespace LP.WSC.Micro.Family
                         responseCode = 2;
                         return commitResult;
                     }
-                   
                 }
+                else
+                {
+                    responseCode = 2;
+                    return commitResult;
+                }
+
             }
             return commitResult;
         }
@@ -367,7 +380,6 @@ namespace LP.WSC.Micro.Family
             booked_numbers.BookingStatus = 0;
             booked_numbers.ReservationStatus = (int)ReservationType.commit;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
-            db.SaveChanges();
             HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
             //if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
             //    HttpClientContext.Add("uniqueDeviceId", WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
@@ -375,10 +387,28 @@ namespace LP.WSC.Micro.Family
             //{
             //    HttpClientContext.Add("uniqueDeviceId", booked_numbers.Registration.DeviceId);
             //}
+            string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+            string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+            int FatherRegidInt = int.Parse(FatherRegid);
+            var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
+            var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
+
+            //AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = Email, accounttype = "Prepaid", contactid = FatherRegistration.CustomerID });
+            //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+            //{
+            //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+            //    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+            //    return result;
+
+            //}
+            booked_numbers.Registration.AccountNumber = "";
+            booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
+           // booked_numbers.CRMAccountID = FatherRegistration.CustomerID;
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
             MSISDN = booked_numbers.BookedNumber;
+            db.SaveChanges();
         }
 
         public DateTime Intervalfun(string resarvationPeriod)

@@ -16,7 +16,7 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API.Controllers
     {
         [Route("Cancel")]
         [HttpPost]
-        public booleanResult Cancel([FromUri]string MSISDN)
+        public booleanResult Cancel(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };

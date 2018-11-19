@@ -114,12 +114,26 @@ namespace LP.WSC.Micro.ActivationSIM.API
         /// <returns></returns>
         public bool DeActivate(string MSISDN, string reason, string email, int regId, out int code)
         {
+            
+            
             using (WSCEntities db = new WSCEntities())
             {
+
+                ResultCode resultCode;
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
                     MSISDN = COUNTRY_CODE + MSISDN;
                 Booked_Numbers booked_numbers = new Booked_Numbers();
                 booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
+                var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID);
+                //check on product code
+                POPlanServices cleint = new POPlanServices();
+                var prodact = cleint.GetProductByCode(Int32.Parse(FatherBookedNumber.ProductCode), out resultCode);
+                var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
+
+
+                if (Category == null)
+                { 
                 if (booked_numbers != null)
                 {
                     int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
@@ -137,12 +151,26 @@ namespace LP.WSC.Micro.ActivationSIM.API
                     code = result;
                     return false;
                 }
-                else
-                {
-                    //number not found.
-                    code = -1;
-                    return false;
+                    else
+                    {
+                        //number not found.
+                        code = -1;
+                        return false;
+                    }
+               
                 }
+                else { 
+                //else send notification
+                List<@params> param = new List<@params>();
+                param.Add(new @params { key = "Email", value = booked_numbers.Email });
+                param.Add(new @params { key = "FatherMSISDN", value = FatherBookedNumber.BookedNumber });
+                param.Add(new @params { key = "ClintMSISDN", value = booked_numbers.BookedNumber });
+
+                HttpClientContext.Add("LostSim", param);
+                    code = 0;
+                    return true;
+                }
+               
             }
         }
         /// <summary>
