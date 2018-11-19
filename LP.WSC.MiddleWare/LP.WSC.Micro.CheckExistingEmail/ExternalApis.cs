@@ -353,6 +353,7 @@ namespace LP.WSC.Micro.ExternalApis
         public List<BookedNumber> GetUserBookedNumbers(string Email, out int result)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
+            List<Access> accesses = new List<Access>();
             SREServes.PlanPrice price = new SREServes.PlanPrice();
             result = 0;
             using (WSCEntities context = new WSCEntities())
@@ -362,9 +363,10 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     return new List<BookedNumber>();
                 }
+
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
-
-
+                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registeration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID).ToList();
+                
                 List<BookedNumber> response = new List<BookedNumber>();
                 foreach (var number in numbers)
                 {
@@ -378,14 +380,14 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
                             {
-                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber,ProductCode=int.Parse(UserReg.ProductCode) } });
+                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
                             }
                         }
                     }
 
                     VanityLevels vanitydetails = new VanityLevels();
                     if (number.VanityLevelId.HasValue)
-                        vanitydetails = context.VanityLevels.Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = number.ReservationTime.ToWSCFormat();
@@ -401,7 +403,58 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
-                        VanityNobillCS = vanitydetails.NOBILL_CS_Name
+                        VanityNobillCS = vanitydetails.NOBILL_CS_Name,
+                        Email = UserReg.Email,
+                        CRMAccountNo = number.CRMAccountID.ToString(),
+                        ProductCode = number.ProductCode,
+                        PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList()
+                    };
+                    response.Add(bookedNumber);
+                }
+
+                foreach (var access in accesses)
+                {
+
+                    int SavedPlanResponseCode = 0;
+                    SavedPlanResponse SavedPlanResponse = GetSavesdPlan(access.Booked_Numbers.BookedNumber, out SavedPlanResponseCode);
+
+                    if (SavedPlanResponseCode == 0)
+                    {
+                        int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
+                        if (savedPlansIds != null)
+                        {
+                            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+                            {
+                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                            }
+                        }
+                    }
+
+                    VanityLevels vanitydetails = new VanityLevels();
+                    if (access.Booked_Numbers.VanityLevelId.HasValue)
+                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == access.Booked_Numbers.VanityLevelId).FirstOrDefault();
+                    LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
+                    string reservationDate = string.Empty;
+                    reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
+                    BookedNumber bookedNumber = new BookedNumber()
+                    {
+                        MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
+                        BookingCode = access.Booked_Numbers.NumberBookingCode,
+                        ExpiryDate = access.Booked_Numbers.BookingExpiryDate.ToWSCFormat(),
+                        ReservationDate = reservationDate,
+                        StatusDesc = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated.ToString() : status.ToString(),
+                        StatusID = access.Booked_Numbers.BookingStatus == 1 && access.Booked_Numbers.ReservationStatus == (int)ReservationType.commit ? ReservationType.Activated : status,
+                        PromoCode = access.Booked_Numbers?.PromoCode?.Code,
+                        VanityID = access.Booked_Numbers.VanityLevelId,
+                        VanityDesc = vanitydetails.Description,
+                        VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
+                        VanityNobillCS = vanitydetails.NOBILL_CS_Name,
+                        Email = access.Booked_Numbers.Registration.Email,
+                        CRMAccountNo = access.Booked_Numbers.CRMAccountID.ToString(),
+                        ProductCode = access.Booked_Numbers.ProductCode,
+                        PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
+                         PaymentTransactionID = access.Booked_Numbers.ServicePayment.PAYID,
+                          TopupAmount = access.Booked_Numbers.ServicePayment..
 
 
                     };
@@ -471,7 +524,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 GetcommitReservationForMNPResponseobj.BookedNumber = number.BookedNumber;
                                 GetcommitReservationForMNPResponseobj.Opreator = (OperatorType)(int)MNPNumber.Opreator;
                                 GetcommitReservationForMNPResponseobj.Status = (MNPStatus)(int)MNPNumber.Status;
-                                UserSignature UserSignatureobj = db.UserSignature.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserReg.ID && x.OperationType == (int)OperationType.MNPChangeNumber && x.CreationDate.Value.Day >= MNPNumber.CreationDate.Value.Day);
+                                UserSignature UserSignatureobj = db.UserSignature.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == UserReg.ID && x.OperationType == (int)Core.Utilites.OperationType.MNPChangeNumber && x.CreationDate.Value.Day >= MNPNumber.CreationDate.Value.Day);
                                 if (UserSignatureobj != null)
                                 {
                                     GetcommitReservationForMNPResponseobj.SignatureId = UserSignatureobj.SignatureId;
