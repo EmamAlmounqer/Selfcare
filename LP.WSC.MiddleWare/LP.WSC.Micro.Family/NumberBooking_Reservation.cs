@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.Family
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            customerDetails["Process"] = "Family";
+            customerDetails["FamilyMember"] = "true";
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
 
 

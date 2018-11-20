@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
         /// <param name="selectedSubscriptionTypeIDs"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SaveSelectedPlanResponse SaveUserSelectedPlans(int RegID, string selectedSubscriptionTypeIDs, /* string productCode,*/ out int responseCode)
+        public SaveSelectedPlanResponse SaveUserSelectedPlans (int RegID, string selectedSubscriptionTypeIDs, /* string productCode,*/ out int responseCode)
         {
             bool DiscountFlag = false;
             SaveSelectedPlanResponse saveSelectedPlanResponse = new SaveSelectedPlanResponse();
