@@ -78,7 +78,8 @@ namespace LP.WSC.Micro.Family.Cart
                         }
                         //DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
                         //expiryAfterAddSicificTime.AddMinutes(AddOnExpireDate);
-                        DateTime expiryAfterAddSicificTime = Intervalfun(AddOnExpireDate);
+                        DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
+                        expiryAfterAddSicificTime = Intervalfun(AddOnExpireDate, (DateTime)number.BookingExpiryDate);
                         if (number.BookingExpiryDate>DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)
                         {
                             number.BookingExpiryDate = expiryAfterAddSicificTime;
@@ -98,7 +99,7 @@ namespace LP.WSC.Micro.Family.Cart
             return response;
         }
 
-        private DateTime Intervalfun(string resarvationPeriod)
+        private DateTime Intervalfun(string resarvationPeriod,DateTime ExpiryDate)
         {
             string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
             string partOne = splitSpace[0];
@@ -111,8 +112,8 @@ namespace LP.WSC.Micro.Family.Cart
             int HourS = int.Parse(splitColonPartTwo[0]);
             int MinuteS = int.Parse(splitColonPartTwo[1]);
 
-            DateTime ExpiryreservationDate = DateTime.Now;
-            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            DateTime ExpiryreservationDate = ExpiryDate;
+            ExpiryreservationDate = ExpiryDate.AddMinutes(MinuteS);
             ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
             ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
             ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
