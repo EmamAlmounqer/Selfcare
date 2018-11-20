@@ -46,13 +46,13 @@ namespace LP.WSC.Micro.Family.Cart
                        
                          TotalnumberPrice = numberPrice.total + TotalnumberPrice;
                     }
-                    decimal PaymnetAmount1 = Math.Ceiling((TotalnumberPrice) * multiplier) / multiplier;
-                    decimal VatAmount1 = Math.Ceiling(((PaymnetAmount1 * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                    decimal TotalVatIncluded1 = Math.Ceiling((PaymnetAmount1 + VatAmount1) * multiplier) / multiplier;
+                    decimal _paymnetAmount = Math.Ceiling((TotalnumberPrice) * multiplier) / multiplier;
+                    decimal _vatAmount = Math.Ceiling(((_paymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                    decimal _totalVatIncluded = Math.Ceiling((_paymnetAmount + _vatAmount) * multiplier) / multiplier;
 
-                        Response.Payment = new CartTotal { PaymnetAmount = PaymnetAmount1,
-                        VatAmount = VatAmount1,
-                        TotalVatIncluded = TotalVatIncluded1
+                        Response.Payment = new CartTotal { PaymnetAmount = _paymnetAmount,
+                        VatAmount = _vatAmount,
+                        TotalVatIncluded = _totalVatIncluded
                         };
                     Response.SimCards = details;
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
