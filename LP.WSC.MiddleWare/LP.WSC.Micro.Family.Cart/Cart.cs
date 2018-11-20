@@ -6,11 +6,13 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.Cart;
 using LP.WSC.DataAccess;
 using LP.WSC.Core.SessionsManagement;
+using System.Configuration;
 
 namespace LP.WSC.Micro.Family.Cart
 {
     public class Cart
     {
+        private string AddOnExpireDate = ConfigurationManager.AppSettings["AddOnExpireDate"];
         public List<FamilySimCard> GetNumberDetails(int RegId)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
@@ -25,10 +27,10 @@ namespace LP.WSC.Micro.Family.Cart
             using (WSCEntities context = new WSCEntities())
             {
                 var numbersCheck = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus==1).ToList<Booked_Numbers>();
-                if (numbersCheck != null)
+                if (numbersCheck.Count > 0 )
                 {
                     var numbersForOwner = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial ).ToList<Booked_Numbers>();
-                    if (numbersForOwner != null)
+                    if (numbersForOwner.Count > 0)
                     {
                         numbers.AddRange(numbersForOwner);
                     }
@@ -55,6 +57,10 @@ namespace LP.WSC.Micro.Family.Cart
                         bookedNumber.MSISDN = number.BookedNumber;
                         bookedNumber.BookingCode = number.NumberBookingCode;
                         bookedNumber.VanityId = vanity.VanityID;
+                        if (vanity.Price == 0)
+                        {
+                            bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
+                        }
                         bookedNumber.NumberPrice = vanity.Price;
                         if (threshold != null)
                         {
@@ -67,6 +73,13 @@ namespace LP.WSC.Micro.Family.Cart
                             bookedNumber.IsMonthlyTopup = false;
                             bookedNumber.Allowance = 0;
                             bookedNumber.total = vanity.Price + 0;
+                        }
+                        //DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
+                        //expiryAfterAddSicificTime.AddMinutes(AddOnExpireDate);
+                        DateTime expiryAfterAddSicificTime = Intervalfun(AddOnExpireDate);
+                        if (number.BookingExpiryDate>DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)
+                        {
+                            number.BookingExpiryDate = expiryAfterAddSicificTime;
                         }
 
                         response.Add(bookedNumber);
@@ -83,6 +96,28 @@ namespace LP.WSC.Micro.Family.Cart
             return response;
         }
 
-    
-}
+        private DateTime Intervalfun(string resarvationPeriod)
+        {
+            string[] splitSpace = resarvationPeriod.Split(new Char[] { ' ' });
+            string partOne = splitSpace[0];
+            string partTwo = splitSpace[1];
+            string[] splitColonPartOne = partOne.Split(new Char[] { ':' });
+            int MonthS = int.Parse(splitColonPartOne[0]);
+            int DayS = int.Parse(splitColonPartOne[1]);
+
+            string[] splitColonPartTwo = partTwo.Split(new Char[] { ':' });
+            int HourS = int.Parse(splitColonPartTwo[0]);
+            int MinuteS = int.Parse(splitColonPartTwo[1]);
+
+            DateTime ExpiryreservationDate = DateTime.Now;
+            ExpiryreservationDate = DateTime.Now.AddMinutes(MinuteS);
+            ExpiryreservationDate = ExpiryreservationDate.AddHours(HourS);
+            ExpiryreservationDate = ExpiryreservationDate.AddDays(DayS);
+            ExpiryreservationDate = ExpiryreservationDate.AddMonths(MonthS);
+
+            return ExpiryreservationDate;
+        }
+
+
+    }
     }

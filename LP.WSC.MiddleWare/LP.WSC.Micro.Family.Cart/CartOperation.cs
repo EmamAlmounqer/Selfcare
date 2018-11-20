@@ -24,6 +24,7 @@ namespace LP.WSC.Micro.Family.Cart
             {
                 try
                 {
+
                     Cart CartObj = new Cart();
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                     string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
