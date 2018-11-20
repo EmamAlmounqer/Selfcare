@@ -30,6 +30,7 @@ namespace LP.WSC.Micro.Family
         private int MNPRejected = (int)ReservationType.MNPRejected;
         private static string VATApplied = ConfigurationManager.AppSettings["VATApplied"];
         private string DoubleDataIDs = System.Configuration.ConfigurationManager.AppSettings["DoubleDataIDs"];
+
         public CommitResult commitReservation(string bookingCode, out int responseCode)
         {
             #region ----------- members ----------

@@ -34,7 +34,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<AddOnType> AddOnType { get; set; }
         public virtual DbSet<AuditLog> AuditLog { get; set; }
         public virtual DbSet<BlockingInfo> BlockingInfo { get; set; }
-        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
         public virtual DbSet<BookingStatus> BookingStatus { get; set; }
         public virtual DbSet<BoostersHistory> BoostersHistory { get; set; }
         public virtual DbSet<BQDetails> BQDetails { get; set; }
@@ -200,5 +199,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RegLogDetails> RegLogDetails { get; set; }
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
+        public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
     }
 }

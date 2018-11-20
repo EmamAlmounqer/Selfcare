@@ -103,8 +103,46 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string ProductCode { set; get; }
         [DataMember]
         public string AccountID { set; get; }
+        [DataMember]
+        public List<Relative> Relatives { set; get; }
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class Relative
+    {
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public RelativeType Type { set; get; }
+        [DataMember]
+        public RelativeStatus Status { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum RelativeType
+    {
+        [EnumMember]
+        Parent = 1,
+        [EnumMember]
+        FamilyMember = 2
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum RelativeStatus
+    {
+        [EnumMember]
+        Active = 1,
+        [EnumMember]
+        Pending = 2,
+        [EnumMember]
+        Canceled = 3
+    }
+
+
     [Serializable]
     [DataContract]
     public class BookedNumber
@@ -131,6 +169,33 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string VanityDesc { set; get; }
         [DataMember]
         public string VanityNobillCS { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string ProductCode { set; get; }
+        [DataMember]
+        public string CRMAccountNo { set; get; }
+        [DataMember]
+        public decimal TopupAmount { set; get; }
+        [DataMember]
+        public string PaymentTransactionID { set; get; }
+        [DataMember]
+        public List<PromotionalPlan> PromotionalPlans { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PromotionalPlan
+    {
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Unit { set; get; }
+        [DataMember]
+        public string Value { set; get; }
 
     }
 
@@ -162,7 +227,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         Terminate = 3,
         [EnumMember]
         Suspend = 4,
-        
+
     }
 
     [Serializable]
@@ -267,7 +332,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string ProductCode { set; get; }
 
-        [DataMember] public SummaryResult ExtrasSummary { get; set; }
+        [DataMember]
+        public SummaryResult ExtrasSummary { get; set; }
     }
 
 

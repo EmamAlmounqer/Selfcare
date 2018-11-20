@@ -14,7 +14,6 @@
         <EntityTypeShape EntityType="WSCModel.AddOnType" Width="1.5" PointX="7.5" PointY="133.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.AuditLog" Width="1.5" PointX="0.75" PointY="9.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.BlockingInfo" Width="1.5" PointX="10.75" PointY="4.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="12.75" PointY="60.5" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.BookingStatus" Width="1.5" PointX="10.5" PointY="44.5" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.BoostersHistory" Width="1.5" PointX="9.75" PointY="50" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.BQDetails" Width="1.5" PointX="2.75" PointY="11.75" IsExpanded="true" />
@@ -181,29 +180,11 @@
         <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="26.75" PointY="7.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.WSCAPISession_19April" Width="1.5" PointX="26.75" PointY="10.75" IsExpanded="true" />
         <AssociationConnector Association="WSCModel.FK_Access_AccessType" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Access_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PaymentTransactions" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" ManuallyRouted="false" />
@@ -294,6 +275,25 @@
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_WSCAPIUsers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" ManuallyRouted="false" />
+        <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="18.75" PointY="76.5" />
+        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_IDType" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Nationality" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_PromoCode" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Province" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
+        <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
+        <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
