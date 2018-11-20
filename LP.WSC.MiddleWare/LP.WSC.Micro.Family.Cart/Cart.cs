@@ -61,18 +61,20 @@ namespace LP.WSC.Micro.Family.Cart
                         {
                             bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
                         }
+                        else { 
                         bookedNumber.NumberPrice = vanity.Price;
+                        }
                         if (threshold != null)
                         {
                             bookedNumber.IsMonthlyTopup = true;
                             bookedNumber.Allowance = (decimal)threshold.Amount;
-                            bookedNumber.total = vanity.Price + (decimal)threshold.Amount;
+                            bookedNumber.total = bookedNumber.NumberPrice + (decimal)threshold.Amount;
                         }
                         else
                         {
                             bookedNumber.IsMonthlyTopup = false;
                             bookedNumber.Allowance = 0;
-                            bookedNumber.total = vanity.Price + 0;
+                            bookedNumber.total = bookedNumber.NumberPrice + 0;
                         }
                         //DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
                         //expiryAfterAddSicificTime.AddMinutes(AddOnExpireDate);
