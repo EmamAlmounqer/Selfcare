@@ -296,7 +296,7 @@ namespace LP.WSC.Micro.ExternalApis
                             extras.UserSelectedAddOnsDetails.ToList().ForEach(p => SavedPlanResponseObj.ExtrasSummary.Extras.Add(new LP.WSC.Micro.DataContract.Extras.Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = p.AddOn.Price }));
 
 
-                            var priceBaseAddOnsPrice = extras.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
+                            var priceBaseAddOnsPrice = 0;// extras.UserSelectedAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
                             var valueBaseAddOnsPrice = extras.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
 
                             SavedPlanResponseObj.ExtrasSummary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
@@ -366,7 +366,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registeration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID).ToList();
-                
+
                 List<BookedNumber> response = new List<BookedNumber>();
                 foreach (var number in numbers)
                 {
@@ -407,7 +407,8 @@ namespace LP.WSC.Micro.ExternalApis
                         Email = UserReg.Email,
                         CRMAccountNo = number.CRMAccountID.ToString(),
                         ProductCode = number.ProductCode,
-                        PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList()
+                        PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
+                        IsPrimary = number.IsPrimary
                     };
                     response.Add(bookedNumber);
                 }
@@ -453,10 +454,9 @@ namespace LP.WSC.Micro.ExternalApis
                         CRMAccountNo = access.Booked_Numbers.CRMAccountID.ToString(),
                         ProductCode = access.Booked_Numbers.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
-                         PaymentTransactionID = access.Booked_Numbers.ServicePayment.PAYID,
-                          TopupAmount = access.Booked_Numbers.ServicePayment..
-
-
+                        PaymentTransactionID = access.Booked_Numbers.ServicePayment.PAYID,
+                        TopupAmount = access.Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog.FirstOrDefault(p => p.MSISDN == access.Booked_Numbers.BookedNumber).Amount,
+                        IsPrimary = false
                     };
                     response.Add(bookedNumber);
                 }
@@ -609,9 +609,30 @@ namespace LP.WSC.Micro.ExternalApis
                     CustomerDetailsResponseobj.IsAccountRecovery = UserReg.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation || UserReg.AccountStatus == (int)AccountStatus.AccountRecovery ? true : false;
                     CustomerDetailsResponseobj.ChannelId = GetCustomerChannel(Email);
                     CustomerDetailsResponseobj.CustomerHasSIM = IsCustomerHasSIM(UserReg);
+                    CustomerDetailsResponseobj.Relatives = new List<Relative>();
+                    int result = 0;
+                    List<BookedNumber> numbersResponse = GetUserBookedNumbers(Email, out result);
 
-
-
+                    foreach (BookedNumber number in numbersResponse)
+                    {
+                        if (number.IsPrimary == false)
+                        {
+                            Relative relatie = new Relative();
+                            relatie.Email = number.Email;
+                            relatie.Type = RelativeType.FamilyMember;
+                            relatie.Status = number.StatusID == ReservationType.Activated ? RelativeStatus.Active : (number.StatusID == ReservationType.commit || number.StatusID == ReservationType.initial ? RelativeStatus.Pending : RelativeStatus.Canceled);
+                            CustomerDetailsResponseobj.Relatives.Add(relatie);
+                        }
+                    }
+                    List<Access> Parents = UserReg.Booked_Numbers.Where(b => b.BookingStatus == 1).Select(b => b.Access.ToList()).FirstOrDefault();
+                    foreach (Access parent in Parents)
+                    {
+                        Relative relatie = new Relative();
+                        relatie.Email = parent.Registration.Email;
+                        relatie.Type = RelativeType.Parent;
+                        relatie.Status = RelativeStatus.Active;
+                        CustomerDetailsResponseobj.Relatives.Add(relatie);
+                    }
 
                     return CustomerDetailsResponseobj;
                 }
@@ -635,15 +656,15 @@ namespace LP.WSC.Micro.ExternalApis
 
                     if (user.AccountStatus == (int)AccountStatus.AccountRecovery)
                     {
-                        opreation.Opreation = (int)OperationType.LostSIM;
-                        opreation.OpreationDescription = OperationType.LostSIM.ToString();
+                        opreation.Opreation = (int)Core.Utilites.OperationType.LostSIM;
+                        opreation.OpreationDescription = Core.Utilites.OperationType.LostSIM.ToString();
                         responseCode = 0;
                         return opreation;
                     }
                     if (user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
                     {
-                        opreation.Opreation = (int)OperationType.ActivationSIM;
-                        opreation.OpreationDescription = OperationType.ActivationSIM.ToString();
+                        opreation.Opreation = (int)Core.Utilites.OperationType.ActivationSIM;
+                        opreation.OpreationDescription = Core.Utilites.OperationType.ActivationSIM.ToString();
                         responseCode = 0;
                         return opreation;
                     }
@@ -654,8 +675,8 @@ namespace LP.WSC.Micro.ExternalApis
                         result = NobillCustomerDetails.GetSubscribtionData(item.BookedNumber, out subscribtionDetails);
                         if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked))
                         {
-                            opreation.Opreation = (int)OperationType.LostSIM;
-                            opreation.OpreationDescription = OperationType.LostSIM.ToString();
+                            opreation.Opreation = (int)Core.Utilites.OperationType.LostSIM;
+                            opreation.OpreationDescription = Core.Utilites.OperationType.LostSIM.ToString();
                             responseCode = 0;
                             return opreation;
                         }
@@ -665,8 +686,8 @@ namespace LP.WSC.Micro.ExternalApis
                             return new CheckOperation();
                         }
                     }
-                    opreation.Opreation = (int)OperationType.ActivationSIM;
-                    opreation.OpreationDescription = OperationType.ActivationSIM.ToString();
+                    opreation.Opreation = (int)Core.Utilites.OperationType.ActivationSIM;
+                    opreation.OpreationDescription = Core.Utilites.OperationType.ActivationSIM.ToString();
                     responseCode = 0;
                     return opreation;
                 }
@@ -1635,7 +1656,7 @@ namespace LP.WSC.Micro.ExternalApis
                     DeliveryInfo.RequestDatetime = item.RequestDateTime.ToString();
                     DeliveryInfo.PlateNumber = item.VehiclePlateNumber;
                     DeliveryInfo.DriverArrivingETA = item.DriverArrivingETA.HasValue ? item.DriverArrivingETA.ToString() : string.Empty;
-                    DeliveryInfo.DeliveryRequestType = item.OperationType != null ? Enum.GetName(typeof(OperationType), item.OperationType.HasValue ? item.OperationType.Value : (int)OperationType.ActivationSIM) : string.Empty;
+                    DeliveryInfo.DeliveryRequestType = item.OperationType != null ? Enum.GetName(typeof(Core.Utilites.OperationType), item.OperationType.HasValue ? item.OperationType.Value : (int)Core.Utilites.OperationType.ActivationSIM) : string.Empty;
                     DeliveryInfo.CourierPartner = item.CourierID != null ? Enum.GetName(typeof(CourierType), item.CourierID.HasValue ? item.CourierID.Value : (int)CourierType.Carry) : string.Empty;
                     DataAccess.DeliveryTrackingStatus DeliveryTrackingStatus = db.DeliveryTrackingStatus.OrderByDescending(p => p.LastUpdateDate).FirstOrDefault(p => p.CourierBookingID == item.CareemBookingID);
                     if (DeliveryTrackingStatus != null)
@@ -1810,7 +1831,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         if (!(LaststatusUpdated.Status == DeliverBookingStatus.CANCELED.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.TRIP_ENDED.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_BLACK_OUT.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_CAPACITY.ToString().ToLower() || LaststatusUpdated.Status == DeliverBookingStatus.REJECTED_DUE_TO_NO_DRIVERS.ToString().ToLower()))
                         {
-                            OperationType peration = item.OperationType.HasValue ? (OperationType)item.OperationType.Value : OperationType.ActivationSIM;
+                            Core.Utilites.OperationType peration = item.OperationType.HasValue ? (Core.Utilites.OperationType)item.OperationType.Value : Core.Utilites.OperationType.ActivationSIM;
                             string bookedNumber = string.Empty;
                             Booked_Numbers number = item.Registration.Booked_Numbers.FirstOrDefault(p => p.RegId == item.RegID && p.ReservationStatus == 3);
                             if (number != null)
@@ -3290,7 +3311,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         private bool IsCustomerHasSIM(Registration user)
         {
-            DataAccess.DeliveryRequest deliveryRequest = user.DeliveryRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.OperationType == (int)OperationType.CustomerHasSIM && p.RequestStatus == 3);
+            DataAccess.DeliveryRequest deliveryRequest = user.DeliveryRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.OperationType == (int)Core.Utilites.OperationType.CustomerHasSIM && p.RequestStatus == 3);
             if (deliveryRequest != null && deliveryRequest.RequestDateTime.AddMinutes(_timeOfDeliveryInMinForCustomerHasSIM) > DateTime.Now)
             {
                 return true;

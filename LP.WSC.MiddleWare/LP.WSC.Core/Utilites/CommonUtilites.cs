@@ -2386,7 +2386,8 @@ namespace LP.WSC.Core.Utilites
         SubscribeResumePlan = 18,
         RetryRenewal = 19,
         VerifyCCWithPayment = 20,
-        ExtrasPayment = 21
+        ExtrasPayment = 21,
+        FamilyPayment = 22
 
     }
 

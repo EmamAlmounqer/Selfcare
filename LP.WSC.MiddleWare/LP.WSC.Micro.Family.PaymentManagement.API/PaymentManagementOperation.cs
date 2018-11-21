@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
             }
         }
 
-        public SubmitFamilyTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck)
+        public SubmitFamilyTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck)
         {
             SubmitFamilyTransactionOnlinePaymentResult result = new SubmitFamilyTransactionOnlinePaymentResult();
 

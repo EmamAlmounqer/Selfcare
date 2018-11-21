@@ -176,11 +176,13 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string CRMAccountNo { set; get; }
         [DataMember]
-        public decimal TopupAmount { set; get; }
+        public decimal? TopupAmount { set; get; }
         [DataMember]
         public string PaymentTransactionID { set; get; }
         [DataMember]
         public List<PromotionalPlan> PromotionalPlans { set; get; }
+        [DataMember]
+        public bool IsPrimary { set; get; }
 
     }
 
