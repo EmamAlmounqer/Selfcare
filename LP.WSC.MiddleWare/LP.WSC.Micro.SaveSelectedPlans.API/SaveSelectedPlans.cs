@@ -60,7 +60,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 return saveSelectedPlanResponse;
             }
 
-            if (selectedSubscriptionTypeIDs.Split(',').Count() < NumberPlansCanBeSelectedFromUser)
+            if (selectedSubscriptionTypeIDs.Split(',').Count() != NumberPlansCanBeSelectedFromUser)
             {
                 responseCode = 5;
                 LP.WSC.Core.Logs.Logs.Error(null, string.Format("Invalid Number Of selectedSubscriptionTypeIDs regId={0},Plans={1},deviceId={2}", RegID.ToString(), selectedSubscriptionTypeIDs, deviceId));
@@ -706,7 +706,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                         VanityLevelID = vanity.VanityID,
                         Cateogry = vanity.VanitLevel,
                         Price = vanity.Price,
-                        PriceWithoutPlan = vanity.PriceWithoutPlan
+                        PriceWithoutPlan = vanity.PriceWithoutPlan,
+                        SimPrice = vanity.PriceWithoutPlan - vanity.Price
                     };
 
                     foreach (VanityLevelPromotions promo in vanity.VanityLevelPromotions)
@@ -726,7 +727,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     response.Add(bookedNumber);
                     //};
-                    
+
                 }
             }
             promotions = plans;

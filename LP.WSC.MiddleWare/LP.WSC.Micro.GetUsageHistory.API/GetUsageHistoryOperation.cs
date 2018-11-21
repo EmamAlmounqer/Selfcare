@@ -1122,7 +1122,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
 
                 var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
-                if (index == -1)
+                if (index == -1  )
                 {
                     Calls_UsagePlan.Add(new UsageDailyDetails()
                     {

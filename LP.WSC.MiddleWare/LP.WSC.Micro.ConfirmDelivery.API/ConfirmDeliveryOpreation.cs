@@ -22,12 +22,13 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
             {
                 Email = ClientContext.Instance["Email"].Trim();
                 regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-
+                HttpClientContext.Add("uniqueDeviceId", Email);
                 Response = confirmdelivery.ConfirmDeliverSIMNow(longitude, latitude, navigationInstruction, mobileNumber, customerName, operation, regId, Email, customerHasSIM, out Response_Code);
 
                 if (string.IsNullOrEmpty(Response_Code))
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    HttpClientContext.Add("ResponseCode", "8");
                     string DeviceId = string.Empty;
                     if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
                         DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
@@ -40,7 +41,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                 DeviceId = user.DeviceId;
                         }
                     }
-                    HttpClientContext.Add("uniqueDeviceId", DeviceId);
+                    HttpClientContext.Add("uniqueDeviceId", Email);
                     return Response;
                 }
                 else if (Response_Code == "-3")
@@ -84,7 +85,8 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                 if (string.IsNullOrEmpty(Response_Code))
                 {
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    
+                    HttpClientContext.Add("ResponseCode", "8");
+                    HttpClientContext.Add("uniqueDeviceId", Email);
                     return Response;
                 }
                 else if (Response_Code == "BK-0001")

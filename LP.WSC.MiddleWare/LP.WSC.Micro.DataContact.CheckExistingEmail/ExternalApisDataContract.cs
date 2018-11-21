@@ -170,6 +170,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string VanityNobillCS { set; get; }
         [DataMember]
+        public decimal SimPrice { set; get; }
+        [DataMember]
         public string Email { set; get; }
         [DataMember]
         public string ProductCode { set; get; }
@@ -229,7 +231,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         Terminate = 3,
         [EnumMember]
         Suspend = 4,
-
+        
     }
 
     [Serializable]

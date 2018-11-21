@@ -364,7 +364,7 @@ namespace LP.WSC.Micro.ExternalApis
                     return new List<BookedNumber>();
                 }
 
-                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registeration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID).ToList();
 
                 List<BookedNumber> response = new List<BookedNumber>();
@@ -402,8 +402,10 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = number?.PromoCode?.Code,
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
-                        VanityNobillCS = vanitydetails.NOBILL_CS_Name,
+                        VanityPrice = /*price.NetCost != 0 ? */vanitydetails.Price /*: vanitydetails.PriceWithoutPlan*/,
+                        SimPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan - vanitydetails.Price,
+                        VanityNobillCS = vanitydetails.NOBILL_CS_Name
+
                         Email = UserReg.Email,
                         CRMAccountNo = number.CRMAccountID.ToString(),
                         ProductCode = number.ProductCode,

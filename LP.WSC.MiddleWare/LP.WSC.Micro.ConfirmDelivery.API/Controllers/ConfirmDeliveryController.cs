@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API.Controllers
                     using (ConfirmDeliveryOpreation opration = new ConfirmDeliveryOpreation())
                     {
                         returnParam = opration.ConfirmDeliverSIMNowCancellation(deliverybookingID, reason);
+                        returnParam.Response.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ConfirmDeliverNowCancellation");
                         return returnParam;

@@ -94,6 +94,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string Cateogry { set; get; }
         [DataMember]
         public decimal Price { set; get; }
+        [DataMember]
+        public decimal SimPrice { set; get; }
 
         public decimal PriceWithoutPlan { set; get; }
 

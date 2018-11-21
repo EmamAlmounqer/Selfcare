@@ -15,6 +15,9 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using RestSharp;
 using System.Web.Script.Serialization;
 using Newtonsoft.Json;
+using LP.WSC.Core.POPlanServices;
+using System.Threading.Tasks;
+using LP.WSC.Micro.DataContract.GetPlans;
 
 namespace LP.WSC.Micro.Register.API
 {
@@ -107,8 +110,8 @@ namespace LP.WSC.Micro.Register.API
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-               // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
-                CommonUtilites.CallNotification("Register", null, Email);
+                // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
+                CommonUtilites.UpdateNotification(reg.ID, DeviceID, "Register", null, Email);
             }
             HttpClientContext.Add("Email",/* DeviceID*/Email);
             result.Response = validationMsg[ResponseCode.Success].Result;
@@ -244,17 +247,21 @@ namespace LP.WSC.Micro.Register.API
 
         public ResponseResult RegisterByMSISDN(string MSISDN, string Email, string password, string OTP, string lang/*, string ChannelID, string DeviceID*/)
         {
+            AvailablePlansResponse availableAllPlans = new AvailablePlansResponse();
+            ResultCode resultCode = new ResultCode();
+            CustomerSubscriptionInfo currents = null;
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
             ResponseResult result = new ResponseResult();
             string ChannelID = HttpClientContext.Get("ChannelID");
             string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
+
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
-                    
+
                     regUsingDeviceID = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email == "DC58BCCFFAE04B1DA89E76E05BAA54A2");
                     //AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                     //if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
@@ -313,6 +320,7 @@ namespace LP.WSC.Micro.Register.API
                             if (checkResponse.ErrorCode == "-3")
                             {
                                 string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN);
+
 
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {
@@ -408,6 +416,28 @@ namespace LP.WSC.Micro.Register.API
                 //CommonUtilites.CallNotification("Register", null, Email, "Register");
             }
             HttpClientContext.Add("uniqueDeviceId", DeviceID);
+
+            ///checking if this customer have plan or not for notification request
+
+
+            using (POPlanServices planServices = new POPlanServices())
+            {
+
+                var current = planServices.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                if (current == null)
+                {
+
+                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithoutPlan");
+                }
+                else
+                {
+                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithPlan");
+                }
+
+            }
+
+
+
             result = validationMsg[ResponseCode.Success].Result;
             return result;
         }
