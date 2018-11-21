@@ -324,7 +324,7 @@ namespace LP.WSC.Micro.Family.Controllers
 
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "RemoveBooking");
-                    returnParam = wscOperation.RemoveBooking(MSISDN);
+                    returnParam = wscOperation.RemoveBooking(MSISDN.Split(',').ToList());
                     // returnParam = new booleanResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" } };
                     // return returnParam;
 

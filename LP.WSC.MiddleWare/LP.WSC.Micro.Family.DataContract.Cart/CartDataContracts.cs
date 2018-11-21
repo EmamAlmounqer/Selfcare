@@ -42,6 +42,7 @@ namespace LP.WSC.Micro.DataContract.Cart
 
     public class CartTotal
     {
+       
         [DataMember]
         public decimal PaymnetAmount { set; get; }
         [DataMember]
@@ -50,4 +51,49 @@ namespace LP.WSC.Micro.DataContract.Cart
         public decimal TotalVatIncluded { set; get; }
         
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class SubscriptionType
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public float Price { get; set; }
+        [DataMember]
+        public string Validity { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+        [DataMember]
+        public int SubscriptionID { get; set; }
+        [DataMember]
+        public string ChargingType { get; set; }
+
+    }
+
+    //[Serializable]
+    //[DataContract]
+    //public class BookedNumber
+    //{
+    //    [DataMember]
+    //    public string MSISDN { set; get; }
+    //    [DataMember]
+    //    public int VanityLevelID { set; get; }
+    //    [DataMember]
+    //    public string Cateogry { set; get; }
+    //    [DataMember]
+    //    public decimal Price { set; get; }
+
+    //    public decimal PriceWithoutPlan { set; get; }
+
+    //}
 }
