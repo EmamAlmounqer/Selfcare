@@ -324,11 +324,10 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
         //}
         [Route("SubmitFamilyTransOnlinePayment")]
         [HttpPost]
-        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransOnlinePayment(string MSISDN, string CVV)
+        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransOnlinePayment(string CVV)
         {
 
             var param = new Dictionary<string, object>();
-            param.Add("MSISDN", MSISDN);
             param.Add("CVV", CVV);
             var outParam = new Dictionary<string, object>();
 
@@ -344,7 +343,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
                     {
 
 
-                        boolResult =  /*subscribePlansOperation.SubmitPlanTransactionOnlinePayment(MSISDN,CVV)*/new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };
+                        boolResult = subscribePlansOperation.SubmitFamilyTransactionOnlinePayment(CVV);/*new SubmitFamilyTransactionOnlinePaymentResult { Response = new ResponseResult { Code = 8, IsSuccess = true, SuccessMessage = "Success" }, PayLoad = new PayLoad { }, PaymentMethod = new List<PaymentMethod>(), };*/
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "SubmitFamilyTransOnlinePayment");
                         //  return boolResult;

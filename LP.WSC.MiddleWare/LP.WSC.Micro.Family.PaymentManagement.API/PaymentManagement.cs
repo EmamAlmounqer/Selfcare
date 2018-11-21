@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SubmitFamilyTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck, int regId, out int responseCode)
+        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransactionOnlinePayment(string CVV, int regId, out int responseCode)
         {
             SubmitFamilyTransactionOnlinePaymentResult paymentonetimeresults = new SubmitFamilyTransactionOnlinePaymentResult();
             decimal amount = 0;
@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
             serviceChargingType.Add(eServiceChargingType.RenewableBundle);
             serviceChargingType.Add(eServiceChargingType.NonRenewableBundle);
             Services = planServices.GetServices(new ServiceRequest { ProductCode = planServices.GetProductCode(regId), ServiceChargingType = serviceChargingType }, out resultCode);
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+
             string deviceId = string.Empty;
             string Url = string.Empty;
             var paymentgateway = new PaymentGateWayAPIs();
@@ -139,13 +139,14 @@ namespace LP.WSC.Micro.PaymentManagement.API
 
                     //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
-                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, DeviceID, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
+                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
 
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
                         ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment,
-                        MSISDN = MSISDN,
+                        MSISDN = number.BookedNumber,
                         CreationDate = DateTime.Now,
                         RegId = regId,
                         PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,

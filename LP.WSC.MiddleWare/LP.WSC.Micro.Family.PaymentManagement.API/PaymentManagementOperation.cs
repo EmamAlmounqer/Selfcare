@@ -34,41 +34,19 @@ namespace LP.WSC.Micro.PaymentManagement.API
             }
         }
 
-        public SubmitFamilyTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck)
+        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransactionOnlinePayment(string CVV)
         {
             SubmitFamilyTransactionOnlinePaymentResult result = new SubmitFamilyTransactionOnlinePaymentResult();
 
             int resultCode = -1;
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-            List<string> strList = WhiteListNumber.Split(',').ToList();
-            if (strList != null)
-            {
-                string items = strList.Find(item => item == MSISDN);
-                if (items == null)
-                {
-                    if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
-                    {
-                        MSISDN = TestPhoneNumber;
-                    }
-                }
-            }
 
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
-                if ((string.IsNullOrEmpty(planIds) && transactionType == (int)eTransactionType.RetryRenewal) || Regex.Match(planIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(planIds.Trim(), @"([0-9]){1}$").Success)
-                {
+               
                     int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                    using (WSCEntities db = new WSCEntities())
-                    {
-                        Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
-                        if (number == null)
-                        {
-                            result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                            return result;
-                        }
-                    }
-                    result = paymentmanagement.SubmitPlanTransactionOnlinePayment(planIds, MSISDN, CVV, transactionType, skipPendingPaymentCheck, regId, out resultCode);
+                   
+                   
+                    result = paymentmanagement.SubmitFamilyTransactionOnlinePayment( CVV,   regId, out resultCode);
                     if (resultCode == 0)
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     else if (resultCode == 1)
@@ -103,11 +81,6 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         result.Response = (new ValidationMsg())[ResponseCode.CustomerNotAllowedToSubscribeServiec].Result;
                     else
                         result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                }
-                else
-                {
-                    result.Response = (new ValidationMsg())[ResponseCode.InvalidForamtId].Result;
-                }
             }
             else
             {
