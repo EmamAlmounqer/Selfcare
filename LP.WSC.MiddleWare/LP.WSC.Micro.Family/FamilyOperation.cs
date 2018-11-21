@@ -100,9 +100,12 @@ namespace LP.WSC.Micro.Family
 
             else if (commitResult != null && responseCode == 14)
                 commitResult.Response = (new ValidationMsg())[ResponseCode.EmailNotVerfiedAndPasswordNotSet].Result;
+           
 
             else if (commitResult != null && responseCode == 13)
                 commitResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (commitResult != null && responseCode == 15)
+                commitResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
             else
                 commitResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return commitResult;

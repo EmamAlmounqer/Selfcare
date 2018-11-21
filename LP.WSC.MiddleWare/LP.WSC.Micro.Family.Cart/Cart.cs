@@ -51,6 +51,8 @@ namespace LP.WSC.Micro.Family.Cart
                     {
                         threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID);
                         vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                        var userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == RegId);
+                        var userAddonDetails = context.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == userAddon.ID);
                         FamilySimCard bookedNumber = new FamilySimCard();
 
                         bookedNumber.Name = number.Name;
@@ -64,11 +66,17 @@ namespace LP.WSC.Micro.Family.Cart
                         else { 
                         bookedNumber.NumberPrice = vanity.Price;
                         }
-                        if (threshold != null)
+                        if (userAddonDetails != null && threshold != null)
                         {
                             bookedNumber.IsMonthlyTopup = true;
-                            bookedNumber.Allowance = (decimal)threshold.Amount;
-                            bookedNumber.total = bookedNumber.NumberPrice + (decimal)threshold.Amount;
+                            bookedNumber.Allowance = Convert.ToInt32(userAddonDetails.Value);
+                            bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance;
+                        }
+                        else if (userAddonDetails != null)
+                        {
+                            bookedNumber.IsMonthlyTopup = false;
+                            bookedNumber.Allowance = Convert.ToInt32(userAddonDetails.Value);
+                            bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance;
                         }
                         else
                         {
@@ -76,6 +84,7 @@ namespace LP.WSC.Micro.Family.Cart
                             bookedNumber.Allowance = 0;
                             bookedNumber.total = bookedNumber.NumberPrice + 0;
                         }
+                    
                         //DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
                         //expiryAfterAddSicificTime.AddMinutes(AddOnExpireDate);
                         DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;

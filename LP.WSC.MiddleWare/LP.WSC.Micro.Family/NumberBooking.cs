@@ -54,6 +54,11 @@ namespace LP.WSC.Micro.Family
                 
 
                     var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                if (bookingNumber == null)
+                {
+                    responseCode = 15;
+                    return commitResult;
+                }
                     int regid = (Int32)bookingNumber.RegId;
                     var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regid);
@@ -104,12 +109,12 @@ namespace LP.WSC.Micro.Family
                     booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regid && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                     if (booked_numbers != null)
                     {
-                        bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
-                        if (registrationTbl.Password == null && !isSocialLogin)
-                        {
-                            responseCode = 14;//NOT VERFIED USER
-                            return commitResult;
-                        }
+                        //bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
+                        //if (registrationTbl.Password == null && !isSocialLogin)
+                        //{
+                        //    responseCode = 14;//NOT VERFIED USER
+                        //    return commitResult;
+                        //}
                         if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
                         {
 

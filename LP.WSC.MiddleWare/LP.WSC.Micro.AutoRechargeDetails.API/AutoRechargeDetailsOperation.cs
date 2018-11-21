@@ -155,6 +155,62 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 return result;
             }
         }
+        public SetAutoRechargeDetailsResponse OneTime(string MSISDN, decimal amount)
+        {
+            SetAutoRechargeDetailsResponse result = new SetAutoRechargeDetailsResponse();
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int response = -1;
+                AutoRechargeDetails autoRechargeDetails = new AutoRechargeDetails();
+                result.Response.IsSuccess = autoRechargeDetails.OneTime(MSISDN, amount, out response);
+                if (result.Response.IsSuccess = true && response == 0)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else if (response == -1)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.Failure].Result;
+                }
+                else if (response == -2)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.TheCreditCardHadBeenExpired].Result;
+                }
+                else if (response == -3)
+                {
+                    // result.Response = (new ValidationMsg())[ResponseCode.SavedCreditCardNotFound].Result;
+                    result.Response.ErrorMessage = "Saved credit card not found.";
+                    result.Response.Code = -7099;
+                    result.Response.IsSuccess = true;
+                    result.Response.SuccessMessage = "";
+                }
+                else if (response == -4)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.YouarealreadyNotsubscribed].Result;
+                }
+                else if (response == -5)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                }
+                else if (response == -13)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FailedtoAddAutoRechargeService].Result;
+                }
+                else if (response == -14)
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FailedtoRemoveAutoRechargeService].Result;
+                }
+                else
+                {
+                    result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                }
+                return result;
+            }
+            else
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return result;
+            }
+        }
 
 
         public ConfirmRechargeResponse ConfirmRecharge(int TransactionNumber)
@@ -243,6 +299,25 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             }
             return result;
 
+        }
+
+        public Scheduled Scheduled(string MSISDN)
+        {
+            Scheduled result = new Scheduled();
+            int responseCode = -1;
+
+            AutoRechargeDetails _scheduled = new AutoRechargeDetails();
+            result = _scheduled.Scheduled(MSISDN);
+            if (result.Response.IsSuccess == true && responseCode == 0)
+            {
+                result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+          
+            else
+            {
+                return result;
+            }
+            return result;
         }
 
     }
