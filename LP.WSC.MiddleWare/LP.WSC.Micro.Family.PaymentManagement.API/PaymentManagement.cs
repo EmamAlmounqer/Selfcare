@@ -12,6 +12,10 @@ using LP.WSC.Core.wsPaymentGateWay;
 using LP.Core.Utilities.Logging;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
+using System.Configuration;
+using RestSharp;
+using Newtonsoft.Json;
+using LP.WSC.Micro.DataContract.Cart;
 
 
 namespace LP.WSC.Micro.PaymentManagement.API
@@ -29,13 +33,12 @@ namespace LP.WSC.Micro.PaymentManagement.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SubmitFamilyTransactionOnlinePaymentResult SubmitPlanTransactionOnlinePayment(string planIds, string MSISDN, string CVV, int transactionType, bool skipPendingPaymentCheck, int regId, out int responseCode)
+        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransactionOnlinePayment(string CVV, int regId, out int responseCode)
         {
             SubmitFamilyTransactionOnlinePaymentResult paymentonetimeresults = new SubmitFamilyTransactionOnlinePaymentResult();
-            string ChannelID = "Web";
             decimal amount = 0;
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
-            string plansList = string.Empty;
+            string SimsList = string.Empty;
             POPlanServices planServices = new POPlanServices();
             List<Service> Services = null;
             ResultCode resultCode = null;
@@ -44,212 +47,173 @@ namespace LP.WSC.Micro.PaymentManagement.API
             serviceChargingType.Add(eServiceChargingType.RenewableBundle);
             serviceChargingType.Add(eServiceChargingType.NonRenewableBundle);
             Services = planServices.GetServices(new ServiceRequest { ProductCode = planServices.GetProductCode(regId), ServiceChargingType = serviceChargingType }, out resultCode);
-            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-            Core.wsPaymentGateWay.eServiceTypes serviceType = new Core.wsPaymentGateWay.eServiceTypes();
-            if (transactionType != (int)eTransactionType.RetryRenewal)
-            {
-                foreach (int item in planIds.ToIntegerList())
-                {
-                    if (!string.IsNullOrEmpty(plansList))
-                        plansList += "-";
-                    plansList += Services.FirstOrDefault(p => p.Id == item).Name;
-                }
-                amount = GetPlanPrice(planIds.ToIntegerList(), regId);
-            }
-            else
-            {
-                List<int> PlanIDs = new List<int>();
-                amount = GetNextRenewablePlansPrice(MSISDN, out PlanIDs);
-                foreach (int item in PlanIDs.OrderBy(p => p))
-                {
-                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
-                        plansList += "-";
-                    if (Services.Any(p => p.Id == item && p.ServiceType == eServiceType.DATA))
-                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType == eServiceType.DATA).Name;
-                }
-                foreach (int item in PlanIDs.OrderBy(p => p))
-                {
-                    if (!string.IsNullOrEmpty(plansList) && Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
-                        plansList += "-";
-                    if (Services.Any(p => p.Id == item && p.ServiceType != eServiceType.DATA))
-                        plansList += Services.FirstOrDefault(p => p.Id == item && p.ServiceType != eServiceType.DATA).Name;
-                }
-                planIds = string.Join(",", PlanIDs);
-            }
-            string userIp = "10.10.10.10";
+
+            string deviceId = string.Empty;
+            string Url = string.Empty;
+            var paymentgateway = new PaymentGateWayAPIs();
+            string userIp = (string)HttpClientContext.Get("UserIP")/*HttpContext.Current.Items["UserIP"].ToString()*/;
             string emailAddresss = ClientContext.Instance["Email"];
-
-            SubscribtionData subscribtionDetails = null;
+            string ChannelID = (string)HttpClientContext.Get("ChannelID")/* System.ServiceModel.Web.WebOperationContext.Current?.IncomingRequest?.Headers["ChannelID"]*/ ?? "Web";
+            string PlanVanityIDs = string.Empty;
             PaymentClientResponse paymentresponse;
-            PaymentGateWayAPIs paymentgateway = new PaymentGateWayAPIs();
-            if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
+            using (WSCEntities db = new WSCEntities())
             {
-                ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
-                userIp = HttpContext.Current.Items["UserIP"].ToString();
-            }
-            switch (transactionType)
-            {
-                case (int)eTransactionType.Booster:
-                    serviceType = Core.wsPaymentGateWay.eServiceTypes.SubscribeBooster;
-                    break;
-                case (int)eTransactionType.ResumePlan:
-                    serviceType = Core.wsPaymentGateWay.eServiceTypes.SubscribeResumePlan;
-                    break;
-                case (int)eTransactionType.Roaming:
-                    serviceType = Core.wsPaymentGateWay.eServiceTypes.SubscribeRoaming;
-                    break;
-                case (int)eTransactionType.RetryRenewal:
-                    serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
-                    break;
-            }
-            planServices.CheckAbilityToPurchaseService(MSISDN, (int)serviceType, planIds.ToIntegerList(), out resultCode);
-            if (resultCode.MessageDetails != POPlanServicesDataContract.ResultCodeStatus.Success.ToString() || resultCode.ErrorCode == "081" || resultCode.ErrorCode == "086")
-            {
-                responseCode = -14;
-                return paymentonetimeresults;
-            }
-            if (!string.IsNullOrEmpty(emailAddresss))
-            {
-                using (WSCEntities db = new WSCEntities())
+                try
                 {
-                    try
+                    string DeviceID = string.Empty;
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Virgin-Device-Id")))
                     {
-                        PlanTransactionHistory plantransactionhistory = new PlanTransactionHistory
-                        {
-                            Amount = amount,
-                            CreationDate = DateTime.Now,
-                            MSISDN = MSISDN,
-                            PlanID = planIds,
-                            RegID = regId,
-                            TransactionType = serviceType.ToString()
-                        };
-                        db.PlanTransactionHistory.Add(plantransactionhistory);
+                        DeviceID = (string)HttpClientContext.Get("Virgin-Device-Id").ToString();
+                    }
 
+                    IRestResponse response = null;
+                    RestClient client = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSelectedPlans"]);
+                    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CartAPIURL"], Method.GET);
+                    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
 
-                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
-                        if (bookednumber == null)
+                    request.AddHeader("Channelid", ChannelID);
+                    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                    request.AddHeader("Virgin-Device-Id", DeviceID);
+
+                    response = client.Execute(request);
+                    if (response.StatusCode != System.Net.HttpStatusCode.OK)
+                    {
+                        responseCode = (int)ResponseCode.InvalidMSISDN;
+                        return new SubmitFamilyTransactionOnlinePaymentResult();
+                    }
+
+                    var cartResponse = JsonConvert.DeserializeObject<CartSummary>(response.Content);
+
+                    decimal paymentAmount = 0;
+                    var lstpayment = new List<PaymentItem>();
+                    decimal multiplier = (decimal)Math.Pow(10, 2);
+                    bool isPlansSelected = false;
+                    if (response.StatusCode == System.Net.HttpStatusCode.OK)
+                    {
+                        paymentAmount = cartResponse.Payment.TotalVatIncluded;
+
+                        foreach (FamilySimCard sim in cartResponse.SimCards)
                         {
-                            responseCode = -1;
-                            return paymentonetimeresults;
-                        }
-                        if (amount > 0)
-                        {
-                            if (paymentsmanagement.CheckPendingPayments((int)serviceType, regId, skipPendingPaymentCheck))
+                            SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
+
+                            if (sim.IsMonthlyTopup && sim.Allowance != 0)
                             {
-                                responseCode = -13;
-                                return paymentonetimeresults;
+                                decimal Allowance = (decimal)sim.Allowance;
+                                decimal AllowanceFinalCost = Math.Ceiling((Allowance * multiplier)) / multiplier;
+                                decimal AllowanceVATAmount = Math.Ceiling(((AllowanceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal AllowanceCostVatIncluded = Math.Ceiling((AllowanceFinalCost + AllowanceVATAmount) * multiplier) / multiplier;
+
+                                lstpayment.Add(new PaymentItem() { Amount = AllowanceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge });
                             }
-                            var servicepayment = new ServicePayment
+
+                            decimal NumberCost = sim.NumberPrice;
+                            decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
+                            decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                            decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
+
+                            if (NumberCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING });
+                        }
+
+                    }
+
+                    if (string.IsNullOrEmpty(emailAddresss))
+                    {
+                        responseCode = (int)ResponseCode.EmailIsNullOrEmpty;
+                        return new SubmitFamilyTransactionOnlinePaymentResult();
+                    }
+                    int currentCreditCardId = -99;
+                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+                    if (credit != null)
+                    {
+                        currentCreditCardId = credit.CreditID;
+                    }
+                    else
+                    {
+                        responseCode = (int)ResponseCode.InvalidCreditCard;
+                        return new SubmitFamilyTransactionOnlinePaymentResult();
+                    }
+
+                    //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
+                    Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
+                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
+                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
+
+                    var servicePayment = new ServicePayment
+                    {
+                        PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                        ServiceId = (int)LP.WSC.Core.Utilites.Services.FamilyPayment,
+                        MSISDN = number.BookedNumber,
+                        CreationDate = DateTime.Now,
+                        RegId = regId,
+                        PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                        Amount = amount,
+                        PAYID = paymentresponse.PAYID,
+                        OrderID = paymentresponse.OrderId
+                    };
+                    db.ServicePayment.Add(servicePayment);
+
+
+                    foreach (FamilySimCard sim in cartResponse.SimCards)
+                    {
+                        SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
+
+                        if (sim.IsMonthlyTopup && sim.Allowance != 0)
+                        {
+                            var oneTimeRecharge = new OneTimeRechargeByCardLog
                             {
-                                ServiceId = (int)serviceType,
-                                MSISDN = MSISDN,
-                                Amount = amount,
-                                ChannelId = ChannelID,
+                                ServicePayment = servicePayment,
+                                MSISDN = sim.MSISDN,
+                                Status = 1,
                                 CreationDate = DateTime.Now,
-                                RegId = regId,
-                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+                                CheckPaymentDate = DateTime.Now,
+                                Amount = sim.Allowance
                             };
-                            db.ServicePayment.Add(servicepayment);
-                            db.SaveChanges();
-
-                            int NumberDetails = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionDetails);
-                            if (NumberDetails == 0)
-                            {
-                                if (subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked || subscribtionDetails.blocked == NobillCommunicator.VMNobillAPIs.blocked.chargeActivityBlocked || subscribtionDetails.status == status.activeForzen)
-                                {
-                                    responseCode = -2;
-                                    return paymentonetimeresults;
-                                }
-                            }
-                            else
-                            {
-                                LP.WSC.Core.Logs.Logs.IntegrationError("SubmitPlanTransactionOnlinePayment-APiProxy-GetSubscribtionData", "MSISDN=" + MSISDN + ",responseCode=" + NumberDetails);
-                                responseCode = -3;
-                                return paymentonetimeresults;
-                            }
-                            UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(p => p.RegID == regId && p.IsActive && p.PaymentType == 1);
-                            if (userCreditCard == null)
-                            {
-                                responseCode = -4;
-                                return paymentonetimeresults;
-                            }
-                            if (paymentgateway.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID) != 3)
-                            {
-                                responseCode = -5;
-                                return paymentonetimeresults;
-                            }
-
-                            var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = amount, CallbackData = planIds + "|" + transactionType + "|" + userCreditCard.CreditID + "|" + MSISDN + "|" + bookednumber?.Registration?.AccountNumber, ServiceType = serviceType } };
-                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, plansList, emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
-                            plantransactionhistory.PAYID = paymentresponse.PAYID;
-                            plantransactionhistory.PaymentTransactionsID = paymentresponse.PaymentTransactionsId;
-                            db.SaveChanges();
-                            if (Convert.ToInt32(paymentresponse.Status) == -100)
-                            {
-                                responseCode = -6;
-                                return paymentonetimeresults;
-                            }
-                            else if (Convert.ToInt32(paymentresponse.Status) == 13)
-                            {
-                                responseCode = -7;
-                                return paymentonetimeresults;
-                            }
-                            if (Convert.ToInt32(paymentresponse.Status) == 9)
-                            {
-                                LP.WSC.Core.Logs.Logs.IntegrationError("PaymentOnline-SuccessCode", "MSISDN=" + MSISDN + ",responseCode=" + paymentresponse.Status);
-                                responseCode = 0;
-                                return paymentonetimeresults;
-                            }
-                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                            {
-                                responseCode = -12;
-                                return paymentonetimeresults;
-                            }
-                            else if (Convert.ToInt32(paymentresponse.Status) == 20)
-                            {
-                                paymentonetimeresults = new SubmitFamilyTransactionOnlinePaymentResult
-                                {
-                                    HTML_ANSWER = paymentresponse.HtmlAnswer,
-                                    OrderID = paymentresponse.OrderId,
-                                    Status = "2"
-                                };
-                                responseCode = 1;
-                                servicepayment.PaymentTransactionId = paymentresponse.PaymentTransactionsId;
-                                servicepayment.OrderID = paymentresponse.OrderId;
-                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.WaitingPINVerification;
-                                servicepayment.PAYID = paymentresponse.PAYID;
-                                db.SaveChanges();
-                                paymentonetimeresults.PayLoad = new PayLoad { Amount = 0 };
-                                paymentonetimeresults.PaymentMethod = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(amount), Name = "CrditCard" }, new PaymentMethod() { Amount = 0, Name = "Balance" } };
-                                return paymentonetimeresults;
-
-                            }
-                            else
-                            {
-                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
-                                db.SaveChanges();
-                                responseCode = -8;
-                                return paymentonetimeresults;
-                            }
-                        }
-                        else
-                        {
-                            responseCode = -9;
-                            return paymentonetimeresults;
+                            db.OneTimeRechargeByCardLog.Add(oneTimeRecharge);
                         }
                     }
-                    catch (Exception ex)
+                    db.SaveChanges();
+
+                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
-                        LPLogger.Error(ex.Message);
-                        responseCode = -10;
+                        responseCode = 0;
+                        return paymentonetimeresults;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 20)
+                    {
+                        paymentonetimeresults.HTML_ANSWER = paymentresponse.HtmlAnswer;
+                        paymentonetimeresults.OrderID = paymentresponse.OrderId;
+                        paymentonetimeresults.Status = "2";
+                        db.SaveChanges();
+                        responseCode = (int)ResponseCode.WaitingPaymentIdentification;
+                        return paymentonetimeresults;
+                    }
+                    else if (Convert.ToInt32(paymentresponse.Status) == 5)
+                    {
+                        paymentonetimeresults.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = (int)ResponseCode.Thecardisalreadyinuse;
+                        return paymentonetimeresults;
+                    }
+                    else
+                    {
+                        paymentonetimeresults.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
+                        responseCode = (int)ResponseCode.PaymentError;
+                        HttpClientContext.Add("ResponseCode", "PaymentError");
                         return paymentonetimeresults;
                     }
                 }
-            }
-            else
-            {
-                responseCode = -11;
-                return paymentonetimeresults;
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, "PayForPlansWithCCRegistration");
+                    responseCode = (int)ResponseCode.FAILED;
+                    return paymentonetimeresults;
+                }
+
             }
         }
         /// <summary>
