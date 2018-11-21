@@ -890,6 +890,7 @@ namespace LP.WSC.Core.Utilites
                 Dictionary<string, bool> flowStatusFlags = new Dictionary<string, bool>();
                 List<DataAccess.FlowStatusFlags> flowStatusFlagsList = db.FlowStatusFlags.Where(x => x.IsVisible == true).ToList();
                 Registration user = db.Registration.FirstOrDefault(p => p.ID == RegId && p.IsActive);
+                List<DeliveryRequest> deliveries = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).Where(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID)).ToList();
                 DeliveryRequest delivery = user.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == RegId && (p.RequestStatus == 2 || p.RequestStatus == 3) && !string.IsNullOrEmpty(p.CareemBookingID));
                 CRMWrapper CRMIntegration = new CRMWrapper();
                 //subscribtionStatus = new status();
@@ -940,7 +941,7 @@ namespace LP.WSC.Core.Utilites
                         {
                             case (int)FlowStatusFlags.NumberSelected:
                                 //// check on expiryDate
-                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now) )
+                                if (number.Any(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate >= DateTime.Now) || number.Any(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingExpiryDate >= DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1005,12 +1006,21 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             case (int)FlowStatusFlags.DeliveryInProgress:
 
-                                if (!IsTripEnded && delivery != null)
+                                if (!IsTripEnded && delivery != null && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
+                            case (int)FlowStatusFlags.FamilyDeliveryInProgress:
+
+                                if (!IsTripEnded && delivery != null && (number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+
+                                break;
+
                             case (int)FlowStatusFlags.DeliveryArrived:
 
                                 if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
@@ -1143,9 +1153,28 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
-                               default:
-                                if(db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
-                                  flowStatusFlags.Add(item.FlagsName, true);
+                            case (int)FlowStatusFlags.FamilyPaymentCompleted:
+                                ServicePayment payment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                                if (payment.Status == (int)PaymentStatus.PaymentConfirmed)
+                                {
+                                    if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ServicePaymentId == payment.ID) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.ServicePaymentId == payment.ID)))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+                            case (int)FlowStatusFlags.HasPendingFamilyReservation:
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
+
+                            default:
+                                if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
+                                    flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -2079,9 +2108,15 @@ namespace LP.WSC.Core.Utilites
         IsPlanPaid = 23,
         [EnumMember]
         IsCreditCardSkipped = 24,
-       
-        
- 
+        [EnumMember]
+        FamilyDeliveryInProgress = 28,
+        [EnumMember]
+        FamilyPaymentCompleted = 29,
+        [EnumMember]
+        HasPendingFamilyReservation = 30,
+
+
+
     }
     public enum ScannedDocumentPageID
     {
