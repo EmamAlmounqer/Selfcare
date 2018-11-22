@@ -23,7 +23,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,SetPassword,commitReservation,SendResetPasswordEmail,Register,ChangePassword,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,RequestTopUP,DeactivateSIM";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,Set,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,RegisterByMSISDN,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -137,7 +137,8 @@ namespace LP.WSC.Core.SessionsManagement
         public override void OnActionExecuted(HttpActionExecutedContext filterContext)
         {
             var MethodName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 1];
-            AfterCall(MethodName);
+            var ControllerName = filterContext.Request.RequestUri.Segments[filterContext.Request.RequestUri.Segments.Length - 3];
+            AfterCall(MethodName, ControllerName);
             //ClientContext.ClearSession(HttpClientContext.Get("APISessionId")?.ToString());
             //CallContext.FreeNamedDataSlot("apisessionid");
             //CallContext.FreeNamedDataSlot("IsSuccess");
@@ -318,7 +319,7 @@ namespace LP.WSC.Core.SessionsManagement
             return new object();
         }
 
-        public void AfterCall(string operationName/*, object returnValue*/)
+        public void AfterCall(string operationName, string ControllerName/*, object returnValue*/)
         {
             PostEventData postEventData = new PostEventData();
             string ResponseCode = string.Empty;
@@ -450,11 +451,11 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RequestTopUP")))
                         postEventData.EventParam.Add(new EventParam() { Name = "RequestTopUP", Value = HttpClientContext.Get("RequestTopUP") });
-
+                   
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("LostSim")))
                         postEventData.EventParam.Add(new EventParam() { Name = "LostSim", Value = HttpClientContext.Get("LostSim") });
 
-                    
+
 
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
@@ -473,7 +474,7 @@ namespace LP.WSC.Core.SessionsManagement
                             uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                         }
                     }
-
+                     
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "FlowStatusFlag")
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))

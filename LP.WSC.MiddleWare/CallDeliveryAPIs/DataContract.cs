@@ -391,10 +391,10 @@ namespace CallDeliveryAPIs.CarryDataContracts
     {
         Initial = 1,
         WaitingToAssignToDelivery = 2,
-        Confirmed =3,
-        Canceled=4,
+        Confirmed = 3,
+        Canceled = 4,
         AutoCanceled = 5,
-        OldData=6
+        OldData = 6
     }
 
     public enum UIRequestStatus

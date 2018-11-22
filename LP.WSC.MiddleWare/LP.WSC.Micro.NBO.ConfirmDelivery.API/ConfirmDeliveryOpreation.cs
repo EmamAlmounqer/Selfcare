@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                 DeviceId = user.DeviceId;
                         }
                     }
-                    HttpClientContext.Add("uniqueDeviceId", DeviceId);
+                    HttpClientContext.Add("uniqueDeviceId", Email);
                     return Response;
                 }
                 else if (Response_Code == "-3")

@@ -165,7 +165,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 Response.TotalAmountVatIncluded = Math.Ceiling((Response.TotalAmountVatExcluded + Response.VATAmount) * multiplier) / multiplier;
 
 
-                Response.NumberDetails.Price = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : Response.NumberDetails.Price);
+                //Response.NumberDetails.Price = Response.NumberDetails.Price;
+                //Response.NumberDetails.SimPrice = (planCost == 0 ? Response.NumberDetails.PriceWithoutPlan : 0);
                 // Get Extras
 
                 var summary = GetSummary();

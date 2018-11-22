@@ -282,7 +282,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
                 }
                 return (new ValidationMsg())[ResponseCode.Success].Result;
-                CommonUtilites.CallNotification("SetPassword", null, email, "Remind_Set_Payment");
+                CommonUtilites.CallNotification("Set", null, email, "Remind_Set_Payment");
             }
         }
 
@@ -345,7 +345,9 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                 HttpClientContext.Add("ResponseCode", "10");
                             }
                         }
+                       
                         HttpClientContext.Add("URl_ForgotPassword_DP", Url);
+                     
                     }
                     else
                     {
@@ -353,6 +355,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         param.Add(new @params { key = "code", value = code });
                         Url = deepLinkingGeneration.GetDeepLinking("email_verification", "verify_email", param);
                         HttpClientContext.Add("URl_VerificationCode_DP", Url);
+                      
                     }
                 }
                 catch
@@ -366,6 +369,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     DeviceId = registrationTbl.DeviceId;
                 HttpClientContext.Add("uniqueDeviceId", Email);
                 HttpClientContext.Add("BookedNumber", BookedNumber);
+                CommonUtilites.CallNotification("ResetPasswordEmail", null, Email, null);
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }
         }
@@ -409,6 +413,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                 verficationTbl.Registration.IsEmailVerified = true;
                                 db.SaveChanges();
                             }
+                            HttpClientContext.Add("ResponseCode", "8");
                             return (new ValidationMsg())[ResponseCode.Success].Result;
                         }
                         else
