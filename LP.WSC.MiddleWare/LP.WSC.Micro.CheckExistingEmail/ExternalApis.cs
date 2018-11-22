@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
-                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registeration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID).ToList();
+                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
 
                 List<BookedNumber> response = new List<BookedNumber>();
                 foreach (var number in numbers)
@@ -373,7 +373,7 @@ namespace LP.WSC.Micro.ExternalApis
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
 
-                    if (SavedPlanResponseCode == 0)
+                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan != null)
                     {
                         int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
                         if (savedPlansIds != null)
@@ -404,8 +404,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = /*price.NetCost != 0 ? */vanitydetails.Price /*: vanitydetails.PriceWithoutPlan*/,
                         SimPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan - vanitydetails.Price,
-                        VanityNobillCS = vanitydetails.NOBILL_CS_Name
-
+                        VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         Email = UserReg.Email,
                         CRMAccountNo = number.CRMAccountID.ToString(),
                         ProductCode = number.ProductCode,
@@ -421,7 +420,7 @@ namespace LP.WSC.Micro.ExternalApis
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(access.Booked_Numbers.BookedNumber, out SavedPlanResponseCode);
 
-                    if (SavedPlanResponseCode == 0)
+                    if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan != null)
                     {
                         int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
                         if (savedPlansIds != null)
@@ -456,8 +455,8 @@ namespace LP.WSC.Micro.ExternalApis
                         CRMAccountNo = access.Booked_Numbers.CRMAccountID.ToString(),
                         ProductCode = access.Booked_Numbers.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
-                        PaymentTransactionID = access.Booked_Numbers.ServicePayment.PAYID,
-                        TopupAmount = access.Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog.FirstOrDefault(p => p.MSISDN == access.Booked_Numbers.BookedNumber).Amount,
+                        PaymentTransactionID = access.Booked_Numbers.ServicePayment?.PAYID,
+                        TopupAmount = 0,
                         IsPrimary = false
                     };
                     response.Add(bookedNumber);
@@ -621,12 +620,16 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             Relative relatie = new Relative();
                             relatie.Email = number.Email;
+                            //if (number.ProductCode == "2")
                             relatie.Type = RelativeType.FamilyMember;
+                            //else
+                            //    relatie.Type = RelativeType.Regular;
                             relatie.Status = number.StatusID == ReservationType.Activated ? RelativeStatus.Active : (number.StatusID == ReservationType.commit || number.StatusID == ReservationType.initial ? RelativeStatus.Pending : RelativeStatus.Canceled);
                             CustomerDetailsResponseobj.Relatives.Add(relatie);
                         }
                     }
-                    List<Access> Parents = UserReg.Booked_Numbers.Where(b => b.BookingStatus == 1).Select(b => b.Access.ToList()).FirstOrDefault();
+                    List<Access> Parents = new List<Access>();
+                    Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.ToList()).FirstOrDefault();
                     foreach (Access parent in Parents)
                     {
                         Relative relatie = new Relative();
