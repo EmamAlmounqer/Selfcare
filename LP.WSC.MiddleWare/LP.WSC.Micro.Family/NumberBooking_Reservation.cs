@@ -433,7 +433,8 @@ namespace LP.WSC.Micro.Family
             customerDetails["FamilyMember"] = "true";
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
 
-
+            string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
+            string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
 
 
 
@@ -456,19 +457,26 @@ namespace LP.WSC.Micro.Family
             //}
             //else
             //{
-            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+            if (int.Parse(accessRegid) == registration.ID) {
+                booked_numbers.ProductCode = "1";
+               // booked_numbers.Registration.ProductCode = "1";
+            }
+            else
+            {
+                booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+               // booked_numbers.Registration.ProductCode = booked_numbers.ProductCode;
+            }
             //}
             // booked_numbers.ProductCode = productList.FirstOrDefault().ToString();
             db.Booked_Numbers.Add(booked_numbers);
-            booked_numbers.Registration.ProductCode = booked_numbers.ProductCode;
+           
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{
             //    //ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
 
-            string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
-            string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
+           
             if (int.Parse(accessRegid) != registration.ID)
             {
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
@@ -676,7 +684,7 @@ namespace LP.WSC.Micro.Family
                     }
 
                     var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.BookingExpiryDate >= DateTime.Now && x.ReservationStatus == (int)ReservationType.initial);
-                    if (booked_numbers != null)
+                    if (booked_numbers != null && FatherRegidInt != regId)
                     {
                         bookedNumber = GetUserInitialBookedNumbers((int)booked_numbers.RegId);
                         responseCode = 0;
@@ -686,7 +694,7 @@ namespace LP.WSC.Micro.Family
                 else
                 {
                     var booked_numbers = db.Booked_Numbers.FirstOrDefault(x => /*x.Registration.DeviceId == deviceID && string.IsNullOrEmpty(x.Registration.Email)*/  x.BookingExpiryDate >= DateTime.Now && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                    if (booked_numbers != null)
+                    if (booked_numbers != null && FatherRegidInt != regId)
                     {
                         if (booked_numbers.ReservationStatus == (int)ReservationType.initial)
                         {
@@ -763,10 +771,12 @@ namespace LP.WSC.Micro.Family
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            customerDetails["Process"] = "Family";
+            customerDetails["FamilyMember"] = "true";
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             using (WSCEntities db = new WSCEntities())
             {
+                string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
+                string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
                 var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)) && x.BookingExpiryDate >= DateTime.Now);
                 if (bookednumbers != null)
                 {
@@ -783,15 +793,16 @@ namespace LP.WSC.Micro.Family
                     bookednumber.SubscriptionStatus = 0;
                     bookednumber.SubscriptionStatusChangeDays = 0;
                     bookednumber.TransferStatus = 0;
-                    bookednumber.VanityLevelId = bookednumbers.VanityLevelId == (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : (int)bookednumbers.VanityLevelId;
+                    bookednumber.VanityLevelId = (int)bookednumbers.VanityLevelId;
                     bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
-                    if (productList.FirstOrDefault().ToString() == null)
+                    if (int.Parse(accessRegid) == bookednumbers.RegId)
                     {
-                        bookednumber.ProductCode = "2";
+                        bookednumbers.ProductCode = "1";
+
                     }
                     else
                     {
-                        bookednumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        bookednumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                     }
 
                 }

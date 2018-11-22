@@ -365,7 +365,7 @@ namespace LP.WSC.Micro.ExternalApis
                 }
 
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID).ToList<Booked_Numbers>();
-                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registeration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID).ToList();
+                accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID).ToList();
 
                 List<BookedNumber> response = new List<BookedNumber>();
                 foreach (var number in numbers)
@@ -625,6 +625,7 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                     }
                     List<Access> Parents = UserReg.Booked_Numbers.Where(b => b.BookingStatus == 1).Select(b => b.Access.ToList()).FirstOrDefault();
+                    if (Parents != null) { 
                     foreach (Access parent in Parents)
                     {
                         Relative relatie = new Relative();
@@ -632,6 +633,7 @@ namespace LP.WSC.Micro.ExternalApis
                         relatie.Type = RelativeType.Parent;
                         relatie.Status = RelativeStatus.Active;
                         CustomerDetailsResponseobj.Relatives.Add(relatie);
+                    }
                     }
 
                     return CustomerDetailsResponseobj;

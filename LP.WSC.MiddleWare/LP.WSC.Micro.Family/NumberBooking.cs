@@ -407,9 +407,15 @@ namespace LP.WSC.Micro.Family
             //    return result;
 
             //}
-            booked_numbers.Registration.AccountNumber = "";
+            if(FatherRegidInt== booked_numbers.RegId) { 
+            booked_numbers.Registration.AccountNumber = FatherRegistration.AccountNumber;
+            }
+            else
+            {
+                booked_numbers.Registration.AccountNumber = "";
+            }
             booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
-           // booked_numbers.CRMAccountID = FatherRegistration.CustomerID;
+            booked_numbers.CRMAccountID = Convert.ToInt32(FatherRegistration.CustomerID);
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
             LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });

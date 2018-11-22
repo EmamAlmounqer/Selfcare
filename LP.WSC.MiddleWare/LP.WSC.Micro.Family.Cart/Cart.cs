@@ -49,10 +49,18 @@ namespace LP.WSC.Micro.Family.Cart
                     //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                     foreach (Booked_Numbers number in numbers)
                     {
+                       
                         threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID);
                         vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
-                        var userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == RegId);
-                        var userAddonDetails = context.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == userAddon.ID);
+                        UserSelectedAddOns userAddon = new UserSelectedAddOns();
+                        UserSelectedAddOnsDetails userAddonDetails = null;
+                        userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2);
+                        if (userAddon != null) { 
+                        userAddonDetails = context.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == userAddon.ID);
+                        }
+
+
+
                         FamilySimCard bookedNumber = new FamilySimCard();
 
                         bookedNumber.Name = number.Name;
