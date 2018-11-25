@@ -49,11 +49,28 @@ namespace LP.WSC.Micro.Family.Cart
                     //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                     foreach (Booked_Numbers number in numbers)
                     {
+                        var Access = context.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                        
                         threshold = context.Threshold.FirstOrDefault(x => x.BookedNumberID == number.ID);
                         vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
-                        FamilySimCard bookedNumber = new FamilySimCard();
+                        UserSelectedAddOns userAddon = new UserSelectedAddOns();
+                        UserSelectedAddOnsDetails userAddonDetails = null;
+                        userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2);
+                        if (userAddon != null) { 
+                        userAddonDetails = context.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == userAddon.ID);
+                        }
 
-                        bookedNumber.Name = number.Name;
+
+
+                        FamilySimCard bookedNumber = new FamilySimCard();
+                        if (Access != null)
+                        {
+                            bookedNumber.Name = Access.TagName;
+                        }
+                        else
+                        {
+                            bookedNumber.Name = number.TagName;
+                        }
                         bookedNumber.MSISDN = number.BookedNumber;
                         bookedNumber.BookingCode = number.NumberBookingCode;
                         bookedNumber.VanityId = vanity.VanityID;
@@ -64,11 +81,17 @@ namespace LP.WSC.Micro.Family.Cart
                         else { 
                         bookedNumber.NumberPrice = vanity.Price;
                         }
-                        if (threshold != null)
+                        if (userAddonDetails != null && threshold != null)
                         {
                             bookedNumber.IsMonthlyTopup = true;
-                            bookedNumber.Allowance = (decimal)threshold.Amount;
-                            bookedNumber.total = bookedNumber.NumberPrice + (decimal)threshold.Amount;
+                            bookedNumber.Allowance = Convert.ToInt32(userAddonDetails.Value);
+                            bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance;
+                        }
+                        else if (userAddonDetails != null)
+                        {
+                            bookedNumber.IsMonthlyTopup = false;
+                            bookedNumber.Allowance = Convert.ToInt32(userAddonDetails.Value);
+                            bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance;
                         }
                         else
                         {
@@ -76,6 +99,7 @@ namespace LP.WSC.Micro.Family.Cart
                             bookedNumber.Allowance = 0;
                             bookedNumber.total = bookedNumber.NumberPrice + 0;
                         }
+                    
                         //DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
                         //expiryAfterAddSicificTime.AddMinutes(AddOnExpireDate);
                         DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;

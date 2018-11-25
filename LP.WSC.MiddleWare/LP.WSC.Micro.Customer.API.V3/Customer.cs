@@ -128,20 +128,8 @@ namespace LP.WSC.Micro.Customer.API
                         //    numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
                         //}
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
-
-
-                        if (number.ID == accessForAll.BookedNumberID || number.RegId != accessForAll.RegID)
-                        {
-                            numberwithfamilyDetails.IsPrimary = number.IsPrimary;
-                        }
                        
-
-                        else {
-                            numberwithfamilyDetails.IsPrimary = true;
-                        }
-
-
-
+                        numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         Numbers.Add(numberwithfamilyDetails);
 
                     }

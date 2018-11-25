@@ -251,7 +251,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 return resultFinal;
             }
         }
-        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount,  out int response)
+        public bool SetScheduleRechargeDetails(string MSISDN, decimal amount, out int response)
         {
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
             PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
@@ -267,11 +267,18 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
-                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3) && x.BookingStatus == 1 || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
+                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
                 int RegId = (int)RegIdForMSISDN.RegId;
-                var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x =>( x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1) && x.RegId == RegId);
+                if (RegIdForMSISDN == null)
+                {
+                    response = -5;
+                    resultFinal = false;
+                }
+                var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1) && x.RegId == RegId);
+
+                var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
-                if ((Booked_Numbers != null && access!=null) || (Booked_Numbers != null && RegId == FatherRegidInt))
+                if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {
                     response = -1;
                     List<string> strList = WhiteListNumber.Split(',').ToList();
@@ -292,7 +299,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
                         if (ExpiredCreditCard == 3)
                         {
-                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 2);
+                            var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
                             if (CheckThreshold == null)
                             {
                                 if (amount == 0)
@@ -306,38 +313,69 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     RegId = RegId,
                                     Amount = amount,
                                     MinimumRechargeBalance = 0,
-                                    IsActive = 0,
+                                    IsActive = 1,
                                     LastUpdate = DateTime.Now,
                                     CardId = userCreditCard.CreditID,
-                                    TypeID = 2,
+                                    TypeID = 3,
                                     BookedNumberID = Booked_Numbers.ID
                                 };
                                 db.Threshold.Add(objThreshold);
                                 db.SaveChanges();
 
                                 //Schedule auto recharge
-                                using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
-                                {
-                                    bool scheduleResponse = client.ScheduleRecharge(objThreshold.Id, DateTime.Now.AddMonths(1)); //make the period configured based on the recharge type 
-                                    //TODO: log the response in the request context.
-                                }
+
                             }
                             else
                             {
-                                CheckThreshold.LastUpdate = DateTime.Now;
-
-                                if (amount > 0)
+                                foreach (Threshold oldThreshold in CheckThreshold)
                                 {
-                                    CheckThreshold.Amount = amount;
+                                    oldThreshold.LastUpdate = DateTime.Now;
+                                    oldThreshold.IsActive = 0;
+                                }
+                                if (amount == 0)
+                                {
+                                    HttpClientContext.Add("ResponseCode", "9");
+                                    response = 0;
+                                    return true;
+                                }
+                                objThreshold = new Threshold()
+                                {
+                                    RegId = RegId,
+                                    Amount = amount,
+                                    MinimumRechargeBalance = 0,
+                                    IsActive = 1,
+                                    LastUpdate = DateTime.Now,
+                                    CardId = userCreditCard.CreditID,
+                                    TypeID = 3,
+                                    BookedNumberID = Booked_Numbers.ID
+                                };
+                                db.Threshold.Add(objThreshold);
+                                db.SaveChanges();
 
-                                    db.SaveChanges();
+                                if (checkMSISDNIfActive == null)
+                                {
+                                    AutoRechargeDetails _oneTime = new AutoRechargeDetails();
+                                    _oneTime.OneTime(MSISDN, amount, out response);
+                                    if (response != 0)
+                                    {
+                                        response = -1;
+                                        resultFinal = false;
+                                    }
 
                                 }
-                                else // disable recharge
-                                {
-                                    CheckThreshold.IsActive = 0;
-                                    db.SaveChanges();
-                                }
+
+                                //if (amount > 0)
+                                //{
+                                //    CheckThreshold.Amount = amount;
+
+                                //    db.SaveChanges();
+
+                                //}
+                                //else // disable recharge
+                                //{
+                                //    CheckThreshold.IsActive = 0;
+                                //    db.SaveChanges();
+                                //}
                                 response = 0;
                                 resultFinal = true;
                             }
@@ -355,6 +393,109 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         resultFinal = false;
                     }
 
+                }
+                else
+                {
+                    response = -5;
+                    resultFinal = false;
+                }
+                return resultFinal;
+            }
+        }
+        public bool OneTime(string MSISDN, decimal amount, out int response)
+        {
+            // NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
+            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            Threshold objThreshold = new Threshold();
+            bool resultFinal = false;
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3) && x.BookingStatus == 1 || (x.BookedNumber == MSISDN && x.ReservationStatus == 1));
+                int RegId = (int)RegIdForMSISDN.RegId;
+                if (RegIdForMSISDN == null)
+                {
+                    response = -5;
+                    resultFinal = false;
+                }
+                // var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => (x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1) || (x.BookedNumber == MSISDN && x.ReservationStatus == 1) && x.RegId == RegId);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
+                if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
+                {
+                    response = -1;
+                    List<string> strList = WhiteListNumber.Split(',').ToList();
+                    if (strList != null)
+                    {
+                        string items = strList.Find(item => item == MSISDN);
+                        if (items == null)
+                        {
+                            if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
+                            {
+                                MSISDN = TestPhoneNumber;
+                            }
+                        }
+                    }
+                    if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
+                    {
+                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                        var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                        if (ExpiredCreditCard == 3)
+                        {
+
+                            int regId = RegId;
+
+
+                            // List the selected types
+
+
+                            //Get the customer already selected add ons
+                            var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 2 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+
+                            //Remove the un selected Add ons in case it is not paid
+
+                            if (customerAddOns != null /*&& customerAddOns.ServicePaymentId == null*/)
+                            {
+                                db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
+                                db.UserSelectedAddOns.Remove(customerAddOns);
+                            }
+
+
+                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1 };
+                            userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                            userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                            {
+                                AddOnID = 2,
+                                Value = amount.ToString()
+                            });
+                            db.UserSelectedAddOns.Add(userAddOn);
+                            db.SaveChanges();
+
+
+                            response = 0;
+                            resultFinal = true;
+                        }
+                        else
+                        {
+
+                            response = -2;
+                            resultFinal = false;
+                        }
+
+                    }
+                    else
+                    {
+                        response = -3;
+                        resultFinal = false;
+
+                    }
                 }
                 else
                 {
@@ -561,6 +702,60 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             db.SaveChanges();
             var returnData = db.ThresholdTransaction.FirstOrDefault(x => x.Id == thresholdTransaction.Id);
             return returnData;
+
+        }
+
+        public Scheduled Scheduled(string MSISDN)
+        {
+            NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
+            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            Threshold objThreshold = new Threshold();
+            Scheduled resultFinal = new Scheduled();
+            if (!MSISDN.StartsWith(COUNTRY_CODE))
+            {
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+            }
+            using (WSCEntities db = new WSCEntities())
+            {
+
+                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                int FatherRegidInt = int.Parse(FatherRegid);
+                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ( (x.ReservationStatus == 3 && x.BookingExpiryDate>DateTime.Now)|| x.BookingStatus==1));
+               
+                if (RegIdForMSISDN == null)
+                {
+                    resultFinal.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return resultFinal;
+                }
+                int RegId = (int)RegIdForMSISDN.RegId;
+                var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.RegId == RegId);
+
+               // var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
+                if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
+                {
+                    var _threshold = db.Threshold.FirstOrDefault(x => x.RegId == RegId);
+                    if (_threshold != null)
+                    {
+                        resultFinal = new Scheduled()
+                        {
+                            Amount = (decimal)_threshold.Amount,
+                            MSISDN = MSISDN
+
+
+                        };
+
+                        resultFinal.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    }
+                    else
+                    {
+                        resultFinal.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    }
+                }
+            }
+            return resultFinal;
 
         }
     }

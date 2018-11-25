@@ -54,6 +54,11 @@ namespace LP.WSC.Micro.Family
                 
 
                     var bookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.initial);
+                if (bookingNumber == null)
+                {
+                    responseCode = 15;
+                    return commitResult;
+                }
                     int regid = (Int32)bookingNumber.RegId;
                     var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regid);
@@ -104,12 +109,12 @@ namespace LP.WSC.Micro.Family
                     booked_numbers = db.Booked_Numbers.Where(n => n.NumberBookingCode == bookingCode && n.RegId == regid && (n.ReservationStatus != cancelResID && n.ReservationStatus != autCancelResID && n.ReservationStatus != refunded && n.ReservationStatus != Termination && n.ReservationStatus != MNPRejected) && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
                     if (booked_numbers != null)
                     {
-                        bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
-                        if (registrationTbl.Password == null && !isSocialLogin)
-                        {
-                            responseCode = 14;//NOT VERFIED USER
-                            return commitResult;
-                        }
+                        //bool isSocialLogin = Convert.ToBoolean(ClientContext.Instance["IsSocialLogin"]);
+                        //if (registrationTbl.Password == null && !isSocialLogin)
+                        //{
+                        //    responseCode = 14;//NOT VERFIED USER
+                        //    return commitResult;
+                        //}
                         if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
                         {
 
@@ -402,9 +407,15 @@ namespace LP.WSC.Micro.Family
             //    return result;
 
             //}
-            booked_numbers.Registration.AccountNumber = "";
+            if(FatherRegidInt== booked_numbers.RegId) { 
+            booked_numbers.Registration.AccountNumber = FatherRegistration.AccountNumber;
+            }
+            else
+            {
+                booked_numbers.Registration.AccountNumber = "";
+            }
             booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
-           // booked_numbers.CRMAccountID = FatherRegistration.CustomerID;
+            booked_numbers.CRMAccountID = Convert.ToInt32(FatherRegistration.CustomerID);
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
             LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });

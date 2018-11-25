@@ -13,6 +13,8 @@ using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using LP.WSC.Core;
 using System.ServiceModel;
 using System.Runtime.Remoting.Messaging;
+using LP.WSC.Core.POPlanServices;
+
 namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 {
     public class NumberBooking
@@ -383,6 +385,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
+            POPlanServices client = new POPlanServices();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            Dictionary<string, string> customerDetails = new Dictionary<string, string>();
+            customerDetails["VirginDigital"] = "true";
+            productList = client.GetProducts(null);
             HttpClientContext.Add("BookedNumber", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
             Booked_Numbers booked_numbers = new Booked_Numbers();
@@ -397,7 +404,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
             booked_numbers.VanityLevelId = numberResponse.Number.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
+            booked_numbers.IsPrimary = true;
+            booked_numbers.ProductCode= "1";
+           
             db.Booked_Numbers.Add(booked_numbers);
+            booked_numbers.Registration.ProductCode = "1";
             db.SaveChanges();
             //if ((numberResponse.Number.Category == (int)VanityLevelId.Gold || numberResponse.Number.Category == (int)VanityLevelId.Silver))
             //{

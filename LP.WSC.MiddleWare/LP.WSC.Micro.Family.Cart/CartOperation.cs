@@ -37,6 +37,7 @@ namespace LP.WSC.Micro.Family.Cart
                    
                     if (details == null)
                     {
+
                         Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                         return Response;
                     }
@@ -57,9 +58,7 @@ namespace LP.WSC.Micro.Family.Cart
                         };
                     Response.SimCards = details;
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    //Response.Payment.PaymnetAmount = Math.Ceiling((TotalnumberPrice) * multiplier) / multiplier;
-                    //Response.Payment.VatAmount = Math.Ceiling(((Response.Payment.PaymnetAmount * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
-                    //Response.Payment.TotalVatIncluded = Math.Ceiling((Response.Payment.PaymnetAmount + Response.Payment.VatAmount) * multiplier) / multiplier;
+                   
 
 
                 }

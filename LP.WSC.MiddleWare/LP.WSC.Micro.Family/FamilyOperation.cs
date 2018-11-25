@@ -100,9 +100,12 @@ namespace LP.WSC.Micro.Family
 
             else if (commitResult != null && responseCode == 14)
                 commitResult.Response = (new ValidationMsg())[ResponseCode.EmailNotVerfiedAndPasswordNotSet].Result;
+           
 
             else if (commitResult != null && responseCode == 13)
                 commitResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            else if (commitResult != null && responseCode == 15)
+                commitResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
             else
                 commitResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return commitResult;
@@ -128,15 +131,15 @@ namespace LP.WSC.Micro.Family
                         int FatherRegidInt = int.Parse(FatherRegid);
                         var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                         var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus==1);
-                        var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.RegId == FatherRegistration.ID && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                        var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                         POPlanServices cleint = new POPlanServices();
                         var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
                         var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value== "Family");
-                       List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                       Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-                       customerDetails["FamilyMember"] = "true";
-                       productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-
+                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                        Dictionary<string, string> customerDetails = new Dictionary<string, string>();
+                        customerDetails["FamilyMember"] = "true";
+                        productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                        string familyProduct = productList.FirstOrDefault().ProductCode.ToString();
 
 
                     if (Category == null)
@@ -158,7 +161,16 @@ namespace LP.WSC.Micro.Family
                             //bookedNumber.BookingExpiryDate = InitialexpiryDate;
                             //db.SaveChanges();
 
-                            result.Response = validationMsg[ResponseCode.registeredEmail].Result;
+                            if (( !db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
+                            || !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
+                            {
+                                checkEmail.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                checkEmail.Email = Email;
+                                checkEmail.Registration.CustomerID = FatherRegistration.CustomerID;
+                                db.Registration.Add(reg);
+                            }
+
+                                result.Response = validationMsg[ResponseCode.registeredEmail].Result;
                             return result;
 
                         }
@@ -185,7 +197,7 @@ namespace LP.WSC.Micro.Family
                                     DateTime = DateTime.Now,
                                     IsActive = true,
                                     ChannelID = ChannelID,
-                                    ProductCode=productList.FirstOrDefault().ProductCode.ToString(),
+                                    ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
 
 
 
@@ -675,20 +687,20 @@ namespace LP.WSC.Micro.Family
                             //if (isNumberReserved)
                             //{
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
+                            
                         }
 
 
                         else
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                            return Result;
+                           
                         }
                     }
                     else
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                        return Result;
+                        
                     }
 
                 }
