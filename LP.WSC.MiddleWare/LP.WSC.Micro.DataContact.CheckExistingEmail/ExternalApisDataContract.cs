@@ -127,7 +127,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         Parent = 1,
         [EnumMember]
-        FamilyMember = 2
+        FamilyMember = 2,
+        [EnumMember]
+        Regular = 3
     }
 
     [Serializable]
@@ -167,6 +169,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public decimal VanityPrice { set; get; }
         [DataMember]
         public string VanityDesc { set; get; }
+        [DataMember]
+        public string VanityCommitmentPeriod { set; get; }
         [DataMember]
         public string VanityNobillCS { set; get; }
         [DataMember]

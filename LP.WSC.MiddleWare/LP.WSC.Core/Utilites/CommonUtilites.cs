@@ -1007,7 +1007,7 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsDeliveryRequested:
-                                if ((tripInfo.status.ToUpper() == "UPCOMING"))
+                                if ((tripInfo.status.ToUpper() == "UPCOMING") && !(number.Any(x => x.BookingStatus == 1)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1015,7 +1015,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             case (int)FlowStatusFlags.DeliveryInProgress:
 
-                                if (!IsTripEnded && delivery != null && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
+                                if (!IsTripEnded && delivery != null && !(number.Any(x => x.BookingStatus == 1)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
@@ -1023,13 +1023,19 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             case (int)FlowStatusFlags.FamilyDeliveryInProgress:
 
-                                if (!IsTripEnded && delivery != null && (number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
+                                if (!IsTripEnded && delivery != null && (number.Any(x => x.BookingStatus == 1)))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
 
                                 break;
+                            case (int)FlowStatusFlags.FamilyDeliveryRequested:
+                                if ((tripInfo.status.ToUpper() == "UPCOMING") && (number.Any(x => x.BookingStatus == 1)))
+                                    flowStatusFlags.Add(item.FlagsName, true);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
 
+                                break;
                             case (int)FlowStatusFlags.DeliveryArrived:
 
                                 if ((IsTripEnded && delivery != null) && !(number.Any(x => x.ReservationStatus == (int)ReservationType.commit) && number.Any(x => x.BookingStatus == 1)))
@@ -1174,6 +1180,17 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+
+                            case (int)FlowStatusFlags.HasCompletedFamilyActivation:
+
+                                if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
+                                    || (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, true);
+
+                                break;
+
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
                                 if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -1181,9 +1198,9 @@ namespace LP.WSC.Core.Utilites
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
 
-                               default:
+                            default:
                                 if (db.CustomerFlowStatusFlags.Any(p => p.RegId == RegId && p.Value == true && p.FlagCode == item.FlagsName))
-                                  flowStatusFlags.Add(item.FlagsName, true);
+                                    flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
@@ -2125,9 +2142,14 @@ namespace LP.WSC.Core.Utilites
         FamilyPaymentCompleted = 29,
         [EnumMember]
         HasPendingFamilyReservation = 30,
-       
-        
- 
+        [EnumMember]
+        FamilyDeliveryRequested = 31,
+        [EnumMember]
+        FamilyUsingAbsher = 32,
+        [EnumMember]
+        HasCompletedFamilyActivation = 33,
+
+
     }
     public enum ScannedDocumentPageID
     {

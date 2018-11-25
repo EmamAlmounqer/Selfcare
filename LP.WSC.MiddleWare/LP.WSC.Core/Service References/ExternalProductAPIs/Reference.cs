@@ -15,8 +15,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Product", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Product", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class Product : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -31,6 +31,12 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime CreationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ProductPaymentMethods> CustomerPaymentMethodsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ProductPaymentMethods> DealerPaymentMethodsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> EndDateField;
@@ -58,6 +64,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<string> ProcessRestrictionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<string> ProcessRestriction_LastRenewalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ConfigurationItem> ProductAttributesField;
@@ -134,6 +143,32 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.CreationDateField.Equals(value) != true)) {
                     this.CreationDateField = value;
                     this.RaisePropertyChanged("CreationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ProductPaymentMethods> CustomerPaymentMethods {
+            get {
+                return this.CustomerPaymentMethodsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomerPaymentMethodsField, value) != true)) {
+                    this.CustomerPaymentMethodsField = value;
+                    this.RaisePropertyChanged("CustomerPaymentMethods");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ProductPaymentMethods> DealerPaymentMethods {
+            get {
+                return this.DealerPaymentMethodsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DealerPaymentMethodsField, value) != true)) {
+                    this.DealerPaymentMethodsField = value;
+                    this.RaisePropertyChanged("DealerPaymentMethods");
                 }
             }
         }
@@ -251,6 +286,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.ProcessRestrictionField, value) != true)) {
                     this.ProcessRestrictionField = value;
                     this.RaisePropertyChanged("ProcessRestriction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<string> ProcessRestriction_LastRenewal {
+            get {
+                return this.ProcessRestriction_LastRenewalField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProcessRestriction_LastRenewalField, value) != true)) {
+                    this.ProcessRestriction_LastRenewalField = value;
+                    this.RaisePropertyChanged("ProcessRestriction_LastRenewal");
                 }
             }
         }
@@ -397,8 +445,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="INProfile", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="INProfile", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class INProfile : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -407,6 +455,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string AccountProfileField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ActivationCustomerService> ActivationCustomerServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CRMAccountTypeField;
@@ -478,6 +529,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.AccountProfileField, value) != true)) {
                     this.AccountProfileField = value;
                     this.RaisePropertyChanged("AccountProfile");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.ActivationCustomerService> ActivationCustomerServices {
+            get {
+                return this.ActivationCustomerServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ActivationCustomerServicesField, value) != true)) {
+                    this.ActivationCustomerServicesField = value;
+                    this.RaisePropertyChanged("ActivationCustomerServices");
                 }
             }
         }
@@ -715,8 +779,166 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PackagePrice", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ProductPaymentMethods", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class ProductPaymentMethods : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AllowPartialPaymentField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ChannelIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int OverrideSREActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PaymentMethodIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PriorityField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ProductIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool SubmitInvoiceField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AllowPartialPayment {
+            get {
+                return this.AllowPartialPaymentField;
+            }
+            set {
+                if ((this.AllowPartialPaymentField.Equals(value) != true)) {
+                    this.AllowPartialPaymentField = value;
+                    this.RaisePropertyChanged("AllowPartialPayment");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ChannelId {
+            get {
+                return this.ChannelIdField;
+            }
+            set {
+                if ((this.ChannelIdField.Equals(value) != true)) {
+                    this.ChannelIdField = value;
+                    this.RaisePropertyChanged("ChannelId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int OverrideSREAction {
+            get {
+                return this.OverrideSREActionField;
+            }
+            set {
+                if ((this.OverrideSREActionField.Equals(value) != true)) {
+                    this.OverrideSREActionField = value;
+                    this.RaisePropertyChanged("OverrideSREAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PaymentMethodId {
+            get {
+                return this.PaymentMethodIdField;
+            }
+            set {
+                if ((this.PaymentMethodIdField.Equals(value) != true)) {
+                    this.PaymentMethodIdField = value;
+                    this.RaisePropertyChanged("PaymentMethodId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Priority {
+            get {
+                return this.PriorityField;
+            }
+            set {
+                if ((this.PriorityField.Equals(value) != true)) {
+                    this.PriorityField = value;
+                    this.RaisePropertyChanged("Priority");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ProductId {
+            get {
+                return this.ProductIdField;
+            }
+            set {
+                if ((this.ProductIdField.Equals(value) != true)) {
+                    this.ProductIdField = value;
+                    this.RaisePropertyChanged("ProductId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool SubmitInvoice {
+            get {
+                return this.SubmitInvoiceField;
+            }
+            set {
+                if ((this.SubmitInvoiceField.Equals(value) != true)) {
+                    this.SubmitInvoiceField = value;
+                    this.RaisePropertyChanged("SubmitInvoice");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PackagePrice", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class PackagePrice : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -953,8 +1175,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PluginInstance", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PluginInstance", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class PluginInstance : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1095,8 +1317,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PredefinedPlan", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PredefinedPlan", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class PredefinedPlan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1237,8 +1459,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ConfigurationItem", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ConfigurationItem", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class ConfigurationItem : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1379,134 +1601,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ProductPaymentMethods", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    [System.SerializableAttribute()]
-    public partial class ProductPaymentMethods : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private bool AllowPartialPaymentField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int IdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int OverrideSREActionField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int PaymentMethodIdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int PriorityField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int ProductIdField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public bool AllowPartialPayment {
-            get {
-                return this.AllowPartialPaymentField;
-            }
-            set {
-                if ((this.AllowPartialPaymentField.Equals(value) != true)) {
-                    this.AllowPartialPaymentField = value;
-                    this.RaisePropertyChanged("AllowPartialPayment");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Id {
-            get {
-                return this.IdField;
-            }
-            set {
-                if ((this.IdField.Equals(value) != true)) {
-                    this.IdField = value;
-                    this.RaisePropertyChanged("Id");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int OverrideSREAction {
-            get {
-                return this.OverrideSREActionField;
-            }
-            set {
-                if ((this.OverrideSREActionField.Equals(value) != true)) {
-                    this.OverrideSREActionField = value;
-                    this.RaisePropertyChanged("OverrideSREAction");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int PaymentMethodId {
-            get {
-                return this.PaymentMethodIdField;
-            }
-            set {
-                if ((this.PaymentMethodIdField.Equals(value) != true)) {
-                    this.PaymentMethodIdField = value;
-                    this.RaisePropertyChanged("PaymentMethodId");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Priority {
-            get {
-                return this.PriorityField;
-            }
-            set {
-                if ((this.PriorityField.Equals(value) != true)) {
-                    this.PriorityField = value;
-                    this.RaisePropertyChanged("Priority");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int ProductId {
-            get {
-                return this.ProductIdField;
-            }
-            set {
-                if ((this.ProductIdField.Equals(value) != true)) {
-                    this.ProductIdField = value;
-                    this.RaisePropertyChanged("ProductId");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ProdService", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ProdService", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class ProdService : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -1583,13 +1679,16 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="RenewalPolicy", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RenewalPolicy", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class RenewalPolicy : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<string> AdditionalCustomerServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Collections.Generic.Dictionary<string, string> BeforeExpiryListField;
@@ -1631,7 +1730,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int RenewalPolicyIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string RequiredServiceTypesField;
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.RenewalPolicyServiceType> RenewalPolicyServiceTypesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ScheduleField;
@@ -1646,6 +1745,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<string> AdditionalCustomerServices {
+            get {
+                return this.AdditionalCustomerServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AdditionalCustomerServicesField, value) != true)) {
+                    this.AdditionalCustomerServicesField = value;
+                    this.RaisePropertyChanged("AdditionalCustomerServices");
+                }
             }
         }
         
@@ -1819,14 +1931,14 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public string RequiredServiceTypes {
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.RenewalPolicyServiceType> RenewalPolicyServiceTypes {
             get {
-                return this.RequiredServiceTypesField;
+                return this.RenewalPolicyServiceTypesField;
             }
             set {
-                if ((object.ReferenceEquals(this.RequiredServiceTypesField, value) != true)) {
-                    this.RequiredServiceTypesField = value;
-                    this.RaisePropertyChanged("RequiredServiceTypes");
+                if ((object.ReferenceEquals(this.RenewalPolicyServiceTypesField, value) != true)) {
+                    this.RenewalPolicyServiceTypesField = value;
+                    this.RaisePropertyChanged("RenewalPolicyServiceTypes");
                 }
             }
         }
@@ -1869,8 +1981,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class ServiceType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2122,8 +2234,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eRecordStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eRecordStatus", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     public enum eRecordStatus : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2138,8 +2250,70 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Plugin", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ActivationCustomerService", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class ActivationCustomerService : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAccountLevelField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAccountLevel {
+            get {
+                return this.IsAccountLevelField;
+            }
+            set {
+                if ((this.IsAccountLevelField.Equals(value) != true)) {
+                    this.IsAccountLevelField = value;
+                    this.RaisePropertyChanged("IsAccountLevel");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceName {
+            get {
+                return this.ServiceNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceNameField, value) != true)) {
+                    this.ServiceNameField = value;
+                    this.RaisePropertyChanged("ServiceName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Plugin", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class Plugin : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2296,8 +2470,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PluginParameter", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Prod" +
-        "uctSelector")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PluginParameter", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductS" +
+        "elector")]
     [System.SerializableAttribute()]
     public partial class PluginParameter : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2389,8 +2563,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ePluginCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ePluginCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     public enum ePluginCategory : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
@@ -2408,8 +2582,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="PluginParameter", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PluginParameter", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class PluginParameter1 : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2662,8 +2836,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="LookupType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="LookupType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class LookupType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2740,8 +2914,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Lookup", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Lookup", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class Lookup : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2818,8 +2992,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Service", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Service", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class Service : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -2881,13 +3055,16 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private string RoamingRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategoryField;
+        private string ServiceCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.eServiceCategory ServiceCategoryIdField;
+        private int ServiceCategoryIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.eServiceChargingType ServiceChargingTypeIdField;
+        private string ServiceChargingTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceChargingTypeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal ServiceCostField;
@@ -2896,25 +3073,31 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private decimal ServiceCostVATExcField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.eServiceINStructure ServiceINStructureIdField;
+        private int ServiceINStructureIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.ServiceType ServiceTypeField;
+        private string ServiceTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceTypeIdField;
+        private int ServiceTypeIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime StartDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.eRecordStatus StatusIdField;
+        private int StatusIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.ExternalProductAPIs.eMeasurementUnit UnitField;
+        private string USSDCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int UnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string WeightField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.ExternalProductAPIs.Zone ZoneField;
@@ -3167,7 +3350,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.ServiceCategory ServiceCategory {
+        public string ServiceCategory {
             get {
                 return this.ServiceCategoryField;
             }
@@ -3180,7 +3363,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.eServiceCategory ServiceCategoryId {
+        public int ServiceCategoryId {
             get {
                 return this.ServiceCategoryIdField;
             }
@@ -3193,7 +3376,20 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.eServiceChargingType ServiceChargingTypeId {
+        public string ServiceChargingType {
+            get {
+                return this.ServiceChargingTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceChargingTypeField, value) != true)) {
+                    this.ServiceChargingTypeField = value;
+                    this.RaisePropertyChanged("ServiceChargingType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceChargingTypeId {
             get {
                 return this.ServiceChargingTypeIdField;
             }
@@ -3232,7 +3428,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.eServiceINStructure ServiceINStructureId {
+        public int ServiceINStructureId {
             get {
                 return this.ServiceINStructureIdField;
             }
@@ -3245,7 +3441,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.ServiceType ServiceType {
+        public string ServiceType {
             get {
                 return this.ServiceTypeField;
             }
@@ -3258,7 +3454,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceTypeId {
+        public int ServiceTypeId {
             get {
                 return this.ServiceTypeIdField;
             }
@@ -3284,7 +3480,7 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.eRecordStatus StatusId {
+        public int StatusId {
             get {
                 return this.StatusIdField;
             }
@@ -3297,7 +3493,20 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.ExternalProductAPIs.eMeasurementUnit Unit {
+        public string USSDCode {
+            get {
+                return this.USSDCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.USSDCodeField, value) != true)) {
+                    this.USSDCodeField = value;
+                    this.RaisePropertyChanged("USSDCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Unit {
             get {
                 return this.UnitField;
             }
@@ -3318,6 +3527,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.VATPercentageField.Equals(value) != true)) {
                     this.VATPercentageField = value;
                     this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Weight {
+            get {
+                return this.WeightField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.WeightField, value) != true)) {
+                    this.WeightField = value;
+                    this.RaisePropertyChanged("Weight");
                 }
             }
         }
@@ -3360,8 +3582,352 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Zone", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class Zone : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eRenewalPolicyMode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    public enum eRenewalPolicyMode : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TimeBased = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        TriggerBased = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RenewalPolicyServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class RenewalPolicyServiceType : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AdditionalCustomerServicesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AggBundleTypesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AllowMultipleServicesPerCategoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool AllowMultipleServicesPerTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> EnableLowBalanceCheckField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> FUPCounterIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string FUPCustomerServiceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<long> FUPInitialBalanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsServiceCategroyRequiredField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsServiceTypeRequiredField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> LowBalancePercentageField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int RenewalPolicyIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceCategoryIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ServiceTypeIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AdditionalCustomerServices {
+            get {
+                return this.AdditionalCustomerServicesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AdditionalCustomerServicesField, value) != true)) {
+                    this.AdditionalCustomerServicesField = value;
+                    this.RaisePropertyChanged("AdditionalCustomerServices");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AggBundleTypes {
+            get {
+                return this.AggBundleTypesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AggBundleTypesField, value) != true)) {
+                    this.AggBundleTypesField = value;
+                    this.RaisePropertyChanged("AggBundleTypes");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AllowMultipleServicesPerCategory {
+            get {
+                return this.AllowMultipleServicesPerCategoryField;
+            }
+            set {
+                if ((this.AllowMultipleServicesPerCategoryField.Equals(value) != true)) {
+                    this.AllowMultipleServicesPerCategoryField = value;
+                    this.RaisePropertyChanged("AllowMultipleServicesPerCategory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool AllowMultipleServicesPerType {
+            get {
+                return this.AllowMultipleServicesPerTypeField;
+            }
+            set {
+                if ((this.AllowMultipleServicesPerTypeField.Equals(value) != true)) {
+                    this.AllowMultipleServicesPerTypeField = value;
+                    this.RaisePropertyChanged("AllowMultipleServicesPerType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> EnableLowBalanceCheck {
+            get {
+                return this.EnableLowBalanceCheckField;
+            }
+            set {
+                if ((this.EnableLowBalanceCheckField.Equals(value) != true)) {
+                    this.EnableLowBalanceCheckField = value;
+                    this.RaisePropertyChanged("EnableLowBalanceCheck");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> FUPCounterId {
+            get {
+                return this.FUPCounterIdField;
+            }
+            set {
+                if ((this.FUPCounterIdField.Equals(value) != true)) {
+                    this.FUPCounterIdField = value;
+                    this.RaisePropertyChanged("FUPCounterId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string FUPCustomerService {
+            get {
+                return this.FUPCustomerServiceField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.FUPCustomerServiceField, value) != true)) {
+                    this.FUPCustomerServiceField = value;
+                    this.RaisePropertyChanged("FUPCustomerService");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<long> FUPInitialBalance {
+            get {
+                return this.FUPInitialBalanceField;
+            }
+            set {
+                if ((this.FUPInitialBalanceField.Equals(value) != true)) {
+                    this.FUPInitialBalanceField = value;
+                    this.RaisePropertyChanged("FUPInitialBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsServiceCategroyRequired {
+            get {
+                return this.IsServiceCategroyRequiredField;
+            }
+            set {
+                if ((this.IsServiceCategroyRequiredField.Equals(value) != true)) {
+                    this.IsServiceCategroyRequiredField = value;
+                    this.RaisePropertyChanged("IsServiceCategroyRequired");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsServiceTypeRequired {
+            get {
+                return this.IsServiceTypeRequiredField;
+            }
+            set {
+                if ((this.IsServiceTypeRequiredField.Equals(value) != true)) {
+                    this.IsServiceTypeRequiredField = value;
+                    this.RaisePropertyChanged("IsServiceTypeRequired");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> LowBalancePercentage {
+            get {
+                return this.LowBalancePercentageField;
+            }
+            set {
+                if ((this.LowBalancePercentageField.Equals(value) != true)) {
+                    this.LowBalancePercentageField = value;
+                    this.RaisePropertyChanged("LowBalancePercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int RenewalPolicyId {
+            get {
+                return this.RenewalPolicyIdField;
+            }
+            set {
+                if ((this.RenewalPolicyIdField.Equals(value) != true)) {
+                    this.RenewalPolicyIdField = value;
+                    this.RaisePropertyChanged("RenewalPolicyId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceCategoryId {
+            get {
+                return this.ServiceCategoryIdField;
+            }
+            set {
+                if ((this.ServiceCategoryIdField.Equals(value) != true)) {
+                    this.ServiceCategoryIdField = value;
+                    this.RaisePropertyChanged("ServiceCategoryId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ServiceTypeId {
+            get {
+                return this.ServiceTypeIdField;
+            }
+            set {
+                if ((this.ServiceTypeIdField.Equals(value) != true)) {
+                    this.ServiceTypeIdField = value;
+                    this.RaisePropertyChanged("ServiceTypeId");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class ServiceCategory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -3454,196 +4020,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Zone", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    [System.SerializableAttribute()]
-    public partial class Zone : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
-        
-        [System.NonSerializedAttribute()]
-        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private int IdField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string NameField;
-        
-        [global::System.ComponentModel.BrowsableAttribute(false)]
-        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
-            get {
-                return this.extensionDataField;
-            }
-            set {
-                this.extensionDataField = value;
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public int Id {
-            get {
-                return this.IdField;
-            }
-            set {
-                if ((this.IdField.Equals(value) != true)) {
-                    this.IdField = value;
-                    this.RaisePropertyChanged("Id");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string Name {
-            get {
-                return this.NameField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.NameField, value) != true)) {
-                    this.NameField = value;
-                    this.RaisePropertyChanged("Name");
-                }
-            }
-        }
-        
-        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
-        
-        protected void RaisePropertyChanged(string propertyName) {
-            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
-            if ((propertyChanged != null)) {
-                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
-            }
-        }
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceCategory", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    public enum eServiceCategory : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VoiceLocal = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Data = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VoiceInternational = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Roaming = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOIP = 5,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceChargingType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    public enum eServiceChargingType : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        NonRenewableBundle = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        RenewableBundle = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Booster = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        PAYG = 4,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceINStructure", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    public enum eServiceINStructure : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        None = 0,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        AccountLevel = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SubscriptionLevel = 2,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    public enum eServiceType : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOICE_LCL = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SMS_LCL = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        DATA = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOICE_INT = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SMS_INT = 5,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        DATA_ROM = 6,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SMS_ROM = 7,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOICE_IN_ROM = 8,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOICE_OUT_ROM = 9,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        DATA_SOCIAL = 10,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOIP = 11,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eMeasurementUnit", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    public enum eMeasurementUnit : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        BYTES = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        MilliSeconds = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        SMSs = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Seconds = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Minutes = 5,
-    }
-    
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eRenewalPolicyMode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
-    public enum eRenewalPolicyMode : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TimeBased = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        TriggerBased = 2,
-    }
-    
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerParameters", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Prod" +
-        "uctSelector")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerParameters", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.ProductS" +
+        "elector")]
     [System.SerializableAttribute()]
     public partial class CustomerParameters : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -4024,8 +4402,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="EventCharging", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="EventCharging", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class EventCharging : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -4166,8 +4544,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Country", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Country", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class Country : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -4188,6 +4566,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IncludeInInternationalPackField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> IsEgateEntryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
@@ -4277,6 +4658,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> IsEgateEntry {
+            get {
+                return this.IsEgateEntryField;
+            }
+            set {
+                if ((this.IsEgateEntryField.Equals(value) != true)) {
+                    this.IsEgateEntryField = value;
+                    this.RaisePropertyChanged("IsEgateEntry");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Name {
             get {
                 return this.NameField;
@@ -4340,8 +4734,8 @@ namespace LP.WSC.Core.ExternalProductAPIs {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Operator", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.ProductOffering.DataTypes.Data" +
-        "Models")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Operator", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
     [System.SerializableAttribute()]
     public partial class Operator : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -4353,6 +4747,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsActiveField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int MCCField;
@@ -4410,6 +4807,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.IdField.Equals(value) != true)) {
                     this.IdField = value;
                     this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsActive {
+            get {
+                return this.IsActiveField;
+            }
+            set {
+                if ((this.IsActiveField.Equals(value) != true)) {
+                    this.IsActiveField = value;
+                    this.RaisePropertyChanged("IsActive");
                 }
             }
         }
@@ -4526,6 +4936,45 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eServiceType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    public enum eServiceType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_LCL = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_LCL = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_INT = 4,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_INT = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_ROM = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SMS_ROM = 7,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_IN_ROM = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOICE_OUT_ROM = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DATA_SOCIAL = 10,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VOIP = 11,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
