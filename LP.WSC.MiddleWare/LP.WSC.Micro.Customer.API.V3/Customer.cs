@@ -128,7 +128,7 @@ namespace LP.WSC.Micro.Customer.API
                         //    numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
                         //}
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
-                        
+                       
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         Numbers.Add(numberwithfamilyDetails);
 

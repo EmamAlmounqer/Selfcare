@@ -687,20 +687,20 @@ namespace LP.WSC.Micro.Family
                             //if (isNumberReserved)
                             //{
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
+                            
                         }
 
 
                         else
                         {
                             Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                            return Result;
+                           
                         }
                     }
                     else
                     {
                         Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                        return Result;
+                        
                     }
 
                 }

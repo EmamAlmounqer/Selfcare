@@ -470,20 +470,20 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                 else
                 {
                     StatusResult = (int)NumberBookingStatus.Deactivated;
-                    CAS_ServicesIntegration CallCAS = new CAS_ServicesIntegration();
-                    IdVerificationResponse Response = CallCAS.IsIdVerification(booked_numbers.Registration.CustomerID);
+                   // CAS_ServicesIntegration CallCAS = new CAS_ServicesIntegration();
+                  ////  IdVerificationResponse Response = CallCAS.IsIdVerification(booked_numbers.Registration.CustomerID);
 
-                    if ((Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) != Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked)) && Response.CustomerStatus == (int)CustomerStatus.Verified)
-                    {
-                        using (WSCEntities db = new WSCEntities())
-                        {
-                            LostSIMsLogs log = db.LostSIMsLogs.OrderByDescending(p => p.Id).FirstOrDefault(p => p.BookedNumberId == booked_numbers.ID);
-                            if (log != null && booked_numbers.RedemptionTime != null && log.CreationDate > booked_numbers.RedemptionTime && log.CreationDate > DateTime.Now.AddMonths(-3))
-                            {
-                                StatusResult = (int)NumberBookingStatus.LostSIM;
-                            }
-                        }
-                    }
+                  //  if ((Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) != Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.allActivityBlocked)) && Response.CustomerStatus == (int)CustomerStatus.Verified)
+                  //  {
+                  //      using (WSCEntities db = new WSCEntities())
+                  //      {
+                  //          LostSIMsLogs log = db.LostSIMsLogs.OrderByDescending(p => p.Id).FirstOrDefault(p => p.BookedNumberId == booked_numbers.ID);
+                  //          if (log != null && booked_numbers.RedemptionTime != null && log.CreationDate > booked_numbers.RedemptionTime && log.CreationDate > DateTime.Now.AddMonths(-3))
+                  //          {
+                  //              StatusResult = (int)NumberBookingStatus.LostSIM;
+                  //          }
+                  //      }
+                  //  }
                 }
             }
 

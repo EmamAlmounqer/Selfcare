@@ -57,6 +57,7 @@ namespace LP.WSC.Micro.Register.API
                             ChannelID = ChannelID,
                             Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
                             DeviceId = DeviceID,
+                            ProductCode="1"
                         };
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
@@ -80,6 +81,7 @@ namespace LP.WSC.Micro.Register.API
                         reg.ChannelID = ChannelID;
                         reg.Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password));
                         reg.DeviceId = DeviceID;
+                        reg.ProductCode = "1";
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
                             reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;

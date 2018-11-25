@@ -630,6 +630,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     List<Access> Parents = new List<Access>();
                     Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.ToList()).FirstOrDefault();
+                    if (Parents!=null) { 
                     foreach (Access parent in Parents)
                     {
                         Relative relatie = new Relative();
@@ -639,16 +640,19 @@ namespace LP.WSC.Micro.ExternalApis
                         CustomerDetailsResponseobj.Relatives.Add(relatie);
                     }
                     }
-
                     return CustomerDetailsResponseobj;
                 }
+
+
+            
                 else
                 {
-                    responseCode = -3;
-                    return CustomerDetailsResponseobj;
-                }
+                responseCode = -3;
+                return CustomerDetailsResponseobj;
             }
         }
+    }
+        
 
         public CheckOperation checkRequestedOperation(string email, out int responseCode)
         {
