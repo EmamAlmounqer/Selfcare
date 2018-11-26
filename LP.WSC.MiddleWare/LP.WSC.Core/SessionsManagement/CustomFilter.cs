@@ -451,7 +451,7 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RequestTopUP")))
                         postEventData.EventParam.Add(new EventParam() { Name = "RequestTopUP", Value = HttpClientContext.Get("RequestTopUP") });
-                   
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("LostSim")))
                         postEventData.EventParam.Add(new EventParam() { Name = "LostSim", Value = HttpClientContext.Get("LostSim") });
 
@@ -474,18 +474,18 @@ namespace LP.WSC.Core.SessionsManagement
                             uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                         }
                     }
-                     
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "FlowStatusFlag")
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("SCHEDULETIME")))
                         {
                             CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode).GetAwaiter().GetResult();
                             postEventData.EventParam.Add(new EventParam() { Name = "SCHEDULETIME", Value = HttpClientContext.Get("SCHEDULETIME") });
-                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode));
                         }
                         else
                         {
-                            Task.Run(async () => await CallNotification(operationName, postEventData, uniqueDeviceId, ResponseCode));
+                            Task.Run(async () => await CallNotification(ControllerName + operationName, postEventData, uniqueDeviceId, ResponseCode));
                         }
                     }
                 }
