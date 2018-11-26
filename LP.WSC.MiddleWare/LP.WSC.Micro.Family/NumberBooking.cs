@@ -145,10 +145,10 @@ namespace LP.WSC.Micro.Family
                             {
                                 #region ----------------- if number is free committed directly --------------------
                                 Commit(booked_numbers, db, out MSISDN);
-                                if (booked_numbers.PromotionID != null)
-                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regid);
-                                else
-                                    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regid);
+                                //if (booked_numbers.PromotionID != null)
+                                //    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regid);
+                                //else
+                                //    GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regid);
                                 responseCode = 0;
                                 #endregion
                             }
