@@ -425,15 +425,16 @@ namespace LP.WSC.Micro.Register.API
             using (POPlanServices planServices = new POPlanServices())
             {
 
+
                 var current = planServices.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                if (current == null)
+                if (current != null && current.CustomerServices != null && current.CustomerServices.Any(p => p.ServiceChargingType == eServiceChargingType.RenewableBundle))
                 {
 
-                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithoutPlan");
+                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithPlan");
                 }
                 else
                 {
-                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithPlan");
+                    HttpClientContext.Add("ResponseCode", "ConfirmedWelcomeWithoutPlan");
                 }
 
             }

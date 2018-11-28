@@ -405,6 +405,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityPrice = /*price.NetCost != 0 ? */vanitydetails.Price /*: vanitydetails.PriceWithoutPlan*/,
                         SimPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan - vanitydetails.Price,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
+                        VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
                         Email = UserReg.Email,
                         CRMAccountNo = number.CRMAccountID.ToString(),
                         ProductCode = number.ProductCode,

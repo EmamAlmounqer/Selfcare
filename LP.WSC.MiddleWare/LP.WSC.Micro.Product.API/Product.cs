@@ -166,8 +166,8 @@ namespace LP.WSC.Micro.Product.API
                         Booked_Numbers number = registration.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
                         if (registration != null)
                         {
-                            if (!(!string.IsNullOrEmpty(number?.BookedNumber) && db.UserCreditCard.Any(x => x.RegID == regId && x.IsActive)))
-                            {
+                            //if (!(!string.IsNullOrEmpty(number?.BookedNumber) && db.UserCreditCard.Any(x => x.RegID == regId && x.IsActive)))
+                            //{
                                 if (customerDetails != null && customerDetails.Count > 0)
                                 {
                                     productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
@@ -177,11 +177,11 @@ namespace LP.WSC.Micro.Product.API
                                     productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.VanityID.ToString() ?? "1" });
                                 }
                                 registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
-                            }
-                            else
-                            {
-                                productList.Add(client.GetProductByCode(client.GetProductCode(registration), out resultCode));
-                            }
+                            //}
+                            //else
+                            //{
+                            //    productList.Add(client.GetProductByCode(client.GetProductCode(registration), out resultCode));
+                            //}
                             if (number != null && registration.ChannelID.ToUpper() == "DST")
                             {
                                 CAS_ServicesIntegration clientCAS = new CAS_ServicesIntegration();

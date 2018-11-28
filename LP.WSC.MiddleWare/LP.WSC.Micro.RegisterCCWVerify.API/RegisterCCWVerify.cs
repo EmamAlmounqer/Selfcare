@@ -361,7 +361,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal ExtrasVATAmount = Math.Ceiling(((ExtrasFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
 
-                            lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge });
+                            lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP });
                     }
 
                         decimal NumberCost = isPlansSelected ? (decimal)summaryResponse.NumberDetails.Price : (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
@@ -370,14 +370,14 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
 
                         if (NumberCostVatIncluded > 0)
-                            lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.NUMBER_BOOKING });
+                            lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER });
 
                         decimal SIMCost = (decimal)summaryResponse.NumberDetails.PriceWithoutPlan - (decimal)summaryResponse.NumberDetails.Price;
                         decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
                         decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                         decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
                         if (SIMCostVatIncluded > 0)
-                            lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIMChangeFee });
+                            lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE });
 
                     }
 

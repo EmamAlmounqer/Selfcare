@@ -670,20 +670,20 @@
     <None Include="Service References\ExtendedService\LP.WSC.Core.ExtendedService.CustomerRequest.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.wsdl" />
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.wsdl" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs5.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs51.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs2.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs52.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs3.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs53.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs4.xsd">
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs54.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ExternalProductAPIs\LP.WSC.Core.ExternalProductAPIs.ConfigurationItem.datasource">
@@ -952,17 +952,17 @@
     <None Include="Service References\wsPaymentGateWay\configuration.svcinfo" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs3.xsd">
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\wsPaymentGateWay\Reference.svcmap">
@@ -1007,6 +1007,7 @@
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.disco" />
+    <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs.disco" />
     <None Include="Service References\ActvationService\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
