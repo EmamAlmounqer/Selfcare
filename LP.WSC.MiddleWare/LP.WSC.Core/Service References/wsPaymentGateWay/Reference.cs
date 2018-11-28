@@ -812,9 +812,21 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ACCOUNT_DEPOSIT = 31,
-
+        
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        TopUpForSubAccount = 32,
+        EXTRAS_TOPUP = 32,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SIM_PRICE = 33,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VANITY_NUMBER = 34,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FAMILY_ALLOWANCE = 35,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FAMILY_NUMBER = 36,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1938,6 +1950,30 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOUCHER_RECHARGE = 28,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NETFLIX = 29,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        POS_PAYMENT = 30,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ACCOUNT_DEPOSIT = 31,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        EXTRAS_TOPUP = 32,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SIM_PRICE = 33,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        VANITY_NUMBER = 34,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FAMILY_ALLOWANCE = 35,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        FAMILY_NUMBER = 36,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1994,6 +2030,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         PaymentIdNotFound = 17,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        WaitingForVerification = 18,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2023,6 +2062,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         DEBIT_CARD_ONLINE = 8,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        POD_PAYMENT = 9,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2296,10 +2338,16 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentClientResponse> LogPaymentAsync(string orderID, LP.WSC.Core.wsPaymentGateWay.eMethodID paymentMetodID, string email, string cardBrand, string cardNo, string alias, string uid, string orderDescription, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string callbackData);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatus", ReplyAction="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatusResponse")]
-        bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc);
+        bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc, string response);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatus", ReplyAction="http://tempuri.org/IPaymentAPIs/UpdatePaymentStatusResponse")]
-        System.Threading.Tasks.Task<bool> UpdatePaymentStatusAsync(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc);
+        System.Threading.Tasks.Task<bool> UpdatePaymentStatusAsync(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc, string response);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CheckPaymentStatus", ReplyAction="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusResponse")]
+        LP.WSC.Core.wsPaymentGateWay.PaymentTransaction CheckPaymentStatus(int paymentTransactionID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPaymentAPIs/CheckPaymentStatus", ReplyAction="http://tempuri.org/IPaymentAPIs/CheckPaymentStatusResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> CheckPaymentStatusAsync(int paymentTransactionID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -2681,12 +2729,20 @@ namespace LP.WSC.Core.wsPaymentGateWay {
             return base.Channel.LogPaymentAsync(orderID, paymentMetodID, email, cardBrand, cardNo, alias, uid, orderDescription, items, callbackData);
         }
         
-        public bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc) {
-            return base.Channel.UpdatePaymentStatus(paymentTransactionID, statusID, paymentID, errorID, errorDesc);
+        public bool UpdatePaymentStatus(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc, string response) {
+            return base.Channel.UpdatePaymentStatus(paymentTransactionID, statusID, paymentID, errorID, errorDesc, response);
         }
         
-        public System.Threading.Tasks.Task<bool> UpdatePaymentStatusAsync(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc) {
-            return base.Channel.UpdatePaymentStatusAsync(paymentTransactionID, statusID, paymentID, errorID, errorDesc);
+        public System.Threading.Tasks.Task<bool> UpdatePaymentStatusAsync(int paymentTransactionID, LP.WSC.Core.wsPaymentGateWay.PaymentStatus statusID, string paymentID, int errorID, string errorDesc, string response) {
+            return base.Channel.UpdatePaymentStatusAsync(paymentTransactionID, statusID, paymentID, errorID, errorDesc, response);
+        }
+        
+        public LP.WSC.Core.wsPaymentGateWay.PaymentTransaction CheckPaymentStatus(int paymentTransactionID) {
+            return base.Channel.CheckPaymentStatus(paymentTransactionID);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.wsPaymentGateWay.PaymentTransaction> CheckPaymentStatusAsync(int paymentTransactionID) {
+            return base.Channel.CheckPaymentStatusAsync(paymentTransactionID);
         }
     }
 }
