@@ -31,7 +31,7 @@ namespace LP.WSC.Micro.VerificationDetails.API
             VerificationDetails VerificationDetailsObj = new VerificationDetails();
             int responseCode = -1;
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            Response = VerificationDetailsObj.SaveVerificationDetails(firstName, surName, dateOfBirth, EIDN\umber, issueDate, expriyDate, nationality, idType, Documents, regId, out responseCode);
+            Response = VerificationDetailsObj.SaveVerificationDetails(firstName, surName, dateOfBirth, EIDNumber, issueDate, expriyDate, nationality, idType, Documents, regId, out responseCode);
             if (responseCode == 0)
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;

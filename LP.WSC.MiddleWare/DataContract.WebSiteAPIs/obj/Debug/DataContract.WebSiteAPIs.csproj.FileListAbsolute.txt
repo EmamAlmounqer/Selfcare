@@ -191,3 +191,4 @@ D:\MVP\Selfcare\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContrac
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojAssemblyReference.cache
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csproj.CoreCompileInputs.cache
 D:\SelfCare\selfcare\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojResolveAssemblyReference.cache
+C:\MVP\LP.WSC.MiddleWare\DataContract.WebSiteAPIs\obj\Debug\DataContract.WebSiteAPIs.csprojResolveAssemblyReference.cache
