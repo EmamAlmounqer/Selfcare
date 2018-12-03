@@ -246,7 +246,7 @@ namespace LP.WSC.Micro.Family.Controllers
                 {
                     using (FamilyOperation opration = new FamilyOperation())
                     {
-                        returnParam = opration.commitReservation(bookingCode);
+                        returnParam = opration.commitReservation(bookingCode.Split(',').ToList()); 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "commitReservation");
                         //return returnParam;

@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                    
                    
                     result = paymentmanagement.SubmitFamilyTransactionOnlinePayment( CVV,   regId, out resultCode);
-                    if (resultCode == 0)
+                    if (resultCode == 0 || resultCode==376)
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     else if (resultCode == 1)
                         result.Response = (new ValidationMsg())[ResponseCode.WaitingPaymentIdentification].Result;

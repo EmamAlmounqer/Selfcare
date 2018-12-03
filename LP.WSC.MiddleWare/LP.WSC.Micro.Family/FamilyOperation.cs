@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.Family
         private ValidationMsg validationMsg = new ValidationMsg();
 
 
-        public CommitResult commitReservation(string bookingCode)
+        public CommitResult commitReservation(List<string> bookingCode)
         {
             CommitResult commitResult = new CommitResult();
             NumberBooking numberBookingObj = new NumberBooking();
