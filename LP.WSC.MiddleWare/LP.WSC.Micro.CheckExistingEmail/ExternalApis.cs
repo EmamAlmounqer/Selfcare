@@ -410,7 +410,8 @@ namespace LP.WSC.Micro.ExternalApis
                         CRMAccountNo = number.CRMAccountID.ToString(),
                         ProductCode = number.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
-                        IsPrimary = number.IsPrimary
+                        IsPrimary = number.IsPrimary,
+                        PaymentTransactionID = number.ServicePayment?.PAYID
                     };
                     response.Add(bookedNumber);
                 }
@@ -451,6 +452,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = access.Booked_Numbers.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
+                        SimPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan - vanitydetails.Price,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,
                         CRMAccountNo = access.Booked_Numbers.CRMAccountID.ToString(),
@@ -631,29 +633,30 @@ namespace LP.WSC.Micro.ExternalApis
                     }
                     List<Access> Parents = new List<Access>();
                     Parents = UserReg.Booked_Numbers.Where(b => (b.ReservationStatus == (int)ReservationType.initial || b.ReservationStatus == (int)ReservationType.commit) && (b.BookingExpiryDate > DateTime.Now || b.BookingStatus == 1)).Select(b => b.Access.ToList()).FirstOrDefault();
-                    if (Parents!=null) { 
-                    foreach (Access parent in Parents)
+                    if (Parents != null)
                     {
-                        Relative relatie = new Relative();
-                        relatie.Email = parent.Registration.Email;
-                        relatie.Type = RelativeType.Parent;
-                        relatie.Status = RelativeStatus.Active;
-                        CustomerDetailsResponseobj.Relatives.Add(relatie);
-                    }
+                        foreach (Access parent in Parents)
+                        {
+                            Relative relatie = new Relative();
+                            relatie.Email = parent.Registration.Email;
+                            relatie.Type = RelativeType.Parent;
+                            relatie.Status = RelativeStatus.Active;
+                            CustomerDetailsResponseobj.Relatives.Add(relatie);
+                        }
                     }
                     return CustomerDetailsResponseobj;
                 }
 
 
-            
+
                 else
                 {
-                responseCode = -3;
-                return CustomerDetailsResponseobj;
+                    responseCode = -3;
+                    return CustomerDetailsResponseobj;
+                }
             }
         }
-    }
-        
+
 
         public CheckOperation checkRequestedOperation(string email, out int responseCode)
         {

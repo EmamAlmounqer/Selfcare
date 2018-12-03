@@ -295,8 +295,9 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                         //serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
                                         break;
                                 }
-                                db.SaveChanges();
+
                             }
+                            db.SaveChanges();
                         }
                     }
                 }
