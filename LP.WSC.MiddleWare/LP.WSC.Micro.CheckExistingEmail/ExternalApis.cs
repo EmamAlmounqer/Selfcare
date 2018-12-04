@@ -217,7 +217,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId);
-                        var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && ((p.ProcessID == 1 && p.StatusId == 1)||(p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                         if (saveplan != null)
                         {
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);

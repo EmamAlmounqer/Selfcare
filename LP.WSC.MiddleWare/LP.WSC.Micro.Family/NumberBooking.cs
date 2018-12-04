@@ -396,12 +396,7 @@ namespace LP.WSC.Micro.Family
             booked_numbers.ReservationStatus = (int)ReservationType.commit;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
             HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-            //if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-            //    HttpClientContext.Add("uniqueDeviceId", WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
-            //else
-            //{
-            //    HttpClientContext.Add("uniqueDeviceId", booked_numbers.Registration.DeviceId);
-            //}
+           
             string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
             string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
             int FatherRegidInt = int.Parse(FatherRegid);
@@ -416,15 +411,11 @@ namespace LP.WSC.Micro.Family
             //    return result;
 
             //}
-            if(FatherRegidInt== booked_numbers.RegId) { 
-            booked_numbers.Registration.AccountNumber = FatherRegistration.AccountNumber;
-            }
-            else
-            {
-                booked_numbers.Registration.AccountNumber = "";
-            }
+           
+           
+            booked_numbers.Registration.AccountNumber = "";
             booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
-            booked_numbers.CRMAccountID = Convert.ToInt32(FatherRegistration.CustomerID);
+            booked_numbers.CRMAccountID = 0;
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
             LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
