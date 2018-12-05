@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                         returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionsHistory");
-                       //return returnParam;
+                        //return returnParam;
                     }
                 }
 
@@ -101,7 +101,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                         returnParam = opration.GetSpendingTransactions(fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSpendingTransactions");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
 
@@ -134,6 +134,64 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+        [Route("PDF")]
+        [HttpPost]
+        public ResponseResult PaymentHistoryPDF(string fromDate, string toDate, string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "fromDate", fromDate }, { "toDate", toDate }, { "MSISDN", MSISDN } };
+            ResponseResult returnParam = new ResponseResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
+                    {
+                        returnParam = new ResponseResult();//opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+                        returnParam.IsSuccess = true;
+                        returnParam.SuccessMessage = "Success";
+                        returnParam.Code = 8;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
+                        //return returnParam;
+                    }
+                }
+
+                catch (UnAuthorizedException e)
+                {
+                    returnParam = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Code;
+                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Code;
+                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Code;
+                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
