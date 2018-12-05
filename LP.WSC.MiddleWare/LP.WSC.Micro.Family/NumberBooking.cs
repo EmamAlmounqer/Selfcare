@@ -404,22 +404,23 @@ namespace LP.WSC.Micro.Family
             var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
             var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
 
-            AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = booked_numbers.Registration.Email, AccountType = "prepaid", ContactID = Convert.ToInt32(FatherRegistration.CustomerID) , PricePlan = "DEFPRE" });
-
-           
-        //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
-        //{
-        //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + booked_numbers.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-        //    responseCode = 10;
-        //    result = true;
-
-        //}
+            AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = booked_numbers.Registration.Email, AccountType = "2", ContactID = Convert.ToInt32(FatherRegistration.CustomerID) , PricePlan = "DEFPRE" });
 
 
-            booked_numbers.Registration.AccountNumber = AddAccounts.Data.AccountNo;
+            //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+            //{
+            //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + booked_numbers.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+            //    responseCode = 10;
+            //    result = true;
+
+            //}
+
+            
+           // booked_numbers.Registration.AccountNumber = AddAccounts.Data.AccountNo;
             booked_numbers.Registration.CustomerID = FatherRegistration.CustomerID;
-            booked_numbers.CRMAccountID = Convert.ToInt32(AddAccounts.Data.AccountNo);
+            booked_numbers.CRMAccountID = AddAccounts.Data.AccountNo;
 
+            
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
             LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
             MSISDN = booked_numbers.BookedNumber;

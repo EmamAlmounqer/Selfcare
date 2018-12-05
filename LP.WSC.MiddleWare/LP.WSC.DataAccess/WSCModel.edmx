@@ -185,7 +185,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="OperatorId" Type="int" />
           <Property Name="PromotionID" Type="int" />
           <Property Name="IsExtended" Type="bit" />
-          <Property Name="CRMAccountID" Type="int" />
+          <Property Name="CRMAccountID" Type="varchar" MaxLength="50" />
           <Property Name="IsPrimary" Type="bit" Nullable="false" />
           <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
         </EntityType>
@@ -1944,6 +1944,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="IsActive" Type="bit" Nullable="false" />
           <Property Name="PriceWithoutPlan" Type="decimal" Precision="18" Scale="3" Nullable="false" />
           <Property Name="NOBILL_CS_Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Ordinal" Type="int" Nullable="false" />
         </EntityType>
         <EntityType Name="Verification">
           <Key>
@@ -6134,6 +6135,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="PriceWithoutPlan" Type="Decimal" Precision="18" Scale="3" Nullable="false" />
           <Property Name="NOBILL_CS_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="VanityLevelPromotions" Relationship="Self.FK_VanityLevelPromotions_VanityLevels" FromRole="VanityLevels" ToRole="VanityLevelPromotions" />
+          <Property Name="Ordinal" Type="Int32" Nullable="false" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_VanityLevels" FromRole="VanityLevels" ToRole="Booked_Numbers" />
         </EntityType>
         <EntityType Name="Verification">
@@ -8139,6 +8141,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Salutation" EntitySet="Salutation" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
+          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="WSCModel.FK_Booked_Numbers_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+          </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="WSCModel.FK_Booked_Numbers_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
@@ -8163,11 +8169,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="WSCModel.FK_Booked_Numbers_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-        </EntityContainer>
+          </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
             <PropertyRef Name="ID" />
@@ -8210,7 +8212,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="OperatorId" Type="Int32" />
           <Property Name="PromotionID" Type="Int32" />
           <Property Name="IsExtended" Type="Boolean" />
-          <Property Name="CRMAccountID" Type="Int32" />
+          <Property Name="CRMAccountID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
           <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
@@ -8225,13 +8227,13 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Booked_Numbers" ToRole="Registration" />
           <NavigationProperty Name="ReservationStatus1" Relationship="WSCModel.FK_Booked_Numbers_ReservationStatus" FromRole="Booked_Numbers" ToRole="ReservationStatus" />
           <NavigationProperty Name="Salutation1" Relationship="WSCModel.FK_Booked_Numbers_Salutation" FromRole="Booked_Numbers" ToRole="Salutation" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="Booked_Numbers" ToRole="ServicePayment" />
           <NavigationProperty Name="VanityLevels" Relationship="WSCModel.FK_Booked_Numbers_VanityLevels" FromRole="Booked_Numbers" ToRole="VanityLevels" />
           <NavigationProperty Name="DeliveryRequest" Relationship="WSCModel.FK_DeliveryRequest_Booked_Numbers" FromRole="Booked_Numbers" ToRole="DeliveryRequest" />
           <NavigationProperty Name="LostSIMsLogs" Relationship="WSCModel.FK_LostSIMsLogs_Booked_Numbers" FromRole="Booked_Numbers" ToRole="LostSIMsLogs" />
           <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
-          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="Booked_Numbers" ToRole="ServicePayment" />
         </EntityType>
         <Association Name="FK_Access_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
@@ -8365,6 +8367,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_Booked_Numbers_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Booked_Numbers">
+              <PropertyRef Name="ServicePaymentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_Booked_Numbers_VanityLevels">
           <End Type="WSCModel.VanityLevels" Role="VanityLevels" Multiplicity="0..1" />
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
@@ -8437,19 +8451,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_Booked_Numbers_ServicePayment">
-          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-      </Schema>
+        </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
@@ -10305,6 +10307,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="VanityLevels">
             <EntityTypeMapping TypeName="WSCModel.VanityLevels">
               <MappingFragment StoreEntitySet="VanityLevels">
+                <ScalarProperty Name="Ordinal" ColumnName="Ordinal" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
                 <ScalarProperty Name="VanityID" ColumnName="VanityID" />
                 <ScalarProperty Name="Description" ColumnName="Description" />

@@ -287,13 +287,13 @@
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Registration" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ReservationStatus" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Salutation" />
+        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_VanityLevels" />
         <AssociationConnector Association="WSCModel.FK_DeliveryRequest_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_LostSIMsLogs_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
-        <AssociationConnector Association="WSCModel.FK_Booked_Numbers_ServicePayment" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

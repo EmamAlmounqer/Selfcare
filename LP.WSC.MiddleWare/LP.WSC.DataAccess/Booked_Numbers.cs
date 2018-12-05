@@ -63,7 +63,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> OperatorId { get; set; }
         public Nullable<int> PromotionID { get; set; }
         public Nullable<bool> IsExtended { get; set; }
-        public Nullable<int> CRMAccountID { get; set; }
+        public string CRMAccountID { get; set; }
         public bool IsPrimary { get; set; }
         public string ProductCode { get; set; }
     
@@ -80,6 +80,7 @@ namespace LP.WSC.DataAccess
         public virtual Registration Registration { get; set; }
         public virtual ReservationStatus ReservationStatus1 { get; set; }
         public virtual Salutation Salutation1 { get; set; }
+        public virtual ServicePayment ServicePayment { get; set; }
         public virtual VanityLevels VanityLevels { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<DeliveryRequest> DeliveryRequest { get; set; }
@@ -91,6 +92,5 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
-        public virtual ServicePayment ServicePayment { get; set; }
     }
 }
