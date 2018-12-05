@@ -53,16 +53,16 @@ namespace LP.WSC.Core.CRMIntegration
         public string AccountNo { get; set; }
         public string ContactId { get; set; }
     }
-    public class AddAccountsResponse
-    {
-        public int StatusCode { get; set; }
-        public string Status { get; set; }
-        public AccountData Data { get; set; }
-    }
-    public class AccountData
-    {
-        public string AccountNo { get; set; }
-    }
+    //public class AddAccountsResponse
+    //{
+    //    public int StatusCode { get; set; }
+    //    public string Status { get; set; }
+    //    public AccountData Data { get; set; }
+    //}
+    //public class AccountData
+    //{
+    //    public string AccountNo { get; set; }
+    //}
     public class AddCustomerRequest
     {
         public string firstname { get; set; }
@@ -70,12 +70,12 @@ namespace LP.WSC.Core.CRMIntegration
         public string emailaddress { get; set; }
         public string gendercode { get; set; }
     }
-    public class AddAccountsRequest
-    {
-        public string contactid { get; set; }
-        public string accounttype { get; set; }
-        public string emailaddress { get; set; }
-    }
+    //public class AddAccountsRequest
+    //{
+    //    public string contactid { get; set; }
+    //    public string accounttype { get; set; }
+    //    public string emailaddress { get; set; }
+    //}
 
     public class ReadCustomerRequest
     {
@@ -413,6 +413,24 @@ namespace LP.WSC.Core.CRMIntegration
 
     }
 
-
+    public class AddAccountsRequest
+    {
+        //  public string AccountNo { get; set; }
+        public int ContactID { get; set; }
+        public string PricePlan { get; set; }
+        public string EmailAddress { get; set; }
+        public string AccountType { get; set; }
+    }
+    public class AddAccountsResponse
+    {
+        public int Status { get; set; }
+        public int StatusCode { get; set; }
+        public string Message { get; set; }
+        public AccountData Data { get; set; }
+    }
+    public class AccountData
+    {
+        public string AccountNo { get; set; }
+    }
 
 }

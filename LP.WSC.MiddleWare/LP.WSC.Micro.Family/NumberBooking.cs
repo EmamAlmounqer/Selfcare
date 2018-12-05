@@ -404,14 +404,16 @@ namespace LP.WSC.Micro.Family
             var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
             var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit);
 
-            AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = booked_numbers.Registration.Email, accounttype = "Prepaid", contactid = FatherRegistration.CustomerID });
-            //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
-            //{
-            //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + booked_numbers.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-            //    responseCode = 10;
-            //    result = true;
+            AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = booked_numbers.Registration.Email, AccountType = "prepaid", ContactID = Convert.ToInt32(FatherRegistration.CustomerID) , PricePlan = "DEFPRE" });
 
-            //}
+           
+        //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
+        //{
+        //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + booked_numbers.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+        //    responseCode = 10;
+        //    result = true;
+
+        //}
 
 
             booked_numbers.Registration.AccountNumber = AddAccounts.Data.AccountNo;
