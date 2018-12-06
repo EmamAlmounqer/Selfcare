@@ -15,7 +15,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
     [RoutePrefix("")]
     public class GetPlansController : ApiControllerMaster
     {
-        
+
         [Route("Current")]
         [HttpGet]
         public CurrentPlansResponse Current(string MSISDN)
@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.GetCurrentPlans(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentPlans");
-                      // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -185,7 +185,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.GetPackagePrice(subscriptionTypeIDs, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPackagePrice");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -260,7 +260,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.GetAvailablePlansWithBundles(MSISDN, serviceTypes);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansWithBundles");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -335,7 +335,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.GetNextPlanRewenal(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetNextPlanRewenal");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -410,7 +410,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.IsEligibleForDoublingDataOffer(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "IsEligibleForDoublingDataOffer");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -484,7 +484,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                         returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCode");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -535,6 +535,64 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
                     faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+        [Route("RetryRenewal")]
+        [HttpPost]
+        public ResponseResult RenewCurrent(string MSISDN)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
+            ResponseResult returnParam = new ResponseResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (GetPlansOperation opration = new GetPlansOperation())
+                    {
+                        returnParam = new ResponseResult();//opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+                        returnParam.IsSuccess = true;
+                        returnParam.SuccessMessage = "Success";
+                        returnParam.Code = 8;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
+                        //return returnParam;
+                    }
+                }
+
+                catch (UnAuthorizedException e)
+                {
+                    returnParam = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Code;
+                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Code;
+                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    returnParam = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (returnParam.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Code;
+                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

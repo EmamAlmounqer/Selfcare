@@ -115,7 +115,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int PlanVanity { get; set; }
         [DataMember]
         public int ProductCode { get; set; }
-       
+        [DataMember]
+        public int RenewalStatus { get; set; }
+
 
     }
 
