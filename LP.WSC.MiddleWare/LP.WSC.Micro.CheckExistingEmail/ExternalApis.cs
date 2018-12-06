@@ -407,7 +407,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
                         Email = UserReg.Email,
-                        CRMAccountNo = number.CRMAccountID.ToString(),
+                        CRMAccountNo = number.CRMAccountID,
                         ProductCode = number.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
                         IsPrimary = number.IsPrimary,
@@ -569,6 +569,7 @@ namespace LP.WSC.Micro.ExternalApis
             using (WSCEntities db = new WSCEntities())
             {
                 Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
+                Booked_Numbers userbookingNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == 3);
                 if (UserReg != null)
                 {
                     Core.CRMIntegration.ReadCustomerResponse customerData;
@@ -585,10 +586,18 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         CustomerDetailsResponseobj.CustomerID = "0";
                     }
+                   
                     else
                     {
                         CustomerDetailsResponseobj.CustomerID = UserReg.CustomerID;
-                        CustomerDetailsResponseobj.AccountID = UserReg.AccountNumber;
+                        if (UserReg.AccountNumber == null)
+                        {
+                            CustomerDetailsResponseobj.AccountID = userbookingNumber.CRMAccountID;
+                        }
+                        else {
+                            CustomerDetailsResponseobj.AccountID = UserReg.AccountNumber;
+                        }
+                       
                     }
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
