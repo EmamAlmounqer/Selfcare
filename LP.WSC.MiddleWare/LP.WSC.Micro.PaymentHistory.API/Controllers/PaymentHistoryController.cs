@@ -35,10 +35,51 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                 {
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
-                        returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+                        // returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+                        returnParam = new PaymentTransactionsLogs
+                        {
+                            PaymentTransaction = new List<PaymentTransactions> {
+                                new PaymentTransactions
+                                {
+                                   Amount= 120,
+                                   Datetime= "2016-05-17T21:00:00Z",
+                                   PaymentMethod= "CreditCard",
+                                   ServiceType= "Roaming plan",
+                                   ServiceTypeDetails= new ServiceTypeDetails{
+                                       Name="CS.RoamBundle_ER_1GB_7D",
+                                       Type= "DATA-ROM",
+                                       Unit= "bytes",
+                                       Value= 1073741824
+
+
+                                   },
+                                   TransactionGroupingKey= null,
+
+
+                                }, new PaymentTransactions
+                                {
+                                   Amount= 15.75,
+                                   Datetime= "2016-05-17T21:00:00Z",
+                                   PaymentMethod= "CreditCard",
+                                   ServiceType= "Booster",
+                                   ServiceTypeDetails= new ServiceTypeDetails{
+                                       Name="CS.Booster_LocalMin_50",
+                                       Type= "VOICE-LCL",
+                                       Unit= "VOICE-LCL",
+                                       Value= 3000000
+
+
+
+                                   },
+                                   TransactionGroupingKey= null,
+                                },
+                            },
+                            SpendingAverage = 135.75
+                        };
+
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionsHistory");
-                       //return returnParam;
+                        return returnParam;
                     }
                 }
 
@@ -98,7 +139,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                 {
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
-                        returnParam = opration.GetSpendingTransactions(fromDate, toDate, MSISDN);
+                       returnParam = opration.GetSpendingTransactions(fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSpendingTransactions");
                       //  return returnParam;
