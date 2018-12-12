@@ -193,7 +193,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         result.isLastPaymentFailedDueToNonRecurringCard = IsPlanPaused ? false : isLastPaymentFailedDueToNonRecurringCard;
                         result.IsPlanPaused = IsPlanPaused;
                         result.RenewalPaymentPending = GetPendingPayments((int)eServiceTypes.RetryRenewal, regId);
-                        result.NextPaymentDate =nextrenewaldetails?.NextPaymentDate.ToWSCFormat();
+                        result.NextPaymentDate = nextrenewaldetails?.NextPaymentDate.ToWSCFormat();
                         result.NextRenewalProductCode = nextrenewaldetails.NextRenewalProductCode;
 
                         //using (POPlanServices POclient = new POPlanServices())
@@ -509,8 +509,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             CurrentPlansResponseobj.PlanVanity = (int)VanityLevelId.Free;
                         }
                         var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
-                        IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested  : currents.NextRenewalDetails.IsPaused;
-                        
+                        IsPlanPaused = currents.IsHibernateRequested ? currents.IsHibernateRequested : currents.NextRenewalDetails.IsPaused;
                         if (currents.FUPDetails != null)
                         {
                             CurrentPlansResponseobj.IsLimitedSpeed = currents.FUPDetails.IsFUPUsageStarted;
@@ -518,6 +517,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         }
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
+                        CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
                         //foreach (var current in currents.CustomerServices)
                         //{
                         //    if (current.IsSocial)
