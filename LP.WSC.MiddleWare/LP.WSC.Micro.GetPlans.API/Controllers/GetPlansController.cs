@@ -554,10 +554,10 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = new ResponseResult();//opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
-                        returnParam.IsSuccess = true;
-                        returnParam.SuccessMessage = "Success";
-                        returnParam.Code = 8;
+                        returnParam = opration._ResponseResult(MSISDN);
+                        //returnParam.IsSuccess = true;
+                        //returnParam.SuccessMessage = "Success";
+                        //returnParam.Code = 8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
                         //return returnParam;

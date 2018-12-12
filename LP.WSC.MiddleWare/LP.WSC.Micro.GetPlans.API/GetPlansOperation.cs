@@ -258,5 +258,47 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             return recommendedPlansResponse;
         }
+
+        //public ResponseResult _ResponseResult(string MSISDN)
+        //{
+        //    ResponseResult Response = new ResponseResult();
+
+        //    string Email = string.Empty;
+        //    int regId;
+        //    if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+        //    {
+        //        Email = ClientContext.Instance["Email"];
+        //        regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return Response;
+        //    }
+        //    if (!string.IsNullOrEmpty(MSISDN))
+        //        MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+        //    else
+        //    {
+        //        if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+        //        {
+        //            MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+        //        }
+        //    }
+
+        //    GetPlans getPlansObj = new GetPlans();
+        //    string responseCode = "-1";
+        //    Response = getPlansObj.IsEligibleForDoublingDataOffer(MSISDN, regId, out responseCode);
+        //    if (Response != null && responseCode == "000")
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    else if (responseCode == "-1")
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
+        //    else if (responseCode == "-2")
+        //        Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+        //    else if (responseCode == "001")
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    else if (responseCode == "-999")
+        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    return Response;
+        //}
     }
 }
