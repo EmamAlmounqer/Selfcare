@@ -3716,6 +3716,59 @@ namespace LP.WSC.Micro.ExternalApis
                 //}
             }
         }
+
+        /// <summary>
+        /// Checking if customer available for setting a booked number
+        /// </summary>
+        /// <param name="Email">Customer email</param>
+        /// <param name="responseCode">Response code</param>
+        /// <returns>CRMAccountID </returns>
+        public FatherAccountId GetFatherAccountId(string Email,out int responseCode)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<Booked_Numbers> bookingnumber = new List<Booked_Numbers>();
+                FatherAccountId FatherAccountIdResponseobj = new FatherAccountId();
+                Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive );
+              
+                if (UserReg != null)
+                {
+                     bookingnumber = db.Booked_Numbers.Where(x => x.Email == Email && x.ReservationStatus == 3 && x.BookingStatus==0).ToList();
+                    if (bookingnumber != null)
+                    {
+                        FatherAccountIdResponseobj.RelativeNumbers = new List<RelativesNumbers>();
+                        foreach (Booked_Numbers bookingNumber1 in bookingnumber)
+                        {
+                            RelativesNumbers relateivs = new RelativesNumbers();
+                            relateivs.number = bookingNumber1.BookedNumber;
+                            relateivs.AccountID = bookingNumber1.CRMAccountID;
+                            FatherAccountIdResponseobj.RelativeNumbers.Add(relateivs);
+
+                        }
+                        responseCode = 0;
+                        return FatherAccountIdResponseobj;
+                    }
+                    
+                    
+                    else
+                    {
+                        responseCode = -3;
+                        return FatherAccountIdResponseobj;
+                    }
+
+                    
+                }
+                else
+                {
+                    responseCode = -3;
+                    return FatherAccountIdResponseobj;
+                }
+               
+            }
+            
+
+        }
+       
     }
 }
 

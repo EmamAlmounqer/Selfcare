@@ -966,6 +966,28 @@ namespace LP.WSC.Micro.ExternalApis
 
             }
         }
+
+        public FatherAccountId GetFatherAccountId(string Email)
+        {
+            FatherAccountId Response = new FatherAccountId();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            Response = ExternalApisObj.GetFatherAccountId(Email, out responseCode);
+
+            if (responseCode == 0)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -3)
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return Response;
+        }
     }
 }
 

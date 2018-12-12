@@ -1046,7 +1046,22 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string URLGeneratedForVerification { set; get; }
     }
 
+    [Serializable]
+    [DataContract]
+    public class FatherAccountId : ReturnResponse
+    {
+        [DataMember]
+        public List<RelativesNumbers> RelativeNumbers { set; get; }
+    }
 
-
-
+    [Serializable]
+    [DataContract]
+    public class RelativesNumbers
+    {
+        [DataMember]
+        public string AccountID { set; get; }
+        [DataMember]
+        public string number { set; get; }
+    }
+    
 }
