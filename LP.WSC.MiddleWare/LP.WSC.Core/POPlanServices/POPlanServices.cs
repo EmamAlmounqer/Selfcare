@@ -735,6 +735,28 @@ namespace LP.WSC.Core.POPlanServices
             return product;
         }
 
+        public void RetryRenewal(string msisdn)
+        {
+
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.RetrySubsription(new SubscribeRequest() { CustomerInfo = new SRECustomerInfo() { MSISDN = msisdn }, ProcessAction = eProcessAction.Renew }, 0);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+            catch (Exception ex)
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("ExternalProductAPIs-GetProductById", "", ex);
+            }
+        }
+
         public List<ExternalProductAPIs.Product> GetProducts(CustomerParameters CustomerParameters)
         {
 
