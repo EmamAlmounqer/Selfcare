@@ -38,11 +38,11 @@ namespace LP.WSC.DataAccess
             this.SubscribeBilling = new HashSet<SubscribeBilling>();
             this.UpdateEmailRequest = new HashSet<UpdateEmailRequest>();
             this.UserNotificationPermissions = new HashSet<UserNotificationPermissions>();
-            this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
             this.UserSignature = new HashSet<UserSignature>();
             this.Verification = new HashSet<Verification>();
             this.VerifyEmail = new HashSet<VerifyEmail>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
+            this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
         }
     
         public int ID { get; set; }
@@ -115,8 +115,6 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserNotificationPermissions> UserNotificationPermissions { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSignature> UserSignature { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Verification> Verification { get; set; }
@@ -124,5 +122,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<VerifyEmail> VerifyEmail { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
     }
 }

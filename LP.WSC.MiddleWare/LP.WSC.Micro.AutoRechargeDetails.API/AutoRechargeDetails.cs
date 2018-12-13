@@ -468,7 +468,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
 
 
-                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1 };
+                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1,BookedNumberId= Booked_Numbers.ID };
                             userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                             userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                             {

@@ -172,10 +172,8 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
         public virtual DbSet<UserDevices> UserDevices { get; set; }
         public virtual DbSet<UserNotificationPermissions> UserNotificationPermissions { get; set; }
-        public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public virtual DbSet<UserSelectedBundle> UserSelectedBundle { get; set; }
-        public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<UserSignature> UserSignature { get; set; }
         public virtual DbSet<VanityLevelPromotions> VanityLevelPromotions { get; set; }
         public virtual DbSet<VanityLevels> VanityLevels { get; set; }
@@ -200,5 +198,7 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Temp_ActiveSIMCAS_BL> Temp_ActiveSIMCAS_BL { get; set; }
         public virtual DbSet<WSCAPISession_19April> WSCAPISession_19April { get; set; }
         public virtual DbSet<Booked_Numbers> Booked_Numbers { get; set; }
+        public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
+        public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
     }
 }

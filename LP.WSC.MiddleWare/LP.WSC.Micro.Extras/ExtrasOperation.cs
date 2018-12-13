@@ -76,6 +76,12 @@ namespace LP.WSC.Micro.Extras
 
             using (WSCEntities db = new WSCEntities())
             {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.BookingStatus == 0);
+                if (bookedNumber == null)
+                {
+                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3  && x.BookingStatus == 1);
+                }
+               
                 // List the selected types
                 var lstSelectedTypes = request.Extras.Select(e => e.Type).ToList();
                 //validate the passed types
@@ -101,7 +107,7 @@ namespace LP.WSC.Micro.Extras
                 // Add signup add on selection
 
                 // TODO: get the details ID when we have ones.
-                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1 };
+                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1 ,BookedNumberId= bookedNumber.ID };
                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                 selectedAddOns.ForEach(p => userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                 {
