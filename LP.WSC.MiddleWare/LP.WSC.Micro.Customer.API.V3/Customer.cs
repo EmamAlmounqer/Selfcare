@@ -80,10 +80,14 @@ namespace LP.WSC.Micro.Customer.API
 
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
-                        int productId = Int32.Parse(number.ProductCode);
+                        string productId = number.ProductCode;
+                        if(productId==null)
+                        {
+                            productId = registration.ProductCode;
+                        }
                         POPlanServices client = new POPlanServices();
                         Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                        Core.ExternalProductAPIs.Product product = client.GetProductByCode(productId, out resultCode);
+                        Core.ExternalProductAPIs.Product product = client.GetProductByCode(Int32.Parse(productId), out resultCode);
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
                         Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID || regID == x.RegID);
