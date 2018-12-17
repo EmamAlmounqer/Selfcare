@@ -159,18 +159,23 @@ namespace LP.WSC.Micro.ActivationSIM.API
                     }
                
                 }
-                else { 
-                //else send notification
-                List<@params> param = new List<@params>();
-                param.Add(new @params { key = "Email", value = booked_numbers.Email });
-                param.Add(new @params { key = "FatherMSISDN", value = FatherBookedNumber.BookedNumber });
-                param.Add(new @params { key = "ClintMSISDN", value = booked_numbers.BookedNumber });
+                else
+                {
+                    ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
+                    readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherBookedNumber.CRMAccountID });
+                    //else send notification
+                    List<@params> param = new List<@params>();
+                    param.Add(new @params { key = "Email", value = booked_numbers.Email });
+                    param.Add(new @params { key = "FatherMSISDN", value = FatherBookedNumber.BookedNumber });
+                    param.Add(new @params { key = "ClintMSISDN", value = booked_numbers.BookedNumber });
+                    param.Add(new @params { key = "Name", value = readCustomerResponse.Data.firstname });
 
-                HttpClientContext.Add("LostSim", param);
+                    HttpClientContext.Add("LostSim", param);
                     code = 0;
                     return true;
                 }
-               
+
+
             }
         }
         /// <summary>

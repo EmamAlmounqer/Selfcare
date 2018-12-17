@@ -80,6 +80,10 @@ namespace LP.WSC.Micro.Customer.API
 
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
+                        int productId = Int32.Parse(number.ProductCode);
+                        POPlanServices client = new POPlanServices();
+                        Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                        Core.ExternalProductAPIs.Product product = client.GetProductByCode(productId, out resultCode);
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
                         Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID || regID == x.RegID);
@@ -130,6 +134,9 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
                        
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
+                        numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
+
+                        numberwithfamilyDetails.Token = "";
                         Numbers.Add(numberwithfamilyDetails);
 
                     }

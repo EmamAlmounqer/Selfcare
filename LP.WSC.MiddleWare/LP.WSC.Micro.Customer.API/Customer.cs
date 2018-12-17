@@ -64,7 +64,8 @@ namespace LP.WSC.Micro.Customer.API
                     if (registration != null)
                     {
 
-                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
+                    
+                    var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
                         if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
                             numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
@@ -78,6 +79,7 @@ namespace LP.WSC.Micro.Customer.API
                         }
                         else
                         {
+                            numbers.Add(bookedNumber);
                             responseCode = ResponseCode.Success;
                             return numbers;
                         }

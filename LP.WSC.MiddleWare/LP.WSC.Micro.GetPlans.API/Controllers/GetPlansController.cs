@@ -542,11 +542,11 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
         }
         [Route("RetryRenewal")]
         [HttpPost]
-        public ResponseResult RenewCurrent(string MSISDN)
+        public RetryRenewal RenewCurrent(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
-            ResponseResult returnParam = new ResponseResult();
+            RetryRenewal returnParam = new RetryRenewal();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -554,45 +554,42 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration._ResponseResult(MSISDN);
-                        returnParam.IsSuccess = true;
-                        returnParam.SuccessMessage = "Success";
-                        returnParam.Code = 8;
+                        returnParam = opration._RenewCurrent(MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
-                        return returnParam;
+                        //return returnParam;
                     }
                 }
 
                 catch (UnAuthorizedException e)
                 {
-                    returnParam = (new ValidationMsg())[e._ResponseCode].Result;
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Code;
-                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
-                    returnParam = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Code;
-                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (Exception ex)
                 {
-                    returnParam = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Code == 8)
+                if (returnParam.Response.Code == 8)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Code;
-                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

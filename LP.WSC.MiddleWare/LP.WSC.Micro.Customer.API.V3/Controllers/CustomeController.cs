@@ -46,26 +46,33 @@ namespace LP.WSC.Micro.Customer.API.Controllers
                         {
                             Numbers = new List<NumberwithFamilyDetails> {
                             new NumberwithFamilyDetails {
-                       MSISDN = "0577896541",
+                        MSISDN = "0577896541",
                         Name = "Primary",
                         Email = "Test@mailinator.com",
                         AccessTypeID = 1,
                         AccessTypeName = "Customer",
-                        IsPrimary = true },
+                        IsPrimary = true,
+                        Token="6b16f027-2f27-46ec-81a4-19c1e35d8151",
+                        productcategory="Regular"},
                             new NumberwithFamilyDetails {
                         MSISDN = "0577741258",
                         Name = "second Line of me",
                         Email = "Test@mailinator.com",
                         AccessTypeID = 1,
                         AccessTypeName = "Customer",
-                        IsPrimary = false },
+                        IsPrimary = false,
+                        Token="6b16f027-2f27-46ec-81a4-19c1e35d8151",
+                        productcategory="Family"
+                            },
                             new NumberwithFamilyDetails {
                         MSISDN = "0577321456",
                         Name = "Wife",
                         Email = "Test2@mailinator.com",
                         AccessTypeID = 2,
                         AccessTypeName = "Owner",
-                        IsPrimary = false },
+                        IsPrimary = false,
+                        Token="6b16f027-2f27-46ec-81a4-19c1e35d8151",
+                        productcategory="Family"},
                      }
                         };
                         //returnParam = opration.GetCustomerNumbers();

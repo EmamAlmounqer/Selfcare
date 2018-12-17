@@ -7,6 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPlans;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.GetPlans.API
 {
@@ -261,9 +262,9 @@ namespace LP.WSC.Micro.GetPlans.API
             return recommendedPlansResponse;
         }
 
-        public ResponseResult _ResponseResult(string MSISDN)
+        public RetryRenewal _RenewCurrent(string MSISDN)
         {
-            ResponseResult Response = new ResponseResult();
+            RetryRenewal Response = new RetryRenewal();
 
             string Email = string.Empty;
             int regId;
@@ -274,7 +275,7 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             else
             {
-                Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
             if (!string.IsNullOrEmpty(MSISDN))
@@ -287,21 +288,22 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
             }
 
-
-            POPlanServices client = new POPlanServices();
-            string responseCode = "-1";
-            Response = client.ForceRetrySubsription
-            if (Response != null && responseCode == "000")
-                Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else if (responseCode == "-1")
-                Response = (new ValidationMsg())[ResponseCode.Incorrect_PhoneNumber].Result;
-            else if (responseCode == "-2")
-                Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-            else if (responseCode == "001")
-                Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            else if (responseCode == "-999")
-                Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            return Response;
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    client.RetryRenewal(MSISDN);
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
         }
     }
 }

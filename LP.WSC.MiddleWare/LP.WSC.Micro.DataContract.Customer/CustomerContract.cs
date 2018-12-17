@@ -219,6 +219,10 @@ namespace LP.WSC.Micro.DataContract.Customer
         [DataMember]
         public bool IsPrimary { get; set; }
         [DataMember]
+        public string Token { get; set; }
+        [DataMember]
+        public string productcategory { get; set; }
+        [DataMember]
         public List<string> RelatedNumber { get; set; }
     }
 
@@ -234,6 +238,16 @@ namespace LP.WSC.Micro.DataContract.Customer
         user = 3
     }
 
+    [Serializable]
+    [DataContract]
+    public enum eProcessType
+    {
+        [EnumMember]
+        Regular = 1,
+        [EnumMember]
+        Family = 2,
+        
+    }
     [Serializable]
     [DataContract]
     public class CustomerNumbersResponseV2 : ReturnResponse

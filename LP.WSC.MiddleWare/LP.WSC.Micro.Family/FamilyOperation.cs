@@ -754,7 +754,7 @@ namespace LP.WSC.Micro.Family
                         List<@params> param = new List<@params>();
                         param.Add(new @params { key = "Amount", value = Amount.ToString() });
                         param.Add(new @params { key = "MSISDN", value = MSISDN });
-                        param.Add(new @params { key = "FatherMSISDN", value = FatherMSISDN.BookedNumber });
+                        param.Add(new @params { key = "FatherMSISDN", value = "966570352023"/*FatherMSISDN.BookedNumber*/ });
 
                         HttpClientContext.Add("RequestTopUP", param);
                         result.Response = validationMsg[ResponseCode.Success].Result;

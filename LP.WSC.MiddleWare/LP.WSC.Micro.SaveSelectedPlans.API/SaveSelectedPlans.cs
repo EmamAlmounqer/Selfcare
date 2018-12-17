@@ -69,7 +69,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID );
+                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus==1);
                 string StrRegID = RegID.ToString();
                 if (RegID != 0)
                 {

@@ -41,10 +41,10 @@ namespace LP.WSC.Micro.Family.Cart
                         if (numbersWitheAcces.Count > 0) { 
                         numbers.AddRange(numbersWitheAcces);
                         }
-                        else
-                        {
-                            response = null;
-                        }
+                        //else
+                        //{
+                        //    response = null;
+                        //}
                     }
                     //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                     foreach (Booked_Numbers number in numbers)
@@ -107,6 +107,7 @@ namespace LP.WSC.Micro.Family.Cart
                         if (number.BookingExpiryDate>DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)
                         {
                             number.BookingExpiryDate = expiryAfterAddSicificTime;
+                            
                         }
 
                         response.Add(bookedNumber);
