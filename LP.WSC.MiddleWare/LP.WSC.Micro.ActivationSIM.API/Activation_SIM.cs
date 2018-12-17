@@ -125,14 +125,15 @@ namespace LP.WSC.Micro.ActivationSIM.API
                 Booked_Numbers booked_numbers = new Booked_Numbers();
                 booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
-                var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID);
+                var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 );
+                var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
                 //check on product code
                 POPlanServices cleint = new POPlanServices();
-                var prodact = cleint.GetProductByCode(Int32.Parse(FatherBookedNumber.ProductCode), out resultCode);
-                var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
+                var prodact = cleint.GetProductByCode(Int32.Parse(booked_numbers.ProductCode), out resultCode);
+                var Category = prodact?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
 
 
-                if (Category == null)
+                if (Category != "Family")
                 { 
                 if (booked_numbers != null)
                 {
@@ -162,7 +163,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                 else
                 {
                     ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
-                    readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherBookedNumber.CRMAccountID });
+                    readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherRegistration.CustomerID });
                     //else send notification
                     List<@params> param = new List<@params>();
                     param.Add(new @params { key = "Email", value = booked_numbers.Email });
