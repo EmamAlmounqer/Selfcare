@@ -114,68 +114,117 @@ namespace LP.WSC.Micro.ActivationSIM.API
         /// <returns></returns>
         public bool DeActivate(string MSISDN, string reason, string email, int regId, out int code)
         {
-            
-            
+
+
             using (WSCEntities db = new WSCEntities())
             {
 
                 ResultCode resultCode;
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
-                    MSISDN = COUNTRY_CODE + MSISDN;
+                MSISDN = COUNTRY_CODE + MSISDN;
                 Booked_Numbers booked_numbers = new Booked_Numbers();
+                var registration = db.Registration.FirstOrDefault(x => x.ID == regId);
                 booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
-                var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
-                var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 );
-                var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
-                //check on product code
-                POPlanServices cleint = new POPlanServices();
-                var prodact = cleint.GetProductByCode(Int32.Parse(booked_numbers.ProductCode), out resultCode);
-                var Category = prodact?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
-
-
-                if (Category != "Family")
-                { 
-                if (booked_numbers != null)
+                if (booked_numbers == null)
                 {
-                    int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
-                    if (result == 0)
+                    var bookedChildNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var accessFather = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedChildNumber.ID && x.RegID == regId);
+                    if (accessFather != null)
                     {
-                        Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
-                        LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = booked_numbers.ID, CreationDate = DateTime.Now };
-                        db.LostSIMsLogs.Add(log);
-                        db.SaveChanges();
-                        CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
+                        int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                        if (result == 0)
+                        {
+                            Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
+                            LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = booked_numbers.ID, CreationDate = DateTime.Now };
+                            db.LostSIMsLogs.Add(log);
+                            db.SaveChanges();
+                            CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
+                            code = result;
+                            return true;
+                        }
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
                         code = result;
+
+                        ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
+                        readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
+                        //else send notification
+                        List<@params> param = new List<@params>();
+                        param.Add(new @params { key = "Email", value = registration.Email });
+                        param.Add(new @params { key = "ChildMSISDN", value = booked_numbers.BookedNumber });
+                        param.Add(new @params { key = "Name", value = readCustomerResponse.Data.firstname });
+
+                        HttpClientContext.Add("DeActivateFamily", param);
+                        code = 0;
                         return true;
                     }
-                    LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
-                    code = result;
-                    return false;
-                }
                     else
                     {
-                        //number not found.
                         code = -1;
                         return false;
                     }
-               
                 }
+                else {
+                    string proudactCode = booked_numbers.ProductCode;
+                    if (proudactCode == null)
+                    {
+                        proudactCode = registration.ProductCode;
+                    }
+
+                    POPlanServices cleint = new POPlanServices();
+                    var prodact = cleint.GetProductByCode(Int32.Parse(proudactCode), out resultCode);
+                    var Category = prodact?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
+                    if (Category != "Family")
+                    {
+                        if (booked_numbers != null)
+                        {
+
+                            int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                            if (result == 0)
+                            {
+                                Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
+                                LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = booked_numbers.ID, CreationDate = DateTime.Now };
+                                db.LostSIMsLogs.Add(log);
+                                db.SaveChanges();
+                                CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
+                                code = result;
+                                return true;
+                            }
+                            LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
+                            code = result;
+
+
+
+                            return false;
+                        }
+
+
+                        else
+                        {
+                            code = -1;
+                            return false;
+                        }
+                    }
+
+                
                 else
                 {
+                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
+                    var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
+
                     ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                     readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherRegistration.CustomerID });
                     //else send notification
                     List<@params> param = new List<@params>();
-                    param.Add(new @params { key = "Email", value = booked_numbers.Email });
-                    param.Add(new @params { key = "FatherMSISDN", value = FatherBookedNumber.BookedNumber });
-                    param.Add(new @params { key = "ClintMSISDN", value = booked_numbers.BookedNumber });
+                    param.Add(new @params { key = "Email", value = FatherBookedNumber.Email });
+                    param.Add(new @params { key = "ChildMSISDN", value = booked_numbers.BookedNumber });
                     param.Add(new @params { key = "Name", value = readCustomerResponse.Data.firstname });
 
                     HttpClientContext.Add("LostSim", param);
                     code = 0;
                     return true;
                 }
-
+            }
 
             }
         }
@@ -260,7 +309,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                                 using (PlanServices.PlanServiceClient client = new PlanServices.PlanServiceClient())
                                 {
 
-                                    IsCustomerSubscribed = client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber,null);
+                                    IsCustomerSubscribed = client.IsCustomerSubscribedToPlan(objCurrentActiveNumber.BookedNumber, null);
                                     if (IsCustomerSubscribed)
                                     {
                                         status = PostSignupProcessingStatus.Completed;

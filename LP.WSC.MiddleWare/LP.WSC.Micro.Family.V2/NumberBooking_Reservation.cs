@@ -439,7 +439,7 @@ namespace LP.WSC.Micro.Family.V2
 
 
 
-            //  HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
+           
             Booked_Numbers booked_numbers = new Booked_Numbers();
             booked_numbers.RegId = registration.ID;
             booked_numbers.BookedNumber = MSISDN;
@@ -454,8 +454,8 @@ namespace LP.WSC.Micro.Family.V2
             booked_numbers.Language = lang;
             
              
-            //}
-            // booked_numbers.ProductCode = productList.FirstOrDefault().ToString();
+          
+            booked_numbers.ProductCode = productList.FirstOrDefault().ToString();
             db.Booked_Numbers.Add(booked_numbers);
            
             db.SaveChanges();

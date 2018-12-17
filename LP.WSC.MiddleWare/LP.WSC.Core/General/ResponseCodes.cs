@@ -778,6 +778,9 @@ namespace LP.WSC.Core.General
         [Description("your credit card already registered.")]
         [WSCEnumAttribute("-7104")]
         YourCreditCardAlreadyRegistered,
+        [Description("only 50% of your Credit can be transferred to other number.")]
+        [WSCEnumAttribute("-7105")]
+        HalfOfBalanceExceeded,
 
         #endregion CreditManagement
 
