@@ -70,6 +70,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> RefererCode { get; set; }
         public Nullable<int> AccountStatus { get; set; }
         public string ProductCode { get; set; }
+        public string TrackingToken { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }

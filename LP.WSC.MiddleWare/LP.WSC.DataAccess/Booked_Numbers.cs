@@ -66,6 +66,7 @@ namespace LP.WSC.DataAccess
         public string CRMAccountID { get; set; }
         public bool IsPrimary { get; set; }
         public string ProductCode { get; set; }
+        public string DeviceIdentifier { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Access> Access { get; set; }

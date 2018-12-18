@@ -123,11 +123,11 @@ namespace LP.WSC.Micro.Family
                 Registration registrationTbl = db.Registration.FirstOrDefault(x => x.ID == regId);
                 if (registrationTbl != null)
                 {
-                    if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbers)
-                    {// MAXIMUM NUMBER OF  Reservation
-                        responseCode = 6;
-                        return false;
-                    }
+                    //if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.initial && x.BookingExpiryDate > DateTime.Now).Count() >= MaximumCountOfReservedNumbers)
+                    //{// MAXIMUM NUMBER OF  Reservation
+                    //    responseCode = 6;
+                    //    return false;
+                    //}
                     if (registrationTbl.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit).Count() >= MaximumCountOfCommitReservedNumbers)
                     {// MAXIMUM NUMBER OF  Commit Reservation
                         responseCode = 9;
