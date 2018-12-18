@@ -6,7 +6,7 @@ using System.Web;
 
 using System.Text;
 
-namespace LP.WSC.Micro.Family.V2
+namespace LP.WSC.Micro.Family
 {
     public static class BookingCodeGenerator
     {

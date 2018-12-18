@@ -37,6 +37,12 @@ namespace LP.WSC.Micro.DataContract.Cart
         public int VanityId { set; get; }
         [DataMember]
         public string BookingCode { set; get; }
+        [DataMember]
+        public string ProductCategory { set; get; }
+        [DataMember]
+        public decimal DevicePrice { set; get; }
+        [DataMember]
+        public string DeviceToken { set; get; }
     }
 
 
