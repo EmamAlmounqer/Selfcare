@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         {
                             SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
 
-                            if (sim.IsMonthlyTopup && sim.Allowance != 0)
+                            if (sim.Allowance != 0)
                             {
                                 decimal Allowance = (decimal)sim.Allowance;
                                 decimal AllowanceFinalCost = Math.Ceiling((Allowance * multiplier)) / multiplier;
@@ -142,7 +142,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                     //paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
                     Registration userReg = db.Registration.Where(p => p.ID == regId && p.IsActive == true).FirstOrDefault();
                     Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == userReg.ID && n.ReservationStatus == 3 && n.BookingStatus == 1).FirstOrDefault();
-                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER.ToString(), emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
+                    paymentresponse = paymentgateway.PaymentOnline(currentCreditCardId, CVV, SimsList, emailAddresss, -1, string.Empty, DeviceID, number.BookedNumber, string.Empty, string.Empty, userIp, lstpayment.ToArray(), userReg.AccountNumber);
 
                     var servicePayment = new ServicePayment
                     {

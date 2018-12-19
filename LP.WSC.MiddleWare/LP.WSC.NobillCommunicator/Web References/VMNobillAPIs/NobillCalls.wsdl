@@ -2,6 +2,33 @@
 <wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="UpdateCustomerExe">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="IDTypeValue" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="civilID" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="firstName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lastName" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="address" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="nationality" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="dob" type="s:dateTime" />
+            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="alternativeNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="postCode" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="city" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="state" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="UpdateCustomerExeResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="UpdateCustomerExeResult" type="s:int" />
+            <s:element minOccurs="1" maxOccurs="1" name="nobillCustomerNo" type="s:long" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="UpdateIDTypeExe">
         <s:complexType>
           <s:sequence>
@@ -40,6 +67,25 @@
           <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
         </s:sequence>
       </s:complexType>
+      <s:element name="CreateSpecificCustomerPortIn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="imsi" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="templateName" type="s:string" />
+            <s:element minOccurs="1" maxOccurs="1" name="isVirginNumber" type="s:boolean" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CreateSpecificCustomerPortInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CreateSpecificCustomerPortInResult" type="s:int" />
+            <s:element minOccurs="0" maxOccurs="1" name="customerNumber" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="accountNumber" type="tns:ArrayOfString" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetSimDataByIMSIEX">
         <s:complexType>
           <s:sequence>
@@ -2178,6 +2224,20 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="CompletePortIn">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="phoneNum" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="CompletePortInResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="CompletePortInResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="SendSMPPSMS">
         <s:complexType>
           <s:sequence>
@@ -2818,6 +2878,21 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="DeleteCustomerPortOutResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerPortBack">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="DeleteCustomerPortBackResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="DeleteCustomerPortBackResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -3871,35 +3946,14 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="UpdateCustomerExe">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="IDTypeValue" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="civilID" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="firstName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="lastName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="address" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="nationality" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="dob" type="s:dateTime" />
-            <s:element minOccurs="0" maxOccurs="1" name="email" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="alternativeNumber" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="postCode" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="city" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="state" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="UpdateCustomerExeResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="UpdateCustomerExeResult" type="s:int" />
-            <s:element minOccurs="1" maxOccurs="1" name="nobillCustomerNo" type="s:long" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
     </s:schema>
   </wsdl:types>
+  <wsdl:message name="UpdateCustomerExeSoapIn">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerExe" />
+  </wsdl:message>
+  <wsdl:message name="UpdateCustomerExeSoapOut">
+    <wsdl:part name="parameters" element="tns:UpdateCustomerExeResponse" />
+  </wsdl:message>
   <wsdl:message name="UpdateIDTypeExeSoapIn">
     <wsdl:part name="parameters" element="tns:UpdateIDTypeExe" />
   </wsdl:message>
@@ -3911,6 +3965,12 @@
   </wsdl:message>
   <wsdl:message name="CreateSpecificCustomerSoapOut">
     <wsdl:part name="parameters" element="tns:CreateSpecificCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="CreateSpecificCustomerPortInSoapIn">
+    <wsdl:part name="parameters" element="tns:CreateSpecificCustomerPortIn" />
+  </wsdl:message>
+  <wsdl:message name="CreateSpecificCustomerPortInSoapOut">
+    <wsdl:part name="parameters" element="tns:CreateSpecificCustomerPortInResponse" />
   </wsdl:message>
   <wsdl:message name="GetSimDataByIMSIEXSoapIn">
     <wsdl:part name="parameters" element="tns:GetSimDataByIMSIEX" />
@@ -4524,6 +4584,12 @@
   <wsdl:message name="MigrateCustomerSoapOut">
     <wsdl:part name="parameters" element="tns:MigrateCustomerResponse" />
   </wsdl:message>
+  <wsdl:message name="CompletePortInSoapIn">
+    <wsdl:part name="parameters" element="tns:CompletePortIn" />
+  </wsdl:message>
+  <wsdl:message name="CompletePortInSoapOut">
+    <wsdl:part name="parameters" element="tns:CompletePortInResponse" />
+  </wsdl:message>
   <wsdl:message name="SendSMPPSMSSoapIn">
     <wsdl:part name="parameters" element="tns:SendSMPPSMS" />
   </wsdl:message>
@@ -4745,6 +4811,12 @@
   </wsdl:message>
   <wsdl:message name="DeleteCustomerPortOutSoapOut">
     <wsdl:part name="parameters" element="tns:DeleteCustomerPortOutResponse" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerPortBackSoapIn">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerPortBack" />
+  </wsdl:message>
+  <wsdl:message name="DeleteCustomerPortBackSoapOut">
+    <wsdl:part name="parameters" element="tns:DeleteCustomerPortBackResponse" />
   </wsdl:message>
   <wsdl:message name="DeleteAccountSoapIn">
     <wsdl:part name="parameters" element="tns:DeleteAccount" />
@@ -5112,13 +5184,11 @@
   <wsdl:message name="AddCounterSoapOut">
     <wsdl:part name="parameters" element="tns:AddCounterResponse" />
   </wsdl:message>
-  <wsdl:message name="UpdateCustomerExeSoapIn">
-    <wsdl:part name="parameters" element="tns:UpdateCustomerExe" />
-  </wsdl:message>
-  <wsdl:message name="UpdateCustomerExeSoapOut">
-    <wsdl:part name="parameters" element="tns:UpdateCustomerExeResponse" />
-  </wsdl:message>
   <wsdl:portType name="NobillCallsSoap">
+    <wsdl:operation name="UpdateCustomerExe">
+      <wsdl:input message="tns:UpdateCustomerExeSoapIn" />
+      <wsdl:output message="tns:UpdateCustomerExeSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="UpdateIDTypeExe">
       <wsdl:input message="tns:UpdateIDTypeExeSoapIn" />
       <wsdl:output message="tns:UpdateIDTypeExeSoapOut" />
@@ -5126,6 +5196,10 @@
     <wsdl:operation name="CreateSpecificCustomer">
       <wsdl:input message="tns:CreateSpecificCustomerSoapIn" />
       <wsdl:output message="tns:CreateSpecificCustomerSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="CreateSpecificCustomerPortIn">
+      <wsdl:input message="tns:CreateSpecificCustomerPortInSoapIn" />
+      <wsdl:output message="tns:CreateSpecificCustomerPortInSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="GetSimDataByIMSIEX">
       <wsdl:input message="tns:GetSimDataByIMSIEXSoapIn" />
@@ -5535,6 +5609,10 @@
       <wsdl:input message="tns:MigrateCustomerSoapIn" />
       <wsdl:output message="tns:MigrateCustomerSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="CompletePortIn">
+      <wsdl:input message="tns:CompletePortInSoapIn" />
+      <wsdl:output message="tns:CompletePortInSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <wsdl:input message="tns:SendSMPPSMSSoapIn" />
       <wsdl:output message="tns:SendSMPPSMSSoapOut" />
@@ -5682,6 +5760,10 @@
     <wsdl:operation name="DeleteCustomerPortOut">
       <wsdl:input message="tns:DeleteCustomerPortOutSoapIn" />
       <wsdl:output message="tns:DeleteCustomerPortOutSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerPortBack">
+      <wsdl:input message="tns:DeleteCustomerPortBackSoapIn" />
+      <wsdl:output message="tns:DeleteCustomerPortBackSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="DeleteAccount">
       <wsdl:input message="tns:DeleteAccountSoapIn" />
@@ -5927,13 +6009,18 @@
       <wsdl:input message="tns:AddCounterSoapIn" />
       <wsdl:output message="tns:AddCounterSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="UpdateCustomerExe">
-      <wsdl:input message="tns:UpdateCustomerExeSoapIn" />
-      <wsdl:output message="tns:UpdateCustomerExeSoapOut" />
-    </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NobillCallsSoap" type="tns:NobillCallsSoap">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UpdateCustomerExe">
+      <soap:operation soapAction="http://tempuri.org/UpdateCustomerExe" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="UpdateIDTypeExe">
       <soap:operation soapAction="http://tempuri.org/UpdateIDTypeExe" style="document" />
       <wsdl:input>
@@ -5945,6 +6032,15 @@
     </wsdl:operation>
     <wsdl:operation name="CreateSpecificCustomer">
       <soap:operation soapAction="http://tempuri.org/CreateSpecificCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSpecificCustomerPortIn">
+      <soap:operation soapAction="http://tempuri.org/CreateSpecificCustomerPortIn" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -6870,6 +6966,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="CompletePortIn">
+      <soap:operation soapAction="http://tempuri.org/CompletePortIn" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <soap:operation soapAction="http://tempuri.org/SendSMPPSMS" style="document" />
       <wsdl:input>
@@ -7196,6 +7301,15 @@
     </wsdl:operation>
     <wsdl:operation name="DeleteCustomerPortOut">
       <soap:operation soapAction="http://tempuri.org/DeleteCustomerPortOut" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerPortBack">
+      <soap:operation soapAction="http://tempuri.org/DeleteCustomerPortBack" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -7752,18 +7866,18 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="UpdateCustomerExe">
-      <soap:operation soapAction="http://tempuri.org/UpdateCustomerExe" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="NobillCallsSoap12" type="tns:NobillCallsSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="UpdateCustomerExe">
+      <soap12:operation soapAction="http://tempuri.org/UpdateCustomerExe" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="UpdateIDTypeExe">
       <soap12:operation soapAction="http://tempuri.org/UpdateIDTypeExe" style="document" />
       <wsdl:input>
@@ -7775,6 +7889,15 @@
     </wsdl:operation>
     <wsdl:operation name="CreateSpecificCustomer">
       <soap12:operation soapAction="http://tempuri.org/CreateSpecificCustomer" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CreateSpecificCustomerPortIn">
+      <soap12:operation soapAction="http://tempuri.org/CreateSpecificCustomerPortIn" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -8700,6 +8823,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="CompletePortIn">
+      <soap12:operation soapAction="http://tempuri.org/CompletePortIn" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="SendSMPPSMS">
       <soap12:operation soapAction="http://tempuri.org/SendSMPPSMS" style="document" />
       <wsdl:input>
@@ -9026,6 +9158,15 @@
     </wsdl:operation>
     <wsdl:operation name="DeleteCustomerPortOut">
       <soap12:operation soapAction="http://tempuri.org/DeleteCustomerPortOut" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="DeleteCustomerPortBack">
+      <soap12:operation soapAction="http://tempuri.org/DeleteCustomerPortBack" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -9582,22 +9723,13 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="UpdateCustomerExe">
-      <soap12:operation soapAction="http://tempuri.org/UpdateCustomerExe" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="NobillCalls">
     <wsdl:port name="NobillCallsSoap" binding="tns:NobillCallsSoap">
-      <soap:address location="http://10.4.1.38/NobillAPIs/NobillCalls.asmx" />
+      <soap:address location="http://10.4.1.49/nobillproxy.digital/NobillCalls.asmx" />
     </wsdl:port>
     <wsdl:port name="NobillCallsSoap12" binding="tns:NobillCallsSoap12">
-      <soap12:address location="http://10.4.1.38/NobillAPIs/NobillCalls.asmx" />
+      <soap12:address location="http://10.4.1.49/nobillproxy.digital/NobillCalls.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>
