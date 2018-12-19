@@ -103,6 +103,7 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="Global.asax" />
+    <Content Include="LP.WSC.Micro.Family.V2.csproj.user" />
     <Content Include="Web.config" />
   </ItemGroup>
   <ItemGroup>

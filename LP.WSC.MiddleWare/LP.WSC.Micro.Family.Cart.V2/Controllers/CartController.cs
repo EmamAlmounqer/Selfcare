@@ -9,7 +9,7 @@ using LP.WSC.Core.General;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.DataContract.Cart;
 
-namespace LP.WSC.Micro.Family.Cart.Controllers
+namespace LP.WSC.Micro.Family.Cart.V2.Controllers
 {
     public class CartController : ApiControllerMaster
     {

@@ -74,6 +74,11 @@ namespace LP.WSC.Micro.Customer.API
                 }
 
                 var primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
+                if (primaryNumber == null)
+                {
+                    responseCode = ResponseCode.PhoneNumberNotFound;
+                    return Numbers;
+                }
                 numbersWitheAcces.Insert(0, primaryNumber);
                 if (registration != null)
                 {

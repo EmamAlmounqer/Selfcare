@@ -455,7 +455,7 @@ namespace LP.WSC.Micro.Family.V2
             
              
           
-            booked_numbers.ProductCode = productList.FirstOrDefault().ToString();
+            booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
             db.Booked_Numbers.Add(booked_numbers);
            
             db.SaveChanges();
@@ -759,7 +759,7 @@ namespace LP.WSC.Micro.Family.V2
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            customerDetails["FamilyMember"] = "true";
+            customerDetails["OnBoardingSubflowName"] = "true";
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             using (WSCEntities db = new WSCEntities())
             {
@@ -783,15 +783,8 @@ namespace LP.WSC.Micro.Family.V2
                     bookednumber.TransferStatus = 0;
                     bookednumber.VanityLevelId = (int)bookednumbers.VanityLevelId;
                     bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
-                    if (int.Parse(accessRegid) == bookednumbers.RegId)
-                    {
-                        bookednumbers.ProductCode = "1";
-
-                    }
-                    else
-                    {
-                        bookednumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-                    }
+                    bookednumber.ProductCode = bookednumbers.ProductCode;
+                    
 
                 }
             }

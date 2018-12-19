@@ -8,7 +8,7 @@ using LP.WSC.DataAccess;
 using LP.WSC.Core.SessionsManagement;
 using System.Configuration;
 
-namespace LP.WSC.Micro.Family.Cart
+namespace LP.WSC.Micro.Family.Cart.V2
 {
     public class Cart
     {

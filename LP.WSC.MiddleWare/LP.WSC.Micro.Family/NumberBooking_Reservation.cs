@@ -750,6 +750,8 @@ namespace LP.WSC.Micro.Family
                     //    responseCode = 9;
                     //    return false;
                     //}
+
+
                     responseCode = Reserve(MSISDN, registrationTbl, registrationTbl.Email, "en", db, false, out _bookingCode, out ReservationDate, true);
                     HttpClientContext.Add("BookingCode", _bookingCode);
                     HttpClientContext.Add("BookedNumber", MSISDN);

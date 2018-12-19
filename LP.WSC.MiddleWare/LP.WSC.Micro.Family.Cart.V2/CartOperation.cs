@@ -10,7 +10,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Core.PlanServices;
 using System.Configuration;
 
-namespace LP.WSC.Micro.Family.Cart
+namespace LP.WSC.Micro.Family.Cart.V2
 {
     public class CartOperation : OperationBase
     {
