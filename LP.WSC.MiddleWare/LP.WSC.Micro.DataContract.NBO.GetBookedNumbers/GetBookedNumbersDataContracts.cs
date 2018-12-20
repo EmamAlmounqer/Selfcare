@@ -91,6 +91,8 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public string Email { set; get; }
         [DataMember]
         public string productcategory { set; get; }
+        [DataMember]
+        public string productCode { set; get; }
 
     }
 
@@ -181,6 +183,8 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public string Email { set; get; }
         [DataMember]
         public string productcategory { set; get; }
+        [DataMember]
+        public string productCode { set; get; }
     }
 
     [Serializable]

@@ -799,12 +799,12 @@ namespace LP.WSC.Micro.Family
                     bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
                     if (int.Parse(accessRegid) == bookednumbers.RegId)
                     {
-                        bookednumbers.ProductCode = "1";
+                        bookednumber.ProductCode = "1";
 
                     }
                     else
                     {
-                        bookednumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        bookednumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                     }
 
                 }

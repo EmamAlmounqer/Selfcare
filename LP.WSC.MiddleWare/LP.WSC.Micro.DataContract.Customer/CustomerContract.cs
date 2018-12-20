@@ -224,6 +224,8 @@ namespace LP.WSC.Micro.DataContract.Customer
         public string productcategory { get; set; }
         [DataMember]
         public List<string> RelatedNumber { get; set; }
+        [DataMember]
+        public string productCode { get; set; }
     }
 
     [Serializable]

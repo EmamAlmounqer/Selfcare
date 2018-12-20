@@ -144,8 +144,8 @@ namespace LP.WSC.Micro.Customer.API
                        
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
-
-                        numberwithfamilyDetails.Token = "";
+                        numberwithfamilyDetails.productCode = registrationForAll.ProductCode;
+                        numberwithfamilyDetails.Token = registrationForAll.TrackingToken;
                         Numbers.Add(numberwithfamilyDetails);
 
                     }

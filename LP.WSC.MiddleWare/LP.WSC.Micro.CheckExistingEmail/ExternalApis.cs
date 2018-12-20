@@ -211,13 +211,13 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 try
                 {
-                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1) );
+                    var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
 
                     if (bookednumbers != null)
                     {
                         var usercard = db.UserCreditCard.FirstOrDefault(x => x.RegID == bookednumbers.RegId && x.IsActive && x.PaymentType == 1);
                         var saveplan = db.UserSelectedPlan.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId && (x.BookedNumberId == bookednumbers.ID || x.BookedNumberId == null));
-                        var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && ((p.ProcessID == 1 && p.StatusId == 1)||(p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        var extras = db.UserSelectedAddOns.Where(p => p.RegID == bookednumbers.RegId && (p.BookedNumberId == bookednumbers.ID || p.BookedNumberId == null) && ((p.ProcessID == 1 && p.StatusId == 1) || (p.ProcessID == 2 && p.StatusId == 1))).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                         if (saveplan != null)
                         {
                             //var list = GetSubscriptionId(saveplan.SubscriptionTypeIDs);
@@ -331,7 +331,17 @@ namespace LP.WSC.Micro.ExternalApis
                             {
                                 SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
                             }
+                            else
+                            {
+                                int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID;
+                                servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                                if (servicePayment != null)
+                                {
+                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                }
+                            }
                         }
+
                         responseCode = 0;
                         return SavedPlanResponseObj;
                     }
@@ -403,7 +413,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = /*price.NetCost != 0 ? */vanitydetails.Price /*: vanitydetails.PriceWithoutPlan*/,
-                        SimPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan - vanitydetails.Price,
+                        SimPrice = (price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan) - vanitydetails.Price,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
                         Email = UserReg.Email,
@@ -452,7 +462,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = access.Booked_Numbers.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
-                        SimPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan - vanitydetails.Price,
+                        SimPrice = (price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan) - vanitydetails.Price,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,
                         CRMAccountNo = access.Booked_Numbers.CRMAccountID.ToString(),
@@ -586,7 +596,7 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         CustomerDetailsResponseobj.CustomerID = "0";
                     }
-                   
+
                     else
                     {
                         CustomerDetailsResponseobj.CustomerID = UserReg.CustomerID;
@@ -594,10 +604,11 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             CustomerDetailsResponseobj.AccountID = userbookingNumber.CRMAccountID;
                         }
-                        else {
+                        else
+                        {
                             CustomerDetailsResponseobj.AccountID = UserReg.AccountNumber;
                         }
-                       
+
                     }
                     var usercredit = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                     if (usercredit != null)
@@ -3723,17 +3734,17 @@ namespace LP.WSC.Micro.ExternalApis
         /// <param name="Email">Customer email</param>
         /// <param name="responseCode">Response code</param>
         /// <returns>CRMAccountID </returns>
-        public FatherAccountId GetFatherAccountId(string Email,out int responseCode)
+        public FatherAccountId GetFatherAccountId(string Email, out int responseCode)
         {
             using (WSCEntities db = new WSCEntities())
             {
                 List<Booked_Numbers> bookingnumber = new List<Booked_Numbers>();
                 FatherAccountId FatherAccountIdResponseobj = new FatherAccountId();
-                Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive );
-              
+                Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == Email & x.IsActive);
+
                 if (UserReg != null)
                 {
-                     bookingnumber = db.Booked_Numbers.Where(x => x.Email == Email && x.ReservationStatus == 3 && x.BookingStatus==0).ToList();
+                    bookingnumber = db.Booked_Numbers.Where(x => x.Email == Email && x.ReservationStatus == 3 && x.BookingStatus == 0).ToList();
                     if (bookingnumber != null)
                     {
                         FatherAccountIdResponseobj.RelativeNumbers = new List<RelativesNumbers>();
@@ -3748,27 +3759,27 @@ namespace LP.WSC.Micro.ExternalApis
                         responseCode = 0;
                         return FatherAccountIdResponseobj;
                     }
-                    
-                    
+
+
                     else
                     {
                         responseCode = -3;
                         return FatherAccountIdResponseobj;
                     }
 
-                    
+
                 }
                 else
                 {
                     responseCode = -3;
                     return FatherAccountIdResponseobj;
                 }
-               
+
             }
-            
+
 
         }
-       
+
     }
 }
 

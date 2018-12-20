@@ -166,7 +166,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     OperatorId = operatorId,
                     Email = number.Email,
                     productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
-
+                    productCode=number.ProductCode
                     //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
 
@@ -260,8 +260,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                     MNPRecentStatus = recentMNPStatus,
                     OperatorId = operatorId,
                     Email = number.Email,
-                    productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value
-
+                    productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
+                    productCode = number.ProductCode
 
                     //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                 };
@@ -667,8 +667,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                             InTransferTo = inTransferTo,
                             OperatorId = operatorId,
                             Email = number.Email,
-                            productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value
-
+                            productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
+                            productCode = number.ProductCode
                             //TransferStatus = (int)LP.WSC.Core.Utilites.TransferStatus.noSubmitted
                         };
                         foreach (Booked_Numbers item in externalNumbers)
