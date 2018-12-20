@@ -20,20 +20,29 @@ namespace LP.WSC.Micro.Family.Cart.V2
             List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
             VanityLevels vanity = new VanityLevels();
             Threshold threshold = new Threshold();
-
+            List<string> productcodes = new List<string>();
 
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
-            {
-                Dictionary<string, string> processDic = new Dictionary<string, string>();
-                processDic.Add("OnBoardingSubflowName", UIProcess);
-                product = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters() { ExtraData = processDic }).FirstOrDefault();
-            }
+            //using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+            //{
+            Dictionary<string, string> processDic = new Dictionary<string, string>();
+            processDic.Add("OnBoardingSubflowName", UIProcess);
+
+            if (UIProcess.ToLower() == "iot")
+                productcodes.Add("3");
+            else if (UIProcess.ToLower() == "family")
+                productcodes = new List<string> { "1", "2" };
+            else
+                productcodes.Add("1");
+
+            //product = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters() { ExtraData = processDic }).FirstOrDefault();
+            //client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters() { /*ExtraData = processDic */}).Where(p=>p.ProductAttributes.Where(pt=> pt.Key == "UIProductCategory" & )),
+            //}
 
             using (WSCEntities context = new WSCEntities())
             {
                 Registration userReg = context.Registration.Where(reg => reg.ID == RegId && reg.IsActive == true).FirstOrDefault();
-                var numbersCheck = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1 && x.ProductCode == product.ProductCode.ToString()).ToList<Booked_Numbers>();
+                var numbersCheck = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.commit && x.BookingStatus == 1 && productcodes.Contains(x.ProductCode)).ToList<Booked_Numbers>();
                 if (numbersCheck.Count > 0)
                 {
                     var numbersForOwner = context.Booked_Numbers.Where(x => x.RegId == RegId && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial).ToList<Booked_Numbers>();
@@ -44,7 +53,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                     if (numbersforAccess.Count > 0)
                     {
-                        numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber && y.ProductCode == product.ProductCode.ToString()) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
+                        numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
                         if (numbersWitheAcces.Count > 0)
                         {
                             numbers.AddRange(numbersWitheAcces);
