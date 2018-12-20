@@ -426,6 +426,22 @@ namespace LP.WSC.Micro.Family.V2
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
+            string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
+            string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
+            if (process.ToLower()=="family")
+            {
+                if (registration.ID == Int32.Parse(accessRegid))
+                {
+                    process = "family_same_email_onboarding";
+                }
+                else {
+                    process = "family_new_email_onboarding";
+                    }
+            }
+            else
+            {
+                process = "iot_onboarding";
+            }
             HttpClientContext.Add("BookedNumber", MSISDN);
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
@@ -433,13 +449,7 @@ namespace LP.WSC.Micro.Family.V2
            
             dicSelectorConfig["OnBoardingSubflowName"] = process;
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-
-            string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
-            string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
-
-
-
-           
+            
             Booked_Numbers booked_numbers = new Booked_Numbers();
             booked_numbers.RegId = registration.ID;
             booked_numbers.BookedNumber = MSISDN;
@@ -452,9 +462,6 @@ namespace LP.WSC.Micro.Family.V2
             booked_numbers.UserIP = (string)HttpClientContext.Get("UserIP");/*HttpContext.Current.Items["UserIP"].ToString();*/
             booked_numbers.VanityLevelId = numberResponse.Number.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
-            
-             
-          
             booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
             db.Booked_Numbers.Add(booked_numbers);
            
@@ -756,11 +763,11 @@ namespace LP.WSC.Micro.Family.V2
         {
 
             BookedNumber bookednumber = new BookedNumber();
-            POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-            Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            customerDetails["OnBoardingSubflowName"] = "true";
-            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+            //POPlanServices client = new POPlanServices();
+            //List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            //Dictionary<string, string> customerDetails = new Dictionary<string, string>();
+            //customerDetails["OnBoardingSubflowName"] = "true";
+            //productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             using (WSCEntities db = new WSCEntities())
             {
                 string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");

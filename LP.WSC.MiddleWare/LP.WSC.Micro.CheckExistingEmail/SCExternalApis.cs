@@ -564,7 +564,7 @@ namespace LP.WSC.Micro.ExternalApis
         /// </summary>
         /// <param name="MSISDN">phone number</param>
         /// <returns></returns>
-        public booleanResult Redeemnumber(string MSISDN)
+        public booleanResult Redeemnumber(string MSISDN, string token, string deviceIdentifier)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -576,7 +576,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.Redeemnumber(MSISDN);
+                    returnParam = opration.Redeemnumber(MSISDN, token, deviceIdentifier);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "Redeemnumber");
                     return returnParam;

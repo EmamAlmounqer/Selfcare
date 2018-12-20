@@ -73,13 +73,13 @@ namespace LP.WSC.Micro.Customer.API
                     }
                 }
 
-                var primaryNumber = db.Booked_Numbers.FirstOrDefault(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1);
+                List<Booked_Numbers> primaryNumber = db.Booked_Numbers.Where(y => y.RegId == registration.ID && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1).ToList<Booked_Numbers>();
                 if (primaryNumber == null)
                 {
                     responseCode = ResponseCode.PhoneNumberNotFound;
                     return Numbers;
                 }
-                numbersWitheAcces.Insert(0, primaryNumber);
+                numbersWitheAcces.AddRange(primaryNumber);
                 if (registration != null)
                 {
 
@@ -90,6 +90,7 @@ namespace LP.WSC.Micro.Customer.API
                         {
                             productId = registration.ProductCode;
                         }
+
                         POPlanServices client = new POPlanServices();
                         Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                         Core.ExternalProductAPIs.Product product = client.GetProductByCode(Int32.Parse(productId), out resultCode);
@@ -120,7 +121,7 @@ namespace LP.WSC.Micro.Customer.API
 
                         numberwithfamilyDetails.Email = registrationForAll.Email;
 
-                        if (number.RegId == primaryNumber.RegId)
+                        if (number.RegId == regID)
                         {
                             numberwithfamilyDetails.AccessTypeID = 2;
                         }
@@ -144,8 +145,16 @@ namespace LP.WSC.Micro.Customer.API
                        
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
-                        numberwithfamilyDetails.productCode = registrationForAll.ProductCode;
+                        numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
                         numberwithfamilyDetails.Token = registrationForAll.TrackingToken;
+                        if (number.DeviceIdentifier != null)
+                        {
+                            numberwithfamilyDetails.deviceIdentifier = number.DeviceIdentifier;
+                        }
+                        else
+                        {
+                            numberwithfamilyDetails.deviceIdentifier = "";
+                        }
                         Numbers.Add(numberwithfamilyDetails);
 
                     }

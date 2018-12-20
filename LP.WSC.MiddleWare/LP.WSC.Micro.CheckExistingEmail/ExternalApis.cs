@@ -894,13 +894,19 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public bool Redeemnumber(string MSISDN, out int responseCode)
+        public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
             using (WSCEntities db = new WSCEntities())
             {
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
+                    if (token != null && deviceIdentifier!=null)
+                    {
+                        number.Registration.TrackingToken = token;
+                        number.DeviceIdentifier = deviceIdentifier;
+                    }
+
                     number.Registration.AccountStatus = (int)AccountStatus.Active;
                     number.Registration.IsActive = true;
 
@@ -929,6 +935,7 @@ namespace LP.WSC.Micro.ExternalApis
                     number.BookingStatus = 1;
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
+                    
                     db.SaveChanges();
                     responseCode = 0;
                     if (InitialToChangeNumber)

@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         RandomNumberResponse GetRandomNumber(string email);
         [OperationContract]
-        booleanResult Redeemnumber(string MSISDN);
+        booleanResult Redeemnumber(string MSISDN,string token, string deviceIdentifier);
         [OperationContract(Name = "Register")]
         RegisterResponse Register(string email, string ProductCode);
         [OperationContract]

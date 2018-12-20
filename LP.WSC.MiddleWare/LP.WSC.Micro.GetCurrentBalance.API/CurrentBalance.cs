@@ -28,8 +28,25 @@ namespace LP.WSC.Micro.GetCurrentBalance.API
             {
                 if (!db.Booked_Numbers.Any(x => x.BookedNumber == MSISDN && x.RegId == RegID))
                 {
-                    responseCode = -2;// phone number not found
-                    return result;
+                    var bookednumberinfo = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    if (bookednumberinfo != null) {
+                        var ChildCheck = db.Access.FirstOrDefault(x => x.RegID == RegID && x.BookedNumberID == bookednumberinfo.ID);
+                        if (ChildCheck != null)
+                        {
+                            RegID = bookednumberinfo.RegId ?? 0;
+                        }
+                        else
+                        {
+                            responseCode = -2;// phone number not found
+                            return result;
+                        }
+                    }
+                    else
+                    {
+                        responseCode = -2;// phone number not found
+                        return result;
+                    }
+
                 }
                 try
                 {
