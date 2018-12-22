@@ -34,7 +34,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
             }
         }
 
-        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransactionOnlinePayment(string CVV)
+        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransactionOnlinePayment(string CVV, string process)
         {
             SubmitFamilyTransactionOnlinePaymentResult result = new SubmitFamilyTransactionOnlinePaymentResult();
 
@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                     int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
                    
                    
-                    result = paymentmanagement.SubmitFamilyTransactionOnlinePayment( CVV,   regId, out resultCode);
+                    result = paymentmanagement.SubmitFamilyTransactionOnlinePayment( CVV, process,   regId, out resultCode);
                     if (resultCode == 0 || resultCode==376)
                         result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     else if (resultCode == 1)
