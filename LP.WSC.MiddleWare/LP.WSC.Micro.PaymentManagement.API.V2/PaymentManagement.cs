@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransactionOnlinePayment(string CVV, int regId, out int responseCode)
+        public SubmitFamilyTransactionOnlinePaymentResult SubmitFamilyTransactionOnlinePayment(string CVV, string process, int regId, out int responseCode)
         {
             SubmitFamilyTransactionOnlinePaymentResult paymentonetimeresults = new SubmitFamilyTransactionOnlinePaymentResult();
             decimal amount = 0;
@@ -77,6 +77,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                     request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
                     request.AddHeader("Virgin-Device-Id", DeviceID);
+                    request.AddParameter("UIProcess", process, ParameterType.QueryString);
 
                     response = client.Execute(request);
                     if (response.StatusCode != System.Net.HttpStatusCode.OK)
@@ -97,9 +98,9 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
 
                         foreach (FamilySimCard sim in cartResponse.SimCards)
                         {
-                            SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
+                            SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance + (sim.DevicePrice > 0 ? (" -DevicePrice " + sim.DevicePrice) : "");
 
-                            if (sim.IsMonthlyTopup && sim.Allowance != 0)
+                            if (sim.Allowance != 0)
                             {
                                 decimal Allowance = (decimal)sim.Allowance;
                                 decimal AllowanceFinalCost = Math.Ceiling((Allowance * multiplier)) / multiplier;
@@ -107,6 +108,16 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                                 decimal AllowanceCostVatIncluded = Math.Ceiling((AllowanceFinalCost + AllowanceVATAmount) * multiplier) / multiplier;
 
                                 lstpayment.Add(new PaymentItem() { Amount = AllowanceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE });
+                            }
+
+                            if (sim.DevicePrice != 0)
+                            {
+                                decimal DevicePrice = (decimal)sim.DevicePrice;
+                                decimal DevicePriceFinalCost = Math.Ceiling((DevicePrice * multiplier)) / multiplier;
+                                decimal DevicePriceVATAmount = Math.Ceiling(((DevicePriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
+                                decimal DevicePriceCostVatIncluded = Math.Ceiling((DevicePriceFinalCost + DevicePriceVATAmount) * multiplier) / multiplier;
+
+                                lstpayment.Add(new PaymentItem() { Amount = DevicePriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE });
                             }
 
                             decimal NumberCost = sim.NumberPrice;
