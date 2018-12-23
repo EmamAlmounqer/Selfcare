@@ -68,8 +68,9 @@ namespace LP.WSC.Micro.Customer.API
                 if (access != null)
                 {
                     var numbersWitheAcces1 = db.Booked_Numbers.Include("Registration").Where(y => (access.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
-                    if (numbersWitheAcces1 != null) { 
-                    numbersWitheAcces.AddRange(numbersWitheAcces1);
+                    if (numbersWitheAcces1 != null)
+                    {
+                        numbersWitheAcces.AddRange(numbersWitheAcces1);
                     }
                 }
 
@@ -86,7 +87,7 @@ namespace LP.WSC.Micro.Customer.API
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
                         string productId = number.ProductCode;
-                        if(productId==null)
+                        if (productId == null)
                         {
                             productId = registration.ProductCode;
                         }
@@ -142,7 +143,7 @@ namespace LP.WSC.Micro.Customer.API
                         //    numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
                         //}
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
-                       
+
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
                         numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
