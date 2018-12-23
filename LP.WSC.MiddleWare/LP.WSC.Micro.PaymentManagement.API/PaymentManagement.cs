@@ -277,6 +277,13 @@ namespace LP.WSC.Micro.PaymentManagement.API
                         using (POPlanServices POPlanServices = new POPlanServices())
                         {
                             servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentConfirmed;
+
+                            if (servicepayment.ServiceId == (int)Core.Utilites.Services.FamilyPayment)
+                            {
+                                servicepayment.IsConfirmed = true;
+                                servicepayment.IsServiceDelivered = true;
+                            }
+
                             planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, servicepayment.ServiceId, PlanTransactionHistory?.PlanID?.ToIntegerList(), out resultCode);
                             if (PlanTransactionHistory != null)
                             {
@@ -294,9 +301,11 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                     case (int)eTransactionType.RetryRenewal:
                                         //serviceType = Core.wsPaymentGateWay.eServiceTypes.RetryRenewal;
                                         break;
+
                                 }
 
                             }
+
                             db.SaveChanges();
                         }
                     }
