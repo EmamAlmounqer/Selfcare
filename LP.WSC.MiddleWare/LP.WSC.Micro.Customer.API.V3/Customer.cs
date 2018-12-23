@@ -61,9 +61,10 @@ namespace LP.WSC.Micro.Customer.API
 
             using (WSCEntities db = new WSCEntities())
             {
-
+                
                 CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
+                string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
                 List<int> access = db.Access.Where(z => z.RegID == registration.ID).Select(b => b.BookedNumberID).ToList();
                 if (access != null)
                 {
@@ -82,42 +83,45 @@ namespace LP.WSC.Micro.Customer.API
                 numbersWitheAcces.AddRange(primaryNumber);
                 if (registration != null)
                 {
+                    POPlanServices client = new POPlanServices();
+                    Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                    List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
+
+                    var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration.CustomerID);
+                    if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
+                    {
+                        numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
+                        foreach (var item in numberList.ActivatedSIMs)
+                        {
+                            if (item.MSISDN != bookedNumber)
+                                numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
+                        }
+                    }
 
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
-                        string productId = number.ProductCode;
-                        if(productId==null)
+                        int productId = int.Parse(number.ProductCode);
+                        if(productId==0)
                         {
-                            productId = registration.ProductCode;
+                            productId = int.Parse(registration.ProductCode);
                         }
 
-                        POPlanServices client = new POPlanServices();
-                        Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
-                        Core.ExternalProductAPIs.Product product = client.GetProductByCode(Int32.Parse(productId), out resultCode);
+                        Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
                         Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID || regID == x.RegID);
-                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registrationForAll?.CustomerID);
-                        if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
-                        {
-                            numbers.Add(number.BookedNumber.Remove(6, 3).Insert(6, "***"));
-                            foreach (var item in numberList.ActivatedSIMs)
-                            {
-                                if (item.MSISDN != number.BookedNumber)
-                                    numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
-                            }
-                        }
+                       
                         NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
                         numberwithfamilyDetails.RelatedNumber = numbers;
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
-                        if (registrationForAll.PrimaryMSISDN == null)
-                        {
-                            numberwithfamilyDetails.Name = string.Empty;
+                        if (registration.ID == number.RegId) { 
+                        numberwithfamilyDetails.Name = number.TagName;
                         }
                         else
                         {
-                            numberwithfamilyDetails.Name = registrationForAll.PrimaryMSISDN;
+                            numberwithfamilyDetails.Name = accessForAll.TagName;
                         }
+
 
                         numberwithfamilyDetails.Email = registrationForAll.Email;
 
@@ -131,18 +135,7 @@ namespace LP.WSC.Micro.Customer.API
                             numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
 
                         }
-
-
-                        //if (accessForAll.AccessTypeID.ToString() == null)
-                        //{
-                        //    numberwithfamilyDetails.AccessTypeID = 1;
-                        //}
-                        //else
-                        //{
-                        //    numberwithfamilyDetails.AccessTypeID = accessForAll.AccessTypeID;
-                        //}
                         numberwithfamilyDetails.AccessTypeName = Enum.GetName(typeof(eAccessType), numberwithfamilyDetails.AccessTypeID).ToString();
-                       
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
                         numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
