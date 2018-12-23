@@ -69,8 +69,9 @@ namespace LP.WSC.Micro.Customer.API
                 if (access != null)
                 {
                     var numbersWitheAcces1 = db.Booked_Numbers.Include("Registration").Where(y => (access.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 1));
-                    if (numbersWitheAcces1 != null) { 
-                    numbersWitheAcces.AddRange(numbersWitheAcces1);
+                    if (numbersWitheAcces1 != null)
+                    {
+                        numbersWitheAcces.AddRange(numbersWitheAcces1);
                     }
                 }
 
