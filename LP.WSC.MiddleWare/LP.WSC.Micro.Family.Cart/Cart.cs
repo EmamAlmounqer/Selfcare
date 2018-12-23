@@ -42,10 +42,7 @@ namespace LP.WSC.Micro.Family.Cart
                         {
                             numbers.AddRange(numbersWitheAcces);
                         }
-                        //else
-                        //{
-                        //    response = null;
-                        //}
+                     
                     }
                     //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                     foreach (Booked_Numbers number in numbers)
@@ -59,9 +56,6 @@ namespace LP.WSC.Micro.Family.Cart
                         userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2);
                         if (userAddon != null)
                             userAddonDetails = context.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == userAddon.ID);
-
-
-
 
                         FamilySimCard bookedNumber = new FamilySimCard();
                         if (Access != null)
@@ -101,8 +95,6 @@ namespace LP.WSC.Micro.Family.Cart
                         }
                         bookedNumber.total = bookedNumber.NumberPrice + bookedNumber.Allowance;
 
-                        //DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
-                        //expiryAfterAddSicificTime.AddMinutes(AddOnExpireDate);
                         DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
                         expiryAfterAddSicificTime = Intervalfun(AddOnExpireDate, (DateTime)number.BookingExpiryDate);
                         if (number.BookingExpiryDate > DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)

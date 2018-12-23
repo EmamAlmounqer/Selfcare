@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.Customer.API
             using (WSCEntities db = new WSCEntities())
             {
                 
-                CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+               // CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
                 List<int> access = db.Access.Where(z => z.RegID == registration.ID).Select(b => b.BookedNumberID).ToList();
@@ -88,16 +88,16 @@ namespace LP.WSC.Micro.Customer.API
                     Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                     List<Core.ExternalProductAPIs.Product> products = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
 
-                    var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration.CustomerID);
-                    if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
-                    {
-                        numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
-                        foreach (var item in numberList.ActivatedSIMs)
-                        {
-                            if (item.MSISDN != bookedNumber)
-                                numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
-                        }
-                    }
+                    //var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration.CustomerID);
+                    //if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
+                    //{
+                    //    numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
+                    //    foreach (var item in numberList.ActivatedSIMs)
+                    //    {
+                    //        if (item.MSISDN != bookedNumber)
+                    //            numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
+                    //    }
+                    //}
 
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
@@ -113,7 +113,7 @@ namespace LP.WSC.Micro.Customer.API
                         Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID || regID == x.RegID);
                        
                         NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
-                        numberwithfamilyDetails.RelatedNumber = numbers;
+                        //numberwithfamilyDetails.RelatedNumber = numbers;
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
                         if (registration.ID == number.RegId) { 
                         numberwithfamilyDetails.Name = number.TagName;

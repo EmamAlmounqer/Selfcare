@@ -625,7 +625,7 @@ namespace LP.WSC.Micro.Family
                     {
                         user = db.Registration.FirstOrDefault(x => x.Email == userEmail.Email);
                         var access = db.Access.FirstOrDefault(x => x.BookedNumberID == userEmail.ID);
-                        if ((access != null && access.RegID == FatherRegidInt) || (access != null && user.ID == FatherRegidInt))
+                        if ((access != null && access.RegID == FatherRegidInt) || (  user.ID == FatherRegidInt))
                         {
                             if (user != null)
                             {
