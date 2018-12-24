@@ -326,15 +326,15 @@ namespace LP.WSC.Micro.ExternalApis
 
                         else
                         {
-                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
                             if (servicePayment != null)
                             {
                                 SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
                             }
                             else
                             {
-                                int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID;
-                                servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                                int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
+                                servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
                                 if (servicePayment != null)
                                 {
                                     SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
@@ -421,7 +421,8 @@ namespace LP.WSC.Micro.ExternalApis
                         ProductCode = number.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
                         IsPrimary = number.IsPrimary,
-                        PaymentTransactionID = number.ServicePayment?.PAYID
+                        PaymentTransactionID = number.ServicePayment?.PAYID,
+                        TagName = number.TagName
                     };
                     response.Add(bookedNumber);
                 }
@@ -465,7 +466,7 @@ namespace LP.WSC.Micro.ExternalApis
                         SimPrice = (price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan) - vanitydetails.Price,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,
-                        CRMAccountNo = access.Booked_Numbers.CRMAccountID.ToString(),
+                        CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
                         ProductCode = access.Booked_Numbers.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
                         PaymentTransactionID = access.Booked_Numbers.ServicePayment?.PAYID,

@@ -627,13 +627,13 @@ namespace LP.WSC.Micro.Family
                     responseCode = 7;
                     return false;
                 }
-                else if (FatherRegidInt == RegidByEmail.ID)
+                else if (FatherRegidInt == RegidByEmail.ID) // if is the same email
                 {
                     regId = FatherRegidInt;
                 }
                 else
                 {
-                    regId = RegidByEmail.ID;
+                    regId = RegidByEmail.ID; //if is different email
                 }
 
                 var CheckingNumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));

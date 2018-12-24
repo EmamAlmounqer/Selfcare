@@ -189,6 +189,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public List<PromotionalPlan> PromotionalPlans { set; get; }
         [DataMember]
         public bool IsPrimary { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
 
     }
 

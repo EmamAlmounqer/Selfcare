@@ -327,7 +327,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                             else
                             {
-                                foreach (Threshold oldThreshold in CheckThreshold)
+                                foreach (Threshold oldThreshold in CheckThreshold) // if there any threshold value it deleted first then save the new value for the same user
                                 {
                                     oldThreshold.LastUpdate = DateTime.Now;
                                     oldThreshold.IsActive = 0;
@@ -352,7 +352,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 db.Threshold.Add(objThreshold);
                                 db.SaveChanges();
 
-                                if (checkMSISDNIfActive == null)
+                                if (checkMSISDNIfActive == null) // if the number is not active he will take ontime recharge
                                 {
                                     AutoRechargeDetails _oneTime = new AutoRechargeDetails();
                                     _oneTime.OneTime(MSISDN, amount, out response);
