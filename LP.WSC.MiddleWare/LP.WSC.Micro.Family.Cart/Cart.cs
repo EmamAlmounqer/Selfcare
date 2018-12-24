@@ -75,14 +75,14 @@ namespace LP.WSC.Micro.Family.Cart
                         bookedNumber.MSISDN = number.BookedNumber;
                         bookedNumber.BookingCode = number.NumberBookingCode;
                         bookedNumber.VanityId = vanity.VanityID;
-                        if (vanity.Price == 0)
-                        {
-                            bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
-                        }
-                        else
-                        {
-                            bookedNumber.NumberPrice = vanity.Price;
-                        }
+                        //if (vanity.Price == 0)
+                        //{
+                        //    bookedNumber.NumberPrice = vanity.PriceWithoutPlan;
+                        //}
+                        //else
+                        //{
+                        bookedNumber.NumberPrice = vanity.Price;
+                        //}
                         if (userAddonDetails != null && threshold != null)
                         {
                             bookedNumber.IsMonthlyTopup = true;
@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.Family.Cart
                         if (number.BookingExpiryDate > DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)
                         {
                             number.BookingExpiryDate = expiryAfterAddSicificTime;
-                            
+
                         }
 
                         response.Add(bookedNumber);
