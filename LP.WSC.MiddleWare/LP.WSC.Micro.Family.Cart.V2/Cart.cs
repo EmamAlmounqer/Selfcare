@@ -23,21 +23,28 @@ namespace LP.WSC.Micro.Family.Cart.V2
             List<string> productcodes = new List<string>();
 
             Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
-            //using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
-            //{
-            Dictionary<string, string> processDic = new Dictionary<string, string>();
-            processDic.Add("OnBoardingSubflowName", UIProcess);
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                Dictionary<string, string> processDic = new Dictionary<string, string>();
+                processDic.Add("OnBoardingSubflowName", UIProcess);
 
-            if (UIProcess.ToLower() == "iot")
-                productcodes.Add("3");
-            else if (UIProcess.ToLower() == "family")
-                productcodes = new List<string> { "1", "2" };
-            else
-                productcodes.Add("1");
 
-            //product = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters() { ExtraData = processDic }).FirstOrDefault();
-            //client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters() { /*ExtraData = processDic */}).Where(p=>p.ProductAttributes.Where(pt=> pt.Key == "UIProductCategory" & )),
-            //}
+
+
+                if (UIProcess.ToLower() == "family")
+                {
+                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == "family");
+                    productcodes = new List<string> { "1", "2" };
+                }
+                else
+                {
+                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                    productcodes.Add(product.ProductCode.ToString());
+                }
+
+                //product = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters() { ExtraData = processDic }).FirstOrDefault();
+                //client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters() { /*ExtraData = processDic */}).Where(p=>p.ProductAttributes.Where(pt=> pt.Key == "UIProductCategory" & )),
+            }
 
             using (WSCEntities context = new WSCEntities())
             {
