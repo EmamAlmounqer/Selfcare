@@ -14,7 +14,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
         
         private string DefaultSearchPattern = ConfigurationManager.AppSettings["DEFAULT_SEARCH_PATTERN"];
         private string GetGoldAndSilverVanityLevelIDs = ConfigurationManager.AppSettings["GetGoldAndSilverVanityLevelIDs"];
-        internal List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> GetAvailableNumbers( int pageSize, string vanityLevelIDs, int pageNumber =1)
+        internal List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> GetAvailableNumbers( int pageSize, string vanityLevelIDs, int pageNumber=0)
         {
             //Random rnd = new Random();
             bool skipFreeNumber = true;
@@ -28,14 +28,19 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
                  //rand = rnd.Next(1, 4);
                 //pageSize = pageSize - rand;
             }
-            Parallel.Invoke(
-             () =>
-             {
-                 /*if(!skipFreeNumber)*/ numberCollection = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize); }
-              //() => { GetGoldAndSilverNumbers = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, GoldAndSilverVanityLevelIDs.ToArray(), rand); }
-            );
 
-            List <LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> AvailableNumberList = new List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers>();
+            if (pageNumber == 0)
+            {
+              
+                       /*if(!skipFreeNumber)*/
+                       numberCollection = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize);
+                  
+            }
+            else {
+                numberCollection = NumberBookingAPIs.SearchNumbersWithVanity("9665*", vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
+            }
+            // numberCollection = NumberBookingAPIs.SearchNumbersWithVanity(MNCCode + searchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize, pageNumber);
+            List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> AvailableNumberList = new List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers>();
             if (numberCollection.Numbers == null)
                 numberCollection.Numbers = new LP.WSC.NobillCommunicator.NumberManagementCalls.Number[0];
             if (GetGoldAndSilverNumbers.Numbers == null)

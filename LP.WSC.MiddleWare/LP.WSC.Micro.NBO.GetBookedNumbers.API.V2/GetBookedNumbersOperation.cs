@@ -148,6 +148,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                 POPlanServices client = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 Core.ExternalProductAPIs.Product product = client.GetProductByCode(productId, out resultCode);
+               
+
                 BookedNumberOldV2 bookedNumber = new BookedNumberOldV2()
                 {
                     MSISDN = number.BookedNumber != null ? number.BookedNumber : string.Empty,

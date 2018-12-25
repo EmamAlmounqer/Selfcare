@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.Family
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            customerDetails["FamilyMember"] = true.ToString(); ;
+            customerDetails["FamilyMember"] = true.ToString(); 
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
             string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;

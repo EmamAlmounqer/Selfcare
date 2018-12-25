@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         Parent = 1,
         [EnumMember]
-        FamilyMember = 2,
+        SubAccount = 2,
         [EnumMember]
         Regular = 3
     }

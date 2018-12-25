@@ -20,6 +20,7 @@ using LP.WSC.Core;
 using LP.WSC.NobillCommunicator.NumberManagementCalls;
 using System.ServiceModel.Web;
 using RestSharp;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -311,7 +312,7 @@ namespace LP.WSC.Micro.ExternalApis
                             var paymentgateway = new PaymentGateWayAPIs();
                             var paymentresponse = paymentgateway.GetCreditCardInfo(usercard.CreditID);
                             if (paymentresponse != null)
-                                SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
+                            SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
                             SavedPlanResponseObj.CreditID = usercard.CreditID;
 
                         }
@@ -362,6 +363,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public List<BookedNumber> GetUserBookedNumbers(string Email, out int result)
         {
+            decimal _simPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
             SREServes.PlanPrice price = new SREServes.PlanPrice();
@@ -377,9 +379,22 @@ namespace LP.WSC.Micro.ExternalApis
                 numbers = context.Booked_Numbers.Where(x => x.RegId == UserReg.ID && (x.ReservationStatus == 1 || x.ReservationStatus == 3)).ToList<Booked_Numbers>();
                 accesses = context.Access.Include("Booked_Numbers").Include("Booked_Numbers.Registration").Include("Booked_Numbers.ServicePayment").Include("Booked_Numbers.ServicePayment.OneTimeRechargeByCardLog").Where(x => x.RegID == UserReg.ID && ((x.Booked_Numbers.ReservationStatus == (int)ReservationType.commit || x.Booked_Numbers.ReservationStatus == (int)ReservationType.initial) && x.Booked_Numbers.BookingExpiryDate > DateTime.Now)).ToList();
 
+                POPlanServices clientPoplan = new POPlanServices();
+                Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                List<Core.ExternalProductAPIs.Product> products = clientPoplan.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
+
                 List<BookedNumber> response = new List<BookedNumber>();
                 foreach (var number in numbers)
                 {
+
+                    int productId = int.Parse(number.ProductCode);
+                    if (productId == 0)
+                    {
+                        productId = int.Parse(number.ProductCode);
+                    }
+
+                    Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
+                   
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
 
@@ -397,10 +412,18 @@ namespace LP.WSC.Micro.ExternalApis
 
                     VanityLevels vanitydetails = new VanityLevels();
                     if (number.VanityLevelId.HasValue)
-                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                    vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = number.ReservationTime.ToWSCFormat();
+                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0)
+                    {
+                        _simPrice = vanitydetails.PriceWithoutPlan;
+                    }
+                    else
+                    {
+                        _simPrice = vanitydetails.Price;
+                    }
                     BookedNumber bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber != null ? number.BookedNumber : "",
@@ -412,8 +435,8 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = number?.PromoCode?.Code,
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = /*price.NetCost != 0 ? */vanitydetails.Price /*: vanitydetails.PriceWithoutPlan*/,
-                        SimPrice = (price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan) - vanitydetails.Price,
+                        VanityPrice = vanitydetails.Price ,
+                        SimPrice = _simPrice,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
                         Email = UserReg.Email,
@@ -444,13 +467,26 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                         }
                     }
-
+                    int productId = int.Parse(access.Booked_Numbers.ProductCode);
+                    if (productId == 0)
+                    {
+                        productId = int.Parse(access.Booked_Numbers.ProductCode);
+                    }
+                    Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
                     VanityLevels vanitydetails = new VanityLevels();
                     if (access.Booked_Numbers.VanityLevelId.HasValue)
                         vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == access.Booked_Numbers.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
+                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0)
+                    {
+                        _simPrice = vanitydetails.PriceWithoutPlan;
+                    }
+                    else
+                    {
+                        _simPrice = vanitydetails.Price;
+                    }
                     BookedNumber bookedNumber = new BookedNumber()
                     {
                         MSISDN = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.BookedNumber : "",
@@ -463,7 +499,7 @@ namespace LP.WSC.Micro.ExternalApis
                         VanityID = access.Booked_Numbers.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
                         VanityPrice = price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan,
-                        SimPrice = (price.NetCost != 0 ? vanitydetails.Price : vanitydetails.PriceWithoutPlan) - vanitydetails.Price,
+                        SimPrice = _simPrice,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         Email = access.Booked_Numbers.Registration.Email,
                         CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
@@ -644,8 +680,8 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             Relative relatie = new Relative();
                             relatie.Email = number.Email;
-                            //if (number.ProductCode == "2")
-                            relatie.Type = RelativeType.FamilyMember;
+                           // if (number.ProductCode == "2")
+                            relatie.Type = RelativeType.SubAccount;
                             //else
                             //    relatie.Type = RelativeType.Regular;
                             relatie.Status = number.StatusID == ReservationType.Activated ? RelativeStatus.Active : (number.StatusID == ReservationType.commit || number.StatusID == ReservationType.initial ? RelativeStatus.Pending : RelativeStatus.Canceled);
@@ -2340,9 +2376,9 @@ namespace LP.WSC.Micro.ExternalApis
         {
             responseCode = ResponseCode.Success;
             PaymentHistoryLogs response = new PaymentHistoryLogs();
-            response.PaymentHistory = new List<PaymentHistory>();
+            response.PaymentHistory = new List<DataContact.ExternalApis.PaymentHistory>();
             Core.wsPaymentGateWay.PaymentTransaction[] allPaymentTransactions;
-            PaymentHistory PaymentHistoryObj = new PaymentHistory();
+            DataContact.ExternalApis.PaymentHistory PaymentHistoryObj = new DataContact.ExternalApis.PaymentHistory();
             double TotalAmount = _zero;
             string MSISDN = string.Empty;
             List<LP.WSC.DataAccess.PlanType> plantypes = new List<DataAccess.PlanType>();
@@ -2370,20 +2406,20 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     if (Convert.ToDouble(item.Amount) > _zero)
                     {
-                        PaymentHistory paymentHistory = new PaymentHistory();
+                        DataContact.ExternalApis.PaymentHistory paymentHistory = new DataContact.ExternalApis.PaymentHistory();
                         paymentHistory.ServiceTypeDetails = null;
                         paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.TransactionDateTime).ToUniversalTime().ToString()));
                         paymentHistory.Amount = Convert.ToDouble(item.Amount);
                         if (item.PaymentService == Core.wsPaymentGateWay.Services.OneTimeRecharge)
                         {
                             paymentHistory.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
-                            paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                            paymentHistory.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                             TotalAmount += Convert.ToDouble(item.Amount);
                         }
                         else if (item.PaymentService == Core.wsPaymentGateWay.Services.ThresholdRecharge)
                         {
                             paymentHistory.Amount = Convert.ToDouble(item.Amount);
-                            paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                            paymentHistory.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                             paymentHistory.ServiceType = ePaymentMethodServiceType.AutomaticRecharge.ToString();
                             TotalAmount += Convert.ToDouble(item.Amount);
                             paymentHistory.ServiceTypeDetails = null;
@@ -2403,7 +2439,7 @@ namespace LP.WSC.Micro.ExternalApis
                         foreach (PlanServices.SubscriptionPaymentsHistory item in SubscriptionHistory)
                         {
                             string GroupingKey = Guid.NewGuid().ToString();
-                            PaymentHistory paymentHistory = new PaymentHistory();
+                            DataContact.ExternalApis.PaymentHistory paymentHistory = new DataContact.ExternalApis.PaymentHistory();
                             paymentHistory.ServiceType = ePaymentMethodServiceType.Plans.ToString();
                             paymentHistory.Datetime = String.Format("{0:dd-MM-yyyy HH:mm:ss}", Convert.ToDateTime(Convert.ToDateTime(item.PaymentDate).ToUniversalTime().ToString()));
                             TotalAmount = TotalAmount + Convert.ToDouble(item.BalanceConsumption + item.CreditCardConsumption);
@@ -2437,11 +2473,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 if (item.BalanceConsumption > _zero)
                                 {
-                                    paymentHistory.PaymentMethod = ePaymentMethod.Balance.ToString();
+                                    paymentHistory.PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString();
                                 }
                                 if (item.CreditCardConsumption > _zero)
                                 {
-                                    paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                                    paymentHistory.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
                                 }
                             }
                             else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew))
@@ -2449,11 +2485,11 @@ namespace LP.WSC.Micro.ExternalApis
 
                                 if (item.BalanceConsumption > _zero)
                                 {
-                                    paymentHistory.PaymentMethod = ePaymentMethod.Balance.ToString();
+                                    paymentHistory.PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString();
                                 }
                                 if (item.CreditCardConsumption > _zero)
                                 {
-                                    paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                                    paymentHistory.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
                                 }
                             }
                             else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge || item.Action.ToLower() == SREPaymentActions.PauseCharging)
@@ -2461,11 +2497,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 paymentHistory.ServiceType = ePaymentMethodServiceType.HibernateCharge.ToString();
                                 if (item.BalanceConsumption > _zero)
                                 {
-                                    paymentHistory.PaymentMethod = ePaymentMethod.Balance.ToString();
+                                    paymentHistory.PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString();
                                 }
                                 if (item.CreditCardConsumption > _zero)
                                 {
-                                    paymentHistory.PaymentMethod = ePaymentMethod.CreditCard.ToString();
+                                    paymentHistory.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
                                 }
                             }
 
