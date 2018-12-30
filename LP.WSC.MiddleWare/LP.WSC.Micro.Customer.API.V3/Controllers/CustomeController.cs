@@ -26,54 +26,61 @@ namespace LP.WSC.Micro.Customer.API.Controllers
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
-                //try
-                //{
-                //    using (CustomerOperation opration = new CustomerOperation())
-                //    {
-
-                //        returnParam = opration.GetCustomerNumbers();
-                //        outParam.Add("returnParam", returnParam);
-                //        audit.NotifyOutputParameters(outParam, "", "GetCustomerNumbersV2");
-                //        //  return returnParam;
-                //    }
-                //}
-
                 try
                 {
                     using (CustomerOperation opration = new CustomerOperation())
                     {
-                        returnParam = new CustomerNumbersResponseV2
-                        {
-                            Numbers = new List<NumberwithFamilyDetails> {
-                            new NumberwithFamilyDetails {
-                       MSISDN = "0577896541",
-                        Name = "Primary",
-                        Email = "Test@mailinator.com",
-                        AccessTypeID = 1,
-                        AccessTypeName = "Customer",
-                        IsPrimary = true },
-                            new NumberwithFamilyDetails {
-                        MSISDN = "0577741258",
-                        Name = "second Line of me",
-                        Email = "Test@mailinator.com",
-                        AccessTypeID = 1,
-                        AccessTypeName = "Customer",
-                        IsPrimary = false },
-                            new NumberwithFamilyDetails {
-                        MSISDN = "0577321456",
-                        Name = "Wife",
-                        Email = "Test2@mailinator.com",
-                        AccessTypeID = 2,
-                        AccessTypeName = "Owner",
-                        IsPrimary = false },
-                     }
-                        };
-                        //returnParam = opration.GetCustomerNumbers();
+
+                        returnParam = opration.GetCustomerNumbers();
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetCustomerNumbersV2");
-                        return returnParam;
+                        //  return returnParam;
                     }
                 }
+
+                ////try
+                ////{
+                ////    using (CustomerOperation opration = new CustomerOperation())
+                ////    {
+                ////        returnParam = new CustomerNumbersResponseV2
+                ////        {
+                ////            Numbers = new List<NumberwithFamilyDetails> {
+                ////            new NumberwithFamilyDetails {
+                ////        MSISDN = "0577896541",
+                ////        Name = "Primary",
+                ////        Email = "Test@mailinator.com",
+                ////        AccessTypeID = 1,
+                ////        AccessTypeName = "Customer",
+                ////        IsPrimary = true,
+                ////        Token="6b16f027-2f27-46ec-81a4-19c1e35d8151",
+                ////        productcategory="Regular"},
+                ////            new NumberwithFamilyDetails {
+                ////        MSISDN = "0577741258",
+                ////        Name = "second Line of me",
+                ////        Email = "Test@mailinator.com",
+                ////        AccessTypeID = 1,
+                ////        AccessTypeName = "Customer",
+                ////        IsPrimary = false,
+                ////        Token="6b16f027-2f27-46ec-81a4-19c1e35d8151",
+                ////        productcategory="Family"
+                ////            },
+                ////            new NumberwithFamilyDetails {
+                ////        MSISDN = "0577321456",
+                ////        Name = "Wife",
+                ////        Email = "Test2@mailinator.com",
+                ////        AccessTypeID = 2,
+                ////        AccessTypeName = "Owner",
+                ////        IsPrimary = false,
+                ////        Token="6b16f027-2f27-46ec-81a4-19c1e35d8151",
+                ////        productcategory="Family"},
+                ////     }
+                ////        };
+                ////        //returnParam = opration.GetCustomerNumbers();
+                ////        outParam.Add("returnParam", returnParam);
+                ////        audit.NotifyOutputParameters(outParam, "", "GetCustomerNumbersV2");
+                ////        return returnParam;
+                ////    }
+                //}
 
                 catch (FaultException ex)
                 {

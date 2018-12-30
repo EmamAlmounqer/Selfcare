@@ -191,5 +191,20 @@ namespace LP.WSC.Micro.Family.DataContract
             [EnumMember]
             Recurring = 5
         }
+
+   
+
+
+
+    [Serializable]
+    [DataContract]
+    public class IOTDvice : ReturnResponse
+    {
+        [DataMember]
+        public int Count { set; get; }
+        [DataMember]
+        public double Price { set; get; }
     }
+
+}
 

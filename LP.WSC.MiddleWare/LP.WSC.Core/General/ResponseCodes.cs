@@ -778,6 +778,7 @@ namespace LP.WSC.Core.General
         [Description("your credit card already registered.")]
         [WSCEnumAttribute("-7104")]
         YourCreditCardAlreadyRegistered,
+        
 
         #endregion CreditManagement
 
@@ -2219,6 +2220,10 @@ namespace LP.WSC.Core.General
         [Description("Invalid sender subscription number status")]
         [WSCEnumAttribute("-578")]
         InvalidCTSenderStatus,
+
+        [Description("only 50% of your Credit can be transferred to other number.")]
+        [WSCEnumAttribute("-7105")]
+        HalfOfBalanceExceeded,
     }
 
     public class ValidationMsg

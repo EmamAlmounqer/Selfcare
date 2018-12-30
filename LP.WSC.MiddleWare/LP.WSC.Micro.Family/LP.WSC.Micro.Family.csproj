@@ -121,6 +121,7 @@
   <ItemGroup>
     <Content Include="packages.config" />
     <Content Include="LoggingConfiguration.config" />
+    <None Include="Properties\PublishProfiles\Family.pubxml" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>

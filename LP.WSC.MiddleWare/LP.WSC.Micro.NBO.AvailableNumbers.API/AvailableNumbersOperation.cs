@@ -9,7 +9,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
 {
     public class AvailableNumbersOperation : OperationBase
     {
-        internal AvailableNumbersWithVanityLevelResponse GetAvailableNumbers(int pageSize, string vanityLevelIDs)
+        internal AvailableNumbersWithVanityLevelResponse GetAvailableNumbers( int pageNumber, int pageSize, string vanityLevelIDs)
         {
             AvailableNumbersWithVanityLevelResponse response = new AvailableNumbersWithVanityLevelResponse();
             if (string.IsNullOrEmpty(vanityLevelIDs) || vanityLevelIDs.StartsWith(",") || !(Regex.Match(vanityLevelIDs.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(vanityLevelIDs.Trim(), @"([0-9]){1}$").Success))
@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
                 HttpClientContext.Add("ResponseCode", "9");
             }
             NumberManager NumberManagerObj = new NumberManager();
-            foreach (var numbers in NumberManagerObj.GetAvailableNumbers(pageSize, vanityLevelIDs).OrderByDescending(x => x.VanityLevel).ToList())
+            foreach (var numbers in NumberManagerObj.GetAvailableNumbers(pageSize,vanityLevelIDs, pageNumber).OrderByDescending(x => x.VanityLevel).ToList())
             {
                 response.AvailableNumbers.Add(new AvailableNumbersWithVanityLevel { MSISDN = numbers.phoneNumber, VanityLevel = numbers.VanityLevel });
             }

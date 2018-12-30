@@ -272,12 +272,12 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        public booleanResult Redeemnumber(string MSISDN)
+        public booleanResult Redeemnumber(string MSISDN,string token,string deviceIdentifier)
         {
             booleanResult booleanResultobj = new booleanResult();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            ExternalApisObj.Redeemnumber(MSISDN, out responseCode);
+            ExternalApisObj.Redeemnumber(MSISDN, token, deviceIdentifier, out responseCode);
             if (responseCode == 0)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;

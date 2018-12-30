@@ -29,9 +29,13 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     [System.Web.Services.WebServiceBindingAttribute(Name="NobillCallsSoap", Namespace="http://tempuri.org/")]
     public partial class NobillCalls : System.Web.Services.Protocols.SoapHttpClientProtocol {
         
+        private System.Threading.SendOrPostCallback UpdateCustomerExeOperationCompleted;
+        
         private System.Threading.SendOrPostCallback UpdateIDTypeExeOperationCompleted;
         
         private System.Threading.SendOrPostCallback CreateSpecificCustomerOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback CreateSpecificCustomerPortInOperationCompleted;
         
         private System.Threading.SendOrPostCallback GetSimDataByIMSIEXOperationCompleted;
         
@@ -237,6 +241,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback MigrateCustomerOperationCompleted;
         
+        private System.Threading.SendOrPostCallback CompletePortInOperationCompleted;
+        
         private System.Threading.SendOrPostCallback SendSMPPSMSOperationCompleted;
         
         private System.Threading.SendOrPostCallback SendHTTPSMSOperationCompleted;
@@ -310,6 +316,8 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private System.Threading.SendOrPostCallback DeleteCustomerByAccountNumberOperationCompleted;
         
         private System.Threading.SendOrPostCallback DeleteCustomerPortOutOperationCompleted;
+        
+        private System.Threading.SendOrPostCallback DeleteCustomerPortBackOperationCompleted;
         
         private System.Threading.SendOrPostCallback DeleteAccountOperationCompleted;
         
@@ -433,8 +441,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         private System.Threading.SendOrPostCallback AddCounterOperationCompleted;
         
-        private System.Threading.SendOrPostCallback UpdateCustomerExeOperationCompleted;
-        
         private bool useDefaultCredentialsSetExplicitly;
         
         /// <remarks/>
@@ -474,10 +480,16 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        public event UpdateCustomerExeCompletedEventHandler UpdateCustomerExeCompleted;
+        
+        /// <remarks/>
         public event UpdateIDTypeExeCompletedEventHandler UpdateIDTypeExeCompleted;
         
         /// <remarks/>
         public event CreateSpecificCustomerCompletedEventHandler CreateSpecificCustomerCompleted;
+        
+        /// <remarks/>
+        public event CreateSpecificCustomerPortInCompletedEventHandler CreateSpecificCustomerPortInCompleted;
         
         /// <remarks/>
         public event GetSimDataByIMSIEXCompletedEventHandler GetSimDataByIMSIEXCompleted;
@@ -786,6 +798,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event MigrateCustomerCompletedEventHandler MigrateCustomerCompleted;
         
         /// <remarks/>
+        public event CompletePortInCompletedEventHandler CompletePortInCompleted;
+        
+        /// <remarks/>
         public event SendSMPPSMSCompletedEventHandler SendSMPPSMSCompleted;
         
         /// <remarks/>
@@ -895,6 +910,9 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         
         /// <remarks/>
         public event DeleteCustomerPortOutCompletedEventHandler DeleteCustomerPortOutCompleted;
+        
+        /// <remarks/>
+        public event DeleteCustomerPortBackCompletedEventHandler DeleteCustomerPortBackCompleted;
         
         /// <remarks/>
         public event DeleteAccountCompletedEventHandler DeleteAccountCompleted;
@@ -1080,7 +1098,58 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         public event AddCounterCompletedEventHandler AddCounterCompleted;
         
         /// <remarks/>
-        public event UpdateCustomerExeCompletedEventHandler UpdateCustomerExeCompleted;
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/UpdateCustomerExe", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int UpdateCustomerExe(string msisdn, string IDTypeValue, string civilID, string firstName, string lastName, string address, string nationality, System.DateTime dob, string email, string alternativeNumber, string postCode, string city, string state, out long nobillCustomerNo) {
+            object[] results = this.Invoke("UpdateCustomerExe", new object[] {
+                        msisdn,
+                        IDTypeValue,
+                        civilID,
+                        firstName,
+                        lastName,
+                        address,
+                        nationality,
+                        dob,
+                        email,
+                        alternativeNumber,
+                        postCode,
+                        city,
+                        state});
+            nobillCustomerNo = ((long)(results[1]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void UpdateCustomerExeAsync(string msisdn, string IDTypeValue, string civilID, string firstName, string lastName, string address, string nationality, System.DateTime dob, string email, string alternativeNumber, string postCode, string city, string state) {
+            this.UpdateCustomerExeAsync(msisdn, IDTypeValue, civilID, firstName, lastName, address, nationality, dob, email, alternativeNumber, postCode, city, state, null);
+        }
+        
+        /// <remarks/>
+        public void UpdateCustomerExeAsync(string msisdn, string IDTypeValue, string civilID, string firstName, string lastName, string address, string nationality, System.DateTime dob, string email, string alternativeNumber, string postCode, string city, string state, object userState) {
+            if ((this.UpdateCustomerExeOperationCompleted == null)) {
+                this.UpdateCustomerExeOperationCompleted = new System.Threading.SendOrPostCallback(this.OnUpdateCustomerExeOperationCompleted);
+            }
+            this.InvokeAsync("UpdateCustomerExe", new object[] {
+                        msisdn,
+                        IDTypeValue,
+                        civilID,
+                        firstName,
+                        lastName,
+                        address,
+                        nationality,
+                        dob,
+                        email,
+                        alternativeNumber,
+                        postCode,
+                        city,
+                        state}, this.UpdateCustomerExeOperationCompleted, userState);
+        }
+        
+        private void OnUpdateCustomerExeOperationCompleted(object arg) {
+            if ((this.UpdateCustomerExeCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.UpdateCustomerExeCompleted(this, new UpdateCustomerExeCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
         
         /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/UpdateIDTypeExe", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
@@ -1145,6 +1214,43 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.CreateSpecificCustomerCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.CreateSpecificCustomerCompleted(this, new CreateSpecificCustomerCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CreateSpecificCustomerPortIn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int CreateSpecificCustomerPortIn(string phoneNumber, string imsi, string templateName, bool isVirginNumber, out string customerNumber, out string[] accountNumber) {
+            object[] results = this.Invoke("CreateSpecificCustomerPortIn", new object[] {
+                        phoneNumber,
+                        imsi,
+                        templateName,
+                        isVirginNumber});
+            customerNumber = ((string)(results[1]));
+            accountNumber = ((string[])(results[2]));
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CreateSpecificCustomerPortInAsync(string phoneNumber, string imsi, string templateName, bool isVirginNumber) {
+            this.CreateSpecificCustomerPortInAsync(phoneNumber, imsi, templateName, isVirginNumber, null);
+        }
+        
+        /// <remarks/>
+        public void CreateSpecificCustomerPortInAsync(string phoneNumber, string imsi, string templateName, bool isVirginNumber, object userState) {
+            if ((this.CreateSpecificCustomerPortInOperationCompleted == null)) {
+                this.CreateSpecificCustomerPortInOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCreateSpecificCustomerPortInOperationCompleted);
+            }
+            this.InvokeAsync("CreateSpecificCustomerPortIn", new object[] {
+                        phoneNumber,
+                        imsi,
+                        templateName,
+                        isVirginNumber}, this.CreateSpecificCustomerPortInOperationCompleted, userState);
+        }
+        
+        private void OnCreateSpecificCustomerPortInOperationCompleted(object arg) {
+            if ((this.CreateSpecificCustomerPortInCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CreateSpecificCustomerPortInCompleted(this, new CreateSpecificCustomerPortInCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -4503,6 +4609,35 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         }
         
         /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/CompletePortIn", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int CompletePortIn(string phoneNum) {
+            object[] results = this.Invoke("CompletePortIn", new object[] {
+                        phoneNum});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void CompletePortInAsync(string phoneNum) {
+            this.CompletePortInAsync(phoneNum, null);
+        }
+        
+        /// <remarks/>
+        public void CompletePortInAsync(string phoneNum, object userState) {
+            if ((this.CompletePortInOperationCompleted == null)) {
+                this.CompletePortInOperationCompleted = new System.Threading.SendOrPostCallback(this.OnCompletePortInOperationCompleted);
+            }
+            this.InvokeAsync("CompletePortIn", new object[] {
+                        phoneNum}, this.CompletePortInOperationCompleted, userState);
+        }
+        
+        private void OnCompletePortInOperationCompleted(object arg) {
+            if ((this.CompletePortInCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.CompletePortInCompleted(this, new CompletePortInCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
         [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/SendSMPPSMS", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
         public int SendSMPPSMS(string from, string to, string content) {
             object[] results = this.Invoke("SendSMPPSMS", new object[] {
@@ -5741,6 +5876,37 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.DeleteCustomerPortOutCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.DeleteCustomerPortOutCompleted(this, new DeleteCustomerPortOutCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
+            }
+        }
+        
+        /// <remarks/>
+        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/DeleteCustomerPortBack", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
+        public int DeleteCustomerPortBack(string msisdn, string userName) {
+            object[] results = this.Invoke("DeleteCustomerPortBack", new object[] {
+                        msisdn,
+                        userName});
+            return ((int)(results[0]));
+        }
+        
+        /// <remarks/>
+        public void DeleteCustomerPortBackAsync(string msisdn, string userName) {
+            this.DeleteCustomerPortBackAsync(msisdn, userName, null);
+        }
+        
+        /// <remarks/>
+        public void DeleteCustomerPortBackAsync(string msisdn, string userName, object userState) {
+            if ((this.DeleteCustomerPortBackOperationCompleted == null)) {
+                this.DeleteCustomerPortBackOperationCompleted = new System.Threading.SendOrPostCallback(this.OnDeleteCustomerPortBackOperationCompleted);
+            }
+            this.InvokeAsync("DeleteCustomerPortBack", new object[] {
+                        msisdn,
+                        userName}, this.DeleteCustomerPortBackOperationCompleted, userState);
+        }
+        
+        private void OnDeleteCustomerPortBackOperationCompleted(object arg) {
+            if ((this.DeleteCustomerPortBackCompleted != null)) {
+                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
+                this.DeleteCustomerPortBackCompleted(this, new DeleteCustomerPortBackCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -7741,60 +7907,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             if ((this.AddCounterCompleted != null)) {
                 System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
                 this.AddCounterCompleted(this, new AddCounterCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
-            }
-        }
-        
-        /// <remarks/>
-        [System.Web.Services.Protocols.SoapDocumentMethodAttribute("http://tempuri.org/UpdateCustomerExe", RequestNamespace="http://tempuri.org/", ResponseNamespace="http://tempuri.org/", Use=System.Web.Services.Description.SoapBindingUse.Literal, ParameterStyle=System.Web.Services.Protocols.SoapParameterStyle.Wrapped)]
-        public int UpdateCustomerExe(string msisdn, string IDTypeValue, string civilID, string firstName, string lastName, string address, string nationality, System.DateTime dob, string email, string alternativeNumber, string postCode, string city, string state, out long nobillCustomerNo) {
-            object[] results = this.Invoke("UpdateCustomerExe", new object[] {
-                        msisdn,
-                        IDTypeValue,
-                        civilID,
-                        firstName,
-                        lastName,
-                        address,
-                        nationality,
-                        dob,
-                        email,
-                        alternativeNumber,
-                        postCode,
-                        city,
-                        state});
-            nobillCustomerNo = ((long)(results[1]));
-            return ((int)(results[0]));
-        }
-        
-        /// <remarks/>
-        public void UpdateCustomerExeAsync(string msisdn, string IDTypeValue, string civilID, string firstName, string lastName, string address, string nationality, System.DateTime dob, string email, string alternativeNumber, string postCode, string city, string state) {
-            this.UpdateCustomerExeAsync(msisdn, IDTypeValue, civilID, firstName, lastName, address, nationality, dob, email, alternativeNumber, postCode, city, state, null);
-        }
-        
-        /// <remarks/>
-        public void UpdateCustomerExeAsync(string msisdn, string IDTypeValue, string civilID, string firstName, string lastName, string address, string nationality, System.DateTime dob, string email, string alternativeNumber, string postCode, string city, string state, object userState) {
-            if ((this.UpdateCustomerExeOperationCompleted == null)) {
-                this.UpdateCustomerExeOperationCompleted = new System.Threading.SendOrPostCallback(this.OnUpdateCustomerExeOperationCompleted);
-            }
-            this.InvokeAsync("UpdateCustomerExe", new object[] {
-                        msisdn,
-                        IDTypeValue,
-                        civilID,
-                        firstName,
-                        lastName,
-                        address,
-                        nationality,
-                        dob,
-                        email,
-                        alternativeNumber,
-                        postCode,
-                        city,
-                        state}, this.UpdateCustomerExeOperationCompleted, userState);
-        }
-        
-        private void OnUpdateCustomerExeOperationCompleted(object arg) {
-            if ((this.UpdateCustomerExeCompleted != null)) {
-                System.Web.Services.Protocols.InvokeCompletedEventArgs invokeArgs = ((System.Web.Services.Protocols.InvokeCompletedEventArgs)(arg));
-                this.UpdateCustomerExeCompleted(this, new UpdateCustomerExeCompletedEventArgs(invokeArgs.Results, invokeArgs.Error, invokeArgs.Cancelled, invokeArgs.UserState));
             }
         }
         
@@ -11675,6 +11787,40 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    public delegate void UpdateCustomerExeCompletedEventHandler(object sender, UpdateCustomerExeCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class UpdateCustomerExeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal UpdateCustomerExeCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public long nobillCustomerNo {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((long)(this.results[1]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
     public delegate void UpdateIDTypeExeCompletedEventHandler(object sender, UpdateIDTypeExeCompletedEventArgs e);
     
     /// <remarks/>
@@ -11712,6 +11858,48 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private object[] results;
         
         internal CreateSpecificCustomerCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+        
+        /// <remarks/>
+        public string customerNumber {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string)(this.results[1]));
+            }
+        }
+        
+        /// <remarks/>
+        public string[] accountNumber {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((string[])(this.results[2]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    public delegate void CreateSpecificCustomerPortInCompletedEventHandler(object sender, CreateSpecificCustomerPortInCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CreateSpecificCustomerPortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CreateSpecificCustomerPortInCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -14811,6 +14999,32 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
     
     /// <remarks/>
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    public delegate void CompletePortInCompletedEventHandler(object sender, CompletePortInCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class CompletePortInCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal CompletePortInCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
     public delegate void SendSMPPSMSCompletedEventHandler(object sender, SendSMPPSMSCompletedEventArgs e);
     
     /// <remarks/>
@@ -15878,6 +16092,32 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
         private object[] results;
         
         internal DeleteCustomerPortOutCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
+                base(exception, cancelled, userState) {
+            this.results = results;
+        }
+        
+        /// <remarks/>
+        public int Result {
+            get {
+                this.RaiseExceptionIfNecessary();
+                return ((int)(this.results[0]));
+            }
+        }
+    }
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    public delegate void DeleteCustomerPortBackCompletedEventHandler(object sender, DeleteCustomerPortBackCompletedEventArgs e);
+    
+    /// <remarks/>
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.ComponentModel.DesignerCategoryAttribute("code")]
+    public partial class DeleteCustomerPortBackCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
+        
+        private object[] results;
+        
+        internal DeleteCustomerPortBackCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
                 base(exception, cancelled, userState) {
             this.results = results;
         }
@@ -17673,40 +17913,6 @@ namespace LP.WSC.NobillCommunicator.VMNobillAPIs {
             get {
                 this.RaiseExceptionIfNecessary();
                 return ((int)(this.results[0]));
-            }
-        }
-    }
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
-    public delegate void UpdateCustomerExeCompletedEventHandler(object sender, UpdateCustomerExeCompletedEventArgs e);
-    
-    /// <remarks/>
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Web.Services", "4.7.3056.0")]
-    [System.Diagnostics.DebuggerStepThroughAttribute()]
-    [System.ComponentModel.DesignerCategoryAttribute("code")]
-    public partial class UpdateCustomerExeCompletedEventArgs : System.ComponentModel.AsyncCompletedEventArgs {
-        
-        private object[] results;
-        
-        internal UpdateCustomerExeCompletedEventArgs(object[] results, System.Exception exception, bool cancelled, object userState) : 
-                base(exception, cancelled, userState) {
-            this.results = results;
-        }
-        
-        /// <remarks/>
-        public int Result {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((int)(this.results[0]));
-            }
-        }
-        
-        /// <remarks/>
-        public long nobillCustomerNo {
-            get {
-                this.RaiseExceptionIfNecessary();
-                return ((long)(this.results[1]));
             }
         }
     }

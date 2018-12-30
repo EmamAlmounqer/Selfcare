@@ -285,7 +285,12 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public decimal OriginalPriceVATExc { set; get; }
     }
+    [Serializable]
+    [DataContract]
+    public class RetryRenewal : ReturnResponse
+    {
 
+    }
 
 
 

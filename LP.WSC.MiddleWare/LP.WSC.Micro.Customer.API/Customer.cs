@@ -60,11 +60,13 @@ namespace LP.WSC.Micro.Customer.API
                     CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
 
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
-                    string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
+                string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
+
                     if (registration != null)
                     {
 
-                        var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
+                    
+                    var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
                         if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
                             numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
@@ -78,6 +80,7 @@ namespace LP.WSC.Micro.Customer.API
                         }
                         else
                         {
+                            numbers.Add(bookedNumber);
                             responseCode = ResponseCode.Success;
                             return numbers;
                         }

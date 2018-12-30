@@ -5,6 +5,9 @@ using System.Web;
 using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPlans;
+using LP.WSC.Core.PlanServices;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.GetPlans.API
 {
@@ -257,6 +260,50 @@ namespace LP.WSC.Micro.GetPlans.API
                 return recommendedPlansResponse;
             }
             return recommendedPlansResponse;
+        }
+
+        public RetryRenewal _RenewCurrent(string MSISDN)
+        {
+            RetryRenewal Response = new RetryRenewal();
+
+            string Email = string.Empty;
+            int regId;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                Email = ClientContext.Instance["Email"];
+                regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            }
+            else
+            {
+                Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Response;
+            }
+            if (!string.IsNullOrEmpty(MSISDN))
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            else
+            {
+                if (ClientContext.Instance != null && ClientContext.Instance["BookedNumber"] != null)
+                {
+                    MSISDN = ClientContext.Instance["BookedNumber"].Trim();
+                }
+            }
+
+            using (WSCEntities db = new WSCEntities())
+            {
+                var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                if (bookedNumber != null)
+                {
+                    POPlanServices client = new POPlanServices();
+                    client.RetryRenewal(MSISDN);
+                    Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    return Response;
+                }
+                else
+                {
+                    Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                    return Response;
+                }
+            }
         }
     }
 }

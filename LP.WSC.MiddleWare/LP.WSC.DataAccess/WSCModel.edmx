@@ -188,6 +188,7 @@ warning 6002: The table/view 'VMWSC.dbo.AuditLogBackUp' does not have a primary 
           <Property Name="CRMAccountID" Type="varchar" MaxLength="50" />
           <Property Name="IsPrimary" Type="bit" Nullable="false" />
           <Property Name="ProductCode" Type="nvarchar" MaxLength="50" />
+          <Property Name="DeviceIdentifier" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="BookingStatus">
           <Key>
@@ -1380,6 +1381,7 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="RefererCode" Type="int" />
           <Property Name="AccountStatus" Type="int" />
           <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
+          <Property Name="TrackingToken" Type="nvarchar" MaxLength="50" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -1857,6 +1859,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="StatusId" Type="int" Nullable="false" />
           <Property Name="ServicePaymentId" Type="int" />
+          <Property Name="BookedNumberId" Type="int" />
         </EntityType>
         <EntityType Name="UserSelectedAddOnsDetails">
           <Key>
@@ -1893,6 +1896,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="IsProductB" Type="bit" />
           <Property Name="ServicePaymentId" Type="int" />
           <Property Name="ProductCode" Type="nvarchar" MaxLength="150" />
+          <Property Name="BookedNumberId" Type="int" />
         </EntityType>
         <EntityType Name="UserSignature">
           <Key>
@@ -5535,11 +5539,12 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="SubscribeBilling" Relationship="Self.FK_SubscribeBilling_Registration" FromRole="Registration" ToRole="SubscribeBilling" />
           <NavigationProperty Name="UpdateEmailRequest" Relationship="Self.FK_UpdateEmailRequest_Registration" FromRole="Registration" ToRole="UpdateEmailRequest" />
           <NavigationProperty Name="UserNotificationPermissions" Relationship="Self.FK_UserNotificationPermissions_Registration1" FromRole="Registration" ToRole="UserNotificationPermissions" />
-          <NavigationProperty Name="UserSelectedAddOns" Relationship="Self.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
           <NavigationProperty Name="UserSignature" Relationship="Self.FK_UserSignature_Registration" FromRole="Registration" ToRole="UserSignature" />
           <NavigationProperty Name="Verification" Relationship="Self.FK_Verification_Registration" FromRole="Registration" ToRole="Verification" />
           <NavigationProperty Name="VerifyEmail" Relationship="Self.FK_VerifyEmail_Registration" FromRole="Registration" ToRole="VerifyEmail" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Registration" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
+          <Property Name="TrackingToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -5771,8 +5776,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="OneTimeRechargeByCardLog" Relationship="Self.FK_OneTimeRechargeByCardLog_ServicePayment" FromRole="ServicePayment" ToRole="OneTimeRechargeByCardLog" />
           <NavigationProperty Name="PaymentStatus1" Relationship="Self.FK_ServicePayment_PaymentStatus" FromRole="ServicePayment" ToRole="PaymentStatus" />
           <NavigationProperty Name="Services" Relationship="Self.FK_ServicePayment_Services" FromRole="ServicePayment" ToRole="Services" />
-          <NavigationProperty Name="UserSelectedPlan" Relationship="Self.FK_UserSelectedPlan_ServicePayment" FromRole="ServicePayment" ToRole="UserSelectedPlan" />
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_ServicePayment" FromRole="ServicePayment" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="UserSelectedPlan" Relationship="WSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="ServicePayment" ToRole="UserSelectedPlan" />
         </EntityType>
         <EntityType Name="Services">
           <Key>
@@ -6030,19 +6035,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="NotificationChannels" Relationship="Self.FK_UserNotificationPermissions_NotificationChannels1" FromRole="UserNotificationPermissions" ToRole="NotificationChannels" />
           <NavigationProperty Name="Registration" Relationship="Self.FK_UserNotificationPermissions_Registration1" FromRole="UserNotificationPermissions" ToRole="Registration" />
         </EntityType>
-        <EntityType Name="UserSelectedAddOns">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="ProcessID" Type="Byte" Nullable="false" />
-          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="StatusId" Type="Int32" Nullable="false" />
-          <Property Name="ServicePaymentId" Type="Int32" />
-          <NavigationProperty Name="Registration" Relationship="Self.FK_UserSelectedAddOns_Registration" FromRole="UserSelectedAddOns" ToRole="Registration" />
-          <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="Self.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOns" ToRole="UserSelectedAddOnsDetails" />
-        </EntityType>
         <EntityType Name="UserSelectedAddOnsDetails">
           <Key>
             <PropertyRef Name="ID" />
@@ -6053,7 +6045,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="AddOnDetailID" Type="Int32" />
           <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <NavigationProperty Name="AddOn" Relationship="Self.FK_UserSelectedAddOnsDetails_AddOn" FromRole="UserSelectedAddOnsDetails" ToRole="AddOn" />
-          <NavigationProperty Name="UserSelectedAddOns" Relationship="Self.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOnsDetails" ToRole="UserSelectedAddOns" />
+          <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOnsDetails" ToRole="UserSelectedAddOns" />
         </EntityType>
         <EntityType Name="UserSelectedBundle">
           <Key>
@@ -6065,22 +6057,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="CreationDate" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
           <Property Name="DeviceId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="IsDiscounted" Type="Boolean" />
-        </EntityType>
-        <EntityType Name="UserSelectedPlan">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="SubscriptionTypeIDs" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <Property Name="RegId" Type="Int32" Nullable="false" />
-          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
-          <Property Name="DeviceId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="IsDiscounted" Type="Boolean" />
-          <Property Name="IsProductB" Type="Boolean" />
-          <Property Name="ServicePaymentId" Type="Int32" />
-          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="ServicePayment" Relationship="Self.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
         </EntityType>
         <EntityType Name="UserSignature">
           <Key>
@@ -7289,18 +7265,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_UserSelectedAddOns_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
-          <End Role="UserSelectedAddOns" Type="Self.UserSelectedAddOns" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UserSelectedAddOns">
-              <PropertyRef Name="RegID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_UserSignature_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
           <End Role="UserSignature" Type="Self.UserSignature" Multiplicity="*" />
@@ -7409,18 +7373,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_UserSelectedPlan_ServicePayment">
-          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
-          <End Role="UserSelectedPlan" Type="Self.UserSelectedPlan" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UserSelectedPlan">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Settings_CategoryId">
           <End Role="SettingsCategory" Type="Self.SettingsCategory" Multiplicity="1" />
           <End Role="Settings" Type="Self.Settings" Multiplicity="*" />
@@ -7490,18 +7442,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="ThresholdTransaction">
               <PropertyRef Name="StatusId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
-          <End Role="UserSelectedAddOns" Type="Self.UserSelectedAddOns" Multiplicity="1" />
-          <End Role="UserSelectedAddOnsDetails" Type="Self.UserSelectedAddOnsDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="UserSelectedAddOns">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UserSelectedAddOnsDetails">
-              <PropertyRef Name="UserSelectedAddOnID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -7685,10 +7625,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="UserCreditCard" EntityType="Self.UserCreditCard" />
           <EntitySet Name="UserDevices" EntityType="Self.UserDevices" />
           <EntitySet Name="UserNotificationPermissions" EntityType="Self.UserNotificationPermissions" />
-          <EntitySet Name="UserSelectedAddOns" EntityType="Self.UserSelectedAddOns" />
           <EntitySet Name="UserSelectedAddOnsDetails" EntityType="Self.UserSelectedAddOnsDetails" />
           <EntitySet Name="UserSelectedBundle" EntityType="Self.UserSelectedBundle" />
-          <EntitySet Name="UserSelectedPlan" EntityType="Self.UserSelectedPlan" />
           <EntitySet Name="UserSignature" EntityType="Self.UserSignature" />
           <EntitySet Name="VanityLevelPromotions" EntityType="Self.VanityLevelPromotions" />
           <EntitySet Name="VanityLevels" EntityType="Self.VanityLevels" />
@@ -8008,10 +7946,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserNotificationPermissions" EntitySet="UserNotificationPermissions" />
           </AssociationSet>
-          <AssociationSet Name="FK_UserSelectedAddOns_Registration" Association="Self.FK_UserSelectedAddOns_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
-          </AssociationSet>
           <AssociationSet Name="FK_UserSignature_Registration" Association="Self.FK_UserSignature_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserSignature" EntitySet="UserSignature" />
@@ -8048,10 +7982,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Services" EntitySet="Services" />
             <End Role="ServicePayment" EntitySet="ServicePayment" />
           </AssociationSet>
-          <AssociationSet Name="FK_UserSelectedPlan_ServicePayment" Association="Self.FK_UserSelectedPlan_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
-          </AssociationSet>
           <AssociationSet Name="FK_Settings_CategoryId" Association="Self.FK_Settings_CategoryId">
             <End Role="SettingsCategory" EntitySet="SettingsCategory" />
             <End Role="Settings" EntitySet="Settings" />
@@ -8075,10 +8005,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_ThresholdTransaction_TransactionStatus" Association="Self.FK_ThresholdTransaction_TransactionStatus">
             <End Role="TransactionStatus" EntitySet="TransactionStatus" />
             <End Role="ThresholdTransaction" EntitySet="ThresholdTransaction" />
-          </AssociationSet>
-          <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="Self.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
-            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
-            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_VanityLevelPromotions_VanityLevels" Association="Self.FK_VanityLevelPromotions_VanityLevels">
             <End Role="VanityLevels" EntitySet="VanityLevels" />
@@ -8169,6 +8095,20 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Threshold" EntitySet="Threshold" />
           </AssociationSet>
+          <EntitySet Name="UserSelectedAddOns" EntityType="WSCModel.UserSelectedAddOns" />
+          <EntitySet Name="UserSelectedPlan" EntityType="WSCModel.UserSelectedPlan" />
+          <AssociationSet Name="FK_UserSelectedAddOns_Registration" Association="WSCModel.FK_UserSelectedAddOns_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedPlan_ServicePayment" Association="WSCModel.FK_UserSelectedPlan_ServicePayment">
+            <End Role="ServicePayment" EntitySet="ServicePayment" />
+            <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8234,6 +8174,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="MNPStaging" Relationship="WSCModel.FK_MNPStaging_Booked_Numbers1" FromRole="Booked_Numbers" ToRole="MNPStaging" />
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
+          <Property Name="DeviceIdentifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
         <Association Name="FK_Access_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
@@ -8448,6 +8389,73 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Threshold">
               <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityType Name="UserSelectedAddOns">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="ProcessID" Type="Byte" Nullable="false" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="StatusId" Type="Int32" Nullable="false" />
+          <Property Name="ServicePaymentId" Type="Int32" />
+          <Property Name="BookedNumberId" Type="Int32" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_UserSelectedAddOns_Registration" FromRole="UserSelectedAddOns" ToRole="Registration" />
+          <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOns" ToRole="UserSelectedAddOnsDetails" />
+        </EntityType>
+        <EntityType Name="UserSelectedPlan">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SubscriptionTypeIDs" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="RegId" Type="Int32" Nullable="false" />
+          <Property Name="MSISDN" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="CreationDate" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="DeviceId" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="IsDiscounted" Type="Boolean" />
+          <Property Name="IsProductB" Type="Boolean" />
+          <Property Name="ServicePaymentId" Type="Int32" />
+          <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="BookedNumberId" Type="Int32" />
+          <NavigationProperty Name="ServicePayment" Relationship="WSCModel.FK_UserSelectedPlan_ServicePayment" FromRole="UserSelectedPlan" ToRole="ServicePayment" />
+        </EntityType>
+        <Association Name="FK_UserSelectedAddOns_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="WSCModel.UserSelectedAddOns" Role="UserSelectedAddOns" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOns">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedPlan_ServicePayment">
+          <End Type="WSCModel.ServicePayment" Role="ServicePayment" Multiplicity="0..1" />
+          <End Type="WSCModel.UserSelectedPlan" Role="UserSelectedPlan" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="ServicePayment">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedPlan">
+              <PropertyRef Name="ServicePaymentId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+          <End Type="WSCModel.UserSelectedAddOns" Role="UserSelectedAddOns" Multiplicity="1" />
+          <End Type="WSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedAddOns">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="UserSelectedAddOnID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -9722,6 +9730,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Registration">
             <EntityTypeMapping TypeName="WSCModel.Registration">
               <MappingFragment StoreEntitySet="Registration">
+                <ScalarProperty Name="TrackingToken" ColumnName="TrackingToken" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
                 <ScalarProperty Name="Email" ColumnName="Email" />
                 <ScalarProperty Name="Password" ColumnName="Password" />
@@ -10224,18 +10233,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="UserSelectedAddOns">
-            <EntityTypeMapping TypeName="WSCModel.UserSelectedAddOns">
-              <MappingFragment StoreEntitySet="UserSelectedAddOns">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="ProcessID" ColumnName="ProcessID" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
-                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="UserSelectedAddOnsDetails">
             <EntityTypeMapping TypeName="WSCModel.UserSelectedAddOnsDetails">
               <MappingFragment StoreEntitySet="UserSelectedAddOnsDetails">
@@ -10256,22 +10253,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
                 <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
                 <ScalarProperty Name="IsDiscounted" ColumnName="IsDiscounted" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
-          <EntitySetMapping Name="UserSelectedPlan">
-            <EntityTypeMapping TypeName="WSCModel.UserSelectedPlan">
-              <MappingFragment StoreEntitySet="UserSelectedPlan">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="SubscriptionTypeIDs" ColumnName="SubscriptionTypeIDs" />
-                <ScalarProperty Name="RegId" ColumnName="RegId" />
-                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
-                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
-                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
-                <ScalarProperty Name="IsDiscounted" ColumnName="IsDiscounted" />
-                <ScalarProperty Name="IsProductB" ColumnName="IsProductB" />
-                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
-                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -10601,6 +10582,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="Booked_Numbers">
             <EntityTypeMapping TypeName="WSCModel.Booked_Numbers">
               <MappingFragment StoreEntitySet="Booked_Numbers">
+                <ScalarProperty Name="DeviceIdentifier" ColumnName="DeviceIdentifier" />
                 <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
                 <ScalarProperty Name="IsPrimary" ColumnName="IsPrimary" />
                 <ScalarProperty Name="CRMAccountID" ColumnName="CRMAccountID" />
@@ -10641,6 +10623,36 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="Salutation" ColumnName="Salutation" />
                 <ScalarProperty Name="BookedNumber" ColumnName="BookedNumber" />
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserSelectedAddOns">
+            <EntityTypeMapping TypeName="WSCModel.UserSelectedAddOns">
+              <MappingFragment StoreEntitySet="UserSelectedAddOns">
+                <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="ProcessID" ColumnName="ProcessID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserSelectedPlan">
+            <EntityTypeMapping TypeName="WSCModel.UserSelectedPlan">
+              <MappingFragment StoreEntitySet="UserSelectedPlan">
+                <ScalarProperty Name="BookedNumberId" ColumnName="BookedNumberId" />
+                <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+                <ScalarProperty Name="ServicePaymentId" ColumnName="ServicePaymentId" />
+                <ScalarProperty Name="IsProductB" ColumnName="IsProductB" />
+                <ScalarProperty Name="IsDiscounted" ColumnName="IsDiscounted" />
+                <ScalarProperty Name="DeviceId" ColumnName="DeviceId" />
+                <ScalarProperty Name="CreationDate" ColumnName="CreationDate" />
+                <ScalarProperty Name="MSISDN" ColumnName="MSISDN" />
+                <ScalarProperty Name="RegId" ColumnName="RegId" />
+                <ScalarProperty Name="SubscriptionTypeIDs" ColumnName="SubscriptionTypeIDs" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

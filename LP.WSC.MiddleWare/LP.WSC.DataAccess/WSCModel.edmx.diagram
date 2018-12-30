@@ -152,10 +152,8 @@
         <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="24.75" PointY="6.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserDevices" Width="1.5" PointX="9.75" PointY="97.25" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserNotificationPermissions" Width="1.5" PointX="15.75" PointY="73" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOns" Width="1.5" PointX="9.75" PointY="103.25" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="12" PointY="103.375" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedBundle" Width="1.5" PointX="24.75" PointY="9.75" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="12.75" PointY="118" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserSignature" Width="1.5" PointX="9.75" PointY="106.625" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions" Width="1.5" PointX="12.75" PointY="124" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.VanityLevels" Width="1.5" PointX="10.5" PointY="123.125" IsExpanded="true" />
@@ -253,7 +251,6 @@
         <AssociationConnector Association="WSCModel.FK_SubscribeBilling_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UpdateEmailRequest_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UserNotificationPermissions_Registration1" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOns_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_UserSignature_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Verification_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_VerifyEmail_Registration" ManuallyRouted="false" />
@@ -263,14 +260,12 @@
         <AssociationConnector Association="WSCModel.FK_ScUsersAccessInfo_SCModules" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_SCModules" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ServicePayment_Services" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Settings_CategoryId" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_SubscribBilling" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_SubscribBillingTransaction_TransactionStatus" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_Threshold" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ThresholdTransaction_TransactionStatus" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_VanityLevelPromotions_VanityLevels" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_WSCAPIRoles_WSCAPIUsers" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.CourierProvince" ManuallyRouted="false" />
@@ -294,6 +289,11 @@
         <AssociationConnector Association="WSCModel.FK_MNPStaging_Booked_Numbers1" />
         <AssociationConnector Association="WSCModel.FK_ShipmentDetails_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Threshold_Booked_Numbers" />
+        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOns" Width="1.5" PointX="9.75" PointY="136.625" />
+        <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="12.75" PointY="117.875" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOns_Registration" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

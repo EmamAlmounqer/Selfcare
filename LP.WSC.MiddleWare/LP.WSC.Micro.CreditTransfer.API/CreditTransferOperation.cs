@@ -105,7 +105,9 @@ namespace LP.WSC.Micro.CreditTransfer.API
                             case 33:
                                 verificationResult.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
                                 return verificationResult;
-
+                            case 40:
+                                verificationResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
+                                return verificationResult;
                         }
 
                         //dynamic messages
@@ -302,8 +304,11 @@ namespace LP.WSC.Micro.CreditTransfer.API
                             case 33:
                                 transferResult.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
                                 return transferResult;
+                        case 40:
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
+                            return transferResult;
 
-                        }
+                    }
 
                         //dynamic messages
                         transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };

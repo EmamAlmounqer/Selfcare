@@ -89,6 +89,10 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public int VanityLevelId { set; get; }
         [DataMember]
         public string Email { set; get; }
+        [DataMember]
+        public string productcategory { set; get; }
+        [DataMember]
+        public string productCode { set; get; }
 
     }
 
@@ -177,6 +181,10 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         public int VanityLevelId { set; get; }
         [DataMember]
         public string Email { set; get; }
+        [DataMember]
+        public string productcategory { set; get; }
+        [DataMember]
+        public string productCode { set; get; }
     }
 
     [Serializable]
@@ -309,5 +317,16 @@ namespace LP.WSC.Micro.DataContract.NBO.GetBookedNumbers
         {
             ListResult = new List<BookedNumberOldV2>();
         }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eProcessType
+    {
+        [EnumMember]
+        Regular = 1,
+        [EnumMember]
+        Family = 2,
+
     }
 }
