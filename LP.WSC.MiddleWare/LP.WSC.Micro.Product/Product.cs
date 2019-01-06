@@ -104,7 +104,7 @@ namespace LP.WSC.Micro.Product
             //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
             using (POPlanServices client = new POPlanServices())
             {
-                List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData= customerDetails });
+                List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                 if (productList != null && productList.Count > 0)
                 {
                     foreach (var product in productList)
@@ -136,7 +136,7 @@ namespace LP.WSC.Micro.Product
                 }
             }
             return productListResult;
-        }       
+        }
         /// <summary>
         /// 
         /// </summary>
@@ -163,7 +163,7 @@ namespace LP.WSC.Micro.Product
                         }
                         else
                         {
-                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels?.VanityID.ToString() ?? "1" });
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels?.Id.ToString() ?? "0" });
                         }
                         registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
                         db.SaveChanges();

@@ -293,105 +293,105 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
+                    //if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
+                    //{
+                    //    var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                    //    var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                    //    if (ExpiredCreditCard == 3)
+                    //    {
+                    var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
+                    if (CheckThreshold == null)
                     {
-                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
-                        var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
-                        if (ExpiredCreditCard == 3)
+                        if (amount == 0)
                         {
-                            var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
-                            if (CheckThreshold == null)
-                            {
-                                if (amount == 0)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "9");
-                                    response = 0;
-                                    return true;
-                                }
-                                objThreshold = new Threshold()
-                                {
-                                    RegId = RegId,
-                                    Amount = amount,
-                                    MinimumRechargeBalance = 0,
-                                    IsActive = 1,
-                                    LastUpdate = DateTime.Now,
-                                    CardId = userCreditCard.CreditID,
-                                    TypeID = 3,
-                                    BookedNumberID = Booked_Numbers.ID
-                                };
-                                db.Threshold.Add(objThreshold);
-                                db.SaveChanges();
-
-                                //Schedule auto recharge
-
-                            }
-                            else
-                            {
-                                foreach (Threshold oldThreshold in CheckThreshold)
-                                {
-                                    oldThreshold.LastUpdate = DateTime.Now;
-                                    oldThreshold.IsActive = 0;
-                                }
-                                if (amount == 0)
-                                {
-                                    HttpClientContext.Add("ResponseCode", "9");
-                                    response = 0;
-                                    return true;
-                                }
-                                objThreshold = new Threshold()
-                                {
-                                    RegId = RegId,
-                                    Amount = amount,
-                                    MinimumRechargeBalance = 0,
-                                    IsActive = 1,
-                                    LastUpdate = DateTime.Now,
-                                    CardId = userCreditCard.CreditID,
-                                    TypeID = 3,
-                                    BookedNumberID = Booked_Numbers.ID
-                                };
-                                db.Threshold.Add(objThreshold);
-                                db.SaveChanges();
-
-                                if (checkMSISDNIfActive == null)
-                                {
-                                    AutoRechargeDetails _oneTime = new AutoRechargeDetails();
-                                    _oneTime.OneTime(MSISDN, amount, out response);
-                                    if (response != 0)
-                                    {
-                                        response = -1;
-                                        resultFinal = false;
-                                    }
-
-                                }
-
-                                //if (amount > 0)
-                                //{
-                                //    CheckThreshold.Amount = amount;
-
-                                //    db.SaveChanges();
-
-                                //}
-                                //else // disable recharge
-                                //{
-                                //    CheckThreshold.IsActive = 0;
-                                //    db.SaveChanges();
-                                //}
-                                response = 0;
-                                resultFinal = true;
-                            }
-
+                            HttpClientContext.Add("ResponseCode", "9");
+                            response = 0;
+                            return true;
                         }
-                        else
+                        objThreshold = new Threshold()
                         {
-                            response = -2;
-                            resultFinal = false;
-                        }
+                            RegId = RegId,
+                            Amount = amount,
+                            MinimumRechargeBalance = 0,
+                            IsActive = 1,
+                            LastUpdate = DateTime.Now,
+                            //CardId = userCreditCard.CreditID,
+                            TypeID = 3,
+                            BookedNumberID = Booked_Numbers.ID
+                        };
+                        db.Threshold.Add(objThreshold);
+                        db.SaveChanges();
+
+                        //Schedule auto recharge
+
                     }
                     else
                     {
-                        response = -3;
-                        resultFinal = false;
+                        foreach (Threshold oldThreshold in CheckThreshold)
+                        {
+                            oldThreshold.LastUpdate = DateTime.Now;
+                            oldThreshold.IsActive = 0;
+                        }
+                        if (amount == 0)
+                        {
+                            HttpClientContext.Add("ResponseCode", "9");
+                            response = 0;
+                            return true;
+                        }
+                        objThreshold = new Threshold()
+                        {
+                            RegId = RegId,
+                            Amount = amount,
+                            MinimumRechargeBalance = 0,
+                            IsActive = 1,
+                            LastUpdate = DateTime.Now,
+                            //CardId = userCreditCard.CreditID,
+                            TypeID = 3,
+                            BookedNumberID = Booked_Numbers.ID
+                        };
+                        db.Threshold.Add(objThreshold);
+                        db.SaveChanges();
+
+                        if (checkMSISDNIfActive == null)
+                        {
+                            AutoRechargeDetails _oneTime = new AutoRechargeDetails();
+                            _oneTime.OneTime(MSISDN, amount, out response);
+                            if (response != 0)
+                            {
+                                response = -1;
+                                resultFinal = false;
+                            }
+
+                        }
+
+                        //if (amount > 0)
+                        //{
+                        //    CheckThreshold.Amount = amount;
+
+                        //    db.SaveChanges();
+
+                        //}
+                        //else // disable recharge
+                        //{
+                        //    CheckThreshold.IsActive = 0;
+                        //    db.SaveChanges();
+                        //}
+                        response = 0;
+                        resultFinal = true;
                     }
+
+                    //    }
+                    //    else
+                    //    {
+                    //        response = -2;
+                    //        resultFinal = false;
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    response = -3;
+                    //    resultFinal = false;
+                    //}
 
                 }
                 else
@@ -443,59 +443,59 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
+                    //if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
+                    //{
+                    //    var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                    //    var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                    //    if (ExpiredCreditCard == 3)
+                    //    {
+
+                    int regId = RegId;
+
+
+                    // List the selected types
+
+
+                    //Get the customer already selected add ons
+                    var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 2 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+
+                    //Remove the un selected Add ons in case it is not paid
+
+                    if (customerAddOns != null /*&& customerAddOns.ServicePaymentId == null*/)
                     {
-                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
-                        var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
-                        if (ExpiredCreditCard == 3)
-                        {
-
-                            int regId = RegId;
-
-
-                            // List the selected types
-
-
-                            //Get the customer already selected add ons
-                            var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 2 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
-
-                            //Remove the un selected Add ons in case it is not paid
-
-                            if (customerAddOns != null /*&& customerAddOns.ServicePaymentId == null*/)
-                            {
-                                db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
-                                db.UserSelectedAddOns.Remove(customerAddOns);
-                            }
-
-
-                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1,BookedNumberId= Booked_Numbers.ID };
-                            userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
-                            userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
-                            {
-                                AddOnID = 2,
-                                Value = amount.ToString()
-                            });
-                            db.UserSelectedAddOns.Add(userAddOn);
-                            db.SaveChanges();
-
-
-                            response = 0;
-                            resultFinal = true;
-                        }
-                        else
-                        {
-
-                            response = -2;
-                            resultFinal = false;
-                        }
-
+                        db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
+                        db.UserSelectedAddOns.Remove(customerAddOns);
                     }
-                    else
+
+
+                    var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = Booked_Numbers.ID };
+                    userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                    userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                     {
-                        response = -3;
-                        resultFinal = false;
+                        AddOnID = 2,
+                        Value = amount.ToString()
+                    });
+                    db.UserSelectedAddOns.Add(userAddOn);
+                    db.SaveChanges();
 
-                    }
+
+                    response = 0;
+                    resultFinal = true;
+                    //}
+                    //else
+                    //{
+
+                    //    response = -2;
+                    //    resultFinal = false;
+                    //}
+
+                    //}
+                    //else
+                    //{
+                    //    response = -3;
+                    //    resultFinal = false;
+
+                    //}
                 }
                 else
                 {
@@ -721,8 +721,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
-                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ( (x.ReservationStatus == 3 && x.BookingExpiryDate>DateTime.Now)|| x.BookingStatus==1));
-               
+                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingExpiryDate > DateTime.Now) || x.BookingStatus == 1));
+
                 if (RegIdForMSISDN == null)
                 {
                     resultFinal.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -731,7 +731,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 int RegId = (int)RegIdForMSISDN.RegId;
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.RegId == RegId);
 
-               // var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                // var checkMSISDNIfActive = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
                 if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {

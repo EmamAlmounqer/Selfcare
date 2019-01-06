@@ -397,7 +397,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                     VanityLevels vanitydetails = new VanityLevels();
                     if (number.VanityLevelId.HasValue)
-                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = number.ReservationTime.ToWSCFormat();
@@ -446,7 +446,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                     VanityLevels vanitydetails = new VanityLevels();
                     if (access.Booked_Numbers.VanityLevelId.HasValue)
-                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == access.Booked_Numbers.VanityLevelId).FirstOrDefault();
+                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == access.Booked_Numbers.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
@@ -901,7 +901,7 @@ namespace LP.WSC.Micro.ExternalApis
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
-                    if (token != null && deviceIdentifier!=null)
+                    if (token != null && deviceIdentifier != null)
                     {
                         number.Registration.TrackingToken = token;
                         number.DeviceIdentifier = deviceIdentifier;
@@ -935,7 +935,7 @@ namespace LP.WSC.Micro.ExternalApis
                     number.BookingStatus = 1;
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
-                    
+
                     db.SaveChanges();
                     responseCode = 0;
                     if (InitialToChangeNumber)

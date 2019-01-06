@@ -1183,8 +1183,10 @@ namespace LP.WSC.Core.Utilites
 
                             case (int)FlowStatusFlags.HasCompletedFamilyActivation:
 
-                                if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
-                                    || (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
+                                if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
+                                    || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+                                    && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1) >= 1))
+                                    //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2666,15 +2668,15 @@ namespace LP.WSC.Core.Utilites
     public enum VanityLevelId
     {
         [EnumMember]
-        Free = 1,
+        Free = 0,
         [EnumMember]
-        Bronze = 2,
+        Bronze = 1,
         [EnumMember]
-        Silver = 3,
+        Silver = 2,
         [EnumMember]
-        Gold = 4,
+        Gold = 3,
         [EnumMember]
-        SilverPlus = 5,
+        SilverPlus = 4,
         [EnumMember]
         Diamond = 6,
         [EnumMember]
