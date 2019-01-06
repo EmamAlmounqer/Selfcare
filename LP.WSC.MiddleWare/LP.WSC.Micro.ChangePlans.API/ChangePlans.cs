@@ -49,24 +49,24 @@ namespace LP.WSC.Micro.ChangePlans.API
             List<PaymentMethod> PaymentMethodobj;
             using (WSCEntities db = new WSCEntities())
             {
-                var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
-                if (usercrdit != null)
-                {
+                //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
+                //if (usercrdit != null)
+                //{
                     using (POPlanServices Client = new POPlanServices())
                     {
-                        if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
-                        {
+                        //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
+                        //{
                             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                             Client.ChangeNextPlans(MSISDN, newID.ToIntegerList(), null, 0, 0, out resultCode);
                             //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
-                        }
-                        else
-                        {
+                        //}
+                        //else
+                        //{
 
-                            code = -6;
-                            result = resultCode;
-                            return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                        }
+                        //    code = -6;
+                        //    result = resultCode;
+                        //    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                        //}
                     }
                     result = resultCode;
                     code = 0;
@@ -83,17 +83,17 @@ namespace LP.WSC.Micro.ChangePlans.API
                         result = resultCode;
                         return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
                     }
-                }
+                //}
 
-                else
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + newID + ",Message= Saved credit card not found.");
+                //else
+                //{
+                //    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + newID + ",Message= Saved credit card not found.");
 
-                    result = resultCode;
-                    code = 5;//Saved credit card not found.  
-                    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                //    result = resultCode;
+                //    code = 5;//Saved credit card not found.  
+                //    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
 
-                }
+                //}
             }
         }
         /// <summary>

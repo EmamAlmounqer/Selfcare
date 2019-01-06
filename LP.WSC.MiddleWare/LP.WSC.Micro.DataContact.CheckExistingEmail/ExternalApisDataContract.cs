@@ -127,7 +127,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [EnumMember]
         Parent = 1,
         [EnumMember]
-        FamilyMember = 2,
+        SubAccount = 2,
         [EnumMember]
         Regular = 3
     }
@@ -189,6 +189,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public List<PromotionalPlan> PromotionalPlans { set; get; }
         [DataMember]
         public bool IsPrimary { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
 
     }
 

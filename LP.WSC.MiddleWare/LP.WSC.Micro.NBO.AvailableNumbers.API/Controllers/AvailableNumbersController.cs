@@ -18,12 +18,13 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers.API.Controllers
     {
         [Route("Available")]
         [HttpGet]
-        public AvailableNumbersWithVanityLevelResponse Available(int pageSize, string vanityLevelIDs)
+        public AvailableNumbersWithVanityLevelResponse Available( int? pageNumber , int pageSize , string vanityLevelIDs)
         {
 
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("pageSize", pageSize);
+            
             AvailableNumbersWithVanityLevelResponse returnParam = new AvailableNumbersWithVanityLevelResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -33,7 +34,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers.API.Controllers
                     using (AvailableNumbersOperation opration = new AvailableNumbersOperation())
                     {
 
-                        returnParam = opration.GetAvailableNumbers(pageSize, vanityLevelIDs);
+                        returnParam = opration.GetAvailableNumbers(pageNumber??0, pageSize, vanityLevelIDs);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailableNumbers");
                         ////return returnParam;

@@ -148,6 +148,8 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                 POPlanServices client = new POPlanServices();
                 Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                 Core.ExternalProductAPIs.Product product = client.GetProductByCode(productId, out resultCode);
+               
+
                 BookedNumberOldV2 bookedNumber = new BookedNumberOldV2()
                 {
                     MSISDN = number.BookedNumber != null ? number.BookedNumber : string.Empty,
@@ -626,15 +628,17 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.V2
                 //{
                 //status = (LP.WSC.Core.Utilites.ReservationType)reservationType;
                 List<Booked_Numbers> numbers = new List<Booked_Numbers>();
-                numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && ListIDs.Contains(x.ReservationStatus ?? 0))).ToList<Booked_Numbers>();
+                numbers = context.Booked_Numbers.Include("Registration").Where(x => (x.RegId == RegId && ListIDs.Contains(x.ReservationStatus ?? 0))).OrderBy(x => x.ReservationTime).Distinct().ToList<Booked_Numbers>();
+                List<Booked_Numbers> numbersAfterDic = numbers.DistinctBy(x => x.BookedNumber).ToList<Booked_Numbers>();
                 List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                 if (numbersforAccess != null)
                 {
-                    numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => (numbersforAccess.Contains(y.ID) && ListIDs.Contains(y.ReservationStatus ?? 0))).ToList<Booked_Numbers>();
-                    numbers.AddRange(numbersWitheAcces);
+                    numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => (numbersforAccess.Contains(y.ID) && ListIDs.Contains(y.ReservationStatus ?? 0))).OrderBy(x => x.ReservationTime).Distinct().ToList<Booked_Numbers>();
+                    List<Booked_Numbers> numbersWitheAccesAfterDic = numbersWitheAcces.DistinctBy(x => x.BookedNumber).ToList<Booked_Numbers>();
+                    numbersAfterDic.AddRange(numbersWitheAccesAfterDic);
                 }
 
-                foreach (var number in numbers)
+                foreach (var number in numbersAfterDic)
                 {
                     int productCOde = int.Parse(number.ProductCode);
                     Core.ExternalProductAPIs.Product product = products.FirstOrDefault(p => p.ProductCode == productCOde);

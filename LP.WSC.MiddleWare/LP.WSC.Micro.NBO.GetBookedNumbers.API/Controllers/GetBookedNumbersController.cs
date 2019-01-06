@@ -335,7 +335,7 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API.Controllers
         /// <returns></returns>
          [Route("Reservation")]
          [HttpGet]
-        public GetMyNumbersResponse Reservation(string reservationTypes)
+         public GetMyNumbersResponse Reservation(string reservationTypes)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();

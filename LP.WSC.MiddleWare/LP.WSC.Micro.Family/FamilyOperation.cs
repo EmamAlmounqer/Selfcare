@@ -47,23 +47,7 @@ namespace LP.WSC.Micro.Family
             int responseCode = 0;
             string errorMsg = string.Empty;
             string Email = string.Empty;
-            //if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            //{
-            //    Email = ClientContext.Instance["Email"].Trim();
-            //}
-            //else
-            //{
-            //    commitResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            //    return commitResult;
-            //}
 
-            //string RegId = ClientContext.Instance["RegId"];
-            //bool IsSocialLoginExpired = regexUtilities.IsSocialLoginExpired(RegId);
-            //if (IsSocialLoginExpired == false)
-            //{
-            //    commitResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            //    return commitResult;
-            //}
             commitResult = numberBookingObj.commitReservation(bookingCode, out responseCode);
             errorMsg = commitResult.Response.ErrorMessage;
             if (commitResult != null && responseCode == 1)
@@ -129,9 +113,9 @@ namespace LP.WSC.Micro.Family
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                     string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                     int FatherRegidInt = int.Parse(FatherRegid);
-                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
-                    var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
-                    var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
+                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
+                    var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
+
                     POPlanServices cleint = new POPlanServices();
                     var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
                     var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
@@ -139,7 +123,7 @@ namespace LP.WSC.Micro.Family
                     Dictionary<string, string> customerDetails = new Dictionary<string, string>();
                     customerDetails["FamilyMember"] = "true";
                     productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                    string familyProduct = productList.FirstOrDefault().ProductCode.ToString();
+                    string familyProduct = productList.FirstOrDefault().ProductCode.ToString();    //geting the product code for the family member
 
 
                     if (Category == null)
@@ -147,19 +131,7 @@ namespace LP.WSC.Micro.Family
                         if (checkEmail != null)
                         {
 
-                            //AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = Email, accounttype = "Prepaid", contactid = FatherRegistration.CustomerID });
-                            //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
-                            //{
-                            //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-                            //    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-                            //    return result;
-
-                            //}
-                            //reg = db.Registration.FirstOrDefault(x => x.Email == Email);
-                            //bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == reg.ID);
-                            //bookedNumber.CRMAccountID = /*Int32.Parse(AddAccounts.Data.AccountNo)*/1;
-                            //bookedNumber.BookingExpiryDate = InitialexpiryDate;
-                            //db.SaveChanges();
+                            //if this email exist and the product code is two and he has no coomit numbr we can use 
 
                             if ((!db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
                             || !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
@@ -178,14 +150,6 @@ namespace LP.WSC.Micro.Family
                         else
                         {
 
-                            //AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = Email, accounttype = "PrePaid", contactid = FatherRegistration.CustomerID });
-                            //// AddAccountsResponse AddAccount = CRMWrapper.AddAccounts(new AddAccountsRequest() { emailaddress = Email,  accounttype = "PrePaid", contactid = FatherRegistration.CustomerID });
-                            //if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
-                            //{
-                            //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-                            //    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-                            //    return result;
-                            //}
                             reg = db.Registration.FirstOrDefault(x => x.Email == Email);
                             if (reg == null)
                             {
@@ -199,23 +163,9 @@ namespace LP.WSC.Micro.Family
                                     ChannelID = ChannelID,
                                     ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
 
-
-
                                 };
-                                //if (AddAccounts.Data != null && AddAccounts.Data.AccountNo != null && AddAccounts.Data != null)
-                                //{
 
-
-                                // reg.AccountNumber = /*AddAccounts.Data.AccountNo = AddAccounts.Data.AccountNo*/"";
                                 reg.CustomerID = FatherRegistration.CustomerID;
-
-                                //}
-                                //else
-                                //{
-                                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-                                //    result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                                //    return result;
-                                //}
                                 db.Registration.Add(reg);
                             }
                             else
@@ -226,19 +176,8 @@ namespace LP.WSC.Micro.Family
                                 reg.IsActive = true;
                                 reg.ChannelID = ChannelID;
                                 reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-
-
-                                //if (AddAccounts.Data != null && AddAccounts.Data.AccountNo != null && AddAccounts.Data != null)
-                                //{
-                                // reg.AccountNumber = /*AddAccounts.Data.AccountNo = AddAccounts.Data.AccountNo;*/"";
                                 reg.CustomerID = FatherRegistration.CustomerID;
-                                //}
-                                //else
-                                //{
-                                //    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddCusomer, in Register API , Email=" + Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
-                                //    result.Response = validationMsg[ResponseCode.CRMGeneralError].Result;
-                                //    return result;
-                                //}
+
                             }
 
                             db.SaveChanges();
@@ -266,10 +205,9 @@ namespace LP.WSC.Micro.Family
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-                // CommonUtilites.UpdateNotification(reg.ID, /*DeviceID*/Email, "Register");
-                //  CommonUtilites.CallNotification("Register", null, email);
+
             }
-            HttpClientContext.Add("Email",/* DeviceID*/Email);
+            HttpClientContext.Add("Email", Email);
             result.Response = validationMsg[ResponseCode.Success].Result;
             return result;
         }
@@ -369,16 +307,7 @@ namespace LP.WSC.Micro.Family
             int result = 0;
 
             int regId = -1;
-            //if (ClientContext.Instance != null && (ClientContext.Instance["Email"] != null || ClientContext.Instance["RegId"] != null))
-            //{
-            //    Email = ClientContext.Instance["Email"];
-            //    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            //}
-            //else if ((!string.IsNullOrEmpty(HttpClientContext.Get("Email")) || !string.IsNullOrEmpty(HttpClientContext.Get("RegId"))))
-            //{
-            //    Email = HttpClientContext.Get("Email");
-            //    regId = Convert.ToInt32(HttpClientContext.Get("RegId"));
-            //}
+
 
             BookedNumber bookingnumber = new BookedNumber();
             bool initialreservation = numberBookingObj.ReservRandomNumber(Email, out bookingnumber, out result);
@@ -496,19 +425,27 @@ namespace LP.WSC.Micro.Family
                     }
                     else
                     {
-                        access = db.Access.Where(x => x.RegID == FatherRegidInt).ToList<Access>();
-                        foreach (Access number in access)
+                        List<int> numbersforAccess = db.Access.Where(z => z.RegID == FatherRegidInt).Select(b => b.BookedNumberID).ToList();
+                        List<Booked_Numbers> numbersWitheAcces = db.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(x => x.RegId == FatherRegidInt && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        if (numbersWitheAcces.Count > 0)
                         {
-                            if (number.BookedNumberID == bookedNumberId.ID)
+                            Numbers.AddRange(numbersWitheAcces);
+                        }
+
+
+                        foreach (Booked_Numbers number in Numbers)
+                        {
+                            if (number.ID == bookedNumberId.ID)
                             {
-                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.BookedNumberID);
+                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.ID);
                                 bookednumber.IsPrimary = true;
                                 db.SaveChanges();
                             }
                             else
                             {
 
-                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.BookedNumberID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                                 if (bookednumber != null)
                                 {
                                     bookednumber.IsPrimary = false;
@@ -552,7 +489,7 @@ namespace LP.WSC.Micro.Family
 
                     if (bookedNumberId != null)
                     {
-                        if (bookedNumberId.RegId == FatherRegidInt)
+                        if (bookedNumberId.RegId == FatherRegidInt)//if for the father the tage name save in the booked number on the booked number table
                         {
                             bookedNumberId.TagName = TagName;
                             db.SaveChanges();
@@ -560,7 +497,7 @@ namespace LP.WSC.Micro.Family
                         }
                         else
                         {
-                            var assesRecord = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);
+                            var assesRecord = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberId.ID && x.RegID == FatherRegidInt);//if for the child the tage name save in the Accessmo on the booked number table
                             if (assesRecord != null)
                             {
                                 assesRecord.TagName = TagName;
@@ -625,7 +562,7 @@ namespace LP.WSC.Micro.Family
                     {
                         user = db.Registration.FirstOrDefault(x => x.Email == userEmail.Email);
                         var access = db.Access.FirstOrDefault(x => x.BookedNumberID == userEmail.ID);
-                        if ((access != null && access.RegID == FatherRegidInt) || (access != null && user.ID == FatherRegidInt))
+                        if ((access != null && access.RegID == FatherRegidInt) || (user.ID == FatherRegidInt))
                         {
                             if (user != null)
                             {
@@ -787,5 +724,62 @@ namespace LP.WSC.Micro.Family
             return result;
         }
 
+
+
+        public booleanResult RemoveAllBookings(string UIProcess)
+        {
+            booleanResult Result = new booleanResult();
+            List<string> productcodes = new List<string>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                Dictionary<string, string> processDic = new Dictionary<string, string>();
+                processDic.Add("OnBoardingSubflowName", UIProcess);
+
+
+
+
+                if (UIProcess.ToLower() == "family")
+                {
+                    productcodes = new List<string> { "1", "2" };
+                }
+                else
+                {
+                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                    productcodes.Add(product.ProductCode.ToString());
+                }
+
+
+
+            }
+
+            using (WSCEntities context = new WSCEntities())
+            {
+                string OwnerSessionid = (string)HttpClientContext.Get("APISessionId");
+                string OwnerRegid = context.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == OwnerSessionid && x.APIKey == "RegId").APIValue;
+                int OwnerRegidInt = int.Parse(OwnerRegid);
+
+                List<int> numbersforAccess = context.Access.Where(z => z.RegID == OwnerRegidInt).Select(b => b.BookedNumberID).ToList();
+
+                List<string> Numbers = context.Booked_Numbers.Where(x => x.RegId == OwnerRegidInt && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(x.ProductCode) && x.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
+
+                List<string> numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
+                //if(numbersWitheAcces == null && Numbers == null)
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                //    return Result;
+                //}
+
+                if (numbersWitheAcces.Count > 0)
+                {
+                    Numbers.AddRange(numbersWitheAcces);
+                }
+                if (Numbers.Count > 0)
+                    RemoveBooking(Numbers);
+
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
+        }
     }
 }

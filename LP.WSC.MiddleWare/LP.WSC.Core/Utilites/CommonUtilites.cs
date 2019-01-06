@@ -2663,8 +2663,6 @@ namespace LP.WSC.Core.Utilites
         ResumePausedPlan = 5,
     }
 
-    [Serializable]
-    [DataContract]
     public enum VanityLevelId
     {
         [EnumMember]

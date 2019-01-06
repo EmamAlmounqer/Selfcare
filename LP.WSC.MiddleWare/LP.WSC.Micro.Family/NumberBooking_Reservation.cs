@@ -430,7 +430,7 @@ namespace LP.WSC.Micro.Family
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-            customerDetails["FamilyMember"] = true.ToString(); ;
+            customerDetails["FamilyMember"] = true.ToString(); 
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
             string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
             string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
@@ -627,13 +627,13 @@ namespace LP.WSC.Micro.Family
                     responseCode = 7;
                     return false;
                 }
-                else if (FatherRegidInt == RegidByEmail.ID)
+                else if (FatherRegidInt == RegidByEmail.ID) // if is the same email
                 {
                     regId = FatherRegidInt;
                 }
                 else
                 {
-                    regId = RegidByEmail.ID;
+                    regId = RegidByEmail.ID; //if is different email
                 }
 
                 var CheckingNumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
