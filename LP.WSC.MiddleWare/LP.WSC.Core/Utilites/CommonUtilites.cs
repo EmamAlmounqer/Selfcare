@@ -2661,20 +2661,18 @@ namespace LP.WSC.Core.Utilites
         ResumePausedPlan = 5,
     }
 
-    [Serializable]
-    [DataContract]
     public enum VanityLevelId
     {
         [EnumMember]
-        Free = 1,
+        Free = 0,
         [EnumMember]
-        Bronze = 2,
+        Bronze = 1,
         [EnumMember]
-        Silver = 3,
+        Silver = 2,
         [EnumMember]
-        Gold = 4,
+        Gold = 3,
         [EnumMember]
-        SilverPlus = 5,
+        SilverPlus = 4,
         [EnumMember]
         Diamond = 6,
         [EnumMember]

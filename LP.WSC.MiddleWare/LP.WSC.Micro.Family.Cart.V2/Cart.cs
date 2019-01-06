@@ -12,7 +12,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
 {
     public class Cart
     {
-        private string AddOnExpireDate = ConfigurationManager.AppSettings["AddOnExpireDate"];
+        private string AddOnExpiryDate = ConfigurationManager.AppSettings["AddOnExpiryDate"];
         public List<FamilySimCard> GetNumberDetails(int RegId, string UIProcess)
         {
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
@@ -129,11 +129,14 @@ namespace LP.WSC.Micro.Family.Cart.V2
 
                     //DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
                     //expiryAfterAddSicificTime.AddMinutes(AddOnExpireDate);
-                    DateTime expiryAfterAddSicificTime = (DateTime)number.BookingExpiryDate;
-                    expiryAfterAddSicificTime = Intervalfun(AddOnExpireDate, (DateTime)number.BookingExpiryDate);
-                    if (number.BookingExpiryDate > DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)
+                    DateTime ModifyBookingExpiryDate = (DateTime)number.BookingExpiryDate;
+                    ModifyBookingExpiryDate = Intervalfun(AddOnExpiryDate, (DateTime)number.BookingExpiryDate);
+                    if (number.BookingExpiryDate > DateTime.Now && ModifyBookingExpiryDate > DateTime.Now)
                     {
-                        number.BookingExpiryDate = expiryAfterAddSicificTime;
+                        var dbExpiryDateFornumbers = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == number.BookedNumber && x.ReservationStatus == 1 && x.ID == number.ID);
+
+                        dbExpiryDateFornumbers.BookingExpiryDate = ModifyBookingExpiryDate;
+                        context.SaveChanges();
                     }
 
                     response.Add(bookedNumber);

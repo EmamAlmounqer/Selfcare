@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.RegId == 1);
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId /*&& x.RegId == 1*/);
                     if (objThreshold != null)
                     {
 
@@ -293,12 +293,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
-                    {
-                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
-                        var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
-                        if (ExpiredCreditCard == 3)
-                        {
+                    //if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
+                    //{
+                    //    var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                    //    var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                    //    if (ExpiredCreditCard == 3)
+                    //    {
                             var CheckThreshold = db.Threshold.Where(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3);
                             if (CheckThreshold == null)
                             {
@@ -315,7 +315,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     MinimumRechargeBalance = 0,
                                     IsActive = 1,
                                     LastUpdate = DateTime.Now,
-                                    CardId = userCreditCard.CreditID,
+                                    //CardId = userCreditCard.CreditID,
                                     TypeID = 3,
                                     BookedNumberID = Booked_Numbers.ID
                                 };
@@ -345,7 +345,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     MinimumRechargeBalance = 0,
                                     IsActive = 1,
                                     LastUpdate = DateTime.Now,
-                                    CardId = userCreditCard.CreditID,
+                                    //CardId = userCreditCard.CreditID,
                                     TypeID = 3,
                                     BookedNumberID = Booked_Numbers.ID
                                 };
@@ -381,19 +381,19 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
 
                         }
-                        else
-                        {
-                            response = -2;
-                            resultFinal = false;
-                        }
-                    }
-                    else
-                    {
-                        response = -3;
-                        resultFinal = false;
-                    }
+                    //    else
+                    //    {
+                    //        response = -2;
+                    //        resultFinal = false;
+                    //    }
+                    //}
+                    //else
+                    //{
+                    //    response = -3;
+                    //    resultFinal = false;
+                    //}
 
-                }
+                //}
                 else
                 {
                     response = -5;
@@ -443,12 +443,12 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
                         }
                     }
-                    if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
-                    {
-                        var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
-                        var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
-                        if (ExpiredCreditCard == 3)
-                        {
+                    //if (db.UserCreditCard.Any(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1))
+                    //{
+                    //    var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == FatherRegidInt && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                    //    var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                    //    if (ExpiredCreditCard == 3)
+                    //    {
 
                             int regId = RegId;
 
@@ -482,21 +482,21 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             response = 0;
                             resultFinal = true;
                         }
-                        else
-                        {
+                //        else
+                //        {
 
-                            response = -2;
-                            resultFinal = false;
-                        }
+                //            response = -2;
+                //            resultFinal = false;
+                //        }
 
-                    }
-                    else
-                    {
-                        response = -3;
-                        resultFinal = false;
+                //    }
+                //    else
+                //    {
+                //        response = -3;
+                //        resultFinal = false;
 
-                    }
-                }
+                //    }
+                //}
                 else
                 {
                     response = -5;

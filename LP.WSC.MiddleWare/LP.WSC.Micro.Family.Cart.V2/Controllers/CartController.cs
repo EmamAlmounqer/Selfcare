@@ -30,42 +30,6 @@ namespace LP.WSC.Micro.Family.Cart.V2.Controllers
                     using (CartOperation opration = new CartOperation())
                     {
 
-                        //                returnParam = new CartSummary
-                        //                {
-                        //                    Payment = new CartTotal
-                        //                    {
-                        //                        PaymnetAmount = 3240,
-                        //                        VatAmount = 162,
-                        //                        TotalVatIncluded = 3402,
-
-                        //                    },
-                        //                    SimCards = new List<FamilySimCard> {
-                        //                        new FamilySimCard {
-                        //                            Name = "Athena",
-                        //                            MSISDN = "966575564488",
-                        //                            BookingCode="5V5EY2MJEY",
-                        //                            NumberPrice = 1000,
-                        //                            Allowance = 1240,
-                        //                            total =2240,
-                        //                            IsMonthlyTopup=false,
-                        //                            VanityId = 3,
-
-
-                        //},
-                        //                        new FamilySimCard {
-                        //                            Name = "Sameera",
-                        //                            MSISDN = "966575561645",
-                        //                            BookingCode="WC3CCEQNRY",
-                        //                            NumberPrice = 0,
-                        //                            Allowance = 1000,
-                        //                            total =1000,
-                        //                            IsMonthlyTopup=false,
-                        //                            VanityId = 1,
-
-                        //                        }
-                        //                    },
-                        //                    Response = new ResponseResult { Code = 8, IsSuccess = true }
-                        //                };
                         returnParam = opration.Summary(UIProcess);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "CartSummary");

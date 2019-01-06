@@ -312,7 +312,7 @@ namespace LP.WSC.Micro.ExternalApis
                             var paymentgateway = new PaymentGateWayAPIs();
                             var paymentresponse = paymentgateway.GetCreditCardInfo(usercard.CreditID);
                             if (paymentresponse != null)
-                            SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
+                                SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
                             SavedPlanResponseObj.CreditID = usercard.CreditID;
 
                         }
@@ -334,11 +334,14 @@ namespace LP.WSC.Micro.ExternalApis
                             }
                             else
                             {
-                                int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
-                                servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                                if (servicePayment != null)
+                                if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID) != null)
                                 {
-                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                    int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
+                                    servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                                    if (servicePayment != null)
+                                    {
+                                        SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                    }
                                 }
                             }
                         }
@@ -394,7 +397,7 @@ namespace LP.WSC.Micro.ExternalApis
                     }
 
                     Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
-                   
+
                     int SavedPlanResponseCode = 0;
                     SavedPlanResponse SavedPlanResponse = GetSavesdPlan(number.BookedNumber, out SavedPlanResponseCode);
 
@@ -412,17 +415,17 @@ namespace LP.WSC.Micro.ExternalApis
 
                     VanityLevels vanitydetails = new VanityLevels();
                     if (number.VanityLevelId.HasValue)
-                    vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = number.ReservationTime.ToWSCFormat();
-                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0)
+                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
                     {
                         _simPrice = vanitydetails.PriceWithoutPlan;
                     }
                     else
                     {
-                        _simPrice = vanitydetails.Price;
+                        _simPrice = 0;
                     }
                     BookedNumber bookedNumber = new BookedNumber()
                     {
@@ -435,7 +438,7 @@ namespace LP.WSC.Micro.ExternalApis
                         PromoCode = number?.PromoCode?.Code,
                         VanityID = number.VanityLevelId,
                         VanityDesc = vanitydetails.Description,
-                        VanityPrice = vanitydetails.Price ,
+                        VanityPrice = vanitydetails.Price,
                         SimPrice = _simPrice,
                         VanityNobillCS = vanitydetails.NOBILL_CS_Name,
                         VanityCommitmentPeriod = vanitydetails.CommitmentPeriod,
@@ -479,13 +482,13 @@ namespace LP.WSC.Micro.ExternalApis
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
-                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0)
+                    if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanitydetails.Price == 0 && price.NetCost == 0)
                     {
                         _simPrice = vanitydetails.PriceWithoutPlan;
                     }
                     else
                     {
-                        _simPrice = vanitydetails.Price;
+                        _simPrice = 0;
                     }
                     BookedNumber bookedNumber = new BookedNumber()
                     {
@@ -680,7 +683,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             Relative relatie = new Relative();
                             relatie.Email = number.Email;
-                           // if (number.ProductCode == "2")
+                            // if (number.ProductCode == "2")
                             relatie.Type = RelativeType.SubAccount;
                             //else
                             //    relatie.Type = RelativeType.Regular;
@@ -811,6 +814,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 RandomNumbersResponseobj.RandomNumber = MSISDN;
                                 return RandomNumbersResponseobj;
                             }
+
+
                             else
                             {
                                 responseCode = -1;
@@ -933,12 +938,13 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool Redeemnumber(string MSISDN, string token, string deviceIdentifier, out int responseCode)
         {
+            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             using (WSCEntities db = new WSCEntities())
             {
                 var number = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.InitialToChangeNumber || x.ReservationStatus == (int)ReservationType.MNPInitial));
                 if (number != null)
                 {
-                    if (token != null && deviceIdentifier!=null)
+                    if (token != null && deviceIdentifier != null)
                     {
                         number.Registration.TrackingToken = token;
                         number.DeviceIdentifier = deviceIdentifier;
@@ -972,7 +978,34 @@ namespace LP.WSC.Micro.ExternalApis
                     number.BookingStatus = 1;
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
-                    
+                   
+                    var threshold = db.Threshold.FirstOrDefault(x => x.RegId == number.RegId && x.TypeID == 3);
+
+                    if (threshold != null)
+                    {
+                        var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID);
+                        UserCreditCard userCreditCard;
+                        int ExpiredCreditCard;
+                        if (Access != null && db.UserCreditCard.Any(x => x.RegID == Access.RegID && x.IsActive && x.PaymentType == 1))
+                        {
+                            userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == Access.RegID && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                            ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                            if (ExpiredCreditCard == 3)
+                            {
+                                threshold.CardId = userCreditCard.CreditID;
+                            }
+                        }
+                        else if (db.UserCreditCard.Any(x => x.RegID == number.RegId && x.IsActive && x.PaymentType == 1))
+                        {
+                            userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == number.RegId && x.IsActive && x.PaymentType == 1); //option to link with parent card
+                            ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
+                            if (ExpiredCreditCard == 3)
+                            {
+                                threshold.CardId = userCreditCard.CreditID;
+                            }
+                        }
+
+                    }
                     db.SaveChanges();
                     responseCode = 0;
                     if (InitialToChangeNumber)
