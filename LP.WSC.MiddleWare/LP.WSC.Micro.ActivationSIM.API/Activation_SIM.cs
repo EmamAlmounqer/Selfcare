@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         if (result == 0)
                         {
                             Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
-                            LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = booked_numbers.ID, CreationDate = DateTime.Now };
+                            LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = bookedChildNumber.ID, CreationDate = DateTime.Now };
                             db.LostSIMsLogs.Add(log);
                             db.SaveChanges();
                             CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
