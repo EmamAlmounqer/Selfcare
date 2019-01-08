@@ -635,8 +635,11 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="URL" Type="varchar(max)" />
         </EntityType>
         <!--Errors Found During Generation:
-warning 6013: The table/view 'VMWSC.dbo.DWH_Events' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+warning 6002: The table/view 'VMWSC.dbo.DWH_Events' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="DWH_Events">
+          <Key>
+            <PropertyRef Name="IncludedInPaymentHistory" />
+          </Key>
           <Property Name="dev_event_id" Type="int" />
           <Property Name="dev_price" Type="decimal" Precision="8" Scale="2" />
           <Property Name="dev_event_name" Type="nvarchar" MaxLength="255" />
@@ -651,7 +654,8 @@ warning 6013: The table/view 'VMWSC.dbo.DWH_Events' does not have a primary key 
           <Property Name="dev_category_4" Type="nvarchar" MaxLength="255" />
           <Property Name="dev_category_5" Type="nvarchar" MaxLength="255" />
           <Property Name="dev_category_6" Type="nvarchar" MaxLength="255" />
-        </EntityType>-->
+          <Property Name="IncludedInPaymentHistory" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="DWHJobMoniter">
           <Key>
             <PropertyRef Name="ID" />
@@ -3554,6 +3558,25 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     [connected].[DateTime] AS [DateTime], 
     [connected].[ExpiryTime] AS [ExpiryTime]
     FROM [dbo].[connected] AS [connected]</DefiningQuery>
+          </EntitySet>
+          <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" store:Type="Tables" store:Schema="dbo">
+            <DefiningQuery>SELECT 
+    [DWH_Events].[dev_event_id] AS [dev_event_id], 
+    [DWH_Events].[dev_price] AS [dev_price], 
+    [DWH_Events].[dev_event_name] AS [dev_event_name], 
+    [DWH_Events].[dev_conversion] AS [dev_conversion], 
+    [DWH_Events].[dev_event_desc] AS [dev_event_desc], 
+    [DWH_Events].[dev_event_type] AS [dev_event_type], 
+    [DWH_Events].[dev_bundle_type] AS [dev_bundle_type], 
+    [DWH_Events].[dev_event_subtype] AS [dev_event_subtype], 
+    [DWH_Events].[dev_category_1] AS [dev_category_1], 
+    [DWH_Events].[dev_category_2] AS [dev_category_2], 
+    [DWH_Events].[dev_category_3] AS [dev_category_3], 
+    [DWH_Events].[dev_category_4] AS [dev_category_4], 
+    [DWH_Events].[dev_category_5] AS [dev_category_5], 
+    [DWH_Events].[dev_category_6] AS [dev_category_6], 
+    [DWH_Events].[IncludedInPaymentHistory] AS [IncludedInPaymentHistory]
+    FROM [dbo].[DWH_Events] AS [DWH_Events]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -7951,6 +7974,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
+          <EntitySet Name="DWH_Events" EntityType="WSCModel.DWH_Events" />
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8301,6 +8325,26 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="DWH_Events">
+          <Key>
+            <PropertyRef Name="IncludedInPaymentHistory" />
+          </Key>
+          <Property Name="dev_event_id" Type="Int32" />
+          <Property Name="dev_price" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="dev_event_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_conversion" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="dev_event_desc" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_event_type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_bundle_type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_event_subtype" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_3" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_4" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_5" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="IncludedInPaymentHistory" Type="Boolean" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10496,6 +10540,27 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="SubscriptionTypeIDs" ColumnName="SubscriptionTypeIDs" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DWH_Events">
+            <EntityTypeMapping TypeName="WSCModel.DWH_Events">
+              <MappingFragment StoreEntitySet="DWH_Events">
+                <ScalarProperty Name="IncludedInPaymentHistory" ColumnName="IncludedInPaymentHistory" />
+                <ScalarProperty Name="dev_category_6" ColumnName="dev_category_6" />
+                <ScalarProperty Name="dev_category_5" ColumnName="dev_category_5" />
+                <ScalarProperty Name="dev_category_4" ColumnName="dev_category_4" />
+                <ScalarProperty Name="dev_category_3" ColumnName="dev_category_3" />
+                <ScalarProperty Name="dev_category_2" ColumnName="dev_category_2" />
+                <ScalarProperty Name="dev_category_1" ColumnName="dev_category_1" />
+                <ScalarProperty Name="dev_event_subtype" ColumnName="dev_event_subtype" />
+                <ScalarProperty Name="dev_bundle_type" ColumnName="dev_bundle_type" />
+                <ScalarProperty Name="dev_event_type" ColumnName="dev_event_type" />
+                <ScalarProperty Name="dev_event_desc" ColumnName="dev_event_desc" />
+                <ScalarProperty Name="dev_conversion" ColumnName="dev_conversion" />
+                <ScalarProperty Name="dev_event_name" ColumnName="dev_event_name" />
+                <ScalarProperty Name="dev_price" ColumnName="dev_price" />
+                <ScalarProperty Name="dev_event_id" ColumnName="dev_event_id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

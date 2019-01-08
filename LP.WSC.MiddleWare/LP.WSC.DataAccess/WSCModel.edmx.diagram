@@ -294,6 +294,7 @@
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOns_Registration" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
+        <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="27.375" PointY="13.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>
