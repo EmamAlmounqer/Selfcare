@@ -141,9 +141,9 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
                         numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
                         numberwithfamilyDetails.Token = registrationForAll.TrackingToken;
-                        if (number.DeviceIdentifier != null)
+                        if (number.DeviceIdentifier != null && number.DeviceIdentifier!="")
                         {
-                            numberwithfamilyDetails.deviceIdentifier = number.DeviceIdentifier;
+                            numberwithfamilyDetails.deviceIdentifier =number.DeviceIdentifier;
                         }
                         else
                         {
