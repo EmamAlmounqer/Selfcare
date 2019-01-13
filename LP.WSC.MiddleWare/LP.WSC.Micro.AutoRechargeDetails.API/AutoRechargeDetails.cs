@@ -751,7 +751,14 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
                     else
                     {
-                        resultFinal.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        resultFinal = new Scheduled()
+                        {
+                            Amount = 0,
+                            MSISDN = MSISDN
+
+
+                        };
+                        resultFinal.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }
                 }
             }

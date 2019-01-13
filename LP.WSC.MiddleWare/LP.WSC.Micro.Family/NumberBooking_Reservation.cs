@@ -765,7 +765,7 @@ namespace LP.WSC.Micro.Family
             {
                 string SessionidForOwner = (string)HttpClientContext.Get("APISessionId");
                 string accessRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionidForOwner && x.APIKey == "RegId").APIValue;
-                var bookednumbers = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)) && x.BookingExpiryDate >= DateTime.Now);
+                var bookednumbers = db.Booked_Numbers.OrderByDescending(x=>x.BookingExpiryDate).FirstOrDefault(x => x.RegId == regId && ((x.ReservationStatus == (int)ReservationType.initial) || (x.ReservationStatus == (int)ReservationType.initial && x.BookingStatus == 2)) /*&& x.BookingExpiryDate >= DateTime.Now*/);
                 if (bookednumbers != null)
                 {
                     bookednumber = new BookedNumber();
