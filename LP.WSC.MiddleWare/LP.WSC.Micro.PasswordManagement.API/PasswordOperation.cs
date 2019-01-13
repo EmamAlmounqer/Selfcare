@@ -329,8 +329,16 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         param.Add(new @params { key = "verification_code", value = code });
                         if (!IsSocialLogin)
                         {
-                            Url = deepLinkingGeneration.GetDeepLinking(screenName, "forgot_password", param);
-                            HttpClientContext.Add("ResponseCode", "10");
+                            if (string.IsNullOrEmpty(registrationTbl.Password))
+                            {
+                                Url = deepLinkingGeneration.GetDeepLinking(screenName, "set_password", param);
+                                HttpClientContext.Add("ResponseCode", "9");
+                            }
+                            else
+                            {
+                                Url = deepLinkingGeneration.GetDeepLinking(screenName, "forgot_password", param);
+                                HttpClientContext.Add("ResponseCode", "10");
+                            }
                         }
                         else
                         {
@@ -345,9 +353,9 @@ namespace LP.WSC.Micro.PasswordManagement.API
                                 HttpClientContext.Add("ResponseCode", "10");
                             }
                         }
-                       
+
                         HttpClientContext.Add("URl_ForgotPassword_DP", Url);
-                     
+
                     }
                     else
                     {
@@ -355,7 +363,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         param.Add(new @params { key = "code", value = code });
                         Url = deepLinkingGeneration.GetDeepLinking("email_verification", "verify_email", param);
                         HttpClientContext.Add("URl_VerificationCode_DP", Url);
-                      
+
                     }
                 }
                 catch
@@ -620,30 +628,30 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 var user = db.Registration.FirstOrDefault(y => y.ID == user1.RegId);
                 //if (string.IsNullOrEmpty(user.Password) && string.IsNullOrEmpty(user.Email))
                 //{
-                    regId = user.ID;
-                    Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
-                    if (ExistVerification != null)
-                        verficationCode = ExistVerification.Code;
-                    else
+                regId = user.ID;
+                Verification ExistVerification = db.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.RegID == regId && p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP);
+                if (ExistVerification != null)
+                    verficationCode = ExistVerification.Code;
+                else
+                {
+                    verficationCode = CommonUtilites.GeneratePin();
+                    //ADD RECORD TO VERFICATION TABLE
+                    Verification verficationTbl = (new Verification
                     {
-                        verficationCode = CommonUtilites.GeneratePin();
-                        //ADD RECORD TO VERFICATION TABLE
-                        Verification verficationTbl = (new Verification
-                        {
-                            RegID = regId,
-                            Code = verficationCode,
-                            CodeDateTime = DateTime.Now,
-                            MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP,
-                            ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
-                            Status = 1
-                        });
-                        db.Verification.Add(verficationTbl);
-                        db.SaveChanges();
-                    }
-                    HttpClientContext.Add("ResponseCode", "OTP");
-                    HttpClientContext.Add("VerficationCode", verficationCode);
+                        RegID = regId,
+                        Code = verficationCode,
+                        CodeDateTime = DateTime.Now,
+                        MonitoredProcessID = (int)Core.Utilites.MonitoredProcesses.ResetPasswordOTP,
+                        ExpiryDate = DateTime.Now.AddMinutes(Convert.ToInt32(VerficationCodeExpiryPeriod)),
+                        Status = 1
+                    });
+                    db.Verification.Add(verficationTbl);
+                    db.SaveChanges();
+                }
+                HttpClientContext.Add("ResponseCode", "OTP");
+                HttpClientContext.Add("VerficationCode", verficationCode);
 
-                    return (new ValidationMsg())[ResponseCode.Success].Result;
+                return (new ValidationMsg())[ResponseCode.Success].Result;
 
                 //}
 

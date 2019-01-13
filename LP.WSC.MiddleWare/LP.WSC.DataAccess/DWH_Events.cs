@@ -14,7 +14,7 @@ namespace LP.WSC.DataAccess
     
     public partial class DWH_Events
     {
-        public Nullable<int> dev_event_id { get; set; }
+        public int dev_event_id { get; set; }
         public Nullable<decimal> dev_price { get; set; }
         public string dev_event_name { get; set; }
         public Nullable<decimal> dev_conversion { get; set; }

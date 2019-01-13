@@ -634,13 +634,11 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Description" Type="varchar(max)" />
           <Property Name="URL" Type="varchar(max)" />
         </EntityType>
-        <!--Errors Found During Generation:
-warning 6002: The table/view 'VMWSC.dbo.DWH_Events' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="DWH_Events">
           <Key>
-            <PropertyRef Name="IncludedInPaymentHistory" />
+            <PropertyRef Name="dev_event_id" />
           </Key>
-          <Property Name="dev_event_id" Type="int" />
+          <Property Name="dev_event_id" Type="int" Nullable="false" />
           <Property Name="dev_price" Type="decimal" Precision="8" Scale="2" />
           <Property Name="dev_event_name" Type="nvarchar" MaxLength="255" />
           <Property Name="dev_conversion" Type="decimal" Precision="8" Scale="2" />
@@ -3402,6 +3400,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="DenominationLog" EntityType="Self.DenominationLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeviceRegistration" EntityType="Self.DeviceRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DocumentationPage" EntityType="Self.DocumentationPage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DWHJobMoniter" EntityType="Self.DWHJobMoniter" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -3558,25 +3557,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     [connected].[DateTime] AS [DateTime], 
     [connected].[ExpiryTime] AS [ExpiryTime]
     FROM [dbo].[connected] AS [connected]</DefiningQuery>
-          </EntitySet>
-          <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" store:Type="Tables" store:Schema="dbo">
-            <DefiningQuery>SELECT 
-    [DWH_Events].[dev_event_id] AS [dev_event_id], 
-    [DWH_Events].[dev_price] AS [dev_price], 
-    [DWH_Events].[dev_event_name] AS [dev_event_name], 
-    [DWH_Events].[dev_conversion] AS [dev_conversion], 
-    [DWH_Events].[dev_event_desc] AS [dev_event_desc], 
-    [DWH_Events].[dev_event_type] AS [dev_event_type], 
-    [DWH_Events].[dev_bundle_type] AS [dev_bundle_type], 
-    [DWH_Events].[dev_event_subtype] AS [dev_event_subtype], 
-    [DWH_Events].[dev_category_1] AS [dev_category_1], 
-    [DWH_Events].[dev_category_2] AS [dev_category_2], 
-    [DWH_Events].[dev_category_3] AS [dev_category_3], 
-    [DWH_Events].[dev_category_4] AS [dev_category_4], 
-    [DWH_Events].[dev_category_5] AS [dev_category_5], 
-    [DWH_Events].[dev_category_6] AS [dev_category_6], 
-    [DWH_Events].[IncludedInPaymentHistory] AS [IncludedInPaymentHistory]
-    FROM [dbo].[DWH_Events] AS [DWH_Events]</DefiningQuery>
           </EntitySet>
           <EntitySet Name="NobillRechargeConfiguration" EntityType="Self.NobillRechargeConfiguration" store:Type="Tables" store:Schema="dbo">
             <DefiningQuery>SELECT 
@@ -8327,9 +8307,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
         </Association>
         <EntityType Name="DWH_Events">
           <Key>
-            <PropertyRef Name="IncludedInPaymentHistory" />
+            <PropertyRef Name="dev_event_id" />
           </Key>
-          <Property Name="dev_event_id" Type="Int32" />
+          <Property Name="dev_event_id" Type="Int32" Nullable="false" />
           <Property Name="dev_price" Type="Decimal" Precision="8" Scale="2" />
           <Property Name="dev_event_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="dev_conversion" Type="Decimal" Precision="8" Scale="2" />
