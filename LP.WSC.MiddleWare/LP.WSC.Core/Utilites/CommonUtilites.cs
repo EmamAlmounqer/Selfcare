@@ -2810,6 +2810,7 @@ namespace LP.WSC.Core.Utilites
         Booster,
         Roaming,
         HibernateCharge,
+        Other
     }
     public enum ePaymentMethod
     {

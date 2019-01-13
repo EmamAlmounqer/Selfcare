@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         TotalAmount += Convert.ToDouble(item.Amount);
                         transaction.ServiceTypeDetails = null;
                     }
-                    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) && transaction.ServiceTypeDetails?.Value != 0)
+                    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) && transaction.ServiceTypeDetails?.First().Value != 0)
                         Response.PaymentTransaction.Add(transaction);
                 }
             }
@@ -142,16 +142,16 @@ namespace LP.WSC.Micro.PaymentHistory.API
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
                             }
-                            transaction.ServiceTypeDetails = new ServiceTypeDetails();
-                            transaction.ServiceTypeDetails.Name = plan.CustomerServiceName;
-                            transaction.ServiceTypeDetails.Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString();
-                            transaction.ServiceTypeDetails.Value = plan.InitialValue;
-                            transaction.ServiceTypeDetails.Unit = plan.Unit.ToString();
-                            if (plan.InitialValue > 0 && plan.Unit.ToString().ToUpper() == "BYTES")
+                            transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
+                            transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
                             {
-                                transaction.ServiceTypeDetails.Value = GetSizeType(plan.InitialValue).Size;
-                                transaction.ServiceTypeDetails.Unit = GetSizeType(plan.InitialValue).Type;
-                            }
+
+                                Name = plan.CustomerServiceName,
+                                Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
+                                Unit = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Type : plan.Unit.ToString()
+
+                            });
 
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet && p.PaidAmount > 0))
                             {
@@ -234,6 +234,61 @@ namespace LP.WSC.Micro.PaymentHistory.API
             return Response;
         }
 
+        public bool GenerateAccountHistoryStatementPDF(string fromDate, string toDate, string MSISDN)
+        {
+            bool generatedSuccessfully = false;
+            Registration registration = null;
+            int regID = 0;
+            int.TryParse(ClientContext.Instance["RegId"], out regID);
+            var accountStatementData = new DocumentsGeneratorService.AccountStatementData();
+            //Get reg
+            if (regID > 0)
+            {
+                using (WSCEntities db = new WSCEntities())
+                {
+                    registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
+                }
+            }
+            //Collect the statement data---------------------->
+
+            //Get payment data 
+
+            accountStatementData.PaymentTransactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN).PaymentTransaction;
+
+            //Get wallet balance for the period start from DWH
+
+
+            //Get wallet balance for the period ending from DWH
+
+
+            //Get the customer name from CRM
+
+            if (registration != null)
+            {
+                var crmCustomer = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
+                if (crmCustomer.Data != null)
+                {
+                    accountStatementData.CustomerName = $"{crmCustomer.Data.firstname} {crmCustomer.Data.lastname}";
+                }
+
+            }
+            //Get the customer email
+            accountStatementData.Email = ClientContext.Instance["Email"];
+            accountStatementData.MSISDN = MSISDN;
+            //Call PDF generation service
+            using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
+            {
+                var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
+                if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
+                {
+                    generatedSuccessfully = docGenerationResponse.Response.IsSuccess;
+                    //Set docID to be sent in notification
+                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+
+                }
+            }
+            return generatedSuccessfully;
+        }
         private SizeType GetSizeType(double byteCount)
         {
             SizeType data = new SizeType() { Type = "GB", Size = 0 };

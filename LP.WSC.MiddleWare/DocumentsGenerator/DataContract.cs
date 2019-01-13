@@ -1,4 +1,5 @@
-﻿using System;
+﻿using LP.WSC.Micro.DataContract.PaymentHistoryV2;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Runtime.Serialization;
@@ -13,7 +14,7 @@ namespace DocumentsGenerator
         public string ServiceType { get; set; }
         public double Amount { get; set; }
         public double VAT { get; set; }
-        public List<ExternalApis.ServiceTypeDetails> ServiceTypeDetails { get; set; }
+        public List<LP.WSC.Micro.DataContract.PaymentHistoryV2.ServiceTypeDetails> ServiceTypeDetails { get; set; }
     }
 
     [Serializable]
@@ -45,10 +46,34 @@ namespace DocumentsGenerator
         [DataMember]
         public List<PlanTypes> PlanTypes { get; set; }
     }
-
     [Serializable]
     [DataContract]
-    public class AccountStatementResponse: ReturnResponse
+    public class AccountStatementData
+    {
+        [DataMember]
+        public string CustomerName { get; set; }
+        [DataMember]
+        public float Balance { get; set; }
+        [DataMember]
+        public string AccountNo { get; set; }
+        [DataMember]
+        public string Email { get; set; }
+        [DataMember]
+        public string MSISDN { get; set; }
+        [DataMember]
+        public DateTime StartDate { get; set; }
+        [DataMember]
+        public DateTime EndDate { get; set; }
+        [DataMember]
+        public decimal StartingBalance { get; set; }
+        [DataMember]
+        public decimal EndingBalance { get; set; }
+        [DataMember]
+        public List<PaymentTransactions> PaymentTransactions { get; set; }
+    }
+    [Serializable]
+    [DataContract]
+    public class AccountStatementResponse : ReturnResponse
     {
         [DataMember]
         public string DocumentId { get; set; }

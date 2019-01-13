@@ -9,7 +9,7 @@ namespace DocumentsGeneratorService
     public interface IDocumentsGeneratorService
     {
         [OperationContract]
-        AccountStatementResponse AccountStatementPDF(AccountStatementRequest accountStatementRequest);
+        AccountStatementResponse AccountStatementPDF(AccountStatementData accountStatementData);
 
         [OperationContract]
         TaxInvoiceResponse SalesTaxInvoicePDF(TaxInvoiceRequest taxInvoiceRequest);
