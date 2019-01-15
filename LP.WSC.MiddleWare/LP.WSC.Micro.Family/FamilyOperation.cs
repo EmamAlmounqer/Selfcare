@@ -47,7 +47,7 @@ namespace LP.WSC.Micro.Family
             int responseCode = 0;
             string errorMsg = string.Empty;
             string Email = string.Empty;
-          
+
             commitResult = numberBookingObj.commitReservation(bookingCode, out responseCode);
             errorMsg = commitResult.Response.ErrorMessage;
             if (commitResult != null && responseCode == 1)
@@ -131,7 +131,7 @@ namespace LP.WSC.Micro.Family
                         if (checkEmail != null)
                         {
 
-                           //if this email exist and the product code is two and he has no coomit numbr we can use 
+                            //if this email exist and the product code is two and he has no coomit numbr we can use 
 
                             if ((!db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
                             || !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.Family
                                     ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
 
                                 };
-                             
+
                                 reg.CustomerID = FatherRegistration.CustomerID;
                                 db.Registration.Add(reg);
                             }
@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.Family
                                 reg.ChannelID = ChannelID;
                                 reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                                 reg.CustomerID = FatherRegistration.CustomerID;
-                             
+
                             }
 
                             db.SaveChanges();
@@ -205,9 +205,9 @@ namespace LP.WSC.Micro.Family
                         BookedNumber = number.BookedNumber;
                     HttpClientContext.Add("BookedNumber", BookedNumber);
                 }
-               
+
             }
-            HttpClientContext.Add("Email",Email);
+            HttpClientContext.Add("Email", Email);
             result.Response = validationMsg[ResponseCode.Success].Result;
             return result;
         }
@@ -307,7 +307,7 @@ namespace LP.WSC.Micro.Family
             int result = 0;
 
             int regId = -1;
-          
+
 
             BookedNumber bookingnumber = new BookedNumber();
             bool initialreservation = numberBookingObj.ReservRandomNumber(Email, out bookingnumber, out result);
@@ -425,19 +425,27 @@ namespace LP.WSC.Micro.Family
                     }
                     else
                     {
-                        access = db.Access.Where(x => x.RegID == FatherRegidInt).ToList<Access>();
-                        foreach (Access number in access)
+                        List<int> numbersforAccess = db.Access.Where(z => z.RegID == FatherRegidInt).Select(b => b.BookedNumberID).ToList();
+                        List<Booked_Numbers> numbersWitheAcces = db.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(x => x.RegId == FatherRegidInt && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        if (numbersWitheAcces.Count > 0)
                         {
-                            if (number.BookedNumberID == bookedNumberId.ID)
+                            Numbers.AddRange(numbersWitheAcces);
+                        }
+
+
+                        foreach (Booked_Numbers number in Numbers)
+                        {
+                            if (number.ID == bookedNumberId.ID)
                             {
-                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.BookedNumberID);
+                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.ID);
                                 bookednumber.IsPrimary = true;
                                 db.SaveChanges();
                             }
                             else
                             {
 
-                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.BookedNumberID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.ID == number.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                                 if (bookednumber != null)
                                 {
                                     bookednumber.IsPrimary = false;
@@ -554,7 +562,7 @@ namespace LP.WSC.Micro.Family
                     {
                         user = db.Registration.FirstOrDefault(x => x.Email == userEmail.Email);
                         var access = db.Access.FirstOrDefault(x => x.BookedNumberID == userEmail.ID);
-                        if ((access != null && access.RegID == FatherRegidInt) || ( user.ID == FatherRegidInt))
+                        if ((access != null && access.RegID == FatherRegidInt) || (user.ID == FatherRegidInt))
                         {
                             if (user != null)
                             {
@@ -716,5 +724,62 @@ namespace LP.WSC.Micro.Family
             return result;
         }
 
+
+
+        public booleanResult RemoveAllBookings(string UIProcess)
+        {
+            booleanResult Result = new booleanResult();
+            List<string> productcodes = new List<string>();
+            Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                Dictionary<string, string> processDic = new Dictionary<string, string>();
+                processDic.Add("OnBoardingSubflowName", UIProcess);
+
+
+
+
+                if (UIProcess.ToLower() == "family")
+                {
+                    productcodes = new List<string> { "1", "2" };
+                }
+                else
+                {
+                    product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductAttributes.Where(pt => pt.Key == "UIProductCategory").FirstOrDefault()?.Value.ToLower() == UIProcess.ToLower());
+                    productcodes.Add(product.ProductCode.ToString());
+                }
+
+
+
+            }
+
+            using (WSCEntities context = new WSCEntities())
+            {
+                string OwnerSessionid = (string)HttpClientContext.Get("APISessionId");
+                string OwnerRegid = context.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == OwnerSessionid && x.APIKey == "RegId").APIValue;
+                int OwnerRegidInt = int.Parse(OwnerRegid);
+
+                List<int> numbersforAccess = context.Access.Where(z => z.RegID == OwnerRegidInt).Select(b => b.BookedNumberID).ToList();
+
+                List<string> Numbers = context.Booked_Numbers.Where(x => x.RegId == OwnerRegidInt && x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(x.ProductCode) && x.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
+
+                List<string> numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).Select(x => x.BookedNumber).ToList<string>();
+                //if(numbersWitheAcces == null && Numbers == null)
+                //{
+                //    Result.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                //    return Result;
+                //}
+
+                if (numbersWitheAcces.Count > 0)
+                {
+                    Numbers.AddRange(numbersWitheAcces);
+                }
+                if (Numbers.Count > 0)
+                    RemoveBooking(Numbers);
+
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+            }
+        }
     }
 }

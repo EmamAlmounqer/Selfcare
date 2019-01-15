@@ -217,7 +217,7 @@ namespace LP.WSC.DataAccess
             return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetRoamOutCalls_Result>("GetRoamOutCalls", msisdnParameter, fromDateParameter, toDateParameter);
         }
     
-        public virtual int GetCallHistory(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        public virtual int GetCallHistory(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate, string serviceType)
         {
             var msisdnParameter = msisdn != null ?
                 new ObjectParameter("msisdn", msisdn) :
@@ -231,10 +231,14 @@ namespace LP.WSC.DataAccess
                 new ObjectParameter("toDate", toDate) :
                 new ObjectParameter("toDate", typeof(System.DateTime));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetCallHistory", msisdnParameter, fromDateParameter, toDateParameter);
+            var serviceTypeParameter = serviceType != null ?
+                new ObjectParameter("ServiceType", serviceType) :
+                new ObjectParameter("ServiceType", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetCallHistory", msisdnParameter, fromDateParameter, toDateParameter, serviceTypeParameter);
         }
     
-        public virtual int GetSMSHistory(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        public virtual int GetSMSHistory(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate, string serviceType)
         {
             var msisdnParameter = msisdn != null ?
                 new ObjectParameter("msisdn", msisdn) :
@@ -248,7 +252,45 @@ namespace LP.WSC.DataAccess
                 new ObjectParameter("toDate", toDate) :
                 new ObjectParameter("toDate", typeof(System.DateTime));
     
-            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetSMSHistory", msisdnParameter, fromDateParameter, toDateParameter);
+            var serviceTypeParameter = serviceType != null ?
+                new ObjectParameter("ServiceType", serviceType) :
+                new ObjectParameter("ServiceType", typeof(string));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction("GetSMSHistory", msisdnParameter, fromDateParameter, toDateParameter, serviceTypeParameter);
+        }
+    
+        public virtual ObjectResult<GetEventCharges_Result> GetEventCharges(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetEventCharges_Result>("GetEventCharges", msisdnParameter, fromDateParameter, toDateParameter);
+        }
+    
+        public virtual ObjectResult<GetVoucherRefills_Result> GetVoucherRefills(string msisdn, Nullable<System.DateTime> fromDate, Nullable<System.DateTime> toDate)
+        {
+            var msisdnParameter = msisdn != null ?
+                new ObjectParameter("msisdn", msisdn) :
+                new ObjectParameter("msisdn", typeof(string));
+    
+            var fromDateParameter = fromDate.HasValue ?
+                new ObjectParameter("fromDate", fromDate) :
+                new ObjectParameter("fromDate", typeof(System.DateTime));
+    
+            var toDateParameter = toDate.HasValue ?
+                new ObjectParameter("toDate", toDate) :
+                new ObjectParameter("toDate", typeof(System.DateTime));
+    
+            return ((IObjectContextAdapter)this).ObjectContext.ExecuteFunction<GetVoucherRefills_Result>("GetVoucherRefills", msisdnParameter, fromDateParameter, toDateParameter);
         }
     }
 }

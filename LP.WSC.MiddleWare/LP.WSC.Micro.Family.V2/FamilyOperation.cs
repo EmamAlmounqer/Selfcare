@@ -274,11 +274,12 @@ namespace LP.WSC.Micro.Family.V2
             return result;
         }
 
-        public ReservationResponse Reservation(string MSISDN, string lang, string Email,string process)
+        public ReservationResponse Reservation(string MSISDN, string Email,string process)
         {
             ReservationResponse Result = new ReservationResponse();
             NumberBooking_Reservation numberBookingObj = new NumberBooking_Reservation();
             int result = 0;
+            string lang = "en";
             string bookingCode = string.Empty;
 
             // int regId = -1;
@@ -591,6 +592,7 @@ namespace LP.WSC.Micro.Family.V2
             Registration user = null;
             using (WSCEntities db = new WSCEntities())
             {
+                //List<string> MSISDNByProcess = db.Booked_Numbers.Where(y => (MSISDN.Contains(y.BookedNumber) && y.ReservationStatus == 1 && y.ProductCode == "3"));
                 string msisdn1;
                 foreach (string msisdn in MSISDN)
                 {

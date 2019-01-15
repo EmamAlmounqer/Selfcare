@@ -703,7 +703,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                 //externalNumbers = context.Booked_Numbers.Where(x => x.RegId == RegId && (x.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.MNPInitial) && x.BookingExpiryDate > DateTime.Now).ToList();
                 foreach (Booked_Numbers number in numbers)
                 {
-                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                    vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     BookedNumber bookedNumber = new BookedNumber()
                     {
                         MSISDN = number.BookedNumber,

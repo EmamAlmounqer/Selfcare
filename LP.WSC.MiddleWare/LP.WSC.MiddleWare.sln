@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio 15
-VisualStudioVersion = 15.0.26430.15
+# Visual Studio 14
+VisualStudioVersion = 14.0.23107.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.DataAccess", "LP.WSC.DataAccess\LP.WSC.DataAccess.csproj", "{96215213-995D-4B4E-A81D-F3D983A5CAB0}"
 EndProject
@@ -942,6 +942,8 @@ EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.Family.V2", "LP.WSC.Micro.Family.V2\LP.WSC.Micro.Family.V2.csproj", "{DBFDEBE9-CC24-48D0-9748-C7F56C28DBE6}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.Micro.PaymentManagement.API.V2", "LP.WSC.Micro.PaymentManagement.API.V2\LP.WSC.Micro.PaymentManagement.API.V2.csproj", "{F05ADFDF-CA65-4418-AFD2-8B32FFB7EB50}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "LP.WSC.EventsSyncing", "LP.WSC.EventsSyncing\LP.WSC.EventsSyncing.csproj", "{BB479A07-B574-470C-862A-78EDDFF4EF89}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -4251,6 +4253,18 @@ Global
 		{F05ADFDF-CA65-4418-AFD2-8B32FFB7EB50}.Release|x64.Build.0 = Release|Any CPU
 		{F05ADFDF-CA65-4418-AFD2-8B32FFB7EB50}.Release|x86.ActiveCfg = Release|Any CPU
 		{F05ADFDF-CA65-4418-AFD2-8B32FFB7EB50}.Release|x86.Build.0 = Release|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Debug|x64.Build.0 = Debug|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Debug|x86.Build.0 = Debug|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Release|Any CPU.Build.0 = Release|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Release|x64.ActiveCfg = Release|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Release|x64.Build.0 = Release|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Release|x86.ActiveCfg = Release|Any CPU
+		{BB479A07-B574-470C-862A-78EDDFF4EF89}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

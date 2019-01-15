@@ -634,6 +634,26 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Description" Type="varchar(max)" />
           <Property Name="URL" Type="varchar(max)" />
         </EntityType>
+        <EntityType Name="DWH_Events">
+          <Key>
+            <PropertyRef Name="dev_event_id" />
+          </Key>
+          <Property Name="dev_event_id" Type="int" Nullable="false" />
+          <Property Name="dev_price" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="dev_event_name" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_conversion" Type="decimal" Precision="8" Scale="2" />
+          <Property Name="dev_event_desc" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_event_type" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_bundle_type" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_event_subtype" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_category_1" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_category_2" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_category_3" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_category_4" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_category_5" Type="nvarchar" MaxLength="255" />
+          <Property Name="dev_category_6" Type="nvarchar" MaxLength="255" />
+          <Property Name="IncludedInPaymentHistory" Type="bit" Nullable="false" />
+        </EntityType>
         <EntityType Name="DWHJobMoniter">
           <Key>
             <PropertyRef Name="ID" />
@@ -1602,7 +1622,7 @@ warning 6002: The table/view 'VMWSC.dbo.RegLogDetails' does not have a primary k
           <Property Name="PaymentTypeId" Type="int" />
           <Property Name="PaymentTransactionId" Type="int" />
           <Property Name="IsConfirmed" Type="bit" />
-          <Property Name="Amount" Type="decimal" Precision="18" Scale="0" />
+          <Property Name="Amount" Type="decimal" Precision="18" Scale="2" />
           <Property Name="RegId" Type="int" />
           <Property Name="PAYID" Type="nvarchar" MaxLength="250" />
           <Property Name="OrderID" Type="nvarchar" MaxLength="250" />
@@ -2176,138 +2196,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="Booked_Numbers1">
               <PropertyRef Name="ID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_BookingStatus">
-          <End Role="BookingStatus" Type="Self.BookingStatus" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="BookingStatus">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="BookingStatus" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_City">
-          <End Role="City" Type="Self.City" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="City">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="City" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_IDType">
-          <End Role="IDType" Type="Self.IDType" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="IDType">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="IDType" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Nationality">
-          <End Role="Nationality" Type="Self.Nationality" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Nationality">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Nationality" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_PromoCode">
-          <End Role="PromoCode" Type="Self.PromoCode" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="PromoCode">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="PromotionID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Province">
-          <End Role="Province" Type="Self.Province" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Province">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Province" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="RegId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_ReservationStatus">
-          <End Role="ReservationStatus" Type="Self.ReservationStatus" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ReservationStatus">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="ReservationStatus" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_Salutation">
-          <End Role="Salutation" Type="Self.Salutation" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Salutation">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="Salutation" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_ServicePayment">
-          <End Role="ServicePayment" Type="Self.ServicePayment" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="ServicePayment">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="ServicePaymentId" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Booked_Numbers_VanityLevels">
-          <End Role="VanityLevels" Type="Self.VanityLevels" Multiplicity="0..1" />
-          <End Role="Booked_Numbers" Type="Self.Booked_Numbers" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="VanityLevels">
-              <PropertyRef Name="Id" />
-            </Principal>
-            <Dependent Role="Booked_Numbers">
-              <PropertyRef Name="VanityLevelId" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -3512,6 +3400,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="DenominationLog" EntityType="Self.DenominationLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeviceRegistration" EntityType="Self.DeviceRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DocumentationPage" EntityType="Self.DocumentationPage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DWHJobMoniter" EntityType="Self.DWHJobMoniter" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -3784,50 +3673,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="Self.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_BookingStatus" Association="Self.FK_Booked_Numbers_BookingStatus">
-            <End Role="BookingStatus" EntitySet="BookingStatus" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_City" Association="Self.FK_Booked_Numbers_City">
-            <End Role="City" EntitySet="City" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_IDType" Association="Self.FK_Booked_Numbers_IDType">
-            <End Role="IDType" EntitySet="IDType" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Nationality" Association="Self.FK_Booked_Numbers_Nationality">
-            <End Role="Nationality" EntitySet="Nationality" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_PromoCode" Association="Self.FK_Booked_Numbers_PromoCode">
-            <End Role="PromoCode" EntitySet="PromoCode" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Province" Association="Self.FK_Booked_Numbers_Province">
-            <End Role="Province" EntitySet="Province" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Registration" Association="Self.FK_Booked_Numbers_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_ReservationStatus" Association="Self.FK_Booked_Numbers_ReservationStatus">
-            <End Role="ReservationStatus" EntitySet="ReservationStatus" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_Salutation" Association="Self.FK_Booked_Numbers_Salutation">
-            <End Role="Salutation" EntitySet="Salutation" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_ServicePayment" Association="Self.FK_Booked_Numbers_ServicePayment">
-            <End Role="ServicePayment" EntitySet="ServicePayment" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Booked_Numbers_VanityLevels" Association="Self.FK_Booked_Numbers_VanityLevels">
-            <End Role="VanityLevels" EntitySet="VanityLevels" />
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
           </AssociationSet>
           <AssociationSet Name="FK_BoostersHistory_Registration" Association="Self.FK_BoostersHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -5765,7 +5610,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="PaymentTypeId" Type="Int32" />
           <Property Name="PaymentTransactionId" Type="Int32" />
           <Property Name="IsConfirmed" Type="Boolean" />
-          <Property Name="Amount" Type="Decimal" Precision="18" Scale="0" />
+          <Property Name="Amount" Type="Decimal" Precision="18" Scale="2" />
           <Property Name="RegId" Type="Int32" />
           <Property Name="PAYID" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="OrderID" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
@@ -8109,6 +7954,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
+          <EntitySet Name="DWH_Events" EntityType="WSCModel.DWH_Events" />
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8459,6 +8305,26 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="DWH_Events">
+          <Key>
+            <PropertyRef Name="dev_event_id" />
+          </Key>
+          <Property Name="dev_event_id" Type="Int32" Nullable="false" />
+          <Property Name="dev_price" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="dev_event_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_conversion" Type="Decimal" Precision="8" Scale="2" />
+          <Property Name="dev_event_desc" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_event_type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_bundle_type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_event_subtype" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_3" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_4" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_5" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="dev_category_6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="IncludedInPaymentHistory" Type="Boolean" Nullable="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10654,6 +10520,27 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="RegId" ColumnName="RegId" />
                 <ScalarProperty Name="SubscriptionTypeIDs" ColumnName="SubscriptionTypeIDs" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DWH_Events">
+            <EntityTypeMapping TypeName="WSCModel.DWH_Events">
+              <MappingFragment StoreEntitySet="DWH_Events">
+                <ScalarProperty Name="IncludedInPaymentHistory" ColumnName="IncludedInPaymentHistory" />
+                <ScalarProperty Name="dev_category_6" ColumnName="dev_category_6" />
+                <ScalarProperty Name="dev_category_5" ColumnName="dev_category_5" />
+                <ScalarProperty Name="dev_category_4" ColumnName="dev_category_4" />
+                <ScalarProperty Name="dev_category_3" ColumnName="dev_category_3" />
+                <ScalarProperty Name="dev_category_2" ColumnName="dev_category_2" />
+                <ScalarProperty Name="dev_category_1" ColumnName="dev_category_1" />
+                <ScalarProperty Name="dev_event_subtype" ColumnName="dev_event_subtype" />
+                <ScalarProperty Name="dev_bundle_type" ColumnName="dev_bundle_type" />
+                <ScalarProperty Name="dev_event_type" ColumnName="dev_event_type" />
+                <ScalarProperty Name="dev_event_desc" ColumnName="dev_event_desc" />
+                <ScalarProperty Name="dev_conversion" ColumnName="dev_conversion" />
+                <ScalarProperty Name="dev_event_name" ColumnName="dev_event_name" />
+                <ScalarProperty Name="dev_price" ColumnName="dev_price" />
+                <ScalarProperty Name="dev_event_id" ColumnName="dev_event_id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -99,7 +99,10 @@ namespace LP.WSC.Micro.Family.Cart
                         expiryAfterAddSicificTime = Intervalfun(AddOnExpireDate, (DateTime)number.BookingExpiryDate);
                         if (number.BookingExpiryDate > DateTime.Now && expiryAfterAddSicificTime > DateTime.Now)
                         {
-                            number.BookingExpiryDate = expiryAfterAddSicificTime;
+                            var dbExpiryDateFornumbers = context.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == number.BookedNumber && x.ReservationStatus == 1 && x.ID == number.ID);
+
+                            dbExpiryDateFornumbers.BookingExpiryDate = expiryAfterAddSicificTime;
+                            context.SaveChanges();
 
                         }
 

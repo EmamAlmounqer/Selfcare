@@ -246,7 +246,7 @@ namespace LP.WSC.Micro.Family.Controllers
                 {
                     using (FamilyOperation opration = new FamilyOperation())
                     {
-                        returnParam = opration.commitReservation(bookingCode.Split(',').ToList()); 
+                        returnParam = opration.commitReservation(bookingCode.Split(',').ToList());
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "commitReservation");
                         //return returnParam;
@@ -312,7 +312,7 @@ namespace LP.WSC.Micro.Family.Controllers
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
-           // param.Add("Email", Email);
+            // param.Add("Email", Email);
             param.Add("MSISDN", MSISDN ?? string.Empty);
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -356,7 +356,7 @@ namespace LP.WSC.Micro.Family.Controllers
                     return returnParam;
                 }
             }
-        
+
         }
 
         [Route("UpdateTagName")]
@@ -465,7 +465,7 @@ namespace LP.WSC.Micro.Family.Controllers
 
         [Route("RequestTopUP")]
         [HttpPost]
-        public booleanResult RequestTopUP(string MSISDN,int Amount)
+        public booleanResult RequestTopUP(string MSISDN, int Amount)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
@@ -481,6 +481,60 @@ namespace LP.WSC.Micro.Family.Controllers
                         returnParam = opration.RequestTopUP(MSISDN, Amount);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "commitReservation");
+                        //return returnParam;
+                    }
+                }
+
+
+                catch (Exception ex)
+
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = returnParam.Response;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    //booleanResult result = new booleanResult();
+                    //LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                    //return result;
+
+
+                }
+                if (returnParam.Response.Code == 8)
+                    return SendResponse(returnParam, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return returnParam;
+                }
+            }
+        }
+
+        [Route("RemoveAllBookings")]
+        [HttpPost]
+        public booleanResult RemoveAllBookings(string UIProcess)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object>();
+            param.Add("UIProcess", UIProcess ?? string.Empty);
+            param.Add("SessionID", HttpClientContext.Get("APISessionId"));
+            booleanResult returnParam = new booleanResult();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    using (FamilyOperation opration = new FamilyOperation())
+                    {
+                        returnParam = opration.RemoveAllBookings(UIProcess);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "RemoveAllBookings");
+                        //returnParam.Response.Code = 8;
                         //return returnParam;
                     }
                 }

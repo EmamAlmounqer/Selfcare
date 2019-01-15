@@ -12,8 +12,14 @@
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
           <Parameter Name="fromDate" Type="datetime" Mode="In" />
           <Parameter Name="toDate" Type="datetime" Mode="In" />
+          <Parameter Name="ServiceType" Type="varchar" Mode="In" />
         </Function>
         <Function Name="GetDataUsage" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+        </Function>
+        <Function Name="GetEventCharges" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
           <Parameter Name="fromDate" Type="datetime" Mode="In" />
           <Parameter Name="toDate" Type="datetime" Mode="In" />
@@ -74,6 +80,12 @@
           <Parameter Name="toDate" Type="datetime" Mode="In" />
         </Function>
         <Function Name="GetSMSHistory" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
+          <Parameter Name="msisdn" Type="varchar" Mode="In" />
+          <Parameter Name="fromDate" Type="datetime" Mode="In" />
+          <Parameter Name="toDate" Type="datetime" Mode="In" />
+          <Parameter Name="ServiceType" Type="varchar" Mode="In" />
+        </Function>
+        <Function Name="GetVoucherRefills" Aggregate="false" BuiltIn="false" NiladicFunction="false" IsComposable="false" ParameterTypeSemantics="AllowImplicitConversion" Schema="dbo">
           <Parameter Name="msisdn" Type="varchar" Mode="In" />
           <Parameter Name="fromDate" Type="datetime" Mode="In" />
           <Parameter Name="toDate" Type="datetime" Mode="In" />
@@ -147,8 +159,20 @@
             <Parameter Name="msisdn" Mode="In" Type="String" />
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ServiceType" Mode="In" Type="String" />
           </FunctionImport>
           <FunctionImport Name="GetSMSHistory">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+            <Parameter Name="ServiceType" Mode="In" Type="String" />
+          </FunctionImport>
+          <FunctionImport Name="GetEventCharges" ReturnType="Collection(DWHStagingDataModel.GetEventCharges_Result)">
+            <Parameter Name="msisdn" Mode="In" Type="String" />
+            <Parameter Name="fromDate" Mode="In" Type="DateTime" />
+            <Parameter Name="toDate" Mode="In" Type="DateTime" />
+          </FunctionImport>
+          <FunctionImport Name="GetVoucherRefills" ReturnType="Collection(DWHStagingDataModel.GetVoucherRefills_Result)">
             <Parameter Name="msisdn" Mode="In" Type="String" />
             <Parameter Name="fromDate" Mode="In" Type="DateTime" />
             <Parameter Name="toDate" Mode="In" Type="DateTime" />
@@ -453,6 +477,58 @@
           <Property Type="Int32" Name="CallZone" Nullable="false" />
           <Property Type="String" Name="countertypename" Nullable="false" />
           <Property Type="String" Name="internalreferenceid" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="GetEventCharges" >
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="DateTime" Name="timestamp" Nullable="false" />
+          <Property Type="DateTime" Name="localtimestamp" Nullable="false" />
+          <Property Type="String" Name="timezoneid" Nullable="false" />
+          <Property Type="String" Name="ano" Nullable="false" />
+          <Property Type="String" Name="imsi" Nullable="false" />
+          <Property Type="Decimal" Name="amount" Nullable="false" />
+          <Property Type="String" Name="currency" Nullable="false" />
+          <Property Type="String" Name="orig_zone" Nullable="false" />
+          <Property Type="String" Name="tarrif" Nullable="false" />
+          <Property Type="String" Name="additional_info" Nullable="false" />
+          <Property Type="String" Name="location" Nullable="false" />
+          <Property Type="String" Name="deviation_keys" Nullable="false" />
+          <Property Type="String" Name="additionalinfo2" Nullable="false" />
+          <Property Type="String" Name="additionalinfo3" Nullable="false" />
+        </ComplexType>
+        <ComplexType Name="GetEventCharges_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="Int32" Name="eventid" Nullable="true" />
+          <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+          <Property Type="DateTime" Name="localtimestamp" Nullable="true" Precision="23" />
+          <Property Type="String" Name="timezoneid" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="ano" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="imsi" Nullable="true" MaxLength="20" />
+          <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+          <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="orig_zone" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="tariff" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="additional_info" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="location" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="deviation_keys" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="additionalinfo2" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="additionalinfo3" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="100" />
+        </ComplexType>
+        <ComplexType Name="GetVoucherRefills_Result">
+          <Property Type="Int32" Name="ID" Nullable="false" />
+          <Property Type="String" Name="adjustmenttype" Nullable="true" MaxLength="50" />
+          <Property Type="DateTime" Name="timestamp" Nullable="true" Precision="23" />
+          <Property Type="Decimal" Name="amount" Nullable="true" Precision="18" Scale="3" />
+          <Property Type="String" Name="currency" Nullable="true" MaxLength="10" />
+          <Property Type="String" Name="adjustment_reason" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="reasonproductname" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="additional_info" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="admin_name" Nullable="true" MaxLength="50" />
+          <Property Type="String" Name="accessmethod" Nullable="true" MaxLength="20" />
+          <Property Type="String" Name="internalreferenceid" Nullable="false" MaxLength="200" />
+          <Property Type="String" Name="vouchertype" Nullable="true" MaxLength="200" />
+          <Property Type="String" Name="serialno" Nullable="true" MaxLength="100" />
+          <Property Type="String" Name="msisdn" Nullable="true" MaxLength="50" />
         </ComplexType>
       </Schema>
     </edmx:ConceptualModels>
@@ -777,6 +853,49 @@
           </FunctionImportMapping>
           <FunctionImportMapping FunctionImportName="GetCallHistory" FunctionName="DWHStagingDataModel.Store.GetCallHistory" />
           <FunctionImportMapping FunctionImportName="GetSMSHistory" FunctionName="DWHStagingDataModel.Store.GetSMSHistory" />
+          <FunctionImportMapping FunctionImportName="GetEventCharges" FunctionName="DWHStagingDataModel.Store.GetEventCharges">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetEventCharges_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="eventid" ColumnName="eventid" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="localtimestamp" ColumnName="localtimestamp" />
+                <ScalarProperty Name="timezoneid" ColumnName="timezoneid" />
+                <ScalarProperty Name="ano" ColumnName="ano" />
+                <ScalarProperty Name="imsi" ColumnName="imsi" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="orig_zone" ColumnName="orig_zone" />
+                <ScalarProperty Name="tariff" ColumnName="tariff" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="location" ColumnName="location" />
+                <ScalarProperty Name="deviation_keys" ColumnName="deviation_keys" />
+                <ScalarProperty Name="additionalinfo2" ColumnName="additionalinfo2" />
+                <ScalarProperty Name="additionalinfo3" ColumnName="additionalinfo3" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
+          <FunctionImportMapping FunctionImportName="GetVoucherRefills" FunctionName="DWHStagingDataModel.Store.GetVoucherRefills">
+            <ResultMapping>
+              <ComplexTypeMapping TypeName="DWHStagingDataModel.GetVoucherRefills_Result">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="adjustmenttype" ColumnName="adjustmenttype" />
+                <ScalarProperty Name="timestamp" ColumnName="timestamp" />
+                <ScalarProperty Name="amount" ColumnName="amount" />
+                <ScalarProperty Name="currency" ColumnName="currency" />
+                <ScalarProperty Name="adjustment_reason" ColumnName="adjustment_reason" />
+                <ScalarProperty Name="reasonproductname" ColumnName="reasonproductname" />
+                <ScalarProperty Name="additional_info" ColumnName="additional_info" />
+                <ScalarProperty Name="admin_name" ColumnName="admin_name" />
+                <ScalarProperty Name="accessmethod" ColumnName="accessmethod" />
+                <ScalarProperty Name="internalreferenceid" ColumnName="internalreferenceid" />
+                <ScalarProperty Name="vouchertype" ColumnName="vouchertype" />
+                <ScalarProperty Name="serialno" ColumnName="serialno" />
+                <ScalarProperty Name="msisdn" ColumnName="msisdn" />
+              </ComplexTypeMapping>
+            </ResultMapping>
+          </FunctionImportMapping>
         </EntityContainerMapping>
       </Mapping>
     </edmx:Mappings>

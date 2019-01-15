@@ -235,9 +235,9 @@ namespace LP.WSC.Micro.DataContract.Customer
     public enum eAccessType
     {
         [EnumMember]
-        customer = 1,
+        owner = 1,
         [EnumMember]
-        owner = 2,
+        customer = 2,
         [EnumMember]
         user = 3
     }
@@ -250,7 +250,7 @@ namespace LP.WSC.Micro.DataContract.Customer
         Regular = 1,
         [EnumMember]
         Family = 2,
-        
+
     }
     [Serializable]
     [DataContract]

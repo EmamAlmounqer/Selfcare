@@ -10,67 +10,68 @@ using System.ServiceModel.Activation;
 using System.ServiceModel;
 using VMSA.Common.AuditLog;
 using LP.WSC.Micro.Family.DataContract;
-
+using System.Configuration;
 
 namespace LP.WSC.Micro.Family.V2.Controllers
 {
     [RoutePrefix("")]
     public class FamilyController : ApiControllerMaster
     {
-        [Route("Register")]
-        [HttpPost]
-        public booleanResult Register(string Email)
-        {
-            string lang = "en";
-            string ChannelID = HttpClientContext.Get("ChannelID");
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object>();
-            param.Add("Email", Email);
-            param.Add("lang", lang ?? string.Empty);
-            param.Add("ChannelID", ChannelID ?? string.Empty);
+        public int IoTDevicesPricing = Convert.ToInt32(ConfigurationManager.AppSettings.Get("IoTDevicesPricing") );
+        //[Route("Register")]
+        //[HttpPost]
+        //public booleanResult Register(string Email)
+        //{
+        //    string lang = "en";
+        //    string ChannelID = HttpClientContext.Get("ChannelID");
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object>();
+        //    param.Add("Email", Email);
+        //    param.Add("lang", lang ?? string.Empty);
+        //    param.Add("ChannelID", ChannelID ?? string.Empty);
 
-            booleanResult returnParam = new booleanResult();
-            WebAPIResponse faildresponse;
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    FamilyOperation wscOperation = new FamilyOperation();
+        //    booleanResult returnParam = new booleanResult();
+        //    WebAPIResponse faildresponse;
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            FamilyOperation wscOperation = new FamilyOperation();
 
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "Register");
-                    returnParam = wscOperation.Register(Email, lang, ChannelID);
-                    // return returnParam;
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "Register");
+        //            returnParam = wscOperation.Register(Email, lang, ChannelID);
+        //            // return returnParam;
 
-                }
-                catch (Exception ex)
+        //        }
+        //        catch (Exception ex)
 
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = ex.Message;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    //booleanResult result = new booleanResult();
-                    //LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
-                    //return result;
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = ex.Message;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //            //booleanResult result = new booleanResult();
+        //            //LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            //result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+        //            //return result;
 
 
-                }
-                if (returnParam.Response.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
-                else
-                {
-                    faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
-                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
-                    return returnParam;
-                }
-            }
-        }
+        //        }
+        //        if (returnParam.Response.Code == 8)
+        //            return SendResponse(returnParam, HttpStatusCode.OK);
+        //        else
+        //        {
+        //            faildresponse = new WebAPIResponse();
+        //            faildresponse.ErrorCode = returnParam.Response.Code;
+        //            faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+        //            SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+        //            return returnParam;
+        //        }
+        //    }
+        //}
 
         [HttpPost]
         [Route("RandomNumber")]
@@ -164,7 +165,7 @@ namespace LP.WSC.Micro.Family.V2.Controllers
                 {
                     using (FamilyOperation opration = new FamilyOperation())
                     {
-                        returnParam = opration.Reservation(MSISDN, "en", Email, process);
+                        returnParam = opration.Reservation(MSISDN,Email, process);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "Reservation");
                         //   // return returnParam;
@@ -534,17 +535,17 @@ namespace LP.WSC.Micro.Family.V2.Controllers
                             new IOTDvice
                             {
                                 Count=1,
-                                Price=1800
+                                Price=IoTDevicesPricing
                             },
                             new IOTDvice
                             {
                               Count=2,
-                              Price=3600
+                              Price=(IoTDevicesPricing)*2
                             },
                             new IOTDvice
                             {
                               Count=3,
-                              Price=5700
+                              Price=(IoTDevicesPricing)*3
                             }
                         };
 
@@ -611,6 +612,6 @@ namespace LP.WSC.Micro.Family.V2.Controllers
             }
         }
 
-
+      
     }
 }

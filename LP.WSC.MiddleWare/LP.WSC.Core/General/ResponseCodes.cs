@@ -2224,6 +2224,10 @@ namespace LP.WSC.Core.General
         [Description("only 50% of your Credit can be transferred to other number.")]
         [WSCEnumAttribute("-7105")]
         HalfOfBalanceExceeded,
+
+        [Description("the selected number has no scheduled auto recharge.")]
+        [WSCEnumAttribute("-7106")]
+        NoScheduledAutoRecharge,
     }
 
     public class ValidationMsg
