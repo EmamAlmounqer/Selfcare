@@ -1180,11 +1180,38 @@ namespace LP.WSC.Core.Utilites
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 break;
+                            case (int)FlowStatusFlags.IoTPaymentCompleted:
+                                Booked_Numbers IoTnumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");
+                                //ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                                if (IoTnumber != null && IoTnumber.ServicePayment != null)
+                                {
+                                    //if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ServicePaymentId == IoTpayment.ID)))
+                                    //    flowStatusFlags.Add(item.FlagsName, true);
+                                    //else
+                                    //    flowStatusFlags.Add(item.FlagsName, false);
+                                    if (IoTnumber.ServicePayment.Status == (int)PaymentStatus.PaymentConfirmed)
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                break;
 
                             case (int)FlowStatusFlags.HasCompletedFamilyActivation:
+                                if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "1" || p.ProductCode == "2"))
+                                    || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now && (p.Booked_Numbers.ProductCode == "1" || p.Booked_Numbers.ProductCode == "2")))
+                                    && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1) >= 1))
+                                    //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                else
+                                    flowStatusFlags.Add(item.FlagsName, true);
 
-                                if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.BookingStatus == 0 && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
-                                    || (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
+                                break;
+                            case (int)FlowStatusFlags.HasCompletedIoTActivation:
+                                if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                    && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) >= 1)))
+                                    //|| (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) + db.Access.Count(p => p.RegID == RegId && p.Booked_Numbers.BookingStatus == 1)) <= 1)
                                     flowStatusFlags.Add(item.FlagsName, false);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, true);
@@ -2148,6 +2175,10 @@ namespace LP.WSC.Core.Utilites
         FamilyUsingAbsher = 32,
         [EnumMember]
         HasCompletedFamilyActivation = 33,
+        [EnumMember]
+        HasCompletedIoTActivation = 34,
+        [EnumMember]
+        IoTPaymentCompleted = 35
 
 
     }
@@ -2808,6 +2839,7 @@ namespace LP.WSC.Core.Utilites
         Booster,
         Roaming,
         HibernateCharge,
+        Other
     }
     public enum ePaymentMethod
     {

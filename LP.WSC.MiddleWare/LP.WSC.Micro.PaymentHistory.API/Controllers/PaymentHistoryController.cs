@@ -35,7 +35,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                 {
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
-                        // returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+                        //returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
                         returnParam = new PaymentTransactionsLogs
                         {
                             PaymentTransaction = new List<PaymentTransactions> {
@@ -45,16 +45,15 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                                    Datetime= "2016-05-17T21:00:00Z",
                                    PaymentMethod= "CreditCard",
                                    ServiceType= "Roaming plan",
-                                   ServiceTypeDetails= new ServiceTypeDetails{
+                                   ServiceTypeDetails= new List<ServiceTypeDetails>(){ new  ServiceTypeDetails(){
                                        Name="CS.RoamBundle_ER_1GB_7D",
                                        Type= "DATA-ROM",
                                        Unit= "bytes",
                                        Value= 1073741824
 
 
-                                   },
+                                   } },
                                    TransactionGroupingKey= null,
-
 
                                 }, new PaymentTransactions
                                 {
@@ -62,7 +61,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                                    Datetime= "2016-05-17T21:00:00Z",
                                    PaymentMethod= "CreditCard",
                                    ServiceType= "Booster",
-                                   ServiceTypeDetails= new ServiceTypeDetails{
+                                   ServiceTypeDetails= new List<ServiceTypeDetails>(){new ServiceTypeDetails{
                                        Name="CS.Booster_LocalMin_50",
                                        Type= "VOICE-LCL",
                                        Unit= "VOICE-LCL",
@@ -70,7 +69,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
 
 
 
-                                   },
+                                   } },
                                    TransactionGroupingKey= null,
                                 },
                             },
@@ -139,7 +138,7 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                 {
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
-                       returnParam = opration.GetSpendingTransactions(fromDate, toDate, MSISDN);
+                        returnParam = opration.GetSpendingTransactions(fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetSpendingTransactions");
                         //  return returnParam;
@@ -195,9 +194,11 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
                         returnParam = new ResponseResult();//opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+
+                        returnParam.IsSuccess = opration.GenerateAccountHistoryStatementPDF(fromDate, toDate, MSISDN);
                         returnParam.IsSuccess = true;
-                        returnParam.SuccessMessage = "Success";
-                        returnParam.Code = 8;
+                        returnParam.SuccessMessage = returnParam.IsSuccess ? "Success" : "Mesh Success";
+                        returnParam.Code = returnParam.IsSuccess ? 8 : -8;
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
                         //return returnParam;

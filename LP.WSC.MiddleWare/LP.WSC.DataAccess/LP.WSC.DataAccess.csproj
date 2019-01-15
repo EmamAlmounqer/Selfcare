@@ -171,6 +171,21 @@
     <Compile Include="CreditTransferLog.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="CreditTransferModel.Context.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CreditTransferModel.Context.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CreditTransferModel.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CreditTransferModel.tt</DependentUpon>
+    </Compile>
+    <Compile Include="CreditTransferModel.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>CreditTransferModel.edmx</DependentUpon>
+    </Compile>
     <Compile Include="CRM_LogTransaction.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -228,6 +243,9 @@
     <Compile Include="DWHJobMoniter.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="DWH_Events.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ExchangePricePlan.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
@@ -237,7 +255,16 @@
     <Compile Include="GetCallHistory_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
+    <Compile Include="GetCreditTransferTransactions_Result.cs">
+      <DependentUpon>CreditTransferModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="GetDataUsage_Result.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetEventCharges.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetEventCharges_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetInternationalCalls_Result.cs">
@@ -271,6 +298,9 @@
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="GetSMSHistory_Result.cs">
+      <DependentUpon>_DWHStagingData.tt</DependentUpon>
+    </Compile>
+    <Compile Include="GetVoucherRefills_Result.cs">
       <DependentUpon>_DWHStagingData.tt</DependentUpon>
     </Compile>
     <Compile Include="HDPAllowedPhoneNo.cs">
@@ -678,6 +708,13 @@
     <None Include="App.Config">
       <SubType>Designer</SubType>
     </None>
+    <EntityDeploy Include="CreditTransferModel.edmx">
+      <Generator>EntityModelCodeGenerator</Generator>
+      <LastGenOutput>CreditTransferModel.Designer.cs</LastGenOutput>
+    </EntityDeploy>
+    <None Include="CreditTransferModel.edmx.diagram">
+      <DependentUpon>CreditTransferModel.edmx</DependentUpon>
+    </None>
     <None Include="packages.config" />
     <EntityDeploy Include="_DWHStagingData.edmx">
       <Generator>EntityModelCodeGenerator</Generator>
@@ -695,6 +732,16 @@
     </None>
   </ItemGroup>
   <ItemGroup>
+    <Content Include="CreditTransferModel.Context.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CreditTransferModel.edmx</DependentUpon>
+      <LastGenOutput>CreditTransferModel.Context.cs</LastGenOutput>
+    </Content>
+    <Content Include="CreditTransferModel.tt">
+      <Generator>TextTemplatingFileGenerator</Generator>
+      <DependentUpon>CreditTransferModel.edmx</DependentUpon>
+      <LastGenOutput>CreditTransferModel.cs</LastGenOutput>
+    </Content>
     <Content Include="WSCModel.Context.tt">
       <Generator>TextTemplatingFileGenerator</Generator>
       <DependentUpon>WSCModel.edmx</DependentUpon>

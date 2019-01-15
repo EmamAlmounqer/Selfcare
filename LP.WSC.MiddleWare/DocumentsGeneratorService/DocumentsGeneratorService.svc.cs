@@ -4,10 +4,10 @@ namespace DocumentsGeneratorService
 {
     public class DocumentsGeneratorService : IDocumentsGeneratorService
     {
-        public AccountStatementResponse AccountStatementPDF(AccountStatementRequest accountStatementRequest)
+        public AccountStatementResponse AccountStatementPDF(AccountStatementData accountStatementData)
         {
             AccountStatementPDF documentGenerator = new AccountStatementPDF();
-            return documentGenerator.AccountStatement(accountStatementRequest);
+            return documentGenerator.AccountStatement(accountStatementData);
         }
 
 

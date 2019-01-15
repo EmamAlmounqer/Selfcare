@@ -338,12 +338,12 @@ namespace LP.WSC.Micro.ExternalApis
                                 {
                                     int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
                                     servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                                    if (servicePayment != null)
-                                    {
-                                        SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
-                                    }
+                                if (servicePayment != null)
+                                {
+                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
                                 }
                             }
+                        }
                         }
 
                         responseCode = 0;
@@ -415,7 +415,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                     VanityLevels vanitydetails = new VanityLevels();
                     if (number.VanityLevelId.HasValue)
-                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
+                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == number.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), number.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = number.ReservationTime.ToWSCFormat();
@@ -478,7 +478,7 @@ namespace LP.WSC.Micro.ExternalApis
                     Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
                     VanityLevels vanitydetails = new VanityLevels();
                     if (access.Booked_Numbers.VanityLevelId.HasValue)
-                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == access.Booked_Numbers.VanityLevelId).FirstOrDefault();
+                        vanitydetails = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.Id == access.Booked_Numbers.VanityLevelId).FirstOrDefault();
                     LP.WSC.Core.Utilites.ReservationType status = (ReservationType)Enum.Parse(typeof(ReservationType), access.Booked_Numbers.ReservationStatus.ToString());
                     string reservationDate = string.Empty;
                     reservationDate = access.Booked_Numbers.ReservationTime.ToWSCFormat();
@@ -978,7 +978,7 @@ namespace LP.WSC.Micro.ExternalApis
                     number.BookingStatus = 1;
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
-                   
+                    
                     var threshold = db.Threshold.FirstOrDefault(x => x.RegId == number.RegId && x.TypeID == 3);
 
                     if (threshold != null)

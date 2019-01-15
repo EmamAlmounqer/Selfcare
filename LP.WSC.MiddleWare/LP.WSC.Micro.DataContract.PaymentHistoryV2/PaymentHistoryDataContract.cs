@@ -93,11 +93,13 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public double Amount { set; get; }
         [DataMember]
+        public double VAT { get { return Amount / 1.05; } }
+        [DataMember]
         public string Datetime { set; get; }
         [DataMember]
         public string ServiceType { get; set; }
         [DataMember]
-        public ServiceTypeDetails ServiceTypeDetails { get; set; }
+        public List<ServiceTypeDetails> ServiceTypeDetails { get; set; }
         [DataMember]
         public string TransactionGroupingKey { get; set; }
     }

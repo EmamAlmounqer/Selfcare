@@ -468,7 +468,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
 
 
-                            var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1,BookedNumberId= Booked_Numbers.ID };
+                    var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = Booked_Numbers.ID };
                             userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                             userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                             {
@@ -481,22 +481,22 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
                             response = 0;
                             resultFinal = true;
-                        }
-                //        else
-                //        {
+                    //}
+                    //else
+                    //{
 
-                //            response = -2;
-                //            resultFinal = false;
-                //        }
+                    //    response = -2;
+                    //    resultFinal = false;
+                    //}
 
-                //    }
-                //    else
-                //    {
-                //        response = -3;
-                //        resultFinal = false;
+                    //}
+                    //else
+                    //{
+                    //    response = -3;
+                    //    resultFinal = false;
 
-                //    }
-                //}
+                    //}
+                }
                 else
                 {
                     response = -5;
@@ -721,7 +721,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
-                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ( (x.ReservationStatus == 3 && x.BookingExpiryDate>DateTime.Now)|| x.BookingStatus==1));
+                var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && ((x.ReservationStatus == 3 && x.BookingExpiryDate > DateTime.Now) || x.BookingStatus == 1));
                
                 if (RegIdForMSISDN == null)
                 {

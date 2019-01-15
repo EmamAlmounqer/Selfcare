@@ -4,6 +4,7 @@ using System.Linq;
 using LP.WSC.Core.SessionsManagement;
 using System.Text.RegularExpressions;
 using System.Runtime.Remoting.Messaging;
+using System.Collections.Generic;
 
 namespace LP.WSC.Micro.NBO.AvailableNumbers
 {
@@ -20,6 +21,13 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 HttpClientContext.Add("ResponseCode", "9");
+            }
+
+            using (DataAccess.WSCEntities context = new DataAccess.WSCEntities())
+            {
+                List<string> vanityLevelIDsList = vanityLevelIDs.Split(',').ToList();
+                vanityLevelIDs = string.Join(", ", context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.Id.ToString())).Select(v => v.VanityID.ToString()));
+                //context.VanityLevels.Where(v => vanityLevelIDsList.Contains(v.Id.ToString())).Select(v => v.VanityID.ToString()).ToList();
             }
             NumberManager NumberManagerObj = new NumberManager();
             foreach (var numbers in NumberManagerObj.GetAvailableNumbers(pageSize,vanityLevelIDs, pageNumber).OrderByDescending(x => x.VanityLevel).ToList())

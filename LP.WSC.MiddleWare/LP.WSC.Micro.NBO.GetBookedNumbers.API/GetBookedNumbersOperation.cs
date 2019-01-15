@@ -372,18 +372,27 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
             {
                 StatusResult = (int)NumberBookingStatus.Initial;
             }
-            if (booked_numbers.ReservationStatus == (int)ReservationType.commit)
+            else if (booked_numbers.ReservationStatus == (int)ReservationType.commit)
             {
                 StatusResult = (int)NumberBookingStatus.Committed;
             }
-            if (booked_numbers.ReservationStatus == (int)ReservationType.cancel)
+            else if (booked_numbers.ReservationStatus == (int)ReservationType.cancel)
             {
                 StatusResult = (int)NumberBookingStatus.Canceled;
             }
-            if (booked_numbers.ReservationStatus == (int)ReservationType.autoCancel)
+            else if (booked_numbers.ReservationStatus == (int)ReservationType.autoCancel)
             {
                 StatusResult = (int)NumberBookingStatus.AutoCanceled;
             }
+            else if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeForzen) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCooling) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCold))
+            {
+                StatusResult = (int)NumberBookingStatus.Frozen;
+            }
+            else if (booked_numbers.ReservationStatus == (int)ReservationType.Termination && booked_numbers.BookingStatus == 1)
+            {
+                StatusResult = (int)NumberBookingStatus.Terminated;
+            }
+
             if (booked_numbers.ReservationStatus == (int)ReservationType.commit && booked_numbers.BookingStatus == 1)
             {
                 if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), subscribtionDetails.blocked) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.blocked), NobillCommunicator.VMNobillAPIs.blocked.notBlocked))
@@ -411,23 +420,14 @@ namespace LP.WSC.Micro.NBO.GetBookedNumbers.API
                     }
                 }
             }
-
-            if (Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeForzen) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCooling) || Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), subscribtionDetails.status) == Enum.GetName(typeof(NobillCommunicator.VMNobillAPIs.status), NobillCommunicator.VMNobillAPIs.status.activeCold))
-            {
-                StatusResult = (int)NumberBookingStatus.Frozen;
-            }
-            if (booked_numbers.ReservationStatus == (int)ReservationType.Termination && booked_numbers.BookingStatus == 1)
-            {
-                StatusResult = (int)NumberBookingStatus.Terminated;
-            }
-            if (booked_numbers.ReservationStatus == (int)ReservationType.MNPInitial)
-            {
-                StatusResult = (int)NumberBookingStatus.InitialMNP;
-            }
-            if (booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
-            {
-                StatusResult = (int)NumberBookingStatus.InitialNChange;
-            }
+            //if (booked_numbers.ReservationStatus == (int)ReservationType.MNPInitial)
+            //{
+            //    StatusResult = (int)NumberBookingStatus.InitialMNP;
+            //}
+            //if (booked_numbers.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
+            //{
+            //    StatusResult = (int)NumberBookingStatus.InitialNChange;
+            //}
             return StatusResult;
         }
 

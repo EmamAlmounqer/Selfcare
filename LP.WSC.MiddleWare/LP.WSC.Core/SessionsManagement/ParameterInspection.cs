@@ -150,7 +150,8 @@ private string NotificationAPIs = System.Configuration.ConfigurationManager.AppS
                         postEventData.EventParam.Add(new EventParam() { Name = "Latitude", Value = HttpClientContext.Get("Latitude") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DP_Verification_VVIP_URL")))
                         postEventData.EventParam.Add(new EventParam() { Name = "DP_Verification_VVIP_URL", Value = HttpClientContext.Get("DP_Verification_VVIP_URL") });
-
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("DocumentId")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "DocumentId", Value = HttpClientContext.Get("DocumentId") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                      {
                          ResponseCode = HttpClientContext.Get("ResponseCode");

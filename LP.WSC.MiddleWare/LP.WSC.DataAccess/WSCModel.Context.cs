@@ -200,5 +200,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<Access> Access { get; set; }
+        public virtual DbSet<DWH_Events> DWH_Events { get; set; }
     }
 }
