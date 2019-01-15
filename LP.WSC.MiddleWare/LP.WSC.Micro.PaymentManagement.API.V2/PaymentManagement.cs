@@ -38,7 +38,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
             SubmitFamilyTransactionOnlinePaymentResult paymentonetimeresults = new SubmitFamilyTransactionOnlinePaymentResult();
             decimal amount = 0;
             PaymentsManagement paymentsmanagement = new PaymentsManagement();
-            string SimsList = string.Empty;
+            string SimsList = "Payment For ";
             POPlanServices planServices = new POPlanServices();
             List<Service> Services = null;
             ResultCode resultCode = null;
@@ -98,7 +98,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
 
                         foreach (FamilySimCard sim in cartResponse.SimCards)
                         {
-                            SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance + (sim.DevicePrice > 0 ? (" -DevicePrice " + sim.DevicePrice) : "");
+                            SimsList += "--" + sim.MSISDN;
 
                             if (sim.Allowance != 0)
                             {
