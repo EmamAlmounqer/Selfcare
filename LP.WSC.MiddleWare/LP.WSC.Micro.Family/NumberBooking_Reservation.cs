@@ -460,9 +460,28 @@ namespace LP.WSC.Micro.Family
             db.Booked_Numbers.Add(booked_numbers);
            
             db.SaveChanges();
-          
 
-           
+            var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus==3 || x.ReservationStatus == 1));
+            if (chickIfHavePrimaryNumber == false) { 
+            IRestResponse response = null;
+            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseSetPrimaryURL"]);
+            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveSetPrimaryApiURL"], Method.POST);
+            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
+
+
+            response = client1.Execute(request);
+
+            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+            }
+
             if (int.Parse(accessRegid) != registration.ID)
             {
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;

@@ -110,7 +110,7 @@ namespace LP.WSC.Micro.Customer.API
                         Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
-                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID || regID == x.RegID);
+                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && regID == x.RegID);
                        
                         NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
                         //numberwithfamilyDetails.RelatedNumber = numbers;

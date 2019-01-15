@@ -17,12 +17,12 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Booked_Numbers()
         {
-            this.Access = new HashSet<Access>();
             this.DeliveryRequest = new HashSet<DeliveryRequest>();
             this.LostSIMsLogs = new HashSet<LostSIMsLogs>();
             this.MNPStaging = new HashSet<MNPStaging>();
             this.ShipmentDetails = new HashSet<ShipmentDetails>();
             this.Threshold = new HashSet<Threshold>();
+            this.Access = new HashSet<Access>();
         }
     
         public int ID { get; set; }
@@ -68,8 +68,6 @@ namespace LP.WSC.DataAccess
         public string ProductCode { get; set; }
         public string DeviceIdentifier { get; set; }
     
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Access> Access { get; set; }
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }
         public virtual BookingStatus BookingStatus1 { get; set; }
@@ -93,5 +91,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<ShipmentDetails> ShipmentDetails { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<Threshold> Threshold { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Access> Access { get; set; }
     }
 }

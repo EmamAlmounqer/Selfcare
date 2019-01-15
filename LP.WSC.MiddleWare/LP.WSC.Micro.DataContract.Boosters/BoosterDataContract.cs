@@ -115,4 +115,13 @@ namespace LP.WSC.Micro.DataContract.Boosters
         [DataMember]
         public double Amount { set; get; }
     }
+
+
+    [Serializable]
+    [DataContract]
+    public class BoosterExpieryDateResponse : ReturnResponse
+    {
+        [DataMember]
+        public string BoosterValidity { set; get; }
+    }
 }

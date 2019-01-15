@@ -104,93 +104,142 @@ namespace LP.WSC.Micro.Family
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
             booleanResult result = new booleanResult();
+            RegexUtilities regUtil = new RegexUtilities();
             using (WSCEntities db = new WSCEntities())
             {
                 try
                 {
+                  
+                        string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                        string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                        int FatherRegidInt = int.Parse(FatherRegid);
+                        var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
+                        var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
+                        var checkEmailRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
+                        POPlanServices cleint = new POPlanServices();
+                        var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
+                        var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
+                        List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+                        Dictionary<string, string> customerDetails = new Dictionary<string, string>();
+                        customerDetails["FamilyMember"] = "true";
+                        productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                        string familyProduct = productList.FirstOrDefault().ProductCode.ToString();    //geting the product code for the family member
 
 
-                    string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                    string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                    int FatherRegidInt = int.Parse(FatherRegid);
-                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
-                    var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
-
-                    POPlanServices cleint = new POPlanServices();
-                    var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
-                    var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
-                    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                    Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-                    customerDetails["FamilyMember"] = "true";
-                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                    string familyProduct = productList.FirstOrDefault().ProductCode.ToString();    //geting the product code for the family member
-
-
-                    if (Category == null)
-                    {
-                        if (checkEmail != null)
+                        if (Category == null)
                         {
-
-                            //if this email exist and the product code is two and he has no coomit numbr we can use 
-
-                            if ((!db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
-                            || !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
+                            if (checkEmail != null || checkEmailRegistration!=null)
                             {
-                                checkEmail.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-                                checkEmail.Email = Email;
-                                checkEmail.Registration.CustomerID = FatherRegistration.CustomerID;
-                                db.Registration.Add(reg);
+                               
+
+
+                                //if this email exist and the product code is two and he has no coomit numbr we can use 
+
+                                //if ((!db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
+                                //|| !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
+                                //{
+                                //    checkEmail.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                //    checkEmail.Email = Email;
+                                //    checkEmail.Registration.CustomerID = FatherRegistration.CustomerID;
+                                //    db.Registration.Add(reg);
+                                //}
+
+                                result.Response = validationMsg[ResponseCode.registeredEmail].Result;
+                                return result;
+
+                               
+
                             }
 
-                            result.Response = validationMsg[ResponseCode.registeredEmail].Result;
-                            return result;
-
-                        }
-
-                        else
-                        {
-
-                            reg = db.Registration.FirstOrDefault(x => x.Email == Email);
-                            if (reg == null)
+                            else
                             {
 
-                                reg = new Registration()
+                            if (!regUtil.IsValidEmail(Email))
+                            {
+                                result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                                //logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                                return result;
+                            }
+
+                            IRestResponse response = null;
+                            RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCheckURL"]);
+                            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CheckApiURL"], Method.POST);
+                            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            request.AddHeader("Channelid", ChannelID);
+                            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                            request.AddParameter("Email", Email, ParameterType.QueryString);
+
+                            response = client1.Execute(request);
+
+                            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                            Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
+                            if (checkResponse.ErrorCode == "-3")
+                            {
+
+                                reg = db.Registration.FirstOrDefault(x => x.Email == Email);
+                                if (reg == null)
                                 {
-                                    Email = Email,
-                                    AcountStatus = (int)StatusCode.RegisteredInWSC,
-                                    DateTime = DateTime.Now,
-                                    IsActive = true,
-                                    ChannelID = ChannelID,
-                                    ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
 
-                                };
+                                    reg = new Registration()
+                                    {
+                                        Email = Email,
+                                        AcountStatus = (int)StatusCode.RegisteredInWSC,
+                                        DateTime = DateTime.Now,
+                                        IsActive = true,
+                                        ChannelID = ChannelID,
+                                        ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
 
-                                reg.CustomerID = FatherRegistration.CustomerID;
-                                db.Registration.Add(reg);
+                                    };
+
+                                    reg.CustomerID = FatherRegistration.CustomerID;
+                                    db.Registration.Add(reg);
+                                }
+                                else
+                                {
+
+
+                              
+
+                                    reg.Email = Email;
+                                    reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
+                                    reg.DateTime = DateTime.Now;
+                                    reg.IsActive = true;
+                                    reg.ChannelID = ChannelID;
+                                    reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                                    reg.CustomerID = FatherRegistration.CustomerID;
+                                }
+
+                                db.SaveChanges();
+                                RegistarionId = reg.ID;
+
                             }
                             else
                             {
-                                reg.Email = Email;
-                                reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
-                                reg.DateTime = DateTime.Now;
-                                reg.IsActive = true;
-                                reg.ChannelID = ChannelID;
-                                reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-                                reg.CustomerID = FatherRegistration.CustomerID;
-
+                                result.Response.Code = int.Parse(checkResponse.ErrorCode);
+                                result.Response.ErrorMessage = checkResponse.ErrorMessage;
+                                result.Response.IsSuccess = false;
+                                return result;
                             }
 
-                            db.SaveChanges();
-                            RegistarionId = reg.ID;
+                            
                         }
+                            
 
                     }
-                    else
-                    {
-                        result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
-                        return result;
+                        else
+                        {
+                            result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
+                            return result;
+                        }
                     }
-                }
+                   
+                
                 catch (Exception ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
@@ -426,12 +475,12 @@ namespace LP.WSC.Micro.Family
                     else
                     {
                         List<int> numbersforAccess = db.Access.Where(z => z.RegID == FatherRegidInt).Select(b => b.BookedNumberID).ToList();
-                        List<Booked_Numbers> numbersWitheAcces = db.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
-                        List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(x => x.RegId == FatherRegidInt && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
-                        if (numbersWitheAcces.Count > 0)
-                        {
-                            Numbers.AddRange(numbersWitheAcces);
-                        }
+                       // List<Booked_Numbers> numbersWitheAcces = db.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(x => x.RegId == bookedNumberId.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        //if (numbersWitheAcces.Count > 0)
+                        //{
+                           // Numbers.AddRange(numbersWitheAcces);
+                       // }
 
 
                         foreach (Booked_Numbers number in Numbers)

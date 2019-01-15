@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     vanity = context.VanityLevels.Include("VanityLevelPromotions").Where(v => v.VanityID == number.VanityLevelId).FirstOrDefault();
                     UserSelectedAddOns userAddon = new UserSelectedAddOns();
                     UserSelectedAddOnsDetails userAddonDetails = null;
-                    userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2);
+                    userAddon = context.UserSelectedAddOns.FirstOrDefault(x => x.RegID == number.RegId && x.ProcessID == 2 && number.ID==x.BookedNumberId);
                     if (userAddon != null)
                     {
                         userAddonDetails = context.UserSelectedAddOnsDetails.FirstOrDefault(x => x.UserSelectedAddOnID == userAddon.ID);
