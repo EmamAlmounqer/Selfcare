@@ -467,7 +467,7 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
 
         [Route("ExpieryDate")]
         [HttpGet]
-        public BoosterExpieryDateResponse ExpieryDate(string MSISDN)
+        public BoosterExpieryDateResponse ExpieryDate(string boosterId, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
@@ -480,7 +480,7 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                 {
                     using (BoosterOperation opration = new BoosterOperation())
                     {
-                        returnParam = opration.ExpieryDate(MSISDN);
+                        returnParam = opration.ExpieryDate(boosterId,MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetUpSellingBooster");
                         //  return returnParam;
