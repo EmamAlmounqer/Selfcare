@@ -123,6 +123,40 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     [Serializable]
     [DataContract]
+    public class CurrentPlansResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<SubscriptionPlan> SubscriptionPlans { set; get; }
+        [DataMember]
+        public decimal PackagePrice { get; set; }
+        [DataMember]
+        public decimal NextRenewalPackagePrice { get; set; }
+        [DataMember]
+        public bool IsPlanPaused { get; set; }
+        [DataMember]
+        public int LimitedSpeedBalance { get; set; }
+        [DataMember]
+        public bool IsLimitedSpeed { get; set; }
+        [DataMember]
+        public string AutoResumePlanDate { get; set; }
+        [DataMember]
+        public string PlanPauseStartDate { get; set; }
+        [DataMember]
+        public int PlanVanity { get; set; }
+        [DataMember]
+        public int ProductCode { get; set; }
+        [DataMember]
+        public int RenewalStatus { get; set; }
+        [DataMember]
+        public string planReset { get; set; }
+        [DataMember]
+        public string expieryDates { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
     public class AvailablePlansResponse : ReturnResponse
     {
         [DataMember]

@@ -5,7 +5,6 @@
     <!-- Diagram content (shape and connector positions) -->
     <edmx:Diagrams>
       <Diagram DiagramId="65062a897dc24a53a0d2079f226f9e29" Name="Diagram1">
-        <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="18" PointY="68.875" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.AccessOption" Width="1.5" PointX="13.5" PointY="57.25" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.AccessType" Width="1.5" PointX="15.75" PointY="57.125" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.AccountStatementHistory" Width="1.5" PointX="9.75" PointY="47" IsExpanded="true" />
@@ -177,8 +176,6 @@
         <EntityTypeShape EntityType="WSCModel.RegLogDetails" Width="1.5" PointX="26.75" PointY="3.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.Temp_ActiveSIMCAS_BL" Width="1.5" PointX="26.75" PointY="7.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.WSCAPISession_19April" Width="1.5" PointX="26.75" PointY="10.75" IsExpanded="true" />
-        <AssociationConnector Association="WSCModel.FK_Access_AccessType" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_Access_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" ManuallyRouted="false" />
@@ -271,7 +268,6 @@
         <AssociationConnector Association="WSCModel.CourierProvince" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.AccessTypeOptions" ManuallyRouted="false" />
         <EntityTypeShape EntityType="WSCModel.Booked_Numbers" Width="1.5" PointX="18.75" PointY="76.5" />
-        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_BookingStatus" />
         <AssociationConnector Association="WSCModel.FK_Booked_Numbers_City" />
@@ -295,6 +291,10 @@
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
         <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="27.375" PointY="13.75" />
+        <EntityTypeShape EntityType="WSCModel.Access" Width="1.5" PointX="24" PointY="74.875" />
+        <AssociationConnector Association="WSCModel.FK_Access_AccessType" />
+        <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
+        <AssociationConnector Association="WSCModel.FK_Access_Registration" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

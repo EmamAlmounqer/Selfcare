@@ -89,7 +89,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
             }
         }
         [Route("DismissNotification")]
-        [HttpGet]
+        [HttpPost]
         public booleanResult DismissNotification(int notificationID)
         {
             var outParam = new Dictionary<string, object>();

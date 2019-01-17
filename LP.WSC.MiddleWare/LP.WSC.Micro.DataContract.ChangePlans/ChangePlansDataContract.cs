@@ -27,4 +27,24 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
         [DataMember]
         public double Amount { set; get; }
     }
+    [Serializable]
+    [DataContract]
+    public class booleanResult : ReturnResponse
+    {
+        [DataMember]
+        public bool Transformation { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class RefundResponse : ReturnResponse
+    {
+        [DataMember]
+        public double newPlanPrice { set; get; }
+
+        [DataMember]
+        public double RefundAmount { set; get; }
+        [DataMember]
+        public double WalletNeededBalance { set; get; }
+    }
 }
