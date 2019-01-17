@@ -15,7 +15,7 @@ using System.Web.Hosting;
 
 namespace DocumentsGenerator
 {
-    public class AccountStatementPDF
+    public class AccountStatementPDF : PdfPageEventHelper
     {
         private static string _footerImg = ConfigurationManager.AppSettings["footerImg"];
         private static string _emailIcon = ConfigurationManager.AppSettings["emailIcon"];
@@ -66,6 +66,8 @@ namespace DocumentsGenerator
             Document document = new Document(new iTextSharp.text.Rectangle(288f, 144f), 0, 0, 0, 0);
             memory = new MemoryStream();
             PdfWriter writer = PdfWriter.GetInstance(document, memory);
+            PageEventHelper pageEventHelper = new PageEventHelper();
+            writer.PageEvent = pageEventHelper;
 
             document.SetMargins(0, 0, 0, 20);
             document.SetPageSize(iTextSharp.text.PageSize.A4);
@@ -337,27 +339,69 @@ namespace DocumentsGenerator
                 DataTBL.AddCell(emptyspace20);
 
 
-                PdfPCell PaymentsVatCell = new PdfPCell(new Phrase("Payments (Including Vat) ", Head));
+                PdfPCell PaymentsVatCell = new PdfPCell(new Phrase("Payments (Including VAT) ", Head));
                 PaymentsVatCell.Colspan = 5;
                 PaymentsVatCell.PaddingLeft = 40f;
                 PaymentsVatCell.VerticalAlignment = Element.ALIGN_TOP;
                 PaymentsVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 PaymentsVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                PaymentsVatCell.PaddingBottom = 10f;
                 DataTBL.AddCell(PaymentsVatCell);
+
+
+                #region ---------Payments Data---------- 
+                double TotalVatInc = 0;
+                double TotalVatExc = 0;
+                double vatAmount = 0;
+                foreach (PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount > 0))
+                {
+                    PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                    PaymentDate.Colspan = 1;
+                    PaymentDate.PaddingLeft = 60f;
+                    PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
+                    PaymentDate.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    PaymentDate.HorizontalAlignment = Element.ALIGN_LEFT;
+                    DataTBL.AddCell(PaymentDate);
+
+                    PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
+                    PaymentDetails.Colspan = 3;
+                    PaymentDetails.PaddingLeft = 5f;
+                    PaymentDetails.VerticalAlignment = Element.ALIGN_TOP;
+                    PaymentDetails.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    PaymentDetails.HorizontalAlignment = Element.ALIGN_LEFT;
+                    DataTBL.AddCell(PaymentDetails);
+
+
+                    PdfPCell PaymentAmount = new PdfPCell(new Phrase(record.Amount.ToString("#,##0.00"), infoFont));
+                    PaymentAmount.Colspan = 1;
+                    PaymentAmount.PaddingRight = 5f;
+                    PaymentAmount.VerticalAlignment = Element.ALIGN_TOP;
+                    PaymentAmount.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    PaymentAmount.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    DataTBL.AddCell(PaymentAmount);
+
+                    TotalVatInc += record.Amount;
+                    vatAmount += record.VAT;
+                    TotalVatExc += record.Amount - record.VAT;
+                }
+
+                #endregion ---------Payments Data---------- 
 
 
                 PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase("Total Payments (Including VAT) ", Head));
                 totalPaymentsVatCell.Colspan = 3;
                 totalPaymentsVatCell.PaddingLeft = 40f;
+                totalPaymentsVatCell.PaddingTop = 10f;
                 totalPaymentsVatCell.VerticalAlignment = Element.ALIGN_TOP;
                 totalPaymentsVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 totalPaymentsVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
                 DataTBL.AddCell(totalPaymentsVatCell);
 
 
-                PdfPCell totalPaymentsVatAmountCell = new PdfPCell(new Phrase("0.00", Head));
+                PdfPCell totalPaymentsVatAmountCell = new PdfPCell(new Phrase(TotalVatInc.ToString("#,##0.00"), Head));
                 totalPaymentsVatAmountCell.Colspan = 2;
                 totalPaymentsVatAmountCell.PaddingRight = 5f;
+                totalPaymentsVatAmountCell.PaddingTop = 10f;
                 totalPaymentsVatAmountCell.VerticalAlignment = Element.ALIGN_TOP;
                 totalPaymentsVatAmountCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 totalPaymentsVatAmountCell.HorizontalAlignment = Element.ALIGN_RIGHT;
@@ -373,7 +417,7 @@ namespace DocumentsGenerator
                 DataTBL.AddCell(VatCell);
 
 
-                PdfPCell VATAmountCell = new PdfPCell(new Phrase("0.00", Head));
+                PdfPCell VATAmountCell = new PdfPCell(new Phrase(vatAmount.ToString("#,##0.00"), Head));
                 VATAmountCell.Colspan = 2;
                 VATAmountCell.PaddingRight = 5f;
                 VATAmountCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -392,7 +436,7 @@ namespace DocumentsGenerator
                 DataTBL.AddCell(totalPaymentsCell);
 
 
-                PdfPCell totalPaymentsAmountCell = new PdfPCell(new Phrase("0.00", Head));
+                PdfPCell totalPaymentsAmountCell = new PdfPCell(new Phrase(TotalVatExc.ToString("#,##0.00"), Head));
                 totalPaymentsAmountCell.Colspan = 2;
                 totalPaymentsAmountCell.PaddingRight = 5f;
                 totalPaymentsAmountCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -400,7 +444,93 @@ namespace DocumentsGenerator
                 totalPaymentsAmountCell.HorizontalAlignment = Element.ALIGN_RIGHT;
                 DataTBL.AddCell(totalPaymentsAmountCell);
 
+                DataTBL.AddCell(emptyspace20);
 
+
+
+                PdfPCell ChargesVatCell = new PdfPCell(new Phrase("Charges ", Head));
+                ChargesVatCell.Colspan = 5;
+                ChargesVatCell.PaddingLeft = 40f;
+                ChargesVatCell.VerticalAlignment = Element.ALIGN_TOP;
+                ChargesVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                ChargesVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                ChargesVatCell.PaddingBottom = 10f;
+                DataTBL.AddCell(ChargesVatCell);
+
+
+                #region ---------Cahrges Data---------- 
+                double TotalChargesVatInc = 0;
+                //double TotalChargesVatExc = 0;
+                //double vatChargesAmount = 0;
+                foreach (PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount < 0))
+                {
+                    PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                    PaymentDate.Colspan = 1;
+                    PaymentDate.PaddingLeft = 60f;
+                    PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
+                    PaymentDate.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    PaymentDate.HorizontalAlignment = Element.ALIGN_LEFT;
+                    DataTBL.AddCell(PaymentDate);
+
+                    PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
+                    PaymentDetails.Colspan = 3;
+                    PaymentDetails.PaddingLeft = 5f;
+                    PaymentDetails.VerticalAlignment = Element.ALIGN_TOP;
+                    PaymentDetails.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    PaymentDetails.HorizontalAlignment = Element.ALIGN_LEFT;
+                    DataTBL.AddCell(PaymentDetails);
+
+
+                    PdfPCell PaymentAmount = new PdfPCell(new Phrase(record.Amount.ToString("#,##0.00"), infoFont));
+                    PaymentAmount.Colspan = 1;
+                    PaymentAmount.PaddingRight = 5f;
+                    PaymentAmount.VerticalAlignment = Element.ALIGN_TOP;
+                    PaymentAmount.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                    PaymentAmount.HorizontalAlignment = Element.ALIGN_RIGHT;
+                    DataTBL.AddCell(PaymentAmount);
+
+                    TotalChargesVatInc += record.Amount;
+                    //TotalChargesVatExc += record.VAT;
+                    //vatChargesAmount += record.Amount - record.VAT;
+                }
+
+
+                PdfPCell totalChargesCell = new PdfPCell(new Phrase("Total Charges", Head));
+                totalChargesCell.Colspan = 3;
+                totalChargesCell.PaddingLeft = 40f;
+                totalChargesCell.PaddingTop = 10f;
+                totalChargesCell.VerticalAlignment = Element.ALIGN_TOP;
+                totalChargesCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                totalChargesCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                DataTBL.AddCell(totalChargesCell);
+
+
+                PdfPCell totalCahrgesAmountCell = new PdfPCell(new Phrase(TotalChargesVatInc.ToString("#,##0.00"), Head));
+                totalCahrgesAmountCell.Colspan = 2;
+                totalCahrgesAmountCell.PaddingRight = 5f;
+                totalCahrgesAmountCell.PaddingTop = 10f;
+                totalCahrgesAmountCell.VerticalAlignment = Element.ALIGN_TOP;
+                totalCahrgesAmountCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                totalCahrgesAmountCell.HorizontalAlignment = Element.ALIGN_RIGHT;
+                DataTBL.AddCell(totalCahrgesAmountCell);
+                #endregion ---------Charges Data---------- 
+
+                DataTBL.AddCell(emptyspace20);
+
+                PdfPCell AccountEndDateCell = new PdfPCell(new Phrase("Account Balance " + $"{ dtEndDate.Day } { dtEndDate.ToString("MMM yyyy") }", Head));
+                AccountEndDateCell.Colspan = 3;
+                AccountEndDateCell.PaddingLeft = 40f;
+                AccountEndDateCell.VerticalAlignment = Element.ALIGN_TOP;
+                AccountEndDateCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                DataTBL.AddCell(AccountEndDateCell);
+
+                PdfPCell AccountEndBalanceCell = new PdfPCell(new Phrase(accountStatementData.EndingBalance.ToString(), Head));
+                AccountEndBalanceCell.Colspan = 2;
+                AccountEndBalanceCell.PaddingRight = 5f;
+                AccountEndBalanceCell.VerticalAlignment = Element.ALIGN_TOP;
+                AccountEndBalanceCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                AccountEndBalanceCell.HorizontalAlignment = Element.ALIGN_RIGHT;
+                DataTBL.AddCell(AccountEndBalanceCell);
 
                 document.Add(DataTBL);
                 //iTextSharp.text.Image emailImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_emailIcon));
@@ -457,217 +587,217 @@ namespace DocumentsGenerator
 
                 #endregion ---------Data----------
 
-                #region ---------Invoice Header----------
+                //#region ---------Invoice Header----------
 
-                PdfPTable invoiceHeaderTBL = new PdfPTable(6);
-                invoiceHeaderTBL.WidthPercentage = 100;
-                invoiceHeaderTBL.HorizontalAlignment = Element.ALIGN_CENTER;
-                invoiceHeaderTBL.SpacingBefore = 20f;
-                invoiceHeaderTBL.DefaultCell.BorderColor = BaseColor.WHITE;
-                PdfPCell itemDescriptionCell = new PdfPCell(new Phrase("ITEM DESCRIPTION", tableHeaderAndFooterFont));
-                itemDescriptionCell.BackgroundColor = new iTextSharp.text.BaseColor(0, 0, 0);
-                itemDescriptionCell.PaddingLeft = 40f;
-                itemDescriptionCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                itemDescriptionCell.HorizontalAlignment = Element.ALIGN_LEFT;
-                itemDescriptionCell.VerticalAlignment = Element.ALIGN_TOP;
-                itemDescriptionCell.PaddingBottom = 10f;
-                itemDescriptionCell.PaddingTop = 2f;
-                PdfPTable itemDescriptionTBL = new PdfPTable(1);
-                itemDescriptionTBL.AddCell(itemDescriptionCell);
-                PdfPCell itemDescriptionCellTBL = new PdfPCell(itemDescriptionTBL);
-                itemDescriptionCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                itemDescriptionCellTBL.Colspan = 4;
-                itemDescriptionCellTBL.PaddingBottom = 10f;
-                itemDescriptionCellTBL.PaddingTop = 2f;
+                //PdfPTable invoiceHeaderTBL = new PdfPTable(6);
+                //invoiceHeaderTBL.WidthPercentage = 100;
+                //invoiceHeaderTBL.HorizontalAlignment = Element.ALIGN_CENTER;
+                //invoiceHeaderTBL.SpacingBefore = 20f;
+                //invoiceHeaderTBL.DefaultCell.BorderColor = BaseColor.WHITE;
+                //PdfPCell itemDescriptionCell = new PdfPCell(new Phrase("ITEM DESCRIPTION", tableHeaderAndFooterFont));
+                //itemDescriptionCell.BackgroundColor = new iTextSharp.text.BaseColor(0, 0, 0);
+                //itemDescriptionCell.PaddingLeft = 40f;
+                //itemDescriptionCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //itemDescriptionCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                //itemDescriptionCell.VerticalAlignment = Element.ALIGN_TOP;
+                //itemDescriptionCell.PaddingBottom = 10f;
+                //itemDescriptionCell.PaddingTop = 2f;
+                //PdfPTable itemDescriptionTBL = new PdfPTable(1);
+                //itemDescriptionTBL.AddCell(itemDescriptionCell);
+                //PdfPCell itemDescriptionCellTBL = new PdfPCell(itemDescriptionTBL);
+                //itemDescriptionCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //itemDescriptionCellTBL.Colspan = 4;
+                //itemDescriptionCellTBL.PaddingBottom = 10f;
+                //itemDescriptionCellTBL.PaddingTop = 2f;
 
-                invoiceHeaderTBL.AddCell(itemDescriptionCellTBL);
+                //invoiceHeaderTBL.AddCell(itemDescriptionCellTBL);
 
-                PdfPCell vatCell = new PdfPCell(new Phrase("VAT 0%", tableHeaderAndFooterFont));
-                vatCell.BackgroundColor = new iTextSharp.text.BaseColor(37, 44, 50);
-                vatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                vatCell.HorizontalAlignment = Element.ALIGN_CENTER;
-                vatCell.VerticalAlignment = Element.ALIGN_TOP;
-                vatCell.PaddingBottom = 10f;
-                vatCell.PaddingTop = 2f;
-                PdfPTable vatTBL = new PdfPTable(1);
-                vatTBL.AddCell(vatCell);
-                PdfPCell vatCellTBL = new PdfPCell(vatTBL);
-                vatCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                vatCellTBL.PaddingLeft = 2f;
-                vatCellTBL.PaddingBottom = 10f;
-                vatCellTBL.PaddingTop = 2f;
-                invoiceHeaderTBL.AddCell(vatCellTBL);
+                //PdfPCell vatCell = new PdfPCell(new Phrase("VAT 0%", tableHeaderAndFooterFont));
+                //vatCell.BackgroundColor = new iTextSharp.text.BaseColor(37, 44, 50);
+                //vatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //vatCell.HorizontalAlignment = Element.ALIGN_CENTER;
+                //vatCell.VerticalAlignment = Element.ALIGN_TOP;
+                //vatCell.PaddingBottom = 10f;
+                //vatCell.PaddingTop = 2f;
+                //PdfPTable vatTBL = new PdfPTable(1);
+                //vatTBL.AddCell(vatCell);
+                //PdfPCell vatCellTBL = new PdfPCell(vatTBL);
+                //vatCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //vatCellTBL.PaddingLeft = 2f;
+                //vatCellTBL.PaddingBottom = 10f;
+                //vatCellTBL.PaddingTop = 2f;
+                //invoiceHeaderTBL.AddCell(vatCellTBL);
 
-                PdfPCell totalCell = new PdfPCell(new Phrase("TOTAL", tableHeaderAndFooterFont));
-                totalCell.BackgroundColor = new iTextSharp.text.BaseColor(255, 9, 10);
-                totalCell.HorizontalAlignment = Element.ALIGN_CENTER;
-                totalCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                totalCell.PaddingBottom = 10f;
-                totalCell.PaddingTop = 2f;
-                totalCell.VerticalAlignment = Element.ALIGN_TOP;
-                PdfPTable totalTBL = new PdfPTable(1);
-                totalTBL.AddCell(totalCell);
-                PdfPCell totalCellTBL = new PdfPCell(totalTBL);
-                totalCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                totalCellTBL.PaddingBottom = 10f;
-                totalCellTBL.PaddingTop = 2f;
-                totalCellTBL.PaddingLeft = 2f;
-                invoiceHeaderTBL.AddCell(totalCellTBL);
+                //PdfPCell totalCell = new PdfPCell(new Phrase("TOTAL", tableHeaderAndFooterFont));
+                //totalCell.BackgroundColor = new iTextSharp.text.BaseColor(255, 9, 10);
+                //totalCell.HorizontalAlignment = Element.ALIGN_CENTER;
+                //totalCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //totalCell.PaddingBottom = 10f;
+                //totalCell.PaddingTop = 2f;
+                //totalCell.VerticalAlignment = Element.ALIGN_TOP;
+                //PdfPTable totalTBL = new PdfPTable(1);
+                //totalTBL.AddCell(totalCell);
+                //PdfPCell totalCellTBL = new PdfPCell(totalTBL);
+                //totalCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //totalCellTBL.PaddingBottom = 10f;
+                //totalCellTBL.PaddingTop = 2f;
+                //totalCellTBL.PaddingLeft = 2f;
+                //invoiceHeaderTBL.AddCell(totalCellTBL);
 
-                document.Add(invoiceHeaderTBL);
+                //document.Add(invoiceHeaderTBL);
 
-                #endregion ---------Invoice Header----------
+                //#endregion ---------Invoice Header----------
 
-                #region ---------Fill Tables----------
-                int rownumber = 0;
-                foreach (var dt in accountStatementData.PaymentTransactions)
-                {
-                    if (writer.GetVerticalPosition(false) < 150)
-                    {
-                        document.NewPage();
-                    }
-                    PdfPTable table = new PdfPTable(6);
+                //#region ---------Fill Tables----------
+                //int rownumber = 0;
+                //foreach (var dt in accountStatementData.PaymentTransactions)
+                //{
+                //    if (writer.GetVerticalPosition(false) < 150)
+                //    {
+                //        document.NewPage();
+                //    }
+                //    PdfPTable table = new PdfPTable(6);
 
-                    BaseColor backgroundColor = (rownumber % 2 != 0) ? new iTextSharp.text.BaseColor(246, 246, 246) : new iTextSharp.text.BaseColor(255, 255, 255);
+                //    BaseColor backgroundColor = (rownumber % 2 != 0) ? new iTextSharp.text.BaseColor(246, 246, 246) : new iTextSharp.text.BaseColor(255, 255, 255);
 
-                    table.WidthPercentage = 100;
-                    table.HorizontalAlignment = Element.ALIGN_CENTER;
-                    PdfPCell serviceTypeCell = new PdfPCell(new Phrase(dt.ServiceType, serviceNameFont));
-                    serviceTypeCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    serviceTypeCell.PaddingBottom = 3;
-                    PdfPTable servicesTBL = new PdfPTable(1);
-                    servicesTBL.AddCell(serviceTypeCell);
-                    foreach (var serviceDetails in dt.ServiceTypeDetails)
-                    {
-                        Chunk servicetype = new Chunk(serviceDetails.Type, serviceDetailsNameFont);
-                        Chunk space = new Chunk(" ");
-                        Chunk serviceValue = new Chunk(UnitMaping(serviceDetails.Unit, serviceDetails.Value, dt.ServiceType == _payAsYouGo), serviceDetailsValueFont);
-                        Phrase phrase = new Phrase(servicetype);
-                        phrase.Add(space);
-                        phrase.Add(serviceValue);
-                        PdfPCell servicesCell = new PdfPCell(phrase);
-                        servicesCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                        servicesTBL.AddCell(servicesCell);
-                    }
-                    PdfPCell serviceTypeCellTBL = new PdfPCell(servicesTBL);
-                    serviceTypeCellTBL.Colspan = 4;
-                    serviceTypeCellTBL.PaddingLeft = 40f;
-                    serviceTypeCellTBL.PaddingBottom = 10;
-                    serviceTypeCellTBL.PaddingTop = 0;
-                    serviceTypeCellTBL.HorizontalAlignment = Element.ALIGN_LEFT;
-                    serviceTypeCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    serviceTypeCellTBL.BackgroundColor = backgroundColor;
+                //    table.WidthPercentage = 100;
+                //    table.HorizontalAlignment = Element.ALIGN_CENTER;
+                //    PdfPCell serviceTypeCell = new PdfPCell(new Phrase(dt.ServiceType, serviceNameFont));
+                //    serviceTypeCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //    serviceTypeCell.PaddingBottom = 3;
+                //    PdfPTable servicesTBL = new PdfPTable(1);
+                //    servicesTBL.AddCell(serviceTypeCell);
+                //    foreach (var serviceDetails in dt.ServiceTypeDetails)
+                //    {
+                //        Chunk servicetype = new Chunk(serviceDetails.Type, serviceDetailsNameFont);
+                //        Chunk space = new Chunk(" ");
+                //        Chunk serviceValue = new Chunk(UnitMaping(serviceDetails.Unit, serviceDetails.Value, dt.ServiceType == _payAsYouGo), serviceDetailsValueFont);
+                //        Phrase phrase = new Phrase(servicetype);
+                //        phrase.Add(space);
+                //        phrase.Add(serviceValue);
+                //        PdfPCell servicesCell = new PdfPCell(phrase);
+                //        servicesCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //        servicesTBL.AddCell(servicesCell);
+                //    }
+                //    PdfPCell serviceTypeCellTBL = new PdfPCell(servicesTBL);
+                //    serviceTypeCellTBL.Colspan = 4;
+                //    serviceTypeCellTBL.PaddingLeft = 40f;
+                //    serviceTypeCellTBL.PaddingBottom = 10;
+                //    serviceTypeCellTBL.PaddingTop = 0;
+                //    serviceTypeCellTBL.HorizontalAlignment = Element.ALIGN_LEFT;
+                //    serviceTypeCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //    serviceTypeCellTBL.BackgroundColor = backgroundColor;
 
-                    table.AddCell(serviceTypeCellTBL);
+                //    table.AddCell(serviceTypeCellTBL);
 
-                    Phrase vatPhrase = new Phrase(new Chunk(_currency + " ", vatCurrencyLightFont));
-                    vatPhrase.Add(new Chunk(dt.VAT.ToString(), vatAmountLightFont));
-                    PdfPCell vatCellValue = new PdfPCell(vatPhrase);
-                    vatCellValue.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    vatCellValue.BackgroundColor = backgroundColor;
-                    vatCellValue.PaddingBottom = 10;
-                    vatCellValue.PaddingTop = 0;
-                    vatCellValue.VerticalAlignment = Element.ALIGN_TOP;
-                    vatCellValue.HorizontalAlignment = Element.ALIGN_CENTER;
-                    table.AddCell(vatCellValue);
+                //    Phrase vatPhrase = new Phrase(new Chunk(_currency + " ", vatCurrencyLightFont));
+                //    vatPhrase.Add(new Chunk(dt.VAT.ToString(), vatAmountLightFont));
+                //    PdfPCell vatCellValue = new PdfPCell(vatPhrase);
+                //    vatCellValue.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //    vatCellValue.BackgroundColor = backgroundColor;
+                //    vatCellValue.PaddingBottom = 10;
+                //    vatCellValue.PaddingTop = 0;
+                //    vatCellValue.VerticalAlignment = Element.ALIGN_TOP;
+                //    vatCellValue.HorizontalAlignment = Element.ALIGN_CENTER;
+                //    table.AddCell(vatCellValue);
 
-                    Phrase amountPhrase = new Phrase(new Chunk(_currency + " ", totalAmountCurrencyMediumFont));
-                    amountPhrase.Add(new Chunk(dt.Amount.ToString(), totalAmountMediumFont));
-                    PdfPCell amountCellValue = new PdfPCell(amountPhrase);
-                    amountCellValue.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    amountCellValue.BackgroundColor = backgroundColor;
-                    amountCellValue.PaddingBottom = 10;
-                    amountCellValue.PaddingTop = 0;
-                    amountCellValue.HorizontalAlignment = Element.ALIGN_CENTER;
-                    amountCellValue.VerticalAlignment = Element.ALIGN_TOP;
-                    table.AddCell(amountCellValue);
-                    document.Add(table);
-                    rownumber++;
-                }
-                #endregion ---------Fill Tables----------
+                //    Phrase amountPhrase = new Phrase(new Chunk(_currency + " ", totalAmountCurrencyMediumFont));
+                //    amountPhrase.Add(new Chunk(dt.Amount.ToString(), totalAmountMediumFont));
+                //    PdfPCell amountCellValue = new PdfPCell(amountPhrase);
+                //    amountCellValue.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //    amountCellValue.BackgroundColor = backgroundColor;
+                //    amountCellValue.PaddingBottom = 10;
+                //    amountCellValue.PaddingTop = 0;
+                //    amountCellValue.HorizontalAlignment = Element.ALIGN_CENTER;
+                //    amountCellValue.VerticalAlignment = Element.ALIGN_TOP;
+                //    table.AddCell(amountCellValue);
+                //    document.Add(table);
+                //    rownumber++;
+                //}
+                //#endregion ---------Fill Tables----------
 
-                #region ---------Invoice Footer----------
+                //#region ---------Invoice Footer----------
 
-                PdfPTable invoiceFooterTBL = new PdfPTable(6);
-                invoiceFooterTBL.WidthPercentage = 100;
-                invoiceFooterTBL.HorizontalAlignment = Element.ALIGN_CENTER;
-                invoiceFooterTBL.SpacingBefore = 0f;
-                invoiceFooterTBL.DefaultCell.BorderColor = BaseColor.WHITE;
+                //PdfPTable invoiceFooterTBL = new PdfPTable(6);
+                //invoiceFooterTBL.WidthPercentage = 100;
+                //invoiceFooterTBL.HorizontalAlignment = Element.ALIGN_CENTER;
+                //invoiceFooterTBL.SpacingBefore = 0f;
+                //invoiceFooterTBL.DefaultCell.BorderColor = BaseColor.WHITE;
 
-                PdfPCell emptyCell_Footer = new PdfPCell(new Phrase(string.Empty));
-                emptyCell_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                emptyCell_Footer.Colspan = 2;
-                invoiceFooterTBL.AddCell(emptyCell_Footer);
+                //PdfPCell emptyCell_Footer = new PdfPCell(new Phrase(string.Empty));
+                //emptyCell_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //emptyCell_Footer.Colspan = 2;
+                //invoiceFooterTBL.AddCell(emptyCell_Footer);
 
-                PdfPCell itemDescriptionCell_Footer = new PdfPCell(new Phrase("TOTAL PAID", tableHeaderAndFooterFont));
-                itemDescriptionCell_Footer.BackgroundColor = new iTextSharp.text.BaseColor(0, 0, 0);
-                itemDescriptionCell_Footer.PaddingLeft = 20f;
-                itemDescriptionCell_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                itemDescriptionCell_Footer.PaddingBottom = 12;
-                itemDescriptionCell_Footer.PaddingTop = 3;
-                itemDescriptionCell_Footer.HorizontalAlignment = Element.ALIGN_LEFT;
-                itemDescriptionCell_Footer.VerticalAlignment = Element.ALIGN_MIDDLE;
-                PdfPTable itemDescriptionTBL_Footer = new PdfPTable(1);
-                itemDescriptionTBL_Footer.AddCell(itemDescriptionCell_Footer);
-                PdfPCell itemDescriptionCellTBL_Footer = new PdfPCell(itemDescriptionTBL_Footer);
-                itemDescriptionCellTBL_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                itemDescriptionCellTBL_Footer.PaddingBottom = 12;
-                itemDescriptionCellTBL_Footer.PaddingTop = 3;
-                itemDescriptionCellTBL_Footer.Colspan = 2;
+                //PdfPCell itemDescriptionCell_Footer = new PdfPCell(new Phrase("TOTAL PAID", tableHeaderAndFooterFont));
+                //itemDescriptionCell_Footer.BackgroundColor = new iTextSharp.text.BaseColor(0, 0, 0);
+                //itemDescriptionCell_Footer.PaddingLeft = 20f;
+                //itemDescriptionCell_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //itemDescriptionCell_Footer.PaddingBottom = 12;
+                //itemDescriptionCell_Footer.PaddingTop = 3;
+                //itemDescriptionCell_Footer.HorizontalAlignment = Element.ALIGN_LEFT;
+                //itemDescriptionCell_Footer.VerticalAlignment = Element.ALIGN_MIDDLE;
+                //PdfPTable itemDescriptionTBL_Footer = new PdfPTable(1);
+                //itemDescriptionTBL_Footer.AddCell(itemDescriptionCell_Footer);
+                //PdfPCell itemDescriptionCellTBL_Footer = new PdfPCell(itemDescriptionTBL_Footer);
+                //itemDescriptionCellTBL_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //itemDescriptionCellTBL_Footer.PaddingBottom = 12;
+                //itemDescriptionCellTBL_Footer.PaddingTop = 3;
+                //itemDescriptionCellTBL_Footer.Colspan = 2;
 
-                invoiceFooterTBL.AddCell(itemDescriptionCellTBL_Footer);
+                //invoiceFooterTBL.AddCell(itemDescriptionCellTBL_Footer);
 
-                Phrase totalVatPhrase = new Phrase(new Phrase(_currency + " ", currency_footer_LightFont));
-                totalVatPhrase.Add(new Phrase(accountStatementData.PaymentTransactions.Sum(p => p.VAT).ToString(), totalAmount_footer_MediumFont));
-                PdfPCell vatTotalCell = new PdfPCell(totalVatPhrase);
-                vatTotalCell.BackgroundColor = new iTextSharp.text.BaseColor(37, 44, 50);
-                vatTotalCell.HorizontalAlignment = Element.ALIGN_CENTER;
-                vatTotalCell.VerticalAlignment = Element.ALIGN_MIDDLE;
-                vatTotalCell.PaddingBottom = 12;
-                vatTotalCell.PaddingTop = 3;
-                vatTotalCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                PdfPTable vatTotalTBL = new PdfPTable(1);
-                vatTotalTBL.AddCell(vatTotalCell);
-                PdfPCell vatTotalCellTBL = new PdfPCell(vatTotalTBL);
-                vatTotalCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                vatTotalCellTBL.PaddingBottom = 12;
-                vatTotalCellTBL.PaddingTop = 3;
-                vatTotalCellTBL.PaddingLeft = 2;
+                //Phrase totalVatPhrase = new Phrase(new Phrase(_currency + " ", currency_footer_LightFont));
+                //totalVatPhrase.Add(new Phrase(accountStatementData.PaymentTransactions.Sum(p => p.VAT).ToString(), totalAmount_footer_MediumFont));
+                //PdfPCell vatTotalCell = new PdfPCell(totalVatPhrase);
+                //vatTotalCell.BackgroundColor = new iTextSharp.text.BaseColor(37, 44, 50);
+                //vatTotalCell.HorizontalAlignment = Element.ALIGN_CENTER;
+                //vatTotalCell.VerticalAlignment = Element.ALIGN_MIDDLE;
+                //vatTotalCell.PaddingBottom = 12;
+                //vatTotalCell.PaddingTop = 3;
+                //vatTotalCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //PdfPTable vatTotalTBL = new PdfPTable(1);
+                //vatTotalTBL.AddCell(vatTotalCell);
+                //PdfPCell vatTotalCellTBL = new PdfPCell(vatTotalTBL);
+                //vatTotalCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //vatTotalCellTBL.PaddingBottom = 12;
+                //vatTotalCellTBL.PaddingTop = 3;
+                //vatTotalCellTBL.PaddingLeft = 2;
 
-                invoiceFooterTBL.AddCell(vatTotalCellTBL);
+                //invoiceFooterTBL.AddCell(vatTotalCellTBL);
 
-                Phrase totalAmountPhrase = new Phrase(new Phrase(_currency + " ", currency_footer_LightFont));
-                totalAmountPhrase.Add(new Phrase(accountStatementData.PaymentTransactions.Sum(p => p.Amount).ToString(), totalAmount_footer_MediumFont));
-                PdfPCell totalCell_Footer = new PdfPCell(totalAmountPhrase);
-                totalCell_Footer.BackgroundColor = new iTextSharp.text.BaseColor(255, 9, 10);
-                totalCell_Footer.HorizontalAlignment = Element.ALIGN_CENTER;
-                totalCell_Footer.VerticalAlignment = Element.ALIGN_MIDDLE;
-                totalCell_Footer.PaddingBottom = 12;
-                totalCell_Footer.PaddingTop = 3;
-                totalCell_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                PdfPTable FooterTotalTBL = new PdfPTable(1);
-                FooterTotalTBL.AddCell(totalCell_Footer);
-                PdfPCell totalCell_FooterCellTBL = new PdfPCell(FooterTotalTBL);
-                totalCell_FooterCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                totalCell_FooterCellTBL.PaddingBottom = 12;
-                totalCell_FooterCellTBL.PaddingTop = 3;
-                totalCell_FooterCellTBL.PaddingLeft = 2;
-                invoiceFooterTBL.AddCell(totalCell_FooterCellTBL);
+                //Phrase totalAmountPhrase = new Phrase(new Phrase(_currency + " ", currency_footer_LightFont));
+                //totalAmountPhrase.Add(new Phrase(accountStatementData.PaymentTransactions.Sum(p => p.Amount).ToString(), totalAmount_footer_MediumFont));
+                //PdfPCell totalCell_Footer = new PdfPCell(totalAmountPhrase);
+                //totalCell_Footer.BackgroundColor = new iTextSharp.text.BaseColor(255, 9, 10);
+                //totalCell_Footer.HorizontalAlignment = Element.ALIGN_CENTER;
+                //totalCell_Footer.VerticalAlignment = Element.ALIGN_MIDDLE;
+                //totalCell_Footer.PaddingBottom = 12;
+                //totalCell_Footer.PaddingTop = 3;
+                //totalCell_Footer.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //PdfPTable FooterTotalTBL = new PdfPTable(1);
+                //FooterTotalTBL.AddCell(totalCell_Footer);
+                //PdfPCell totalCell_FooterCellTBL = new PdfPCell(FooterTotalTBL);
+                //totalCell_FooterCellTBL.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //totalCell_FooterCellTBL.PaddingBottom = 12;
+                //totalCell_FooterCellTBL.PaddingTop = 3;
+                //totalCell_FooterCellTBL.PaddingLeft = 2;
+                //invoiceFooterTBL.AddCell(totalCell_FooterCellTBL);
 
-                document.Add(invoiceFooterTBL);
+                //document.Add(invoiceFooterTBL);
 
-                #endregion ---------Invoice Footer----------
+                //#endregion ---------Invoice Footer----------
 
-                #region ---------Footer Image----------
+                //#region ---------Footer Image----------
 
-                iTextSharp.text.Image footerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_footerImg));
-                footerImg.ScalePercent(24f);
-                footerImg.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                footerImg.BorderWidth = 0f;
-                footerImg.SetAbsolutePosition(40, 20);
-                document.Add(footerImg);
+                //iTextSharp.text.Image footerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_footerImg));
+                //footerImg.ScalePercent(24f);
+                //footerImg.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //footerImg.BorderWidth = 0f;
+                //footerImg.SetAbsolutePosition(40, 20);
+                //document.Add(footerImg);
 
-                #endregion ---------Footer Image----------
+                //#endregion ---------Footer Image----------
 
                 document.Close();
                 byte[] returnDataBytes = memory.ToArray();
@@ -748,8 +878,79 @@ namespace DocumentsGenerator
 
             return true;
         }
+    }
+
+    public class PageEventHelper : PdfPageEventHelper
+    {
+        PdfContentByte cb;
+        PdfContentByte cb2;
+        PdfTemplate template;
+        PdfTemplate templatestatement;
+        private static string _regularFontPath = ConfigurationManager.AppSettings["RegularFontPath"];
+
+        BaseFont fntregular = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_regularFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+
+        public override void OnOpenDocument(PdfWriter writer, Document document)
+        {
+            cb = writer.DirectContent;
+            cb2 = writer.DirectContent;
+            template = cb.CreateTemplate(50, 50);
+            templatestatement = cb.CreateTemplate(50, 50);
+        }
+
+        public override void OnEndPage(PdfWriter writer, Document document)
+        {
+            base.OnEndPage(writer, document);
+
+            int pageN = writer.PageNumber;
+            String text = "Page " + pageN.ToString() + " of ";
+            float len = fntregular.GetWidthPoint(text, 12f);
+
+            iTextSharp.text.Rectangle pageSize = document.PageSize;
+
+            cb.SetRGBColorFill(100, 100, 100);
+
+            cb.BeginText();
+            cb.SetFontAndSize(fntregular, 12f);
+            cb.SetTextMatrix(40f, pageSize.GetBottom(document.BottomMargin));
+            cb.ShowText(text);
+
+            cb.EndText();
+
+            cb.AddTemplate(template, document.LeftMargin + len, pageSize.GetBottom(document.BottomMargin));
 
 
+            string text2 = "For details, check your usage reports in the mobile app";
+            cb2.SetRGBColorFill(100, 100, 100);
 
+
+            cb2.BeginText();
+            cb2.SetFontAndSize(fntregular, 12f);
+            cb2.SetTextMatrix(pageSize.GetRight(document.RightMargin) - 305f, pageSize.GetBottom(document.BottomMargin));
+            cb2.ShowText(text2);
+
+            cb2.EndText();
+
+
+            cb2.AddTemplate(templatestatement, pageSize.GetRight(document.RightMargin) - 150f, pageSize.GetBottom(document.BottomMargin));
+        }
+
+        public override void OnCloseDocument(PdfWriter writer, Document document)
+        {
+            base.OnCloseDocument(writer, document);
+
+            template.BeginText();
+            template.SetFontAndSize(fntregular, 12f);
+            template.SetTextMatrix(40f, 0);
+            template.ShowText("" + (writer.PageNumber));
+            template.EndText();
+
+            //iTextSharp.text.Rectangle pageSize = document.PageSize;
+            //templatestatement.BeginText();
+            //templatestatement.SetFontAndSize(fntregular, 12f);
+            //templatestatement.SetTextMatrix(40f, 0);
+            //templatestatement.ShowTextAligned(PdfContentByte.ALIGN_RIGHT, "For details, check your usage reports in the mobile app", 0, 0, 0);
+            //templatestatement.EndText();
+        }
     }
 }
