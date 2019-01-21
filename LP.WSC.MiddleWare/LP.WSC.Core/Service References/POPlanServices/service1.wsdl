@@ -266,6 +266,33 @@
   <wsdl:message name="IPlanService_NotifyOnlinePaymentTransactionServiceStatus_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q27="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q27:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanRefund_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanRefund" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanRefund_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPlanRefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPlanRefund_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q28="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q28:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsPlanUpgrade_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsPlanUpgrade" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsPlanUpgrade_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsPlanUpgradeResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_IsPlanUpgrade_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q29="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q29:ResultCode" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangePlanNowWithRefund_InputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePlanNowWithRefund" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangePlanNowWithRefund_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ChangePlanNowWithRefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_ChangePlanNowWithRefund_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q30="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q30:ResultCode" />
+  </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/Subscribe" message="tns:IPlanService_Subscribe_InputMessage" />
@@ -407,6 +434,21 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResponse" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_NotifyOnlinePaymentTransactionServiceStatus_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanRefund">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPlanRefund" message="tns:IPlanService_GetPlanRefund_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPlanRefundResponse" message="tns:IPlanService_GetPlanRefund_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPlanRefundResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPlanRefund_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsPlanUpgrade">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/IsPlanUpgrade" message="tns:IPlanService_IsPlanUpgrade_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/IsPlanUpgradeResponse" message="tns:IPlanService_IsPlanUpgrade_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/IsPlanUpgradeResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_IsPlanUpgrade_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ChangePlanNowWithRefund">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund" message="tns:IPlanService_ChangePlanNowWithRefund_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse" message="tns:IPlanService_ChangePlanNowWithRefund_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_ChangePlanNowWithRefund_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IPlanService" type="tns:IPlanService">
@@ -738,6 +780,42 @@
     </wsdl:operation>
     <wsdl:operation name="NotifyOnlinePaymentTransactionServiceStatus">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPlanRefund">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPlanRefund" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="IsPlanUpgrade">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/IsPlanUpgrade" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="ChangePlanNowWithRefund">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefund" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

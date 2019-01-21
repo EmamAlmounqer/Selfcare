@@ -799,6 +799,9 @@
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PlanRefund.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\POPlanServices\LP.WSC.Core.POPlanServices.PredefinedPlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>

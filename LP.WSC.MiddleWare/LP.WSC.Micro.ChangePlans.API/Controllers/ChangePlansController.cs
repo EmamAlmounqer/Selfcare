@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
         [Route("IsUpgradePlan")]
         [HttpGet]
-        public booleanResult IsUpgradePlan(string DistinationPlanIds)
+        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds)
 
         {
             var param = new Dictionary<string, object>();
@@ -122,17 +122,17 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        // boolResult = subscribePlansOperation.RemoveBooking(DistinationPlandIds.Split(',').ToList());
+                        boolResult = subscribePlansOperation.IsUpgradePlan(MSISDN, DistinationPlanIds.Trim());
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "IsUpgradePlan");
 
-                        boolResult = new booleanResult
-                        {
-                            Transformation = true
+                        //boolResult = new booleanResult
+                        //{
+                        //    Transformation = true
 
-                        };
+                        //};
 
-                        return boolResult;
+                        //return boolResult;
                     }
                 }
                 catch (FaultException ex)
@@ -198,14 +198,13 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
 
         [Route("PlanUpgradeCost")]
         [HttpGet]
-        public RefundResponse PlanUpgradeCost(string DistinationPlanIds)
-
+        public PlanUpgradeCostResponse PlanUpgradeCost(string MSISDN, string DistinationPlanIds)
         {
             var param = new Dictionary<string, object>();
             param.Add("DistinationPlandIds", DistinationPlanIds);
 
             var outParam = new Dictionary<string, object>();
-            RefundResponse boolResult = new RefundResponse();
+            PlanUpgradeCostResponse boolResult = new PlanUpgradeCostResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))
             {
@@ -214,19 +213,103 @@ namespace LP.WSC.Micro.ChangePlans.API.Controllers
                     using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
                     {
 
-                        // boolResult = subscribePlansOperation.RemoveBooking(DistinationPlandIds.Split(',').ToList());
+                        boolResult = subscribePlansOperation.PlanUpgradeCost(MSISDN, DistinationPlanIds);
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCost");
 
-                        boolResult = new RefundResponse
-                        {
-                            newPlanPrice = 10,
-                            RefundAmount = 2,
-                            WalletNeededBalance = 8
+                        //boolResult = new RefundResponse
+                        //{
+                        //    newPlanPrice = 10,
+                        //    RefundAmount = 2,
+                        //    WalletNeededBalance = 8
 
-                        };
+                        //};
 
-                        return boolResult;
+                        //return boolResult;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+
+                catch (UnAuthorizedException e)
+                {
+                    boolResult.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    boolResult.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (boolResult.Response.Code == 8)
+                    return SendResponse(boolResult, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = boolResult.Response.Code;
+                    faildresponse.ErrorMessage = boolResult.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return boolResult;
+                }
+
+
+
+            }
+        }
+
+        [Route("UpgradePlan")]
+        [HttpPost]
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds)
+        {
+            var param = new Dictionary<string, object>();
+            param.Add("DistinationPlandIds", DistinationPlanIds);
+
+            var outParam = new Dictionary<string, object>();
+            PlanUpgrade boolResult = new PlanUpgrade();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => boolResult))
+            {
+                try
+                {
+                    using (ChangePlansOperation subscribePlansOperation = new ChangePlansOperation())
+                    {
+
+                        boolResult = subscribePlansOperation.UpgradePlan(MSISDN, DistinationPlanIds);
+                        outParam.Add("boolResult", boolResult);
+                        audit.NotifyOutputParameters(outParam, "", "PlanUpgradeCost");
+
                     }
                 }
                 catch (FaultException ex)

@@ -18,72 +18,72 @@ namespace LP.WSC.Micro.HomeNotifications.API
         /// <param name="regId"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public HomeNotificationsList GetHomeNotifications(int regId, out int responseCode)
-        {
-            responseCode = 0;
-            HomeNotificationsList HomeNotificationObj = new HomeNotificationsList();
-            HomeNotificationObj.HomeNotifications = new List<HomeNotification>();
+        //public HomeNotificationsList GetHomeNotifications(int regId, out int responseCode)
+        //{
+        //    responseCode = 0;
+        //    HomeNotificationsList HomeNotificationObj = new HomeNotificationsList();
+        //    HomeNotificationObj.HomeNotifications = new List<HomeNotification>();
 
-            using (WSCEntities db = new WSCEntities())
-            {
-                List<RegistrationHomeScreenNotification> userNotifications = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).Where(p => p.RegID == regId && !p.IsDissmissed.Value && p.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
-                if (userNotifications != null)
-                {
-                    foreach (RegistrationHomeScreenNotification userNotification in userNotifications)
-                    {
-                        List<HomeNotificationButtons> Buttons = new List<HomeNotificationButtons>();
-                        if (userNotification.HomeScreenNotification.IsActive ?? true)
-                        {
-                            if (userNotification.ValidUntil > DateTime.Now && userNotification.ActiveOn <= DateTime.Now)
-                            {
-                                foreach (HomeScreenNotificationButton item in userNotification.HomeScreenNotification.HomeScreenNotificationButton)
-                                {
-                                    Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text });
-                                }
-                                if (userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire || userNotification.HSNID == (int)eHomeNotification.IdExpired)// || userNotification.HSNID == (int)eHomeNotification.CC_About_To_Expire)
-                                {
-                                    string NotificationText = string.Empty;
-                                    if ((userNotification.ValidUntil - DateTime.Now).Value.Days == 0 && userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire)
-                                    {
-                                        NotificationText = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.OneDayForExpiry).TextEn;
-                                    }
-                                    else if ((userNotification.ValidUntil - DateTime.Now).Value.Days == 0 && userNotification.HSNID == (int)eHomeNotification.IdExpired)
-                                    {
-                                        NotificationText = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.OneDayForSuspension).TextEn;
-                                    }
-                                    else
-                                    {
-                                        NotificationText = string.Format(userNotification.HomeScreenNotification.TextEn, (userNotification.ValidUntil - DateTime.Now).Value.Days);
-                                    }
-                                    HomeNotificationObj.HomeNotifications.Add(new HomeNotification()
-                                    {
-                                        Buttons = Buttons,
-                                        NotificationID = userNotification.ID,
-                                        Text = NotificationText,
-                                        Type = userNotification.HomeScreenNotification.Type,
-                                        Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID },
-                                        Priority = userNotification.HomeScreenNotification.Priority ?? 1
-                                    });
-                                }
-                                else
-                                {
-                                    HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, Text = userNotification.HomeScreenNotification.TextEn, Type = userNotification.HomeScreenNotification.Type, Priority = userNotification.HomeScreenNotification.Priority ?? 1, Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID }, });
-                                }
-                            }
-                        }
-                    }
-                }
-                else
-                {
-                    responseCode = 1;//no notification
-                }
-                if (HomeNotificationObj.HomeNotifications.Count == 0)
-                {
-                    responseCode = 1;//no notification
-                }
-                return HomeNotificationObj;
-            }
-        }
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        List<RegistrationHomeScreenNotification> userNotifications = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).Where(p => p.RegID == regId && !p.IsDissmissed.Value && p.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
+        //        if (userNotifications != null)
+        //        {
+        //            foreach (RegistrationHomeScreenNotification userNotification in userNotifications)
+        //            {
+        //                List<HomeNotificationButtons> Buttons = new List<HomeNotificationButtons>();
+        //                if (userNotification.HomeScreenNotification.IsActive ?? true)
+        //                {
+        //                    if (userNotification.ValidUntil > DateTime.Now && userNotification.ActiveOn <= DateTime.Now)
+        //                    {
+        //                        foreach (HomeScreenNotificationButton item in userNotification.HomeScreenNotification.HomeScreenNotificationButton)
+        //                        {
+        //                            Buttons.Add(new HomeNotificationButtons() { Action = item.Action, Screen = item.Screen, Text = item.Text });
+        //                        }
+        //                        if (userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire || userNotification.HSNID == (int)eHomeNotification.IdExpired)// || userNotification.HSNID == (int)eHomeNotification.CC_About_To_Expire)
+        //                        {
+        //                            string NotificationText = string.Empty;
+        //                            if ((userNotification.ValidUntil - DateTime.Now).Value.Days == 0 && userNotification.HSNID == (int)eHomeNotification.IDAboutToExpire)
+        //                            {
+        //                                NotificationText = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.OneDayForExpiry).TextEn;
+        //                            }
+        //                            else if ((userNotification.ValidUntil - DateTime.Now).Value.Days == 0 && userNotification.HSNID == (int)eHomeNotification.IdExpired)
+        //                            {
+        //                                NotificationText = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.OneDayForSuspension).TextEn;
+        //                            }
+        //                            else
+        //                            {
+        //                                NotificationText = string.Format(userNotification.HomeScreenNotification.TextEn, (userNotification.ValidUntil - DateTime.Now).Value.Days);
+        //                            }
+        //                            HomeNotificationObj.HomeNotifications.Add(new HomeNotification()
+        //                            {
+        //                                Buttons = Buttons,
+        //                                NotificationID = userNotification.ID,
+        //                                Text = NotificationText,
+        //                                Type = userNotification.HomeScreenNotification.Type,
+        //                                Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID },
+        //                                Priority = userNotification.HomeScreenNotification.Priority ?? 1
+        //                            });
+        //                        }
+        //                        else
+        //                        {
+        //                            HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, Text = userNotification.HomeScreenNotification.TextEn, Type = userNotification.HomeScreenNotification.Type, Priority = userNotification.HomeScreenNotification.Priority ?? 1, Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID }, });
+        //                        }
+        //                    }
+        //                }
+        //            }
+        //        }
+        //        else
+        //        {
+        //            responseCode = 1;//no notification
+        //        }
+        //        if (HomeNotificationObj.HomeNotifications.Count == 0)
+        //        {
+        //            responseCode = 1;//no notification
+        //        }
+        //        return HomeNotificationObj;
+        //    }
+        //}
         /// <summary>
         /// Dismiss Notification
         /// </summary>

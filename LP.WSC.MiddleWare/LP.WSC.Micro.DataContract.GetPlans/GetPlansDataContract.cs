@@ -33,6 +33,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
             Region = new Region();
         }
 
+       
+
     }
 
     [Serializable]
@@ -68,6 +70,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal VATPercentage { get; set; }
         [DataMember]
         public string ChargingType { get; set; }
+        [DataMember]
+        public string ResetDate { get; set; }
+
 
     }
     [Serializable]
@@ -147,10 +152,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int ProductCode { get; set; }
         [DataMember]
         public int RenewalStatus { get; set; }
-        [DataMember]
-        public string planReset { get; set; }
-        [DataMember]
-        public string expieryDates { get; set; }
+        
 
 
     }

@@ -498,7 +498,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
                             List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
-                            List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
+                             List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
                             if (!currentsListIDs.Except(plansVanityListIDs).Any())
                                 CurrentPlansResponseobj.PlanVanity = (int)bookedNumber.VanityLevelId;
                             else
@@ -518,8 +518,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
-                        CurrentPlansResponseobj.expieryDates = DateTime.Now.ToWSCFormat();
-                        CurrentPlansResponseobj.planReset = DateTime.Now.ToWSCFormat();
+                        
                         //foreach (var current in currents.CustomerServices)
                         //{
                         //    if (current.IsSocial)
@@ -588,7 +587,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                     isBooster = subscription.IsBooster,
                                     PriceVATExc = subscription.ServiceCostVATExc,
                                     VATPercentage = subscription.VATPercentage,
-                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType)
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType),
+                                    ResetDate = subscription.RenewalDate.ToWSCFormat()
+
 
                                 }
                                 );
@@ -620,6 +621,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.PriceVATExc = AvailablePlans.PriceVATExc;
                                             subscriptionPlan.NextRenew.ChargingType = AvailablePlans.ChargingType;
                                             NextPlansList.Add(subscription.FutureServiceID);
+                                           
                                         }
                                         else
                                         {

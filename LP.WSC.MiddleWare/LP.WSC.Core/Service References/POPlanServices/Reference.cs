@@ -188,6 +188,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool RemoveCreditCardField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SponsorCustomerMSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -303,6 +306,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.RemoveCreditCardField.Equals(value) != true)) {
                     this.RemoveCreditCardField = value;
                     this.RaisePropertyChanged("RemoveCreditCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SponsorCustomerMSISDN {
+            get {
+                return this.SponsorCustomerMSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SponsorCustomerMSISDNField, value) != true)) {
+                    this.SponsorCustomerMSISDNField = value;
+                    this.RaisePropertyChanged("SponsorCustomerMSISDN");
                 }
             }
         }
@@ -508,6 +524,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SpecialWallet = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SponsorWallet = 10,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1856,6 +1875,9 @@ namespace LP.WSC.Core.POPlanServices {
         private long RemainingBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> RenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eServiceChargingType ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2112,6 +2134,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.RemainingBalanceField.Equals(value) != true)) {
                     this.RemainingBalanceField = value;
                     this.RaisePropertyChanged("RemainingBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> RenewalDate {
+            get {
+                return this.RenewalDateField;
+            }
+            set {
+                if ((this.RenewalDateField.Equals(value) != true)) {
+                    this.RenewalDateField = value;
+                    this.RaisePropertyChanged("RenewalDate");
                 }
             }
         }
@@ -3502,6 +3537,128 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanRefund", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanRefund : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal RefundAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RefundDetail> RefundDetailsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal RefundAmount {
+            get {
+                return this.RefundAmountField;
+            }
+            set {
+                if ((this.RefundAmountField.Equals(value) != true)) {
+                    this.RefundAmountField = value;
+                    this.RaisePropertyChanged("RefundAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.RefundDetail> RefundDetails {
+            get {
+                return this.RefundDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefundDetailsField, value) != true)) {
+                    this.RefundDetailsField = value;
+                    this.RaisePropertyChanged("RefundDetails");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RefundDetail", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class RefundDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eServiceType ServiceTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                if ((this.AmountField.Equals(value) != true)) {
+                    this.AmountField = value;
+                    this.RaisePropertyChanged("Amount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eServiceType ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((this.ServiceTypeField.Equals(value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -3712,6 +3869,27 @@ namespace LP.WSC.Core.POPlanServices {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus", ReplyAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusRespon" +
             "se")]
         System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Core.POPlanServices.CallBackDataResponse callbackResponse, string reponseCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanRefund", ReplyAction="http://tempuri.org/IPlanService/GetPlanRefundResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanRefundResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Core.POPlanServices.PlanRefund GetPlanRefund(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanRefund", ReplyAction="http://tempuri.org/IPlanService/GetPlanRefundResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanRefund> GetPlanRefundAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/IsPlanUpgradeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool IsPlanUpgrade(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
+        System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ChangePlanNowWithRefund(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
+        System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -3971,6 +4149,30 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Core.POPlanServices.CallBackDataResponse callbackResponse, string reponseCode) {
             return base.Channel.NotifyOnlinePaymentTransactionServiceStatusAsync(callbackResponse, reponseCode);
+        }
+        
+        public LP.WSC.Core.POPlanServices.PlanRefund GetPlanRefund(string MSISDN) {
+            return base.Channel.GetPlanRefund(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Core.POPlanServices.PlanRefund> GetPlanRefundAsync(string MSISDN) {
+            return base.Channel.GetPlanRefundAsync(MSISDN);
+        }
+        
+        public bool IsPlanUpgrade(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs) {
+            return base.Channel.IsPlanUpgrade(MSISDN, lstDestinationServiceIDs);
+        }
+        
+        public System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, System.Collections.Generic.List<int> lstDestinationServiceIDs) {
+            return base.Channel.IsPlanUpgradeAsync(MSISDN, lstDestinationServiceIDs);
+        }
+        
+        public void ChangePlanNowWithRefund(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode) {
+            base.Channel.ChangePlanNowWithRefund(MSISDN, serviceIds, ProductCode);
+        }
+        
+        public System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode) {
+            return base.Channel.ChangePlanNowWithRefundAsync(MSISDN, serviceIds, ProductCode);
         }
     }
 }

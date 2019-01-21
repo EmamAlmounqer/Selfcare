@@ -2228,6 +2228,10 @@ namespace LP.WSC.Core.General
         [Description("the selected number has no scheduled auto recharge.")]
         [WSCEnumAttribute("-7106")]
         NoScheduledAutoRecharge,
+
+        [Description("there is no upgrade plan for this user.")]
+        [WSCEnumAttribute("-7107")]
+        NoUpGradePlan,
     }
 
     public class ValidationMsg
