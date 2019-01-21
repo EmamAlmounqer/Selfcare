@@ -132,7 +132,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<RedemptionChannel> RedemptionChannel { get; set; }
         public virtual DbSet<RedemptionLog> RedemptionLog { get; set; }
         public virtual DbSet<Registration> Registration { get; set; }
-        public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
         public virtual DbSet<RegistrationLoginProvider> RegistrationLoginProvider { get; set; }
         public virtual DbSet<RegistrationLoginProviderDetails> RegistrationLoginProviderDetails { get; set; }
         public virtual DbSet<RegistrationStatus> RegistrationStatus { get; set; }
@@ -201,5 +200,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
+        public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
     }
 }

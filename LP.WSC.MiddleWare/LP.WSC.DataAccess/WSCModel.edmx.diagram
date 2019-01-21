@@ -112,7 +112,6 @@
         <EntityTypeShape EntityType="WSCModel.RedemptionChannel" Width="1.5" PointX="20.75" PointY="16.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RedemptionLog" Width="1.5" PointX="16.75" PointY="20.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.Registration" Width="1.5" PointX="7.5" PointY="68.5" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.75" PointY="69.625" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RegistrationLoginProvider" Width="1.5" PointX="9.75" PointY="78.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RegistrationLoginProviderDetails" Width="1.5" PointX="12" PointY="79.5" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.RegistrationStatus" Width="1.5" PointX="9.75" PointY="85" IsExpanded="true" />
@@ -203,7 +202,6 @@
         <AssociationConnector Association="WSCModel.FK_DenominationLog_DenominationLog" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_HDPGeneratedPin_HDPAllowedPhoneNo" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_HomeScreenNotification" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_HomeScreenNotification" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_PaymentTransactions" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_IncreaseCreditLimitByCardLog_TransactionStatus" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_LoginProvider" ManuallyRouted="false" />
@@ -243,7 +241,6 @@
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_Recurrent" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RecurrentTransaction_TransactionStatus" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_Not_DevicesRegId_Registration_ID" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RegistrationLoginProvider_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RegistrationStatus_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_RegistrationUserProfile_Registration" ManuallyRouted="false" />
@@ -295,6 +292,8 @@
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
         <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="27.375" PointY="13.75" />
+        <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.75" PointY="140.125" />
+        <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

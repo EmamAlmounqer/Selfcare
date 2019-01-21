@@ -62,7 +62,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                         Text = NotificationText,
                                         Type = userNotification.HomeScreenNotification.Type,
                                         Presentation = new PresentationType() { Category = userNotification.HomeScreenNotification.Category, TemplateID = userNotification.HomeScreenNotification.TemplateID },
-                                        Priority = userNotification.HomeScreenNotification.Priority ?? 1
+                                        Priority = userNotification./*HomeScreenNotification.*/Priority ?? 1
                                     });
                                 }
                                 else
@@ -95,7 +95,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             using (WSCEntities db = new WSCEntities())
             {
                 RegistrationHomeScreenNotification userNotification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.ID == notificationID);
-                if (userNotification != null && userNotification.HomeScreenNotification != null)
+                if (userNotification != null /*&& userNotification.HomeScreenNotification != null*/)
                 {
                     userNotification.IsDissmissed = true;
                     db.SaveChanges();

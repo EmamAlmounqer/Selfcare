@@ -21,8 +21,14 @@ namespace LP.WSC.DataAccess
         public Nullable<System.DateTime> ValidUntil { get; set; }
         public Nullable<bool> IsDissmissed { get; set; }
         public Nullable<int> StatusId { get; set; }
+        public string Title { get; set; }
+        public string SubTitle { get; set; }
+        public string OtherText { get; set; }
+        public Nullable<bool> IsDissmissable { get; set; }
+        public string IconDowloadLink { get; set; }
+        public string Type { get; set; }
+        public Nullable<int> Priority { get; set; }
     
-        public virtual HomeScreenNotification HomeScreenNotification { get; set; }
         public virtual Registration Registration { get; set; }
     }
 }

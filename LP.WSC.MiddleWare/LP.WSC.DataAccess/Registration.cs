@@ -30,7 +30,6 @@ namespace LP.WSC.DataAccess
             this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
             this.Recurrent = new HashSet<Recurrent>();
             this.UserDevices = new HashSet<UserDevices>();
-            this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
             this.RegistrationLoginProvider = new HashSet<RegistrationLoginProvider>();
             this.RegistrationStatus = new HashSet<RegistrationStatus>();
             this.RegistrationUserProfile = new HashSet<RegistrationUserProfile>();
@@ -43,6 +42,7 @@ namespace LP.WSC.DataAccess
             this.VerifyEmail = new HashSet<VerifyEmail>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
+            this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
         }
     
         public int ID { get; set; }
@@ -100,8 +100,6 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserDevices> UserDevices { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RegistrationLoginProvider> RegistrationLoginProvider { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RegistrationStatus> RegistrationStatus { get; set; }
@@ -125,5 +123,7 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<Booked_Numbers> Booked_Numbers { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
     }
 }

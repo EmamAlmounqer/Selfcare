@@ -73,6 +73,38 @@ namespace LP.WSC.Micro.HomeNotifications.API
             }
         }
 
+        public booleanResult AddHomeNotifications()
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration user = db.Registration.FirstOrDefault(p => p.Email == request.Email && p.IsActive);
+                if (user != null && db.HomeScreenNotification.Any(p => p.ID == notificationId))
+                {
+                    //HomeScreenNotification notification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == notificationId);
+                    //if (notification == null)
+                    //{
+                    //    return false;
+                    //}
+                    CommonUtilites.HomeNotificationStatusId(user.ID, notification.DependNotificationIDs, notification.ID);
+                    RegistrationHomeScreenNotification obj = new RegistrationHomeScreenNotification
+                    {
+                        ActiveOn = startDate,
+                        IsDissmissed = false,
+                        RegID = user.ID,
+                        ValidUntil = /*endDate ??*/ startDate.AddHours(Validty),
+                        HSNID = notificationId,
+                    };
+
+                    db.RegistrationHomeScreenNotification.Add(obj);
+                    db.SaveChanges();
+                }
+                return true;
+            }
+        }
+
+
+
+
 
     }
 }
