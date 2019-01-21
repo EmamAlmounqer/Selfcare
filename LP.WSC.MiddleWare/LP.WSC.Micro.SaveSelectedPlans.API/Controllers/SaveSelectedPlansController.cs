@@ -114,7 +114,8 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                         // return returnParam;
                     }
                 }
-                catch (FaultException ex)
+
+                    catch (FaultException ex)
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
 

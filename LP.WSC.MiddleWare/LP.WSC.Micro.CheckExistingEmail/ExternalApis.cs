@@ -312,7 +312,7 @@ namespace LP.WSC.Micro.ExternalApis
                             var paymentgateway = new PaymentGateWayAPIs();
                             var paymentresponse = paymentgateway.GetCreditCardInfo(usercard.CreditID);
                             if (paymentresponse != null)
-                                SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
+                            SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
                             SavedPlanResponseObj.CreditID = usercard.CreditID;
 
                         }
@@ -448,8 +448,10 @@ namespace LP.WSC.Micro.ExternalApis
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
                         IsPrimary = number.IsPrimary,
                         PaymentTransactionID = number.ServicePayment?.PAYID,
-                        TagName = number.TagName
-                    };
+                        TagName = number.TagName,
+                        DevicePrice= (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
+
+                };
                     response.Add(bookedNumber);
                 }
 
