@@ -24,6 +24,7 @@
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
       <xs:element minOccurs="0" name="RemoveCreditCard" type="xs:boolean" />
+      <xs:element minOccurs="0" name="SponsorCustomerMSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="UID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="UpdatedMSISDN" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -83,6 +84,7 @@
       <xs:enumeration value="CreditTransfer" />
       <xs:enumeration value="PromotionAndDiscount" />
       <xs:enumeration value="SpecialWallet" />
+      <xs:enumeration value="SponsorWallet" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />
@@ -303,6 +305,7 @@
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
+      <xs:element minOccurs="0" name="RenewalDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="ServiceChargingType" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
@@ -675,4 +678,24 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="CallBackDataResponse" nillable="true" type="tns:CallBackDataResponse" />
+  <xs:complexType name="PlanRefund">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="RefundAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="RefundDetails" nillable="true" type="tns:ArrayOfRefundDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanRefund" nillable="true" type="tns:PlanRefund" />
+  <xs:complexType name="ArrayOfRefundDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RefundDetail" nillable="true" type="tns:RefundDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRefundDetail" nillable="true" type="tns:ArrayOfRefundDetail" />
+  <xs:complexType name="RefundDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RefundDetail" nillable="true" type="tns:RefundDetail" />
 </xs:schema>

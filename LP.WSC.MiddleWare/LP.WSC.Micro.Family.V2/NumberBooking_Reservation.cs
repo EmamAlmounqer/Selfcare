@@ -388,11 +388,13 @@ namespace LP.WSC.Micro.Family.V2
         {
 
             int responseCode = -1;
+           
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
             string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
             NumberResponse numberResponse = NumberBookingAPIs.GetNumberDetails(MSISDN);
+            List<Core.POPlanServices.Service> AvailableService = null;
             if (IsRandomNumber)
             {
                 responseCode = 0;
@@ -483,10 +485,25 @@ namespace LP.WSC.Micro.Family.V2
                 db.Access.Add(acces);
                 db.SaveChanges();
             }
+            ResultCode resultCode = null;
+            using (POPlanServices client1 = new POPlanServices())
+            {
+                if (!string.IsNullOrEmpty(MSISDN))
+                {
+                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                    AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true }, out resultCode);
+                    if (AvailableService.Count == 2)
+                    {
+                        
+                        List<int> subscriptionId = AvailableService.Select(x=>x.Id).ToList<int>();
+                        string subscriptionIds = string.Join<int>(",", subscriptionId);
 
-           
 
-            _bookingCode = booked_numbers.NumberBookingCode;
+                    }
+                }
+            }
+            
+                _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
         }

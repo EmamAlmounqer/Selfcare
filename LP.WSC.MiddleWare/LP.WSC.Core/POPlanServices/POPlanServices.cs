@@ -357,6 +357,31 @@ namespace LP.WSC.Core.POPlanServices
 
         }
 
+        public  PlanRefund GetPlanRefund(string MSISDN, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            PlanRefund _PlanRefund = new PlanRefund();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    _PlanRefund = client.GetPlanRefund(MSISDN);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                _resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("PlanRefund", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("PlanRefund", "", ex);
+            }
+            return _PlanRefund;
+        }
+
         public Service GetRecommendedBooster(string MSISDN, eServiceType serviceType, out ResultCode resultCode)
         {
             resultCode = _resultCode;
@@ -780,6 +805,54 @@ namespace LP.WSC.Core.POPlanServices
             return product;
         }
 
+        public bool IsPlanUpgrade(string MSISDN, List<int> serviceIds, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+          
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    return client.IsPlanUpgrade(MSISDN, serviceIds);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-IsPlanUpgrade", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-IsPlanUpgrade", "", ex);
+            }
+            return false;
+        }
+        public void ChangePlanNowWithRefund(string MSISDN, List<int> serviceIds, int productCode , out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    
+                    client.ChangePlanNowWithRefund(MSISDN,  serviceIds,  productCode);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangePlanNowWithRefund", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangePlanNowWithRefund", "", ex);
+            }
+        }
 
 
         public List<ExternalProductAPIs.Product> SelectProducts(CustomerParameters CustomerParameters)

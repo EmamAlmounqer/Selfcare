@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             {
                 regId = int.Parse(ClientContext.Instance["RegId"]);
                 int responseCode = -1;
-                Result = HomeNotificationsObj.GetHomeNotifications(regId, out responseCode);
+               // Result = HomeNotificationsObj.GetHomeNotifications(regId, out responseCode);
                 if (responseCode == 0)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;

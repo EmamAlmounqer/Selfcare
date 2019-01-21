@@ -6,6 +6,9 @@ using LP.WSC.Core.General;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.Boosters;
 using VMSA.Common.ErrorHandling;
+using LP.WSC.Core.Utilites;
+using LP.WSC.DataAccess;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.Boosters.API
 {
@@ -13,6 +16,7 @@ namespace LP.WSC.Micro.Boosters.API
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private string WhiteListNumber = System.Configuration.ConfigurationManager.AppSettings["WhiteListNumber"];
+        private string TestPhoneNumber = System.Configuration.ConfigurationManager.AppSettings["TestPhoneNumber"];
         private Booster boosterObj = new Booster();
 
         public GetBoostersResponse GetBoosters(string MSISDN, string serviceType)
@@ -297,6 +301,78 @@ namespace LP.WSC.Micro.Boosters.API
                 Response.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Response;
             }
+        }
+
+        public BoosterExpieryDateResponse ExpieryDate(string boosterId, string MSISDN)
+        {
+           
+            BoosterExpieryDateResponse Result = new BoosterExpieryDateResponse();
+            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            List<string> strList = WhiteListNumber.Split(',').ToList();
+            if (strList != null)
+            {
+                string items = strList.Find(item => item == MSISDN);
+                if (items == null)
+                {
+                    if (!string.IsNullOrWhiteSpace(TestPhoneNumber))
+                    {
+                        MSISDN = TestPhoneNumber;
+                    }
+                }
+            }
+
+            if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            {
+                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+
+
+                int code = -1;
+
+                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                using (WSCEntities db = new WSCEntities())
+                {
+                    Booked_Numbers number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
+                    if (number == null)
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                        return Result;
+                    }
+                }
+
+                using (POPlanServices Client = new POPlanServices())
+                {
+                    Core.POPlanServices.ResultCode result = new Core.POPlanServices.ResultCode();
+                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                    Core.POPlanServices.ResultCode resultCode;
+                    var Response = Client.GetCustomerSubscriptionInfo(MSISDN, out  resultCode);
+
+                    result = resultCode;
+                    code = 0;
+                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                    {
+                        var ResponseFilter = Response.CustomerServices.FirstOrDefault(x => x.IsBooster == true && x.CurrentServiceID == int.Parse(boosterId));
+                        Result.BoosterValidity = ResponseFilter.ExpiresOn.ToWSCFormat();
+                        result = resultCode;
+                        Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
+                    else
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + boosterId + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                        code = -1;
+                        result = resultCode;
+
+                    }
+
+                }
+
+                //result = new BoosterExpieryDateResponse() { BoosterValidity = DateTime.Now.ToWSCFormat() };
+                //result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //return result;
+
+
+            }
+            return Result;
+
         }
     }
 }

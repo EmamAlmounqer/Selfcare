@@ -12,6 +12,9 @@ using System.Text;
 using System.Text.RegularExpressions;
 using VMSA.Common.ErrorHandling;
 
+using LP.WSC.Core.SessionsManagement;
+using Newtonsoft.Json;
+
 namespace LP.WSC.Micro.ChangePlans.API
 {
     public class ChangePlans
@@ -52,37 +55,37 @@ namespace LP.WSC.Micro.ChangePlans.API
                 //var usercrdit = db.UserCreditCard.FirstOrDefault(x => x.RegID == regID && x.IsActive && x.PaymentType == 1);
                 //if (usercrdit != null)
                 //{
-                    using (POPlanServices Client = new POPlanServices())
-                    {
-                        //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
-                        //{
-                            MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                            Client.ChangeNextPlans(MSISDN, newID.ToIntegerList(), null, 0, 0, out resultCode);
-                            //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
-                        //}
-                        //else
-                        //{
+                using (POPlanServices Client = new POPlanServices())
+                {
+                    //if (isEligibleChangePlan(usercrdit.CreditID, newID, MSISDN, regID))
+                    //{
+                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                    Client.ChangeNextPlans(MSISDN, newID.ToIntegerList(), null, 0, 0, out resultCode);
+                    //Client.ForceRetryActivateServicesAsync(MSISDN, usercrdit.CreditID);
+                    //}
+                    //else
+                    //{
 
-                        //    code = -6;
-                        //    result = resultCode;
-                        //    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                        //}
-                    }
-                    result = resultCode;
+                    //    code = -6;
+                    //    result = resultCode;
+                    //    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                    //}
+                }
+                result = resultCode;
+                code = 0;
+                if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                {
                     code = 0;
-                    if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
-                    {
-                        code = 0;
-                        result = resultCode;
-                        return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                    }
-                    else
-                    {
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + newID + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
-                        code = -1;
-                        result = resultCode;
-                        return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
-                    }
+                    result = resultCode;
+                    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + newID + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                    code = -1;
+                    result = resultCode;
+                    return PaymentMethodobj = new List<PaymentMethod> { new PaymentMethod() { Amount = Convert.ToDouble(CrditCard), Name = "CrditCard" }, new PaymentMethod() { Amount = Convert.ToDouble(Balance), Name = "Balance" } };
+                }
                 //}
 
                 //else
@@ -185,6 +188,143 @@ namespace LP.WSC.Micro.ChangePlans.API
                 }
                 return null;
             }
+        }
+
+        public PlanUpgradeCostResponse PlanUpgradeCost(string MSISDN, string DistinationPlanIds, int regId, out Core.POPlanServices.ResultCode result, out int code)
+        {
+            if (string.IsNullOrEmpty(DistinationPlanIds) || DistinationPlanIds.StartsWith(",") || !(Regex.Match(DistinationPlanIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(DistinationPlanIds.Trim(), @"([0-9]){1}$").Success))
+            {
+                result = new Core.POPlanServices.ResultCode();
+                code = -1;
+
+            }
+            List<int> ListIDs = DistinationPlanIds.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            ListIDs = ListIDs.Where(p => p != -1 && p != 0).ToList();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            PlanPrice planPrice = null;
+            PlanRefund planRefund = null;
+            PlanUpgradeCostResponse PlanUpgradeCost = new PlanUpgradeCostResponse();
+            using (POPlanServices Client = new POPlanServices())
+            {
+
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                planPrice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = ListIDs, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(regId) } }, out resultCode);
+                planRefund = Client.GetPlanRefund(MSISDN, out resultCode);
+            }
+            result = resultCode;
+            code = 0;
+            if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+            {
+                PlanUpgradeCost.newPlanPrice = planPrice.TotalCost;
+                PlanUpgradeCost.RefundAmount = planRefund.RefundAmount;
+                PlanUpgradeCost.WalletNeededBalance = (PlanUpgradeCost.newPlanPrice - PlanUpgradeCost.RefundAmount);
+                code = 0;
+                result = resultCode;
+                return PlanUpgradeCost;
+            }
+            else
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-PlanUpgradeCost", "MSISDN=" + MSISDN + ",serviceTypes=" + DistinationPlanIds + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                code = -1;
+                result = resultCode;
+                return PlanUpgradeCost;
+            }
+
+
+        }
+
+        public booleanResult IsUpgradePlan(string MSISDN, string DistinationPlanIds, out Core.POPlanServices.ResultCode result, out int code)
+        {
+            if (string.IsNullOrEmpty(DistinationPlanIds) || DistinationPlanIds.StartsWith(",") || !(Regex.Match(DistinationPlanIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(DistinationPlanIds.Trim(), @"([0-9]){1}$").Success))
+            {
+                result = new Core.POPlanServices.ResultCode();
+                code = -1;
+
+            }
+            List<int> ListIDs = DistinationPlanIds.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            ListIDs = ListIDs.Where(p => p != -1 && p != 0).ToList();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            booleanResult booResult = new booleanResult();
+            bool IsUpgradePlanResult;
+            using (POPlanServices Client = new POPlanServices())
+            {
+
+                MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                IsUpgradePlanResult = Client.IsPlanUpgrade(MSISDN, DistinationPlanIds.ToIntegerList(), out resultCode);
+
+            }
+            result = resultCode;
+            code = 0;
+            if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+            {
+                code = 0;
+                result = resultCode;
+                booResult.IsUpgradePlan = IsUpgradePlanResult;
+
+            }
+            else
+            {
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + DistinationPlanIds + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                code = -1;
+                result = resultCode;
+
+            }
+            return booResult;
+        }
+
+        public PlanUpgrade UpgradePlan(string MSISDN, string DistinationPlanIds, int regId, out Core.POPlanServices.ResultCode result, out int code)
+        {
+            PlanUpgrade result1 = new PlanUpgrade();
+
+
+            if (string.IsNullOrEmpty(DistinationPlanIds) || DistinationPlanIds.StartsWith(",") || !(Regex.Match(DistinationPlanIds.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(DistinationPlanIds.Trim(), @"([0-9]){1}$").Success))
+            {
+                result = new Core.POPlanServices.ResultCode();
+                code = -1;
+
+            }
+            List<int> ListIDs = DistinationPlanIds.ToIntegerList();
+            ListIDs = ListIDs.Distinct().ToList();
+            ListIDs = ListIDs.Where(p => p != -1 && p != 0).ToList();
+            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+            {
+
+
+                using (POPlanServices Client = new POPlanServices())
+                {
+
+                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                    Client.ChangePlanNowWithRefund(MSISDN, ListIDs, Client.GetProductCode(regId), out resultCode);
+
+                }
+                result = resultCode;
+                code = 0;
+                if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
+                {
+                    code = 0;
+                    result = resultCode;
+                    result1.Response.IsSuccess = true;
+
+                }
+                else
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ChangeCustomerSubscription", "MSISDN=" + MSISDN + ",serviceTypes=" + DistinationPlanIds + ",ErrorCode=" + resultCode.ErrorCode + ",Message=" + resultCode.Message + ",MessageDetails=" + resultCode.MessageDetails);
+                    code = -1;
+                    result = resultCode;
+                    result1.Response.IsSuccess = false;
+
+                }
+
+                return result1;
+
+
+
+
+
+        }
+
         }
     }
 }

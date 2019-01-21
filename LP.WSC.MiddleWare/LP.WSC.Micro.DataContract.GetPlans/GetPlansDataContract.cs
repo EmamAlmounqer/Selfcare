@@ -33,6 +33,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
             Region = new Region();
         }
 
+       
+
     }
 
     [Serializable]
@@ -68,6 +70,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal VATPercentage { get; set; }
         [DataMember]
         public string ChargingType { get; set; }
+        [DataMember]
+        public string ResetDate { get; set; }
+
 
     }
     [Serializable]
@@ -117,6 +122,37 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int ProductCode { get; set; }
         [DataMember]
         public int RenewalStatus { get; set; }
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CurrentPlansResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<SubscriptionPlan> SubscriptionPlans { set; get; }
+        [DataMember]
+        public decimal PackagePrice { get; set; }
+        [DataMember]
+        public decimal NextRenewalPackagePrice { get; set; }
+        [DataMember]
+        public bool IsPlanPaused { get; set; }
+        [DataMember]
+        public int LimitedSpeedBalance { get; set; }
+        [DataMember]
+        public bool IsLimitedSpeed { get; set; }
+        [DataMember]
+        public string AutoResumePlanDate { get; set; }
+        [DataMember]
+        public string PlanPauseStartDate { get; set; }
+        [DataMember]
+        public int PlanVanity { get; set; }
+        [DataMember]
+        public int ProductCode { get; set; }
+        [DataMember]
+        public int RenewalStatus { get; set; }
+        
 
 
     }

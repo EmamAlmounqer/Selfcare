@@ -29,10 +29,159 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                     using (HomeNotificationOperation opration = new HomeNotificationOperation())
                     {
 
-                        returnParam = opration.GetHomeNotifications();
+                        returnParam = new HomeNotificationsList
+                        {
+                            HomeNotifications = new List<HomeNotification>
+                          {
+                              new HomeNotification
+                              {
+                                  NotificationID=1,
+                                  Priority=1,
+                                  Type="Other messages",
+                                  Title="HELLO! WELCOME TO VIRGIN MOBILE",
+                                  SubTitle="We’re super happy you’re here. You've got a number and a plan. Now, the fun really starts!YOUR NUMBER: 058 XXX XXXXX GBX LOCAL MINSTOTAL: TOTAL PRICEDOWNLOAD THE APP <LINK>And remember, with the Virgin Mobile app you're free to change your plan whenever you like. It's that simple!Many Thanks,The Virgin Mobile Team",
+                                  OtherText="",
+                                  IconDownloadLink="DOWNLOAD THE APP",
+                                  IsDismissible=false,
+                                  Buttons =new List<HomeNotificationButtons>
+
+                                  {
+                                    new HomeNotificationButtons{
+                                     Text="",
+                                     Action="",
+                                     Screen=""
+                                  }
+                                  }
+                                  },
+
+                                  new HomeNotification
+                                  {
+                                  NotificationID=2,
+                                  Priority=0,
+                                  Type="Informative messages",
+                                  Title="Hello",
+                                  SubTitle="",
+                                  OtherText="To verify the email address you’d like to use with your Virgin Mobile account, just tap on the link below.",
+                                  IconDownloadLink="VERIFY EMAIL",
+                                  IsDismissible=false,
+                                  Buttons =new List<HomeNotificationButtons>
+
+                                  {
+                                    new HomeNotificationButtons{
+                                     Text="VERIFY EMAIL",
+                                     Action="",
+                                     Screen=""
+                                                               }
+                                     }
+                                  },
+                                   new HomeNotification
+                                  {
+                                  NotificationID=3,
+                                  Priority=0,
+                                  Type="Informative messages",
+                                  Title="Get yourself a new Virgin Mobile SIM",
+                                  SubTitle="Hello,Looks like you haven't ordered a new Virgin Mobile SIM after deactivating your old one. To get a new SIM, just tap on the link below.",
+                                  OtherText="",
+                                  IconDownloadLink="GET A NEW SIM",
+                                  IsDismissible=false,
+                                  Buttons =new List<HomeNotificationButtons>
+
+                                  {
+                                    new HomeNotificationButtons{
+                                     Text="GET SIM",
+                                     Action="",
+                                     Screen=""
+                                                               }
+                                     }
+                                  },
+                                    new HomeNotification
+                                  {
+                                  NotificationID=4,
+                                  Priority=0,
+                                  Type="Key messages",
+                                  Title="Get yourself a new Virgin Mobile SIM",
+                                  SubTitle="Your payment card will expire. Go to Your Wallet to update.",
+                                  OtherText="",
+                                  IconDownloadLink="UPDATE CARD",
+                                  IsDismissible=false,
+                                  Buttons =new List<HomeNotificationButtons>
+
+                                  {
+                                    new HomeNotificationButtons{
+                                     Text="UPDATE CARD",
+                                     Action="",
+                                     Screen=""
+                                                               }
+                                     }
+                                  },
+                                  new HomeNotification
+                                  {
+                                  NotificationID=5,
+                                  Priority=0,
+                                  Type="Action completed messages",
+                                  Title="",
+                                  SubTitle="Your transfer of xx SAR to number yyyyyyy has been completed successfully",
+                                  OtherText="",
+                                  IconDownloadLink="",
+                                  IsDismissible=false,
+                                  Buttons =new List<HomeNotificationButtons>
+
+                                  {
+                                    new HomeNotificationButtons{
+                                     Text="",
+                                     Action="",
+                                     Screen=""
+                                                               }
+                                     }
+                                  },
+                                   new HomeNotification
+                                  {
+                                  NotificationID=6,
+                                  Priority=0,
+                                  Type="Informative messages",
+                                  Title="You've got 20 SAR left in your wallet, please confirm your payment to be able to auto top-up.",
+                                  SubTitle="Hey! You've got SAR XX left in your wallet. Just tap the link below to be able to auto top-up amount or to add credit to your wallet.",
+                                  OtherText="",
+                                  IconDownloadLink="",
+                                  IsDismissible=false,
+                                  Buttons =new List<HomeNotificationButtons>
+
+                                  {
+                                    new HomeNotificationButtons{
+                                     Text="TOP UP NOW",
+                                     Action="",
+                                     Screen=""
+                                                               }
+                                     }
+                                  },
+                                    new HomeNotification
+                                  {
+                                  NotificationID=7,
+                                  Priority=0,
+                                  Type="Informative messages",
+                                  Title="Your account will be frozen in 2 weeks",
+                                  SubTitle="Your account will be frozen in 2 weeks, please make any payable activity to avoid losing your number",
+                                  OtherText="",
+                                  IconDownloadLink="",
+                                  IsDismissible=false,
+                                  Buttons =new List<HomeNotificationButtons>
+
+                                  {
+                                    new HomeNotificationButtons{
+                                     Text="",
+                                     Action="",
+                                     Screen=""
+                                                               }
+                                     }
+                                  },
+
+
+
+                                  } };
+
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetHomeNotifications");
-                       // return returnParam;
+                       return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -89,7 +238,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
             }
         }
         [Route("DismissNotification")]
-        [HttpGet]
+        [HttpPost]
         public booleanResult DismissNotification(int notificationID)
         {
             var outParam = new Dictionary<string, object>();
