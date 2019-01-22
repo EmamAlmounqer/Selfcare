@@ -403,6 +403,8 @@ namespace LP.WSC.Micro.ExternalApis
 
                     if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan != null)
                     {
+                      if (SavedPlanResponse.Plan!=null)
+                      { 
                         int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
                         if (savedPlansIds != null)
                         {
@@ -411,6 +413,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
                             }
                         }
+                      }
                     }
 
                     VanityLevels vanitydetails = new VanityLevels();

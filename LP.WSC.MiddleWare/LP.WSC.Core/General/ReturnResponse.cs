@@ -31,6 +31,8 @@ namespace LP.WSC.Core.General
 
 
     }
+
+    
     [Serializable]
     [DataContract]
     public abstract class ReturnedResult<T>

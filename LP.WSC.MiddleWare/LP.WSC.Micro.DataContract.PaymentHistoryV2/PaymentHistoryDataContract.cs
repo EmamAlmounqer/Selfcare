@@ -117,4 +117,11 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public string Unit { get; set; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class PDFResponse : ReturnResponse
+    {
+
+    }
 }

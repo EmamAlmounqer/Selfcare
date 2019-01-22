@@ -103,4 +103,5 @@ namespace LP.WSC.Micro.DataContract.PaymentHistory
         public string TransactionGroupingKey { get; set; }
     }
 
+    
 }
