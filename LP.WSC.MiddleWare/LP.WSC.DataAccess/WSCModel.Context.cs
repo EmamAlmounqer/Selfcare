@@ -25,6 +25,7 @@ namespace LP.WSC.DataAccess
             throw new UnintentionalCodeFirstException();
         }
     
+        public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<AccessOption> AccessOption { get; set; }
         public virtual DbSet<AccessType> AccessType { get; set; }
         public virtual DbSet<AccountStatementHistory> AccountStatementHistory { get; set; }
@@ -200,6 +201,5 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserSelectedPlan> UserSelectedPlan { get; set; }
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
         public virtual DbSet<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
-        public virtual DbSet<Access> Access { get; set; }
     }
 }

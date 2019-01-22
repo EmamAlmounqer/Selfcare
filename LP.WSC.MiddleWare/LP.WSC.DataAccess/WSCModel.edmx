@@ -2422,11 +2422,11 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_HomeScreenNotificationButton_HomeScreenNotification">
-          <End Role="HomeScreenNotification" Type="Self.HomeScreenNotification" Multiplicity="0..1" />
+        <Association Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+          <End Role="RegistrationHomeScreenNotification" Type="Self.RegistrationHomeScreenNotification" Multiplicity="0..1" />
           <End Role="HomeScreenNotificationButton" Type="Self.HomeScreenNotificationButton" Multiplicity="*" />
           <ReferentialConstraint>
-            <Principal Role="HomeScreenNotification">
+            <Principal Role="RegistrationHomeScreenNotification">
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="HomeScreenNotificationButton">
@@ -3741,8 +3741,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="HDPAllowedPhoneNo" EntitySet="HDPAllowedPhoneNo" />
             <End Role="HDPGeneratedPin" EntitySet="HDPGeneratedPin" />
           </AssociationSet>
-          <AssociationSet Name="FK_HomeScreenNotificationButton_HomeScreenNotification" Association="Self.FK_HomeScreenNotificationButton_HomeScreenNotification">
-            <End Role="HomeScreenNotification" EntitySet="HomeScreenNotification" />
+          <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="Self.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
             <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
           </AssociationSet>
           <AssociationSet Name="FK_IncreaseCreditLimitByCardLog_PaymentTransactions" Association="Self.FK_IncreaseCreditLimitByCardLog_PaymentTransactions">
@@ -4700,7 +4700,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Category" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="TemplateID" Type="String" />
+          <Property Name="TemplateID" Type="Int32" />
           <Property Name="Type" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
           <Property Name="TextEn" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="TextAr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
@@ -4722,6 +4722,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Action" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="Screen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="HomeScreenNotification" Relationship="Self.FK_HomeScreenNotificationButton_HomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="HomeScreenNotification" />
+          <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="RegistrationHomeScreenNotification" />
         </EntityType>
         <EntityType Name="IDType">
           <Key>
@@ -7903,6 +7904,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Registration" EntitySet="Registration" />
             <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
           </AssociationSet>
+          <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
+            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8292,6 +8297,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Priority" Type="Int32" />
           <NavigationProperty Name="Registration" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
+          <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
         </EntityType>
         <Association Name="FK_RegistrationHomeScreenNotification_Registration">
           <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
@@ -8302,6 +8308,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="RegistrationHomeScreenNotification">
               <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
+          <End Type="WSCModel.RegistrationHomeScreenNotification" Role="RegistrationHomeScreenNotification" Multiplicity="0..1" />
+          <End Type="WSCModel.HomeScreenNotificationButton" Role="HomeScreenNotificationButton" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="RegistrationHomeScreenNotification">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="HomeScreenNotificationButton">
+              <PropertyRef Name="HSNID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>

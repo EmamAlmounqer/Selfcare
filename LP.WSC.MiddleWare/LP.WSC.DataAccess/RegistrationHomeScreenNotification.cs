@@ -14,6 +14,12 @@ namespace LP.WSC.DataAccess
     
     public partial class RegistrationHomeScreenNotification
     {
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
+        public RegistrationHomeScreenNotification()
+        {
+            this.HomeScreenNotificationButton = new HashSet<HomeScreenNotificationButton>();
+        }
+    
         public int ID { get; set; }
         public Nullable<int> RegID { get; set; }
         public Nullable<int> HSNID { get; set; }
@@ -30,5 +36,7 @@ namespace LP.WSC.DataAccess
         public Nullable<int> Priority { get; set; }
     
         public virtual Registration Registration { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
     }
 }

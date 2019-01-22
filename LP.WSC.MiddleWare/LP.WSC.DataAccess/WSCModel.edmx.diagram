@@ -294,6 +294,7 @@
         <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="27.375" PointY="13.75" />
         <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.75" PointY="140.125" />
         <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
+        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

@@ -22,7 +22,7 @@ namespace LP.WSC.DataAccess
     
         public int ID { get; set; }
         public string Category { get; set; }
-        public string TemplateID { get; set; }
+        public Nullable<int> TemplateID { get; set; }
         public string Type { get; set; }
         public string TextEn { get; set; }
         public string TextAr { get; set; }

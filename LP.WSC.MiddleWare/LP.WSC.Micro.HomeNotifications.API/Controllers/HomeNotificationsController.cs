@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                                   SubTitle="We’re super happy you’re here. You've got a number and a plan. Now, the fun really starts!YOUR NUMBER: 058 XXX XXXXX GBX LOCAL MINSTOTAL: TOTAL PRICEDOWNLOAD THE APP <LINK>And remember, with the Virgin Mobile app you're free to change your plan whenever you like. It's that simple!Many Thanks,The Virgin Mobile Team",
                                   OtherText="",
                                   IconDownloadLink="DOWNLOAD THE APP",
-                                  IsDismissible=false,
+                                  IsDismissible=true,
                                   Buttons =new List<HomeNotificationButtons>
 
                                   {
@@ -143,7 +143,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                                   SubTitle="Hey! You've got SAR XX left in your wallet. Just tap the link below to be able to auto top-up amount or to add credit to your wallet.",
                                   OtherText="",
                                   IconDownloadLink="",
-                                  IsDismissible=false,
+                                  IsDismissible=true,
                                   Buttons =new List<HomeNotificationButtons>
 
                                   {
@@ -177,11 +177,12 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
 
 
 
-                                  } };
+                                  }
+                        };
 
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetHomeNotifications");
-                       return returnParam;
+                        return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -313,11 +314,11 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
         }
         [Route("Add")]
         [HttpPost]
-        public booleanResult AddHomeNotification()
+        public booleanResult AddHomeNotification(HomeNotificationRequest request)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
-            HomeNotificationsList returnParam = new HomeNotificationsList();
+            booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -326,7 +327,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                     using (HomeNotificationOperation opration = new HomeNotificationOperation())
                     {
 
-                        returnParam = opration.GetHomeNotifications();
+                        returnParam = opration.AddHomeNotifications(request);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetHomeNotifications");
                         // return returnParam;

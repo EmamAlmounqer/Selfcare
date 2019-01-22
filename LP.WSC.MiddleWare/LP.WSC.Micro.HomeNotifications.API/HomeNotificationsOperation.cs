@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             {
                 regId = int.Parse(ClientContext.Instance["RegId"]);
                 int responseCode = -1;
-               // Result = HomeNotificationsObj.GetHomeNotifications(regId, out responseCode);
+                // Result = HomeNotificationsObj.GetHomeNotifications(regId, out responseCode);
                 if (responseCode == 0)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -73,38 +73,59 @@ namespace LP.WSC.Micro.HomeNotifications.API
             }
         }
 
-        public booleanResult AddHomeNotifications()
+        public booleanResult AddHomeNotifications(HomeNotificationRequest request)
         {
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.FirstOrDefault(p => p.Email == request.Email && p.IsActive);
-                if (user != null && db.HomeScreenNotification.Any(p => p.ID == notificationId))
+                if (user != null /*&& db.HomeScreenNotification.Any(p => p.ID == notificationId)*/)
                 {
                     //HomeScreenNotification notification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == notificationId);
                     //if (notification == null)
                     //{
                     //    return false;
                     //}
-                    CommonUtilites.HomeNotificationStatusId(user.ID, notification.DependNotificationIDs, notification.ID);
+                    //CommonUtilites.HomeNotificationStatusId(user.ID, /*notification.DependNotificationIDs,*/ notification.ID);
                     RegistrationHomeScreenNotification obj = new RegistrationHomeScreenNotification
                     {
-                        ActiveOn = startDate,
+                        ActiveOn = request.StartDate,
+                        ValidUntil = request.StartDate.Add(request.validity),
                         IsDissmissed = false,
                         RegID = user.ID,
-                        ValidUntil = /*endDate ??*/ startDate.AddHours(Validty),
-                        HSNID = notificationId,
+                        HSNID = request.HSNotificationID,
+                        IconDowloadLink = request.IconDownloadLink,
+                        IsDissmissable = request.IsDismissible,
+                        Priority = request.Priority,
+                        Title = request.Title,
+                        SubTitle = request.SubTitle,
+                        OtherText = request.OtherText,
+                        Type = request.Type
+
                     };
+                    if (request.Buttons != null && request.Buttons.Count > 0)
+                    {
+                        foreach (HomeNotificationButtons button in request.Buttons)
+                        {
+                            HomeScreenNotificationButton dbButton = new HomeScreenNotificationButton
+                            {
+                                Action = button.Action,
+                                RegistrationHomeScreenNotification = obj,
+                                Screen = button.Screen,
+                                Text = button.Text,
+                            };
+                        }
 
-                    db.RegistrationHomeScreenNotification.Add(obj);
-                    db.SaveChanges();
+                        db.RegistrationHomeScreenNotification.Add(obj);
+                        db.SaveChanges();
+                    }
                 }
-                return true;
             }
+            return new booleanResult { Response = new ResponseResult { Code = 0, IsSuccess = true, SuccessMessage = "Success" } };
+
+
+
+
+
         }
-
-
-
-
-
     }
 }

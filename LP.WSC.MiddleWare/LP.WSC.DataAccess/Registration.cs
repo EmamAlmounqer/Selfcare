@@ -17,6 +17,7 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Registration()
         {
+            this.Access = new HashSet<Access>();
             this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
             this.BoostersHistory = new HashSet<BoostersHistory>();
             this.ChangeNumberLog = new HashSet<ChangeNumberLog>();
@@ -42,7 +43,6 @@ namespace LP.WSC.DataAccess
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
             this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
-            this.Access = new HashSet<Access>();
         }
     
         public int ID { get; set; }
@@ -72,6 +72,8 @@ namespace LP.WSC.DataAccess
         public string ProductCode { get; set; }
         public string TrackingToken { get; set; }
     
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Access> Access { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
@@ -123,7 +125,5 @@ namespace LP.WSC.DataAccess
         public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Access> Access { get; set; }
     }
 }
