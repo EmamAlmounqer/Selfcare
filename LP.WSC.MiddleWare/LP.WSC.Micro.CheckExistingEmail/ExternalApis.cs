@@ -198,6 +198,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public SavedPlanResponse GetSavesdPlan(string MSISDN, out int responseCode)
         {
+            List<Core.POPlanServices.Service> AvailableService = new List<Core.POPlanServices.Service>();
             SavedPlanResponse SavedPlanResponseObj = new SavedPlanResponse();
             //Booked_Numbers bookednumberwithpromo = null;
             Booked_Numbers promoCode = null;
@@ -277,6 +278,66 @@ namespace LP.WSC.Micro.ExternalApis
                             }
 
                         }
+                        else {
+                            ResultCode resultCode = null;
+                            bool DiscountFlag = false;
+                            using (POPlanServices client1 = new POPlanServices())
+                            {
+                                if (!string.IsNullOrEmpty(MSISDN))
+                                {
+                                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+                                    AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode), IncludeDisabledServices = true }, out resultCode);
+                                    List<int> subscriptionId = AvailableService.Select(x => x.Id).ToList<int>();
+                                       string subscriptionIds = string.Join<int>(",", subscriptionId);
+                                    if (AvailableService.Count == 2)
+                                    {
+                                        
+                                        SavedPlanResponseObj.Plan = new Plan
+                                        {
+                                            Ids = subscriptionIds,
+                                            IsDiscounted = DiscountFlag,
+
+                                        };
+                                       // SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
+                                        if (bookednumbers.PromotionID != null)
+                                        {
+                                            SavedPlanResponseObj.Promotion = new List<Promotion>();
+                                            SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
+                                            promoCode = bookednumbers;
+                                        }
+                                        if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
+                                        {
+                                            SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
+                                        }
+                                        else
+                                        {
+                                            SavedPlanResponseObj.ProductCode = DefaultProduct;
+                                        }
+                                        if (promoCode != null && promoCode.PromoCode.Code.Count() == 10)
+                                        {
+                                            Registration refererCustomerDetails = db.Registration.FirstOrDefault(x => x.RefererCode == promoCode.PromotionID && x.IsActive);
+                                            if (refererCustomerDetails != null)
+                                            {
+                                                SavedPlanResponseObj.RefererCustomer = new RefererCustomer
+                                                {
+                                                    Email = refererCustomerDetails.Email,
+                                                    MSISDN = refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber
+                                                };
+
+                                                Promotion promo = new Promotion();
+                                                promo.PromotionDetails.Add("Email", refererCustomerDetails.Email);
+                                                promo.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
+                                                SavedPlanResponseObj.Promotion = new List<Promotion>();
+                                                SavedPlanResponseObj.Promotion.Add(promo);
+                                                //SavedPlanResponseObj.Promotion.PromotionDetails.Add("Email", refererCustomerDetails.Email);
+                                                //SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
+                                            }
+                                        }
+
+                                    }
+                                }
+                            }
+                          } 
 
                         var savebundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId.ToString());
                         if (savebundle != null)
