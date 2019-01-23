@@ -340,7 +340,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             List<int> CountOfMonths = new List<int>();//count of months had Transaction
             Response.PaymentTransaction.ForEach(p =>
             {
-                CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "dd-MM-yyyy HH:mm:ss", null).Month);
+                CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "yyyy-MM-dd'T'HH:mm:ss'Z'", null).Month);
             });
             Response.PaymentTransaction = Response.PaymentTransaction.OrderByDescending(p => p.Datetime).ToList();
             CountOfMonths = CountOfMonths.Distinct().ToList();

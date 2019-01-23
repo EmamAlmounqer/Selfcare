@@ -54,7 +54,10 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 using (var db = new WSCEntities())
                 {
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId);
-                    if (bookednumber == null)
+                    var Booked_NumbersForAccessNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                    var IfHaveAccess = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_NumbersForAccessNumber.ID && x.RegID == regId);
+
+                    if (bookednumber == null && IfHaveAccess == null)
                     {
                         responseCode = 30;
                         return false;
@@ -220,7 +223,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         }
                         else if (regId != RegIdForMSISDN.RegId && RegIdHaveAcsses != null)
                         {
-                            paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), bookednumber.Registration.AccountNumber);
+                            string CRMAccountNumber;
+                            if (bookednumber == null)
+                            {
+                                CRMAccountNumber = Booked_NumbersForAccessNumber.Registration.AccountNumber;
+                            }
+                            else {
+                                CRMAccountNumber = bookednumber.Registration.AccountNumber;
+                                 }
+                           
+                            paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
                                 responseCode = 27;
