@@ -229,6 +229,31 @@ namespace LP.WSC.Core.POPlanServices
             return customerSubscriptionInfo;
         }
 
+        public System.Nullable<System.DateTime> GetNextBoosterValidty(string msisdn,int boosterId, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            System.Nullable<System.DateTime> customerSubscriptionInfo = new System.Nullable<System.DateTime>();
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    customerSubscriptionInfo = client.GetNextBoosterValidty(msisdn , boosterId);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetCustomerSubscriptionInfo", msisdn, ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-GetCustomerSubscriptionInfo", msisdn, ex);
+            }
+            return customerSubscriptionInfo;
+        }
+
         public PlanPrice GetPackagePrice(SubscribeRequest subscribeRequest, out ResultCode resultCode)
         {
             resultCode = _resultCode;

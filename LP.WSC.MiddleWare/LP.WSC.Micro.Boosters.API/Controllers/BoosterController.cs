@@ -467,7 +467,7 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
 
         [Route("ExpieryDate")]
         [HttpGet]
-        public BoosterExpieryDateResponse ExpieryDate(string boosterId, string MSISDN)
+        public BoosterExpieryDateResponse ExpieryDate(int boosterId, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN } };
