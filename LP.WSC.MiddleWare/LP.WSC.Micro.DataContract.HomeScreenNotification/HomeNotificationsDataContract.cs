@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         [DataMember]
         public Boolean IsDismissible { set; get; }
         [DataMember]
+        public string StartDate { set; get; }
+        [DataMember]
         public List<HomeNotificationButtons> Buttons { set; get; }
     }
 
