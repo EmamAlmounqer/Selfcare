@@ -61,8 +61,8 @@ namespace LP.WSC.Micro.Customer.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                
-               // CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+
+                // CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
                 List<int> access = db.Access.Where(z => z.RegID == registration.ID).Select(b => b.BookedNumberID).ToList();
@@ -102,7 +102,7 @@ namespace LP.WSC.Micro.Customer.API
                     foreach (Booked_Numbers number in numbersWitheAcces)
                     {
                         int productId = int.Parse(number.ProductCode);
-                        if(productId==0)
+                        if (productId == 0)
                         {
                             productId = int.Parse(registration.ProductCode);
                         }
@@ -110,13 +110,14 @@ namespace LP.WSC.Micro.Customer.API
                         Core.ExternalProductAPIs.Product product = products.FirstOrDefault(x => x.ProductCode == productId);
 
                         Registration registrationForAll = db.Registration.FirstOrDefault(x => x.ID == number.RegId && x.IsActive);
-                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID || regID == x.RegID);
-                       
+                        Access accessForAll = db.Access.FirstOrDefault(x => x.BookedNumberID == number.ID && regID == x.RegID);
+
                         NumberwithFamilyDetails numberwithfamilyDetails = new NumberwithFamilyDetails();
                         //numberwithfamilyDetails.RelatedNumber = numbers;
                         numberwithfamilyDetails.MSISDN = number.BookedNumber;
-                        if (registration.ID == number.RegId) { 
-                        numberwithfamilyDetails.Name = number.TagName;
+                        if (registration.ID == number.RegId)
+                        {
+                            numberwithfamilyDetails.Name = number.TagName;
                         }
                         else
                         {
@@ -141,7 +142,7 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
                         numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
                         numberwithfamilyDetails.Token = registrationForAll.TrackingToken;
-                        if (number.DeviceIdentifier != null)
+                        if (number.DeviceIdentifier != null && number.DeviceIdentifier != "")
                         {
                             numberwithfamilyDetails.deviceIdentifier = number.DeviceIdentifier;
                         }

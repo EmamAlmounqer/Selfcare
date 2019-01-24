@@ -546,11 +546,7 @@ namespace LP.WSC.Micro.Customer.API.Controllers
 
 
         }
-        /// <summary>
-        /// Validate the Custoumer MSISDN.
-        /// </summary>
-        /// <param name="request"></param>
-        /// <returns></returns>
+       
 
 
 
