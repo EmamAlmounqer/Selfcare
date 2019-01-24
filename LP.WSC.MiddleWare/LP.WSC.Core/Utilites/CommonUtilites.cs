@@ -1007,11 +1007,17 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.IsDeliveryRequested:
-                                if ((tripInfo.status.ToUpper() == "UPCOMING") && !(number.Any(x => x.BookingStatus == 1)))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                if (tripInfo != null)
+                                {
+                                    if ((tripInfo.status.ToUpper() == "UPCOMING") && !(number.Any(x => x.BookingStatus == 1)))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
                                 else
+                                {
                                     flowStatusFlags.Add(item.FlagsName, false);
-
+                                }
                                 break;
                             case (int)FlowStatusFlags.DeliveryInProgress:
 
@@ -1030,10 +1036,17 @@ namespace LP.WSC.Core.Utilites
 
                                 break;
                             case (int)FlowStatusFlags.FamilyDeliveryRequested:
-                                if ((tripInfo.status.ToUpper() == "UPCOMING") && (number.Any(x => x.BookingStatus == 1)))
-                                    flowStatusFlags.Add(item.FlagsName, true);
+                                if (tripInfo != null)
+                                {
+                                    if ((tripInfo.status.ToUpper() == "UPCOMING") && (number.Any(x => x.BookingStatus == 1)))
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
+                                }
                                 else
+                                {
                                     flowStatusFlags.Add(item.FlagsName, false);
+                                }
 
                                 break;
                             case (int)FlowStatusFlags.DeliveryArrived:

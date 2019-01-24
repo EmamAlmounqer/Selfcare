@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
     }
     [Serializable]
     [DataContract]
-    public class GetSpendingTransactions 
+    public class GetSpendingTransactions
     {
         [DataMember]
         public string SpendingEventDatetime { get; set; }
@@ -93,7 +93,7 @@ namespace LP.WSC.Micro.DataContract.PaymentHistoryV2
         [DataMember]
         public double Amount { set; get; }
         [DataMember]
-        public double VAT { get { return Amount / 1.05; } }
+        public double VAT { set { } get { return Amount * 0.05; } }
         [DataMember]
         public string Datetime { set; get; }
         [DataMember]

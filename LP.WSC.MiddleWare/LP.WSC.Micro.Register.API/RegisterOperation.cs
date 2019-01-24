@@ -57,7 +57,7 @@ namespace LP.WSC.Micro.Register.API
                             ChannelID = ChannelID,
                             Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
                             DeviceId = DeviceID,
-                            ProductCode="1"
+                            ProductCode = "1"
                         };
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
@@ -340,7 +340,8 @@ namespace LP.WSC.Micro.Register.API
                                             Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
                                             DeviceId = DeviceID,
                                             AccountNumber = CRMResp.AccountNo,
-                                            CustomerID = CRMResp.ContactID
+                                            CustomerID = CRMResp.ContactID,
+                                            ProductCode = "1"
                                         };
                                         reg.Booked_Numbers.Add(
                                             new Booked_Numbers()
@@ -351,7 +352,8 @@ namespace LP.WSC.Micro.Register.API
                                                 Email = Email,
                                                 RedemptionTime = DateTime.Now,
                                                 UserIP = HttpClientContext.Get("UserIP"),
-                                                VanityLevelId = 1
+                                                VanityLevelId = 1,
+                                                ProductCode = "1"
                                             }
                                         );
                                         db.Registration.Add(reg);
