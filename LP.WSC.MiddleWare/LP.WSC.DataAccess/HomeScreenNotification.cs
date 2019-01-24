@@ -18,12 +18,11 @@ namespace LP.WSC.DataAccess
         public HomeScreenNotification()
         {
             this.HomeScreenNotificationButton = new HashSet<HomeScreenNotificationButton>();
-            this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
         }
     
         public int ID { get; set; }
         public string Category { get; set; }
-        public string TemplateID { get; set; }
+        public Nullable<int> TemplateID { get; set; }
         public string Type { get; set; }
         public string TextEn { get; set; }
         public string TextAr { get; set; }
@@ -36,7 +35,5 @@ namespace LP.WSC.DataAccess
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<HomeScreenNotificationButton> HomeScreenNotificationButton { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
     }
 }

@@ -95,7 +95,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             using (WSCEntities db = new WSCEntities())
             {
                 RegistrationHomeScreenNotification userNotification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == regId && p.ID == notificationID);
-                if (userNotification != null && userNotification.HomeScreenNotification != null)
+                if (userNotification != null /*&& userNotification.HomeScreenNotification != null*/)
                 {
                     userNotification.IsDissmissed = true;
                     db.SaveChanges();

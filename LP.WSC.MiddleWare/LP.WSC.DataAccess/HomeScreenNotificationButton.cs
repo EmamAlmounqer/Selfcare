@@ -21,5 +21,6 @@ namespace LP.WSC.DataAccess
         public string Screen { get; set; }
     
         public virtual HomeScreenNotification HomeScreenNotification { get; set; }
+        public virtual RegistrationHomeScreenNotification RegistrationHomeScreenNotification { get; set; }
     }
 }

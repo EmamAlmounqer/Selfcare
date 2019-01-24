@@ -16,8 +16,8 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
 
     [Serializable]
     [DataContract]
-    public class HomeNotificationsList: ReturnResponse
-    {    
+    public class HomeNotificationsList : ReturnResponse
+    {
         [DataMember]
         public List<HomeNotification> HomeNotifications { set; get; }
     }
@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         [DataMember]
         public Boolean IsDismissible { set; get; }
         [DataMember]
+        public string StartDate { set; get; }
+        [DataMember]
         public List<HomeNotificationButtons> Buttons { set; get; }
     }
 
@@ -67,5 +69,34 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         public string Action { set; get; }
         [DataMember]
         public string Screen { set; get; }
+    }
+
+
+    public class HomeNotificationRequest
+    {
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public DateTime StartDate { set; get; }
+        [DataMember]
+        public TimeSpan validity { set; get; }
+        [DataMember]
+        public int HSNotificationID { set; get; }
+        [DataMember]
+        public int Priority { set; get; }
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Title { set; get; }
+        [DataMember]
+        public string SubTitle { set; get; }
+        [DataMember]
+        public string OtherText { set; get; }
+        [DataMember]
+        public string IconDownloadLink { set; get; }
+        [DataMember]
+        public bool IsDismissible { set; get; }
+        [DataMember]
+        public List<HomeNotificationButtons> Buttons { set; get; }
     }
 }

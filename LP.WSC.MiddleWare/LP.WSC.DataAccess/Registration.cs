@@ -17,6 +17,7 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2214:DoNotCallOverridableMethodsInConstructors")]
         public Registration()
         {
+            this.Access = new HashSet<Access>();
             this.AccountStatementHistory = new HashSet<AccountStatementHistory>();
             this.BoostersHistory = new HashSet<BoostersHistory>();
             this.ChangeNumberLog = new HashSet<ChangeNumberLog>();
@@ -29,7 +30,6 @@ namespace LP.WSC.DataAccess
             this.PlanTransactionHistory = new HashSet<PlanTransactionHistory>();
             this.Recurrent = new HashSet<Recurrent>();
             this.UserDevices = new HashSet<UserDevices>();
-            this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
             this.RegistrationLoginProvider = new HashSet<RegistrationLoginProvider>();
             this.RegistrationStatus = new HashSet<RegistrationStatus>();
             this.RegistrationUserProfile = new HashSet<RegistrationUserProfile>();
@@ -42,7 +42,7 @@ namespace LP.WSC.DataAccess
             this.VerifyEmail = new HashSet<VerifyEmail>();
             this.Booked_Numbers = new HashSet<Booked_Numbers>();
             this.UserSelectedAddOns = new HashSet<UserSelectedAddOns>();
-            this.Access = new HashSet<Access>();
+            this.RegistrationHomeScreenNotification = new HashSet<RegistrationHomeScreenNotification>();
         }
     
         public int ID { get; set; }
@@ -73,6 +73,8 @@ namespace LP.WSC.DataAccess
         public string TrackingToken { get; set; }
     
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
+        public virtual ICollection<Access> Access { get; set; }
+        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<AccountStatementHistory> AccountStatementHistory { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<BoostersHistory> BoostersHistory { get; set; }
@@ -98,8 +100,6 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserDevices> UserDevices { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
-        [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RegistrationLoginProvider> RegistrationLoginProvider { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<RegistrationStatus> RegistrationStatus { get; set; }
@@ -124,6 +124,6 @@ namespace LP.WSC.DataAccess
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
         public virtual ICollection<UserSelectedAddOns> UserSelectedAddOns { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]
-        public virtual ICollection<Access> Access { get; set; }
+        public virtual ICollection<RegistrationHomeScreenNotification> RegistrationHomeScreenNotification { get; set; }
     }
 }

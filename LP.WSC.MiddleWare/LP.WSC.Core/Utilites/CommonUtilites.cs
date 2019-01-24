@@ -1896,22 +1896,22 @@ namespace LP.WSC.Core.Utilites
         public static void HomeNotificationStatusId(int regId, string dependNotificationIDs, int homeScreenNotificationID)
         {
 
-            using (WSCEntities db = new WSCEntities())
-            {
-                if (dependNotificationIDs != null)
-                {
-                    List<RegistrationHomeScreenNotification> registrationHomeScreenNotifications = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).Where(x => x.RegID == regId && x.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    if (dependNotificationIDs != null)
+            //    {
+            //        List<RegistrationHomeScreenNotification> registrationHomeScreenNotifications = db.RegistrationHomeScreenNotification.OrderByDescending(x => x.ID).Where(x => x.RegID == regId && x.StatusId != (int)eHomeNotificationStatusId.Invisible).ToList();
 
-                    foreach (RegistrationHomeScreenNotification notification in registrationHomeScreenNotifications)
-                    {
-                        if (notification != null && notification.HomeScreenNotification.DependNotificationIDs.ToIntegerList().Any(p => p.Equals(homeScreenNotificationID)))
-                        {
-                            notification.StatusId = (int)eHomeNotificationStatusId.Invisible;
-                            db.SaveChanges();
-                        }
-                    }
-                }
-            }
+            //        foreach (RegistrationHomeScreenNotification notification in registrationHomeScreenNotifications)
+            //        {
+            //            if (notification != null && notification.HomeScreenNotification.DependNotificationIDs.ToIntegerList().Any(p => p.Equals(homeScreenNotificationID)))
+            //            {
+            //                notification.StatusId = (int)eHomeNotificationStatusId.Invisible;
+            //                db.SaveChanges();
+            //            }
+            //        }
+            //    }
+            //}
         }
 
     }
