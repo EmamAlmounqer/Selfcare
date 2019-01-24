@@ -104,5 +104,23 @@ namespace LP.WSC.Micro.HomeNotifications.API
                 return false;
             }
         }
+
+        public bool DismissAll( int regId)
+        {
+            using (WSCEntities db = new WSCEntities())
+            {
+                List<RegistrationHomeScreenNotification> userNotification = db.RegistrationHomeScreenNotification.Where(p => p.RegID == regId && p.IsDissmissed == false).ToList();
+                if (userNotification != null /*&& userNotification.HomeScreenNotification != null*/)
+                {
+                    foreach (RegistrationHomeScreenNotification _userNotification in userNotification)
+                    {
+                        _userNotification.IsDissmissed = true;
+                        db.SaveChanges();
+                    }
+                    return true;
+                }
+                return false;
+            }
+        }
     }
 }
