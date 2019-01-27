@@ -392,6 +392,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                 }
             }
         }
+        [Route("DismissAll")]
         [HttpPost]
         public booleanResult DismissAll()
         {

@@ -71,8 +71,8 @@ namespace LP.WSC.Micro.CheckEmail.API
                         status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
                     }
                     else if (!string.IsNullOrEmpty(user.Password) && 
-                        (!db.Booked_Numbers.Any(p=>p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1)))
-                        ||!db.Access.Any(p => p.RegID == user.ID  && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))
+                        (db.Booked_Numbers.Any(p=>p.RegId == user.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1)))
+                        ||db.Access.Any(p => p.RegID == user.ID  && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
                     }

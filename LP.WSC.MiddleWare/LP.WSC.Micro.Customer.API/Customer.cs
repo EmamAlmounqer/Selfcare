@@ -59,7 +59,7 @@ namespace LP.WSC.Micro.Customer.API
                 {
                     CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
 
-                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
+                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
 
                     if (registration != null)
