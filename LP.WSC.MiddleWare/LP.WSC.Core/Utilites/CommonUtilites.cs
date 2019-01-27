@@ -2870,6 +2870,14 @@ namespace LP.WSC.Core.Utilites
         AccountRecoveryWithNewSIMActivation = 4,
     }
 
+
+    public enum UIGroupingKey
+    {
+        Paid,
+        Spent,
+        Received
+    }
+
     public static class SREPaymentActions
     {
         public const string DirectSubscribe = "directsubscribe";
