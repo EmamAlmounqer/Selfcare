@@ -127,5 +127,30 @@ namespace LP.WSC.Micro.HomeNotifications.API
 
 
         }
+
+        public booleanResult DismissAll()
+        {
+            booleanResult Result = new booleanResult();
+            HomeNotifications HomeNotificationsObj = new HomeNotifications();
+            int regId = 0;
+            if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+            {
+                regId = int.Parse(ClientContext.Instance["RegId"]);
+                if (HomeNotificationsObj.DismissAll(regId))
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                }
+                return Result;
+            }
+            else
+            {
+                Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+                return Result;
+            }
+        }
     }
 }

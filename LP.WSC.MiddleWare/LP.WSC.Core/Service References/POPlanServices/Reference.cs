@@ -3611,7 +3611,7 @@ namespace LP.WSC.Core.POPlanServices {
         private decimal AmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Core.POPlanServices.eServiceType ServiceTypeField;
+        private string ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -3637,12 +3637,12 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Core.POPlanServices.eServiceType ServiceType {
+        public string ServiceType {
             get {
                 return this.ServiceTypeField;
             }
             set {
-                if ((this.ServiceTypeField.Equals(value) != true)) {
+                if ((object.ReferenceEquals(this.ServiceTypeField, value) != true)) {
                     this.ServiceTypeField = value;
                     this.RaisePropertyChanged("ServiceType");
                 }
@@ -3890,6 +3890,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
         System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextBoosterValidtyResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Nullable<System.DateTime> GetNextBoosterValidty(string MSISDN, int boosterID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
+        System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4173,6 +4180,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, System.Collections.Generic.List<int> serviceIds, int ProductCode) {
             return base.Channel.ChangePlanNowWithRefundAsync(MSISDN, serviceIds, ProductCode);
+        }
+        
+        public System.Nullable<System.DateTime> GetNextBoosterValidty(string MSISDN, int boosterID) {
+            return base.Channel.GetNextBoosterValidty(MSISDN, boosterID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID) {
+            return base.Channel.GetNextBoosterValidtyAsync(MSISDN, boosterID);
         }
     }
 }

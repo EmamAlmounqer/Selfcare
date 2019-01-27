@@ -97,7 +97,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                         bookedNumber.VanityId = vanity.VanityID;
                         bookedNumber.ProductCategory = UIProcess;
                         bookedNumber.DeviceToken = userReg.TrackingToken;
-                    bookedNumber.DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
+                        bookedNumber.DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0);
 
                         if (!(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM") != null ? bool.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "IsFreeSIM").Value) : false) && vanity.Price == 0)
                         {

@@ -486,25 +486,41 @@ namespace LP.WSC.Micro.Family.V2
                 db.Access.Add(acces);
                 db.SaveChanges();
             }
-            ResultCode resultCode = null;
-            using (POPlanServices client1 = new POPlanServices())
-            {
-                if (!string.IsNullOrEmpty(MSISDN))
-                {
-                    MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                    AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true }, out resultCode);
-                    if (AvailableService.Count == 2)
-                    {
+            //ResultCode resultCode = null;
+            //using (POPlanServices client1 = new POPlanServices())
+            //{
+            //    if (!string.IsNullOrEmpty(MSISDN))
+            //    {
+            //        MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
+            //        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true }, out resultCode);
+            //        if (AvailableService.Count == 2)
+            //        {
                         
-                        List<int> subscriptionId = AvailableService.Select(x=>x.Id).ToList<int>();
-                        string subscriptionIds = string.Join<int>(",", subscriptionId);
+            //            List<int> subscriptionId = AvailableService.Select(x=>x.Id).ToList<int>();
+            //            string subscriptionIds = string.Join<int>(",", subscriptionId);
+            //            IRestResponse response = null;
+            //            RestClient clientSaveSelected = new RestClient(ConfigurationManager.AppSettings["SCAPISaveSelectedURL"]);
+            //            RestRequest request = new RestRequest(ConfigurationManager.AppSettings["SaveSelectedApiURL"], Method.POST);
+            //            request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+            //            request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+            //            request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+            //            request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+            //            request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+            //            request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+            //            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+            //            request.AddParameter("selectedSubscriptionTypeIDs", subscriptionIds, ParameterType.QueryString);
 
-           
-                    }
-                }
-            }
+                        
+            //            response = clientSaveSelected.Execute(request);
 
-            _bookingCode = booked_numbers.NumberBookingCode;
+            //            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+            //            dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+            //        }
+            //    }
+            //}
+            
+                _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
         }

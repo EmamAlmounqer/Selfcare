@@ -35,49 +35,51 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                 {
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
-                        //returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
-                        returnParam = new PaymentTransactionsLogs
-                        {
-                            PaymentTransaction = new List<PaymentTransactions> {
-                                new PaymentTransactions
-                                {
-                                   Amount= 120,
-                                   Datetime= "2016-05-17T21:00:00Z",
-                                   PaymentMethod= "CreditCard",
-                                   ServiceType= "Roaming plan",
-                                   ServiceTypeDetails= new List<ServiceTypeDetails>(){ new  ServiceTypeDetails(){
-                                       Name="CS.RoamBundle_ER_1GB_7D",
-                                       Type= "DATA-ROM",
-                                       Unit= "bytes",
-                                       Value= 1073741824
-
-
-                                   } },
-                                   TransactionGroupingKey= null,
-
-                                }, new PaymentTransactions
-                                {
-                                   Amount= 15.75,
-                                   Datetime= "2016-05-17T21:00:00Z",
-                                   PaymentMethod= "CreditCard",
-                                   ServiceType= "Booster",
-                                   ServiceTypeDetails= new List<ServiceTypeDetails>(){new ServiceTypeDetails{
-                                       Name="CS.Booster_LocalMin_50",
-                                       Type= "VOICE-LCL",
-                                       Unit= "VOICE-LCL",
-                                       Value= 3000000
-
-
-
-                                   } },
-                                   TransactionGroupingKey= null,
-                                },
-                            },
-                            SpendingAverage = 135.75
-                        };
-
+                        returnParam = opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionsHistory");
+                        //returnParam = new PaymentTransactionsLogs
+                        //{
+                        //    PaymentTransaction = new List<PaymentTransactions> {
+                        //        new PaymentTransactions
+                        //        {
+                        //           Amount= 120,
+                        //           Datetime= "2016-05-17T21:00:00Z",
+                        //           PaymentMethod= "CreditCard",
+                        //           ServiceType= "Roaming plan",
+                        //           ServiceTypeDetails= new List<ServiceTypeDetails>(){ new  ServiceTypeDetails(){
+                        //               Name="CS.RoamBundle_ER_1GB_7D",
+                        //               Type= "DATA-ROM",
+                        //               Unit= "bytes",
+                        //               Value= 1073741824
+
+
+                        //           } },
+                        //           TransactionGroupingKey= null,
+
+                        //        }, new PaymentTransactions
+                        //        {
+                        //           Amount= 15.75,
+                        //           Datetime= "2016-05-17T21:00:00Z",
+                        //           PaymentMethod= "CreditCard",
+                        //           ServiceType= "Booster",
+                        //           ServiceTypeDetails= new List<ServiceTypeDetails>(){new ServiceTypeDetails{
+                        //               Name="CS.Booster_LocalMin_50",
+                        //               Type= "VOICE-LCL",
+                        //               Unit= "VOICE-LCL",
+                        //               Value= 3000000
+
+
+
+                        //           } },
+                        //           TransactionGroupingKey= null,
+                        //        },
+                        //    },
+                        //    SpendingAverage = 135.75
+                        //};
+
+                        //outParam.Add("returnParam", returnParam);
+                        //audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionsHistory");
                         //return returnParam;
                     }
                 }
@@ -181,11 +183,11 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
         }
         [Route("PDF")]
         [HttpPost]
-        public ResponseResult PaymentHistoryPDF(string fromDate, string toDate, string MSISDN)
+        public PDFResponse PaymentHistoryPDF(string fromDate, string toDate, string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "fromDate", fromDate }, { "toDate", toDate }, { "MSISDN", MSISDN } };
-            ResponseResult returnParam = new ResponseResult();
+            PDFResponse returnParam = new PDFResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -193,12 +195,9 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
                 {
                     using (PaymentHistoryOperation opration = new PaymentHistoryOperation())
                     {
-                        returnParam = new ResponseResult();//opration._GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+                        //returnParam = opration.GenerateAccountHistoryStatementPDF(fromDate, toDate, MSISDN);
 
-                        returnParam.IsSuccess = opration.GenerateAccountHistoryStatementPDF(fromDate, toDate, MSISDN);
-                        returnParam.IsSuccess = true;
-                        returnParam.SuccessMessage = returnParam.IsSuccess ? "Success" : "Mesh Success";
-                        returnParam.Code = returnParam.IsSuccess ? 8 : -8;
+                        returnParam = opration.GenerateAccountHistoryStatementPDF(fromDate, toDate, MSISDN);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PaymentHistoryPDF");
                         //return returnParam;
@@ -207,33 +206,33 @@ namespace LP.WSC.Micro.PaymentHistory.API.Controllers
 
                 catch (UnAuthorizedException e)
                 {
-                    returnParam = (new ValidationMsg())[e._ResponseCode].Result;
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Code;
-                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (LoginIdExpireException)
                 {
-                    returnParam = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Code;
-                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.Unauthorized);
                 }
                 catch (Exception ex)
                 {
-                    returnParam = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Code == 8)
+                if (returnParam.Response.Code == 8 || returnParam.Response.IsSuccess==true)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();
-                    faildresponse.ErrorCode = returnParam.Code;
-                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    faildresponse.ErrorCode = returnParam.Response.Code;
+                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

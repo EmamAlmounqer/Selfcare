@@ -340,7 +340,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             List<int> CountOfMonths = new List<int>();//count of months had Transaction
             Response.PaymentTransaction.ForEach(p =>
             {
-                CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "dd-MM-yyyy HH:mm:ss", null).Month);
+                CountOfMonths.Add(DateTime.ParseExact(p.Datetime, "yyyy-MM-dd'T'HH:mm:ss'Z'", null).Month);
             });
             Response.PaymentTransaction = Response.PaymentTransaction.OrderByDescending(p => p.Datetime).ToList();
             CountOfMonths = CountOfMonths.Distinct().ToList();
@@ -359,9 +359,9 @@ namespace LP.WSC.Micro.PaymentHistory.API
             return Response;
         }
 
-        public bool GenerateAccountHistoryStatementPDF(string fromDate, string toDate, string MSISDN)
+        public PDFResponse GenerateAccountHistoryStatementPDF(string fromDate, string toDate, string MSISDN)
         {
-            bool generatedSuccessfully = false;
+            PDFResponse generatedSuccessfully = new PDFResponse();
             Registration registration = null;
             int regID = 0;
             int.TryParse(ClientContext.Instance["RegId"], out regID);
@@ -406,7 +406,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
                 if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
                 {
-                    generatedSuccessfully = docGenerationResponse.Response.IsSuccess;
+                    generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     //Set docID to be sent in notification
                     LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
 

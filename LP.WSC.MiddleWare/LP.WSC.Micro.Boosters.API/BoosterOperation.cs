@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.Boosters.API
             }
         }
 
-        public BoosterExpieryDateResponse ExpieryDate(string boosterId, string MSISDN)
+        public BoosterExpieryDateResponse ExpieryDate(int boosterId, string MSISDN)
         {
            
             BoosterExpieryDateResponse Result = new BoosterExpieryDateResponse();
@@ -344,14 +344,14 @@ namespace LP.WSC.Micro.Boosters.API
                     Core.POPlanServices.ResultCode result = new Core.POPlanServices.ResultCode();
                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                     Core.POPlanServices.ResultCode resultCode;
-                    var Response = Client.GetCustomerSubscriptionInfo(MSISDN, out  resultCode);
+                    var Response = Client.GetNextBoosterValidty(MSISDN, boosterId, out  resultCode);
 
                     result = resultCode;
                     code = 0;
                     if (resultCode.MessageDetails == ResultCodeStatus.Success.ToString())
                     {
-                        var ResponseFilter = Response.CustomerServices.FirstOrDefault(x => x.IsBooster == true && x.CurrentServiceID == int.Parse(boosterId));
-                        Result.BoosterValidity = ResponseFilter.ExpiresOn.ToWSCFormat();
+                       
+                        Result.BoosterValidity = Response.ToWSCFormat();
                         result = resultCode;
                         Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     }

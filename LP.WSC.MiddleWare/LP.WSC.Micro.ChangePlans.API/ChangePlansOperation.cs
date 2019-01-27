@@ -433,7 +433,7 @@ namespace LP.WSC.Micro.ChangePlans.API
                 {
                     _PlanUpgradeCost = changePlans.PlanUpgradeCost(MSISDN, DistinationPlanIds, regId, out  PlanUpgradeCostresult, out  PlanUpgradeCostcode);
                   
-                    if (_PlanUpgradeCost.WalletNeededBalance <= checkResponse.RemainingBalanceValue && _PlanUpgradeCost.Response.IsSuccess == true)
+                    if (_PlanUpgradeCost.WalletNeededBalance <= checkResponse.RemainingBalanceValue )
                     {
 
                         result = changePlans.UpgradePlan(MSISDN, DistinationPlanIds.Trim(), regId, out resultCode, out code);
