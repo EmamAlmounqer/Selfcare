@@ -278,7 +278,8 @@ namespace LP.WSC.Micro.ExternalApis
                             }
 
                         }
-                        else {
+                        else
+                        {
                             ResultCode resultCode = null;
                             bool DiscountFlag = false;
                             using (POPlanServices client1 = new POPlanServices())
@@ -288,17 +289,17 @@ namespace LP.WSC.Micro.ExternalApis
                                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                                     AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode), IncludeDisabledServices = true }, out resultCode);
                                     List<int> subscriptionId = AvailableService.Select(x => x.Id).ToList<int>();
-                                       string subscriptionIds = string.Join<int>(",", subscriptionId);
+                                    string subscriptionIds = string.Join<int>(",", subscriptionId);
                                     if (AvailableService.Count == 2)
                                     {
-                                        
+
                                         SavedPlanResponseObj.Plan = new Plan
                                         {
                                             Ids = subscriptionIds,
                                             IsDiscounted = DiscountFlag,
 
                                         };
-                                       // SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
+                                        // SavedPlanResponseObj.IsProductB = saveplan.IsProductB;
                                         if (bookednumbers.PromotionID != null)
                                         {
                                             SavedPlanResponseObj.Promotion = new List<Promotion>();
@@ -337,7 +338,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
                                 }
                             }
-                          } 
+                        }
 
                         var savebundle = db.UserSelectedBundle.OrderByDescending(x => x.ID).FirstOrDefault(x => x.RegId == bookednumbers.RegId.ToString());
                         if (savebundle != null)
@@ -373,7 +374,7 @@ namespace LP.WSC.Micro.ExternalApis
                             var paymentgateway = new PaymentGateWayAPIs();
                             var paymentresponse = paymentgateway.GetCreditCardInfo(usercard.CreditID);
                             if (paymentresponse != null)
-                            SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
+                                SavedPlanResponseObj.CardNumber = paymentresponse.CARDNO;
                             SavedPlanResponseObj.CreditID = usercard.CreditID;
 
                         }
@@ -399,12 +400,12 @@ namespace LP.WSC.Micro.ExternalApis
                                 {
                                     int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
                                     servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                                if (servicePayment != null)
-                                {
-                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                    if (servicePayment != null)
+                                    {
+                                        SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                    }
                                 }
                             }
-                        }
                         }
 
                         responseCode = 0;
@@ -464,17 +465,17 @@ namespace LP.WSC.Micro.ExternalApis
 
                     if (SavedPlanResponseCode == 0 && SavedPlanResponse.Plan != null)
                     {
-                      if (SavedPlanResponse.Plan!=null)
-                      { 
-                        int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
-                        if (savedPlansIds != null)
+                        if (SavedPlanResponse.Plan != null)
                         {
-                            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+                            int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
+                            if (savedPlansIds != null)
                             {
-                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+                                {
+                                    price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                }
                             }
                         }
-                      }
                     }
 
                     VanityLevels vanitydetails = new VanityLevels();
@@ -513,9 +514,9 @@ namespace LP.WSC.Micro.ExternalApis
                         IsPrimary = number.IsPrimary,
                         PaymentTransactionID = number.ServicePayment?.PAYID,
                         TagName = number.TagName,
-                        DevicePrice= (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
+                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
 
-                };
+                    };
                     response.Add(bookedNumber);
                 }
 
@@ -574,9 +575,11 @@ namespace LP.WSC.Micro.ExternalApis
                         CRMAccountNo = access.Booked_Numbers.CRMAccountID?.ToString(),
                         ProductCode = access.Booked_Numbers.ProductCode,
                         PromotionalPlans = vanitydetails.VanityLevelPromotions.Select(x => new PromotionalPlan { Name = x.Name, Type = x.Type, Unit = x.Unit, Value = x.Value }).ToList(),
-                        PaymentTransactionID = access.Booked_Numbers.ServicePayment?.PAYID,
+                        PaymentTransactionID = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.ServicePayment?.PAYID : "",
                         TopupAmount = 0,
-                        IsPrimary = false
+                        IsPrimary = false,
+                        TagName = access.Booked_Numbers.BookedNumber != null ? access.Booked_Numbers.TagName : "",
+                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
                     };
                     response.Add(bookedNumber);
                 }
@@ -1044,7 +1047,7 @@ namespace LP.WSC.Micro.ExternalApis
                     number.BookingStatus = 1;
                     number.ReservationStatus = 3;
                     number.RedemptionTime = DateTime.Now;
-                    
+
                     var threshold = db.Threshold.FirstOrDefault(x => x.RegId == number.RegId && x.TypeID == 3);
 
                     if (threshold != null)
