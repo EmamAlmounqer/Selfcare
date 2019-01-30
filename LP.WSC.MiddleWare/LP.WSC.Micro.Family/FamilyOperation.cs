@@ -144,15 +144,22 @@ namespace LP.WSC.Micro.Family
                             //    db.Registration.Add(reg);
                             //}
 
-                            result.Response = validationMsg[ResponseCode.registeredEmail].Result;
-                            return result;
+                                result.Response = validationMsg[ResponseCode.registeredEmail].Result;
+                                return result;
 
 
 
                         }
 
-                        else
-                        {
+                            else
+                            {
+
+                            if (!regUtil.IsValidEmail(Email))
+                            {
+                                result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                                //logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                                return result;
+                            }
 
                             if (!regUtil.IsValidEmail(Email))
                             {
@@ -476,12 +483,12 @@ namespace LP.WSC.Micro.Family
                     else
                     {
                         List<int> numbersforAccess = db.Access.Where(z => z.RegID == FatherRegidInt).Select(b => b.BookedNumberID).ToList();
-                        List<Booked_Numbers> numbersWitheAcces = db.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
-                        List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(x => x.RegId == FatherRegidInt && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
-                        if (numbersWitheAcces.Count > 0)
-                        {
-                            Numbers.AddRange(numbersWitheAcces);
-                        }
+                       // List<Booked_Numbers> numbersWitheAcces = db.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)ReservationType.commit || y.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        List<Booked_Numbers> Numbers = db.Booked_Numbers.Where(x => x.RegId == bookedNumberId.RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList<Booked_Numbers>();
+                        //if (numbersWitheAcces.Count > 0)
+                        //{
+                           // Numbers.AddRange(numbersWitheAcces);
+                       // }
 
 
                         foreach (Booked_Numbers number in Numbers)
@@ -535,7 +542,7 @@ namespace LP.WSC.Micro.Family
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                     string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                     int FatherRegidInt = int.Parse(FatherRegid);
-                    var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+                    var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.Email== Email);
 
                     if (bookedNumberId != null)
                     {

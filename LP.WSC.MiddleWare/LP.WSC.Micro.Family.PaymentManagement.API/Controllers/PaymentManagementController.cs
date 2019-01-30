@@ -119,7 +119,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
         //                returnParam = opration.GetPaymentTransactionByOrderID(orderID);
         //                outParam.Add("returnParam", returnParam);
         //                audit.NotifyOutputParameters(outParam, "", "GetPaymentTransactionByOrderID");
-        //               // return returnParam;
+        //                // return returnParam;
         //            }
         //        }
         //        catch (FaultException ex)
@@ -192,7 +192,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
         //                returnParam = opration.GetPendingPayments(serviceType);
         //                outParam.Add("returnParam", returnParam);
         //                audit.NotifyOutputParameters(outParam, "", "GetPendingPayments");
-        //              //  return returnParam;
+        //                //  return returnParam;
         //            }
         //        }
         //        catch (FaultException ex)
@@ -266,7 +266,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.Controllers
         //                returnParam = opration.RetryPayment(MSISDN);
         //                outParam.Add("returnParam", returnParam);
         //                audit.NotifyOutputParameters(outParam, "", "RetryPayment");
-        //               // return returnParam;
+        //                // return returnParam;
         //            }
         //        }
         //        catch (FaultException ex)

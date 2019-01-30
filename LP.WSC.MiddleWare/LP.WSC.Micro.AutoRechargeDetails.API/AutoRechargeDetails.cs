@@ -464,7 +464,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
 
 
                             //Get the customer already selected add ons
-                            var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 2 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                            var customerAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 2 && p.StatusId == 1 && p.BookedNumberId == Booked_Numbers.ID).OrderByDescending(p => p.CreationDate).FirstOrDefault();
 
                             //Remove the un selected Add ons in case it is not paid
 

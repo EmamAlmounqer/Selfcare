@@ -634,26 +634,6 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Description" Type="varchar(max)" />
           <Property Name="URL" Type="varchar(max)" />
         </EntityType>
-        <EntityType Name="DWH_Events">
-          <Key>
-            <PropertyRef Name="dev_event_id" />
-          </Key>
-          <Property Name="dev_event_id" Type="int" Nullable="false" />
-          <Property Name="dev_price" Type="decimal" Precision="8" Scale="2" />
-          <Property Name="dev_event_name" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_conversion" Type="decimal" Precision="8" Scale="2" />
-          <Property Name="dev_event_desc" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_event_type" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_bundle_type" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_event_subtype" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_category_1" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_category_2" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_category_3" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_category_4" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_category_5" Type="nvarchar" MaxLength="255" />
-          <Property Name="dev_category_6" Type="nvarchar" MaxLength="255" />
-          <Property Name="IncludedInPaymentHistory" Type="bit" Nullable="false" />
-        </EntityType>
         <EntityType Name="DWHJobMoniter">
           <Key>
             <PropertyRef Name="ID" />
@@ -3395,7 +3375,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="DenominationLog" EntityType="Self.DenominationLog" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DeviceRegistration" EntityType="Self.DeviceRegistration" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DocumentationPage" EntityType="Self.DocumentationPage" Schema="dbo" store:Type="Tables" />
-          <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DWHJobMoniter" EntityType="Self.DWHJobMoniter" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
@@ -4081,8 +4060,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Access" Relationship="Self.FK_Access_AccessType" FromRole="AccessType" ToRole="Access" />
           <NavigationProperty Name="AccessOption" Relationship="Self.AccessTypeOptions" FromRole="AccessType" ToRole="AccessOption" />
+          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_AccessType" FromRole="AccessType" ToRole="Access" />
         </EntityType>
         <EntityType Name="AccountStatementHistory">
           <Key>
@@ -5353,7 +5332,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="RefererCode" Type="Int32" />
           <Property Name="AccountStatus" Type="Int32" />
           <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Access" Relationship="Self.FK_Access_Registration" FromRole="Registration" ToRole="Access" />
           <NavigationProperty Name="AccountStatementHistory" Relationship="Self.FK_AccountStatementHistory_Registration" FromRole="Registration" ToRole="AccountStatementHistory" />
           <NavigationProperty Name="BoostersHistory" Relationship="Self.FK_BoostersHistory_Registration" FromRole="Registration" ToRole="BoostersHistory" />
           <NavigationProperty Name="ChangeNumberLog" Relationship="Self.FK_ChangeNumberLog_Registration" FromRole="Registration" ToRole="ChangeNumberLog" />
@@ -5381,6 +5359,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
           <Property Name="TrackingToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="Registration" ToRole="RegistrationHomeScreenNotification" />
+          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Registration" FromRole="Registration" ToRole="Access" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
           <Key>
@@ -6199,30 +6178,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="APIKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
         </EntityType>
-        <Association Name="FK_Access_AccessType">
-          <End Role="AccessType" Type="Self.AccessType" Multiplicity="1" />
-          <End Role="Access" Type="Self.Access" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AccessType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Access">
-              <PropertyRef Name="AccessTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Access_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
-          <End Role="Access" Type="Self.Access" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Access">
-              <PropertyRef Name="RegID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="AccountStatementHistory" Type="Self.AccountStatementHistory" Multiplicity="*" />
@@ -7276,7 +7231,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <End Role="AccessType" Type="Self.AccessType" Multiplicity="*" />
         </Association>
         <EntityContainer Name="WSCEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="Access" EntityType="Self.Access" />
           <EntitySet Name="AccessOption" EntityType="Self.AccessOption" />
           <EntitySet Name="AccessType" EntityType="Self.AccessType" />
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" />
@@ -7447,14 +7401,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" />
           <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="Self.Temp_ActiveSIMCAS_BL" />
           <EntitySet Name="WSCAPISession_19April" EntityType="Self.WSCAPISession_19April" />
-          <AssociationSet Name="FK_Access_AccessType" Association="Self.FK_Access_AccessType">
-            <End Role="AccessType" EntitySet="AccessType" />
-            <End Role="Access" EntitySet="Access" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Access_Registration" Association="Self.FK_Access_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Access" EntitySet="Access" />
-          </AssociationSet>
           <AssociationSet Name="FK_AccountStatementHistory_Registration" Association="Self.FK_AccountStatementHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
@@ -7812,10 +7758,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
           <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
-          <AssociationSet Name="FK_Access_Booked_Numbers" Association="WSCModel.FK_Access_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="Access" EntitySet="Access" />
-          </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="WSCModel.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
@@ -7954,7 +7896,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="CRMAccountID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
           <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
           <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Booked_Numbers1" />
           <NavigationProperty Name="Booked_Numbers2" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers1" ToRole="Booked_Numbers" />
           <NavigationProperty Name="BookingStatus1" Relationship="WSCModel.FK_Booked_Numbers_BookingStatus" FromRole="Booked_Numbers" ToRole="BookingStatus" />
@@ -7974,19 +7915,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
           <Property Name="DeviceIdentifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
         </EntityType>
-        <Association Name="FK_Access_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Access">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Booked_Numbers_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers1" Multiplicity="0..1" />
@@ -8258,25 +8188,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <EntityType Name="DWH_Events">
+        <EntityType Name="Access">
           <Key>
-            <PropertyRef Name="dev_event_id" />
+            <PropertyRef Name="AccessId" />
           </Key>
-          <Property Name="dev_event_id" Type="Int32" Nullable="false" />
-          <Property Name="dev_price" Type="Decimal" Precision="8" Scale="2" />
-          <Property Name="dev_event_name" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_conversion" Type="Decimal" Precision="8" Scale="2" />
-          <Property Name="dev_event_desc" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_event_type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_bundle_type" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_event_subtype" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_category_1" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_category_2" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_category_3" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_category_4" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_category_5" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="dev_category_6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
-          <Property Name="IncludedInPaymentHistory" Type="Boolean" Nullable="false" />
+          <Property Name="AccessId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="AccessTypeID" Type="Int32" Nullable="false" />
+          <Property Name="TagName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AccessType" Relationship="WSCModel.FK_Access_AccessType" FromRole="Access" ToRole="AccessType" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Access" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Access_Registration" FromRole="Access" ToRole="Registration" />
         </EntityType>
         <EntityType Name="RegistrationHomeScreenNotification">
           <Key>
@@ -8329,17 +8252,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="WSCModelStoreContainer" CdmEntityContainer="WSCEntities">
-          <EntitySetMapping Name="Access">
-            <EntityTypeMapping TypeName="WSCModel.Access">
-              <MappingFragment StoreEntitySet="Access">
-                <ScalarProperty Name="TagName" ColumnName="TagName" />
-                <ScalarProperty Name="AccessId" ColumnName="AccessId" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
-                <ScalarProperty Name="AccessTypeID" ColumnName="AccessTypeID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="AccessOption">
             <EntityTypeMapping TypeName="WSCModel.AccessOption">
               <MappingFragment StoreEntitySet="AccessOption">
@@ -10508,24 +10420,14 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="DWH_Events">
-            <EntityTypeMapping TypeName="WSCModel.DWH_Events">
-              <MappingFragment StoreEntitySet="DWH_Events">
-                <ScalarProperty Name="IncludedInPaymentHistory" ColumnName="IncludedInPaymentHistory" />
-                <ScalarProperty Name="dev_category_6" ColumnName="dev_category_6" />
-                <ScalarProperty Name="dev_category_5" ColumnName="dev_category_5" />
-                <ScalarProperty Name="dev_category_4" ColumnName="dev_category_4" />
-                <ScalarProperty Name="dev_category_3" ColumnName="dev_category_3" />
-                <ScalarProperty Name="dev_category_2" ColumnName="dev_category_2" />
-                <ScalarProperty Name="dev_category_1" ColumnName="dev_category_1" />
-                <ScalarProperty Name="dev_event_subtype" ColumnName="dev_event_subtype" />
-                <ScalarProperty Name="dev_bundle_type" ColumnName="dev_bundle_type" />
-                <ScalarProperty Name="dev_event_type" ColumnName="dev_event_type" />
-                <ScalarProperty Name="dev_event_desc" ColumnName="dev_event_desc" />
-                <ScalarProperty Name="dev_conversion" ColumnName="dev_conversion" />
-                <ScalarProperty Name="dev_event_name" ColumnName="dev_event_name" />
-                <ScalarProperty Name="dev_price" ColumnName="dev_price" />
-                <ScalarProperty Name="dev_event_id" ColumnName="dev_event_id" />
+          <EntitySetMapping Name="Access">
+            <EntityTypeMapping TypeName="WSCModel.Access">
+              <MappingFragment StoreEntitySet="Access">
+                <ScalarProperty Name="TagName" ColumnName="TagName" />
+                <ScalarProperty Name="AccessTypeID" ColumnName="AccessTypeID" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="AccessId" ColumnName="AccessId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

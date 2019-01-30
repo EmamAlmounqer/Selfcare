@@ -81,7 +81,14 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    if(returnParam.Response.ErrorMessage == "")
+                    {
+                        faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
+                    }
+                    else {
+                        faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    }
+                   
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }
