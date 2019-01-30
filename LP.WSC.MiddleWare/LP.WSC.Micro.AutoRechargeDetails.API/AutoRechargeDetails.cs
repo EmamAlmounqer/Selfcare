@@ -334,9 +334,16 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 }
                                 if (amount == 0)
                                 {
-                                    HttpClientContext.Add("ResponseCode", "9");
-                                    response = 0;
-                                    return true;
+                               var CheckThresholdLastOneActive = db.Threshold.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.TypeID == 3 && x.IsActive==1);
+                            if (CheckThresholdLastOneActive != null)
+                            {
+                                CheckThresholdLastOneActive.IsActive = 0;
+                                CheckThresholdLastOneActive.LastUpdate = DateTime.Now;
+                                db.SaveChanges();
+                            }
+                                   HttpClientContext.Add("ResponseCode", "9");
+                                   response = 0;
+                                   return true;
                                 }
                                 objThreshold = new Threshold()
                                 {
@@ -468,7 +475,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             }
 
 
-                    var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = Booked_Numbers.ID };
+                          var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = Booked_Numbers.ID };
                             userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                             userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                             {
@@ -735,7 +742,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
                 if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {
-                    var _threshold = db.Threshold.FirstOrDefault(x => x.RegId == RegId);
+                    var _threshold = db.Threshold.FirstOrDefault(x => x.RegId == RegId && x.IsActive==1);
                     if (_threshold != null)
                     {
                         resultFinal = new Scheduled()

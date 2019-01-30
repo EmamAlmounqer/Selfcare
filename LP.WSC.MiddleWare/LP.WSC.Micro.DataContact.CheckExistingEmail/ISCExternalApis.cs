@@ -69,8 +69,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         RegisterResponse Register(string email, string contactNumber, string ProductCode);
         [OperationContract]
         booleanResult CancelScheduledActions(string email, eScheduledAction ScheduledAction);
-        [OperationContract]
-        booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest);
+        //[OperationContract]
+        //booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest);
         [OperationContract]
         booleanResult AddHomeScreenNotification(int notificationId, string email, DateTime startDate, DateTime? endDate);
         [OperationContract]

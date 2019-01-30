@@ -594,26 +594,26 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        public booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest)
-        {
-            booleanResult booleanResultobj = new booleanResult();
-            ExternalApis ExternalApisObj = new ExternalApis();
-            int responseCode = -1;
-            bool result = ExternalApisObj.UpdateCustomerIdStatus(updateIDRequest, out responseCode);
-            if (responseCode == 0 && result)
-            {
-                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-            }
-            else if (responseCode == 1)
-            {
-                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.documentDoesNotExist].Result;
-            }
-            else
-            {
-                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-            }
-            return booleanResultobj;
-        }
+        //public booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest)
+        //{
+        //    booleanResult booleanResultobj = new booleanResult();
+        //    ExternalApis ExternalApisObj = new ExternalApis();
+        //    int responseCode = -1;
+        //    bool result = ExternalApisObj.UpdateCustomerIdStatus(updateIDRequest, out responseCode);
+        //    if (responseCode == 0 && result)
+        //    {
+        //        booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    }
+        //    else if (responseCode == 1)
+        //    {
+        //        booleanResultobj.Response = (new ValidationMsg())[ResponseCode.documentDoesNotExist].Result;
+        //    }
+        //    else
+        //    {
+        //        booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    }
+        //    return booleanResultobj;
+        //}
 
 
         public booleanResult AddHomeScreenNotification(int notificationId, string email, DateTime startDate, DateTime? endDate)

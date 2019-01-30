@@ -414,6 +414,12 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             //{
             //    //ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
+            var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID && x.BookedNumberId == 0);
+            if(SavedPlan!=null)
+            {
+                SavedPlan.BookedNumberId = booked_numbers.ID;
+                db.SaveChanges();
+            }
             _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;

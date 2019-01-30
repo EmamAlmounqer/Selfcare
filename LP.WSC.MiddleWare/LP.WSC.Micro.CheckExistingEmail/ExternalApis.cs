@@ -236,7 +236,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                 promoCode = bookednumbers;
                             }
-                            if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
+                            if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
                             {
                                 SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
                             }
@@ -307,7 +307,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         }
                                         if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
                                         {
-                                            SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
+                                            SavedPlanResponseObj.ProductCode = bookednumbers.ProductCode;
                                         }
                                         else
                                         {
@@ -388,7 +388,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                         else
                         {
-                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
+                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && ( x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)Core.Utilites.Services.FamilyPayment) && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
                             if (servicePayment != null)
                             {
                                 SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
