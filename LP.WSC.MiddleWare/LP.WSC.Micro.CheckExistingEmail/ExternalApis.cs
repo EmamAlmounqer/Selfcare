@@ -389,20 +389,25 @@ namespace LP.WSC.Micro.ExternalApis
 
                         else
                         {
-                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
-                            if (servicePayment != null)
-                            {
-                                SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
-                            }
+                            if (bookednumbers.ServicePaymentId != 0)
+                                SavedPlanResponseObj.PaymentTransactionId = bookednumbers.ServicePayment.PaymentTransactionId;
                             else
                             {
-                                if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID) != null)
+                                ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
+                                if (servicePayment != null)
                                 {
-                                    int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
-                                    servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                                    if (servicePayment != null)
+                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                }
+                                else
+                                {
+                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID) != null)
                                     {
-                                        SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                        int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
+                                        servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                                        if (servicePayment != null)
+                                        {
+                                            SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                        }
                                     }
                                 }
                             }

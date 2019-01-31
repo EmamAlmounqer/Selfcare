@@ -108,6 +108,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                                 decimal AllowanceCostVatIncluded = Math.Ceiling((AllowanceFinalCost + AllowanceVATAmount) * multiplier) / multiplier;
 
                                 lstpayment.Add(new PaymentItem() { Amount = AllowanceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE });
+                                amount += AllowanceCostVatIncluded;
                             }
 
                             if (sim.DevicePrice != 0)
@@ -118,6 +119,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                                 decimal DevicePriceCostVatIncluded = Math.Ceiling((DevicePriceFinalCost + DevicePriceVATAmount) * multiplier) / multiplier;
 
                                 lstpayment.Add(new PaymentItem() { Amount = DevicePriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE });
+                                amount += DevicePriceCostVatIncluded;
                             }
 
                             decimal NumberCost = sim.NumberPrice;
@@ -127,6 +129,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
 
                             if (NumberCostVatIncluded > 0)
                                 lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER });
+                            amount += NumberCostVatIncluded;
 
 
                         }
@@ -172,7 +175,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
 
                     foreach (FamilySimCard sim in cartResponse.SimCards)
                     {
-                        SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
+                        //SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
 
                         if (sim.IsMonthlyTopup && sim.Allowance != 0)
                         {
@@ -187,6 +190,9 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                             };
                             db.OneTimeRechargeByCardLog.Add(oneTimeRecharge);
                         }
+                        // string cartNUmber = sim.MSISDN.StartsWith(COUNTRY_CODE) ? sim.MSISDN : (sim.MSISDN.StartsWith("0") ? COUNTRY_CODE + sim.MSISDN.Substring(1) : COUNTRY_CODE + sim.MSISDN);
+                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(n => n.BookedNumber == sim.MSISDN && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
+                        paidNumber.ServicePayment = servicePayment;
                     }
                     db.SaveChanges();
 
