@@ -1183,7 +1183,7 @@ namespace LP.WSC.Core.Utilites
 
                             case (int)FlowStatusFlags.FamilyPaymentCompleted:
                                 ServicePayment payment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
-                                if (payment.Status == (int)PaymentStatus.PaymentConfirmed)
+                                if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                 {
                                     if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ServicePaymentId == payment.ID) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         flowStatusFlags.Add(item.FlagsName, true);
