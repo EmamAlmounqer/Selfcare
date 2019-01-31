@@ -1650,55 +1650,55 @@ namespace LP.WSC.Micro.ExternalApis
         /// </summary>
         /// <param name="updateIDRequest">information about the customer id status</param>
         /// <returns></returns>
-        public booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {
-            { "ApprovalAction", updateIDRequest.Action.ToString() }, {"ActionDate",updateIDRequest.ActionDate.ToString() }, {"refernceCode",updateIDRequest.refernceCode } };
-            booleanResult returnParam = new booleanResult();
+        //public booleanResult UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> {
+        //    { "ApprovalAction", updateIDRequest.Action.ToString() }, {"ActionDate",updateIDRequest.ActionDate.ToString() }, {"refernceCode",updateIDRequest.refernceCode } };
+        //    booleanResult returnParam = new booleanResult();
 
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    outParam.Add("returnParam", returnParam);
-                    returnParam = opration.UpdateCustomerIdStatus(updateIDRequest);
-                    audit.NotifyOutputParameters(outParam, "", "UpdateCustomerIdStatus");
-                    return returnParam;
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
-                }
-                catch (UnAuthorizedException e)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            outParam.Add("returnParam", returnParam);
+        //            returnParam = opration.UpdateCustomerIdStatus(updateIDRequest);
+        //            audit.NotifyOutputParameters(outParam, "", "UpdateCustomerIdStatus");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return returnParam;
-                }
-            }
-        }
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
         /// <summary>
         /// to add new strip notification on home screen for specific customer
         /// </summary>

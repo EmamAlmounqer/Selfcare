@@ -11,18 +11,23 @@ namespace LP.WSC.Micro.DataContract.NBO.DeliveryInformation.API
         {
             // Web API configuration and services
 
-            // Web API routes
-            config.MapHttpAttributeRoutes();
-
+            //Web API routes
+                config.MapHttpAttributeRoutes();
             config.Routes.MapHttpRoute(
-                 name: "DefaultApi",
-                 routeTemplate: "{id}",
-                 defaults: new
-                 {
-                     controller = "DeliveryInformation",
-                     id = RouteParameter.Optional
-                 }
-             );
+            name: "DefaultApi",
+            routeTemplate: "api/{controller}/{route}/{id}",
+            defaults: new { id = RouteParameter.Optional }
+        );
+
+            //config.Routes.MapHttpRoute(
+            //     name: "DefaultApi",
+            //     routeTemplate: "{id}",
+            //     defaults: new
+            //     {
+            //         controller = "DeliveryInformation",
+            //         id = RouteParameter.Optional
+            //     }
+            // );
         }
     }
 }

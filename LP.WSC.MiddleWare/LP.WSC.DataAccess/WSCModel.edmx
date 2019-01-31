@@ -4054,19 +4054,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     <!-- CSDL content -->
     <edmx:ConceptualModels>
       <Schema Namespace="WSCModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
-        <EntityType Name="Access">
-          <Key>
-            <PropertyRef Name="AccessId" />
-          </Key>
-          <Property Name="AccessId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" Nullable="false" />
-          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
-          <Property Name="AccessTypeID" Type="Int32" Nullable="false" />
-          <NavigationProperty Name="AccessType" Relationship="Self.FK_Access_AccessType" FromRole="Access" ToRole="AccessType" />
-          <NavigationProperty Name="Registration" Relationship="Self.FK_Access_Registration" FromRole="Access" ToRole="Registration" />
-          <Property Name="TagName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Access" ToRole="Booked_Numbers" />
-        </EntityType>
         <EntityType Name="AccessOption">
           <Key>
             <PropertyRef Name="ID" />
@@ -4081,8 +4068,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </Key>
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
-          <NavigationProperty Name="Access" Relationship="Self.FK_Access_AccessType" FromRole="AccessType" ToRole="Access" />
           <NavigationProperty Name="AccessOption" Relationship="Self.AccessTypeOptions" FromRole="AccessType" ToRole="AccessOption" />
+          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_AccessType" FromRole="AccessType" ToRole="Access" />
         </EntityType>
         <EntityType Name="AccountStatementHistory">
           <Key>
@@ -4694,24 +4681,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="ID" Type="Int32" Nullable="false" />
           <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
         </EntityType>
-        <EntityType Name="HomeScreenNotification">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" />
-          <Property Name="Category" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="TemplateID" Type="Int32" />
-          <Property Name="Type" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <Property Name="TextEn" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="TextAr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Dismissible" Type="Boolean" />
-          <Property Name="IsActive" Type="Boolean" />
-          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
-          <Property Name="ValidUntilInHours" Type="Int32" />
-          <Property Name="Priority" Type="Int32" />
-          <Property Name="DependNotificationIDs" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="HomeScreenNotificationButton" Relationship="Self.FK_HomeScreenNotificationButton_HomeScreenNotification" FromRole="HomeScreenNotification" ToRole="HomeScreenNotificationButton" />
-        </EntityType>
         <EntityType Name="HomeScreenNotificationButton">
           <Key>
             <PropertyRef Name="ID" />
@@ -4721,7 +4690,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Text" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="Action" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
           <Property Name="Screen" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="HomeScreenNotification" Relationship="Self.FK_HomeScreenNotificationButton_HomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="HomeScreenNotification" />
           <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="HomeScreenNotificationButton" ToRole="RegistrationHomeScreenNotification" />
         </EntityType>
         <EntityType Name="IDType">
@@ -5353,7 +5321,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="RefererCode" Type="Int32" />
           <Property Name="AccountStatus" Type="Int32" />
           <Property Name="ProductCode" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Access" Relationship="Self.FK_Access_Registration" FromRole="Registration" ToRole="Access" />
           <NavigationProperty Name="AccountStatementHistory" Relationship="Self.FK_AccountStatementHistory_Registration" FromRole="Registration" ToRole="AccountStatementHistory" />
           <NavigationProperty Name="BoostersHistory" Relationship="Self.FK_BoostersHistory_Registration" FromRole="Registration" ToRole="BoostersHistory" />
           <NavigationProperty Name="ChangeNumberLog" Relationship="Self.FK_ChangeNumberLog_Registration" FromRole="Registration" ToRole="ChangeNumberLog" />
@@ -5367,6 +5334,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="PromoCode" Relationship="Self.FK_Registration_PromoCode" FromRole="Registration" ToRole="PromoCode" />
           <NavigationProperty Name="Recurrent" Relationship="Self.FK_Recurrent_Registration" FromRole="Registration" ToRole="Recurrent" />
           <NavigationProperty Name="UserDevices" Relationship="Self.FK_Not_DevicesRegId_Registration_ID" FromRole="Registration" ToRole="UserDevices" />
+          <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="Self.FK_RegistrationHomeScreenNotification_Registration" FromRole="Registration" ToRole="RegistrationHomeScreenNotification" />
           <NavigationProperty Name="RegistrationLoginProvider" Relationship="Self.FK_RegistrationLoginProvider_Registration" FromRole="Registration" ToRole="RegistrationLoginProvider" />
           <NavigationProperty Name="RegistrationStatus" Relationship="Self.FK_RegistrationStatus_Registration" FromRole="Registration" ToRole="RegistrationStatus" />
           <NavigationProperty Name="RegistrationUserProfile" Relationship="Self.FK_RegistrationUserProfile_Registration" FromRole="Registration" ToRole="RegistrationUserProfile" />
@@ -5380,7 +5348,28 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Booked_Numbers_Registration" FromRole="Registration" ToRole="Booked_Numbers" />
           <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOns_Registration" FromRole="Registration" ToRole="UserSelectedAddOns" />
           <Property Name="TrackingToken" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="RegistrationHomeScreenNotification" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="Registration" ToRole="RegistrationHomeScreenNotification" />
+          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Registration" FromRole="Registration" ToRole="Access" />
+        </EntityType>
+        <EntityType Name="RegistrationHomeScreenNotification">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" />
+          <Property Name="HSNID" Type="Int32" />
+          <Property Name="ActiveOn" Type="DateTime" Precision="3" />
+          <Property Name="ValidUntil" Type="DateTime" Precision="3" />
+          <Property Name="IsDissmissed" Type="Boolean" />
+          <Property Name="StatusId" Type="Int32" />
+          <NavigationProperty Name="Registration" Relationship="Self.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
+          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SubTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="OtherText" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="IsDissmissable" Type="Boolean" />
+          <Property Name="IconDowloadLink" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Priority" Type="Int32" />
+          <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
           <Key>
@@ -6199,30 +6188,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="APIKey" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
           <Property Name="APIValue" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
         </EntityType>
-        <Association Name="FK_Access_AccessType">
-          <End Role="AccessType" Type="Self.AccessType" Multiplicity="1" />
-          <End Role="Access" Type="Self.Access" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AccessType">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Access">
-              <PropertyRef Name="AccessTypeID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_Access_Registration">
-          <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
-          <End Role="Access" Type="Self.Access" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Registration">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Access">
-              <PropertyRef Name="RegID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_AccountStatementHistory_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="AccountStatementHistory" Type="Self.AccountStatementHistory" Multiplicity="*" />
@@ -6496,18 +6461,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Principal>
             <Dependent Role="HDPGeneratedPin">
               <PropertyRef Name="HDPAllowedPhoneNoID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_HomeScreenNotificationButton_HomeScreenNotification">
-          <End Role="HomeScreenNotification" Type="Self.HomeScreenNotification" Multiplicity="0..1" />
-          <End Role="HomeScreenNotificationButton" Type="Self.HomeScreenNotificationButton" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="HomeScreenNotification">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="HomeScreenNotificationButton">
-              <PropertyRef Name="HSNID" />
             </Dependent>
           </ReferentialConstraint>
         </Association>
@@ -6979,6 +6932,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <Association Name="FK_RegistrationHomeScreenNotification_Registration">
+          <End Role="Registration" Type="Self.Registration" Multiplicity="0..1" />
+          <End Role="RegistrationHomeScreenNotification" Type="Self.RegistrationHomeScreenNotification" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Registration">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="RegistrationHomeScreenNotification">
+              <PropertyRef Name="RegID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         <Association Name="FK_RegistrationLoginProvider_Registration">
           <End Role="Registration" Type="Self.Registration" Multiplicity="1" />
           <End Role="RegistrationLoginProvider" Type="Self.RegistrationLoginProvider" Multiplicity="*" />
@@ -7276,7 +7241,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <End Role="AccessType" Type="Self.AccessType" Multiplicity="*" />
         </Association>
         <EntityContainer Name="WSCEntities" annotation:LazyLoadingEnabled="true">
-          <EntitySet Name="Access" EntityType="Self.Access" />
           <EntitySet Name="AccessOption" EntityType="Self.AccessOption" />
           <EntitySet Name="AccessType" EntityType="Self.AccessType" />
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" />
@@ -7330,7 +7294,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="HDPConfiguration" EntityType="Self.HDPConfiguration" />
           <EntitySet Name="HDPGeneratedPin" EntityType="Self.HDPGeneratedPin" />
           <EntitySet Name="HomeDeliveryStatus" EntityType="Self.HomeDeliveryStatus" />
-          <EntitySet Name="HomeScreenNotification" EntityType="Self.HomeScreenNotification" />
           <EntitySet Name="HomeScreenNotificationButton" EntityType="Self.HomeScreenNotificationButton" />
           <EntitySet Name="IDType" EntityType="Self.IDType" />
           <EntitySet Name="IncreaseCreditLimitByCardLog" EntityType="Self.IncreaseCreditLimitByCardLog" />
@@ -7383,6 +7346,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="RedemptionChannel" EntityType="Self.RedemptionChannel" />
           <EntitySet Name="RedemptionLog" EntityType="Self.RedemptionLog" />
           <EntitySet Name="Registration" EntityType="Self.Registration" />
+          <EntitySet Name="RegistrationHomeScreenNotification" EntityType="Self.RegistrationHomeScreenNotification" />
           <EntitySet Name="RegistrationLoginProvider" EntityType="Self.RegistrationLoginProvider" />
           <EntitySet Name="RegistrationLoginProviderDetails" EntityType="Self.RegistrationLoginProviderDetails" />
           <EntitySet Name="RegistrationStatus" EntityType="Self.RegistrationStatus" />
@@ -7447,14 +7411,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="RegLogDetails" EntityType="Self.RegLogDetails" />
           <EntitySet Name="Temp_ActiveSIMCAS_BL" EntityType="Self.Temp_ActiveSIMCAS_BL" />
           <EntitySet Name="WSCAPISession_19April" EntityType="Self.WSCAPISession_19April" />
-          <AssociationSet Name="FK_Access_AccessType" Association="Self.FK_Access_AccessType">
-            <End Role="AccessType" EntitySet="AccessType" />
-            <End Role="Access" EntitySet="Access" />
-          </AssociationSet>
-          <AssociationSet Name="FK_Access_Registration" Association="Self.FK_Access_Registration">
-            <End Role="Registration" EntitySet="Registration" />
-            <End Role="Access" EntitySet="Access" />
-          </AssociationSet>
           <AssociationSet Name="FK_AccountStatementHistory_Registration" Association="Self.FK_AccountStatementHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="AccountStatementHistory" EntitySet="AccountStatementHistory" />
@@ -7546,10 +7502,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_HDPGeneratedPin_HDPAllowedPhoneNo" Association="Self.FK_HDPGeneratedPin_HDPAllowedPhoneNo">
             <End Role="HDPAllowedPhoneNo" EntitySet="HDPAllowedPhoneNo" />
             <End Role="HDPGeneratedPin" EntitySet="HDPGeneratedPin" />
-          </AssociationSet>
-          <AssociationSet Name="FK_HomeScreenNotificationButton_HomeScreenNotification" Association="Self.FK_HomeScreenNotificationButton_HomeScreenNotification">
-            <End Role="HomeScreenNotification" EntitySet="HomeScreenNotification" />
-            <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
           </AssociationSet>
           <AssociationSet Name="FK_IncreaseCreditLimitByCardLog_PaymentTransactions" Association="Self.FK_IncreaseCreditLimitByCardLog_PaymentTransactions">
             <End Role="PaymentTransactions" EntitySet="PaymentTransactions" />
@@ -7707,6 +7659,10 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="Registration" EntitySet="Registration" />
             <End Role="UserDevices" EntitySet="UserDevices" />
           </AssociationSet>
+          <AssociationSet Name="FK_RegistrationHomeScreenNotification_Registration" Association="Self.FK_RegistrationHomeScreenNotification_Registration">
+            <End Role="Registration" EntitySet="Registration" />
+            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
+          </AssociationSet>
           <AssociationSet Name="FK_RegistrationLoginProvider_Registration" Association="Self.FK_RegistrationLoginProvider_Registration">
             <End Role="Registration" EntitySet="Registration" />
             <End Role="RegistrationLoginProvider" EntitySet="RegistrationLoginProvider" />
@@ -7812,10 +7768,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="AccessType" EntitySet="AccessType" />
           </AssociationSet>
           <EntitySet Name="Booked_Numbers" EntityType="WSCModel.Booked_Numbers" />
-          <AssociationSet Name="FK_Access_Booked_Numbers" Association="WSCModel.FK_Access_Booked_Numbers">
-            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
-            <End Role="Access" EntitySet="Access" />
-          </AssociationSet>
           <AssociationSet Name="FK_Booked_Numbers_Booked_Numbers" Association="WSCModel.FK_Booked_Numbers_Booked_Numbers">
             <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
             <End Role="Booked_Numbers1" EntitySet="Booked_Numbers" />
@@ -7898,16 +7850,25 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
+          <EntitySet Name="Access" EntityType="WSCModel.Access" />
           <EntitySet Name="DWH_Events" EntityType="WSCModel.DWH_Events" />
-          <EntitySet Name="RegistrationHomeScreenNotification" EntityType="WSCModel.RegistrationHomeScreenNotification" />
-          <AssociationSet Name="FK_RegistrationHomeScreenNotification_Registration" Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration">
+          <AssociationSet Name="FK_Access_AccessType" Association="WSCModel.FK_Access_AccessType">
+            <End Role="AccessType" EntitySet="AccessType" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Access_Booked_Numbers" Association="WSCModel.FK_Access_Booked_Numbers">
+            <End Role="Booked_Numbers" EntitySet="Booked_Numbers" />
+            <End Role="Access" EntitySet="Access" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Access_Registration" Association="WSCModel.FK_Access_Registration">
             <End Role="Registration" EntitySet="Registration" />
-            <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
+            <End Role="Access" EntitySet="Access" />
           </AssociationSet>
           <AssociationSet Name="FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification">
             <End Role="RegistrationHomeScreenNotification" EntitySet="RegistrationHomeScreenNotification" />
             <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
           </AssociationSet>
+          <EntitySet Name="HomeScreenNotification" EntityType="WSCModel.HomeScreenNotification" />
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -7954,7 +7915,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="CRMAccountID" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
           <Property Name="IsPrimary" Type="Boolean" Nullable="false" />
           <Property Name="ProductCode" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
           <NavigationProperty Name="Booked_Numbers1" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Booked_Numbers1" />
           <NavigationProperty Name="Booked_Numbers2" Relationship="WSCModel.FK_Booked_Numbers_Booked_Numbers" FromRole="Booked_Numbers1" ToRole="Booked_Numbers" />
           <NavigationProperty Name="BookingStatus1" Relationship="WSCModel.FK_Booked_Numbers_BookingStatus" FromRole="Booked_Numbers" ToRole="BookingStatus" />
@@ -7974,19 +7934,8 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="ShipmentDetails" Relationship="WSCModel.FK_ShipmentDetails_Booked_Numbers" FromRole="Booked_Numbers" ToRole="ShipmentDetails" />
           <NavigationProperty Name="Threshold" Relationship="WSCModel.FK_Threshold_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Threshold" />
           <Property Name="DeviceIdentifier" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Access" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Booked_Numbers" ToRole="Access" />
         </EntityType>
-        <Association Name="FK_Access_Booked_Numbers">
-          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
-          <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="Booked_Numbers">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="Access">
-              <PropertyRef Name="BookedNumberID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_Booked_Numbers_Booked_Numbers">
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
           <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers1" Multiplicity="0..1" />
@@ -8258,6 +8207,19 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="Access">
+          <Key>
+            <PropertyRef Name="AccessId" />
+          </Key>
+          <Property Name="AccessId" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="BookedNumberID" Type="Int32" Nullable="false" />
+          <Property Name="AccessTypeID" Type="Int32" Nullable="false" />
+          <Property Name="TagName" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="AccessType" Relationship="WSCModel.FK_Access_AccessType" FromRole="Access" ToRole="AccessType" />
+          <NavigationProperty Name="Booked_Numbers" Relationship="WSCModel.FK_Access_Booked_Numbers" FromRole="Access" ToRole="Booked_Numbers" />
+          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_Access_Registration" FromRole="Access" ToRole="Registration" />
+        </EntityType>
         <EntityType Name="DWH_Events">
           <Key>
             <PropertyRef Name="dev_event_id" />
@@ -8278,35 +8240,38 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="dev_category_6" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
           <Property Name="IncludedInPaymentHistory" Type="Boolean" Nullable="false" />
         </EntityType>
-        <EntityType Name="RegistrationHomeScreenNotification">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="RegID" Type="Int32" />
-          <Property Name="HSNID" Type="Int32" />
-          <Property Name="ActiveOn" Type="DateTime" Precision="3" />
-          <Property Name="ValidUntil" Type="DateTime" Precision="3" />
-          <Property Name="IsDissmissed" Type="Boolean" />
-          <Property Name="StatusId" Type="Int32" />
-          <Property Name="Title" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
-          <Property Name="SubTitle" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="OtherText" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="IsDissmissable" Type="Boolean" />
-          <Property Name="IconDowloadLink" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
-          <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
-          <Property Name="Priority" Type="Int32" />
-          <NavigationProperty Name="Registration" Relationship="WSCModel.FK_RegistrationHomeScreenNotification_Registration" FromRole="RegistrationHomeScreenNotification" ToRole="Registration" />
-          <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
-        </EntityType>
-        <Association Name="FK_RegistrationHomeScreenNotification_Registration">
-          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="0..1" />
-          <End Type="WSCModel.RegistrationHomeScreenNotification" Role="RegistrationHomeScreenNotification" Multiplicity="*" />
+        <Association Name="FK_Access_AccessType">
+          <End Type="WSCModel.AccessType" Role="AccessType" Multiplicity="1" />
+          <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AccessType">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="AccessTypeID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Access_Booked_Numbers">
+          <End Type="WSCModel.Booked_Numbers" Role="Booked_Numbers" Multiplicity="1" />
+          <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Booked_Numbers">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Access">
+              <PropertyRef Name="BookedNumberID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Access_Registration">
+          <End Type="WSCModel.Registration" Role="Registration" Multiplicity="1" />
+          <End Type="WSCModel.Access" Role="Access" Multiplicity="*" />
           <ReferentialConstraint>
             <Principal Role="Registration">
               <PropertyRef Name="ID" />
             </Principal>
-            <Dependent Role="RegistrationHomeScreenNotification">
+            <Dependent Role="Access">
               <PropertyRef Name="RegID" />
             </Dependent>
           </ReferentialConstraint>
@@ -8323,23 +8288,29 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="HomeScreenNotification">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" />
+          <Property Name="Category" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="TemplateID" Type="Int32" />
+          <Property Name="Type" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="TextEn" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="TextAr" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="Dismissible" Type="Boolean" />
+          <Property Name="IsActive" Type="Boolean" />
+          <Property Name="CreatedOn" Type="DateTime" Precision="3" />
+          <Property Name="ValidUntilInHours" Type="Int32" />
+          <Property Name="Priority" Type="Int32" />
+          <Property Name="DependNotificationIDs" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
     <edmx:Mappings>
       <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
         <EntityContainerMapping StorageEntityContainer="WSCModelStoreContainer" CdmEntityContainer="WSCEntities">
-          <EntitySetMapping Name="Access">
-            <EntityTypeMapping TypeName="WSCModel.Access">
-              <MappingFragment StoreEntitySet="Access">
-                <ScalarProperty Name="TagName" ColumnName="TagName" />
-                <ScalarProperty Name="AccessId" ColumnName="AccessId" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
-                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
-                <ScalarProperty Name="AccessTypeID" ColumnName="AccessTypeID" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="AccessOption">
             <EntityTypeMapping TypeName="WSCModel.AccessOption">
               <MappingFragment StoreEntitySet="AccessOption">
@@ -8982,24 +8953,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="HomeScreenNotification">
-            <EntityTypeMapping TypeName="WSCModel.HomeScreenNotification">
-              <MappingFragment StoreEntitySet="HomeScreenNotification">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="Category" ColumnName="Category" />
-                <ScalarProperty Name="TemplateID" ColumnName="TemplateID" />
-                <ScalarProperty Name="Type" ColumnName="Type" />
-                <ScalarProperty Name="TextEn" ColumnName="TextEn" />
-                <ScalarProperty Name="TextAr" ColumnName="TextAr" />
-                <ScalarProperty Name="Dismissible" ColumnName="Dismissible" />
-                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
-                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
-                <ScalarProperty Name="ValidUntilInHours" ColumnName="ValidUntilInHours" />
-                <ScalarProperty Name="Priority" ColumnName="Priority" />
-                <ScalarProperty Name="DependNotificationIDs" ColumnName="DependNotificationIDs" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="HomeScreenNotificationButton">
             <EntityTypeMapping TypeName="WSCModel.HomeScreenNotificationButton">
               <MappingFragment StoreEntitySet="HomeScreenNotificationButton">
@@ -9620,6 +9573,26 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="RefererCode" ColumnName="RefererCode" />
                 <ScalarProperty Name="AccountStatus" ColumnName="AccountStatus" />
                 <ScalarProperty Name="ProductCode" ColumnName="ProductCode" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="RegistrationHomeScreenNotification">
+            <EntityTypeMapping TypeName="WSCModel.RegistrationHomeScreenNotification">
+              <MappingFragment StoreEntitySet="RegistrationHomeScreenNotification">
+                <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="Type" ColumnName="Type" />
+                <ScalarProperty Name="IconDowloadLink" ColumnName="IconDowloadLink" />
+                <ScalarProperty Name="IsDissmissable" ColumnName="IsDissmissable" />
+                <ScalarProperty Name="OtherText" ColumnName="OtherText" />
+                <ScalarProperty Name="SubTitle" ColumnName="SubTitle" />
+                <ScalarProperty Name="Title" ColumnName="Title" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="HSNID" ColumnName="HSNID" />
+                <ScalarProperty Name="ActiveOn" ColumnName="ActiveOn" />
+                <ScalarProperty Name="ValidUntil" ColumnName="ValidUntil" />
+                <ScalarProperty Name="IsDissmissed" ColumnName="IsDissmissed" />
+                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
@@ -10508,6 +10481,17 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
+          <EntitySetMapping Name="Access">
+            <EntityTypeMapping TypeName="WSCModel.Access">
+              <MappingFragment StoreEntitySet="Access">
+                <ScalarProperty Name="TagName" ColumnName="TagName" />
+                <ScalarProperty Name="AccessTypeID" ColumnName="AccessTypeID" />
+                <ScalarProperty Name="BookedNumberID" ColumnName="BookedNumberID" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="AccessId" ColumnName="AccessId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
           <EntitySetMapping Name="DWH_Events">
             <EntityTypeMapping TypeName="WSCModel.DWH_Events">
               <MappingFragment StoreEntitySet="DWH_Events">
@@ -10529,22 +10513,20 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="RegistrationHomeScreenNotification">
-            <EntityTypeMapping TypeName="WSCModel.RegistrationHomeScreenNotification">
-              <MappingFragment StoreEntitySet="RegistrationHomeScreenNotification">
+          <EntitySetMapping Name="HomeScreenNotification">
+            <EntityTypeMapping TypeName="WSCModel.HomeScreenNotification">
+              <MappingFragment StoreEntitySet="HomeScreenNotification">
+                <ScalarProperty Name="DependNotificationIDs" ColumnName="DependNotificationIDs" />
                 <ScalarProperty Name="Priority" ColumnName="Priority" />
+                <ScalarProperty Name="ValidUntilInHours" ColumnName="ValidUntilInHours" />
+                <ScalarProperty Name="CreatedOn" ColumnName="CreatedOn" />
+                <ScalarProperty Name="IsActive" ColumnName="IsActive" />
+                <ScalarProperty Name="Dismissible" ColumnName="Dismissible" />
+                <ScalarProperty Name="TextAr" ColumnName="TextAr" />
+                <ScalarProperty Name="TextEn" ColumnName="TextEn" />
                 <ScalarProperty Name="Type" ColumnName="Type" />
-                <ScalarProperty Name="IconDowloadLink" ColumnName="IconDowloadLink" />
-                <ScalarProperty Name="IsDissmissable" ColumnName="IsDissmissable" />
-                <ScalarProperty Name="OtherText" ColumnName="OtherText" />
-                <ScalarProperty Name="SubTitle" ColumnName="SubTitle" />
-                <ScalarProperty Name="Title" ColumnName="Title" />
-                <ScalarProperty Name="StatusId" ColumnName="StatusId" />
-                <ScalarProperty Name="IsDissmissed" ColumnName="IsDissmissed" />
-                <ScalarProperty Name="ValidUntil" ColumnName="ValidUntil" />
-                <ScalarProperty Name="ActiveOn" ColumnName="ActiveOn" />
-                <ScalarProperty Name="HSNID" ColumnName="HSNID" />
-                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="TemplateID" ColumnName="TemplateID" />
+                <ScalarProperty Name="Category" ColumnName="Category" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
@@ -10573,3 +10555,4 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
     <Diagrams></Diagrams>
   </Designer>
 </edmx:Edmx>
+

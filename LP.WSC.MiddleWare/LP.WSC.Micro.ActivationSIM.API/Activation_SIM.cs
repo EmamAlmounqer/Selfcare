@@ -121,7 +121,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
 
                 ResultCode resultCode;
                 if (!MSISDN.StartsWith(COUNTRY_CODE))
-                MSISDN = COUNTRY_CODE + MSISDN;
+                    MSISDN = COUNTRY_CODE + MSISDN;
                 Booked_Numbers booked_numbers = new Booked_Numbers();
                 var registration = db.Registration.FirstOrDefault(x => x.ID == regId);
                 booked_numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1 && x.RegId == regId);
@@ -163,7 +163,8 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         return false;
                     }
                 }
-                else {
+                else
+                {
                     string proudactCode = booked_numbers.ProductCode;
                     if (proudactCode == null)
                     {
@@ -192,7 +193,15 @@ namespace LP.WSC.Micro.ActivationSIM.API
                             LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
                             code = result;
 
-
+                            ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
+                            readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
+                            //else send notification
+                            List<@params> param = new List<@params>();
+                            param.Add(new @params { key = "Email", value = registration.Email });
+                            param.Add(new @params { key = "ChildMSISDN", value = booked_numbers.BookedNumber });
+                            param.Add(new @params { key = "Name", value = readCustomerResponse.Data.firstname });
+                            
+                            HttpClientContext.Add("Deactivate", param);
 
                             return false;
                         }
@@ -205,26 +214,26 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         }
                     }
 
-                
-                else
-                {
-                    var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
-                    var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                    var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
 
-                    ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
-                    readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherRegistration.CustomerID });
-                    //else send notification
-                    List<@params> param = new List<@params>();
-                    param.Add(new @params { key = "Email", value = FatherBookedNumber.Email });
-                    param.Add(new @params { key = "ChildMSISDN", value = booked_numbers.BookedNumber });
-                    param.Add(new @params { key = "Name", value = readCustomerResponse.Data.firstname });
+                    else
+                    {
+                        var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
+                        var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                        var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
 
-                    HttpClientContext.Add("LostSim", param);
-                    code = 0;
-                    return true;
+                        ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
+                        readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherRegistration.CustomerID });
+                        //else send notification
+                        List<@params> param = new List<@params>();
+                        param.Add(new @params { key = "Email", value = FatherBookedNumber.Email });
+                        param.Add(new @params { key = "ChildMSISDN", value = booked_numbers.BookedNumber });
+                        param.Add(new @params { key = "Name", value = readCustomerResponse.Data.firstname });
+
+                        HttpClientContext.Add("LostSim", param);
+                        code = 0;
+                        return true;
+                    }
                 }
-            }
 
             }
         }

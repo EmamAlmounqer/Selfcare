@@ -374,5 +374,16 @@ namespace LP.WSC.Micro.Boosters.API
             return Result;
 
         }
+
+        public BoosterExpieryDateResponse ExpieryDate(string boosterId, string MSISDN)
+        {
+
+            BoosterExpieryDateResponse Response = new BoosterExpieryDateResponse();
+            Response= new BoosterExpieryDateResponse() { BoosterValidity = DateTime.Now.ToWSCFormat() };
+            Response.Response= (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
+
+
+        }
     }
 }

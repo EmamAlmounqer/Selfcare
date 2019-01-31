@@ -427,6 +427,7 @@ namespace LP.WSC.Core.CRMIntegration
         public int StatusCode { get; set; }
         public string Message { get; set; }
         public AccountData Data { get; set; }
+        public  int CRMResponseCode { get; set; }
     }
     public class AccountData
     {

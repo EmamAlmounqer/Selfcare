@@ -236,7 +236,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 SavedPlanResponseObj.Promotion.Add(GetPromotionEquation(bookednumbers.PromoCode.PromoDiscount));
                                 promoCode = bookednumbers;
                             }
-                            if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
+                            if (!string.IsNullOrEmpty(bookednumbers?.Registration.ProductCode))
                             {
                                 SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
                             }
@@ -308,7 +308,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         }
                                         if (!string.IsNullOrEmpty(bookednumbers?.Registration?.ProductCode))
                                         {
-                                            SavedPlanResponseObj.ProductCode = bookednumbers.Registration.ProductCode;
+                                            SavedPlanResponseObj.ProductCode = bookednumbers.ProductCode;
                                         }
                                         else
                                         {
@@ -394,23 +394,23 @@ namespace LP.WSC.Micro.ExternalApis
                             else
                             {
                                 ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
-                                if (servicePayment != null)
+                            if (servicePayment != null)
+                            {
+                                SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                            }
+                            else
+                            {
+                                if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID) != null)
                                 {
-                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
-                                }
-                                else
-                                {
-                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID) != null)
+                                    int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
+                                    servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                                    if (servicePayment != null)
                                     {
-                                        int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
-                                        servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                                        if (servicePayment != null)
-                                        {
-                                            SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
-                                        }
+                                        SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
                                     }
                                 }
                             }
+                        }
                         }
 
                         responseCode = 0;
@@ -2132,62 +2132,62 @@ namespace LP.WSC.Micro.ExternalApis
             return result;
         }
 
-        public bool UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest, out int responseCode)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                CustomerIdUpdate CustomerId = db.CustomerIdUpdate.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.DocumentReferencesID == updateIDRequest.refernceCode);
-                if (CustomerId != null)
-                {
-                    RegistrationHomeScreenNotification Notification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == CustomerId.RegID && (p.HSNID == (int)eHomeNotification.IdApproved || p.HSNID == (int)eHomeNotification.IdUnderReview || p.HSNID == (int)eHomeNotification.IdRejected || p.HSNID == (int)eHomeNotification.IdExpired || p.HSNID == (int)eHomeNotification.IDAboutToExpire));
-                    CustomerId.ReviewActionDate = updateIDRequest.ActionDate;
-                    CustomerId.ReviewAction = (int)updateIDRequest.Action;
-                    CustomerId.ShowActionStripeUntil = DateTime.Now.AddDays(1);
-                    CustomerId.ReviewEndDate = DateTime.Now;
+        //public bool UpdateCustomerIdStatus(UpdateIDRequest updateIDRequest, out int responseCode)
+        //{
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        CustomerIdUpdate CustomerId = db.CustomerIdUpdate.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.DocumentReferencesID == updateIDRequest.refernceCode);
+        //        if (CustomerId != null)
+        //        {
+        //            RegistrationHomeScreenNotification Notification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == CustomerId.RegID && (p.HSNID == (int)eHomeNotification.IdApproved || p.HSNID == (int)eHomeNotification.IdUnderReview || p.HSNID == (int)eHomeNotification.IdRejected || p.HSNID == (int)eHomeNotification.IdExpired || p.HSNID == (int)eHomeNotification.IDAboutToExpire));
+        //            CustomerId.ReviewActionDate = updateIDRequest.ActionDate;
+        //            CustomerId.ReviewAction = (int)updateIDRequest.Action;
+        //            CustomerId.ShowActionStripeUntil = DateTime.Now.AddDays(1);
+        //            CustomerId.ReviewEndDate = DateTime.Now;
 
-                    HomeScreenNotification homeScreenNotification = new HomeScreenNotification();
-                    if (updateIDRequest.Action == eReviewType.Approved)
-                    {
-                        homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdApproved);
-                        Notification.HomeScreenNotification = homeScreenNotification;
-                        HttpClientContext.Add("ResponseCode", "9");
-                    }
-                    else if (updateIDRequest.Action == eReviewType.Rejected)
-                    {
-                        homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdRejected);
-                        Notification.HomeScreenNotification = homeScreenNotification;
-                        HttpClientContext.Add("ResponseCode", "10");
-                    }
-                    else if (updateIDRequest.Action == eReviewType.Expired)
-                    {
-                        homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdExpired);
-                        Notification.HomeScreenNotification = homeScreenNotification;
-                    }
-                    string email = string.Empty;
-                    Registration user = db.Registration.FirstOrDefault(p => p.ID == CustomerId.RegID);
-                    if (user != null)
-                    {
-                        HttpClientContext.Add("uniqueDeviceId", user.Email);
-                    }
-                    Notification.ValidUntil = DateTime.Now.AddHours(homeScreenNotification.ValidUntilInHours.Value);
-                    Notification.ActiveOn = DateTime.Now;
-                    Notification.StatusId = (int)eHomeNotificationStatusId.Visible;
+        //            HomeScreenNotification homeScreenNotification = new HomeScreenNotification();
+        //            if (updateIDRequest.Action == eReviewType.Approved)
+        //            {
+        //                homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdApproved);
+        //                Notification.HomeScreenNotification = homeScreenNotification;
+        //                HttpClientContext.Add("ResponseCode", "9");
+        //            }
+        //            else if (updateIDRequest.Action == eReviewType.Rejected)
+        //            {
+        //                homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdRejected);
+        //                Notification.HomeScreenNotification = homeScreenNotification;
+        //                HttpClientContext.Add("ResponseCode", "10");
+        //            }
+        //            else if (updateIDRequest.Action == eReviewType.Expired)
+        //            {
+        //                homeScreenNotification = db.HomeScreenNotification.FirstOrDefault(p => p.ID == (int)eHomeNotification.IdExpired);
+        //                Notification.HomeScreenNotification = homeScreenNotification;
+        //            }
+        //            string email = string.Empty;
+        //            Registration user = db.Registration.FirstOrDefault(p => p.ID == CustomerId.RegID);
+        //            if (user != null)
+        //            {
+        //                HttpClientContext.Add("uniqueDeviceId", user.Email);
+        //            }
+        //            Notification.ValidUntil = DateTime.Now.AddHours(homeScreenNotification.ValidUntilInHours.Value);
+        //            Notification.ActiveOn = DateTime.Now;
+        //            Notification.StatusId = (int)eHomeNotificationStatusId.Visible;
 
-                    db.SaveChanges();
-                    RegistrationHomeScreenNotification UnderReviewNotification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == CustomerId.RegID && p.HSNID == (int)eHomeNotification.IdUnderReview && p.ValidUntil > DateTime.Now);
-                    if (UnderReviewNotification != null)
-                    {
-                        UnderReviewNotification.ActiveOn = DateTime.Now.AddDays(-1);
-                        UnderReviewNotification.ValidUntil = DateTime.Now;
-                        db.SaveChanges();
-                    }
-                    responseCode = 0;
-                    return true;
-                }
-                responseCode = 1;//document doesn't exist
-                return false;
-            }
-        }
+        //            db.SaveChanges();
+        //            RegistrationHomeScreenNotification UnderReviewNotification = db.RegistrationHomeScreenNotification.OrderByDescending(p => p.ID).FirstOrDefault(p => p.RegID == CustomerId.RegID && p.HSNID == (int)eHomeNotification.IdUnderReview && p.ValidUntil > DateTime.Now);
+        //            if (UnderReviewNotification != null)
+        //            {
+        //                UnderReviewNotification.ActiveOn = DateTime.Now.AddDays(-1);
+        //                UnderReviewNotification.ValidUntil = DateTime.Now;
+        //                db.SaveChanges();
+        //            }
+        //            responseCode = 0;
+        //            return true;
+        //        }
+        //        responseCode = 1;//document doesn't exist
+        //        return false;
+        //    }
+        //}
 
         /// <summary>
         /// Add Notification in the home screen 

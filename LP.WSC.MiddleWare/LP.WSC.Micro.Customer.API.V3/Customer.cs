@@ -144,7 +144,7 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.Token = registrationForAll.TrackingToken;
                         if (number.DeviceIdentifier != null && number.DeviceIdentifier != "")
                         {
-                            numberwithfamilyDetails.deviceIdentifier = number.DeviceIdentifier;
+                            numberwithfamilyDetails.deviceIdentifier =number.DeviceIdentifier;
                         }
                         else
                         {

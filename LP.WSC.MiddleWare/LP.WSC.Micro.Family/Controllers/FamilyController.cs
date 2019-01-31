@@ -65,7 +65,14 @@ namespace LP.WSC.Micro.Family.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Response.Code;
-                    faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    if (returnParam.Response.SuccessMessage == "")
+                    {
+                        faildresponse.ErrorMessage = returnParam.Response.ErrorMessage;
+                    }
+                    else
+                    {
+                        faildresponse.ErrorMessage = returnParam.Response.SuccessMessage;
+                    }
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

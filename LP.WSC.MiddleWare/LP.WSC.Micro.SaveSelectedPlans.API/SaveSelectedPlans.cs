@@ -69,7 +69,15 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
             using (WSCEntities db = new WSCEntities())
             {
+                int bookedNumberId;
                 var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegID && x.ReservationStatus==1);
+                if (bookednumber == null)
+                {
+                    bookedNumberId = 0;
+                }
+                else{
+                    bookedNumberId = bookednumber.ID;
+                    }
                 string StrRegID = RegID.ToString();
                 if (RegID != 0)
                 {
@@ -136,7 +144,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                                     SubscriptionTypeIDs = selectedSubscriptionTypeIDs,
                                     RegId = RegID,
                                     IsProductB = Convert.ToBoolean(IsProductB),
-                                    BookedNumberId = bookednumber.ID,
+                                    BookedNumberId = bookedNumberId,
 
                                 };
                                 if (!string.IsNullOrEmpty(deviceId))

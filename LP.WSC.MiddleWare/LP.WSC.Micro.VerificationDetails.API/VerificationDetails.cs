@@ -194,7 +194,7 @@ namespace LP.WSC.Micro.VerificationDetails.API
             using (WSCEntities db = new WSCEntities())
             {
                 MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                if (operation != (int)OperationType.MNPChangeNumber && operation != (int)OperationType.ChangeNumber && operation != (int)OperationType.ActivationSIM)
+                if (operation != (int)Core.Utilites.OperationType.MNPChangeNumber && operation != (int)Core.Utilites.OperationType.ChangeNumber && operation != (int)Core.Utilites.OperationType.ActivationSIM)
                 {
                     responseCode = -2;
                     return false;

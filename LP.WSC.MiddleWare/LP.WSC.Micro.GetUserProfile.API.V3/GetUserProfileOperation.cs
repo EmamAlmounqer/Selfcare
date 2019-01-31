@@ -64,17 +64,18 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
                         userdata = new UserProfileDataV2();
-                        int bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID).ID;
-                        Access Accse = db.Access.FirstOrDefault(z => z.RegID == user.ID && z.BookedNumberID == bookedNumber);
+                        var bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID);
+                        Access Accse = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumber.ID);
                         if (Accse == null)
                         {
-                            OwnerN = user.PrimaryMSISDN;
+                            OwnerN = bookedNumber.TagName;
                             OWnerE = user.Email;
                         }
                         else
                         {
                             Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Accse.RegID);
-                            OwnerN = regidOwner.PrimaryMSISDN;
+                            var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Accse.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
+                            OwnerN = OwnerBookedNumber.TagName;
                             OWnerE = regidOwner.Email;
 
                         }

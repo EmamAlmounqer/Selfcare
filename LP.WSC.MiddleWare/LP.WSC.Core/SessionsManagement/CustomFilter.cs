@@ -460,7 +460,10 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "LostSim", Value = HttpClientContext.Get("LostSim") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DeActivateFamily")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "DeActivateFamily", Value = HttpClientContext.Get("LostSim") });
+                        postEventData.EventParam.Add(new EventParam() { Name = "DeActivateFamily", Value = HttpClientContext.Get("DeActivateFamily") });
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Deactivate")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Deactivate", Value = HttpClientContext.Get("Deactivate") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DocumentId")))
                         postEventData.EventParam.Add(new EventParam() { Name = "DocumentId", Value = HttpClientContext.Get("DocumentId") });
