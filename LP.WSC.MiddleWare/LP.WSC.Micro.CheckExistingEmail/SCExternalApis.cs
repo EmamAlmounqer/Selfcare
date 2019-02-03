@@ -10,6 +10,7 @@ using System.Linq;
 using RestSharp;
 using System.Configuration;
 using Newtonsoft.Json;
+//using LP.WSC.Micro.DataContact.ExternalApis.SREServes;
 
 namespace LP.WSC.Micro.ExternalApis
 {
@@ -2145,54 +2146,54 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
-        {
-            var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {
-            { "email", email }};
-            booleanResult returnParam = new booleanResult();
-            using (Audit audit = new Audit(param, () => returnParam))
-            {
-                try
-                {
-                    ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ModifyCustomerScheduledAction");
-                    return returnParam;
-                }
-                catch (FaultException ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-                    return returnParam;
-                }
-                catch (SessionTimeOutException stoe)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-                    return returnParam;
-                }
-                catch (UnAuthorizedException e)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(e, null);
-                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-                    return returnParam;
-                }
-                catch (LoginIdExpireException)
-                {
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-                    return returnParam;
-                }
-                catch (Exception ex)
-                {
-                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //public booleanResult ModifyCustomerScheduledAction(string email, eAction action, SREServes.eAutoRenewalScheduledActions scheduledAction, string autoResumePlanDate)
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> {
+        //    { "email", email }};
+        //    booleanResult returnParam = new booleanResult();
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            ExternalApisOperation opration = new ExternalApisOperation();
+        //            returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "ModifyCustomerScheduledAction");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-                    return returnParam;
-                }
-            }
-        }
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
 
         /// <summary>
         /// Get registration info
@@ -3015,6 +3016,55 @@ namespace LP.WSC.Micro.ExternalApis
                     returnParam = opration.GetFatherAccountId(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetCustomerDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions scheduledAction, string autoResumePlanDate)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "email", email }};
+            booleanResult returnParam = new booleanResult();
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = opration.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "ModifyCustomerScheduledAction");
                     return returnParam;
                 }
                 catch (FaultException ex)

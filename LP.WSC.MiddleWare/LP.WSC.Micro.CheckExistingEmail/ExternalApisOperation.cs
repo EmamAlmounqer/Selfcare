@@ -715,7 +715,7 @@ namespace LP.WSC.Micro.ExternalApis
             return customerScheduledActionObj;
         }
 
-        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate)
+        public booleanResult ModifyCustomerScheduledAction(string email, eAction action, DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions scheduledAction, string autoResumePlanDate)
         {
             booleanResult booleanResultObj = new booleanResult();
             ResponseCode responseCode = new ResponseCode();
