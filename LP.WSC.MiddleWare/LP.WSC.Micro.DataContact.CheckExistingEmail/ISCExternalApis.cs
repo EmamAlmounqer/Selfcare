@@ -90,7 +90,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         CustomerScheduledActionResponse GetCustomerScheduledActions(string email);
         [OperationContract]
-        booleanResult ModifyCustomerScheduledAction(string email, eAction action, SREService.eAutoRenewalScheduledActions scheduledAction, string autoResumePlanDate);
+        booleanResult ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate);
         [OperationContract]
         PaymentHistoryLogs GetPaymentTransactionsHistory(string email, DateTime fromDate, DateTime toDate);
         [OperationContract]

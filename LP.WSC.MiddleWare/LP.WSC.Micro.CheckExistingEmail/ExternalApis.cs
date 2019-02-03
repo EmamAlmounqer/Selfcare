@@ -2816,8 +2816,17 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public bool ModifyCustomerScheduledAction(string email, eAction action, DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions scheduledAction, string autoResumePlanDate, out ResponseCode responseCode)
+        public bool ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate, out ResponseCode responseCode)
         {
+          SREServes.eAutoRenewalScheduledActions scheduledActionMAP;
+            //if (scheduledAction== eScheduledAction.Hibernation)
+            //{
+            //    scheduledActionMAP = SREServes.eAutoRenewalScheduledActions.Hibernate;
+            //}
+            //else if(scheduledAction == eScheduledAction.Termination)
+            //{
+            //    scheduledActionMAP = SREServes.eAutoRenewalScheduledActions.CancelSchedule;
+            //}
             PlanServices.NextRenewalDetails nextrenewaldetails = null;
             using (WSCEntities db = new WSCEntities())
             {
@@ -2832,7 +2841,7 @@ namespace LP.WSC.Micro.ExternalApis
                 if (registration != null && number != null)
                 {
                     #region CancelHibernation
-                    if (action == eAction.Cancel && scheduledAction == DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions.Hibernate)
+                    if (action == eAction.Cancel && scheduledAction == eScheduledAction.Hibernation)
                     {
                         bool IsPlanPaused = registration.IsPlanPaused ?? false;
                         if (registration.ScheduledActionDate != null && IsPlanPaused)
@@ -2842,7 +2851,8 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                            scheduledActionMAP = SREServes.eAutoRenewalScheduledActions.Hibernate;
+                            resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledActionMAP);
                             if (resultcode == true)
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
@@ -2879,12 +2889,13 @@ namespace LP.WSC.Micro.ExternalApis
 
                     #region CancelTermination
 
-                    else if (action == eAction.Cancel && scheduledAction == DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions.CancelSchedule)
+                    else if (action == eAction.Cancel && scheduledAction == eScheduledAction.Termination)
                     {
                         bool IsTerminationScheduled = registration.IsTerminationScheduled ?? false;
                         if (registration.ScheduledActionDate != null && IsTerminationScheduled)
                         {
-                            resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                            scheduledActionMAP = SREServes.eAutoRenewalScheduledActions.CancelSchedule;
+                            resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledActionMAP);
                             if (resultcode == true)
                             {
 
@@ -2922,7 +2933,7 @@ namespace LP.WSC.Micro.ExternalApis
                     #endregion
 
                     #region scheduledHibernation
-                    else if (action == eAction.Schedule && scheduledAction == DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions.Hibernate)
+                    else if (action == eAction.Schedule && scheduledAction == eScheduledAction.Hibernation)
                     {
                         if (registration.IsTerminationScheduled != true)
                         {
@@ -2941,7 +2952,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 else
                                 {
-                                    result = ApplyCustomerPlansScheduleStatus(msisdn, DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions.Hibernate);
+                                    result = ApplyCustomerPlansScheduleStatus(msisdn, SREServes.eAutoRenewalScheduledActions.Hibernate);
                                 }
                                 if (result)
                                 {
@@ -2981,14 +2992,14 @@ namespace LP.WSC.Micro.ExternalApis
                     #endregion
 
                     #region scheduledTermination
-                    else if (action == eAction.Schedule && scheduledAction == DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions.CancelSchedule)
+                    else if (action == eAction.Schedule &&  scheduledAction == eScheduledAction.Termination)
                     {
                         if (registration.IsTerminationScheduled != true)
                         {
                             nextrenewaldetails = GetNextPlanRenewalDetail(number.BookedNumber);
                             if (!string.IsNullOrEmpty(nextrenewaldetails.NextRenewalDate.ToString()))
                             {
-                                if (ApplyCustomerPlansScheduleStatus(number.BookedNumber, DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions.Suspend))
+                                if (ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServes.eAutoRenewalScheduledActions.Suspend))
                                 {
                                     if (nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.Failed || nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.FailedAndOfflinePaymentNotSupported || nextrenewaldetails.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
                                     {
@@ -3005,7 +3016,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
                                         if (registration.IsPlanPaused == true)
                                         {
-                                            ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                                            ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServes.eAutoRenewalScheduledActions.Suspend);
                                             registration.IsPlanPaused = false;
                                         }
                                         db.SaveChanges();
@@ -3037,7 +3048,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
                                         if (registration.IsPlanPaused == true)
                                         {
-                                            CancleCustomerPlansScheduleStatus(number.BookedNumber, eScheduledAction.Hibernation);
+                                            ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServes.eAutoRenewalScheduledActions.Hibernate);
                                             registration.IsPlanPaused = false;
                                         }
                                         db.SaveChanges();
@@ -3118,14 +3129,14 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        private bool ApplyCustomerPlansScheduleStatus(string MSISDN, DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions scheduledActions)
+        private bool ApplyCustomerPlansScheduleStatus(string MSISDN, SREServes.eAutoRenewalScheduledActions scheduledActions)
         {
             SREServes.ResultCode resultcode = null;
             using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
             {
                 try
                 {
-                    client.ApplyCustomerPlansScheduleStatus(MSISDN, (LP.WSC.Micro.ExternalApis.SREServes.eAutoRenewalScheduledActions)scheduledActions, null, 0);
+                    client.ApplyCustomerPlansScheduleStatus(MSISDN,  scheduledActions, null, 0);
 
 
 

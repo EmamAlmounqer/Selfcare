@@ -72,11 +72,6 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Connected Services\SREService\Reference.cs">
-      <AutoGen>True</AutoGen>
-      <DesignTime>True</DesignTime>
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Compile>
     <Compile Include="ExternalApisDataContract.cs" />
     <Compile Include="ISCExternalApis.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -97,83 +92,10 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="app.config" />
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.CustomerSubscriptionInfo.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.EventCharging.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.LowBalanceService.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.NextRenewalDetails.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.PaymentHistory.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.PlanPrice.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.PlanRefund.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.PredefinedPlan.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.PromotionBenefit.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.Service.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.SubscriptionActionHistory.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\LP.WSC.Micro.DataContact.ExternalApis.SREService.SubscriptionRecommendedPlans.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </None>
-    <None Include="Connected Services\SREService\PlanService.wsdl" />
-    <None Include="Connected Services\SREService\PlanService.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\SREService\PlanService1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\SREService\PlanService2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\SREService\PlanService3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\SREService\PlanService4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Connected Services\SREService\PlanService5.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Connected Services\" />
-  </ItemGroup>
-  <ItemGroup>
-    <WCFMetadataStorage Include="Connected Services\SREService\" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\SREService\PlanService.disco" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\SREService\configuration91.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\SREService\configuration.svcinfo" />
-  </ItemGroup>
-  <ItemGroup>
-    <None Include="Connected Services\SREService\Reference.svcmap">
-      <Generator>WCF Proxy Generator</Generator>
-      <LastGenOutput>Reference.cs</LastGenOutput>
-    </None>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
