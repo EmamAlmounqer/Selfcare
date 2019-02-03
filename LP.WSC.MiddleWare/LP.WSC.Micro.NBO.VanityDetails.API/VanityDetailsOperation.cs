@@ -33,6 +33,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                     Commitment = vanity.Commitment,
                     VanityID = vanity.VanityID,
                     Plans = vanity.Plans,
+                    Vanity_Name = vanity.Vanity_Name
                 });
             }
             if (response.VanityDetailsDataContracts == null || response.VanityDetailsDataContracts.Count == 0)
@@ -44,9 +45,9 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
             {
 
 
-               //deviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
+                //deviceID = System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"];
 
-               // HttpClientContext.Add("uniqueDeviceId", deviceID);
+                // HttpClientContext.Add("uniqueDeviceId", deviceID);
                 response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
             return response;

@@ -39,6 +39,9 @@ namespace LP.WSC.Micro.DataContract.NBO.VanityDetails
         [DataMember]
         public int VanityID { get; set; }
 
+        [DataMember]
+        public string Vanity_Name { get; set; }
+
         #endregion Public Properties
     }
 
@@ -93,6 +96,7 @@ namespace LP.WSC.Micro.DataContract.NBO.VanityDetails
 
         [DataMember]
         public string ChargingType { get; set; }
+
 
         #endregion Public Properties
 

@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.NBO.VanityDetails.API
                     vanity.Price = level.Price;
                     vanity.Name = level.VanitLevel;
                     vanity.VanityID = level.Id;
-
+                    vanity.Vanity_Name = level.Description;
                     foreach (VanityLevelPromotions promo in level.VanityLevelPromotions)
                     {
                         VanityPlansDetails promotion = new VanityPlansDetails();
