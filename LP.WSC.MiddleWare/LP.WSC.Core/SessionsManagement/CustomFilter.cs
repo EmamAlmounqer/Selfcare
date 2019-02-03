@@ -200,12 +200,12 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("ChannelID", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value.FirstOrDefault());/* WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/
             }
 
-            if ((MethodName.ToLower() == "AddHomeNotification" && HttpClientContext.Get("Virgin-Device-Id") != "NotificationEngine"))
+            if ((MethodName.ToLower() == "addhomenotification" && HttpClientContext.Get("Virgin-Device-Id") != "NotificationEngine"))
             {
                 HttpClientContext.Add("APISessionId", "Unauthorized");
             }
 
-            if (MethodName.ToLower() == "connect" || (MethodName.ToLower() == "AddHomeNotification" && HttpClientContext.Get("Virgin-Device-Id") == "NotificationEngine"))
+            if (MethodName.ToLower() == "connect" || (MethodName.ToLower() == "addhomenotification" && HttpClientContext.Get("Virgin-Device-Id") == "NotificationEngine"))
             {
                 //HttpClientContext.Add("APISessionId", string.Format("{0}({1})", Guid.NewGuid().ToString(), "connect"));
 
@@ -460,7 +460,10 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "LostSim", Value = HttpClientContext.Get("LostSim") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DeActivateFamily")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "DeActivateFamily", Value = HttpClientContext.Get("LostSim") });
+                        postEventData.EventParam.Add(new EventParam() { Name = "DeActivateFamily", Value = HttpClientContext.Get("DeActivateFamily") });
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Deactivate")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "Deactivate", Value = HttpClientContext.Get("Deactivate") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DocumentId")))
                         postEventData.EventParam.Add(new EventParam() { Name = "DocumentId", Value = HttpClientContext.Get("DocumentId") });

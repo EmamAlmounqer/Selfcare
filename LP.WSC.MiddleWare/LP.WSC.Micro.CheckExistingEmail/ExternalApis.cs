@@ -389,7 +389,11 @@ namespace LP.WSC.Micro.ExternalApis
 
                         else
                         {
-                            ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && ( x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment || x.ServiceId == (int)Core.Utilites.Services.FamilyPayment) && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
+                            if (bookednumbers.ServicePaymentId != 0)
+                                SavedPlanResponseObj.PaymentTransactionId = bookednumbers.ServicePayment.PaymentTransactionId;
+                            else
+                            {
+                                ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
                             if (servicePayment != null)
                             {
                                 SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
@@ -406,6 +410,7 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
                                 }
                             }
+                        }
                         }
 
                         responseCode = 0;

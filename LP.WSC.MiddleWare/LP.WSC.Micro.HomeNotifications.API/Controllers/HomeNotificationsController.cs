@@ -380,7 +380,7 @@ namespace LP.WSC.Micro.HomeNotifications.API.Controllers
                     LP.WSC.Core.Logs.Logs.Error(ex, null);
                 }
 
-                if (returnParam.Response.Code == 8)
+                if (returnParam.Response.IsSuccess == true)
                     return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
