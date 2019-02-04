@@ -253,6 +253,11 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
+    <Compile Include="Service References\TraccarProxy\Reference.cs">
+      <AutoGen>True</AutoGen>
+      <DesignTime>True</DesignTime>
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Compile>
     <Compile Include="Service References\wsPaymentGateWay\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
@@ -922,6 +927,28 @@
     <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError2.xsd">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.ActivateLocatorDeviceResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.BaseResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.Device.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.User.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\TraccarProxy\Service.wsdl" />
+    <None Include="Service References\TraccarProxy\Service.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TraccarProxy\Service1.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\TraccarProxy\Service2.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.CardLimit1.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
@@ -965,6 +992,7 @@
     <WCFMetadataStorage Include="Service References\PricingServices\" />
     <WCFMetadataStorage Include="Service References\SaveSelectedPlans\" />
     <WCFMetadataStorage Include="Service References\SendEmailPRTGAndCriticalError\" />
+    <WCFMetadataStorage Include="Service References\TraccarProxy\" />
     <WCFMetadataStorage Include="Service References\wsPaymentGateWay\" />
   </ItemGroup>
   <ItemGroup>
@@ -1028,6 +1056,13 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\TraccarProxy\Reference.svcmap">
+      <Generator>WCF Proxy Generator</Generator>
+      <LastGenOutput>Reference.cs</LastGenOutput>
+    </None>
+    <None Include="Service References\TraccarProxy\configuration.svcinfo" />
+    <None Include="Service References\TraccarProxy\configuration91.svcinfo" />
+    <None Include="Service References\TraccarProxy\Service.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.disco" />
     <None Include="Service References\ExternalProductAPIs\ExternalProductAPIs1.disco" />
     <None Include="Service References\ActvationService\Reference.svcmap">
