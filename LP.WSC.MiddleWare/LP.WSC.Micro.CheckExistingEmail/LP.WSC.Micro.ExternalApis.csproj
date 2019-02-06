@@ -324,43 +324,46 @@
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\Register_Service\Register1.disco" />
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.CustomerSubscriptionInfo.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.CustomerSubscriptionInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.EventCharging.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.EventCharging.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.LowBalanceService.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.LowBalanceService.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.NextRenewalDetails.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PlanPrice.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.PlanPrice.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PredefinedPlan.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.PlanRefund.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.PredefinedPlan.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.Service.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.SubscriptionActionHistory.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.Service.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <Content Include="Service References\SREServes\LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans.datasource">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.SubscriptionActionHistory.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\SREServes\PlanService.disco" />
-    <None Include="Service References\SREServes\configuration91.svcinfo" />
-    <None Include="Service References\SREServes\configuration.svcinfo" />
-    <None Include="Service References\SREServes\Reference.svcmap">
+    <Content Include="Service References\SREServices\LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\SREServices\PlanService.disco" />
+    <None Include="Service References\SREServices\configuration91.svcinfo" />
+    <None Include="Service References\SREServices\configuration.svcinfo" />
+    <None Include="Service References\SREServices\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
@@ -394,7 +397,7 @@
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Compile>
-    <Compile Include="Service References\SREServes\Reference.cs">
+    <Compile Include="Service References\SREServices\Reference.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>
       <DependentUpon>Reference.svcmap</DependentUpon>
@@ -416,23 +419,23 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\Register_Service\SCRegister1.wsdl" />
-    <None Include="Service References\SREServes\PlanService.wsdl" />
-    <None Include="Service References\SREServes\PlanService.xsd">
+    <None Include="Service References\SREServices\PlanService.wsdl" />
+    <None Include="Service References\SREServices\PlanService.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SREServes\PlanService1.xsd">
+    <None Include="Service References\SREServices\PlanService1.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SREServes\PlanService2.xsd">
+    <None Include="Service References\SREServices\PlanService2.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SREServes\PlanService3.xsd">
+    <None Include="Service References\SREServices\PlanService3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SREServes\PlanService4.xsd">
+    <None Include="Service References\SREServices\PlanService4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SREServes\PlanService5.xsd">
+    <None Include="Service References\SREServices\PlanService5.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Web.Debug.config">
@@ -488,7 +491,7 @@
     <WCFMetadataStorage Include="Service References\DeliveryCommunicator\" />
     <WCFMetadataStorage Include="Service References\PlanServices\" />
     <WCFMetadataStorage Include="Service References\Register_Service\" />
-    <WCFMetadataStorage Include="Service References\SREServes\" />
+    <WCFMetadataStorage Include="Service References\SREServices\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

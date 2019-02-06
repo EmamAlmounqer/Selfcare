@@ -16,14 +16,7 @@ namespace LP.WSC.Micro.DataContract.ChangePlans
         [DataMember]
         public List<PaymentMethod> PaymentMethod { set; get; }
     }
-    [Serializable]
-    [DataContract]
-    public class booleanResult : ReturnResponse
-    {
-        [DataMember]
-        public bool Transformation { set; get; }
-    }
-
+   
     [Serializable]
     [DataContract]
     public class PaymentMethod

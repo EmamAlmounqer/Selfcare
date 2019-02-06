@@ -9,6 +9,7 @@
       <xs:element minOccurs="0" name="ProcessAction" type="tns:eProcessAction" />
       <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:PromotionRequest" />
       <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q1:ArrayOfint" />
+      <xs:element minOccurs="0" name="SkipSpendLimit" type="xs:boolean" />
       <xs:element minOccurs="0" name="TransactionId" type="xs:int" />
       <xs:element minOccurs="0" name="paymentMethod" type="tns:ePaymentMethod" />
     </xs:sequence>
@@ -24,6 +25,7 @@
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
       <xs:element minOccurs="0" name="RemoveCreditCard" type="xs:boolean" />
+      <xs:element minOccurs="0" name="SponsorCustomerMSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="UID" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="UpdatedMSISDN" nillable="true" type="xs:string" />
     </xs:sequence>
@@ -61,6 +63,11 @@
       <xs:enumeration value="RenewVOIP" />
       <xs:enumeration value="TerminateVOIP" />
       <xs:enumeration value="ChangeProduct" />
+      <xs:enumeration value="ChargeAddOn" />
+      <xs:enumeration value="Refund" />
+      <xs:enumeration value="SubscribeAddOn" />
+      <xs:enumeration value="UpgradePlan" />
+      <xs:enumeration value="AddPromotion" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eProcessAction" nillable="true" type="tns:eProcessAction" />
@@ -74,15 +81,16 @@
   <xs:simpleType name="ePaymentMethod">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Unknown" />
-      <xs:enumeration value="PayInStore" />
+      <xs:enumeration value="Voucher" />
       <xs:enumeration value="CreditCard" />
       <xs:enumeration value="Wallet" />
-      <xs:enumeration value="Voucher" />
+      <xs:enumeration value="PayInStore" />
       <xs:enumeration value="OnlinePayment" />
       <xs:enumeration value="MonetaryCounter" />
       <xs:enumeration value="CreditTransfer" />
       <xs:enumeration value="PromotionAndDiscount" />
       <xs:enumeration value="SpecialWallet" />
+      <xs:enumeration value="SponsorWallet" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="ePaymentMethod" nillable="true" type="tns:ePaymentMethod" />
@@ -103,6 +111,7 @@
   <xs:element name="PaymentHistory" nillable="true" type="tns:PaymentHistory" />
   <xs:complexType name="PlanPrice">
     <xs:sequence>
+      <xs:element minOccurs="0" name="ChangePlanDifference" type="xs:decimal" />
       <xs:element minOccurs="0" name="DeliveryCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercent" type="xs:decimal" />
@@ -132,15 +141,24 @@
       <xs:element minOccurs="0" name="AppliedForLastRenewal" type="xs:boolean" />
       <xs:element minOccurs="0" name="DiscountAmount" type="xs:decimal" />
       <xs:element minOccurs="0" name="DiscountPercentage" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ExpiryDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="FreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="IsAllowed" type="xs:boolean" />
       <xs:element minOccurs="0" name="LastRenewalFreeServiceId" type="xs:int" />
       <xs:element minOccurs="0" name="Name" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Priority" type="xs:int" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
+      <xs:element minOccurs="0" name="SchedulingType" type="tns:ScheduledCustomerPromotionType" />
     </xs:sequence>
   </xs:complexType>
   <xs:element name="PromotionBenefit" nillable="true" type="tns:PromotionBenefit" />
+  <xs:simpleType name="ScheduledCustomerPromotionType">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="NextRenew" />
+      <xs:enumeration value="LastRenew" />
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="ScheduledCustomerPromotionType" nillable="true" type="tns:ScheduledCustomerPromotionType" />
   <xs:simpleType name="eChannel">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Unknown" />
@@ -149,6 +167,7 @@
       <xs:enumeration value="CAS" />
       <xs:enumeration value="NobillNotification" />
       <xs:enumeration value="Loyalty" />
+      <xs:enumeration value="CVM" />
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eChannel" nillable="true" type="tns:eChannel" />
@@ -193,6 +212,7 @@
       <xs:element minOccurs="0" name="ContractRemainingRenewal" type="xs:int" />
       <xs:element minOccurs="0" name="CurrentPlansStatus" type="tns:eSubscriptionStatus" />
       <xs:element minOccurs="0" name="HibernateStartDate" nillable="true" type="xs:dateTime" />
+      <xs:element minOccurs="0" name="IsPaidFailedPlan" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsPaused" type="xs:boolean" />
       <xs:element minOccurs="0" name="IsSuspended" type="xs:boolean" />
       <xs:element minOccurs="0" name="NextPaymentDate" nillable="true" type="xs:dateTime" />
@@ -295,6 +315,7 @@
       <xs:element minOccurs="0" name="MeasurementUnit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="PromotionId" type="xs:int" />
       <xs:element minOccurs="0" name="RemainingBalance" type="xs:long" />
+      <xs:element minOccurs="0" name="RenewalDate" nillable="true" type="xs:dateTime" />
       <xs:element minOccurs="0" name="ServiceChargingType" type="tns:eServiceChargingType" />
       <xs:element minOccurs="0" name="ServiceCost" type="xs:decimal" />
       <xs:element minOccurs="0" name="ServiceCostVATExc" type="xs:decimal" />
@@ -474,6 +495,13 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
+      <xs:enumeration value="NetFlix">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">12</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eServiceType" nillable="true" type="tns:eServiceType" />
@@ -499,6 +527,7 @@
   <xs:element name="LowBalanceService" nillable="true" type="tns:LowBalanceService" />
   <xs:complexType name="ServiceRequest">
     <xs:sequence>
+      <xs:element minOccurs="0" name="ChannelID" type="xs:int" />
       <xs:element minOccurs="0" name="IncludeDisabledServices" type="xs:boolean" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ProductCode" type="xs:int" />
@@ -543,6 +572,7 @@
       <xs:element minOccurs="0" name="RoamingRateType" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="ServiceCategory" type="tns:eServiceCategory" />
       <xs:element minOccurs="0" name="ServiceType" type="tns:eServiceType" />
+      <xs:element minOccurs="0" name="USSDCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="Unit" type="tns:eMeasurementUnit" />
       <xs:element minOccurs="0" name="VATPercentage" type="xs:decimal" />
       <xs:element minOccurs="0" name="ZoneId" nillable="true" type="xs:int" />
@@ -588,7 +618,7 @@
           </xs:appinfo>
         </xs:annotation>
       </xs:enumeration>
-      <xs:enumeration value="VOIP">
+      <xs:enumeration value="AddOn">
         <xs:annotation>
           <xs:appinfo>
             <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">5</EnumerationValue>
@@ -667,4 +697,25 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="CallBackDataResponse" nillable="true" type="tns:CallBackDataResponse" />
+  <xs:complexType name="PlanRefund">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="ExcludedDiscounts" type="xs:decimal" />
+      <xs:element minOccurs="0" name="RefundAmount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="RefundDetails" nillable="true" type="tns:ArrayOfRefundDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="PlanRefund" nillable="true" type="tns:PlanRefund" />
+  <xs:complexType name="ArrayOfRefundDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="RefundDetail" nillable="true" type="tns:RefundDetail" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfRefundDetail" nillable="true" type="tns:ArrayOfRefundDetail" />
+  <xs:complexType name="RefundDetail">
+    <xs:sequence>
+      <xs:element minOccurs="0" name="Amount" type="xs:decimal" />
+      <xs:element minOccurs="0" name="ServiceType" nillable="true" type="xs:string" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="RefundDetail" nillable="true" type="tns:RefundDetail" />
 </xs:schema>

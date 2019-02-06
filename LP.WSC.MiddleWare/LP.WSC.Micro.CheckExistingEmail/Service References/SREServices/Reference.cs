@@ -8,7 +8,7 @@
 // </auto-generated>
 //------------------------------------------------------------------------------
 
-namespace LP.WSC.Micro.ExternalApis.SREServes {
+namespace LP.WSC.Micro.ExternalApis.SREServices {
     using System.Runtime.Serialization;
     using System;
     
@@ -23,25 +23,28 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfoField;
+        private LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfoField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PayIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eProcessAction ProcessActionField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eProcessAction ProcessActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.PromotionRequest PromotionField;
+        private LP.WSC.Micro.ExternalApis.SREServices.PromotionRequest PromotionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int[] ServiceIdsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool SkipSpendLimitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int TransactionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.ePaymentMethod paymentMethodField;
+        private LP.WSC.Micro.ExternalApis.SREServices.ePaymentMethod paymentMethodField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -54,7 +57,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo {
+        public LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo {
             get {
                 return this.CustomerInfoField;
             }
@@ -80,7 +83,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eProcessAction ProcessAction {
+        public LP.WSC.Micro.ExternalApis.SREServices.eProcessAction ProcessAction {
             get {
                 return this.ProcessActionField;
             }
@@ -93,7 +96,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.PromotionRequest Promotion {
+        public LP.WSC.Micro.ExternalApis.SREServices.PromotionRequest Promotion {
             get {
                 return this.PromotionField;
             }
@@ -119,6 +122,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool SkipSpendLimit {
+            get {
+                return this.SkipSpendLimitField;
+            }
+            set {
+                if ((this.SkipSpendLimitField.Equals(value) != true)) {
+                    this.SkipSpendLimitField = value;
+                    this.RaisePropertyChanged("SkipSpendLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int TransactionId {
             get {
                 return this.TransactionIdField;
@@ -132,7 +148,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.ePaymentMethod paymentMethod {
+        public LP.WSC.Micro.ExternalApis.SREServices.ePaymentMethod paymentMethod {
             get {
                 return this.paymentMethodField;
             }
@@ -176,7 +192,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private string EmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eLanguage LanguageField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eLanguage LanguageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
@@ -186,6 +202,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool RemoveCreditCardField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SponsorCustomerMSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string UIDField;
@@ -256,7 +275,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eLanguage Language {
+        public LP.WSC.Micro.ExternalApis.SREServices.eLanguage Language {
             get {
                 return this.LanguageField;
             }
@@ -303,6 +322,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
                 if ((this.RemoveCreditCardField.Equals(value) != true)) {
                     this.RemoveCreditCardField = value;
                     this.RaisePropertyChanged("RemoveCreditCard");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SponsorCustomerMSISDN {
+            get {
+                return this.SponsorCustomerMSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SponsorCustomerMSISDNField, value) != true)) {
+                    this.SponsorCustomerMSISDNField = value;
+                    this.RaisePropertyChanged("SponsorCustomerMSISDN");
                 }
             }
         }
@@ -473,6 +505,21 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ChangeProduct = 21,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChargeAddOn = 22,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Refund = 23,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubscribeAddOn = 24,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        UpgradePlan = 25,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        AddPromotion = 26,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -483,7 +530,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         Unknown = 0,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        PayInStore = 1,
+        Voucher = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         CreditCard = 2,
@@ -492,7 +539,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         Wallet = 3,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Voucher = 4,
+        PayInStore = 4,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         OnlinePayment = 5,
@@ -508,6 +555,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         SpecialWallet = 9,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SponsorWallet = 10,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -540,7 +590,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private decimal PaidAmountField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.ePaymentMethod PaymentMethodField;
+        private LP.WSC.Micro.ExternalApis.SREServices.ePaymentMethod PaymentMethodField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> TransactionIdField;
@@ -582,7 +632,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.ePaymentMethod PaymentMethod {
+        public LP.WSC.Micro.ExternalApis.SREServices.ePaymentMethod PaymentMethod {
             get {
                 return this.PaymentMethodField;
             }
@@ -704,6 +754,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ChangePlanDifferenceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal DeliveryCostField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -728,7 +781,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private decimal PromotionDiscountAmountWithTaxField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[] PromotionsField;
+        private LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[] PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int[] ServiceIdsField;
@@ -755,6 +808,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal ChangePlanDifference {
+            get {
+                return this.ChangePlanDifferenceField;
+            }
+            set {
+                if ((this.ChangePlanDifferenceField.Equals(value) != true)) {
+                    this.ChangePlanDifferenceField = value;
+                    this.RaisePropertyChanged("ChangePlanDifference");
+                }
             }
         }
         
@@ -863,7 +929,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[] Promotions {
+        public LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[] Promotions {
             get {
                 return this.PromotionsField;
             }
@@ -982,6 +1048,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private decimal DiscountPercentageField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<System.DateTime> ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int FreeServiceIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -998,6 +1067,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.ExternalApis.SREServices.ScheduledCustomerPromotionType SchedulingTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1044,6 +1116,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
                 if ((this.DiscountPercentageField.Equals(value) != true)) {
                     this.DiscountPercentageField = value;
                     this.RaisePropertyChanged("DiscountPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<System.DateTime> ExpiryDate {
+            get {
+                return this.ExpiryDateField;
+            }
+            set {
+                if ((this.ExpiryDateField.Equals(value) != true)) {
+                    this.ExpiryDateField = value;
+                    this.RaisePropertyChanged("ExpiryDate");
                 }
             }
         }
@@ -1126,6 +1211,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.ExternalApis.SREServices.ScheduledCustomerPromotionType SchedulingType {
+            get {
+                return this.SchedulingTypeField;
+            }
+            set {
+                if ((this.SchedulingTypeField.Equals(value) != true)) {
+                    this.SchedulingTypeField = value;
+                    this.RaisePropertyChanged("SchedulingType");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -1134,6 +1232,17 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledCustomerPromotionType", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum ScheduledCustomerPromotionType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NextRenew = 0,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        LastRenew = 1,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1157,6 +1266,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Loyalty = 5,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CVM = 6,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1252,6 +1364,64 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="KeyValuePairOfstringint", Namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic")]
+    [System.SerializableAttribute()]
+    public partial struct KeyValuePairOfstringint : System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        private string keyField;
+        
+        private int valueField;
+        
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public string key {
+            get {
+                return this.keyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.keyField, value) != true)) {
+                    this.keyField = value;
+                    this.RaisePropertyChanged("key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute(IsRequired=true)]
+        public int value {
+            get {
+                return this.valueField;
+            }
+            set {
+                if ((this.valueField.Equals(value) != true)) {
+                    this.valueField = value;
+                    this.RaisePropertyChanged("value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="NextRenewalDetails", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
     [System.SerializableAttribute()]
     public partial class NextRenewalDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -1263,16 +1433,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private System.Nullable<System.DateTime> AutomaticResumeDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eCardPaymentSupport CardPaymentSupportField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eCardPaymentSupport CardPaymentSupportField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int ContractRemainingRenewalField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eSubscriptionStatus CurrentPlansStatusField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eSubscriptionStatus CurrentPlansStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> HibernateStartDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPaidFailedPlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IsPausedField;
@@ -1316,7 +1489,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eCardPaymentSupport CardPaymentSupport {
+        public LP.WSC.Micro.ExternalApis.SREServices.eCardPaymentSupport CardPaymentSupport {
             get {
                 return this.CardPaymentSupportField;
             }
@@ -1342,7 +1515,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eSubscriptionStatus CurrentPlansStatus {
+        public LP.WSC.Micro.ExternalApis.SREServices.eSubscriptionStatus CurrentPlansStatus {
             get {
                 return this.CurrentPlansStatusField;
             }
@@ -1363,6 +1536,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
                 if ((this.HibernateStartDateField.Equals(value) != true)) {
                     this.HibernateStartDateField = value;
                     this.RaisePropertyChanged("HibernateStartDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPaidFailedPlan {
+            get {
+                return this.IsPaidFailedPlanField;
+            }
+            set {
+                if ((this.IsPaidFailedPlanField.Equals(value) != true)) {
+                    this.IsPaidFailedPlanField = value;
+                    this.RaisePropertyChanged("IsPaidFailedPlan");
                 }
             }
         }
@@ -1505,10 +1691,10 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private System.Nullable<System.DateTime> AutomaticResumePlanDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.CustomerService[] CustomerServicesField;
+        private LP.WSC.Micro.ExternalApis.SREServices.CustomerService[] CustomerServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.FUPDetails FUPDetailsField;
+        private LP.WSC.Micro.ExternalApis.SREServices.FUPDetails FUPDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> HibernateStartDateField;
@@ -1523,7 +1709,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private bool IsSuspensionRequestedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails NextRenewalDetailsField;
+        private LP.WSC.Micro.ExternalApis.SREServices.NextRenewalDetails NextRenewalDetailsField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1549,7 +1735,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.CustomerService[] CustomerServices {
+        public LP.WSC.Micro.ExternalApis.SREServices.CustomerService[] CustomerServices {
             get {
                 return this.CustomerServicesField;
             }
@@ -1562,7 +1748,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.FUPDetails FUPDetails {
+        public LP.WSC.Micro.ExternalApis.SREServices.FUPDetails FUPDetails {
             get {
                 return this.FUPDetailsField;
             }
@@ -1627,7 +1813,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails NextRenewalDetails {
+        public LP.WSC.Micro.ExternalApis.SREServices.NextRenewalDetails NextRenewalDetails {
             get {
                 return this.NextRenewalDetailsField;
             }
@@ -1762,7 +1948,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private System.DateTime LastRenewalDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eMeasurementUnit MeasurementUnitField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
@@ -1771,7 +1957,10 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private long RemainingBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceChargingType ServiceChargingTypeField;
+        private System.Nullable<System.DateTime> RenewalDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceChargingType ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal ServiceCostField;
@@ -1786,10 +1975,10 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private string ServiceNameEnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eSubscriptionStatus ServiceStatusField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eSubscriptionStatus ServiceStatusField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceTypeField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int SubscriptionIdField;
@@ -1993,7 +2182,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eMeasurementUnit MeasurementUnit {
+        public LP.WSC.Micro.ExternalApis.SREServices.eMeasurementUnit MeasurementUnit {
             get {
                 return this.MeasurementUnitField;
             }
@@ -2032,7 +2221,20 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceChargingType ServiceChargingType {
+        public System.Nullable<System.DateTime> RenewalDate {
+            get {
+                return this.RenewalDateField;
+            }
+            set {
+                if ((this.RenewalDateField.Equals(value) != true)) {
+                    this.RenewalDateField = value;
+                    this.RaisePropertyChanged("RenewalDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceChargingType ServiceChargingType {
             get {
                 return this.ServiceChargingTypeField;
             }
@@ -2097,7 +2299,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eSubscriptionStatus ServiceStatus {
+        public LP.WSC.Micro.ExternalApis.SREServices.eSubscriptionStatus ServiceStatus {
             get {
                 return this.ServiceStatusField;
             }
@@ -2110,7 +2312,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceType {
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceType {
             get {
                 return this.ServiceTypeField;
             }
@@ -2250,6 +2452,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         VOIP = 11,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        NetFlix = 12,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2265,7 +2470,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private bool LowBalanceReachedField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceTypeField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2291,7 +2496,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceType {
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceType {
             get {
                 return this.ServiceTypeField;
             }
@@ -2323,6 +2528,9 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ChannelIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool IncludeDisabledServicesField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2332,7 +2540,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private int ProductCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceChargingType[] ServiceChargingTypeField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceChargingType[] ServiceChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int[] ServiceIdsField;
@@ -2347,6 +2555,19 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ChannelID {
+            get {
+                return this.ChannelIDField;
+            }
+            set {
+                if ((this.ChannelIDField.Equals(value) != true)) {
+                    this.ChannelIDField = value;
+                    this.RaisePropertyChanged("ChannelID");
+                }
             }
         }
         
@@ -2390,7 +2611,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceChargingType[] ServiceChargingType {
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceChargingType[] ServiceChargingType {
             get {
                 return this.ServiceChargingTypeField;
             }
@@ -2454,7 +2675,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private bool AllowMultipleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceChargingType ChargingTypeField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceChargingType ChargingTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal CostField;
@@ -2484,7 +2705,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private string GLCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceINStructure INStructureField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceINStructure INStructureField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
@@ -2499,19 +2720,22 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[] PromotionsField;
+        private LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[] PromotionsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string RoamingRateTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceCategory ServiceCategoryField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceCategory ServiceCategoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceTypeField;
+        private LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.eMeasurementUnit UnitField;
+        private string USSDCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.ExternalApis.SREServices.eMeasurementUnit UnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
@@ -2559,7 +2783,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceChargingType ChargingType {
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceChargingType ChargingType {
             get {
                 return this.ChargingTypeField;
             }
@@ -2689,7 +2913,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceINStructure INStructure {
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceINStructure INStructure {
             get {
                 return this.INStructureField;
             }
@@ -2754,7 +2978,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[] Promotions {
+        public LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[] Promotions {
             get {
                 return this.PromotionsField;
             }
@@ -2780,7 +3004,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceCategory ServiceCategory {
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceCategory ServiceCategory {
             get {
                 return this.ServiceCategoryField;
             }
@@ -2793,7 +3017,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceType {
+        public LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceType {
             get {
                 return this.ServiceTypeField;
             }
@@ -2806,7 +3030,20 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.eMeasurementUnit Unit {
+        public string USSDCode {
+            get {
+                return this.USSDCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.USSDCodeField, value) != true)) {
+                    this.USSDCodeField = value;
+                    this.RaisePropertyChanged("USSDCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.ExternalApis.SREServices.eMeasurementUnit Unit {
             get {
                 return this.UnitField;
             }
@@ -2898,7 +3135,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         Roaming = 4,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        VOIP = 5,
+        AddOn = 5,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2917,7 +3154,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private bool IsPopularField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.PlanPrice PlanPriceField;
+        private LP.WSC.Micro.ExternalApis.SREServices.PlanPrice PlanPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string PredefinedPlanNameArField;
@@ -2926,7 +3163,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private string PredefinedPlanNameEnField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.Service[] ServiceListField;
+        private LP.WSC.Micro.ExternalApis.SREServices.Service[] ServiceListField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime ValidityField;
@@ -2968,7 +3205,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.PlanPrice PlanPrice {
+        public LP.WSC.Micro.ExternalApis.SREServices.PlanPrice PlanPrice {
             get {
                 return this.PlanPriceField;
             }
@@ -3007,7 +3244,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.Service[] ServiceList {
+        public LP.WSC.Micro.ExternalApis.SREServices.Service[] ServiceList {
             get {
                 return this.ServiceListField;
             }
@@ -3058,10 +3295,10 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         private System.DateTime ActionDateTimeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] PaymentHistoryField;
+        private LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] PaymentHistoryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.ExternalApis.SREServes.Service[] ServicesField;
+        private LP.WSC.Micro.ExternalApis.SREServices.Service[] ServicesField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -3100,7 +3337,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] PaymentHistory {
+        public LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] PaymentHistory {
             get {
                 return this.PaymentHistoryField;
             }
@@ -3113,7 +3350,7 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.ExternalApis.SREServes.Service[] Services {
+        public LP.WSC.Micro.ExternalApis.SREServices.Service[] Services {
             get {
                 return this.ServicesField;
             }
@@ -3417,152 +3654,290 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PlanRefund", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class PlanRefund : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal ExcludedDiscountsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal RefundAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.ExternalApis.SREServices.RefundDetail[] RefundDetailsField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal ExcludedDiscounts {
+            get {
+                return this.ExcludedDiscountsField;
+            }
+            set {
+                if ((this.ExcludedDiscountsField.Equals(value) != true)) {
+                    this.ExcludedDiscountsField = value;
+                    this.RaisePropertyChanged("ExcludedDiscounts");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal RefundAmount {
+            get {
+                return this.RefundAmountField;
+            }
+            set {
+                if ((this.RefundAmountField.Equals(value) != true)) {
+                    this.RefundAmountField = value;
+                    this.RaisePropertyChanged("RefundAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.ExternalApis.SREServices.RefundDetail[] RefundDetails {
+            get {
+                return this.RefundDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefundDetailsField, value) != true)) {
+                    this.RefundDetailsField = value;
+                    this.RaisePropertyChanged("RefundDetails");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RefundDetail", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class RefundDetail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceTypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                if ((this.AmountField.Equals(value) != true)) {
+                    this.AmountField = value;
+                    this.RaisePropertyChanged("Amount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceTypeField, value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SREServes.IPlanService")]
+    [System.ServiceModel.ServiceContractAttribute(ConfigurationName="SREServices.IPlanService")]
     public interface IPlanService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Subscribe", ReplyAction="http://tempuri.org/IPlanService/SubscribeResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/SubscribeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] Subscribe(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/SubscribeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] Subscribe(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Subscribe", ReplyAction="http://tempuri.org/IPlanService/SubscribeResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> SubscribeAsync(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> SubscribeAsync(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsription", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/RetrySubsriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] RetrySubsription(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest, int actionHistoryId);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RetrySubsriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] RetrySubsription(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/RetrySubsription", ReplyAction="http://tempuri.org/IPlanService/RetrySubsriptionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> RetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest, int actionHistoryId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> RetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Renew", ReplyAction="http://tempuri.org/IPlanService/RenewResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/RenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/RenewResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/Renew", ReplyAction="http://tempuri.org/IPlanService/RenewResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PlanPrice GetPackagePrice(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PlanPrice GetPackagePrice(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePrice", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/PayForEvent", ReplyAction="http://tempuri.org/IPlanService/PayForEventResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/PayForEventResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] PayForEvent(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/PayForEventResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] PayForEvent(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/PayForEvent", ReplyAction="http://tempuri.org/IPlanService/PayForEventResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> PayForEventAsync(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> PayForEventAsync(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AddCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/AddCustomerPromotionResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/AddCustomerPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServes.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit PromotionBenefit);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/AddCustomerPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit PromotionBenefit);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/AddCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/AddCustomerPromotionResponse")]
-        System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServes.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit PromotionBenefit);
+        System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit PromotionBenefit);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangeNextPlans", ReplyAction="http://tempuri.org/IPlanService/ChangeNextPlansResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/ChangeNextPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangeNextPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         void ChangeNextPlans(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangeNextPlans", ReplyAction="http://tempuri.org/IPlanService/ChangeNextPlansResponse")]
         System.Threading.Tasks.Task ChangeNextPlansAsync(string MSISDN, int[] ServiceIds, System.Nullable<System.DateTime> ChangeDate, int ProductCode, int packageTypeId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void ApplyCustomerPlansScheduleStatus(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ApplyCustomerPlansScheduleStatus(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatus", ReplyAction="http://tempuri.org/IPlanService/ApplyCustomerPlansScheduleStatusResponse")]
-        System.Threading.Tasks.Task ApplyCustomerPlansScheduleStatusAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId);
+        System.Threading.Tasks.Task ApplyCustomerPlansScheduleStatusAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans GetSubscriptionRecommendedPlans(string MSISDN);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans GetSubscriptionRecommendedPlans(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlans", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionRecommendedPlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans> GetSubscriptionRecommendedPlansAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans> GetSubscriptionRecommendedPlansAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting", ReplyAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingRespon" +
             "se")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingResult" +
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingResult" +
             "CodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.KeyValuePair<string, int>[] plans);
+        LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.KeyValuePairOfstringint[] plans);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTesting", ReplyAction="http://tempuri.org/IPlanService/CalculateAndNotifyPlanRecommendationTestingRespon" +
             "se")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.KeyValuePair<string, int>[] plans);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.KeyValuePairOfstringint[] plans);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewalDetailsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewalDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewalDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewalDetails", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewalDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails> GetNextRenewalDetailsAsync(string MSISDN, int SubscriptionId);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.NextRenewalDetails> GetNextRenewalDetailsAsync(string MSISDN, int SubscriptionId);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.CustomerSubscriptionInfo GetCustomerSubscriptionInfo(string MSISDN);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.CustomerSubscriptionInfo GetCustomerSubscriptionInfo(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfo", ReplyAction="http://tempuri.org/IPlanService/GetCustomerSubscriptionInfoResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PlanPrice GetNextRenewablePlansPrice(string MSISDN);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PlanPrice GetNextRenewablePlansPrice(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextRenewablePlansPrice", ReplyAction="http://tempuri.org/IPlanService/GetNextRenewablePlansPriceResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLowBalanceFlags", ReplyAction="http://tempuri.org/IPlanService/GetLowBalanceFlagsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetLowBalanceFlagsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.LowBalanceService[] GetLowBalanceFlags(string MSISDN);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetLowBalanceFlagsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.LowBalanceService[] GetLowBalanceFlags(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetLowBalanceFlags", ReplyAction="http://tempuri.org/IPlanService/GetLowBalanceFlagsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.LowBalanceService[]> GetLowBalanceFlagsAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.LowBalanceService[]> GetLowBalanceFlagsAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetServices", ReplyAction="http://tempuri.org/IPlanService/GetServicesResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetServicesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.Service[] GetServices(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetServicesResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.Service[] GetServices(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetServices", ReplyAction="http://tempuri.org/IPlanService/GetServicesResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.Service[]> GetServicesAsync(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.Service[]> GetServicesAsync(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlans", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlansResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PredefinedPlan[] GetPredefinedPlans(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPredefinedPlansResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PredefinedPlan[] GetPredefinedPlans(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPredefinedPlans", ReplyAction="http://tempuri.org/IPlanService/GetPredefinedPlansResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PredefinedPlan[]> GetPredefinedPlansAsync(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PredefinedPlan[]> GetPredefinedPlansAsync(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceList", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PlanPrice[] GetPackagePriceList(int ProductCode);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PlanPrice[] GetPackagePriceList(int ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceList", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PlanPrice[]> GetPackagePriceListAsync(int ProductCode);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanPrice[]> GetPackagePriceListAsync(int ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecommendedBooster", ReplyAction="http://tempuri.org/IPlanService/GetRecommendedBoosterResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetRecommendedBoosterResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.Service GetRecommendedBooster(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceType);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetRecommendedBoosterResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.Service GetRecommendedBooster(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecommendedBooster", ReplyAction="http://tempuri.org/IPlanService/GetRecommendedBoosterResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.Service> GetRecommendedBoosterAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceType);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.Service> GetRecommendedBoosterAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceType);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/UpdateCustomerInfo", ReplyAction="http://tempuri.org/IPlanService/UpdateCustomerInfoResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/UpdateCustomerInfoResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void UpdateCustomerInfo(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/UpdateCustomerInfoResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void UpdateCustomerInfo(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/UpdateCustomerInfo", ReplyAction="http://tempuri.org/IPlanService/UpdateCustomerInfoResponse")]
-        System.Threading.Tasks.Task UpdateCustomerInfoAsync(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo);
+        System.Threading.Tasks.Task UpdateCustomerInfoAsync(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistory", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.SubscriptionActionHistory[] GetSubscriptionActionHistory(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.SubscriptionActionHistory[] GetSubscriptionActionHistory(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetSubscriptionActionHistory", ReplyAction="http://tempuri.org/IPlanService/GetSubscriptionActionHistoryResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.SubscriptionActionHistory[]> GetSubscriptionActionHistoryAsync(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.SubscriptionActionHistory[]> GetSubscriptionActionHistoryAsync(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices);
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentSREProcessStart")]
         void NotifyOnlinePaymentSREProcessStart(string MSISDN, int PaymentServiceType, int[] ServiceIds);
@@ -3571,71 +3946,99 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
         System.Threading.Tasks.Task NotifyOnlinePaymentSREProcessStartAsync(string MSISDN, int PaymentServiceType, int[] ServiceIds);
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IPlanService/ForceRetrySubsription")]
-        void ForceRetrySubsription(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo);
+        void ForceRetrySubsription(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo);
         
         [System.ServiceModel.OperationContractAttribute(IsOneWay=true, Action="http://tempuri.org/IPlanService/ForceRetrySubsription")]
-        System.Threading.Tasks.Task ForceRetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo);
+        System.Threading.Tasks.Task ForceRetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         bool CheckAbilityToPurchaseService(string MSISDN, int PaymentServiceType, int[] ServiceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityToPurchaseService", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityToPurchaseServiceResponse")]
         System.Threading.Tasks.Task<bool> CheckAbilityToPurchaseServiceAsync(string MSISDN, int PaymentServiceType, int[] ServiceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityForPromotion", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityForPromotionResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityForPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit CheckAbilityForPromotion(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/CheckAbilityForPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit CheckAbilityForPromotion(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CheckAbilityForPromotion", ReplyAction="http://tempuri.org/IPlanService/CheckAbilityForPromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit> CheckAbilityForPromotionAsync(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit> CheckAbilityForPromotionAsync(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanService/TerminateSubscriptionResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/TerminateSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/TerminateSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
         void TerminateSubscription(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/TerminateSubscription", ReplyAction="http://tempuri.org/IPlanService/TerminateSubscriptionResponse")]
         System.Threading.Tasks.Task TerminateSubscriptionAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEventChargingDetails", ReplyAction="http://tempuri.org/IPlanService/GetEventChargingDetailsResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.EventCharging GetEventChargingDetails(int EventID);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetEventChargingDetailsResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.EventCharging GetEventChargingDetails(int EventID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetEventChargingDetails", ReplyAction="http://tempuri.org/IPlanService/GetEventChargingDetailsResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.EventCharging> GetEventChargingDetailsAsync(int EventID);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.EventCharging> GetEventChargingDetailsAsync(int EventID);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan", ReplyAction="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        bool IsCustomerSubscribedToPlan(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType[] ServiceTypes);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool IsCustomerSubscribedToPlan(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType[] ServiceTypes);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlan", ReplyAction="http://tempuri.org/IPlanService/IsCustomerSubscribedToPlanResponse")]
-        System.Threading.Tasks.Task<bool> IsCustomerSubscribedToPlanAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType[] ServiceTypes);
+        System.Threading.Tasks.Task<bool> IsCustomerSubscribedToPlanAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType[] ServiceTypes);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResponse")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[] GetScheduledCustomerPromotion(string MSISDN);
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[] GetScheduledCustomerPromotion(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetScheduledCustomerPromotion", ReplyAction="http://tempuri.org/IPlanService/GetScheduledCustomerPromotionResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[]> GetScheduledCustomerPromotionAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[]> GetScheduledCustomerPromotionAsync(string MSISDN);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus", ReplyAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusRespon" +
             "se")]
-        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServes.ResultCode), Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResult" +
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusResult" +
             "CodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
-        void NotifyOnlinePaymentTransactionServiceStatus(LP.WSC.Micro.ExternalApis.SREServes.CallBackDataResponse callbackResponse, string reponseCode);
+        void NotifyOnlinePaymentTransactionServiceStatus(LP.WSC.Micro.ExternalApis.SREServices.CallBackDataResponse callbackResponse, string reponseCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatus", ReplyAction="http://tempuri.org/IPlanService/NotifyOnlinePaymentTransactionServiceStatusRespon" +
             "se")]
-        System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Micro.ExternalApis.SREServes.CallBackDataResponse callbackResponse, string reponseCode);
+        System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Micro.ExternalApis.SREServices.CallBackDataResponse callbackResponse, string reponseCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanRefund", ReplyAction="http://tempuri.org/IPlanService/GetPlanRefundResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPlanRefundResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        LP.WSC.Micro.ExternalApis.SREServices.PlanRefund GetPlanRefund(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPlanRefund", ReplyAction="http://tempuri.org/IPlanService/GetPlanRefundResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanRefund> GetPlanRefundAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/IsPlanUpgradeResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool IsPlanUpgrade(string MSISDN, int[] lstDestinationServiceIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/IsPlanUpgrade", ReplyAction="http://tempuri.org/IPlanService/IsPlanUpgradeResponse")]
+        System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, int[] lstDestinationServiceIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ChangePlanNowWithRefund(string MSISDN, int[] serviceIds, int ProductCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ChangePlanNowWithRefund", ReplyAction="http://tempuri.org/IPlanService/ChangePlanNowWithRefundResponse")]
+        System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, int[] serviceIds, int ProductCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Micro.ExternalApis.SREServices.ResultCode), Action="http://tempuri.org/IPlanService/GetNextBoosterValidtyResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Nullable<System.DateTime> GetNextBoosterValidty(string MSISDN, int boosterID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
+        System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public interface IPlanServiceChannel : LP.WSC.Micro.ExternalApis.SREServes.IPlanService, System.ServiceModel.IClientChannel {
+    public interface IPlanServiceChannel : LP.WSC.Micro.ExternalApis.SREServices.IPlanService, System.ServiceModel.IClientChannel {
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
-    public partial class PlanServiceClient : System.ServiceModel.ClientBase<LP.WSC.Micro.ExternalApis.SREServes.IPlanService>, LP.WSC.Micro.ExternalApis.SREServes.IPlanService {
+    public partial class PlanServiceClient : System.ServiceModel.ClientBase<LP.WSC.Micro.ExternalApis.SREServices.IPlanService>, LP.WSC.Micro.ExternalApis.SREServices.IPlanService {
         
         public PlanServiceClient() {
         }
@@ -3656,51 +4059,51 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
                 base(binding, remoteAddress) {
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] Subscribe(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] Subscribe(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest) {
             return base.Channel.Subscribe(subscribeRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> SubscribeAsync(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> SubscribeAsync(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest) {
             return base.Channel.SubscribeAsync(subscribeRequest);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] RetrySubsription(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest, int actionHistoryId) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] RetrySubsription(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId) {
             return base.Channel.RetrySubsription(subscribeRequest, actionHistoryId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> RetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest, int actionHistoryId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> RetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest, int actionHistoryId) {
             return base.Channel.RetrySubsriptionAsync(subscribeRequest, actionHistoryId);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] Renew(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
             return base.Channel.Renew(MSISDN, TransactionId, SubscriptionId, PayID);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> RenewAsync(string MSISDN, int TransactionId, int SubscriptionId, string PayID) {
             return base.Channel.RenewAsync(MSISDN, TransactionId, SubscriptionId, PayID);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PlanPrice GetPackagePrice(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PlanPrice GetPackagePrice(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest) {
             return base.Channel.GetPackagePrice(subscribeRequest);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.ExternalApis.SREServes.SubscribeRequest subscribeRequest) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanPrice> GetPackagePriceAsync(LP.WSC.Micro.ExternalApis.SREServices.SubscribeRequest subscribeRequest) {
             return base.Channel.GetPackagePriceAsync(subscribeRequest);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[] PayForEvent(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[] PayForEvent(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType) {
             return base.Channel.PayForEvent(CustomerInfo, EventID, PaymentComment, PaymentServiceType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PaymentHistory[]> PayForEventAsync(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PaymentHistory[]> PayForEventAsync(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo, int EventID, string PaymentComment, int PaymentServiceType) {
             return base.Channel.PayForEventAsync(CustomerInfo, EventID, PaymentComment, PaymentServiceType);
         }
         
-        public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServes.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit PromotionBenefit) {
+        public int AddCustomerPromotion(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit PromotionBenefit) {
             return base.Channel.AddCustomerPromotion(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
         }
         
-        public System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServes.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit PromotionBenefit) {
+        public System.Threading.Tasks.Task<int> AddCustomerPromotionAsync(string MSISDN, string AccountNumber, string Email, LP.WSC.Micro.ExternalApis.SREServices.eChannel SourceChannel, int PluginInstanceId, System.Nullable<int> ReferencePromotionId, LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit PromotionBenefit) {
             return base.Channel.AddCustomerPromotionAsync(MSISDN, AccountNumber, Email, SourceChannel, PluginInstanceId, ReferencePromotionId, PromotionBenefit);
         }
         
@@ -3712,107 +4115,107 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
             return base.Channel.ChangeNextPlansAsync(MSISDN, ServiceIds, ChangeDate, ProductCode, packageTypeId);
         }
         
-        public void ApplyCustomerPlansScheduleStatus(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId) {
+        public void ApplyCustomerPlansScheduleStatus(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId) {
             base.Channel.ApplyCustomerPlansScheduleStatus(MSISDN, ScheduledAction, EffectiveDate, SubscriptionId);
         }
         
-        public System.Threading.Tasks.Task ApplyCustomerPlansScheduleStatusAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId) {
+        public System.Threading.Tasks.Task ApplyCustomerPlansScheduleStatusAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eAutoRenewalScheduledActions ScheduledAction, System.Nullable<System.DateTime> EffectiveDate, int SubscriptionId) {
             return base.Channel.ApplyCustomerPlansScheduleStatusAsync(MSISDN, ScheduledAction, EffectiveDate, SubscriptionId);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans GetSubscriptionRecommendedPlans(string MSISDN) {
+        public LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans GetSubscriptionRecommendedPlans(string MSISDN) {
             return base.Channel.GetSubscriptionRecommendedPlans(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans> GetSubscriptionRecommendedPlansAsync(string MSISDN) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans> GetSubscriptionRecommendedPlansAsync(string MSISDN) {
             return base.Channel.GetSubscriptionRecommendedPlansAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, System.Collections.Generic.KeyValuePair<string, int>[] plans) {
+        public LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans CalculateAndNotifyPlanRecommendationTesting(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.KeyValuePairOfstringint[] plans) {
             return base.Channel.CalculateAndNotifyPlanRecommendationTesting(MSISDN, plans);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, System.Collections.Generic.KeyValuePair<string, int>[] plans) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.SubscriptionRecommendedPlans> CalculateAndNotifyPlanRecommendationTestingAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.KeyValuePairOfstringint[] plans) {
             return base.Channel.CalculateAndNotifyPlanRecommendationTestingAsync(MSISDN, plans);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId) {
+        public LP.WSC.Micro.ExternalApis.SREServices.NextRenewalDetails GetNextRenewalDetails(string MSISDN, int SubscriptionId) {
             return base.Channel.GetNextRenewalDetails(MSISDN, SubscriptionId);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.NextRenewalDetails> GetNextRenewalDetailsAsync(string MSISDN, int SubscriptionId) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.NextRenewalDetails> GetNextRenewalDetailsAsync(string MSISDN, int SubscriptionId) {
             return base.Channel.GetNextRenewalDetailsAsync(MSISDN, SubscriptionId);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.CustomerSubscriptionInfo GetCustomerSubscriptionInfo(string MSISDN) {
+        public LP.WSC.Micro.ExternalApis.SREServices.CustomerSubscriptionInfo GetCustomerSubscriptionInfo(string MSISDN) {
             return base.Channel.GetCustomerSubscriptionInfo(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoAsync(string MSISDN) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.CustomerSubscriptionInfo> GetCustomerSubscriptionInfoAsync(string MSISDN) {
             return base.Channel.GetCustomerSubscriptionInfoAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PlanPrice GetNextRenewablePlansPrice(string MSISDN) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PlanPrice GetNextRenewablePlansPrice(string MSISDN) {
             return base.Channel.GetNextRenewablePlansPrice(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanPrice> GetNextRenewablePlansPriceAsync(string MSISDN) {
             return base.Channel.GetNextRenewablePlansPriceAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.LowBalanceService[] GetLowBalanceFlags(string MSISDN) {
+        public LP.WSC.Micro.ExternalApis.SREServices.LowBalanceService[] GetLowBalanceFlags(string MSISDN) {
             return base.Channel.GetLowBalanceFlags(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.LowBalanceService[]> GetLowBalanceFlagsAsync(string MSISDN) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.LowBalanceService[]> GetLowBalanceFlagsAsync(string MSISDN) {
             return base.Channel.GetLowBalanceFlagsAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.Service[] GetServices(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request) {
+        public LP.WSC.Micro.ExternalApis.SREServices.Service[] GetServices(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request) {
             return base.Channel.GetServices(Request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.Service[]> GetServicesAsync(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.Service[]> GetServicesAsync(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request) {
             return base.Channel.GetServicesAsync(Request);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PredefinedPlan[] GetPredefinedPlans(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PredefinedPlan[] GetPredefinedPlans(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request) {
             return base.Channel.GetPredefinedPlans(Request);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PredefinedPlan[]> GetPredefinedPlansAsync(LP.WSC.Micro.ExternalApis.SREServes.ServiceRequest Request) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PredefinedPlan[]> GetPredefinedPlansAsync(LP.WSC.Micro.ExternalApis.SREServices.ServiceRequest Request) {
             return base.Channel.GetPredefinedPlansAsync(Request);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PlanPrice[] GetPackagePriceList(int ProductCode) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PlanPrice[] GetPackagePriceList(int ProductCode) {
             return base.Channel.GetPackagePriceList(ProductCode);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PlanPrice[]> GetPackagePriceListAsync(int ProductCode) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanPrice[]> GetPackagePriceListAsync(int ProductCode) {
             return base.Channel.GetPackagePriceListAsync(ProductCode);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.Service GetRecommendedBooster(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceType) {
+        public LP.WSC.Micro.ExternalApis.SREServices.Service GetRecommendedBooster(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceType) {
             return base.Channel.GetRecommendedBooster(MSISDN, ServiceType);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.Service> GetRecommendedBoosterAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType ServiceType) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.Service> GetRecommendedBoosterAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType ServiceType) {
             return base.Channel.GetRecommendedBoosterAsync(MSISDN, ServiceType);
         }
         
-        public void UpdateCustomerInfo(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo) {
+        public void UpdateCustomerInfo(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo) {
             base.Channel.UpdateCustomerInfo(CustomerInfo);
         }
         
-        public System.Threading.Tasks.Task UpdateCustomerInfoAsync(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo) {
+        public System.Threading.Tasks.Task UpdateCustomerInfoAsync(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo) {
             return base.Channel.UpdateCustomerInfoAsync(CustomerInfo);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.SubscriptionActionHistory[] GetSubscriptionActionHistory(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices) {
+        public LP.WSC.Micro.ExternalApis.SREServices.SubscriptionActionHistory[] GetSubscriptionActionHistory(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices) {
             return base.Channel.GetSubscriptionActionHistory(MSISDN, StartDate, EndDate, IncludePaymentHistory, IncludeServices);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.SubscriptionActionHistory[]> GetSubscriptionActionHistoryAsync(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.SubscriptionActionHistory[]> GetSubscriptionActionHistoryAsync(string MSISDN, System.DateTime StartDate, System.DateTime EndDate, bool IncludePaymentHistory, bool IncludeServices) {
             return base.Channel.GetSubscriptionActionHistoryAsync(MSISDN, StartDate, EndDate, IncludePaymentHistory, IncludeServices);
         }
         
@@ -3824,11 +4227,11 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
             return base.Channel.NotifyOnlinePaymentSREProcessStartAsync(MSISDN, PaymentServiceType, ServiceIds);
         }
         
-        public void ForceRetrySubsription(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo) {
+        public void ForceRetrySubsription(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo) {
             base.Channel.ForceRetrySubsription(CustomerInfo);
         }
         
-        public System.Threading.Tasks.Task ForceRetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServes.SRECustomerInfo CustomerInfo) {
+        public System.Threading.Tasks.Task ForceRetrySubsriptionAsync(LP.WSC.Micro.ExternalApis.SREServices.SRECustomerInfo CustomerInfo) {
             return base.Channel.ForceRetrySubsriptionAsync(CustomerInfo);
         }
         
@@ -3840,11 +4243,11 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
             return base.Channel.CheckAbilityToPurchaseServiceAsync(MSISDN, PaymentServiceType, ServiceIds);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit CheckAbilityForPromotion(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit CheckAbilityForPromotion(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds) {
             return base.Channel.CheckAbilityForPromotion(ProductCode, PromotionId, MSISDN, ServiceIds);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit> CheckAbilityForPromotionAsync(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit> CheckAbilityForPromotionAsync(int ProductCode, int PromotionId, string MSISDN, int[] ServiceIds) {
             return base.Channel.CheckAbilityForPromotionAsync(ProductCode, PromotionId, MSISDN, ServiceIds);
         }
         
@@ -3856,36 +4259,68 @@ namespace LP.WSC.Micro.ExternalApis.SREServes {
             return base.Channel.TerminateSubscriptionAsync(MSISDN);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.EventCharging GetEventChargingDetails(int EventID) {
+        public LP.WSC.Micro.ExternalApis.SREServices.EventCharging GetEventChargingDetails(int EventID) {
             return base.Channel.GetEventChargingDetails(EventID);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.EventCharging> GetEventChargingDetailsAsync(int EventID) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.EventCharging> GetEventChargingDetailsAsync(int EventID) {
             return base.Channel.GetEventChargingDetailsAsync(EventID);
         }
         
-        public bool IsCustomerSubscribedToPlan(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType[] ServiceTypes) {
+        public bool IsCustomerSubscribedToPlan(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType[] ServiceTypes) {
             return base.Channel.IsCustomerSubscribedToPlan(MSISDN, ServiceTypes);
         }
         
-        public System.Threading.Tasks.Task<bool> IsCustomerSubscribedToPlanAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServes.eServiceType[] ServiceTypes) {
+        public System.Threading.Tasks.Task<bool> IsCustomerSubscribedToPlanAsync(string MSISDN, LP.WSC.Micro.ExternalApis.SREServices.eServiceType[] ServiceTypes) {
             return base.Channel.IsCustomerSubscribedToPlanAsync(MSISDN, ServiceTypes);
         }
         
-        public LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[] GetScheduledCustomerPromotion(string MSISDN) {
+        public LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[] GetScheduledCustomerPromotion(string MSISDN) {
             return base.Channel.GetScheduledCustomerPromotion(MSISDN);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServes.PromotionBenefit[]> GetScheduledCustomerPromotionAsync(string MSISDN) {
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PromotionBenefit[]> GetScheduledCustomerPromotionAsync(string MSISDN) {
             return base.Channel.GetScheduledCustomerPromotionAsync(MSISDN);
         }
         
-        public void NotifyOnlinePaymentTransactionServiceStatus(LP.WSC.Micro.ExternalApis.SREServes.CallBackDataResponse callbackResponse, string reponseCode) {
+        public void NotifyOnlinePaymentTransactionServiceStatus(LP.WSC.Micro.ExternalApis.SREServices.CallBackDataResponse callbackResponse, string reponseCode) {
             base.Channel.NotifyOnlinePaymentTransactionServiceStatus(callbackResponse, reponseCode);
         }
         
-        public System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Micro.ExternalApis.SREServes.CallBackDataResponse callbackResponse, string reponseCode) {
+        public System.Threading.Tasks.Task NotifyOnlinePaymentTransactionServiceStatusAsync(LP.WSC.Micro.ExternalApis.SREServices.CallBackDataResponse callbackResponse, string reponseCode) {
             return base.Channel.NotifyOnlinePaymentTransactionServiceStatusAsync(callbackResponse, reponseCode);
+        }
+        
+        public LP.WSC.Micro.ExternalApis.SREServices.PlanRefund GetPlanRefund(string MSISDN) {
+            return base.Channel.GetPlanRefund(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.ExternalApis.SREServices.PlanRefund> GetPlanRefundAsync(string MSISDN) {
+            return base.Channel.GetPlanRefundAsync(MSISDN);
+        }
+        
+        public bool IsPlanUpgrade(string MSISDN, int[] lstDestinationServiceIDs) {
+            return base.Channel.IsPlanUpgrade(MSISDN, lstDestinationServiceIDs);
+        }
+        
+        public System.Threading.Tasks.Task<bool> IsPlanUpgradeAsync(string MSISDN, int[] lstDestinationServiceIDs) {
+            return base.Channel.IsPlanUpgradeAsync(MSISDN, lstDestinationServiceIDs);
+        }
+        
+        public void ChangePlanNowWithRefund(string MSISDN, int[] serviceIds, int ProductCode) {
+            base.Channel.ChangePlanNowWithRefund(MSISDN, serviceIds, ProductCode);
+        }
+        
+        public System.Threading.Tasks.Task ChangePlanNowWithRefundAsync(string MSISDN, int[] serviceIds, int ProductCode) {
+            return base.Channel.ChangePlanNowWithRefundAsync(MSISDN, serviceIds, ProductCode);
+        }
+        
+        public System.Nullable<System.DateTime> GetNextBoosterValidty(string MSISDN, int boosterID) {
+            return base.Channel.GetNextBoosterValidty(MSISDN, boosterID);
+        }
+        
+        public System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID) {
+            return base.Channel.GetNextBoosterValidtyAsync(MSISDN, boosterID);
         }
     }
 }
