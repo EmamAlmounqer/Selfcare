@@ -25,7 +25,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 {
     public class RegisterCCWVerify
     {
-        private string customerjourneystatus = System.Configuration.ConfigurationManager.AppSettings["customerjourneystatus"];
+        private string customerjourneystatus_CCregistration = System.Configuration.ConfigurationManager.AppSettings["CRM_CCRegistration"];
+        private string customerjourneystatus_PaymentMethod = System.Configuration.ConfigurationManager.AppSettings["CRM_PaymentMethod"];
         private string DefaultSpendLimit = System.Configuration.ConfigurationManager.AppSettings["DefaultSpendLimit"];
         private string IsEligibileFlag = ConfigurationManager.AppSettings.Get("IsEligibileFlag");
         private string VATApplied = ConfigurationManager.AppSettings.Get("VATApplied");
@@ -110,9 +111,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
                             client.UpdateCustomerInfo(new SRECustomerInfo() { CardId = paymentresponse.CreditCardId, CardHolder = customerName, MSISDN = bookednumbers?.BookedNumber, Email = userReg.Email }, out resultCode);
                         }
-
+                        CreditCardRegistrationResponse creditcard = paymentgateway.GetCreditCardInfo(credit.CreditID);
                         LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Success.", customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Card_No" + " " + creditcard.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        //LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "Card_No" + " " + credicard.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        //LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = userReg.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                         responseCode = ResponseCode.Success;
                         CreditCard.OrderID = paymentresponse.orderID;
                         CreditCard.Note = string.Empty;
@@ -154,7 +157,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (CreditCardInfo != null)
                         {
                             DateTime expiryDate = DateTime.Parse(CreditCardInfo.ExpiryDate);
-                            string ExpiryDate = expiryDate.ToString("dd/MM/yyyy HH:mm:ss"); 
+                            string ExpiryDate = expiryDate.ToString("dd/MM/yyyy HH:mm:ss");
                             HttpClientContext.Add("Card_ExpiryDate", ExpiryDate);
                         }
                         userReg.IsSubscribed = true;
@@ -341,7 +344,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     if (response.StatusCode == System.Net.HttpStatusCode.OK)
                     {
                         paymentAmount = summaryResponse.TotalAmountVatIncluded;
-                        isPlansSelected = summaryResponse.SavedPlans.Count() > 0;
+                        isPlansSelected = summaryResponse.SavedPlans.Count() > 0 && summaryResponse.SavedPlans.Sum(p => p.DiscountedPriceVATExc) > 0;
                         plansList = summaryResponse.NumberDetails.Cateogry;
                         plansList += "-" + string.Join("-", summaryResponse.SavedPlans[0].Plans.Select(p => p.Name).ToList());
 
@@ -352,7 +355,8 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal plansVATAmount = Math.Ceiling(((planFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                             decimal plansCostVatIncluded = Math.Ceiling((planFinalCost + plansVATAmount) * multiplier) / multiplier;
 
-                            lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION });
+                            if (plansCostVatIncluded > 0)
+                                lstpayment.Add(new PaymentItem() { Amount = plansCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.PLAN_SUBSCRIPTION });
                         }
                         if (summaryResponse.Extras != null && summaryResponse.Extras.Count > 0)
                         {
@@ -362,9 +366,9 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
 
                             lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP });
-                    }
+                        }
 
-                        decimal NumberCost = isPlansSelected ? (decimal)summaryResponse.NumberDetails.Price : (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
+                        decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
                         decimal NumberFinalCost = Math.Ceiling((NumberCost * multiplier)) / multiplier;
                         decimal NumberVATAmount = Math.Ceiling(((NumberFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                         decimal NumberCostVatIncluded = Math.Ceiling((NumberFinalCost + NumberVATAmount) * multiplier) / multiplier;
@@ -372,7 +376,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         if (NumberCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER });
 
-                        decimal SIMCost = (decimal)summaryResponse.NumberDetails.PriceWithoutPlan - (decimal)summaryResponse.NumberDetails.Price;
+                        decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
                         decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
                         decimal SIMVATAmount = Math.Ceiling(((SIMFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                         decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
@@ -531,8 +535,11 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                                     {
                                         paymentsManagement.SaveCreditCard_Payfort_(db, cardid.ID, (int)paymenttransaction.RegId, payment.CardBrand, "name");
                                     }
+
                                     LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                                    LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Success.", customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                                    LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "Card_No" + " " + cardid.CARDNO, customerjourneystatus = customerjourneystatus_CCregistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                                    LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "CreditCard", customerjourneystatus = customerjourneystatus_PaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+
                                     if (user != null)
                                     {
                                         user.IsSubscribed = true;

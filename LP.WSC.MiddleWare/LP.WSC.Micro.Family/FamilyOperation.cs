@@ -772,11 +772,12 @@ namespace LP.WSC.Micro.Family
                     var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID);
                     if (bookedNumberId != null && access != null)
                     {
-                        List<@params> param = new List<@params>();
-                        param.Add(new @params { key = "Amount", value = Amount.ToString() });
-                        param.Add(new @params { key = "MSISDN", value = MSISDN });
-                        param.Add(new @params { key = "FatherMSISDN", value = FatherMSISDN.BookedNumber });
+                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = Amount.ToString() });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = MSISDN });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = FatherMSISDN.BookedNumber });
 
+                        HttpClientContext.Add("AlternativeEmail", FatherMSISDN.Email);
                         HttpClientContext.Add("RequestTopUP", param);
                         result.Response = validationMsg[ResponseCode.Success].Result;
                     }

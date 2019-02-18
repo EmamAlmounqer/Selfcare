@@ -230,10 +230,11 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             {
                                 CRMAccountNumber = Booked_NumbersForAccessNumber.Registration.AccountNumber;
                             }
-                            else {
+                            else
+                            {
                                 CRMAccountNumber = bookednumber.Registration.AccountNumber;
-                                 }
-                           
+                            }
+
                             paymentresponse = paymentgateway.PaymentOffline(userCreditCard.CreditID, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
@@ -631,104 +632,105 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             responseCode = 31;
                             return paymentonetimeresults;
                         }
-                       
+
                         var lstpayment = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge } };
-                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE } };
+                        var lstpaymentForSubAccont = new List<PaymentItem>() { new PaymentItem() { Amount = AmountWithVat, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge } };
                         int RegID = Convert.ToInt32(ClientContext.Instance["RegId"]);
                         var RegIdForMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                         var RegIdHaveAcsses = db.Access.FirstOrDefault(x => x.RegID == regId && x.BookedNumberID == RegIdForMSISDN.ID);
 
-                        if (regId == RegIdForMSISDN.RegId) { 
-                        
-                        paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
-                        if (Convert.ToInt32(paymentresponse.Status) == -100)
+                        if (regId == RegIdForMSISDN.RegId)
                         {
-                            responseCode = 27;
-                            return paymentonetimeresults;
-                        }
-                        else if (Convert.ToInt32(paymentresponse.Status) == 13)
-                        {
-                            responseCode = -7;
-                            return paymentonetimeresults;
-                        }
-                        else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
-                        {
-                            responseCode = -8;
-                            return paymentonetimeresults;
-                        }
-                        var servicepayment = new ServicePayment
-                        {
-                            ServiceId = (int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge,
-                            MSISDN = MSISDN,
-                            PaymentTransactionId = paymentresponse.PaymentTransactionsId,
-                            Amount = AmountWithVat,
-                            ChannelId = ChannelID,
-                            CreationDate = DateTime.Now,
-                            RegId = regId,
-                            PAYID = paymentresponse.PAYID,
-                            OrderID = paymentresponse.OrderId,
-                            PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
 
-                        };
-                        db.ServicePayment.Add(servicepayment);
-                        db.SaveChanges();
-                        try
-                        {
-                            oneTimeRechargeByCardLog.ServicePaymentId = servicepayment.ID;
-                            db.SaveChanges();
-                            if (Convert.ToInt32(paymentresponse.Status) == 9)
+                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpayment.ToArray(), bookednumber.Registration.AccountNumber);
+                            if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
-                                paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
-                                var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
-                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
-                                responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                                if (responseCode == 0)
+                                responseCode = 27;
+                                return paymentonetimeresults;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.Status) == 13)
+                            {
+                                responseCode = -7;
+                                return paymentonetimeresults;
+                            }
+                            else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
+                            {
+                                responseCode = -8;
+                                return paymentonetimeresults;
+                            }
+                            var servicepayment = new ServicePayment
+                            {
+                                ServiceId = (int)DataContact.RechargeAccountBalance.Services.OneTimeRecharge,
+                                MSISDN = MSISDN,
+                                PaymentTransactionId = paymentresponse.PaymentTransactionsId,
+                                Amount = AmountWithVat,
+                                ChannelId = ChannelID,
+                                CreationDate = DateTime.Now,
+                                RegId = regId,
+                                PAYID = paymentresponse.PAYID,
+                                OrderID = paymentresponse.OrderId,
+                                PaymentStatus = (int)Core.Utilites.PaymentStatus.Initiated
+
+                            };
+                            db.ServicePayment.Add(servicepayment);
+                            db.SaveChanges();
+                            try
+                            {
+                                oneTimeRechargeByCardLog.ServicePaymentId = servicepayment.ID;
+                                db.SaveChanges();
+                                if (Convert.ToInt32(paymentresponse.Status) == 9)
                                 {
-                                    if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                    paymentgateway.ConfirmPaymentByOrderId(paymentresponse.OrderId);
+                                    var cardInfo = paymentgateway.GetCreditCardInfo(userCreditCard.CreditID);
+                                    DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                    comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + paymentresponse.PAYID;
+                                    responseCode = CreditManagementAPIs.AccountAdjustment(MSISDN, AmountWithVat, Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                    if (responseCode == 0)
                                     {
-                                        oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
-                                        db.SaveChanges();
-                                        responseCode = 0;
+                                        if (UpdateserviceAndConfirmDelivery(paymentresponse.PaymentTransactionsId, db, (int)ServiceStatus.Success))
+                                        {
+                                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                            db.SaveChanges();
+                                            responseCode = 0;
+                                            return paymentonetimeresults;
+                                        }
+                                    }
+                                    else
+                                    {
+                                        responseCode = 29;
                                         return paymentonetimeresults;
                                     }
+
+                                }
+                                else if (Convert.ToInt32(paymentresponse.Status) == 20)
+                                {
+                                    paymentonetimeresults = new PaymentOneTimeResults
+                                    {
+                                        HTML_ANSWER = paymentresponse.HtmlAnswer,
+                                        OrderID = paymentresponse.OrderId,
+                                        Status = "2"
+                                    };
+                                    responseCode = 1;
+                                    servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.WaitingPINVerification;
+                                    db.SaveChanges();
+                                    return paymentonetimeresults;
                                 }
                                 else
                                 {
-                                    responseCode = 29;
+                                    oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
+                                    servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
+                                    db.SaveChanges();
+                                    responseCode = 6;
                                     return paymentonetimeresults;
                                 }
-
                             }
-                            else if (Convert.ToInt32(paymentresponse.Status) == 20)
+                            catch (Exception ex)
                             {
-                                paymentonetimeresults = new PaymentOneTimeResults
-                                {
-                                    HTML_ANSWER = paymentresponse.HtmlAnswer,
-                                    OrderID = paymentresponse.OrderId,
-                                    Status = "2"
-                                };
-                                responseCode = 1;
-                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.WaitingPINVerification;
-                                db.SaveChanges();
-                                return paymentonetimeresults;
-                            }
-                            else
-                            {
-                                oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
-                                servicepayment.PaymentStatus = (int)Core.Utilites.PaymentStatus.PaymentError;
-                                db.SaveChanges();
-                                responseCode = 6;
+                                LPLogger.Error(ex.Message);
+                                responseCode = -1;
                                 return paymentonetimeresults;
                             }
                         }
-                        catch (Exception ex)
-                        {
-                            LPLogger.Error(ex.Message);
-                            responseCode = -1;
-                            return paymentonetimeresults;
-                        }
-                     }
                         else if (regId != RegIdForMSISDN.RegId && RegIdHaveAcsses != null)
                         {
                             string CRMAccountNumber;
@@ -741,8 +743,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                 CRMAccountNumber = bookednumber.CRMAccountID;
                             }
 
-                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber); 
-                            
+                            paymentresponse = paymentgateway.PaymentOnline(userCreditCard.CreditID, CVV, Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE.ToString(), emailAddresss, -1, string.Empty, string.Empty, MSISDN, string.Empty, string.Empty, userIp, lstpaymentForSubAccont.ToArray(), CRMAccountNumber);
+
                             if (Convert.ToInt32(paymentresponse.Status) == -100)
                             {
                                 responseCode = 27;

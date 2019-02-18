@@ -477,6 +477,7 @@ namespace LP.WSC.Micro.Family.Controllers
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object>();
             param.Add("MSISDN", MSISDN ?? string.Empty);
+            param.Add("Amount", Amount);
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
@@ -487,7 +488,7 @@ namespace LP.WSC.Micro.Family.Controllers
                     {
                         returnParam = opration.RequestTopUP(MSISDN, Amount);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "commitReservation");
+                        audit.NotifyOutputParameters(outParam, "", "RequestTopUP");
                         //return returnParam;
                     }
                 }
