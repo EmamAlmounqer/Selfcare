@@ -389,28 +389,28 @@ namespace LP.WSC.Micro.ExternalApis
 
                         else
                         {
-                            if (bookednumbers.ServicePaymentId != 0)
+                            if (bookednumbers.ServicePaymentId != 0 && bookednumbers.ServicePaymentId != null )
                                 SavedPlanResponseObj.PaymentTransactionId = bookednumbers.ServicePayment.PaymentTransactionId;
                             else
                             {
                                 ServicePayment servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == bookednumbers.RegId && x.ServiceId == (int)Core.Utilites.Services.VerifyCCWithPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);//geting the save payment id by the main MSISDN
-                            if (servicePayment != null)
-                            {
-                                SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
-                            }
-                            else
-                            {
-                                if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID) != null)
+                                if (servicePayment != null)
                                 {
-                                    int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
-                                    servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
-                                    if (servicePayment != null)
+                                    SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                }
+                                else
+                                {
+                                    if (db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID) != null)
                                     {
-                                        SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                        int AcessRegid = db.Access.FirstOrDefault(x => x.BookedNumberID == bookednumbers.ID).RegID; //geting the save payment id by the child MSISDN 
+                                        servicePayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.RegId == AcessRegid && x.ServiceId == (int)Core.Utilites.Services.FamilyPayment && x.IsConfirmed == true && x.IsServiceDelivered == true);
+                                        if (servicePayment != null)
+                                        {
+                                            SavedPlanResponseObj.PaymentTransactionId = servicePayment.PaymentTransactionId;
+                                        }
                                     }
                                 }
                             }
-                        }
                         }
 
                         responseCode = 0;
@@ -436,7 +436,7 @@ namespace LP.WSC.Micro.ExternalApis
             decimal _simPrice;
             List<Booked_Numbers> numbers = new List<Booked_Numbers>();
             List<Access> accesses = new List<Access>();
-            SREServes.PlanPrice price = new SREServes.PlanPrice();
+            SREServices.PlanPrice price = new SREServices.PlanPrice();
             result = 0;
             using (WSCEntities context = new WSCEntities())
             {
@@ -475,9 +475,9 @@ namespace LP.WSC.Micro.ExternalApis
                             int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
                             if (savedPlansIds != null)
                             {
-                                using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+                                using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                                 {
-                                    price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                    price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = number.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
                                 }
                             }
                         }
@@ -536,9 +536,9 @@ namespace LP.WSC.Micro.ExternalApis
                         int[] savedPlansIds = Array.ConvertAll<string, int>(SavedPlanResponse.Plan.Ids.Split(',').ToArray(), int.Parse);
                         if (savedPlansIds != null)
                         {
-                            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+                            using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
                             {
-                                price = client.GetPackagePrice(new SREServes.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServes.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
+                                price = client.GetPackagePrice(new SREServices.SubscribeRequest { ServiceIds = savedPlansIds, CustomerInfo = new SREServices.SRECustomerInfo { MSISDN = access.Booked_Numbers.BookedNumber, ProductCode = int.Parse(UserReg.ProductCode) } });
                             }
                         }
                     }
@@ -2767,7 +2767,7 @@ namespace LP.WSC.Micro.ExternalApis
 
             bool IsHibernate = false;
 
-            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+            using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
             {
                 try
                 {
@@ -2818,10 +2818,19 @@ namespace LP.WSC.Micro.ExternalApis
 
         public bool ModifyCustomerScheduledAction(string email, eAction action, eScheduledAction scheduledAction, string autoResumePlanDate, out ResponseCode responseCode)
         {
+            SREServices.eAutoRenewalScheduledActions scheduledActionMAP;
+            //if (scheduledAction== eScheduledAction.Hibernation)
+            //{
+            //    scheduledActionMAP = SREServes.eAutoRenewalScheduledActions.Hibernate;
+            //}
+            //else if(scheduledAction == eScheduledAction.Termination)
+            //{
+            //    scheduledActionMAP = SREServes.eAutoRenewalScheduledActions.CancelSchedule;
+            //}
             PlanServices.NextRenewalDetails nextrenewaldetails = null;
             using (WSCEntities db = new WSCEntities())
             {
-                PlanServices.ResultCode resultcode = null;
+                bool resultcode = false;
                 Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
                 if (registration == null)
                 {
@@ -2842,8 +2851,9 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            resultcode = CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
-                            if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                            scheduledActionMAP = SREServices.eAutoRenewalScheduledActions.Hibernate;
+                            resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledActionMAP);
+                            if (resultcode == true)
                             {
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
                                 {
@@ -2858,11 +2868,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            else if (resultcode.ErrorCode == "070")
-                            {
-                                responseCode = ResponseCode.Accountnotfound;
-                                return false;
-                            }
+                            //else if (resultcode.ErrorCode == "070")
+                            //{
+                            //    responseCode = ResponseCode.Accountnotfound;
+                            //    return false;
+                            //}
                             else
                             {
                                 responseCode = ResponseCode.FAILED;
@@ -2884,8 +2894,9 @@ namespace LP.WSC.Micro.ExternalApis
                         bool IsTerminationScheduled = registration.IsTerminationScheduled ?? false;
                         if (registration.ScheduledActionDate != null && IsTerminationScheduled)
                         {
-                            resultcode = CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
-                            if (resultcode.ResultStatus == PlanServices.ResultCodeStatus.Success)
+                            scheduledActionMAP = SREServices.eAutoRenewalScheduledActions.CancelSchedule;
+                            resultcode = ApplyCustomerPlansScheduleStatus(number.BookedNumber, scheduledActionMAP);
+                            if (resultcode == true)
                             {
 
                                 ScheduleHistory schedulehistory = new ScheduleHistory()
@@ -2902,11 +2913,11 @@ namespace LP.WSC.Micro.ExternalApis
                                 responseCode = ResponseCode.Success;
                                 return true;
                             }
-                            else if (resultcode.ErrorCode == "070")
-                            {
-                                responseCode = ResponseCode.Accountnotfound;
-                                return false;
-                            }
+                            //else if (resultcode.ErrorCode == "070")
+                            //{
+                            //    responseCode = ResponseCode.Accountnotfound;
+                            //    return false;
+                            //}
                             else
                             {
                                 responseCode = ResponseCode.FAILED;
@@ -2941,7 +2952,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 }
                                 else
                                 {
-                                    result = ApplyCustomerPlansScheduleStatus(msisdn, SREServes.eAutoRenewalScheduledActions.Hibernate);
+                                    result = ApplyCustomerPlansScheduleStatus(msisdn, SREServices.eAutoRenewalScheduledActions.Hibernate);
                                 }
                                 if (result)
                                 {
@@ -2988,7 +2999,7 @@ namespace LP.WSC.Micro.ExternalApis
                             nextrenewaldetails = GetNextPlanRenewalDetail(number.BookedNumber);
                             if (!string.IsNullOrEmpty(nextrenewaldetails.NextRenewalDate.ToString()))
                             {
-                                if (ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServes.eAutoRenewalScheduledActions.Suspend))
+                                if (ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServices.eAutoRenewalScheduledActions.Suspend))
                                 {
                                     if (nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.Failed || nextrenewaldetails.LastRenewalStatus == PlanServices.RenewalStatus.FailedAndOfflinePaymentNotSupported || nextrenewaldetails.CurrentPlansStatus == PlanServices.PlansStatus.Hibernated)
                                     {
@@ -3005,7 +3016,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
                                         if (registration.IsPlanPaused == true)
                                         {
-                                            CancleCustomerPlansScheduleStatus(number.BookedNumber, scheduledAction);
+                                            ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServices.eAutoRenewalScheduledActions.Suspend);
                                             registration.IsPlanPaused = false;
                                         }
                                         db.SaveChanges();
@@ -3037,7 +3048,7 @@ namespace LP.WSC.Micro.ExternalApis
                                         registration.ScheduledActionDate = Convert.ToDateTime(nextrenewaldetails.NextRenewalDate.ToString());
                                         if (registration.IsPlanPaused == true)
                                         {
-                                            CancleCustomerPlansScheduleStatus(number.BookedNumber, eScheduledAction.Hibernation);
+                                            ApplyCustomerPlansScheduleStatus(number.BookedNumber, SREServices.eAutoRenewalScheduledActions.Hibernate);
                                             registration.IsPlanPaused = false;
                                         }
                                         db.SaveChanges();
@@ -3118,10 +3129,10 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        private bool ApplyCustomerPlansScheduleStatus(string MSISDN, SREServes.eAutoRenewalScheduledActions scheduledActions)
+        private bool ApplyCustomerPlansScheduleStatus(string MSISDN, SREServices.eAutoRenewalScheduledActions scheduledActions)
         {
-            SREServes.ResultCode resultcode = null;
-            using (SREServes.PlanServiceClient client = new SREServes.PlanServiceClient())
+            SREServices.ResultCode resultcode = null;
+            using (SREServices.PlanServiceClient client = new SREServices.PlanServiceClient())
             {
                 try
                 {
@@ -3931,6 +3942,94 @@ namespace LP.WSC.Micro.ExternalApis
 
         }
 
+        //public CustomerOnbordingJourney GetCustomerOnbordingJourney(string MSISDN, out int responseCode)
+        //{
+        //    string Minute;
+        //    string GB;
+        //    CustomerOnbordingJourney _CustomerOnbordingJourney = new CustomerOnbordingJourney();
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        var bookedNumberDetails = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
+
+        //        if(bookedNumberDetails!=null)
+        //        {
+                    
+        //            _CustomerOnbordingJourney.OnBoardingType = Enum.GetName(typeof(OnBoardingTypeStatus), bookedNumberDetails.ProductCode).ToString();
+        //            if (Enum.GetName(typeof(OnBoardingTypeStatus), bookedNumberDetails.ProductCode).ToString() == "Family")
+        //            {
+        //                var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookedNumberDetails.ID);
+        //                if (Access != null)
+        //                {
+        //                    var PrimaryAccount = db.Booked_Numbers.FirstOrDefault(x => x.RegId == Access.RegID && x.ProductCode == "1");
+
+        //                    PrimaryAccountDetails _PrimaryAccountDetails = new PrimaryAccountDetails();
+        //                    _PrimaryAccountDetails.MSISDN = PrimaryAccount.BookedNumber;
+        //                    _PrimaryAccountDetails.Email = PrimaryAccount.Email;
+        //                    NobillCommunicator.VMNobillAPIs.AccountData accountDetails = null;
+        //                    responseCode = CreditManagementAPIs.GetAccountData(PrimaryAccount.BookedNumber, out accountDetails);
+        //                    _PrimaryAccountDetails.Balance = accountDetails.Balance;
+
+        //                }
+        //                 _CustomerOnbordingJourney.OnboardingChannel= GetCustomerChannel(bookedNumberDetails.Email);
+
+
+        //                    List<VanityLevels> levels = db.VanityLevels.Include("VanityLevelPromotions").Where(x=>x.Id== bookedNumberDetails.VanityLevelId).ToList();
+
+        //                    foreach (VanityLevels level in levels)
+        //                    {
+        //                        VanityDetailsData vanity = new VanityDetailsData();
+
+        //                        vanity.Commitment = level.CommitmentPeriod;
+        //                        vanity.Price = level.Price;
+        //                        vanity.Name = level.VanitLevel;
+        //                        vanity.VanityID = level.Id;
+        //                        vanity.Vanity_Name = level.Description;
+        //                        foreach (VanityLevelPromotions promo in level.VanityLevelPromotions)
+        //                        {
+        //                            VanityPlansDetails promotion = new VanityPlansDetails();
+
+        //                            promotion.ID = promo.ID;
+        //                            promotion.Price = promo.Price;
+        //                            promotion.SubscriptionID = promo.SubscriptionID;
+        //                            promotion.Validity = promo.Validity;
+        //                            promotion.IsChangeBase = promo.IsChangeBase;
+        //                            promotion.Name = promo.Name;
+        //                            promotion.Type = promo.Type;
+        //                            promotion.Unit = promo.Unit;
+        //                            promotion.Value = int.Parse(promo.Value);
+        //                            promotion.ChargingType = promo.ChargingType;
+
+        //                            vanity.Plans.Add(promotion);
+        //                        }
+                               
+        //                    }
+
+
+        //                var PaymentMethod = db.PaymentTransactions.OrderByDescending(p => p.ID).FirstOrDefault(x => x.UserEmail == bookedNumberDetails.Email);
+        //                _CustomerOnbordingJourney.PaymentMethod= Enum.GetName(typeof(OnBoardingTypeStatus), PaymentMethod.pay).ToString()
+
+
+
+
+
+
+        //                //};
+
+
+        //            }
+        //            responseCode = 0;
+        //            return _CustomerOnbordingJourney;
+        //        }
+        //        else
+        //        {
+        //            responseCode = -3;
+        //            return _CustomerOnbordingJourney;
+        //        }
+
+
+        //    }
+
+        //}
     }
 }
 

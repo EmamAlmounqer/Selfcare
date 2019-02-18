@@ -272,7 +272,7 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        public booleanResult Redeemnumber(string MSISDN,string token,string deviceIdentifier)
+        public booleanResult Redeemnumber(string MSISDN, string token, string deviceIdentifier)
         {
             booleanResult booleanResultobj = new booleanResult();
             ExternalApis ExternalApisObj = new ExternalApis();
@@ -863,7 +863,7 @@ namespace LP.WSC.Micro.ExternalApis
             return response;
         }
 
-        public booleanResult HandleSRETrigger(string MSISDN, string trigertype,string triggerKey)
+        public booleanResult HandleSRETrigger(string MSISDN, string trigertype, string triggerKey)
         {
             booleanResult Result = new booleanResult();
             if (trigertype == TriggerType.BeforeRenew.ToString())
@@ -949,17 +949,17 @@ namespace LP.WSC.Micro.ExternalApis
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     if (bookednumber != null)
                     {
-                       
-                            //UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
-                            registration.IsActive = false;
-                            registration.TerminationDate = DateTime.Now;
-                            registration.AccountStatus = (int)AccountStatus.Terminated;
-                            //usercreditcard.IsActive = false;
-                            //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
-                            //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
-                            db.SaveChanges();
 
-                        
+                        //UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(x => x.RegID == regId && x.IsActive && x.PaymentType == 1);
+                        registration.IsActive = false;
+                        registration.TerminationDate = DateTime.Now;
+                        registration.AccountStatus = (int)AccountStatus.Terminated;
+                        //usercreditcard.IsActive = false;
+                        //CommonSession.ClearSessionsDBExceptSessionID(registration.Email, string.Empty);
+                        //CommonUtilites.UpdateNotification(registration.ID, "", "UnRegister");
+                        db.SaveChanges();
+
+
                     }
                 }
 
@@ -988,6 +988,28 @@ namespace LP.WSC.Micro.ExternalApis
             }
             return Response;
         }
+
+        //public CustomerOnbordingJourney GetCustomerOnbordingJourney(string MSISDN)
+        //{
+        //    CustomerOnbordingJourney Response = new CustomerOnbordingJourney();
+        //    ExternalApis ExternalApisObj = new ExternalApis();
+        //    int responseCode = -1;
+        //    Response = ExternalApisObj.GetCustomerOnbordingJourney(MSISDN, out responseCode);
+
+        //    if (responseCode == 0)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+        //    }
+        //    else if (responseCode == -3)
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+        //    }
+        //    else
+        //    {
+        //        Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+        //    }
+        //    return Response;
+        //}
     }
 }
 

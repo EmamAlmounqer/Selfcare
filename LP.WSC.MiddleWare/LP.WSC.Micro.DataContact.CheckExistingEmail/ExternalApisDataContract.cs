@@ -1067,5 +1067,198 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public string number { set; get; }
     }
+
+    [Serializable]
+    [DataContract]
+    public class PrimaryAccountDetails
+    {
+        [DataMember]
+        public string MSISDN { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+        [DataMember]
+        public string Balance { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VanityDetails
+    {
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+       
+
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VanityPromotion
+    {
+        [DataMember]
+        public string MINUTE { set; get; }
+        [DataMember]
+        public string GB { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class CustomerOnbordingJourney: ReturnResponse
+    {
+        [DataMember]
+        public string OnBoardingStatus { set; get; }
+        [DataMember]
+        public string OnBoardingType { set; get; }
+        [DataMember]
+        public List<PrimaryAccountDetails>  PrimaryAccountDetails { set; get; }
+        [DataMember]
+        public string OnboardingChannel { set; get; }
+        [DataMember]
+         public List<VanityDetailsResponse> VanityDetails { set; get; }
+        [DataMember]
+        public string SelectedPlan { set; get; }
+        [DataMember]
+        public string PaymentMethod { set; get; }
+        [DataMember]
+        public string DeliveryMethod { set; get; }
+        [DataMember]
+        public string RegisteredCreditCardStatus { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum OnBoardingTypeStatus
+    {
+        [EnumMember]
+        Normal = 1,
+        [EnumMember]
+        Family = 2,
+        [EnumMember]
+        IoT = 3
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VanityDetailsData
+    {
+        #region Public Constructors
+
+        public VanityDetailsData()
+        {
+            Plans = new List<VanityPlansDetails>();
+
+        }
+
+        #endregion Public Constructors
+
+        #region Public Properties
+
+        [DataMember]
+        public string Commitment { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public List<VanityPlansDetails> Plans { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+        [DataMember]
+        public int VanityID { get; set; }
+
+        [DataMember]
+        public string Vanity_Name { get; set; }
+
+        #endregion Public Properties
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VanityDetailsResponse 
+    {
+        [DataMember]
+        public List<VanityDetailsData> VanityDetailsDataContracts { set; get; }
+
+        public VanityDetailsResponse()
+           : base()
+        {
+            VanityDetailsDataContracts = new List<VanityDetailsData>();
+        }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VanityPlansDetails
+    {
+
+        #region Public Properties
+
+        [DataMember]
+        public int ID { get; set; }
+
+        [DataMember]
+        public bool IsChangeBase { get; set; }
+
+        [DataMember]
+        public string Name { get; set; }
+
+        [DataMember]
+        public decimal Price { get; set; }
+
+        [DataMember]
+        public int SubscriptionID { get; set; }
+
+        [DataMember]
+        public string Type { get; set; }
+
+        [DataMember]
+        public string Unit { get; set; }
+
+        [DataMember]
+        public string Validity { get; set; }
+
+        [DataMember]
+        public int Value { get; set; }
+
+        [DataMember]
+        public string ChargingType { get; set; }
+
+
+        #endregion Public Properties
+
+    }
+    [Serializable]
+    [DataContract]
+    public enum PaymentMethod
+    {
+        [EnumMember]
+        CREDIT_CARD_ONLINE = 1,
+        [EnumMember]
+        CREDIT_CARD_OFFLINE = 2,
+        [EnumMember]
+        VOUCHER_PAYMENT = 3,
+        [EnumMember]
+        SHOP_PAYMENT = 4,
+        [EnumMember]
+        PAYPAL_PAYMENT = 5,
+        [EnumMember]
+        CREDIT_CARD_REFUND = 6,
+        [EnumMember]
+        ALL = 7,
+
+    }
+
     
+
 }

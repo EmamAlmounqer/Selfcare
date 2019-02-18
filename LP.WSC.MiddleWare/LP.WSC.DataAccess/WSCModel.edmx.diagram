@@ -293,7 +293,6 @@
         <AssociationConnector Association="WSCModel.FK_Access_AccessType" />
         <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Access_Registration" />
-        <AssociationConnector Association="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" />
         <EntityTypeShape EntityType="WSCModel.HomeScreenNotification" Width="1.5" PointX="27.375" PointY="13.75" />
       </Diagram>
     </edmx:Diagrams>

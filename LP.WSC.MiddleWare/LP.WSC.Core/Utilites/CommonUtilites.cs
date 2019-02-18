@@ -2776,6 +2776,19 @@ namespace LP.WSC.Core.Utilites
         [EnumMember]
         Schedule = 2,
     }
+
+    [Serializable]
+    [DataContract]
+    public enum eAutoRenewalScheduledActions
+    {
+        [EnumMember]
+        Suspend = 1,
+        [EnumMember]
+        Hibernate = 2,
+        [EnumMember]
+        CancelSchedule = 2,
+    }
+
     [Serializable]
     [DataContract]
     public enum ServiceStatus
