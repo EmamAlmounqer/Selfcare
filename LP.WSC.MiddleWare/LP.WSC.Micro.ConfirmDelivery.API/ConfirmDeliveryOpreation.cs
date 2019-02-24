@@ -31,24 +31,30 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                     Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     HttpClientContext.Add("ResponseCode", "8");
                     string DeviceId = string.Empty;
-                    if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
-                        DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
-                    else
+                    using (WSCEntities db = new WSCEntities())
                     {
-                        using (WSCEntities db = new WSCEntities())
+                        Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
+                        if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
+                            DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
+                        else
                         {
-                            Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
+
+
                             if (user != null && !string.IsNullOrEmpty(user.DeviceId))
                             {
                                 DeviceId = user.DeviceId;
-                                string CRMDelieveryRequested = ConfigurationManager.AppSettings["CRMDeliveryRequested_Type"];
-                                LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                                LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "longitude" + " " + longitude + " latitude" + " " + latitude + " navigationInstruction" + " " + navigationInstruction, customerjourneystatus = CRMDelieveryRequested, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                             }
                         }
-                    }
-                    HttpClientContext.Add("uniqueDeviceId", Email);
 
+                        HttpClientContext.Add("uniqueDeviceId", Email);
+
+                        if (!string.IsNullOrWhiteSpace(Response.DeliveryBookingID))
+                        {
+                            string CRMDelieveryRequested = ConfigurationManager.AppSettings["CRMDeliveryRequested_Type"];
+                            LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
+                            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "longitude" + " " + longitude + " latitude" + " " + latitude + " navigationInstruction" + " " + navigationInstruction, customerjourneystatus = CRMDelieveryRequested, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        }
+                    }
                     return Response;
                 }
                 else if (Response_Code == "-3")

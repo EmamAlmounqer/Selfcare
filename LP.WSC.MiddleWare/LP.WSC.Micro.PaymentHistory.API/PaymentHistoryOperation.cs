@@ -100,7 +100,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistory(creditCardIDs, number.CRMAccountID, FromDate, ToDate))
             {
-                
+
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
                     LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
@@ -155,7 +155,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     {
                         string GroupingKey = Guid.NewGuid().ToString();
                         LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                        
+
                         transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                         transaction.Datetime = Convert.ToDateTime(item.ActionDateTime).ToWSCFormat();
                         //TotalAmount = TotalAmount + Math.Abs(item.PaymentHistory.Where(p => p.PaidAmount > 0).Sum(p => Convert.ToDouble(p.PaidAmount))) * -1;
@@ -263,7 +263,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     if (item.TransferType == "MoneyIn")
                     {
                         transaction.Amount = Convert.ToDouble(item.Amount);
-                        transaction.ServiceType = ePaymentMethodServiceType.Other.ToString();
+                        transaction.ServiceType = ePaymentMethodServiceType.CreditTransfer.ToString();
                         transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
                         transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                         transaction.ServiceTypeDetails = null;
@@ -273,8 +273,8 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     else
                     {
                         transaction.Amount = Math.Abs(Convert.ToDouble(item.Amount)) * -1;
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
-                        transaction.ServiceType = ePaymentMethodServiceType.Other.ToString();
+                        transaction.PaymentMethod = ePaymentMethodServiceType.CreditTransfer.ToString();
+                        transaction.ServiceType = Core.POPlanServices.ePaymentMethod.CreditTransfer.ToString();
                         transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                         transaction.ServiceTypeDetails = null;
 

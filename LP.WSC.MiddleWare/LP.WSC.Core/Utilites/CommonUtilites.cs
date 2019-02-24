@@ -1185,7 +1185,7 @@ namespace LP.WSC.Core.Utilites
                                 ServicePayment payment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
                                 if (payment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                 {
-                                    if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ServicePaymentId == payment.ID) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.ServicePaymentId == payment.ID)))
+                                    if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus != 1 && p.ServicePaymentId == payment.ID) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && p.Booked_Numbers.ServicePaymentId == payment.ID)))
                                         flowStatusFlags.Add(item.FlagsName, true);
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
@@ -1203,7 +1203,14 @@ namespace LP.WSC.Core.Utilites
                                     //else
                                     //    flowStatusFlags.Add(item.FlagsName, false);
                                     if (IoTnumber.ServicePayment.Status == (int)PaymentStatus.PaymentConfirmed)
-                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    {
+                                        if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
+                                                && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) >= 1)))
+                                            flowStatusFlags.Add(item.FlagsName, true);
+                                        else
+                                            flowStatusFlags.Add(item.FlagsName, false);
+
+                                    }
                                     else
                                         flowStatusFlags.Add(item.FlagsName, false);
                                 }
@@ -2865,7 +2872,8 @@ namespace LP.WSC.Core.Utilites
         Booster,
         Roaming,
         HibernateCharge,
-        Other
+        Other,
+        CreditTransfer
     }
     public enum ePaymentMethod
     {

@@ -206,6 +206,16 @@ namespace LP.WSC.Micro.Family
 
                                     reg.CustomerID = FatherRegistration.CustomerID;
                                     db.Registration.Add(reg);
+
+                                    string Channel = HttpClientContext.Get(ChannelID);
+
+                                    string CRMOnboardingType = ConfigurationManager.AppSettings["CRMOnboardingStatus_Type"];
+                                    string CRMChannel = ConfigurationManager.AppSettings["CRMOnboardingStatus_Channel"];
+                                    string CRMEmail = ConfigurationManager.AppSettings["CRMOnboardingStatus_FamilyEmail"];
+
+                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Family On-Boarding" });
+                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
+                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMEmail, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Email: " + reg.Email });
                                 }
                                 else
                                 {

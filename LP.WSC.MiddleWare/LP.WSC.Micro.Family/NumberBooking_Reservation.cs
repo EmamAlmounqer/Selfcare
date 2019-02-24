@@ -18,6 +18,7 @@ using LP.WSC.Core.ExternalProductAPIs;
 using RestSharp;
 using Newtonsoft.Json;
 using System.Configuration;
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.Family
 {
@@ -143,6 +144,10 @@ namespace LP.WSC.Micro.Family
                     //}
 
                     responseCode = Reserve(MSISDN, registrationTbl, Email, lang, db, true, out _bookingCode, out reservationDate);
+
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_Family", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + MSISDN + " - Email: " + Email });
+
                     return true;
                 }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
@@ -169,7 +174,11 @@ namespace LP.WSC.Micro.Family
                     responseCode = Reserve(MSISDN, registrationTbl, Email, lang, db, false, out _bookingCode, out reservationDate);
                     HttpClientContext.Add("BookingCode", _bookingCode);
 
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_Family", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" });
+
                     return true;
+
                 }
                 else
                 {
@@ -736,6 +745,9 @@ namespace LP.WSC.Micro.Family
                 {
                     responseCode = Reserve(MSISDN, registrationTbl, Email, "en", db, true, out _bookingCode, out ReservationDate, true);
                     bookedNumber = GetUserInitialBookedNumbers(regId);
+
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyRandomNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_Family", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + MSISDN + " - Email: " + Email });
                     return true;
                 }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
@@ -763,6 +775,10 @@ namespace LP.WSC.Micro.Family
                     HttpClientContext.Add("BookingCode", _bookingCode);
                     HttpClientContext.Add("BookedNumber", MSISDN);
                     bookedNumber = GetUserInitialBookedNumbers(registrationTbl.ID);
+
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyRandomNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_Family", customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + MSISDN + " - Email: " + Email });
+
                     return true;
                 }
                 else
