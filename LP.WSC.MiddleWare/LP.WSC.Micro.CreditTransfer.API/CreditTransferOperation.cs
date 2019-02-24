@@ -22,7 +22,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
         private string _creditTransferUsername = ConfigurationManager.AppSettings.Get("CreditTransferUsername");
         private string _creditTransferPassword = ConfigurationManager.AppSettings.Get("CreditTransferPassword");
 
-        public  VerificationResult Verification(CreditTransferOTPRequest request)
+        public VerificationResult Verification(CreditTransferOTPRequest request)
         {
             // RetryCreditTransfer response = new RetryCreditTransfer();
             VerificationResult verificationResult = new VerificationResult();
@@ -76,7 +76,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     return verificationResult;
 
                 }
-              
+
 
                 // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
 
@@ -115,7 +115,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         return verificationResult;
                     }
 
-                   
+
 
                     //catch (Exception ex)
                     //{
@@ -175,7 +175,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
                 }
 
-               
+
 
 
             }
@@ -184,149 +184,150 @@ namespace LP.WSC.Micro.CreditTransfer.API
             return verificationResult;
         }
 
-            //public ValidatenResult Validate(CreditTransferOTPRequest request)
-            //{
-            //    string verficationCode = string.Empty;
-            //    CustomerData customerDataDetails;
-            //    AccountData accountData = null;
-            //    ResponseCode responseCode;
-            //    string Email = null;
-            //    //string amountSt = request.Amount.ToString();
-            //    ValidatenResult validatenResult = new ValidatenResult();
-            //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            //    {
-            //        Email = ClientContext.Instance["Email"].Trim();
-            //    }
-            //    else
-            //    {
-            //        validatenResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-            //        return validatenResult;
-            //    }
+        //public ValidatenResult Validate(CreditTransferOTPRequest request)
+        //{
+        //    string verficationCode = string.Empty;
+        //    CustomerData customerDataDetails;
+        //    AccountData accountData = null;
+        //    ResponseCode responseCode;
+        //    string Email = null;
+        //    //string amountSt = request.Amount.ToString();
+        //    ValidatenResult validatenResult = new ValidatenResult();
+        //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+        //    {
+        //        Email = ClientContext.Instance["Email"].Trim();
+        //    }
+        //    else
+        //    {
+        //        validatenResult.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+        //        return validatenResult;
+        //    }
 
-            //    string MSISDN = ClientContext.Instance["MSISDN"];
-            //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-            //    int CustomerAcoountDetails = NobillCustomerDetails.GetAccountData(MSISDN, out accountData);
-            //    int Balance = Convert.ToInt32(accountData.BalanceCurrency);
+        //    string MSISDN = ClientContext.Instance["MSISDN"];
+        //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    int CustomerAcoountDetails = NobillCustomerDetails.GetAccountData(MSISDN, out accountData);
+        //    int Balance = Convert.ToInt32(accountData.BalanceCurrency);
 
-            //    if (request.Amount >= Balance)
-            //    {
-
-
-            //        return validatenResult;
-            //    }
-            //    else
-            //    {
-            //        LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + CustomerAcoountDetails);
-            //        return validatenResult;
-            //    }
-
-            //    if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
-            //    // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
-
-            //    NobillCommunicator.VMNobillAPIs.SubscribtionData subscribtionData;
-
-            //    subscribtionData = null;
-            //    int responseResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionData);
-            //    if (subscribtionData.status == status.activeInUse)
-            //    {
-            //        return true;
-            //    }
-            //    else return false;
+        //    if (request.Amount >= Balance)
+        //    {
 
 
-            //}
+        //        return validatenResult;
+        //    }
+        //    else
+        //    {
+        //        LP.WSC.Core.Logs.Logs.IntegrationError("APiProxy-GetAccountData", "MSISDN=" + MSISDN + ",responseCode=" + CustomerAcoountDetails);
+        //        return validatenResult;
+        //    }
+
+        //    if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+        //    // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
+
+        //    NobillCommunicator.VMNobillAPIs.SubscribtionData subscribtionData;
+
+        //    subscribtionData = null;
+        //    int responseResult = NobillCustomerDetails.GetSubscribtionData(MSISDN, out subscribtionData);
+        //    if (subscribtionData.status == status.activeInUse)
+        //    {
+        //        return true;
+        //    }
+        //    else return false;
 
 
-            public TransferResult Transfer(CreditTransferRequest request)
-            {
+        //}
+
+
+        public TransferResult Transfer(CreditTransferRequest request)
+        {
             TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
             string verficationCode = string.Empty;
-                CustomerData customerDataDetails;
-                AccountData accountData = null;
-                ResponseCode responseCode;
-                string Email = null;
+            CustomerData customerDataDetails;
+            AccountData accountData = null;
+            ResponseCode responseCode;
+            string Email = null;
 
-                string statusMessage;
-                string currentCustomerMSISDN = ClientContext.Instance["MSISDN"];
-                int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                if (string.IsNullOrWhiteSpace(currentCustomerMSISDN))
+            string statusMessage;
+            string currentCustomerMSISDN = ClientContext.Instance["MSISDN"];
+            int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            if (string.IsNullOrWhiteSpace(currentCustomerMSISDN))
+            {
+                using (WSCEntities db = new WSCEntities())
                 {
-                    using (WSCEntities db = new WSCEntities())
-                    { 
-                     Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
-                     if (verficationTbl == null)
-                      {
+                    Verification verficationTbl = db.Verification.Where(p => p.Code == request.VerificationCode && p.ExpiryDate > DateTime.Now && p.Status == 1).FirstOrDefault();
+                    if (verficationTbl == null)
+                    {
                         transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                         return transferResult;
-                      }
+                    }
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
-                        if (bookedNumber != null)
-                        {
-                            currentCustomerMSISDN = bookedNumber.BookedNumber;
-                        }
+                    if (bookedNumber != null)
+                    {
+                        currentCustomerMSISDN = bookedNumber.BookedNumber;
                     }
                 }
-                int AmountRiyal = Convert.ToInt32(request.Amount);
+            }
+            int AmountRiyal = Convert.ToInt32(request.Amount);
 
             //format the number of the transfer to
             if (!request.TransferTo.StartsWith(COUNTRY_CODE))
             {
                 request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
             }
-            
+
             string MSISDN = request.TransferTo.ToString();
             // int customerDetails = NobillCustomerDetails.GetCustomerData(request.TransferTo, out customerDataDetails);
-          
-                //Validate the Credit transfer inputs through CreditTransferService : ValidateTransferInputs
-               
-                using (CreditTransferService.CreditTransferServiceClient client = new CreditTransferService.CreditTransferServiceClient())
+
+            //Validate the Credit transfer inputs through CreditTransferService : ValidateTransferInputs
+
+            using (CreditTransferService.CreditTransferServiceClient client = new CreditTransferService.CreditTransferServiceClient())
+            {
+
+                client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
+                client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
+
+
+                /* CreditTransferService.ValidateTransferInputsRequest */
+                int result = client.TransferCreditWithoutPinforSC(currentCustomerMSISDN, request.TransferTo, AmountRiyal, out statusMessage);
+                //int code = Convert.ToInt32(statusMessage);
+
+                if (result != 0)
                 {
-
-                    client.ClientCredentials.Windows.ClientCredential.UserName = _creditTransferUsername;
-                    client.ClientCredentials.Windows.ClientCredential.Password = _creditTransferPassword;
-
-
-                    /* CreditTransferService.ValidateTransferInputsRequest */
-                    int result = client.TransferCreditWithoutPinforSC(currentCustomerMSISDN, request.TransferTo, AmountRiyal, out statusMessage);
-                    //int code = Convert.ToInt32(statusMessage);
-
-                    if (result != 0)
+                    //predefined error codes
+                    switch (result)
                     {
-                        //predefined error codes
-                        switch (result)
-                        {
-                            case 20:
-                            case 26:
-                                transferResult.Response = (new ValidationMsg())[ResponseCode.InvalidSourcePhoneNumber].Result;
-                                return transferResult;
+                        case 20:
+                        case 26:
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.InvalidSourcePhoneNumber].Result;
+                            return transferResult;
 
-                            case 27:
-                            case 33:
-                                transferResult.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
-                                return transferResult;
+                        case 27:
+                        case 33:
+                            transferResult.Response = (new ValidationMsg())[ResponseCode.TransferToIsNOTVMCust].Result;
+                            return transferResult;
                         case 40:
                             transferResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
                             return transferResult;
 
                     }
 
-                        //dynamic messages
-                        transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
-                        return transferResult;
-                    }
-              
-
-
-
-            }
-                    int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
-                    transferResult.NewWalletBalance =Convert.ToDecimal(accountData.Balance);
-                    transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //dynamic messages
+                    transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
                     return transferResult;
                 }
+
+
+
+
             }
+            int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
+            transferResult.NewWalletBalance = Convert.ToDecimal(accountData.Balance);
+            transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            HttpClientContext.Add("ResponseCode", transferResult.Response.Code);
+            HttpClientContext.Add("TransferAmount", request.Amount);
+            return transferResult;
         }
-   
+    }
+}
 
 
-    
+

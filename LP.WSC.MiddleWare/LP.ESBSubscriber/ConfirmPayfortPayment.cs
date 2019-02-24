@@ -38,6 +38,7 @@ namespace LP.ESBSubscriber
                     result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
+                case (int)LP.WSC.Core.Utilites.Services.TopUp:
                     result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID,orderId, status, out responseCode);
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:

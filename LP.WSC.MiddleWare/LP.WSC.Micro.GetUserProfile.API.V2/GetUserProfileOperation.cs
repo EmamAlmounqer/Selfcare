@@ -71,8 +71,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                             FlowStatus = (int)CommonUtilites.GetFlowStatus(user.ID, out customerData),
                             FlowStatusFlages = CommonUtilites.GetFlowStatusFlags(user.ID, out customerData),
                             OwnerName = "",
-                            OwnerEmail=""
-                            
+                            OwnerEmail = ""
+
 
 
                         };
@@ -86,7 +86,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 userdata.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                                 using (POPlanServices POPlanServices = new POPlanServices())
                                 {
-                                    userdata.force_3ds = POPlanServices.IsCardPriority(POPlanServices.GetProductCode(regId)) ? creditcardregistrationresponse.CreditCardBlockedMethodID != 0 ? true : false : false;
+                                    userdata.force_3ds = bool.Parse(Force_3ds);//POPlanServices.IsCardPriority(POPlanServices.GetProductCode(regId)) ? creditcardregistrationresponse.CreditCardBlockedMethodID != 0 ? true : false : false;
                                 }
                             }
                         }

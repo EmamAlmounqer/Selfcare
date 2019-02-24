@@ -454,30 +454,29 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.Add(new EventParam() { Name = "VerficationCode", Value = HttpClientContext.Get("VerficationCode") });
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RequestTopUP")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "RequestTopUP", Value = HttpClientContext.Get("RequestTopUP") });
-
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("LostSim")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "LostSim", Value = HttpClientContext.Get("LostSim") });
-
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("DeActivateFamily")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "DeActivateFamily", Value = HttpClientContext.Get("DeActivateFamily") });
-
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Deactivate")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "Deactivate", Value = HttpClientContext.Get("Deactivate") });
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("RequestTopUP"));
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DocumentId")))
                         postEventData.EventParam.Add(new EventParam() { Name = "DocumentId", Value = HttpClientContext.Get("DocumentId") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("TransferAmount")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "TransferAmount", Value = HttpClientContext.Get("TransferAmount") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("LostSimData")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("LostSimData"));
 
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");
                     }
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Email")))//ClientContext.Instance["Email"] != null
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("AlternativeEmail")))//ClientContext.Instance["Email"] != null
+                    {
+                        uniqueDeviceId = HttpClientContext.Get("AlternativeEmail").Trim();
+                    }
+                    else if (!string.IsNullOrEmpty(HttpClientContext.Get("Email")))//ClientContext.Instance["Email"] != null
                     {
                         uniqueDeviceId = HttpClientContext.Get("Email").Trim();
                     }
-
                     else
                     {
                         if (!string.IsNullOrEmpty(HttpClientContext.Get("uniqueDeviceId")))

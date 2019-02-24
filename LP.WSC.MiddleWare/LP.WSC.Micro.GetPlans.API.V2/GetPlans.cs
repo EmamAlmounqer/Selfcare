@@ -498,7 +498,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                             availableAllPlansVanity = GetAvailableAllPlans(MSISDN, bookedNumber.VanityLevelId.ToString(), ServiceTypeID, regId, out Code);
                             List<int> currentsListIDs = currents.CustomerServices.Where(x => !x.IsBonus && !x.IsBooster).Select(x => x.CurrentServiceID).ToList();
-                             List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
+                            List<int> plansVanityListIDs = availableAllPlansVanity.AvailablePlans.Select(x => x.ID).ToList();
                             if (!currentsListIDs.Except(plansVanityListIDs).Any())
                                 CurrentPlansResponseobj.PlanVanity = (int)bookedNumber.VanityLevelId;
                             else
@@ -518,7 +518,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
-                        
+
                         //foreach (var current in currents.CustomerServices)
                         //{
                         //    if (current.IsSocial)
@@ -527,7 +527,6 @@ namespace LP.WSC.Micro.GetPlans.API
                         //}
                         foreach (var planType in plantypes)
                         {
-
                             var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID /*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
                             if (currentplan.Count == 0)
                             {
@@ -535,6 +534,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             foreach (var subscription in currentplan)
                             {
+                                IsChangeBase = false;
                                 double Remaining = subscription.RemainingBalance;
                                 string RemainingUnit = string.Empty;
                                 double orignalSize = subscription.InitialBalance;
@@ -558,17 +558,10 @@ namespace LP.WSC.Micro.GetPlans.API
                                     orignalSize = ConvertMillisecondsToMinutes(subscription.InitialBalance);
                                 }
 
-                                if (subscription.ServiceStatus == eSubscriptionStatus.Active || subscription.ServiceStatus == eSubscriptionStatus.Failed)
+                                if (subscription.ServiceChargingType == eServiceChargingType.RenewableBundle || subscription.ServiceChargingType == eServiceChargingType.PAYG)
                                 {
-                                    if (subscription.IsBonus || subscription.IsBooster)
-                                    {
-                                        IsChangeBase = false;
-                                    }
-                                    else
-                                    {
-                                        IsChangeBase = true;
-                                        IsChangeBaseList.Add(subscription.CurrentServiceID);
-                                    }
+                                    IsChangeBase = true;
+                                    IsChangeBaseList.Add(subscription.CurrentServiceID);
                                 }
                                 CurrentPlansObj.Add(new SubscribedPlan
                                 {
@@ -583,7 +576,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     Value = string.IsNullOrEmpty(orignalSize.ToString()) ? subscription.InitialBalance : orignalSize,
                                     Price = (float)subscription.ServiceCost,
                                     ExpiryDate = subscription.ExpiresOn.ToWSCFormat(),
-                                    IsChangeBase = (IsPlanPaused == true) ? true : IsChangeBase,
+                                    IsChangeBase = IsChangeBase,
                                     isBooster = subscription.IsBooster,
                                     PriceVATExc = subscription.ServiceCostVATExc,
                                     VATPercentage = subscription.VATPercentage,
@@ -621,7 +614,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.PriceVATExc = AvailablePlans.PriceVATExc;
                                             subscriptionPlan.NextRenew.ChargingType = AvailablePlans.ChargingType;
                                             NextPlansList.Add(subscription.FutureServiceID);
-                                           
+
                                         }
                                         else
                                         {

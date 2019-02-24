@@ -36,3 +36,4 @@ D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\WCF.Validatio
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\bin\Debug\Documentation.xml
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
+D:\KSA_MVP\SCAPI\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache

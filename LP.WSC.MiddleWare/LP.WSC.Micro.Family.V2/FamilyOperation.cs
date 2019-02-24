@@ -779,11 +779,12 @@ namespace LP.WSC.Micro.Family.V2
                     var FatherMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID);
                     if (bookedNumberId != null && access != null)
                     {
-                        List<@params> param = new List<@params>();
-                        param.Add(new @params { key = "Amount", value = Amount.ToString() });
-                        param.Add(new @params { key = "MSISDN", value = MSISDN });
-                        param.Add(new @params { key = "FatherMSISDN", value = FatherMSISDN.BookedNumber });
+                        List<EventParam> param = new List<EventParam>();
+                        param.Add(new EventParam { Name = "Amount", Value = Amount.ToString() });
+                        param.Add(new EventParam { Name = "MSISDN", Value = MSISDN });
+                        param.Add(new EventParam { Name = "FatherMSISDN", Value = FatherMSISDN.BookedNumber });
 
+                        HttpClientContext.Add("AlternativeEmail", FatherMSISDN.Email);
                         HttpClientContext.Add("RequestTopUP", param);
                         result.Response = validationMsg[ResponseCode.Success].Result;
                     }

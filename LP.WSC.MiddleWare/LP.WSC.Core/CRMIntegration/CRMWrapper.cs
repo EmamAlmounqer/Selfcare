@@ -292,40 +292,43 @@ namespace LP.WSC.Core.CRMIntegration
 
         public static CRMFlowStatusResponse CRMFlowStatus(CRMFlowStatusRequest oCRMFlowStatus)
         {
+
             CRMFlowStatusResponse oCRMFlowStatusResponse = new CRMFlowStatusResponse();
-            HttpClient client = new HttpClient(new CRMHandler());
-            try
+            if (!string.IsNullOrEmpty(oCRMFlowStatus.contactid))
             {
-                client.BaseAddress = new Uri(_baseAddress);
-                client.DefaultRequestHeaders.Accept.Clear();
-                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/UpdateOnboardingProcess");
+                HttpClient client = new HttpClient(new CRMHandler());
+                try
+                {
+                    client.BaseAddress = new Uri(_baseAddress);
+                    client.DefaultRequestHeaders.Accept.Clear();
+                    client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                    HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/UpdateOnboardingProcess");
 
-                var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
-                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+                    var JsonObjDMSDocument = JsonConvert.SerializeObject(oCRMFlowStatus);
+                    request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
-                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
-                if (response.IsSuccessStatusCode)
-                {
-                    var result = response.Content.ReadAsStringAsync().Result;
-                    oCRMFlowStatusResponse = JsonConvert.DeserializeObject<CRMFlowStatusResponse>(result);
+                    HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                    if (response.IsSuccessStatusCode)
+                    {
+                        var result = response.Content.ReadAsStringAsync().Result;
+                        oCRMFlowStatusResponse = JsonConvert.DeserializeObject<CRMFlowStatusResponse>(result);
+                    }
+                    else
+                    {
+                        PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CRMFlowStatus, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "StatusCode: " + response.StatusCode, response);
+                    }
+                    if (oCRMFlowStatusResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ErrorCode: " + oCRMFlowStatusResponse.StatusCode + " message: " + oCRMFlowStatusResponse.Status, response);
+                    }
                 }
-                else
+                catch (Exception ex)
                 {
-                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CRMFlowStatus, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "StatusCode: " + response.StatusCode, response);
-                }
-                if (oCRMFlowStatusResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
-                {
-                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ErrorCode: " + oCRMFlowStatusResponse.StatusCode + " message: " + oCRMFlowStatusResponse.Status, response);
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CRMFlowStatus, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ex: " + ex);
                 }
             }
-            catch (Exception ex)
-            {
-                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_CRMFlowStatus, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
-                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CRMFlowStatus", "ex: " + ex);
-            }
-
             return oCRMFlowStatusResponse;
         }
 

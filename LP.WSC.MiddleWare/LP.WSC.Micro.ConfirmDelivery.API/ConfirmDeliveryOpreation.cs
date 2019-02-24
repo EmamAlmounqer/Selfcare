@@ -6,6 +6,7 @@ using LP.WSC.Micro.DataContract.NBO.ConfirmDelivery;
 using LP.WSC.Core.SessionsManagement;
 using LP.WSC.DataAccess;
 using System.ServiceModel.Web;
+using System.Configuration;
 
 namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
 {
@@ -38,10 +39,16 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                         {
                             Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
                             if (user != null && !string.IsNullOrEmpty(user.DeviceId))
+                            {
                                 DeviceId = user.DeviceId;
+                                string CRMDelieveryRequested = ConfigurationManager.AppSettings["CRMDeliveryRequested_Type"];
+                                LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
+                                LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = user.CustomerID, description = "longitude" + " " + longitude + " latitude" + " " + latitude + " navigationInstruction" + " " + navigationInstruction, customerjourneystatus = CRMDelieveryRequested, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                            }
                         }
                     }
                     HttpClientContext.Add("uniqueDeviceId", Email);
+
                     return Response;
                 }
                 else if (Response_Code == "-3")

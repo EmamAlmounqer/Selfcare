@@ -24,7 +24,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
             {
                 regId = int.Parse(ClientContext.Instance["RegId"]);
                 int responseCode = -1;
-                // Result = HomeNotificationsObj.GetHomeNotifications(regId, out responseCode);
+                Result = HomeNotificationsObj.GetHomeNotifications(regId, out responseCode);
                 if (responseCode == 0)
                 {
                     Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -99,7 +99,8 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         Title = request.Title,
                         SubTitle = request.SubTitle,
                         OtherText = request.OtherText,
-                        Type = request.Type
+                        Type = request.Type,
+                        HomeScreenNotificationButton = new List<HomeScreenNotificationButton>()
 
                     };
                     if (request.Buttons != null && request.Buttons.Count > 0)
@@ -113,6 +114,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                                 Screen = button.Screen,
                                 Text = button.Text,
                             };
+                            obj.HomeScreenNotificationButton.Add(dbButton);
                         }
 
                         db.RegistrationHomeScreenNotification.Add(obj);
@@ -120,7 +122,10 @@ namespace LP.WSC.Micro.HomeNotifications.API
                     }
                 }
             }
-            return new booleanResult { Response = new ResponseResult { Code = 0, IsSuccess = true, SuccessMessage = "Success" } };
+            return new booleanResult
+            {
+                Response = new ResponseResult { Code = 0, IsSuccess = true, SuccessMessage = "Success" }
+            };
 
 
 

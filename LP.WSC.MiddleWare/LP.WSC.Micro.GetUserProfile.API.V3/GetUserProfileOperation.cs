@@ -53,8 +53,8 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                 using (WSCEntities db = new WSCEntities())
                 {
                     var user = db.Registration.Where(z => (z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) || z.ID == regId) && z.IsActive == true).FirstOrDefault();
-                   
-                   
+
+
                     List<DataAccess.FlowStatusFlags> flowStatusFlags = db.FlowStatusFlags.ToList();
                     if (user != null)
                     {
@@ -106,7 +106,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 userdata.CardExpiryDate = Convert.ToDateTime(creditcardregistrationresponse.ExpiryDate).ToUniversalTime().ToString("dd-MM-yyyy HH:mm:ss");
                                 using (POPlanServices POPlanServices = new POPlanServices())
                                 {
-                                    userdata.force_3ds = POPlanServices.IsCardPriority(POPlanServices.GetProductCode(regId)) ? creditcardregistrationresponse.CreditCardBlockedMethodID != 0 ? true : false : false;
+                                    userdata.force_3ds = bool.Parse(Force_3ds);//POPlanServices.IsCardPriority(POPlanServices.GetProductCode(regId)) ? creditcardregistrationresponse.CreditCardBlockedMethodID != 0 ? true : false : false;
                                 }
                             }
                         }
@@ -158,7 +158,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 //}
                                 //else
                                 //{
-                                    userdata.RefererCode = user?.PromoCode?.Code;
+                                userdata.RefererCode = user?.PromoCode?.Code;
                                 //}
                                 if (user.ScheduledActionDate != null)
                                 {
