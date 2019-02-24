@@ -174,8 +174,11 @@ namespace LP.WSC.Micro.PaymentManagement.API
                                 CheckPaymentDate = DateTime.Now,
                                 Amount = sim.Allowance
                             };
+
                             db.OneTimeRechargeByCardLog.Add(oneTimeRecharge);
                         }
+                        Booked_Numbers paidNumber = db.Booked_Numbers.Where(n => n.BookedNumber == sim.MSISDN && n.ReservationStatus == 1 && n.BookingStatus == 0).FirstOrDefault();
+                        paidNumber.ServicePayment = servicePayment;
                     }
                     db.SaveChanges();
 

@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.GetPlans.API
                     responseCode = resultCode.ErrorCode;
                     bool islastrenewalfailed = nextrenewaldetails.CurrentPlansStatus == eSubscriptionStatus.Failed || nextrenewaldetails.CardPaymentSupport == eCardPaymentSupport.OfflineNotSupported ? true : false;
                     bool isLastPaymentFailedDueToNonRecurringCard = nextrenewaldetails.CardPaymentSupport == eCardPaymentSupport.OfflineNotSupported ? true : false;
-                    bool IsPlanPaused = nextrenewaldetails.CurrentPlansStatus == eSubscriptionStatus.Hibernated ? true : false;
+                    bool IsPlanPaused = nextrenewaldetails.IsPaused == true ? true : false;
                     if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                     {
 
