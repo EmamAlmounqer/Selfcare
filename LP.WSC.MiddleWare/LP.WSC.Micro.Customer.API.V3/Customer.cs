@@ -141,14 +141,19 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.IsPrimary = number.IsPrimary;
                         numberwithfamilyDetails.productcategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value;
                         numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
-                        numberwithfamilyDetails.Token = registrationForAll.TrackingToken;
-                        if (number.DeviceIdentifier != null && number.DeviceIdentifier != "")
+                        if (numberwithfamilyDetails.productCode == 3)
                         {
-                            numberwithfamilyDetails.deviceIdentifier =number.DeviceIdentifier;
-                        }
-                        else
-                        {
-                            numberwithfamilyDetails.deviceIdentifier = "";
+                            
+                            if (number.DeviceIdentifier != null && number.DeviceIdentifier != "")
+                            {
+                                numberwithfamilyDetails.deviceIdentifier = number.DeviceIdentifier;
+                                numberwithfamilyDetails.Token = registrationForAll.TrackingToken;
+                            }
+                            else
+                            {
+                                numberwithfamilyDetails.deviceIdentifier = null;
+                                numberwithfamilyDetails.Token = null;
+                            }
                         }
                         Numbers.Add(numberwithfamilyDetails);
 

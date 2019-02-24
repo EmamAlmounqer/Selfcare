@@ -1202,13 +1202,13 @@ namespace LP.WSC.Core.Utilites
                                     //    flowStatusFlags.Add(item.FlagsName, true);
                                     //else
                                     //    flowStatusFlags.Add(item.FlagsName, false);
-                                    if (IoTnumber.ServicePayment.Status == (int)PaymentStatus.PaymentConfirmed)
+                                    if (IoTnumber.ServicePayment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
                                         if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
                                                 && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) >= 1)))
-                                            flowStatusFlags.Add(item.FlagsName, true);
-                                        else
-                                            flowStatusFlags.Add(item.FlagsName, false);
+                                        flowStatusFlags.Add(item.FlagsName, true);
+                                    else
+                                        flowStatusFlags.Add(item.FlagsName, false);
 
                                     }
                                     else
@@ -1239,7 +1239,7 @@ namespace LP.WSC.Core.Utilites
                                 break;
 
                             case (int)FlowStatusFlags.HasPendingFamilyReservation:
-                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now) || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
+                                if (db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.initial && p.BookingExpiryDate > DateTime.Now && p.ProductCode!="3") || db.Access.Any(p => p.RegID == RegId && p.Booked_Numbers.ReservationStatus == (int)ReservationType.initial && p.Booked_Numbers.BookingExpiryDate > DateTime.Now))
                                     flowStatusFlags.Add(item.FlagsName, true);
                                 else
                                     flowStatusFlags.Add(item.FlagsName, false);

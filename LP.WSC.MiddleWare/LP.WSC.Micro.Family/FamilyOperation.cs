@@ -590,6 +590,7 @@ namespace LP.WSC.Micro.Family
 
                             else
                             {
+                                
                                 result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
 
                             }

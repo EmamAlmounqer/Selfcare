@@ -315,7 +315,7 @@ namespace LP.WSC.Micro.Termination.API
             ResultCode resultcode = null;
             using (POPlanServices client = new POPlanServices())
             {
-                client.ApplyCustomerPlansScheduleStatus(MSISDN, eAutoRenewalScheduledActions.Suspend, null, 0, out resultcode);
+                client.ApplyCustomerPlansScheduleStatus(MSISDN, Core.POPlanServices.eAutoRenewalScheduledActions.Suspend, null, 0, out resultcode);
                 if (resultcode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     return true;
@@ -338,7 +338,7 @@ namespace LP.WSC.Micro.Termination.API
             ResultCode resultcode = null;
             using (POPlanServices client = new POPlanServices())
             {
-                client.ApplyCustomerPlansScheduleStatus(MSISDN, eAutoRenewalScheduledActions.CancelSchedule, null, 0, out resultcode);
+                client.ApplyCustomerPlansScheduleStatus(MSISDN, Core.POPlanServices.eAutoRenewalScheduledActions.CancelSchedule, null, 0, out resultcode);
                 if (resultcode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     return resultcode;

@@ -157,6 +157,8 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                 };
                                 db.Threshold.Add(objThreshold);
                                 db.SaveChanges();
+                                response = 0;
+                                return true;
                                 //int result = NobillCustomerDetails.AddCustomerService(MSISDN, "CS.LBT_Ctr");
                                 //if (result == 0)
                                 //{
@@ -744,7 +746,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID && x.RegID == FatherRegidInt);
                 if ((Booked_Numbers != null && access != null) || (Booked_Numbers != null && RegId == FatherRegidInt))
                 {
-                    var _threshold = db.Threshold.FirstOrDefault(x => x.RegId == RegId && x.IsActive == 1);
+                    var _threshold = db.Threshold.FirstOrDefault(x => x.RegId == RegId && x.IsActive==1 && x.TypeID==3 );
                     if (_threshold != null)
                     {
                         resultFinal = new Scheduled()

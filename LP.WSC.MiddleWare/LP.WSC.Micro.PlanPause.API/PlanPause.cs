@@ -305,7 +305,7 @@ namespace LP.WSC.Micro.PlanPause.API
             Core.POPlanServices.ResultCode resultcode = null;
             using (POPlanServices client = new POPlanServices())
             {
-                client.ApplyCustomerPlansScheduleStatus(MSISDN, eAutoRenewalScheduledActions.Hibernate, autoCancelDate, 0, out resultcode);
+                client.ApplyCustomerPlansScheduleStatus(MSISDN, Core.POPlanServices.eAutoRenewalScheduledActions.Hibernate, autoCancelDate, 0, out resultcode);
                 if (resultcode.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return true;
@@ -323,7 +323,7 @@ namespace LP.WSC.Micro.PlanPause.API
             Core.POPlanServices.ResultCode resultcode = null;
             using (POPlanServices client = new POPlanServices())
             {
-                client.ApplyCustomerPlansScheduleStatus(MSISDN, eAutoRenewalScheduledActions.Hibernate, null, 0, out resultcode);
+                client.ApplyCustomerPlansScheduleStatus(MSISDN, Core.POPlanServices.eAutoRenewalScheduledActions.Hibernate, null, 0, out resultcode);
                 if (resultcode.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return true;
@@ -341,7 +341,7 @@ namespace LP.WSC.Micro.PlanPause.API
             Core.POPlanServices.ResultCode resultcode = null;
             using (POPlanServices client = new POPlanServices())
             {
-                client.ApplyCustomerPlansScheduleStatus(MSISDN, eAutoRenewalScheduledActions.CancelSchedule, DateTime.Now, 0, out resultcode);
+                client.ApplyCustomerPlansScheduleStatus(MSISDN, Core.POPlanServices.eAutoRenewalScheduledActions.CancelSchedule, DateTime.Now, 0, out resultcode);
                 if (resultcode.MessageDetails == ResultCodeStatus.Success.ToString())
                 {
                     return true;
