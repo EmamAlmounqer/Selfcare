@@ -479,7 +479,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
 
         [Route("ValidateVerificationCode")]
         [HttpPost]
-        public booleanResult ValidateVerificationCode(string code/*, string email*/)
+        public booleanResult ValidateVerificationCode(string code, string MSISDNOrEmail)
         {
             string Email = string.Empty;
             booleanResult returnParam = new booleanResult();
@@ -494,7 +494,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                 {
                     using (PasswordOperation wscOperation = new PasswordOperation())
                     {
-                        returnParam.Response = wscOperation.ValidateVerificationCode(code/*, email*/);
+                        returnParam.Response = wscOperation.ValidateVerificationCode(code, MSISDNOrEmail);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ValidateVerificationCode");
                         //return returnParam;

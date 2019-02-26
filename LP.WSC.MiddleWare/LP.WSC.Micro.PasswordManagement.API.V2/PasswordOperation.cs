@@ -174,9 +174,9 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             return (new ValidationMsg())[ResponseCode.Success].Result;
         }
 
-        internal ResponseResult SetPassword( string MSISDNOrEmail, string code, string newPassword, string lang)
+        internal ResponseResult SetPassword(string MSISDNOrEmail, string code, string newPassword, string lang)
         {
-            string _MSISDNOrEmail="";
+            string _MSISDNOrEmail = "";
             string ChannelID = "";
             DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
             if ((string)HttpClientContext.Get("ChannelID")/*(System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ != null)
@@ -201,7 +201,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                 }
                 else { _MSISDNOrEmail = MSISDNOrEmail; }
 
-               
+
 
                 Registration registration = db.Registration.FirstOrDefault(p => p.Email.Equals(_MSISDNOrEmail, StringComparison.CurrentCultureIgnoreCase));
                 if (registration != null)
@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                             return (new ValidationMsg())[ResponseCode.RegPasswordInvalid].Result;
                         }
                     }
-                    Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword).OrderByDescending(p => p.ID).FirstOrDefault();
+                    Verification verficationTbl = registration.Verification.Where(p => p.MonitoredProcessID == (int)MonitoredProcesses.resetPassword || p.MonitoredProcessID == (int)MonitoredProcesses.ResetPasswordOTP).OrderByDescending(p => p.ID).FirstOrDefault();
                     if (verficationTbl != null)
                     {
                         if (verficationTbl.Code == code)
@@ -637,7 +637,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
             return result;
         }
 
-        public ResponseResult ResetPasswordOTP(string MSISDNOrEmail )
+        public ResponseResult ResetPasswordOTP(string MSISDNOrEmail)
         {
             string _MSISDNOrEmail;
             using (WSCEntities db = new WSCEntities())
@@ -656,7 +656,8 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     }
                     _MSISDNOrEmail = MSISDNEmail.Email;
                 }
-                else {
+                else
+                {
                     _MSISDNOrEmail = MSISDNOrEmail;
                 }
                 int regId;
@@ -664,9 +665,9 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                 ResponseResult Response = new ResponseResult();
                 // var user1 = db.Booked_Numbers.FirstOrDefault(z => z.BookedNumber.Equals(MSISDN) && z.ReservationStatus == 3);
                 var user = db.Registration.FirstOrDefault(y => y.Email == _MSISDNOrEmail);
-                
+
                 var PrimaryNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == _MSISDNOrEmail && x.RegId == user.ID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
-                if (PrimaryNumber==null)
+                if (PrimaryNumber == null)
                 {
                     return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
                 }

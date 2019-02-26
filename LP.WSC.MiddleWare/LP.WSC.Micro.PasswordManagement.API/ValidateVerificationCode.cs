@@ -11,7 +11,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
 {
     public class ValidateVerificationCode
     {
-        public booleanResult ValidateVerificationCode1(string code, string email)
+        public booleanResult ValidateVerificationCode1(string code, string MSISDNOrEmail)
         {
             string Email = string.Empty;
             booleanResult returnParam = new booleanResult();
@@ -25,7 +25,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 {
                     using (PasswordOperation wscOperation = new PasswordOperation())
                     {
-                        returnParam.Response = wscOperation.ValidateVerificationCode(code, email);
+                        returnParam.Response = wscOperation.ValidateVerificationCode(code, MSISDNOrEmail);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ValidateVerificationCode");
                         return returnParam;
