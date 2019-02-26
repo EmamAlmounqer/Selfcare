@@ -12,6 +12,8 @@ using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.Core.PlanServices;
 using LP.WSC.Core.POPlanServices;
 using System.Collections.ObjectModel;
+using System.Configuration;
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.GetUserProfile.API.V2
 {
@@ -113,7 +115,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                                 userdata.gender = customerData.Data.gender;
                                 if (customerData?.Data?.VATDetails?.TRN != null)
                                 {
-                                    userdata.VATDetails = new VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
+                                    userdata.VATDetails = new DataContract.GetUserProfile.VATDetails { CompanyAddress = customerData?.Data?.VATDetails?.Address1, CompanyName = customerData?.Data?.VATDetails?.CompanyName, TaxRegistrationNumber = customerData?.Data?.VATDetails?.TRN };
                                 }
                                 userdata.IsUnderRecurringPaymentAge = !string.IsNullOrEmpty(customerData.Data?.birthdate) ? CommonUtilites.CustomerIsUnderage(customerData.Data?.birthdate) : false;
                                 if (customerData.Data.idtype != null)
@@ -340,6 +342,24 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         {
                             HttpClientContext.Add("iscreditcardskipped", value);
                             HttpClientContext.Add("ResponseCode", "CreditCardSkipped_" + (value == true ? "Set" : "UnSet"));
+                        }
+
+                        if (flagCode.ToLower() == "chose_delivery_option" && value == true)
+                        {
+                            ServicePayment payemnt = db.ServicePayment.FirstOrDefault(p => p.RegId == regId && p.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed);
+                            UserCreditCard card = db.UserCreditCard.FirstOrDefault(c => c.RegID == regId && c.IsActive);
+                            Registration user = db.Registration.FirstOrDefault(r => r.ID == regId && r.IsActive);
+                            string CRMCreditCardRegistration = ConfigurationManager.AppSettings["CRMCreditCardRegistration"];
+                            string CRMPaymentMethod = ConfigurationManager.AppSettings["CRMPaymentMethod"];
+                            if (card != null)
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMCreditCardRegistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "Yes" });
+                            else
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMCreditCardRegistration, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "No" });
+                            if (payemnt != null)
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "Credit Card" });
+                            else
+                                CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPaymentMethod, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "Pay At Store" });
+
                         }
 
                         return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };

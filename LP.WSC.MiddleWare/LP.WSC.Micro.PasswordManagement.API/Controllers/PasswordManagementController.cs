@@ -112,7 +112,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                         returnParam.Response = wscOperation.SendResetPasswordEmail(email);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SendResetPasswordEmail");
-                      //  return returnParam;
+                        //  return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -187,7 +187,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                         returnParam.Response = wscOperation.SendVerificationCode(email);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SendVerificationCode");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -262,7 +262,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                         returnParam.Response = wscOperation.SendVerificationCodeForVVIPCustomer(email);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "SendVerificationCodeForVVIPCustomer");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -420,7 +420,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                         returnParam.Response = wscOperation.VerifyPassword(Password);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "VerifyPassword");
-                       // return returnParam;
+                        // return returnParam;
                     }
                 }
                 catch (FaultException ex)
@@ -479,7 +479,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
 
         [Route("ValidateVerificationCode")]
         [HttpPost]
-        public booleanResult ValidateVerificationCode(string code, string email)
+        public booleanResult ValidateVerificationCode(string code/*, string email*/)
         {
             string Email = string.Empty;
             booleanResult returnParam = new booleanResult();
@@ -494,7 +494,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                 {
                     using (PasswordOperation wscOperation = new PasswordOperation())
                     {
-                        returnParam.Response = wscOperation.ValidateVerificationCode(code, email);
+                        returnParam.Response = wscOperation.ValidateVerificationCode(code/*, email*/);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "ValidateVerificationCode");
                         //return returnParam;
@@ -552,7 +552,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.Controllers
                     return returnParam;
                 }
 
-               
+
             }
         }
 

@@ -385,11 +385,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
-            POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            //POPlanServices client = new POPlanServices();
+            //List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["VirginDigital"] = "true";
-            productList = client.GetProducts(null);
+            //productList = client.GetProducts(null);
             HttpClientContext.Add("BookedNumber", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
             Booked_Numbers booked_numbers = new Booked_Numbers();

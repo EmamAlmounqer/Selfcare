@@ -17,11 +17,13 @@ using Newtonsoft.Json.Linq;
 using VMKSAWSCWindowsHost;
 using RestSharp;
 using Newtonsoft.Json;
+using LP.WSC.Core.CRMIntegration;
+
 namespace LP.WSC.WindowsHost
 {
     internal class NumberBooking : LP.Core.Utilities.IO.FileSystemWatcherService
     {
-        
+
         private string ReservationCustomerNumber = ConfigurationManager.AppSettings.Get("RESERVATION_CUSTOMERNO");
         protected override string ServiceConfigurationName
         {
@@ -58,7 +60,7 @@ namespace LP.WSC.WindowsHost
                             x =>
                                 x.BookingExpiryDate < DateTime.Now &&
                                (x.ReservationStatus == (int)ReservationType.initial ||
-                               x.ReservationStatus == (int)ReservationType.InitialToChangeNumber||
+                               x.ReservationStatus == (int)ReservationType.InitialToChangeNumber ||
                                x.ReservationStatus == (int)ReservationType.MNPInitial
                               || x.ReservationStatus == (int)ReservationType.commit
                ) &&
@@ -173,15 +175,19 @@ namespace LP.WSC.WindowsHost
                         bool IsSendEmailNeeded = (number.ReservationStatus == (int)ReservationType.commit || number.ReservationStatus == (int)ReservationType.CommitedWaitingPayment);
                         number.ReservationStatus = (int)ReservationType.autoCancel;
                         number.CancelReservationTime = DateTime.Now;
-                      //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
+                        //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
                         context.SaveChanges();
-                       // elapsed = sw.Elapsed;
+                        string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
+                        if (number.Registration.CustomerID != null)
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
+
+                        // elapsed = sw.Elapsed;
                         //LPLogger.Information("MSISDN=" + BookedMSISDN1 +"Update Status Call:" + elapsed.ToString());
                         if (IsSendEmailNeeded) UnSubscribeEmail(number);
                     }
                     catch (Exception ex)
                     {
-                        LPLogger.Information("MSISDN=" + BookedMSISDN1 + "ex = "+ex.ToString());
+                        LPLogger.Information("MSISDN=" + BookedMSISDN1 + "ex = " + ex.ToString());
                         responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
                     }
                 }
@@ -199,13 +205,18 @@ namespace LP.WSC.WindowsHost
             Booked_Numbers activeNumber = null;
             if (bookedNumberLatest.ReservationStatus == (int)ReservationType.MNPInitial || bookedNumberLatest.ReservationStatus == (int)ReservationType.InitialToChangeNumber)
             {
-               activeNumber = context.Booked_Numbers.FirstOrDefault(p =>p.RegId== bookedNumberLatest.RegId && (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1));
+                activeNumber = context.Booked_Numbers.FirstOrDefault(p => p.RegId == bookedNumberLatest.RegId && (p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1));
             }
             if (bookedNumberLatest.ReservationStatus == (int)ReservationType.MNPInitial)
             {
                 number.ReservationStatus = (int)ReservationType.autoCancel;
                 number.CancelReservationTime = DateTime.Now;
                 context.SaveChanges();
+
+                string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
+                if (number.Registration.CustomerID != null)
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
+
             }
             else if (bookedNumberLatest.ReservationStatus == number.ReservationStatus)
             {
@@ -231,9 +242,9 @@ namespace LP.WSC.WindowsHost
                         {
                             notification.CallNotification("CancelReservation", number.Email != "DC58BCCFFAE04B1DA89E76E05BAA54A2" ? number.Email : number.Registration.DeviceId);
                         }
-                    
+
                     }
-                    catch (Exception )
+                    catch (Exception)
                     {
                         responseCode = NumberBookingAPIs.ReserveSpecialNumber(ReservationCustomerNumber, number.BookedNumber);
                     }
@@ -258,7 +269,7 @@ namespace LP.WSC.WindowsHost
                             promoCode.Status = 1;
                             db.SaveChanges();
                             return true;
-                        }                  
+                        }
                         return true;
                     }
                     return false;
@@ -274,8 +285,8 @@ namespace LP.WSC.WindowsHost
             using (WSCEntities db = new WSCEntities())
             {
                 UserSelectedPlan userOldPlan = db.UserSelectedPlan.FirstOrDefault(p => p.RegId == registration.ID);
-                UserCreditCard usercreditcard= db.UserCreditCard.FirstOrDefault(p => p.RegID == registration.ID && p.IsActive);
-                if (userOldPlan != null && usercreditcard==null)
+                UserCreditCard usercreditcard = db.UserCreditCard.FirstOrDefault(p => p.RegID == registration.ID && p.IsActive);
+                if (userOldPlan != null && usercreditcard == null)
                 {
                     db.UserSelectedPlan.Remove(userOldPlan);
                     db.SaveChanges();
@@ -296,7 +307,7 @@ namespace LP.WSC.WindowsHost
         {
         }
 
-    
+
     }
 
 }

@@ -382,7 +382,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
             }
         }
 
-        internal ResponseResult ValidateVerificationCode(string code, string Email)
+        internal ResponseResult ValidateVerificationCode(string code/*, string Email*/)
         {
             ResponseResult responseResult = new ResponseResult();
             string email = null;
@@ -392,19 +392,19 @@ namespace LP.WSC.Micro.PasswordManagement.API
             }
             else
             {
-                using (var db = new WSCEntities())
-                {
-                    Registration reg = db.Registration.FirstOrDefault(p => p.Email == Email);
-                    if (reg != null)
-                    {
-                        email = reg.Email;
-                    }
-                    else
-                    {
-                        responseResult = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
-                        return responseResult;
-                    }
-                }
+                //using (var db = new WSCEntities())
+                //{
+                //    Registration reg = db.Registration.FirstOrDefault(p => p.Email == Email);
+                //    if (reg != null)
+                //    {
+                //        email = reg.Email;
+                //    }
+                //    else
+                //    {
+                //        responseResult = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                //        return responseResult;
+                //    }
+                //}
             }
             using (var db = new WSCEntities())
             {

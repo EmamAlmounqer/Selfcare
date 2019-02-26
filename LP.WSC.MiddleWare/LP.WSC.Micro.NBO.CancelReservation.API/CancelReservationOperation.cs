@@ -11,6 +11,9 @@ using LP.WSC.Core.Utilites;
 using System.ServiceModel.Web;
 using LP.WSC.Core;
 using System.Runtime.Remoting.Messaging;
+using System.Configuration;
+using LP.WSC.Core.CRMIntegration;
+
 namespace LP.WSC.Micro.NBO.CancelReservation.API
 {
     public class CancelReservationOperation : OperationBase
@@ -72,6 +75,8 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                         MNPNumber.ReservationStatus = (int)ReservationType.cancel;
                         MNPNumber.CancelReservationTime = DateTime.Now;
                         db.SaveChanges();
+
+
                     }
                 }
 
@@ -104,6 +109,10 @@ namespace LP.WSC.Micro.NBO.CancelReservation.API
                                 }
                                 UpdatePromoCode(number.PromotionID ?? 0);
                                 db.SaveChanges();
+
+                                string CRMNUmberCancellation = ConfigurationManager.AppSettings["CRMNUmberCancellation"];
+                                if (user.CustomerID != null)
+                                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMNUmberCancellation, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + number.BookedNumber });
                             }
                             catch (Exception ex)
                             {

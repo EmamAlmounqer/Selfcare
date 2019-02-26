@@ -100,7 +100,6 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistory(creditCardIDs, number.CRMAccountID, FromDate, ToDate))
             {
-
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
                     LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();

@@ -364,11 +364,24 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             booked_numbers.ReservationStatus = (int)ReservationType.commit;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
             db.SaveChanges();
-            HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-            if (booked_numbers.ProductCode == "3")
+
+            string notificationResponse = "8";
+
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                HttpClientContext.Add("ResponseCode", "IoT");
+                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductCode.ToString() == booked_numbers.ProductCode);
+                if (product != null && product.ProductAttributes != null)
+                {
+                    if (product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory") != null)
+                        notificationResponse = product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory").Value;
+                }
             }
+            HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+            //if (booked_numbers.ProductCode == "3")
+            //{
+            HttpClientContext.Add("ResponseCode", notificationResponse);
+            //}
             //if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
             //    HttpClientContext.Add("uniqueDeviceId", WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
             //else

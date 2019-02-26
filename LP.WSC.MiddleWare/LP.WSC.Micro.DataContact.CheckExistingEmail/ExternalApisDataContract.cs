@@ -239,7 +239,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         Terminate = 3,
         [EnumMember]
         Suspend = 4,
-        
+
     }
 
     [Serializable]
@@ -1093,7 +1093,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [DataMember]
         public decimal Price { get; set; }
 
-       
+
 
 
     }
@@ -1111,18 +1111,18 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
-    public class CustomerOnbordingJourney: ReturnResponse
+    public class CustomerOnbordingJourney : ReturnResponse
     {
         [DataMember]
         public string OnBoardingStatus { set; get; }
         [DataMember]
         public string OnBoardingType { set; get; }
         [DataMember]
-        public List<PrimaryAccountDetails>  PrimaryAccountDetails { set; get; }
+        public List<PrimaryAccountDetails> PrimaryAccountDetails { set; get; }
         [DataMember]
         public string OnboardingChannel { set; get; }
         [DataMember]
-         public List<VanityDetailsResponse> VanityDetails { set; get; }
+        public List<VanityDetailsResponse> VanityDetails { set; get; }
         [DataMember]
         public string SelectedPlan { set; get; }
         [DataMember]
@@ -1182,9 +1182,28 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         #endregion Public Properties
     }
 
+
     [Serializable]
     [DataContract]
-    public class VanityDetailsResponse 
+    public class ValidateAndRegisterFMRequest
+    {
+        [DataMember]
+        public string MainAccountEmail { set; get; }
+        [DataMember]
+        public string AccountType { set; get; }
+        [DataMember]
+        public string SubAccountEmail { set; get; }
+        [DataMember]
+        public string TagName { set; get; }
+        [DataMember]
+        public decimal AllowanceAmount { set; get; }
+        [DataMember]
+        public bool IsMonthlyAllowance { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class VanityDetailsResponse
     {
         [DataMember]
         public List<VanityDetailsData> VanityDetailsDataContracts { set; get; }
@@ -1259,6 +1278,6 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     }
 
-    
+
 
 }
