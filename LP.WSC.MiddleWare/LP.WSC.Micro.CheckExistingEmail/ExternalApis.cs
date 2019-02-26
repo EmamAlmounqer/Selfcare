@@ -3953,7 +3953,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         //        if(bookedNumberDetails!=null)
         //        {
-                    
+
         //            _CustomerOnbordingJourney.OnBoardingType = Enum.GetName(typeof(OnBoardingTypeStatus), bookedNumberDetails.ProductCode).ToString();
         //            if (Enum.GetName(typeof(OnBoardingTypeStatus), bookedNumberDetails.ProductCode).ToString() == "Family")
         //            {
@@ -4001,7 +4001,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         //                            vanity.Plans.Add(promotion);
         //                        }
-                               
+
         //                    }
 
 
@@ -4030,6 +4030,132 @@ namespace LP.WSC.Micro.ExternalApis
         //    }
 
         //}
+
+        //public ValidateAndRegistFm ValidatAndRegistFM(string parentEmail, string type, string FMEmail, double Topup, double autotopup, out int responseCode)
+        //{
+        //    string MSISDN = string.Empty;
+        //    Registration reg = new Registration();
+        //    POPlanServices client = new POPlanServices();
+        //    List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+        //    Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+        //    Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+        //    ValidateAndRegistFm ValidatAndRegistFMobj = new ValidateAndRegistFm();
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == parentEmail & x.IsActive);
+        //        if (UserReg != null)
+        //        { 
+        //        var UserBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == UserReg.ID && x.ReservationStatus == 3 && x.BookingStatus == 1);
+
+        //            if (UserBookedNumber==null)
+        //            {
+        //                responseCode = -6;
+        //                return ValidatAndRegistFMobj;
+        //            }
+
+        //            if (type.ToLower() == "family")
+        //            {
+        //                if (parentEmail== FMEmail)
+        //                {
+        //                    type = "family_same_email_onboarding";
+        //                }
+        //                else
+        //                {
+        //                    type = "family_new_email_onboarding";
+        //                }
+        //            }
+        //            else
+        //            {
+        //                type = "iot_onboarding";
+        //            }
+        //            dicSelectorConfig["OnBoardingSubflowName"] = type;
+        //            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+        //            int RegId= UserReg.ID;
+        //            if(type == "family_new_email_onboarding")
+        //            {
+        //                var CheckExistingEmail =  db.Registration.Where(z => z.Email.Equals(FMEmail, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+
+        //                if (CheckExistingEmail == null)
+        //                {
+        //                    reg = new Registration()
+        //                    {
+        //                        Email = FMEmail,
+        //                        AcountStatus = (int)StatusCode.RegisteredInWSC,
+        //                        DateTime = DateTime.Now,
+        //                        IsActive = true,
+        //                        ChannelID = GetCustomerChannel(parentEmail),
+        //                        ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+
+        //                    };
+
+        //                    reg.CustomerID = UserReg.CustomerID;
+        //                    db.Registration.Add(reg);
+        //                    db.SaveChanges();
+        //                    RegId = reg.ID;
+        //                }
+                       
+        //                var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == RegId && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
+        //                    if (bookednumber == null)
+        //                    {
+        //                        var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+        //                        if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+        //                        {
+        //                        if (numberCollection.Numbers[0].Value != null)
+        //                        {
+        //                            MSISDN = numberCollection.Numbers[0].Value;
+        //                            if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+        //                            DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+
+        //                            string bookingCode = BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+        //                            Booked_Numbers RandomNumbers = new Booked_Numbers();
+        //                            RandomNumbers.RegId = RegId;
+        //                            RandomNumbers.BookedNumber = MSISDN;
+        //                            RandomNumbers.ReservationTime = DateTime.Now;
+        //                            RandomNumbers.ReservationStatus = (int)ReservationType.commit;
+        //                            RandomNumbers.BookingStatus = 0;
+        //                            RandomNumbers.NumberBookingCode = bookingCode;
+        //                            RandomNumbers.BookingExpiryDate = InitialexpiryDate;
+        //                            RandomNumbers.Email = FMEmail;
+        //                            RandomNumbers.UserIP = "10.10.10.10";
+        //                            RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
+        //                            RandomNumbers.Language = "en";
+        //                            RandomNumbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+        //                            db.Booked_Numbers.Add(RandomNumbers);
+        //                            db.SaveChanges();
+        //                            responseCode = 0;
+        //                        }
+        //                        else
+        //                        {
+        //                            responseCode = -8;
+        //                            return ValidatAndRegistFMobj;
+        //                        }
+                                
+        //                    }
+
+
+
+
+
+
+        //                }
+        //                else
+        //                {
+        //                    responseCode = -7;
+        //                    return ValidatAndRegistFMobj;
+        //                }
+
+                    
+
+
+        //        }
+
+        //        else
+        //        {
+        //            responseCode = -5;
+        //            return ValidatAndRegistFMobj;
+        //        }
+        //    }
+        //}   
     }
 }
 
