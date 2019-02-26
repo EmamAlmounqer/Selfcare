@@ -64,8 +64,8 @@
     <Reference Include="Newtonsoft.Json, Version=11.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
       <HintPath>..\packages\Newtonsoft.Json.11.0.2\lib\net45\Newtonsoft.Json.dll</HintPath>
     </Reference>
-    <Reference Include="RestSharp, Version=106.3.1.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
-      <HintPath>..\packages\RestSharp.106.3.1\lib\net452\RestSharp.dll</HintPath>
+    <Reference Include="RestSharp, Version=106.6.7.0, Culture=neutral, PublicKeyToken=598062e77f915f75, processorArchitecture=MSIL">
+      <HintPath>..\packages\RestSharp.106.6.7\lib\net452\RestSharp.dll</HintPath>
     </Reference>
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
@@ -79,6 +79,10 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Http, Version=5.2.6.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>bin\System.Web.Http.dll</HintPath>
+    </Reference>
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Drawing" />
     <Reference Include="System.Web" />
@@ -473,6 +477,14 @@
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.Extras\LP.WSC.Micro.DataContract.Extras.csproj">
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract\LP.WSC.Micro.Family.DataContract.csproj">
+      <Project>{e3fc806e-c05b-47e5-b244-d049c8e4c73e}</Project>
+      <Name>LP.WSC.Micro.Family.DataContract</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.Family\LP.WSC.Micro.Family.csproj">
+      <Project>{6a870cb7-d18b-4b5c-8736-e0f9d6e87681}</Project>
+      <Name>LP.WSC.Micro.Family</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.ReserveNumbers-v2\LP.WSC.Micro.NBO.ReserveNumbers.csproj">
       <Project>{a5f01782-cbb8-498d-a048-6312a2fa2c78}</Project>

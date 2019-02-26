@@ -2233,17 +2233,17 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7107")]
         NoUpGradePlan,
 
-        //[Description("there is no Activated Number For This User")]
-        //[WSCEnumAttribute("-7108")]
-        //NoActivation,
+        [Description("there is no Activated Number For This User")]
+        [WSCEnumAttribute("-7108")]
+        NoActivation,
 
-        //[Description("FM Email Already Used")]
-        //[WSCEnumAttribute("-7108")]
-        //FMEmailExist,
+        [Description("FM Email Already Used")]
+        [WSCEnumAttribute("-7108")]
+        FMEmailExist,
 
-        //[Description("No Free Number To Reserve")]
-        //[WSCEnumAttribute("-7108")]
-        //NoFreeNumberToReserve,
+        [Description("No Free Number To Reserve")]
+        [WSCEnumAttribute("-7108")]
+        NoFreeNumberToReserve,
     }
 
     public class ValidationMsg
