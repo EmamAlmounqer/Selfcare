@@ -105,17 +105,17 @@ namespace LP.WSC.Micro.Register.API
                     string CRMBooking = ConfigurationManager.AppSettings["CRMOnboardingStatus_NumberBooking"];
                     string CRMPlans = ConfigurationManager.AppSettings["CRMOnboardingStatus_SelectedPlans"];
 
-                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == reg.ID && n.ReservationStatus == (int)ReservationType.initial && n.BookingExpiryDate > DateTime.Now).LastOrDefault();
-                    UserSelectedPlan plan = db.UserSelectedPlan.Where(p => p.RegId == reg.ID).LastOrDefault();
+                    Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == reg.ID && n.ReservationStatus == 1 && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                    UserSelectedPlan plan = db.UserSelectedPlan.Where(p => p.RegId == reg.ID).FirstOrDefault();
 
-                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.ID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Normal On-Boarding" });
-                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.ID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Normal On-Boarding" });
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = Channel });
                     if (number != null)
-                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.ID.ToString(), customerjourneystatus = CRMBooking, customerjourneystatusdate = number.ReservationTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Number: " + number.BookedNumber + ", Vanity: " + number.VanityLevels.Description });
+                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMBooking, customerjourneystatusdate = number.ReservationTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Number: " + number.BookedNumber + ", Vanity: " + number.VanityLevels.Description });
                     if (plan != null)
-                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.ID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
+                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = plan.CreationDate.ToString("dd/MM/yyyy HH:mm:ss"), description = plan.SubscriptionTypeIDs });
                     else
-                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.ID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "PAYG" });
+                        CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMPlans, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "PAYG" });
 
                     #endregion Update CRM Onboarding Status 
 

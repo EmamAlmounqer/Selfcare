@@ -155,11 +155,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             }
                             else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
                             {
+                                HttpClientContext.Add("ResponseCode", "InsufficientFunds");
                                 responseCode = -7;
                                 return false;
                             }
                             else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
                             {
+                                HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
                                 responseCode = -8;
                                 return false;
                             }
@@ -200,6 +202,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     }
                                     else
                                     {
+                                        //HttpClientContext.Add("ResponseCode", "TechnicalError");
                                         responseCode = 24;
                                     }
 
@@ -208,6 +211,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                                 else
                                 {
+                                    HttpClientContext.Add("ResponseCode", "TechnicalError");
                                     responseCode = 6;
                                     oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
                                     db.SaveChanges();
@@ -216,6 +220,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             }
                             catch (Exception ex)
                             {
+                                HttpClientContext.Add("ResponseCode", "TechnicalError");
                                 LPLogger.Error(ex.Message);
                                 responseCode = -1;
                                 result = false;
@@ -244,11 +249,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             }
                             else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.InsufficientFunds)
                             {
+                                HttpClientContext.Add("ResponseCode", "InsufficientFunds");
                                 responseCode = -7;
                                 return false;
                             }
                             else if (Convert.ToInt32(paymentresponse.NCERROR) == (int)ePaymentResponse.TransactionBlockedByFraud)
                             {
+                                HttpClientContext.Add("ResponseCode", "TransactionBlockedByFraud");
                                 responseCode = -8;
                                 return false;
                             }
@@ -289,6 +296,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     }
                                     else
                                     {
+                                        //HttpClientContext.Add("ResponseCode", "TechnicalError");
                                         responseCode = 24;
                                     }
 
@@ -297,6 +305,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
 
                                 else
                                 {
+                                    HttpClientContext.Add("ResponseCode", "TechnicalError");
                                     responseCode = 6;
                                     oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
                                     db.SaveChanges();
@@ -305,6 +314,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                             }
                             catch (Exception ex)
                             {
+                                HttpClientContext.Add("ResponseCode", "TechnicalError");
                                 LPLogger.Error(ex.Message);
                                 responseCode = -1;
                                 result = false;

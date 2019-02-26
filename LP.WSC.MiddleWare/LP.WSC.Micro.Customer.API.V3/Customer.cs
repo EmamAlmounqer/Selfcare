@@ -143,7 +143,6 @@ namespace LP.WSC.Micro.Customer.API
                         numberwithfamilyDetails.productCode = Int32.Parse(number.ProductCode);
                         if (numberwithfamilyDetails.productCode == 3)
                         {
-                            
                             if (number.DeviceIdentifier != null && number.DeviceIdentifier != "")
                             {
                                 numberwithfamilyDetails.deviceIdentifier = number.DeviceIdentifier;

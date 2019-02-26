@@ -18,6 +18,7 @@ using LP.WSC.Core.ExternalProductAPIs;
 using RestSharp;
 using Newtonsoft.Json;
 using System.Configuration;
+using LP.WSC.Core.CRMIntegration;
 
 namespace LP.WSC.Micro.Family.V2
 {
@@ -100,7 +101,7 @@ namespace LP.WSC.Micro.Family.V2
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                     request.AddParameter("MSISDN", CheckingNumbers.BookedNumber, ParameterType.QueryString);
-                    
+
 
                     response = client1.Execute(request);
 
@@ -143,6 +144,9 @@ namespace LP.WSC.Micro.Family.V2
                     //}
 
                     responseCode = Reserve(MSISDN, registrationTbl, Email, process, lang, db, true, out _bookingCode, out reservationDate);
+
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_" + process, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + MSISDN + " - Email: " + Email });
                     return true;
                 }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
@@ -167,6 +171,9 @@ namespace LP.WSC.Micro.Family.V2
                     }
 
                     responseCode = Reserve(MSISDN, registrationTbl, process, Email, lang, db, false, out _bookingCode, out reservationDate);
+
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_" + process, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + MSISDN + " - Email: " + Email });
                     HttpClientContext.Add("BookingCode", _bookingCode);
 
                     return true;
@@ -388,7 +395,7 @@ namespace LP.WSC.Micro.Family.V2
         {
 
             int responseCode = -1;
-           
+
             _bookingCode = string.Empty;
             ReservationDate = string.Empty;
             DateTime InitialexpiryDate;
@@ -439,7 +446,7 @@ namespace LP.WSC.Micro.Family.V2
                 else
                 {
                     process = "family_new_email_onboarding";
-                    }
+                }
             }
             else
             {
@@ -449,10 +456,10 @@ namespace LP.WSC.Micro.Family.V2
             POPlanServices client = new POPlanServices();
             List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
-           
+
             dicSelectorConfig["OnBoardingSubflowName"] = process;
             productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
-            
+
             Booked_Numbers booked_numbers = new Booked_Numbers();
             booked_numbers.RegId = registration.ID;
             booked_numbers.BookedNumber = MSISDN;
@@ -467,7 +474,7 @@ namespace LP.WSC.Micro.Family.V2
             booked_numbers.Language = lang;
             booked_numbers.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
             db.Booked_Numbers.Add(booked_numbers);
-           
+
             db.SaveChanges();
 
             var chickIfHavePrimaryNumber = db.Booked_Numbers.Any(x => x.RegId == registration.ID && x.IsPrimary == true && (x.ReservationStatus == 3 || x.ReservationStatus == 1));
@@ -492,7 +499,7 @@ namespace LP.WSC.Micro.Family.V2
                 dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
             }
 
-           
+
             if (int.Parse(accessRegid) != registration.ID)
             {
                 int booked_id = db.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.ReservationStatus == (int)ReservationType.initial).ID;
@@ -513,7 +520,7 @@ namespace LP.WSC.Micro.Family.V2
             //        AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true }, out resultCode);
             //        if (AvailableService.Count == 2)
             //        {
-                        
+
             //            List<int> subscriptionId = AvailableService.Select(x=>x.Id).ToList<int>();
             //            string subscriptionIds = string.Join<int>(",", subscriptionId);
             //            IRestResponse response = null;
@@ -528,7 +535,7 @@ namespace LP.WSC.Micro.Family.V2
             //            request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
             //            request.AddParameter("selectedSubscriptionTypeIDs", subscriptionIds, ParameterType.QueryString);
 
-                        
+
             //            response = clientSaveSelected.Execute(request);
 
             //            var responseResult = new { ErrorCode = "", ErrorMessage = "" };
@@ -537,8 +544,8 @@ namespace LP.WSC.Micro.Family.V2
             //        }
             //    }
             //}
-            
-                _bookingCode = booked_numbers.NumberBookingCode;
+
+            _bookingCode = booked_numbers.NumberBookingCode;
             ReservationDate = booked_numbers.ReservationTime.ToWSCFormat();
             return 0;
         }
@@ -712,7 +719,7 @@ namespace LP.WSC.Micro.Family.V2
                     request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
                     request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                     request.AddParameter("MSISDN", CheckingNumbers.BookedNumber, ParameterType.QueryString);
-                   
+
 
                     response = client1.Execute(request);
 
@@ -776,6 +783,10 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     responseCode = Reserve(MSISDN, registrationTbl, Email, process, "en", db, true, out _bookingCode, out ReservationDate, true);
                     bookedNumber = GetUserInitialBookedNumbers(regId);
+
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyRandomNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_" + process, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + MSISDN + " - Email: " + Email });
+
                     return true;
                 }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
@@ -801,6 +812,10 @@ namespace LP.WSC.Micro.Family.V2
                     HttpClientContext.Add("BookingCode", _bookingCode);
                     HttpClientContext.Add("BookedNumber", MSISDN);
                     bookedNumber = GetUserInitialBookedNumbers(registrationTbl.ID);
+
+                    string CRMFamilyNumberBooking = ConfigurationManager.AppSettings["CRMFamilyRandomNumberBooking"];
+                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = RegidByEmail.CustomerID.ToString(), customerjourneystatus = CRMFamilyNumberBooking + "_" + process, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN: " + MSISDN + " - Email: " + Email });
+
                     return true;
                 }
                 else
@@ -843,7 +858,7 @@ namespace LP.WSC.Micro.Family.V2
                     bookednumber.VanityLevelId = (int)bookednumbers.VanityLevelId;
                     bookednumber.MNPRecentStatus = (int)TransferStatus.noSubmitted;
                     bookednumber.ProductCode = bookednumbers.ProductCode;
-                    
+
 
                 }
             }

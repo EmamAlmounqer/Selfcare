@@ -30,7 +30,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         RandomNumberResponse GetRandomNumber(string email);
         [OperationContract]
-        booleanResult Redeemnumber(string MSISDN,string token, string deviceIdentifier);
+        booleanResult Redeemnumber(string MSISDN, string token, string deviceIdentifier);
         [OperationContract(Name = "Register")]
         RegisterResponse Register(string email, string ProductCode);
         [OperationContract]
@@ -161,8 +161,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         FatherAccountId GetFatherAccountId(string Email);
 
-        //[OperationContract]
-        //ValidateAndRegistFm ValidatAndRegistFM(string parentEmail, string type, string FMEmail, double Topup, double autotopup);
+        [OperationContract]
+        booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest Email);
 
     }
 }

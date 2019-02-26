@@ -140,6 +140,15 @@ namespace LP.WSC.Micro.ActivationSIM.API
                             db.SaveChanges();
                             CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
                             code = result;
+                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = bookedChildNumber.BookedNumber });
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = accessFather.TagName });
+
+                            HttpClientContext.Add("AlternativeEmail", bookedChildNumber.Registration.Email);
+                            HttpClientContext.Add("LostSimData", param);
+                            HttpClientContext.Add("ResponseCode", "Family");
+
                             return true;
                         }
                         LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
@@ -148,15 +157,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                         //readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
                         //else send notification
-                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = booked_numbers.BookedNumber });
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Name", Value = accessFather.TagName });
 
-                        HttpClientContext.Add("AlternativeEmail", bookedChildNumber.Registration.Email);
-                        HttpClientContext.Add("LostSimData", param);
-                        HttpClientContext.Add("ResponseCode", "Family");
-                        code = 0;
                         return true;
                     }
                     else
@@ -190,6 +191,17 @@ namespace LP.WSC.Micro.ActivationSIM.API
                                 db.SaveChanges();
                                 CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
                                 code = result;
+
+                                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = booked_numbers.BookedNumber });
+                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
+
+                                HttpClientContext.Add("AlternativeEmail", registration.Email);
+                                HttpClientContext.Add("LostSimData", param);
+                                HttpClientContext.Add("ResponseCode", "Normal");
+
+
                                 return true;
                             }
                             LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
@@ -198,14 +210,6 @@ namespace LP.WSC.Micro.ActivationSIM.API
                             //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                             //readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
                             //else send notification
-                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
-                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = booked_numbers.BookedNumber });
-                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Name", Value = booked_numbers.TagName });
-
-                            HttpClientContext.Add("AlternativeEmail", registration.Email);
-                            HttpClientContext.Add("LostSimData", param);
-                            HttpClientContext.Add("ResponseCode", "Normal");
 
                             return true;
                         }
@@ -223,7 +227,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         var access = db.Access.FirstOrDefault(x => x.BookedNumberID == booked_numbers.ID);
                         //var FatherBookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == access.RegID && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary);
                         var FatherRegistration = db.Registration.FirstOrDefault(p => p.ID == access.RegID);
-                       // var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
+                        // var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherBookedNumber.RegId);
 
                         //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                         //readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = FatherRegistration.CustomerID });
@@ -231,7 +235,7 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = FatherRegistration.Email });
                         param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = booked_numbers.BookedNumber });
-                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Name", Value = access.TagName });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = access.TagName });
 
                         HttpClientContext.Add("ResponseCode", "ChildToParent");
                         HttpClientContext.Add("AlternativeEmail", FatherRegistration.Email);

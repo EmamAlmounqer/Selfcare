@@ -385,11 +385,11 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 HttpClientContext.Add("BookedNumberExpiresWithin", System.Configuration.ConfigurationManager.AppSettings["BookedNumberExpiresWithin"] ?? string.Empty);
 
             }
-            POPlanServices client = new POPlanServices();
-            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            //POPlanServices client = new POPlanServices();
+            //List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Dictionary<string, string> customerDetails = new Dictionary<string, string>();
             customerDetails["VirginDigital"] = "true";
-            productList = client.GetProducts(null);
+            //productList = client.GetProducts(null);
             HttpClientContext.Add("BookedNumber", MSISDN);
             HttpClientContext.Add("uniqueDeviceId", registration?.DeviceId);
             Booked_Numbers booked_numbers = new Booked_Numbers();
@@ -405,8 +405,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             booked_numbers.VanityLevelId = numberResponse.Number.Category /*== (int)VanityLevelId.Bronze ? (int)VanityLevelId.Free : numberResponse.Number.Category*/;
             booked_numbers.Language = lang;
             booked_numbers.IsPrimary = true;
-            booked_numbers.ProductCode= "1";
-           
+            booked_numbers.ProductCode = "1";
+
             db.Booked_Numbers.Add(booked_numbers);
             booked_numbers.Registration.ProductCode = "1";
             db.SaveChanges();
@@ -415,7 +415,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             //    //ValidateVanityNumberWithPlans.POSavePlanForTheVanityNumber(registration.ProductCode, MSISDN, registration.ID, db, registration.DeviceId, true, CommonUtilites.GetVanityLevelsMapping(numberResponse.Number.Category));
             //}
             var SavedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == registration.ID && x.BookedNumberId == 0);
-            if(SavedPlan!=null)
+            if (SavedPlan != null)
             {
                 SavedPlan.BookedNumberId = booked_numbers.ID;
                 db.SaveChanges();
@@ -620,6 +620,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                 {
                     responseCode = Reserve(MSISDN, registrationTbl, Email, "en", db, true, out _bookingCode, out ReservationDate, true);
                     bookedNumber = GetUserInitialBookedNumbers(regId);
+                    HttpClientContext.Add("ResponseCode", "Reserve");
                     return true;
                 }
                 else if (!string.IsNullOrEmpty((string)HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/))
@@ -645,6 +646,7 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
                     HttpClientContext.Add("BookingCode", _bookingCode);
                     HttpClientContext.Add("BookedNumber", MSISDN);
                     bookedNumber = GetUserInitialBookedNumbers(registrationTbl.ID);
+                    HttpClientContext.Add("ResponseCode", "Reserve");
                     return true;
                 }
                 else

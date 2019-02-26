@@ -382,7 +382,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
             }
         }
 
-        internal ResponseResult ValidateVerificationCode(string code, string Email)
+        internal ResponseResult ValidateVerificationCode(string code, string MSISDNOrEmail)
         {
             ResponseResult responseResult = new ResponseResult();
             string email = null;
@@ -392,20 +392,30 @@ namespace LP.WSC.Micro.PasswordManagement.API
             }
             else
             {
+                string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
                 using (var db = new WSCEntities())
                 {
-                    Registration reg = db.Registration.FirstOrDefault(p => p.Email == Email);
-                    if (reg != null)
+                    if (MSISDNOrEmail.StartsWith(COUNTRY_CODE) || MSISDNOrEmail.StartsWith("05"))
                     {
-                        email = reg.Email;
+
+                        if (!MSISDNOrEmail.StartsWith(COUNTRY_CODE))
+                        {
+                            MSISDNOrEmail = CommonUtilites.AddCountryCodeToMSISDN(MSISDNOrEmail);
+                        }
+                        Booked_Numbers MSISDNEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDNOrEmail && x.BookingStatus == 1 && x.ReservationStatus == 3);
+                        if (MSISDNEmail == null)
+                        {
+                            return (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+                        }
+                        email = MSISDNEmail.Email;
                     }
-                    else
-                    {
-                        responseResult = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
-                        return responseResult;
-                    }
+                    else { email = MSISDNOrEmail; }
+
                 }
+
             }
+
+
             using (var db = new WSCEntities())
             {
                 bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
@@ -451,6 +461,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
                 }
             }
+            //}
         }
 
         internal ResponseResult SendVerificationCode(string email)
@@ -627,7 +638,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
             result = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
-
+        `
         public ResponseResult ResetPasswordOTP(string MSISDN)
         {
             using (WSCEntities db = new WSCEntities())

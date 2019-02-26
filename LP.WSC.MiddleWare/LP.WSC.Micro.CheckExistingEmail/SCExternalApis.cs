@@ -2800,7 +2800,7 @@ namespace LP.WSC.Micro.ExternalApis
                             switch (triggerBalance.ToString())
                             {
                                 case "10":
-                                     
+
                                     if (itemThreshold == null)
                                     {
                                         // auto-recharge is not there, send notification (DKN-63)
@@ -2887,10 +2887,10 @@ namespace LP.WSC.Micro.ExternalApis
             return returnParam;
         }
 
-        public booleanResult HandleSRETrigger(string msisdn, string triggerType,  Dictionary<string, string> parameters, string triggerKey)
+        public booleanResult HandleSRETrigger(string msisdn, string triggerType, Dictionary<string, string> parameters, string triggerKey)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", msisdn }, { "TriggerType", triggerType }, { "Parameters", parameters } ,{ "triggerKey", triggerKey } };
+            var param = new Dictionary<string, object> { { "MSISDN", msisdn }, { "TriggerType", triggerType }, { "Parameters", parameters }, { "triggerKey", triggerKey } };
             booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
             using (Audit audit = new Audit(param, () => returnParam))
             {
@@ -2898,12 +2898,12 @@ namespace LP.WSC.Micro.ExternalApis
                 {
                     var externalApisOperation = new ExternalApisOperation();
 
-                    returnParam = externalApisOperation.HandleSRETrigger(msisdn , triggerType , triggerKey);
+                    returnParam = externalApisOperation.HandleSRETrigger(msisdn, triggerType, triggerKey);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "HandleSRETrigger");
                     return returnParam;
 
-                
+
                 }
                 catch (FaultException ex)
                 {
@@ -2958,7 +2958,7 @@ namespace LP.WSC.Micro.ExternalApis
             return responseCode;
         }
 
-       
+
 
         public void OnbordingRefund(string email)
         {
@@ -2967,41 +2967,41 @@ namespace LP.WSC.Micro.ExternalApis
             booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
             using (Audit audit = new Audit(param, () => returnParam))
                 try
-            {
+                {
                     var externalApisOperation = new ExternalApisOperation();
 
                     externalApisOperation.OnbordingRefund(email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "OnbordingRefund");
                 }
-            catch (FaultException ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
-                returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
-            }
-            catch (SessionTimeOutException stoe)
-            {
-                LP.WSC.Core.Logs.Logs.Error(stoe, null);
-                returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
-            }
-            catch (UnAuthorizedException e)
-            {
-                LP.WSC.Core.Logs.Logs.Error(e, null);
-                returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
-            }
-            catch (LoginIdExpireException)
-            {
-                returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
-            }
-            catch (Exception ex)
-            {
-                LP.WSC.Core.Logs.Logs.Error(ex, null);
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
 
-                returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
-            }
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                }
         }
 
-       public FatherAccountId GetFatherAccountId(string Email)
+        public FatherAccountId GetFatherAccountId(string Email)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -3016,6 +3016,58 @@ namespace LP.WSC.Micro.ExternalApis
                     returnParam = opration.GetFatherAccountId(Email);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "GetCustomerDetails");
+                    return returnParam;
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    return returnParam;
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    return returnParam;
+                }
+                catch (UnAuthorizedException e)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(e, null);
+                    returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    return returnParam;
+                }
+                catch (LoginIdExpireException)
+                {
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    return returnParam;
+                }
+                catch (Exception ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    return returnParam;
+                }
+            }
+        }
+
+
+
+        public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request)
+        {
+            var outParam = new Dictionary<string, object>();
+            var param = new Dictionary<string, object> {
+            { "ValidateAndRegisterFMRequest", request }};
+            booleanResult returnParam = new booleanResult();
+
+            using (Audit audit = new Audit(param, () => returnParam))
+            {
+                try
+                {
+                    ExternalApisOperation opration = new ExternalApisOperation();
+                    returnParam = new booleanResult { Response = new ResponseResult { Code = 0, IsSuccess = true, SuccessMessage = "Success" } };
+                    outParam.Add("returnParam", returnParam);
+                    audit.NotifyOutputParameters(outParam, "", "ValidateAndRegisterFamily");
                     return returnParam;
                 }
                 catch (FaultException ex)

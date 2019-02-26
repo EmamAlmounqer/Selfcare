@@ -60,22 +60,22 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 }
                 if (bookednumbersisactive != null)
                 {
-                    HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
-                    if (registrationTbl.ChannelID.ToUpper() == "DST")
-                    {
-                        if (bookednumbersisactive.PromotionID != null)
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
-                        else
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
-                    }
-                    else
-                    {
-                        if (bookednumbersisactive.PromotionID != null)
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
-                        else
-                            GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
-                    }
-                    responseCode = 13;
+                    //HttpClientContext.Add("BookedNumber", bookednumbersisactive.BookedNumber);
+                    //if (registrationTbl.ChannelID.ToUpper() == "DST")
+                    //{
+                    //    if (bookednumbersisactive.PromotionID != null)
+                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, true, regId);
+                    //    else
+                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, true, regId);
+                    //}
+                    //else
+                    //{
+                    //    if (bookednumbersisactive.PromotionID != null)
+                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), true, false, regId);
+                    //    else
+                    //        GetNotificationResponse(userSelectedPlan?.SubscriptionTypeIDs?.ToIntegerList(), false, false, regId);
+                    //}
+                    //responseCode = 13;
                     return commitResult;
                 }
 
@@ -325,7 +325,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                     responseCode = 2;
                     return commitResult;
                 }
-                if (!CommonUtilites.UpdateNotification(regId,  HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/, "UpdatePortInMSISDN", externalNumber))
+                if (!CommonUtilites.UpdateNotification(regId, HttpClientContext.Get("Virgin-Device-Id")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/, "UpdatePortInMSISDN", externalNumber))
                 {
                     LP.WSC.Core.Logs.Logs.IntegrationError("commitReservationForMNP-UpdateNotification", "false");
                 }
@@ -364,7 +364,24 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             booked_numbers.ReservationStatus = (int)ReservationType.commit;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
             db.SaveChanges();
+
+            string notificationResponse = "8";
+
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
+                product = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters()).FirstOrDefault(p => p.ProductCode.ToString() == booked_numbers.ProductCode);
+                if (product != null && product.ProductAttributes != null)
+                {
+                    if (product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory") != null)
+                        notificationResponse = product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory").Value;
+                }
+            }
             HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+            //if (booked_numbers.ProductCode == "3")
+            //{
+            HttpClientContext.Add("ResponseCode", notificationResponse);
+            //}
             //if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
             //    HttpClientContext.Add("uniqueDeviceId", WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
             //else
@@ -373,7 +390,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             //}
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+            LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Number Commited: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
             MSISDN = booked_numbers.BookedNumber;
         }
 
