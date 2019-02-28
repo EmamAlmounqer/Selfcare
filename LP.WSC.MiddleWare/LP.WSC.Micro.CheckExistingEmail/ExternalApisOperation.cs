@@ -989,9 +989,9 @@ namespace LP.WSC.Micro.ExternalApis
             return Response;
         }
 
-        public ValidateAndRegistFm ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request)
+        public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request)
         {
-            ValidateAndRegistFm booleanResultobj = new ValidateAndRegistFm();
+            booleanResult booleanResultobj = new booleanResult();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
             booleanResultobj = ExternalApisObj.ValidateAndRegisterFamily(request, out responseCode);

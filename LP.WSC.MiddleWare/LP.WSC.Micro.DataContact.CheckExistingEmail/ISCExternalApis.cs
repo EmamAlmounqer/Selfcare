@@ -162,7 +162,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         FatherAccountId GetFatherAccountId(string Email);
 
         [OperationContract]
-        ValidateAndRegistFm ValidateAndRegisterFamily(ValidateAndRegisterFMRequest Email);
+        booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest Email);
 
     }
 }

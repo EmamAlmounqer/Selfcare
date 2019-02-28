@@ -1198,15 +1198,22 @@ namespace LP.WSC.Core.Utilites
                                             }
                                             //else
                                             //    flowStatusFlags.Add(item.FlagsName, false);
+                                            //break;
 
                                         }
                                         //else
                                         //    flowStatusFlags.Add(item.FlagsName, false);
+                                        //break;
                                     }
                                     //else
                                     //    flowStatusFlags.Add(item.FlagsName, false);
+                                    //break;
                                 }
-                                flowStatusFlags.Add(item.FlagsName, false);
+                                if (!flowStatusFlags.ContainsKey(item.FlagsName))
+                                {
+                                    flowStatusFlags.Add(item.FlagsName, false);
+                                    
+                                }
                                 break;
                             case (int)FlowStatusFlags.IoTPaymentCompleted:
                                 Booked_Numbers IoTnumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");

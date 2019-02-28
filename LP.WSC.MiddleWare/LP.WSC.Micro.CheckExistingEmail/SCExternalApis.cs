@@ -3053,12 +3053,12 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-        public ValidateAndRegistFm ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request)
+        public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
             { "ValidateAndRegisterFMRequest", request }};
-            ValidateAndRegistFm returnParam = new ValidateAndRegistFm();
+            booleanResult returnParam = new booleanResult();
 
             using (Audit audit = new Audit(param, () => returnParam))
             {

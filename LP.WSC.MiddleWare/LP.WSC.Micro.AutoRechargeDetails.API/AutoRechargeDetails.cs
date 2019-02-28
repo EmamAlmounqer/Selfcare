@@ -257,7 +257,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         public bool SetScheduleRechargeDetails(string MSISDN, decimal amount, out int response)
         {
             NobillCustomerDetails NobillCustomerDetailsObj = new NobillCustomerDetails();
-            PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
+            //PaymentGateWayAPIs paymentGateWayAPIs = new PaymentGateWayAPIs();
             Threshold objThreshold = new Threshold();
             bool resultFinal = false;
             if (!MSISDN.StartsWith(COUNTRY_CODE))

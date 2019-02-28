@@ -448,7 +448,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                 }
                 else if( allowTestOTP && TestOTP == code)
                 {
-                    Registration reg = db.Registration.FirstOrDefault(p => p.Email == Email);
+                    Registration reg = db.Registration.FirstOrDefault(p => p.Email == email);
                     reg.IsEmailVerified = true;
                     db.SaveChanges();
                     HttpClientContext.Add("ResponseCode", "8");
@@ -638,7 +638,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
             result = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
-        `
+        
         public ResponseResult ResetPasswordOTP(string MSISDN)
         {
             using (WSCEntities db = new WSCEntities())
