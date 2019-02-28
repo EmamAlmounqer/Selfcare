@@ -3065,7 +3065,7 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = new booleanResult { Response = new ResponseResult { Code = 0, IsSuccess = true, SuccessMessage = "Success" } };
+                    returnParam = opration.ValidateAndRegisterFamily(request);
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "ValidateAndRegisterFamily");
                     return returnParam;
@@ -3102,6 +3102,53 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
+
+        //public ValidateAndRegistFm ValidatAndRegistFM(string parentEmail , string type , string FMEmail, double Topup , double autotopup )
+        //{
+        //    var outParam = new Dictionary<string, object>();
+        //    var param = new Dictionary<string, object> { { "parentEmail", parentEmail }, { "type", type }, { "FMEmail", FMEmail }, { "Topup", Topup }, { "autotopup", autotopup } };
+        //    var returnParam = new ValidateAndRegistFm();
+        //    using (Audit audit = new Audit(param, () => returnParam))
+        //    {
+        //        try
+        //        {
+        //            var externalApisOperation = new ExternalApisOperation();
+        //            returnParam = externalApisOperation.ValidatAndRegistFM(parentEmail, type, FMEmail, Topup, autotopup);
+        //            outParam.Add("returnParam", returnParam);
+        //            audit.NotifyOutputParameters(outParam, "", "ValidatAndRegistFM");
+        //            return returnParam;
+        //        }
+        //        catch (FaultException ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+        //            return returnParam;
+        //        }
+        //        catch (SessionTimeOutException stoe)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(stoe, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+        //            return returnParam;
+        //        }
+        //        catch (UnAuthorizedException e)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(e, null);
+        //            returnParam.Response = (new ValidationMsg())[e._ResponseCode].Result;
+        //            return returnParam;
+        //        }
+        //        catch (LoginIdExpireException)
+        //        {
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+        //            return returnParam;
+        //        }
+        //        catch (Exception ex)
+        //        {
+        //            LP.WSC.Core.Logs.Logs.Error(ex, null);
+        //            returnParam.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+        //            return returnParam;
+        //        }
+        //    }
+        //}
 
         //public booleanResult ModifyCustomerScheduledAction(string email, eAction action, DataContact.ExternalApis.SREService.eAutoRenewalScheduledActions scheduledAction, string autoResumePlanDate)
         //{

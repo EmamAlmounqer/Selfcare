@@ -418,6 +418,8 @@ namespace LP.WSC.Micro.PasswordManagement.API
 
             using (var db = new WSCEntities())
             {
+                bool allowTestOTP = bool.Parse(ConfigurationManager.AppSettings["AllowTestEnviromentRegisterationOTP"]);
+                string TestOTP = ConfigurationManager.AppSettings["TestEnviromentRegisterationOTP"];
 
                 var verficationTbl = db.Verification.OrderByDescending(z => z.CodeDateTime).FirstOrDefault(x => x.Registration.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && x.Code == code);
                 if (verficationTbl != null)
@@ -444,9 +446,18 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
                     }
                 }
+                else if( allowTestOTP && TestOTP == code)
+                {
+                    Registration reg = db.Registration.FirstOrDefault(p => p.Email == email);
+                    reg.IsEmailVerified = true;
+                    db.SaveChanges();
+                    HttpClientContext.Add("ResponseCode", "8");
+                    return (new ValidationMsg())[ResponseCode.Success].Result;
+
+                    
+                }
                 else
                 {
-
                     return (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
                 }
             }
@@ -627,7 +638,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
             result = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
-        `
+        
         public ResponseResult ResetPasswordOTP(string MSISDN)
         {
             using (WSCEntities db = new WSCEntities())

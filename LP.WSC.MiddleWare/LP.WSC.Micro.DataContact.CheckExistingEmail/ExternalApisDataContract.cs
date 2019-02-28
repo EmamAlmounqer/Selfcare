@@ -1135,6 +1135,17 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
 
     [Serializable]
     [DataContract]
+    public class ValidateAndRegistFm : ReturnResponse
+    {
+        [DataMember]
+        public string Number { set; get; }
+        [DataMember]
+        public string Email { set; get; }
+      
+    }
+
+    [Serializable]
+    [DataContract]
     public enum OnBoardingTypeStatus
     {
         [EnumMember]
