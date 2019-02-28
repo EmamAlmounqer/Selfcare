@@ -287,7 +287,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (!string.IsNullOrEmpty(MSISDN))
                                 {
                                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                                    AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode), IncludeDisabledServices = true }, out resultCode);
+                                    AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode), IncludeDisabledServices = false }, out resultCode);
                                     List<int> subscriptionId = AvailableService.Select(x => x.Id).ToList<int>();
                                     string subscriptionIds = string.Join<int>(",", subscriptionId);
                                     if (AvailableService.Count == 2)
@@ -336,6 +336,18 @@ namespace LP.WSC.Micro.ExternalApis
                                         }
 
                                     }
+                                    else
+                                    {
+                                        List<int> PAYGId = AvailableService.Where(s => s.ChargingType == eServiceChargingType.PAYG).Select(x => x.Id).ToList<int>();
+                                        string PAYGIds = string.Join<int>(",", PAYGId);
+                                        SavedPlanResponseObj.Plan = new Plan
+                                        {
+                                            Ids = PAYGIds,
+                                            IsDiscounted = DiscountFlag,
+
+                                        };
+                                    }
+
                                 }
                             }
                         }
@@ -389,7 +401,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                         else
                         {
-                            if (bookednumbers.ServicePaymentId != 0 && bookednumbers.ServicePaymentId != null )
+                            if (bookednumbers.ServicePaymentId != 0 && bookednumbers.ServicePaymentId != null)
                                 SavedPlanResponseObj.PaymentTransactionId = bookednumbers.ServicePayment.PaymentTransactionId;
                             else
                             {
@@ -3953,7 +3965,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         //        if(bookedNumberDetails!=null)
         //        {
-                    
+
         //            _CustomerOnbordingJourney.OnBoardingType = Enum.GetName(typeof(OnBoardingTypeStatus), bookedNumberDetails.ProductCode).ToString();
         //            if (Enum.GetName(typeof(OnBoardingTypeStatus), bookedNumberDetails.ProductCode).ToString() == "Family")
         //            {
@@ -4001,7 +4013,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         //                            vanity.Plans.Add(promotion);
         //                        }
-                               
+
         //                    }
 
 

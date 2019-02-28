@@ -282,6 +282,11 @@ namespace LP.WSC.Micro.PaymentManagement.API
                             {
                                 servicepayment.IsConfirmed = true;
                                 servicepayment.IsServiceDelivered = true;
+                                List<OneTimeRechargeByCardLog> recharges = db.OneTimeRechargeByCardLog.Where(r => r.ServicePaymentId == servicepayment.ID).ToList();
+                                foreach (var recharge in recharges)
+                                {
+                                    recharge.Status = 3;
+                                }
                             }
 
                             planservices.NotifyOnlinePaymentSREProcessStartAsync(servicepayment.MSISDN, servicepayment.ServiceId, PlanTransactionHistory?.PlanID?.ToIntegerList(), out resultCode);

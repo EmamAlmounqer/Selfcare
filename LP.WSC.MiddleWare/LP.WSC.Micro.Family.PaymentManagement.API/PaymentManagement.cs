@@ -163,7 +163,7 @@ namespace LP.WSC.Micro.PaymentManagement.API
                     {
                         SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
 
-                        if (sim.IsMonthlyTopup && sim.Allowance != 0)
+                        if (/*sim.IsMonthlyTopup &&*/ sim.Allowance != 0)
                         {
                             var oneTimeRecharge = new OneTimeRechargeByCardLog
                             {

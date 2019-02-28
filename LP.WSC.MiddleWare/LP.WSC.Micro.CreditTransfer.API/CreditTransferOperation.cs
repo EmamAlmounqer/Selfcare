@@ -110,9 +110,14 @@ namespace LP.WSC.Micro.CreditTransfer.API
                                 return verificationResult;
                         }
 
+
+                        HttpClientContext.Add("ResponseCode", "Failed");
+
                         //dynamic messages
                         verificationResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
                         return verificationResult;
+
+
                     }
 
 
@@ -163,7 +168,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                     List<@params> param = new List<@params>();
                     param.Add(new @params { key = "Amount", value = AmountRiyal.ToString() });
-                    param.Add(new @params { key = "Amount", value = request.TransferTo.ToString() });
+                    param.Add(new @params { key = "MSISDN", value = request.TransferTo.ToString() });
                     param.Add(new @params { key = "code", value = verficationCode });
                     string Url = deepLinkingGeneration.GetDeepLinking("profile", "Credit Transfer OTP", param);
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
@@ -310,20 +315,18 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
                     }
 
+                    HttpClientContext.Add("ResponseCode", "Failed");
                     //dynamic messages
                     transferResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
                     return transferResult;
                 }
-
-
-
-
             }
             int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
             transferResult.NewWalletBalance = Convert.ToDecimal(accountData.Balance);
             transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             HttpClientContext.Add("ResponseCode", transferResult.Response.Code);
             HttpClientContext.Add("TransferAmount", request.Amount);
+            HttpClientContext.Add("MSISDN", request.TransferTo);
             return transferResult;
         }
     }

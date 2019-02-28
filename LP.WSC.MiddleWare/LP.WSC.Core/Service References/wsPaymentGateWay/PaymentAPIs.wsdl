@@ -9,10 +9,10 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
-      <xsd:import schemaLocation="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.1.49/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.1.49/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.1.49/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.PaymentManagement.DataContracts" />
+      <xsd:import schemaLocation="http://10.4.1.49/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc?xsd=xsd3" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPaymentAPIs_GetSavedCardById_InputMessage">
@@ -39,11 +39,23 @@
   <wsdl:message name="IPaymentAPIs_PayByCreditCardOnLine_OutputMessage">
     <wsdl:part name="parameters" element="tns:PayByCreditCardOnLineResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByCreditCardOnLineV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayByCreditCardOnLineV2" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByCreditCardOnLineV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayByCreditCardOnLineV2Response" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_PayByCreditCardOffline_InputMessage">
     <wsdl:part name="parameters" element="tns:PayByCreditCardOffline" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_PayByCreditCardOffline_OutputMessage">
     <wsdl:part name="parameters" element="tns:PayByCreditCardOfflineResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByCreditCardOfflineV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:PayByCreditCardOfflineV2" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_PayByCreditCardOfflineV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:PayByCreditCardOfflineV2Response" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_RegisterCreditCard_InputMessage">
     <wsdl:part name="parameters" element="tns:RegisterCreditCard" />
@@ -159,11 +171,23 @@
   <wsdl:message name="IPaymentAPIs_GetCardLimit_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetCardLimitResponse" />
   </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetCardLimitV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCardLimitV2" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetCardLimitV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCardLimitV2Response" />
+  </wsdl:message>
   <wsdl:message name="IPaymentAPIs_ReplaceCreditCard_InputMessage">
     <wsdl:part name="parameters" element="tns:ReplaceCreditCard" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_ReplaceCreditCard_OutputMessage">
     <wsdl:part name="parameters" element="tns:ReplaceCreditCardResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_CloneCreditCard_InputMessage">
+    <wsdl:part name="parameters" element="tns:CloneCreditCard" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_CloneCreditCard_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CloneCreditCardResponse" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetPaymentTransactions_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransactions" />
@@ -182,6 +206,12 @@
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatuses_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesWithDetails" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesWithDetailsResponse" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPaymentTransactionsAllStatusesEx" />
@@ -230,6 +260,12 @@
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_RegisterCreditCardWithPayment_OutputMessage">
     <wsdl:part name="parameters" element="tns:RegisterCreditCardWithPaymentResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_RegisterCreditCardWithPaymentV2_InputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCreditCardWithPaymentV2" />
+  </wsdl:message>
+  <wsdl:message name="IPaymentAPIs_RegisterCreditCardWithPaymentV2_OutputMessage">
+    <wsdl:part name="parameters" element="tns:RegisterCreditCardWithPaymentV2Response" />
   </wsdl:message>
   <wsdl:message name="IPaymentAPIs_RefundPayment_InputMessage">
     <wsdl:part name="parameters" element="tns:RefundPayment" />
@@ -308,9 +344,17 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLine" message="tns:IPaymentAPIs_PayByCreditCardOnLine_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineResponse" message="tns:IPaymentAPIs_PayByCreditCardOnLine_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOnLineV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2" message="tns:IPaymentAPIs_PayByCreditCardOnLineV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2Response" message="tns:IPaymentAPIs_PayByCreditCardOnLineV2_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="PayByCreditCardOffline">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOffline" message="tns:IPaymentAPIs_PayByCreditCardOffline_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineResponse" message="tns:IPaymentAPIs_PayByCreditCardOffline_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOfflineV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2" message="tns:IPaymentAPIs_PayByCreditCardOfflineV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2Response" message="tns:IPaymentAPIs_PayByCreditCardOfflineV2_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="RegisterCreditCard">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCard" message="tns:IPaymentAPIs_RegisterCreditCard_InputMessage" />
@@ -388,9 +432,17 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetCardLimit" message="tns:IPaymentAPIs_GetCardLimit_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetCardLimitResponse" message="tns:IPaymentAPIs_GetCardLimit_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetCardLimitV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetCardLimitV2" message="tns:IPaymentAPIs_GetCardLimitV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetCardLimitV2Response" message="tns:IPaymentAPIs_GetCardLimitV2_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="ReplaceCreditCard">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/ReplaceCreditCard" message="tns:IPaymentAPIs_ReplaceCreditCard_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/ReplaceCreditCardResponse" message="tns:IPaymentAPIs_ReplaceCreditCard_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CloneCreditCard">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/CloneCreditCard" message="tns:IPaymentAPIs_CloneCreditCard_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/CloneCreditCardResponse" message="tns:IPaymentAPIs_CloneCreditCard_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetPaymentTransactions">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactions" message="tns:IPaymentAPIs_GetPaymentTransactions_InputMessage" />
@@ -403,6 +455,10 @@
     <wsdl:operation name="GetPaymentTransactionsAllStatuses">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatuses" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatuses_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatuses_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesWithDetails">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetails" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetailsResponse" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesWithDetails_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetPaymentTransactionsAllStatusesEx">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesEx" message="tns:IPaymentAPIs_GetPaymentTransactionsAllStatusesEx_InputMessage" />
@@ -435,6 +491,10 @@
     <wsdl:operation name="RegisterCreditCardWithPayment">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment" message="tns:IPaymentAPIs_RegisterCreditCardWithPayment_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentResponse" message="tns:IPaymentAPIs_RegisterCreditCardWithPayment_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCardWithPaymentV2">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2" message="tns:IPaymentAPIs_RegisterCreditCardWithPaymentV2_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2Response" message="tns:IPaymentAPIs_RegisterCreditCardWithPaymentV2_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="RefundPayment">
       <wsdl:input wsaw:Action="http://tempuri.org/IPaymentAPIs/RefundPayment" message="tns:IPaymentAPIs_RefundPayment_InputMessage" />
@@ -516,8 +576,26 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOnLineV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOnLineV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="PayByCreditCardOffline">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOffline" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="PayByCreditCardOfflineV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/PayByCreditCardOfflineV2" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -696,8 +774,26 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetCardLimitV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetCardLimitV2" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="ReplaceCreditCard">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/ReplaceCreditCard" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CloneCreditCard">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/CloneCreditCard" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -725,6 +821,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetPaymentTransactionsAllStatuses">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatuses" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsAllStatusesWithDetails">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/GetPaymentTransactionsAllStatusesWithDetails" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -797,6 +902,15 @@
     </wsdl:operation>
     <wsdl:operation name="RegisterCreditCardWithPayment">
       <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPayment" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="RegisterCreditCardWithPaymentV2">
+      <soap:operation soapAction="http://tempuri.org/IPaymentAPIs/RegisterCreditCardWithPaymentV2" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -897,7 +1011,7 @@
   </wsdl:binding>
   <wsdl:service name="PaymentAPIs">
     <wsdl:port name="BasicHttpBinding_IPaymentAPIs" binding="tns:BasicHttpBinding_IPaymentAPIs">
-      <soap:address location="http://10.4.1.38/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
+      <soap:address location="http://10.4.1.49/Virgin.PaymentManagement.Proxy/PaymentAPIs.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

@@ -14,7 +14,7 @@ namespace LP.WSC.Core.General
         #region ------------------------------- Methods :: PaymentOnline -------------------------------
 
         public PaymentClientResponse PaymentOnline(int cardId, string CVV, string com, string email, int paymenttransactionid, string subscribername, string device, string msisdn, string ownertelno,
-          string ownertown, string userip, PaymentItem[] listpaymenttypeItems,string uId)
+          string ownertown, string userip, PaymentItem[] listpaymenttypeItems, string uId)
         {
             try
             {
@@ -25,7 +25,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems,uId);
+                    var response = client.PayByCreditCardOnLine(cardId, CVV, com, paymenttransactionid, subscribername, device, email, ownertelno, ownertown, userip, listpaymenttypeItems, uId);
                     if (response == null)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-PayByCreditCardOnLine", "msisdn=" + msisdn + ",paymenttransactionid=" + paymenttransactionid, "email=" + email);
@@ -47,7 +47,7 @@ namespace LP.WSC.Core.General
         #region  ------------------------------- Methods :: PaymentOffline -------------------------------
 
         public PaymentClientResponse PaymentOffline(int cardid, string com, string email, int paymenttransactionid, string name, string device, string msisdn, string town,
-        string userip, PaymentItem[] listpaymenttypeItems,string uId)
+        string userip, PaymentItem[] listpaymenttypeItems, string uId)
         {
             try
             {
@@ -91,7 +91,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-                    var response = client.PayByCreditCard(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems,uid);
+                    var response = client.PayByCreditCard(alias, com, email, paymenttransactionid, eci, name, device, msisdn, town, userip, cardno, listpaymenttypeItems, uid);
                     return response;
                 }
             }
@@ -107,7 +107,7 @@ namespace LP.WSC.Core.General
 
         #region ------------------------------- Methods :: RegisterCreditCard -------------------------------
 
-        public RegisterCreditCardResult RegisterCreditCard(string alias, string cardno, string CardType, string HolderName, string ExpiryDate,string uid)
+        public RegisterCreditCardResult RegisterCreditCard(string alias, string cardno, string CardType, string HolderName, string ExpiryDate, string uid)
         {
             try
             {
@@ -120,7 +120,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
-                    var response = client.RegisterCreditCard(alias, cardno, CardType, HolderName, ExpiryDate,uid);
+                    var response = client.RegisterCreditCard(alias, cardno, CardType, HolderName, ExpiryDate, uid);
                     if (response.Status != "9" && response.Status != "2")
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.Status);
 
@@ -187,7 +187,7 @@ namespace LP.WSC.Core.General
 
         #region ------------------------------- Methods :: RegisterCreditCardWithVerification -------------------------------
 
-        public RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid,string channel)
+        public RegisterCreditCardWithVerificationResponse RegisterCreditCardWithVerification(int invalidCreditCardID, string ALIAS, string CARDNO, string CardType, string HolderName, string ExpiryDate, string emailAddresss, string userIp, string serviceName_MSISDN, string uid, string channel)
         {
             try
             {
@@ -215,7 +215,7 @@ namespace LP.WSC.Core.General
         #endregion ------------------------------- Methods :: RegisterCreditCardWithVerification -------------------------------
 
 
-        public PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items,string uid,string channel)
+        public PaymentClientResponse RegisterCreditCardWithPayment(string ALIAS, string ownertelno, string ownertown, string HolderName, string ExpiryDate, string cvc, string emailAddresss, string userIp, string serviceName_MSISDN, LP.WSC.Core.wsPaymentGateWay.PaymentItem[] items, string uid, string channel)
         {
             try
             {
@@ -227,7 +227,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword");
                     }
 
-                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items,uid, channel);
+                    PaymentClientResponse response = client.RegisterCreditCardWithPayment(ALIAS, ownertelno, ownertown, HolderName, ExpiryDate, cvc, emailAddresss, userIp, serviceName_MSISDN, items, uid, channel);
                     //  if (response.STATUS != "9" && response.STATUS != "2")
                     //      LP.WSC.Core.Logs.Logs.IntegrationError("Payment-RegisterCreditCard", "HolderName=" + HolderName + ",Status=" + response.STATUS);
                     return response;
@@ -653,7 +653,7 @@ namespace LP.WSC.Core.General
         }
 
 
-        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs,string uid, DateTime fromDate, System.DateTime toDate)
+        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatuses(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
         {
             try
             {
@@ -668,6 +668,33 @@ namespace LP.WSC.Core.General
                     if (response == null)
                     {
                         LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatuses", "creditCardIDs=" + creditCardIDs);
+                    }
+                    return response;
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(IntegrationChannel.PaymentGateway, IntegrationAPIName.GetPaymentTransactionsAllStatuses, SendEmailPRTGAndCriticalError.Type.generalError, ex.ToString(), string.Empty, "creditCardIDs=" + creditCardIDs[0].ToString(), 0);
+                return new PaymentTransaction[0];
+            }
+
+        }
+
+        public wsPaymentGateWay.PaymentTransaction[] GetPaymentTransactionsAllStatusesWithDetails(int[] creditCardIDs, string uid, DateTime fromDate, System.DateTime toDate)
+        {
+            try
+            {
+                using (var client = new PaymentAPIsClient())
+                {
+                    if (client.ClientCredentials != null)
+                    {
+                        client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
+                        client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
+                    }
+                    var response = client.GetPaymentTransactionsAllStatusesWithDetails(creditCardIDs, uid, fromDate, toDate);
+                    if (response == null)
+                    {
+                        LP.WSC.Core.Logs.Logs.IntegrationError("Payment-GetPaymentTransactionsAllStatusesWithDetails", "creditCardIDs=" + creditCardIDs);
                     }
                     return response;
                 }
@@ -702,12 +729,12 @@ namespace LP.WSC.Core.General
             }
         }
 
-        public List<PaymentTransaction>  GetPending3DSecurePaymentTransaction(int cardId)
+        public List<PaymentTransaction> GetPending3DSecurePaymentTransaction(int cardId)
         {
             List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
             try
             {
-                
+
                 using (var client = new PaymentAPIsClient())
                 {
                     if (client.ClientCredentials != null)
@@ -715,7 +742,7 @@ namespace LP.WSC.Core.General
                         client.ClientCredentials.UserName.UserName = GetKeyValue("PaymentgetwayUsername");//"selfcare";
                         client.ClientCredentials.UserName.Password = GetKeyValue("PaymentgetwayPassword"); //"p@ssw0rd";
                     }
-                    paymenttransactions= client.GetPending3DSecurePaymentTransaction(cardId).ToList();
+                    paymenttransactions = client.GetPending3DSecurePaymentTransaction(cardId).ToList();
                 }
             }
             catch (Exception ex)
@@ -727,9 +754,9 @@ namespace LP.WSC.Core.General
         }
 
 
-        public List<PaymentTransaction> GetPaymentTransactionsByOrderIDs( List<string> orderIDs)
+        public List<PaymentTransaction> GetPaymentTransactionsByOrderIDs(List<string> orderIDs)
         {
-            List<PaymentTransaction>  paymenttransactions = new List<PaymentTransaction>();
+            List<PaymentTransaction> paymenttransactions = new List<PaymentTransaction>();
             try
             {
 

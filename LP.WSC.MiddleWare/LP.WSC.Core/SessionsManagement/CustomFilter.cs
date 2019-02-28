@@ -187,6 +187,11 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Virgin-Device-Id", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Virgin-Device-Id").Value.FirstOrDefault());
             }
 
+            if (filterContext.Request.Headers.Contains("Lang"))
+            {
+                HttpClientContext.Add("Lang", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Lang").Value.FirstOrDefault());
+            }
+
             string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value?.FirstOrDefault();
 
             if (!filterContext.Request.Headers.Contains("Channelid") || !(channel.Trim().ToLower() == "ios" || channel.Trim().ToLower() == "android" || channel.Trim().ToLower() == "web"))

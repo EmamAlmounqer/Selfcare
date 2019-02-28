@@ -8,6 +8,8 @@ using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.PaymentHistoryV2;
 using LP.WSC.Core.Utilites;
 using LP.WSC.Core.POPlanServices;
+using System.ComponentModel;
+using System.Reflection;
 
 namespace LP.WSC.Micro.PaymentHistory.API
 {
@@ -44,6 +46,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             Booked_Numbers number;
             List<DWH_Events> DWH_events;
             List<int> DWH_Events_IDs;
+            List<OneTimeRechargeByCardLog> Recharges;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Email = ClientContext.Instance["Email"].Trim();
@@ -94,48 +97,87 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 creditCardIDs = db.UserCreditCard.Where(p => p.RegID == regId).Select(x => x.CreditID).ToList();
                 DWH_events = db.DWH_Events.Where(p => p.IncludedInPaymentHistory == true).ToList();
                 DWH_Events_IDs = DWH_events.Select(e => e.dev_event_id).ToList();
+                Recharges = db.OneTimeRechargeByCardLog.Include("ServicePayment").Where(r => r.MSISDN == MSISDN && r.Status == 3).ToList();
+
             }
+
+            #region Recharges History
+            //if (!number.IsPrimary || number.ProductCode != "1")
+            //{
+            foreach (var recharge in Recharges)
+            {
+                LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                transaction.ServiceTypeDetails = null;
+                transaction.Datetime = Convert.ToDateTime(recharge.CreationDate).ToWSCFormat();
+
+                transaction.Amount = Convert.ToDouble(recharge.ServicePayment.Amount);
+                transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.OneTimeRecharge);
+                TotalAmount += Convert.ToDouble(recharge.ServicePayment.Amount);
+                transaction.ServiceTypeDetails = null;
+
+                if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
+                    Response.PaymentTransaction.Add(transaction);
+            }
+            //}
+            #endregion Recharges History
 
             #region Payment History
 
-            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistory(creditCardIDs, number.CRMAccountID, FromDate, ToDate))
+            foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(creditCardIDs, number.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
             {
+
                 if (Convert.ToDouble(item.Amount) > 0)
                 {
+                    //if (number.IsPrimary || (item.PaymentService != Core.wsPaymentGateWay.Services.OneTimeRecharge && item.PaymentService != Core.wsPaymentGateWay.Services.TOPUP && item.PaymentService != Core.wsPaymentGateWay.Services.RecurrentRecharge))
+                    //{
                     LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
                     transaction.ServiceTypeDetails = null;
                     transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
-                    transaction.Amount = Convert.ToDouble(item.Amount);
-                    if (item.PaymentService == Core.wsPaymentGateWay.Services.OneTimeRecharge)
+                    //transaction.Amount = Convert.ToDouble(item.Amount);
+                    //if (item.PaymentService == Core.wsPaymentGateWay.Services.OneTimeRecharge)
+                    //{
+                    //    transaction.Amount = Convert.ToDouble(item.Amount);
+                    //    transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                    //    transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                    //    transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                    //    TotalAmount += Convert.ToDouble(item.Amount);
+                    //    transaction.ServiceTypeDetails = null;
+                    //}
+                    //else if (item.PaymentService == Core.wsPaymentGateWay.Services.ThresholdRecharge)
+                    //{
+                    //    transaction.Amount = Convert.ToDouble(item.Amount);
+                    //    transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                    //    transaction.ServiceType = ePaymentMethodServiceType.AutomaticRecharge.ToString();
+                    //    transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                    //    TotalAmount += Convert.ToDouble(item.Amount);
+                    //    transaction.ServiceTypeDetails = null;
+                    //}
+                    //else
+                    //{
+                    //{
+                    //    transaction.Amount = Convert.ToDouble(item.Amount);
+                    //    transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
+                    //    transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
+                    //    transaction.ServiceType = ePaymentMethodServiceType.Other.ToString();
+                    //    TotalAmount += Convert.ToDouble(item.Amount);
+                    //    transaction.ServiceTypeDetails = null;
+                    foreach (var detail in item.PaymentItems)
                     {
-                        transaction.Amount = Convert.ToDouble(item.Amount);
-                        transaction.ServiceType = ePaymentMethodServiceType.Recharge.ToString();
+                        transaction.Amount = Convert.ToDouble(detail.Amount);
                         transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                         transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                        TotalAmount += Convert.ToDouble(item.Amount);
+                        transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
+                        TotalAmount += Convert.ToDouble(detail.Amount);
                         transaction.ServiceTypeDetails = null;
+
+                        if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
+                            Response.PaymentTransaction.Add(transaction);
                     }
-                    else if (item.PaymentService == Core.wsPaymentGateWay.Services.ThresholdRecharge)
-                    {
-                        transaction.Amount = Convert.ToDouble(item.Amount);
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
-                        transaction.ServiceType = ePaymentMethodServiceType.AutomaticRecharge.ToString();
-                        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                        TotalAmount += Convert.ToDouble(item.Amount);
-                        transaction.ServiceTypeDetails = null;
-                    }
-                    else
-                    {
-                        transaction.Amount = Convert.ToDouble(item.Amount);
-                        transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
-                        transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
-                        transaction.ServiceType = ePaymentMethodServiceType.Other.ToString();
-                        TotalAmount += Convert.ToDouble(item.Amount);
-                        transaction.ServiceTypeDetails = null;
-                    }
-                    if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
-                        Response.PaymentTransaction.Add(transaction);
+                    //}
                 }
+                //}
             }
 
             #endregion
@@ -228,12 +270,12 @@ namespace LP.WSC.Micro.PaymentHistory.API
                                 }
                                 if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet))
                                     Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
-                                if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard))
-                                    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
+                                //if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard))
+                                //    Response.PaymentTransaction.Add(new DataContract.PaymentHistoryV2.PaymentTransactions() { Amount = Math.Abs(Convert.ToDouble(item.PaymentHistory.FirstOrDefault(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard).PaidAmount)) * -1, Datetime = transaction.Datetime, PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString(), ServiceType = transaction.ServiceType, ServiceTypeDetails = transaction.ServiceTypeDetails, TransactionGroupingKey = GroupingKey });
                             }
                             else
                             {
-                                if (paymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet || p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard))
+                                if (paymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet /*|| p.PaymentMethod == Core.POPlanServices.ePaymentMethod.CreditCard)*/))
                                 {
                                     transaction.Amount = Math.Abs(item.PaymentHistory.Where(p => p.PaidAmount > 0).Sum(p => Convert.ToDouble(p.PaidAmount))) * -1;
                                     Response.PaymentTransaction.Add(transaction);
@@ -424,6 +466,22 @@ namespace LP.WSC.Micro.PaymentHistory.API
             data.Size = byteCount;
             data.Type = "bytes";
             return data;
+        }
+
+        private static string GetEnumDescription(Enum value)
+        {
+            FieldInfo fi = value.GetType().GetField(value.ToString());
+
+            DescriptionAttribute[] attributes =
+                (DescriptionAttribute[])fi.GetCustomAttributes(
+                typeof(DescriptionAttribute),
+                false);
+
+            if (attributes != null &&
+                attributes.Length > 0)
+                return attributes[0].Description;
+            else
+                return value.ToString();
         }
     }
     public class SizeType

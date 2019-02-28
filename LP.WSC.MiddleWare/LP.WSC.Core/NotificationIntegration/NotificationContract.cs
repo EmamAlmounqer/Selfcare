@@ -17,6 +17,7 @@ namespace LP.WSC.Core.NotificationIntegration
             public List<string> IOSToken { get; set; }
             public List<string> MSISDN { get; set; }
             public string Email { get; set; }
+            public string Lang { get; set; }
             //public bool PushIsEnable { get; set; }
             //public bool InAppIsEnable { get; set; }
             //public bool SMSIsEnable { get; set; }

@@ -56,7 +56,7 @@ namespace LP.WSC.WindowsHost
                     Stopwatch sw = new Stopwatch();
                     sw.Start();
                     List<Booked_Numbers> reservedNumbers =
-                        context.Booked_Numbers.Where(
+                        context.Booked_Numbers.Include("Registration").Where(
                             x =>
                                 x.BookingExpiryDate < DateTime.Now &&
                                (x.ReservationStatus == (int)ReservationType.initial ||
@@ -177,9 +177,10 @@ namespace LP.WSC.WindowsHost
                         number.CancelReservationTime = DateTime.Now;
                         //  number.PaymentTransactions.StatusID = (int)LP.WSC.BusinessLogic.Modules.PaymentStatus.PaymentDeclined;
                         context.SaveChanges();
-                        string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
-                        if (number.Registration.CustomerID != null)
-                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
+                        //string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
+
+                        //if (number.Registration.CustomerID != null)
+                        //    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
 
                         // elapsed = sw.Elapsed;
                         //LPLogger.Information("MSISDN=" + BookedMSISDN1 +"Update Status Call:" + elapsed.ToString());
@@ -213,9 +214,9 @@ namespace LP.WSC.WindowsHost
                 number.CancelReservationTime = DateTime.Now;
                 context.SaveChanges();
 
-                string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
-                if (number.Registration.CustomerID != null)
-                    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
+                //string CRMNUmberExpiered = ConfigurationManager.AppSettings["CRMNUmberExpiered"];
+                //if (number.Registration.CustomerID != null)
+                //    CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = number.Registration.CustomerID.ToString(), customerjourneystatus = CRMNUmberExpiered, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = "MSISDN" + number.BookedNumber });
 
             }
             else if (bookedNumberLatest.ReservationStatus == number.ReservationStatus)
