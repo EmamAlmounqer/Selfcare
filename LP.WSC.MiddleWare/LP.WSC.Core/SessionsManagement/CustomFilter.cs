@@ -23,7 +23,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "Reservation,Set,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,RegisterByMSISDN,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,RegisterByMSISDN,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -463,6 +463,11 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("LostSimData")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("LostSimData"));
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("OffilneTopUP")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("OffilneTopUP"));
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("OnlineTopUP")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("OffilneTopUP"));
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {

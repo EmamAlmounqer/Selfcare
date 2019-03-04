@@ -36,49 +36,64 @@ namespace LP.WSC.Micro.Recharge.Callback
                                 bool scheduleResponse = client.ScheduleRecharge(thresholdID, DateTime.Now.AddMonths(periodInt)); //make the period configured based on the recharge type 
                                                                                                                          //TODO: log the response in the request context.
                             }
-                            if (objThreshold.CardId != null && objThreshold.CardId.Value>0)
+                            if (objThreshold.CardId != null && objThreshold.CardId.Value > 0  )
                             {
-                                IRestResponse response = null;
+
+
+                                int responseCode = 0;
                                 RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRechargeURL"]);
                                 RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RechargeFromOtherCardApiURL"], Method.POST);
-                                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                //var request = new RestRequest(Method.POST);
+                                request.AddHeader("Sectokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
+                                request.AddHeader("Userip", "00.1.0.0");
                                 request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                                 request.AddParameter("MSISDN", objThreshold.Booked_Numbers, ParameterType.QueryString);
                                 request.AddParameter("amount", objThreshold.Amount, ParameterType.QueryString);
-                                 request.AddParameter("thresholdID", thresholdID, ParameterType.QueryString);
+                                IRestResponse response = client1.Execute(request);
 
-                                response = client1.Execute(request);
+
+
+                                //IRestResponse response = null;
+                                //RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRechargeURL"]);
+                                //RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RechargeFromOtherCardApiURL"], Method.POST);
+                                //request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                                //request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                                //request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                                //request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                                //request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                                //request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                                //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                                //request.AddParameter("MSISDN", objThreshold.Booked_Numbers, ParameterType.QueryString);
+                                //request.AddParameter("amount", objThreshold.Amount, ParameterType.QueryString);
+                                // request.AddParameter("thresholdID", thresholdID, ParameterType.QueryString);
+
+                                //response = client1.Execute(request);
 
                                 var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                                 dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
 
                             }
 
-                            else
-                            {
-                                IRestResponse response = null;
-                                RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRechargeURL"]);
-                                RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RechargeApiURL"], Method.POST);
-                                request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                                request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                                request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                                request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                                request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                                request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                                request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                                request.AddParameter("MSISDN", objThreshold.Booked_Numbers, ParameterType.QueryString);
-                                request.AddParameter("amount", objThreshold.Amount, ParameterType.QueryString);
+                            //else
+                            //{
+                            //    IRestResponse response = null;
+                            //    RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRechargeURL"]);
+                            //    RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RechargeApiURL"], Method.POST);
+                            //    request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                            //    request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                            //    request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                            //    request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                            //    request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                            //    request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                            //    request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                            //    request.AddParameter("MSISDN", objThreshold.Booked_Numbers, ParameterType.QueryString);
+                            //    request.AddParameter("amount", objThreshold.Amount, ParameterType.QueryString);
 
-                                response = client1.Execute(request);
+                            //    response = client1.Execute(request);
 
-                                var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                                dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-                            }
+                            //    var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                            //    dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                            //}
                         }
 
 
