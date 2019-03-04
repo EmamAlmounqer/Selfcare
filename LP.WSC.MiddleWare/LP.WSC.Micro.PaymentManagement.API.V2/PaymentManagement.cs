@@ -118,7 +118,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                                 decimal DevicePriceVATAmount = Math.Ceiling(((DevicePriceFinalCost * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"])) * multiplier)) / multiplier;
                                 decimal DevicePriceCostVatIncluded = Math.Ceiling((DevicePriceFinalCost + DevicePriceVATAmount) * multiplier) / multiplier;
 
-                                lstpayment.Add(new PaymentItem() { Amount = DevicePriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE });
+                                lstpayment.Add(new PaymentItem() { Amount = DevicePriceCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.FAMILY_NUMBER });
                                 amount += DevicePriceCostVatIncluded;
                             }
 
@@ -177,7 +177,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                     {
                         //SimsList += "--" + sim.MSISDN + " -NumberPrice " + sim.NumberPrice + " -Allowance: " + sim.Allowance;
 
-                        if (sim.IsMonthlyTopup && sim.Allowance != 0)
+                        if (/*sim.IsMonthlyTopup && */sim.Allowance != 0)
                         {
                             var oneTimeRecharge = new OneTimeRechargeByCardLog
                             {

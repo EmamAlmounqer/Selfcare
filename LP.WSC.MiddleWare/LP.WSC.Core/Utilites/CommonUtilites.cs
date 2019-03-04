@@ -1496,7 +1496,7 @@ namespace LP.WSC.Core.Utilites
             }
         }
 
-        public static bool UpdateNotification(int regId, string DeviceId, string Operation, string externalNumber = null, string newEamil = null)
+        public static bool UpdateNotification(int regId, string DeviceId, string Operation, string externalNumber = null, string newEamil = null, string lang = null)
         {
             NotificationWrapper NotificationWrapperobj = new NotificationWrapper();
 
@@ -1514,6 +1514,7 @@ namespace LP.WSC.Core.Utilites
                         IOSToken = userdevices.Where(x => x.ChannelID == "iOS").Select(x => x.Token).ToList(),
                         AndroidToken = userdevices.Where(x => x.ChannelID == "Android").Select(x => x.Token).ToList(),
                         MSISDN = userreg.Booked_Numbers.Where(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).Select(x => x.BookedNumber).ToList(),
+                        Lang = lang,
                         //userChannelPermission = new NotificationIntegration.NotificationContract.UserChannelPermission()
                         //{
                         //    Informative_EmailIsEnable = true,
@@ -2896,6 +2897,84 @@ namespace LP.WSC.Core.Utilites
         HibernateCharge,
         Other,
         CreditTransfer
+    }
+
+    public enum ePaymentGatewayMethodServiceType
+    {
+        [Description("Number Booking")]
+        NumberBooking = 1,
+        [Description("Wallet Recharge")]
+        OneTimeRecharge = 2,
+        [Description("Wallet Recharge")]
+        RecurrentRecharge = 3,
+        [Description("Wallet Recharge")]
+        ThresholdRecharge = 4,
+        [Description("subscribBilling")]
+        subscribBilling = 5,
+        [Description("PayPostPaidBill")]
+        PayPostPaidBill = 6,
+        [Description("IncreaseCreditLimit")]
+        IncreaseCreditLimit = 7,
+        [Description("VerifyCC")]
+        VerifyCC = 8,
+        [Description("INCREASE_CREDIT_LIMIT")]
+        INCREASE_CREDIT_LIMIT = 9,
+        [Description("Wallet Recharge")]
+        TOPUP = 10,
+        [Description("Plan Subscription")]
+        PLAN_SUBSCRIPTION = 11,
+        [Description("Payment_Verification")]
+        Payment_Verification = 12,
+        [Description("NumbeChangeFee")]
+        NumbeChangeFee = 13,
+        [Description("SIMChangeFee")]
+        SIMChangeFee = 14,
+        [Description("CancellationDeliveryFees")]
+        CancellationDeliveryFees = 15,
+        [Description("Subscribe Booster")]
+        SubscribeBooster = 16,
+        [Description("Subscribe Roaming")]
+        SubscribeRoaming = 17,
+        [Description("Subscribe Resume Plan")]
+        SubscribeResumePlan = 18,
+        [Description("Retry Renewal")]
+        RetryRenewal = 19,
+        [Description("PLAN_RENEWAL")]
+        PLAN_RENEWAL = 20,
+        [Description("REFUND")]
+        REFUND = 21,
+        [Description("BOOSTER")]
+        BOOSTER = 22,
+        [Description("ROAMING")]
+        ROAMING = 23,
+        [Description("RESUME_PLAN")]
+        RESUME_PLAN = 24,
+        [Description("VOIP_SUBSCRIPTION")]
+        VOIP_SUBSCRIPTION = 25,
+        [Description("VOIP_RENEWAL")]
+        VOIP_RENEWAL = 26,
+        [Description("PAUSE_PLAN")]
+        PAUSE_PLAN = 27,
+        [Description("VOUCHER_RECHARGE")]
+        VOUCHER_RECHARGE = 28,
+        [Description("NETFLIX")]
+        NETFLIX = 29,
+        [Description("POS_PAYMENT")]
+        POS_PAYMENT = 30,
+        [Description("ACCOUNT_DEPOSIT")]
+        ACCOUNT_DEPOSIT = 31,
+        [Description("Wallet Recharge")]
+        EXTRAS_TOPUP = 32,
+        [Description("SIM Cost")]
+        SIM_PRICE = 33,
+        [Description("Vanity Number")]
+        VANITY_NUMBER = 34,
+        [Description("Family Allowance")]
+        FAMILY_ALLOWANCE = 35,
+        [Description("Family Number")]
+        FAMILY_NUMBER = 36,
+        [Description("ChildSubscription")]
+        ChildSubscription = 37,
     }
     public enum ePaymentMethod
     {

@@ -60,7 +60,7 @@ namespace LP.WSC.Micro.Login.API
             result.Response = validationMsg[ResponseCode.Success].Result;
             if (DeviceId != null && userSessions != null)
             {
-                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut");
+                CommonUtilites.UpdateNotification(Convert.ToInt32(userSessions.APIValue), DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
             }
             return result;
         }
@@ -84,7 +84,7 @@ namespace LP.WSC.Micro.Login.API
             if (ClientContext.Instance != null)
                 ClientContext.Instance.Clear();
             if (DeviceId != null && RegId != 0)
-                CommonUtilites.UpdateNotification(RegId, DeviceId, "LogOut");
+                CommonUtilites.UpdateNotification(RegId, DeviceId, "LogOut", lang: (string)HttpClientContext.Get("Lang"));
             return new booleanResult() { Response = validationMsg[ResponseCode.Success].Result };
         }
 
@@ -265,9 +265,9 @@ namespace LP.WSC.Micro.Login.API
                             ClientContext.Instance.Add("DeviceID", (string)HttpClientContext.Get("Virgin-Device-Id"));
 
                             string deviceId = (string)HttpClientContext.Get("Virgin-Device-Id");
-
+                            string lang = (string)HttpClientContext.Get("Lang");
                             new System.Threading.Tasks.Task(() => CommonSession.addRegIDToUserDevice(user.ID, deviceId)).Start();
-                            new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login")).Start();
+                            new System.Threading.Tasks.Task(() => CommonUtilites.UpdateNotification(user.ID, deviceId, "Login", lang: lang)).Start();
                             try
                             {
                                 AssignInitialBookingToUserUsingDeviceId(user.ID, HttpClientContext.Get("Virgin-Device-Id"));
@@ -356,7 +356,7 @@ namespace LP.WSC.Micro.Login.API
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
             RegexUtilities regUtil = new RegexUtilities();
-            if(string.IsNullOrWhiteSpace(Email))
+            if (string.IsNullOrWhiteSpace(Email))
             {
                 logindata.Response = validationMsg[ResponseCode.PhoneNumberNotFound].Result;
                 return logindata;
@@ -698,7 +698,7 @@ namespace LP.WSC.Micro.Login.API
                 RegistrationLoginProviderTbl.RegistrationLoginProviderDetails.Add(RegistrationLoginProviderDetailsTbl);
                 registrationTbl.IsEmailVerified = true;
                 db.SaveChanges();
-                if (!CommonUtilites.UpdateNotification(registrationTbl.ID, DeviceId, "Register"))
+                if (!CommonUtilites.UpdateNotification(registrationTbl.ID, DeviceId, "Register", lang: (string)HttpClientContext.Get("Lang")))
                 {
 
                 }
@@ -1146,8 +1146,9 @@ namespace LP.WSC.Micro.Login.API
 
             using (WSCEntities db = new WSCEntities())
             {
-               Booked_Numbers msisdn = db.Booked_Numbers.Where(z=>z.BookedNumber==MSISDN && z.ReservationStatus== (int)ReservationType.commit).FirstOrDefault();
-                if (msisdn!=null){
+                Booked_Numbers msisdn = db.Booked_Numbers.Where(z => z.BookedNumber == MSISDN && z.ReservationStatus == (int)ReservationType.commit).FirstOrDefault();
+                if (msisdn != null)
+                {
                     var email = db.Registration.Where(z => z.ID == msisdn.RegId).FirstOrDefault().Email;
                     return email;
                 }
