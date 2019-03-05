@@ -408,7 +408,7 @@ namespace LP.WSC.Micro.Register.API
                     }
                     else
                     {
-                        result = (new ValidationMsg())[ResponseCode.NumberIsNotActiveOrBlocked].Result;
+                        result = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                         return result;
                     }
 

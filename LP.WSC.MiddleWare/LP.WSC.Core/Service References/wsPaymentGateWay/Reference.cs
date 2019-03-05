@@ -655,6 +655,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         private string CallbackDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ExtraDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.wsPaymentGateWay.eServiceTypes ServiceTypeField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
@@ -689,6 +692,19 @@ namespace LP.WSC.Core.wsPaymentGateWay {
                 if ((object.ReferenceEquals(this.CallbackDataField, value) != true)) {
                     this.CallbackDataField = value;
                     this.RaisePropertyChanged("CallbackData");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ExtraDetails {
+            get {
+                return this.ExtraDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtraDetailsField, value) != true)) {
+                    this.ExtraDetailsField = value;
+                    this.RaisePropertyChanged("ExtraDetails");
                 }
             }
         }
@@ -830,6 +846,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ChildSubscription = 37,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DEVICE_PRICE = 38,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -1996,6 +2015,9 @@ namespace LP.WSC.Core.wsPaymentGateWay {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         ChildSubscription = 37,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        DEVICE_PRICE = 38,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
