@@ -241,9 +241,10 @@ namespace LP.WSC.Core.SessionsManagement
 
             if (!filterContext.Request.Headers.Contains("Loginid"))
             {
-                if (MethodName.ToLower() != "getplansandpricingtable" && MethodName.ToLower() != "senddirectlink" && MethodName.ToLower() != "automaticrechargefromcard")
+                if (MethodName.ToLower() != "getplansandpricingtable" && MethodName.ToLower() != "senddirectlink" && MethodName.ToLower() != "automaticrechargefromcard" && MethodName.ToLower() != "rechargefromothercard")
                     HttpClientContext.Add("APISessionId", "Unauthorized");
                 return new object();
+               
             }
             else
             {
@@ -472,7 +473,7 @@ namespace LP.WSC.Core.SessionsManagement
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("OffilneTopUP"));
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("OnlineTopUP")))
-                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("OffilneTopUP"));
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("OnlineTopUP"));
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
