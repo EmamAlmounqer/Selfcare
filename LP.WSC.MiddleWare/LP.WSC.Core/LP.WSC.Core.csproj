@@ -976,19 +976,6 @@
     <None Include="Service References\wsPaymentGateWay\LP.WSC.Core.wsPaymentGateWay.VoucherInfo.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.wsdl" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs3.xsd">
-      <SubType>Designer</SubType>
-    </None>
   </ItemGroup>
   <ItemGroup>
     <WCFMetadata Include="Service References\" />
@@ -1044,13 +1031,26 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\wsPaymentGateWay\PaymentAPIs43.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\wsPaymentGateWay\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <None Include="Service References\wsPaymentGateWay\configuration.svcinfo" />
     <None Include="Service References\wsPaymentGateWay\configuration91.svcinfo" />
-    <None Include="Service References\wsPaymentGateWay\PaymentAPIs.disco" />
     <None Include="Service References\TraccarProxy\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
