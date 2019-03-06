@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
                         if (ExpiredCreditCard == 3)
                         {
-                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId);
+                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID==Booked_Numbers.ID);
                             if (CheckThreshold == null)
                             {
                                 if (Amount == 0)

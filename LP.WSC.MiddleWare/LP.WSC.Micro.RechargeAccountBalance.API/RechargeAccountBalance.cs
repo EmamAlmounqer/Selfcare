@@ -360,19 +360,25 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 ChannelID = HttpContext.Current.Items["ChannelID"].ToString();
             }
             MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-            string emailAddresss = ClientContext.Instance["Email"];
+           
             string userIp = "10.10.10.10";
             if (HttpContext.Current != null)
             {
                 userIp = HttpContext.Current.Items["UserIP"].ToString();
             }
-            if (!string.IsNullOrEmpty(emailAddresss))
-            {
+            //if (!string.IsNullOrEmpty(emailAddresss))
+            //{
                 using (var db = new WSCEntities())
                 {
+                   
                     int MSISDNID = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN & x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1).ID;
+                   
                     var _threshold = db.Threshold.FirstOrDefault(x => x.Id == thresholdID && x.BookedNumberID == MSISDNID );
+
                     int RegIdForCreditCardHolder = db.UserCreditCard.FirstOrDefault(x => x.CreditID == _threshold.CardId).RegID;
+
+                    string emailAddresss = db.Registration.FirstOrDefault(x => x.ID == RegIdForCreditCardHolder)?.Email;
+
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == RegIdForCreditCardHolder && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                     var BookedNumberForChild = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                   
@@ -662,12 +668,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                         responseCode = 25;
                     }
                 }
-            }
-            else
-            {
-                // "Email returned null from nobill";
-                responseCode = 16;
-            }
+           
+            //else
+            //{
+            //    // "Email returned null from nobill";
+            //    responseCode = 16;
+            //}
             return result;
         }
         /// <summary>

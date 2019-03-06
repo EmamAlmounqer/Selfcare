@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.Recharge.Callback
                     try
                     {
                         var objThreshold = db.Threshold.FirstOrDefault(x => x.Id == thresholdID);
-                        string MSISDN = db.Booked_Numbers.FirstOrDefault(x => x.ID == objThreshold.BookedNumberID && x.ReservationStatus == 3 && x.BookingStatus == 1).BookedNumber;
+                        string MSISDN = db.Booked_Numbers.FirstOrDefault(x => x.ID == objThreshold.BookedNumberID && x.ReservationStatus == 3 && x.BookingStatus == 1)?.BookedNumber;
                         if (objThreshold.IsActive != null && objThreshold.IsActive == 1)
                         {
                             using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
@@ -39,13 +39,13 @@ namespace LP.WSC.Micro.Recharge.Callback
                             }
                             if (objThreshold.CardId != null && objThreshold.CardId.Value > 0  )
                             {
-
+                                
 
                                 int responseCode = 0;
                                 RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRechargeURL"]);
                                 RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RechargeFromOtherCardApiURL"], Method.POST);
                                 //var request = new RestRequest(Method.POST);
-                                request.AddHeader("Sectokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
+                                request.AddHeader("Sectokn", ConfigurationManager.AppSettings["Sectokn"]);
                                 request.AddHeader("Userip", "00.1.0.0");
                                 request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
                                 request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
