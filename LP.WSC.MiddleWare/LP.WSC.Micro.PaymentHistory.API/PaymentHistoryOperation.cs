@@ -70,7 +70,10 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         Access accessrecord = db.Access.FirstOrDefault(a => a.Booked_Numbers.BookedNumber == MSISDN);
 
                         if (accessrecord != null)
+                        {
                             number = accessrecord.Booked_Numbers;
+                            number.IsPrimary = false;
+                        }
                         else
                         {
                             Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
@@ -188,7 +191,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         }
                         else
                         {
-                            if (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP)
+                            if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
                                 transaction.Amount = Convert.ToDouble(detail.Amount);
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
