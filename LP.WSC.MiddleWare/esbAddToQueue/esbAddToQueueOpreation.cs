@@ -9,7 +9,7 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
 {
     public class ESBOpreation
     {
-        public bool AddNewDeliveryToCheck(string deliverybookingID,string regId)
+        public bool AddNewDeliveryToCheck(string deliverybookingID, string regId)
         {
             MessageSession message = null;
             OperationContextScope scope = null;
@@ -27,7 +27,7 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             OperationContextScope scope = null;
             ISCCallBackService channel = GetChannel<ISCCallBackService>(out message, out scope);
             BrokeredMessageProperty property = new BrokeredMessageProperty();
-            property.ScheduledEnqueueTimeUtc=scheduleDate;
+            property.ScheduledEnqueueTimeUtc = scheduleDate;
             //property.MessageId = email;
             OperationContext.Current.OutgoingMessageProperties.Add(BrokeredMessageProperty.Name, property);
             channel.TerminationAccount(email);
@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             IScheduledRecharge channel = GetChannel<IScheduledRecharge>(out message, out scope);
             BrokeredMessageProperty property = new BrokeredMessageProperty();
             property.ScheduledEnqueueTimeUtc = scheduleDate.ToUniversalTime();
-            //property.MessageId = email;
+            //property.MessageId = thresholdID.ToString();// $"{thresholdID}_{scheduleDate.ToString("ddMMyyyyHHmmss")}";
             OperationContext.Current.OutgoingMessageProperties.Add(BrokeredMessageProperty.Name, property);
             channel.ScheduleRecharge(thresholdID);
             ((IChannel)channel).Close();
@@ -58,11 +58,11 @@ namespace LP.WSC.Micro.NBO.esbAddToQueue
             {
                 _Onewayfactory = new ChannelFactory<T>("Subscriber");
             }
-            else if(typeof(T) == typeof(ISCCallBackService))
+            else if (typeof(T) == typeof(ISCCallBackService))
             {
                 _Onewayfactory = new ChannelFactory<T>("TerminationSubscriber");
             }
-            else  if(typeof(T) == typeof(IScheduledRecharge))
+            else if (typeof(T) == typeof(IScheduledRecharge))
             {
                 _Onewayfactory = new ChannelFactory<T>("ScheduledRecharge");
             }
