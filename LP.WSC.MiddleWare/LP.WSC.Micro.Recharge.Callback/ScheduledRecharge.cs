@@ -28,6 +28,7 @@ namespace LP.WSC.Micro.Recharge.Callback
                     try
                     {
                         var objThreshold = db.Threshold.FirstOrDefault(x => x.Id == thresholdID);
+                        string MSISDN = db.Booked_Numbers.FirstOrDefault(x => x.ID == objThreshold.BookedNumberID && x.ReservationStatus == 3 && x.BookingStatus == 1).BookedNumber;
                         if (objThreshold.IsActive != null && objThreshold.IsActive == 1)
                         {
                             using (esbAddToQueue.CSesbAddToQueueClient client = new esbAddToQueue.CSesbAddToQueueClient())
@@ -47,8 +48,9 @@ namespace LP.WSC.Micro.Recharge.Callback
                                 request.AddHeader("Sectokn", "cb52c1fd-eea4-4c33-b70e-0099889988554");
                                 request.AddHeader("Userip", "00.1.0.0");
                                 request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                                request.AddParameter("MSISDN", objThreshold.Booked_Numbers, ParameterType.QueryString);
+                                request.AddParameter("MSISDN", MSISDN, ParameterType.QueryString);
                                 request.AddParameter("amount", objThreshold.Amount, ParameterType.QueryString);
+                                request.AddParameter("thresholdID", objThreshold.Id, ParameterType.QueryString);
                                 IRestResponse response = client1.Execute(request);
 
 
