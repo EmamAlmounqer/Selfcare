@@ -104,9 +104,12 @@ namespace LP.WSC.Micro.PaymentHistory.API
             PaymentHistory PaymentHistoryObj = new PaymentHistory();
             double TotalAmount = 0;
             List<int> creditCardIDs = new List<int>();
+            List<int> parentcreditCardIDs = new List<int>();
             using (WSCEntities db = new WSCEntities())
             {
                 creditCardIDs = db.UserCreditCard.Where(p => p.RegID == regId).Select(x => x.CreditID).ToList();
+                if (parentNumber != null)
+                    parentcreditCardIDs = db.UserCreditCard.Where(p => p.RegID == parentNumber.RegId).Select(x => x.CreditID).ToList();
                 DWH_events = db.DWH_Events.Where(p => p.IncludedInPaymentHistory == true).ToList();
                 DWH_Events_IDs = DWH_events.Select(e => e.dev_event_id).ToList();
                 Recharges = db.OneTimeRechargeByCardLog.Include("ServicePayment").Where(r => r.MSISDN == MSISDN && r.Status == 3).ToList();
@@ -212,7 +215,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             if (parentNumber != null)
             {
-                foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(creditCardIDs, parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
+                foreach (Core.wsPaymentGateWay.PaymentTransaction item in PaymentHistoryObj._PaymentHistoryWithDetails(parentcreditCardIDs, parentNumber.CRMAccountID ?? user.AccountNumber, FromDate, ToDate))
                 {
 
 
@@ -232,7 +235,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                                 transaction.Amount = Convert.ToDouble(detail.Amount);
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
-                                transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
+                                transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.FAMILY_ALLOWANCE);
                                 TotalAmount += Convert.ToDouble(detail.Amount);
                                 transaction.ServiceTypeDetails = null;
 
@@ -425,6 +428,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 #region Event Charges
 
                 List<GetEventCharges_Result> events = db.GetEventCharges(MSISDN, FromDate, ToDate).Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
+                //events = events.Where(e => DWH_Events_IDs.Contains(e.eventid != null ? int.Parse(e.eventid.ToString()) : 0)).ToList();
 
                 foreach (GetEventCharges_Result item in events)
                 {
