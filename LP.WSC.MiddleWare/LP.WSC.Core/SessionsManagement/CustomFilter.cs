@@ -14,6 +14,7 @@ using System.Threading.Tasks;
 using LP.WSC.DataAccess;
 using System.Web.Script.Serialization;
 using System.Net.Http.Headers;
+using LP.WSC.Core.NotificationIntegration;
 
 namespace LP.WSC.Core.SessionsManagement
 {
@@ -164,7 +165,13 @@ namespace LP.WSC.Core.SessionsManagement
             if (operationName == null)
                 return null;
 
-            var MethodName = operationName;
+
+
+
+
+         
+
+                var MethodName = operationName;
 
             VMKSAAuthentication auth = null;
 
@@ -191,6 +198,21 @@ namespace LP.WSC.Core.SessionsManagement
             {
                 HttpClientContext.Add("Lang", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Lang").Value.FirstOrDefault());
             }
+
+            if(filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
+            {
+                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                UpdateCustomerPreferences.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                {
+                    Lang= HttpClientContext.Get("Lang"),
+                    DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
+                    ,OperationType="UPDATELANG"
+                }
+                    );
+
+            }
+
+
 
             string channel = filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Channelid").Value?.FirstOrDefault();
 

@@ -1224,7 +1224,7 @@ namespace LP.WSC.Core.Utilites
                                     //    flowStatusFlags.Add(item.FlagsName, true);
                                     //else
                                     //    flowStatusFlags.Add(item.FlagsName, false);
-                                    if (IoTnumber.ServicePayment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
+                                    if (IoTpayment.PaymentStatus == (int)PaymentStatus.PaymentConfirmed)
                                     {
                                         if ((db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 0 && p.BookingExpiryDate > DateTime.Now && (p.ProductCode == "3"))
                                                 && (db.Booked_Numbers.Count(p => p.RegId == RegId && p.BookingStatus == 1) >= 1)))

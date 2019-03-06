@@ -85,15 +85,15 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 }
                 parentNumber = number.Access.FirstOrDefault()?.Registration.Booked_Numbers.FirstOrDefault(p => p.IsPrimary);
             }
-            using (WSCEntities db = new WSCEntities())
-            {
-                number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
-                if (number == null)
-                {
-                    Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
-                    return Response;
-                }
-            }
+            //using (WSCEntities db = new WSCEntities())
+            //{
+            //    number = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == MSISDN && p.RegId == regId);
+            //    if (number == null)
+            //    {
+            //        Response.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+            //        return Response;
+            //    }
+            //}
 
             DateTime FromDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
             DateTime ToDate = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
