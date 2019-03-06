@@ -102,8 +102,8 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                 }
             }
            
-                if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
-            {
+            //    if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
+            //{
 
                 RechargeAccountBalanceobj.OneTimeRechargeByOtherCard(MSISDN, amount, thresholdID , out responseCode);
 
@@ -137,12 +137,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                     result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
                 else
                     result.Response = (new ValidationMsg())[ResponseCode.CustomerReachedTheMaximumAllowedWalletAmount].Result;
-            }
-            else
-            {
-                result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
-                return result;
-            }
+            //}
+            //else
+            //{
+            //    result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
+            //    return result;
+            //}
             return result;
 
         }

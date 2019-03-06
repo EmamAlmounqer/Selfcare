@@ -290,12 +290,16 @@ namespace LP.WSC.Micro.ExternalApis
                                 if (!string.IsNullOrEmpty(MSISDN))
                                 {
                                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
-                                    AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode), IncludeDisabledServices = false }, out resultCode);
-                                    List<int> subscriptionId = AvailableService.Select(x => x.Id).ToList<int>();
-                                    string subscriptionIds = string.Join<int>(",", subscriptionId);
+                                    AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode) }, out resultCode);
+                                   
+                                    if (AvailableService.Count > 2) //many services allowed, will go with PAYG
+                                    {
+                                        AvailableService = AvailableService.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();
+                                    }
                                     if (AvailableService.Count == 2)
                                     {
-
+                                        List<int> subscriptionId = AvailableService.Select(x => x.Id).ToList<int>();
+                                        string subscriptionIds = string.Join<int>(",", subscriptionId);
                                         SavedPlanResponseObj.Plan = new Plan
                                         {
                                             Ids = subscriptionIds,
@@ -337,19 +341,8 @@ namespace LP.WSC.Micro.ExternalApis
                                                 //SavedPlanResponseObj.Promotion.PromotionDetails.Add("MSISDN", refererCustomerDetails.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber);
                                             }
                                         }
-
                                     }
-                                    else
-                                    {
-                                        List<int> PAYGId = AvailableService.Where(s => s.ChargingType == eServiceChargingType.PAYG).Select(x => x.Id).ToList<int>();
-                                        string PAYGIds = string.Join<int>(",", PAYGId);
-                                        SavedPlanResponseObj.Plan = new Plan
-                                        {
-                                            Ids = PAYGIds,
-                                            IsDiscounted = DiscountFlag,
 
-                                        };
-                                    }
 
                                 }
                             }
@@ -3979,6 +3972,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request, out int responseCode)
         {
+            bool DoesntHaveRegistrationRecord = false;
             Threshold objThreshold = new Threshold();
             Registration reg = new Registration();
             POPlanServices client = new POPlanServices();
@@ -3989,6 +3983,7 @@ namespace LP.WSC.Micro.ExternalApis
 
             using (WSCEntities db = new WSCEntities())
             {
+                string Email;
                 Registration UserReg = db.Registration.FirstOrDefault(x => x.Email == request.MainAccountEmail & x.IsActive);
                 if (UserReg != null)
                 {
@@ -4022,6 +4017,7 @@ namespace LP.WSC.Micro.ExternalApis
                     if (request.AccountType == "family_new_email_onboarding")
                     {
                         reg = db.Registration.FirstOrDefault(x => x.Email == request.SubAccountEmail);
+                        var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == request.SubAccountEmail && (x.ReservationStatus == 1 || x.ReservationStatus == 3));
                         if (reg == null)
                         {
 
@@ -4038,78 +4034,115 @@ namespace LP.WSC.Micro.ExternalApis
 
                             reg.CustomerID = UserReg.CustomerID;
                             db.Registration.Add(reg);
-                            db.SaveChanges();
+                            DoesntHaveRegistrationRecord = true;
+
+                            string CRMOnboardingType = ConfigurationManager.AppSettings["CRMOnboardingStatus_Type"];
+                            string CRMChannel = ConfigurationManager.AppSettings["CRMOnboardingStatus_Channel"];
+                            string CRMEmail = ConfigurationManager.AppSettings["CRMOnboardingStatus_FamilyEmail"];
+
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Family On-Boarding" });
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMChannel, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = GetCustomerChannel(request.MainAccountEmail) });
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMEmail, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Email: " + reg.Email });
                         }
                         else
                         {
-                            responseCode = -3;
-                            return ValidatAndRegistFMobj;
+                            // we will check on the CRM ID to know if this register email belong the the main Account if he has no sim because if he have no sim then he have no record in the Access table
+                            if (reg.CustomerID != UserReg.CustomerID && BookedNumber != null)
+                            {
+                                responseCode = 1;
+                                return ValidatAndRegistFMobj;
+                            }
 
                         }
 
                     }
 
-                    RandomNumberResponse ReservedNumber = GetRandomNumberForFamily(request.SubAccountEmail, out responseCode);
+                    Booked_Numbers ReservedNumber = GetRandomNumberForFamily(request.SubAccountEmail, out responseCode);
+                    db.Booked_Numbers.Add(ReservedNumber);
+                    if (DoesntHaveRegistrationRecord == true)
+                    {
+
+                        ReservedNumber.Registration = reg;
+
+                    }
+                    else
+                    {
+                        ReservedNumber.Registration = UserReg;
+                    }
+
+
                     if (responseCode == 0)
                     {
-                        var setProdactCode = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == ReservedNumber.RandomNumber && x.Email == request.SubAccountEmail && x.ReservationStatus == 1);
-                        setProdactCode.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
+                        // var setProdactCode = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == ReservedNumber.BookedNumber && x.Email == request.SubAccountEmail && x.ReservationStatus == 1);
+                        ReservedNumber.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                         if (request.SubAccountEmail != request.MainAccountEmail)
                         {
                             Access acces = new Access();
                             acces.RegID = UserReg.ID;
-                            acces.BookedNumberID = setProdactCode.ID;
+                            acces.BookedNumberID = ReservedNumber.ID;
                             acces.AccessTypeID = 1;
                             acces.TagName = request.TagName;
-                            setProdactCode.IsPrimary = true;
+                            ReservedNumber.IsPrimary = true;
+                            acces.Booked_Numbers = ReservedNumber;
                             db.Access.Add(acces);
-                            db.SaveChanges();                          // if the Account family update the tage name in Access table 
+                                                    // if the Account family update the tage name in Access table 
 
                         }
                         else
                         {
-                            setProdactCode.TagName = request.TagName; //if the Account Not family update the tage name in Booked Number  table
-                            setProdactCode.IsPrimary = false;
+                            ReservedNumber.TagName = request.TagName; //if the Account Not family update the tage name in Booked Number  table
+                            ReservedNumber.IsPrimary = false;
                         }
-                        db.SaveChanges();
+                        //db.SaveChanges();
 
                         //call commit for the reserved number
                         VanityLevels vanitylevels = new VanityLevels();
-                        vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == setProdactCode.VanityLevelId);
+                        vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == ReservedNumber.VanityLevelId);
                         string commitPeriod = "";
                         commitPeriod = vanitylevels.CommitPeriod;
                         DateTime commitexpiryDate = Intervalfun(commitPeriod);
-                        setProdactCode.CommitReservationTime = DateTime.Now;
-                        setProdactCode.BookingStatus = 0;
-                        setProdactCode.ReservationStatus = (int)ReservationType.commit;
-                        setProdactCode.BookingExpiryDate = commitexpiryDate;
+                        ReservedNumber.CommitReservationTime = DateTime.Now;
+                        ReservedNumber.BookingStatus = 0;
+                        ReservedNumber.ReservationStatus = (int)ReservationType.commit;
+                        ReservedNumber.BookingExpiryDate = commitexpiryDate;
 
-                        AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = setProdactCode.Registration.Email, ContactID = Convert.ToInt32(UserReg.CustomerID) });
+
+                        AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = request.SubAccountEmail, ContactID = Convert.ToInt32(UserReg.CustomerID) });
                         if (AddAccounts.StatusCode != (int)CRMEnums.CRM_Response.Success || AddAccounts.Data == null || string.IsNullOrEmpty(AddAccounts.Data.AccountNo))
                         {
-                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + setProdactCode.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
+                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-AddAccount, in Register API , Email=" + ReservedNumber.Registration.Email, "ErrorCode: " + AddAccounts.StatusCode + " message: " + AddAccounts.Status, AddAccounts.Data);
                             throw new ApplicationException();
                         }
 
-                        // booked_numbers.Registration.AccountNumber = AddAccounts.Datasky.AccountNo;
-                        setProdactCode.Registration.CustomerID = UserReg.CustomerID;
-                        setProdactCode.CRMAccountID = AddAccounts.Data.AccountNo;
+                        // booked_numbers.Registration.AccountNumber = AddAccounts.Data.AccountNo;
+                        if (DoesntHaveRegistrationRecord == true)
+                        {
+
+                            ReservedNumber.Registration.CustomerID = UserReg.CustomerID;
+                        }
+
+                        ReservedNumber.CRMAccountID = AddAccounts.Data.AccountNo;
 
                         LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
-                        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = UserReg.CustomerID, description = "Booked Number: " + setProdactCode.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
+                        LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = UserReg.CustomerID, description = "Booked Number: " + ReservedNumber.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
 
-                        db.SaveChanges();
+                        //db.SaveChanges();
 
                         // call the ScheduleRecharge API for saving the Extra Amout for the sub Accounts in the Extra Table  
-                        var userAddOn = new UserSelectedAddOns() { RegID = setProdactCode.RegId ?? 0, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = setProdactCode.ID };
+                        if (request.AllowanceAmount != 0)
+                        {
+                         db.SaveChanges();
+                         var userAddOn = new UserSelectedAddOns() { RegID = ReservedNumber.RegId ?? UserReg.ID, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = ReservedNumber.ID };
                         userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                         userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                         {
                             AddOnID = 2,
                             Value = request.AllowanceAmount.ToString()
                         });
+                        
                         db.UserSelectedAddOns.Add(userAddOn);
-                        db.SaveChanges();
+                        }
+                        // db.SaveChanges();
 
                         // call the AutoRechargeDetails Api For saveing the AutoTopUP value if it Existing
                         if (request.IsMonthlyAllowance == true)
@@ -4123,10 +4156,13 @@ namespace LP.WSC.Micro.ExternalApis
                                 IsActive = 1,
                                 LastUpdate = DateTime.Now,
                                 CardId = userCreditCard.CreditID,
-                                TypeID = 1
+                                TypeID = 3,
+                                BookedNumberID = ReservedNumber.ID
 
                             };
                             db.Threshold.Add(objThreshold);
+
+                           // 
                             db.SaveChanges();
 
                             responseCode = 0;
@@ -4134,6 +4170,8 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         else
                         {
+                           // db.Booked_Numbers.Add(ReservedNumber);
+                            db.SaveChanges();
                             responseCode = 0;
                             return ValidatAndRegistFMobj;
                         }
@@ -4160,62 +4198,62 @@ namespace LP.WSC.Micro.ExternalApis
 
 
 
-        public RandomNumberResponse GetRandomNumberForFamily(string email, out int responseCode)
+        public Booked_Numbers GetRandomNumberForFamily(string email, out int responseCode)
         {
-            RandomNumberResponse RandomNumbersResponseobj = new RandomNumberResponse();
+            Booked_Numbers RandomNumbersResponseobj = new Booked_Numbers();
             string MSISDN = string.Empty;
 
             using (WSCEntities db = new WSCEntities())
             {
-                var registrationTbl = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
-                if (registrationTbl != null)
+                //var registrationTbl = db.Registration.FirstOrDefault(x => x.Email == email && x.IsActive);
+                //if (registrationTbl != null)
+                //{
+
+                var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
+                if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
-
-                    var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
-                    if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                    if (numberCollection.Numbers[0].Value != null)
                     {
-                        if (numberCollection.Numbers[0].Value != null)
-                        {
-                            MSISDN = numberCollection.Numbers[0].Value;
-                            if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
-                            DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
+                        MSISDN = numberCollection.Numbers[0].Value;
+                        if (MSISDN.StartsWith("0")) MSISDN.Remove(0, 1); if (!MSISDN.StartsWith(COUNTRY_CODE)) MSISDN = COUNTRY_CODE + MSISDN;
+                        DateTime InitialexpiryDate = Intervalfun(InitialReservePeriod);
 
-                            string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
-                            Booked_Numbers RandomNumbers = new Booked_Numbers();
-                            RandomNumbers.RegId = registrationTbl.ID;
-                            RandomNumbers.BookedNumber = MSISDN;
-                            RandomNumbers.ReservationTime = DateTime.Now;
-                            RandomNumbers.ReservationStatus = (int)ReservationType.initial;
-                            RandomNumbers.BookingStatus = 0;
-                            RandomNumbers.NumberBookingCode = bookingCode;
-                            RandomNumbers.BookingExpiryDate = InitialexpiryDate;
-                            RandomNumbers.Email = email;
-                            RandomNumbers.UserIP = "10.10.10.10";
-                            RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
-                            RandomNumbers.Language = "en";
-                            db.Booked_Numbers.Add(RandomNumbers);
-                            db.SaveChanges();
-                            responseCode = 0;
-                            RandomNumbersResponseobj.RandomNumber = MSISDN;
-                            return RandomNumbersResponseobj;
-                        }
-
-
-                        else
-                        {
-                            responseCode = -1;
-                            return RandomNumbersResponseobj;
-                        }
-
+                        string bookingCode = NBO.ReserveNumbers.BookingCodeGenerator.GetBookingCode(MSISDN.Substring(MSISDN.Length - 7, 7));
+                        Booked_Numbers RandomNumbers = new Booked_Numbers();
+                        // RandomNumbers.RegId = registrationTbl.ID;
+                        RandomNumbers.BookedNumber = MSISDN;
+                        RandomNumbers.ReservationTime = DateTime.Now;
+                        RandomNumbers.ReservationStatus = (int)ReservationType.initial;
+                        RandomNumbers.BookingStatus = 0;
+                        RandomNumbers.NumberBookingCode = bookingCode;
+                        RandomNumbers.BookingExpiryDate = InitialexpiryDate;
+                        RandomNumbers.Email = email;
+                        RandomNumbers.UserIP = "10.10.10.10";
+                        RandomNumbers.VanityLevelId = (int)VanityLevelId.Free;
+                        RandomNumbers.Language = "en";
+                        //db.Booked_Numbers.Add(RandomNumbers);
+                        // db.SaveChanges();
+                        responseCode = 0;
+                        RandomNumbersResponseobj = RandomNumbers;
+                        return RandomNumbersResponseobj;
                     }
+
+
                     else
                     {
                         responseCode = -1;
                         return RandomNumbersResponseobj;
                     }
 
-
                 }
+                //else
+                //{
+                //    responseCode = -1;
+                //    return RandomNumbersResponseobj;
+                //}
+
+
+                //}
                 else
                 {
                     responseCode = -1;

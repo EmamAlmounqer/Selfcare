@@ -239,7 +239,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         }
 
 
-        public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN)
+        public AutomaticRechargeFromCardResponse AutomaticRechargeFromCard(string MSISDN )
         {
             AutomaticRechargeFromCardResponse result = new AutomaticRechargeFromCardResponse();
             int responseCode = -1;

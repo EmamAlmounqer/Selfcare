@@ -338,7 +338,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API.Controllers
 
                         returnParam = opration.RechargeFromOtherCard(MSISDN, amount, thresholdID);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "RechargeBalance");
+                        audit.NotifyOutputParameters(outParam, "", "RechargeFromOtherCard");
                         //  return returnParam;
                     }
                 }

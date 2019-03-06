@@ -1217,8 +1217,8 @@ namespace LP.WSC.Core.Utilites
                                 break;
                             case (int)FlowStatusFlags.IoTPaymentCompleted:
                                 Booked_Numbers IoTnumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ProductCode == "3");
-                                //ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
-                                if (IoTnumber != null && IoTnumber.ServicePayment != null)
+                                ServicePayment IoTpayment = db.ServicePayment.Where(p => p.RegId == RegId && p.ServiceId == (int)Services.FamilyPayment).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                                if (IoTnumber != null && IoTpayment != null)
                                 {
                                     //if (!(db.Booked_Numbers.Any(p => p.RegId == RegId && p.ReservationStatus == (int)ReservationType.commit && p.ServicePaymentId == IoTpayment.ID)))
                                     //    flowStatusFlags.Add(item.FlagsName, true);

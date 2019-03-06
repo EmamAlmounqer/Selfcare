@@ -602,8 +602,9 @@ namespace LP.WSC.Micro.Login.API
                         AddLoginProviderDetails(SocialLoginResult, socialRegistrationID, token);
                     }
                 }
-
-                logindata = Login(SocialLoginResult.email, null, lang, true, true);
+                bool skipPassword = string.IsNullOrEmpty(registrationObj?.Password) ? true : false;
+                string Password = CommonSecurity.DecryptPassword(registrationObj?.Password);
+                logindata = Login(SocialLoginResult.email, registrationObj?.Password, lang, skipPassword, true);
                 logindata.Profile.isSocialLogin = true;
                 if (ClientContext.Instance != null)
                     ClientContext.Instance.Add("IsSocialLogin", "True");

@@ -42,7 +42,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 if (Booked_Numbers != null)
                 {
-                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId /*&& x.RegId == 1*/);
+                    Threshold objThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID==Booked_Numbers.ID);
                     if (objThreshold != null)
                     {
 
@@ -135,7 +135,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                         var ExpiredCreditCard = paymentGateWayAPIs.CheckAndDeleteExpiredCreditCard(userCreditCard.CreditID);
                         if (ExpiredCreditCard == 3)
                         {
-                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId);
+                            Threshold CheckThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID==Booked_Numbers.ID);
                             if (CheckThreshold == null)
                             {
                                 if (Amount == 0)
@@ -152,7 +152,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                                     IsActive = 1,
                                     LastUpdate = DateTime.Now,
                                     CardId = userCreditCard.CreditID,
-                                    TypeID = 1
+                                    TypeID = 1,
+                                    BookedNumberID= Booked_Numbers.ID
+
 
                                 };
                                 db.Threshold.Add(objThreshold);
@@ -320,6 +322,7 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                             LastUpdate = DateTime.Now,
                             //CardId = userCreditCard.CreditID,
                             TypeID = 3,
+                            BookedNumberID = Booked_Numbers.ID
                         };
                         db.Threshold.Add(objThreshold);
                         db.SaveChanges();
@@ -530,8 +533,9 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
         /// <param name="msisdn"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public bool AutomaticRechargeFromCard(string msisdn, out int responseCode)
+        public bool AutomaticRechargeFromCard(string msisdn,  out int responseCode)
         {
+           // UserCreditCard userCreditCard=null;
             string ChannelID = "Web";
             if (HttpContext.Current != null && HttpContext.Current.Items != null && HttpContext.Current.Items["ChannelID"] != null)
             {
@@ -547,10 +551,11 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
             responseCode = 6;
             using (var db = new WSCEntities())
             {
-
+               
                 var Booked_Numbers = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == msisdn && x.ReservationStatus == 3 && x.BookingStatus == 1);
+               
 
-                if (Booked_Numbers != null)
+                if (Booked_Numbers != null  )
                 {
                     Registration user = db.Registration.FirstOrDefault(x => x.ID == Booked_Numbers.RegId && x.IsActive);
                     List<string> strList = WhiteListNumber.Split(',').ToList();
@@ -567,11 +572,26 @@ namespace LP.WSC.Micro.AutoRechargeDetails.API
                     }
                     var nobillRechargeConfiguration = db.NobillRechargeConfiguration.FirstOrDefault(x => x.ID == (int)RechargService.Automatic_Recharge_From_Card);
                     const int WaitingpaymentconfirmationThresholdRecord = (int)RechargServiceStatus.Waitingpaymentconfirmation;
-                    UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
+                    // if(paymentTypeId == 3)
+                    // {
+                    //     var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == Booked_Numbers.ID);
+                    //     if (Access!=null)
+
+                    //         {
+                    //         userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Access.RegID && ccr.IsActive);
+                    //         }
+                    // }
+
+                    //else
+                    // {
+
+                    //    userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
+                    // }
+                   UserCreditCard userCreditCard = db.UserCreditCard.FirstOrDefault(ccr => ccr.RegID == Booked_Numbers.RegId && ccr.IsActive);
                     if (userCreditCard != null)
                     {
                         emailAddresss = user.Email;
-                        Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId);
+                        Threshold itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == Booked_Numbers.RegId && x.BookedNumberID == Booked_Numbers.ID);
                         if (itemThreshold != null)
                         {
                             itemThreshold.Status = WaitingpaymentconfirmationThresholdRecord;
