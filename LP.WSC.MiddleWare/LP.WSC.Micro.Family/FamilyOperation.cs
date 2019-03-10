@@ -41,7 +41,7 @@ namespace LP.WSC.Micro.Family
         public CommitResult commitReservation(List<string> bookingCode)
         {
             CommitResult commitResult = new CommitResult();
-            NumberBooking numberBookingObj = new NumberBooking();
+            Family numberBookingObj = new Family();
             RegexUtilities regexUtilities = new RegexUtilities();
 
             int responseCode = 0;
@@ -121,8 +121,13 @@ namespace LP.WSC.Micro.Family
                     var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
                     List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
                     Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-                    customerDetails["FamilyMember"] = "true";
-                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                    string process= "family_new_email_onboarding";
+                    Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
+                    dicSelectorConfig["OnBoardingSubflowName"] = process;
+                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
+
+                    //customerDetails["FamilyMember"] = "true";
+                    //productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                     string familyProduct = productList.FirstOrDefault().ProductCode.ToString();    //geting the product code for the family member
 
 

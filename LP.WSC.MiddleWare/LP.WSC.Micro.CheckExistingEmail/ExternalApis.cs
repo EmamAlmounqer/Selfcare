@@ -4147,15 +4147,15 @@ namespace LP.WSC.Micro.ExternalApis
                         // call the AutoRechargeDetails Api For saveing the AutoTopUP value if it Existing
                         if (request.IsMonthlyAllowance == true)
                         {
-                            var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
+                           // var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                             objThreshold = new Threshold()
                             {
-                                RegId = UserReg.ID,
+                                RegId = ReservedNumber.RegId ?? UserReg.ID,
                                 Amount = request.AllowanceAmount,
-                                MinimumRechargeBalance = Convert.ToDecimal(10),
+                                //MinimumRechargeBalance = Convert.ToDecimal(10),
                                 IsActive = 1,
                                 LastUpdate = DateTime.Now,
-                                CardId = userCreditCard.CreditID,
+                                //CardId = userCreditCard.CreditID,
                                 TypeID = 3,
                                 BookedNumberID = ReservedNumber.ID
 

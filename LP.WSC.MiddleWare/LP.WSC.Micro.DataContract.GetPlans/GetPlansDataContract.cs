@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
             Region = new Region();
         }
 
-       
+
 
     }
 
@@ -152,7 +152,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     //    public int ProductCode { get; set; }
     //    [DataMember]
     //    public int RenewalStatus { get; set; }
-        
+
 
 
     //}
@@ -184,7 +184,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public int RenewalStatus { get; set; }
         [DataMember]
-        public  string planReset { get; set; }
+        public string planReset { get; set; }
         [DataMember]
         public string expieryDates { get; set; }
 

@@ -3000,6 +3000,20 @@ namespace LP.WSC.Core.Utilites
         Received
     }
 
+    [Serializable]
+    [DataContract]
+    public enum ePromotionCategory
+    {
+        [EnumMember]
+        None = 0,
+        [EnumMember]
+        AmountDiscount = 1,
+        [EnumMember]
+        PercentDiscount = 2,
+        [EnumMember]
+        FreePlan = 3
+    }
+
     public static class SREPaymentActions
     {
         public const string DirectSubscribe = "directsubscribe";

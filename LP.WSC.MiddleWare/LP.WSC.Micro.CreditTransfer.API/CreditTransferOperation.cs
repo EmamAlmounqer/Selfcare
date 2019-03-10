@@ -171,6 +171,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     param.Add(new @params { key = "MSISDN", value = request.TransferTo.ToString() });
                     param.Add(new @params { key = "code", value = verficationCode });
                     string Url = deepLinkingGeneration.GetDeepLinking("profile", "Credit Transfer OTP", param);
+
                     HttpClientContext.Add("URl_VerificationCode_DP", Url);
                     HttpClientContext.Add("VerficationCode", verficationCode);
 
@@ -324,9 +325,14 @@ namespace LP.WSC.Micro.CreditTransfer.API
             int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
             transferResult.NewWalletBalance = Convert.ToDecimal(accountData.Balance);
             transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+
+            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TransferAmount", Value = request.Amount.ToString() });
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = request.TransferTo });
+        
             HttpClientContext.Add("ResponseCode", transferResult.Response.Code);
-            HttpClientContext.Add("TransferAmount", request.Amount);
-            HttpClientContext.Add("MSISDN", request.TransferTo);
+            HttpClientContext.Add("Transfer", param);
+         
             return transferResult;
         }
     }
