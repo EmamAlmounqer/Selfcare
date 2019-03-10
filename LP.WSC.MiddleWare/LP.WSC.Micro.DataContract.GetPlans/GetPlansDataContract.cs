@@ -221,9 +221,17 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal DiscountedPriceVATExc { set; get; }
         [DataMember]
         public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
     }
-
+    [Serializable]
+    [DataContract]
+    public class PackagePromotion
+    {
+        [DataMember] public string Type { get; set; }
+        [DataMember] public string Value { get; set; }
+    }
     [Serializable]
     [DataContract]
     public class Region
