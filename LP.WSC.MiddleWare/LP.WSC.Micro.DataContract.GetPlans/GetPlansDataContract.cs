@@ -122,6 +122,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int ProductCode { get; set; }
         [DataMember]
         public int RenewalStatus { get; set; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
 
     }
@@ -187,6 +189,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string planReset { get; set; }
         [DataMember]
         public string expieryDates { get; set; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
 
     }

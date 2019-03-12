@@ -37,11 +37,36 @@ namespace LP.WSC.Micro.GetPackagesPricing.API
                     responseCode = "0";
                     foreach (PlanPrice item in packagePriceTables)
                     {
-                        result.PackagesPricingTable.Add(new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc });
+                        List<PromotionDTO> lstPromotionDTOs = item.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
+                        result.PackagesPricingTable.Add(new PackagesPricingTable()
+                        {
+                            Plans = item.ServiceIds,
+                            Price = item.NetCost,
+                            VATPercentage = item.VATPercentage,
+                            DiscountedPriceVATExc = item.NetCostVATExc,
+                            OriginalPriceVATExc = item.TotalCostVATExc,
+
+                            Promotions = lstPromotionDTOs.Select(promo => new PackagePromotion()
+                            {
+                                Value = promo.Value,
+                                Type = promo.Type
+                            }).ToList()
+
+                        });
+
+                        //List<PromotionDTO> lstPromotionDTOs = planPrice.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
+
+                        //if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
+                        //{
+                        //    result.Promotions = new List<PackagePromotion>();
+                        //    lstPromotionDTOs.ForEach(p => result.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
+
+                        //}
+
                     }
                 }
+                return result;
             }
-            return result;
         }
     }
 }
