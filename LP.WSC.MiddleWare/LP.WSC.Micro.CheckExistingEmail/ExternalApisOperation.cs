@@ -1034,6 +1034,48 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
+        public booleanResult CancelDelarRegistertion(string MSISDN)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj = ExternalApisObj.CancelDelarRegistertion(MSISDN, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+           
+            else if (responseCode == -3)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+            }
+            else if (responseCode == -4)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else if (responseCode == -5)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+            }
+            else if (responseCode == -6)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
+            }
+            else if (responseCode == -7)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FMEmailExist].Result;
+            }
+            else if (responseCode == -8)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoFreeNumberToReserve].Result;
+            }
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
     }
 }
 

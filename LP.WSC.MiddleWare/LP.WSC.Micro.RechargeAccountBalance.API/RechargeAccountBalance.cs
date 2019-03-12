@@ -523,12 +523,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                             List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
                                             //param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
-                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = MSISDN });
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = MSISDN });
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = FatherBookedNumber.TagName });
-
-
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "MONTHLY" });
+                                       
                                             HttpClientContext.Add("OffilneTopUP", param);
-                                            HttpClientContext.Add("ResponseCode", "OneTimeRecharge");
+                                            HttpClientContext.Add("ResponseCode", "Recharge");
                                             db.SaveChanges();
                                         }
                                     }
@@ -625,7 +625,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = FatherBookedNumber.BookedNumber });
                                             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = IfHaveAccess.TagName });
-                                            
+                                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "MONTHLY" });
                                             HttpClientContext.Add("OffilneTopUP", param);
                                             HttpClientContext.Add("ResponseCode", "FAMILY_ALLOWANCE");
                                             db.SaveChanges();
@@ -863,8 +863,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                    // param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = MSISDN });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = bookednumber.TagName });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
                                     HttpClientContext.Add("OnlineTopUP", param);
-                                    HttpClientContext.Add("ResponseCode", "OneTimeRecharge");
+                                    HttpClientContext.Add("ResponseCode", "Recharge");
 
                                     return paymentonetimeresults;
                                 }
@@ -971,11 +972,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.API
                                     db.SaveChanges();
                                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Amount", Value = amount.ToString() });
-                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "SonMSISDN", Value = MSISDN });
+                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = MSISDN });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "FatherMSISDN", Value = FatherMSISDN.BookedNumber });
                                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = IfHaveAccess.TagName });
+                                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TopUpType", Value = "ONE-OFF" });
                                     HttpClientContext.Add("OnlineTopUP", param);
-                                    HttpClientContext.Add("ResponseCode", "OneTimeRecharge");
+                                    HttpClientContext.Add("ResponseCode", "FAMILY_ALLOWANCE");
                                     return paymentonetimeresults;
                                 }
                                 else

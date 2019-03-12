@@ -279,6 +279,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
                         parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
                         notification.CallNotification("ConfirmUpdateEmail", updateEmailRequest.NewEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
+
                     }
 
                     #endregion ---------Send-Notification And Update Email----------
