@@ -19,6 +19,7 @@ namespace LP.WSC.DataAccess
         public int AddOnID { get; set; }
         public Nullable<int> AddOnDetailID { get; set; }
         public string Value { get; set; }
+        public Nullable<int> ServesPaymentId { get; set; }
     
         public virtual AddOn AddOn { get; set; }
         public virtual UserSelectedAddOns UserSelectedAddOns { get; set; }

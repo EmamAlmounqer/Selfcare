@@ -93,10 +93,35 @@ namespace LP.WSC.Micro.Extras
                         db.ServicePayment.Add(servicepayment);
                         db.SaveChanges();
 
-                        try
+                        var objSingupAddOns1 = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                        List<UserSelectedAddOnsDetails> objSingupAddOnsDetails = db.UserSelectedAddOnsDetails.Where(x => x.UserSelectedAddOnID == objSingupAddOns1.ID).ToList();
+                       
+
+                        foreach (UserSelectedAddOnsDetails _objSingupAddOnsDetails in objSingupAddOnsDetails)
                         {
-                            objSingupAddOns.ServicePaymentId = servicepayment.ID;
-                            db.SaveChanges();
+                            if (_objSingupAddOnsDetails.ServesPaymentId == null )
+                            {
+                               
+                                _objSingupAddOnsDetails.ServesPaymentId = servicepayment.ID;
+                                objSingupAddOns.ServicePaymentId = servicepayment.ID;
+                                db.SaveChanges();
+                            }
+                            else
+                            {
+                                
+                                var IspaymentConfirmed = db.ServicePayment.FirstOrDefault(x => x.ID == _objSingupAddOnsDetails.ServesPaymentId && x.PaymentStatus == 4);
+                                if (IspaymentConfirmed == null)
+                                {
+                                    _objSingupAddOnsDetails.ServesPaymentId = servicepayment.ID;
+                                    objSingupAddOns.ServicePaymentId = servicepayment.ID;
+                                    db.SaveChanges();
+                                }
+                            }
+                        }
+                   
+                    try
+                        {
+                            
                             if (Convert.ToInt32(paymentresponse.Status) == 20)
                             {
                                 paymentonetimeresults = new PaymentResult

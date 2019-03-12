@@ -1899,6 +1899,7 @@ warning 6002: The table/view 'VMWSC.dbo.Temp_ActiveSIMCAS_BL' does not have a pr
           <Property Name="AddOnID" Type="int" Nullable="false" />
           <Property Name="AddOnDetailID" Type="int" />
           <Property Name="Value" Type="varchar" MaxLength="50" />
+          <Property Name="ServesPaymentId" Type="int" />
         </EntityType>
         <EntityType Name="UserSelectedBundle">
           <Key>
@@ -4095,7 +4096,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="IsRootItem" Type="Boolean" Nullable="false" />
           <NavigationProperty Name="AddOnType" Relationship="Self.FK_AddOn_AddOn" FromRole="AddOn" ToRole="AddOnType" />
           <NavigationProperty Name="AddOnDetails" Relationship="Self.FK_AddOnDetails_AddOn" FromRole="AddOn" ToRole="AddOnDetails" />
-          <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="Self.FK_UserSelectedAddOnsDetails_AddOn" FromRole="AddOn" ToRole="UserSelectedAddOnsDetails" />
+          <NavigationProperty Name="UserSelectedAddOnsDetails" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" FromRole="AddOn" ToRole="UserSelectedAddOnsDetails" />
         </EntityType>
         <EntityType Name="AddOnDetails">
           <Key>
@@ -5849,18 +5850,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <NavigationProperty Name="NotificationChannels" Relationship="Self.FK_UserNotificationPermissions_NotificationChannels1" FromRole="UserNotificationPermissions" ToRole="NotificationChannels" />
           <NavigationProperty Name="Registration" Relationship="Self.FK_UserNotificationPermissions_Registration1" FromRole="UserNotificationPermissions" ToRole="Registration" />
         </EntityType>
-        <EntityType Name="UserSelectedAddOnsDetails">
-          <Key>
-            <PropertyRef Name="ID" />
-          </Key>
-          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
-          <Property Name="UserSelectedAddOnID" Type="Int32" Nullable="false" />
-          <Property Name="AddOnID" Type="Int32" Nullable="false" />
-          <Property Name="AddOnDetailID" Type="Int32" />
-          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
-          <NavigationProperty Name="AddOn" Relationship="Self.FK_UserSelectedAddOnsDetails_AddOn" FromRole="UserSelectedAddOnsDetails" ToRole="AddOn" />
-          <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOnsDetails" ToRole="UserSelectedAddOns" />
-        </EntityType>
         <EntityType Name="UserSelectedBundle">
           <Key>
             <PropertyRef Name="ID" />
@@ -6223,18 +6212,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               <PropertyRef Name="ID" />
             </Principal>
             <Dependent Role="AddOnDetails">
-              <PropertyRef Name="AddOnID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
-        <Association Name="FK_UserSelectedAddOnsDetails_AddOn">
-          <End Role="AddOn" Type="Self.AddOn" Multiplicity="1" />
-          <End Role="UserSelectedAddOnsDetails" Type="Self.UserSelectedAddOnsDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="AddOn">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UserSelectedAddOnsDetails">
               <PropertyRef Name="AddOnID" />
             </Dependent>
           </ReferentialConstraint>
@@ -7389,7 +7366,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="UserCreditCard" EntityType="Self.UserCreditCard" />
           <EntitySet Name="UserDevices" EntityType="Self.UserDevices" />
           <EntitySet Name="UserNotificationPermissions" EntityType="Self.UserNotificationPermissions" />
-          <EntitySet Name="UserSelectedAddOnsDetails" EntityType="Self.UserSelectedAddOnsDetails" />
           <EntitySet Name="UserSelectedBundle" EntityType="Self.UserSelectedBundle" />
           <EntitySet Name="UserSignature" EntityType="Self.UserSignature" />
           <EntitySet Name="VanityLevelPromotions" EntityType="Self.VanityLevelPromotions" />
@@ -7425,10 +7401,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <AssociationSet Name="FK_AddOnDetails_AddOn" Association="Self.FK_AddOnDetails_AddOn">
             <End Role="AddOn" EntitySet="AddOn" />
             <End Role="AddOnDetails" EntitySet="AddOnDetails" />
-          </AssociationSet>
-          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOn" Association="Self.FK_UserSelectedAddOnsDetails_AddOn">
-            <End Role="AddOn" EntitySet="AddOn" />
-            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
           <AssociationSet Name="FK_BoostersHistory_Registration" Association="Self.FK_BoostersHistory_Registration">
             <End Role="Registration" EntitySet="Registration" />
@@ -7849,10 +7821,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="ServicePayment" EntitySet="ServicePayment" />
             <End Role="UserSelectedPlan" EntitySet="UserSelectedPlan" />
           </AssociationSet>
-          <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
-            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
-            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
-          </AssociationSet>
           <EntitySet Name="Access" EntityType="WSCModel.Access" />
           <EntitySet Name="DWH_Events" EntityType="WSCModel.DWH_Events" />
           <AssociationSet Name="FK_Access_AccessType" Association="WSCModel.FK_Access_AccessType">
@@ -7872,6 +7840,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="HomeScreenNotificationButton" EntitySet="HomeScreenNotificationButton" />
           </AssociationSet>
           <EntitySet Name="HomeScreenNotification" EntityType="WSCModel.HomeScreenNotification" />
+          <EntitySet Name="UserSelectedAddOnsDetails" EntityType="WSCModel.UserSelectedAddOnsDetails" />
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_AddOn" Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn">
+            <End Role="AddOn" EntitySet="AddOn" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
+          <AssociationSet Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns" Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+            <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
+            <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
+          </AssociationSet>
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8199,18 +8176,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
-          <End Type="WSCModel.UserSelectedAddOns" Role="UserSelectedAddOns" Multiplicity="1" />
-          <End Type="WSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="UserSelectedAddOns">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="UserSelectedAddOnsDetails">
-              <PropertyRef Name="UserSelectedAddOnID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <EntityType Name="Access">
           <Key>
             <PropertyRef Name="AccessId" />
@@ -8309,6 +8274,43 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Priority" Type="Int32" />
           <Property Name="DependNotificationIDs" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
         </EntityType>
+        <EntityType Name="UserSelectedAddOnsDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="UserSelectedAddOnID" Type="Int32" Nullable="false" />
+          <Property Name="AddOnID" Type="Int32" Nullable="false" />
+          <Property Name="AddOnDetailID" Type="Int32" />
+          <Property Name="Value" Type="String" MaxLength="50" FixedLength="false" Unicode="false" />
+          <Property Name="ServesPaymentId" Type="Int32" />
+          <NavigationProperty Name="AddOn" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" FromRole="UserSelectedAddOnsDetails" ToRole="AddOn" />
+          <NavigationProperty Name="UserSelectedAddOns" Relationship="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" FromRole="UserSelectedAddOnsDetails" ToRole="UserSelectedAddOns" />
+        </EntityType>
+        <Association Name="FK_UserSelectedAddOnsDetails_AddOn">
+          <End Type="WSCModel.AddOn" Role="AddOn" Multiplicity="1" />
+          <End Type="WSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="AddOn">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="AddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_UserSelectedAddOnsDetails_UserSelectedAddOns">
+          <End Type="WSCModel.UserSelectedAddOns" Role="UserSelectedAddOns" Multiplicity="1" />
+          <End Type="WSCModel.UserSelectedAddOnsDetails" Role="UserSelectedAddOnsDetails" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="UserSelectedAddOns">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="UserSelectedAddOnsDetails">
+              <PropertyRef Name="UserSelectedAddOnID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10062,17 +10064,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
-          <EntitySetMapping Name="UserSelectedAddOnsDetails">
-            <EntityTypeMapping TypeName="WSCModel.UserSelectedAddOnsDetails">
-              <MappingFragment StoreEntitySet="UserSelectedAddOnsDetails">
-                <ScalarProperty Name="ID" ColumnName="ID" />
-                <ScalarProperty Name="UserSelectedAddOnID" ColumnName="UserSelectedAddOnID" />
-                <ScalarProperty Name="AddOnID" ColumnName="AddOnID" />
-                <ScalarProperty Name="AddOnDetailID" ColumnName="AddOnDetailID" />
-                <ScalarProperty Name="Value" ColumnName="Value" />
-              </MappingFragment>
-            </EntityTypeMapping>
-          </EntitySetMapping>
           <EntitySetMapping Name="UserSelectedBundle">
             <EntityTypeMapping TypeName="WSCModel.UserSelectedBundle">
               <MappingFragment StoreEntitySet="UserSelectedBundle">
@@ -10533,6 +10524,18 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="TemplateID" ColumnName="TemplateID" />
                 <ScalarProperty Name="Category" ColumnName="Category" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="UserSelectedAddOnsDetails">
+            <EntityTypeMapping TypeName="WSCModel.UserSelectedAddOnsDetails">
+              <MappingFragment StoreEntitySet="UserSelectedAddOnsDetails">
+                <ScalarProperty Name="ServesPaymentId" ColumnName="ServesPaymentId" />
+                <ScalarProperty Name="Value" ColumnName="Value" />
+                <ScalarProperty Name="AddOnDetailID" ColumnName="AddOnDetailID" />
+                <ScalarProperty Name="AddOnID" ColumnName="AddOnID" />
+                <ScalarProperty Name="UserSelectedAddOnID" ColumnName="UserSelectedAddOnID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>

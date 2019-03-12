@@ -50,6 +50,7 @@ namespace LP.WSC.Micro.DataContract.Extras
         [DataMember] public decimal TotalCost { get { return VATAmount + CostVATex; } set { } }
         [DataMember] public decimal VATAmount { get; set; }
         [DataMember] public decimal CostVATex { get; set; }
+
     }
 
     [Serializable]
@@ -69,5 +70,8 @@ namespace LP.WSC.Micro.DataContract.Extras
         public string Value { get; set; }
         [DataMember]
         public decimal Price { get; set; }
+        [DataMember]
+        public bool Ispaid { get; set; }
+
     }
 }

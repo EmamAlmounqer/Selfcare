@@ -149,7 +149,6 @@
         <EntityTypeShape EntityType="WSCModel.UserCreditCard" Width="1.5" PointX="24.75" PointY="6.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserDevices" Width="1.5" PointX="9.75" PointY="97.25" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserNotificationPermissions" Width="1.5" PointX="15.75" PointY="73" IsExpanded="true" />
-        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="12" PointY="103.375" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserSelectedBundle" Width="1.5" PointX="24.75" PointY="9.75" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.UserSignature" Width="1.5" PointX="9.75" PointY="106.625" IsExpanded="true" />
         <EntityTypeShape EntityType="WSCModel.VanityLevelPromotions" Width="1.5" PointX="12.75" PointY="124" IsExpanded="true" />
@@ -177,7 +176,6 @@
         <AssociationConnector Association="WSCModel.FK_AccountStatementHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOn_AddOn" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_AddOnDetails_AddOn" ManuallyRouted="false" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_BoostersHistory_Registration" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_MonitoredProcess_BusinessProcess" ManuallyRouted="false" />
         <AssociationConnector Association="WSCModel.FK_ChangeNumberLog_Registration" ManuallyRouted="false" />
@@ -284,7 +282,6 @@
         <EntityTypeShape EntityType="WSCModel.UserSelectedPlan" Width="1.5" PointX="12.75" PointY="117.875" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOns_Registration" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedPlan_ServicePayment" />
-        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
         <EntityTypeShape EntityType="WSCModel.DWH_Events" Width="1.5" PointX="27.375" PointY="13.75" />
         <EntityTypeShape EntityType="WSCModel.RegistrationHomeScreenNotification" Width="1.5" PointX="9.75" PointY="140.125" />
         <AssociationConnector Association="WSCModel.FK_RegistrationHomeScreenNotification_Registration" />
@@ -294,6 +291,9 @@
         <AssociationConnector Association="WSCModel.FK_Access_Booked_Numbers" />
         <AssociationConnector Association="WSCModel.FK_Access_Registration" />
         <EntityTypeShape EntityType="WSCModel.HomeScreenNotification" Width="1.5" PointX="27.375" PointY="13.75" />
+        <EntityTypeShape EntityType="WSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="12" PointY="137" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
+        <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

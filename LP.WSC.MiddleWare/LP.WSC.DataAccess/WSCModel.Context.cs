@@ -170,7 +170,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<UserCreditCard> UserCreditCard { get; set; }
         public virtual DbSet<UserDevices> UserDevices { get; set; }
         public virtual DbSet<UserNotificationPermissions> UserNotificationPermissions { get; set; }
-        public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public virtual DbSet<UserSelectedBundle> UserSelectedBundle { get; set; }
         public virtual DbSet<UserSignature> UserSignature { get; set; }
         public virtual DbSet<VanityLevelPromotions> VanityLevelPromotions { get; set; }
@@ -201,5 +200,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<Access> Access { get; set; }
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
         public virtual DbSet<HomeScreenNotification> HomeScreenNotification { get; set; }
+        public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
     }
 }
