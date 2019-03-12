@@ -944,7 +944,25 @@ namespace LP.WSC.Micro.GetPlans.API
                         result.PackagesPricingTable = new List<PackagesPricingTable>();
                         foreach (PlanPrice item in packagePriceTables)
                         {
-                            result.PackagesPricingTable.Add(new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc });
+
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc };
+
+                            //Ala'aldin : fill promotions from PO response.
+                            #region Fill Promotions 
+                            if (item.Promotions != null && item.Promotions.Count > 0)
+                            {
+                                packPriceTable.Promotions = new List<PackagePromotion>();
+                                item.Promotions.ForEach(p =>
+                                {
+                                    if (p.PromotionDTO != null)
+                                    {
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value });
+                                    }
+                                });
+                                #endregion
+                                result.PackagesPricingTable.Add(packPriceTable);
+                            }
+
                         }
                     }
                     result.ProductCode = productCode;

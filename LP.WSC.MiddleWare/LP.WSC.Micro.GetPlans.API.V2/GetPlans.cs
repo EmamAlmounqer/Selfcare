@@ -937,7 +937,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             #region Fill Promotions 
                             if (item.Promotions != null && item.Promotions.Count > 0)
                             {
-                                packPriceTable.Promotions = new List<PackagePromotion>();
+                                packPriceTable.Promotions != new List<PackagePromotion>();
                                 item.Promotions.ForEach(p =>
                                 {
                                     if (p.PromotionDTO = null)
