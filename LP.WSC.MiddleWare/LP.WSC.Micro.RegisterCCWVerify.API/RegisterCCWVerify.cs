@@ -366,6 +366,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                             decimal ExtrasCostVatIncluded = Math.Ceiling((ExtrasFinalCost + ExtrasVATAmount) * multiplier) / multiplier;
 
                             lstpayment.Add(new PaymentItem() { Amount = ExtrasCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP, ExtraDetails = number.BookedNumber });
+                           
                         }
 
                         decimal NumberCost = /*isPlansSelected ?*/ (decimal)summaryResponse.NumberDetails.Price; //: (decimal)summaryResponse.NumberDetails.PriceWithoutPlan;
@@ -375,6 +376,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
 
                         if (NumberCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = NumberCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.VANITY_NUMBER, ExtraDetails = number.BookedNumber });
+                       
 
                         decimal SIMCost = !isPlansSelected ? (decimal)summaryResponse.NumberDetails.SimPrice : 0;
                         decimal SIMFinalCost = Math.Ceiling((SIMCost * multiplier)) / multiplier;
@@ -382,7 +384,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         decimal SIMCostVatIncluded = Math.Ceiling((SIMFinalCost + SIMVATAmount) * multiplier) / multiplier;
                         if (SIMCostVatIncluded > 0)
                             lstpayment.Add(new PaymentItem() { Amount = SIMCostVatIncluded, CallbackData = string.Empty, ServiceType = Core.wsPaymentGateWay.eServiceTypes.SIM_PRICE, ExtraDetails = number.BookedNumber });
-
+                        
                     }
 
                     //if (PlanIDs.Count == 0 || PlanIDs == null)
@@ -415,7 +417,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         CreationDate = DateTime.Now,
                         RegId = regId,
                         PaymentTypeId = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                        Amount = amount,
+                        Amount = paymentAmount,
                         PAYID = paymentresponse.PAYID,
                         OrderID = paymentresponse.OrderId
                     };

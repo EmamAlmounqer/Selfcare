@@ -131,28 +131,29 @@ namespace LP.WSC.Micro.ActivationSIM.API
 
                     if (accessFather != null)
                     {
-                        int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
-                        if (result == 0)
-                        {
-                            Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
-                            LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = bookedChildNumber.ID, CreationDate = DateTime.Now };
-                            db.LostSIMsLogs.Add(log);
-                            db.SaveChanges();
-                            CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
-                            code = result;
-                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
-                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = bookedChildNumber.BookedNumber });
-                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = accessFather.TagName });
+                        //int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                        //if (result == 0)
+                        //{
+                        UpdateSubscriptionResponse result = Core.CRMIntegration.CRMWrapper.DeactivateSIM(MSISDN);
+                        LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = bookedChildNumber.ID, CreationDate = DateTime.Now };
+                        db.LostSIMsLogs.Add(log);
+                        db.SaveChanges();
+                        CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
+                        code = 0;
+                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "ChildMSISDN", Value = bookedChildNumber.BookedNumber });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = accessFather.TagName });
 
-                            HttpClientContext.Add("AlternativeEmail", bookedChildNumber.Registration.Email);
-                            HttpClientContext.Add("LostSimData", param);
-                            HttpClientContext.Add("ResponseCode", "Family");
+                        HttpClientContext.Add("AlternativeEmail", bookedChildNumber.Registration.Email);
+                        HttpClientContext.Add("LostSimData", param);
+                        HttpClientContext.Add("ResponseCode", "Family");
 
-                            return true;
-                        }
-                        LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
-                        code = result;
+                       
+                        return true;
+                        //}
+                        //LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
+                        //code = result;
 
                         //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                         //readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
@@ -182,36 +183,36 @@ namespace LP.WSC.Micro.ActivationSIM.API
                         if (booked_numbers != null)
                         {
 
-                            int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
-                            if (result == 0)
-                            {
-                                Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
-                                LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = booked_numbers.ID, CreationDate = DateTime.Now };
-                                db.LostSIMsLogs.Add(log);
-                                db.SaveChanges();
-                                CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
-                                code = result;
+                            //int result = NobillCustomerDetails.ModifySubscription(MSISDN, SubscribtionPropertyName.blocked, SubscibtionPropertyValue.blockall);
+                            //if (result == 0)
+                            //{
+                            Core.CRMIntegration.CRMWrapper.UpdateSubscription(new Core.CRMIntegration.UpdateSubscriptionRequest() { msisdn = MSISDN, Blockedreason = CRMBlockedReason });
+                            LostSIMsLogs log = new LostSIMsLogs() { BookedNumberId = booked_numbers.ID, CreationDate = DateTime.Now };
+                            db.LostSIMsLogs.Add(log);
+                            db.SaveChanges();
+                            CommonSession.ClearSessionsDBExceptSessionID(email, ClientContext.APISessionId());
+                            code = 0;
 
-                                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = booked_numbers.BookedNumber });
-                                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Email", Value = registration.Email });
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = booked_numbers.BookedNumber });
+                            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
 
-                                HttpClientContext.Add("AlternativeEmail", registration.Email);
-                                HttpClientContext.Add("LostSimData", param);
-                                HttpClientContext.Add("ResponseCode", "Normal");
+                            HttpClientContext.Add("AlternativeEmail", registration.Email);
+                            HttpClientContext.Add("LostSimData", param);
+                            HttpClientContext.Add("ResponseCode", "Normal");
 
 
-                                return true;
-                            }
-                            LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
-                            code = result;
+                            return true;
+                            //}
+                            //LP.WSC.Core.Logs.Logs.IntegrationError("Nobill-ModifySubscription", "ErrorCode: " + result);
+                            //code = result;
 
                             //ReadCustomerResponse readCustomerResponse = new ReadCustomerResponse();
                             //readCustomerResponse = Core.CRMIntegration.CRMWrapper.ReadCustomer(new Core.CRMIntegration.ReadCustomerRequest() { contactid = registration.CustomerID });
                             //else send notification
 
-                            return true;
+                            //return true;
                         }
 
 

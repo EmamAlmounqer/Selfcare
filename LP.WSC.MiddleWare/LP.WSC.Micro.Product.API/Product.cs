@@ -174,7 +174,7 @@ namespace LP.WSC.Micro.Product.API
                                 }
                                 else
                                 {
-                                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "1" });
+                                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
                                 }
                                 registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
                             //}

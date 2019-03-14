@@ -382,6 +382,14 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
 
                         }
 
+                        if (flagCode.ToLower() == "isstorepickup" || flagCode.ToLower() == "isstorepickup_family" || flagCode.ToLower() == "isstorepickup_iot")
+                        {
+                            Registration user = db.Registration.FirstOrDefault(r => r.ID == regId && r.IsActive);
+
+                            string CRMPickUpAtStore = ConfigurationManager.AppSettings["CRMPickUpAtStore"];
+                            CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = user.CustomerID.ToString(), customerjourneystatus = CRMPickUpAtStore, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss"), description = value.ToString() });
+                        }
+
                         return new booleanResult { Response = (new ValidationMsg())[ResponseCode.Success].Result };
                     }
                     else

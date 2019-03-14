@@ -572,6 +572,44 @@ namespace LP.WSC.Core.CRMIntegration
             }
             return oActivationDetailsResponse;
         }
+
+        public static UpdateSubscriptionResponse DeactivateSIM(string MSISDN)
+        {
+            UpdateSubscriptionResponse oUpdateSubscriptionResponse = new UpdateSubscriptionResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "CRMService/DeactivateSIM");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(MSISDN);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oUpdateSubscriptionResponse = JsonConvert.DeserializeObject<UpdateSubscriptionResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "StatusCode: " + response.StatusCode);
+                }
+                if (oUpdateSubscriptionResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "ErrorCode: " + oUpdateSubscriptionResponse.StatusCode + " message: " + oUpdateSubscriptionResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "ex: " + ex);
+            }
+            return oUpdateSubscriptionResponse;
+        }
     }
 
     public class CRMHandler : HttpClientHandler
