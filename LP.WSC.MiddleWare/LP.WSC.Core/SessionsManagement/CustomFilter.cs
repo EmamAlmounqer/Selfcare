@@ -199,18 +199,18 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Lang", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Lang").Value.FirstOrDefault());
             }
 
-            if(filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
-            {
-                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                UpdateCustomerPreferences.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                {
-                    Lang= HttpClientContext.Get("Lang"),
-                    DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
-                    ,OperationType="UPDATELANG"
-                }
-                    );
+            //if(filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
+            //{
+            //    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+            //    UpdateCustomerPreferences.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+            //    {
+            //        Lang= HttpClientContext.Get("Lang"),
+            //        DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
+            //        ,OperationType="UPDATELANG"
+            //    }
+            //        );
 
-            }
+            //}
 
 
 

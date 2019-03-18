@@ -291,6 +291,7 @@ namespace LP.WSC.Micro.Extras.Controllers
 
             var param = new Dictionary<string, object>();
             var outParam = new Dictionary<string, object>();
+            //var param = new Dictionary<string, object> { { "SessionID", bookingCode }, { "externalNumber", externalNumber }, { "Operator", Operator } };
             SummaryResult boolResult = new SummaryResult();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => boolResult))

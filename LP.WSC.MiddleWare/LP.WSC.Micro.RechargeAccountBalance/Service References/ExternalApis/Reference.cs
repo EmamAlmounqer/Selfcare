@@ -20,6 +20,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UpdateEmailRequestResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.DetailsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SavedPlanResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SummaryResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.BookedNumberResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetSavedRequestMNPResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerDetailsResponse))]
@@ -33,9 +34,21 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.DeepLinkingGeneratorByIdResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetMSISDNsByCreditCardIDsResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetDeiveryInfoResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationAccounts))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationResult))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetOngoingDeliveryResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UsageHistoryResponse))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerAge))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCreditCardIDsByEmailsResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodesResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerScheduledActionResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistoryLogs))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetRegistrationInfoResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetNumberInfoResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReserveNumberResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCustomerChannelResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SendVerificationCodeForVVIPCustomerResponse))]
+    [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.FatherAccountId))]
     [System.Runtime.Serialization.KnownTypeAttribute(typeof(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult))]
     public partial class ReturnResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -233,6 +246,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         private int CreditIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SummaryResult ExtrasSummaryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<bool> IsProductBField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -245,7 +261,13 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Plan PlanField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Promotion PromotionField;
+        private string ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Promotion[] PromotionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RefererCustomer RefererCustomerField;
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Bundle Bundle {
@@ -282,6 +304,19 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((this.CreditIDField.Equals(value) != true)) {
                     this.CreditIDField = value;
                     this.RaisePropertyChanged("CreditID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SummaryResult ExtrasSummary {
+            get {
+                return this.ExtrasSummaryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtrasSummaryField, value) != true)) {
+                    this.ExtrasSummaryField = value;
+                    this.RaisePropertyChanged("ExtrasSummary");
                 }
             }
         }
@@ -339,7 +374,20 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Promotion Promotion {
+        public string ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Promotion[] Promotion {
             get {
                 return this.PromotionField;
             }
@@ -347,6 +395,90 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((object.ReferenceEquals(this.PromotionField, value) != true)) {
                     this.PromotionField = value;
                     this.RaisePropertyChanged("Promotion");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RefererCustomer RefererCustomer {
+            get {
+                return this.RefererCustomerField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RefererCustomerField, value) != true)) {
+                    this.RefererCustomerField = value;
+                    this.RaisePropertyChanged("RefererCustomer");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SummaryResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Extras")]
+    [System.SerializableAttribute()]
+    public partial class SummaryResult : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal CostVATexField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Extra[] ExtrasField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal TotalCostField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal VATAmountField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal CostVATex {
+            get {
+                return this.CostVATexField;
+            }
+            set {
+                if ((this.CostVATexField.Equals(value) != true)) {
+                    this.CostVATexField = value;
+                    this.RaisePropertyChanged("CostVATex");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Extra[] Extras {
+            get {
+                return this.ExtrasField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ExtrasField, value) != true)) {
+                    this.ExtrasField = value;
+                    this.RaisePropertyChanged("Extras");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal TotalCost {
+            get {
+                return this.TotalCostField;
+            }
+            set {
+                if ((this.TotalCostField.Equals(value) != true)) {
+                    this.TotalCostField = value;
+                    this.RaisePropertyChanged("TotalCost");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal VATAmount {
+            get {
+                return this.VATAmountField;
+            }
+            set {
+                if ((this.VATAmountField.Equals(value) != true)) {
+                    this.VATAmountField = value;
+                    this.RaisePropertyChanged("VATAmount");
                 }
             }
         }
@@ -501,10 +633,22 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     public partial class CustomerDetailsResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int CardIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CardNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChannelIdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CustomerHasSIMField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CustomerIDField;
@@ -522,7 +666,42 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         private System.Nullable<int> IDTypeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAccountRecoveryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<System.DateTime> RegistrationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Relative[] RelativesField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountID {
+            get {
+                return this.AccountIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountIDField, value) != true)) {
+                    this.AccountIDField = value;
+                    this.RaisePropertyChanged("AccountID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountNo {
+            get {
+                return this.AccountNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountNoField, value) != true)) {
+                    this.AccountNoField = value;
+                    this.RaisePropertyChanged("AccountNo");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int CardId {
@@ -546,6 +725,32 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((object.ReferenceEquals(this.CardNoField, value) != true)) {
                     this.CardNoField = value;
                     this.RaisePropertyChanged("CardNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChannelId {
+            get {
+                return this.ChannelIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChannelIdField, value) != true)) {
+                    this.ChannelIdField = value;
+                    this.RaisePropertyChanged("ChannelId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CustomerHasSIM {
+            get {
+                return this.CustomerHasSIMField;
+            }
+            set {
+                if ((this.CustomerHasSIMField.Equals(value) != true)) {
+                    this.CustomerHasSIMField = value;
+                    this.RaisePropertyChanged("CustomerHasSIM");
                 }
             }
         }
@@ -616,6 +821,32 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAccountRecovery {
+            get {
+                return this.IsAccountRecoveryField;
+            }
+            set {
+                if ((this.IsAccountRecoveryField.Equals(value) != true)) {
+                    this.IsAccountRecoveryField = value;
+                    this.RaisePropertyChanged("IsAccountRecovery");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public System.Nullable<System.DateTime> RegistrationDate {
             get {
                 return this.RegistrationDateField;
@@ -624,6 +855,19 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((this.RegistrationDateField.Equals(value) != true)) {
                     this.RegistrationDateField = value;
                     this.RaisePropertyChanged("RegistrationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.Relative[] Relatives {
+            get {
+                return this.RelativesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RelativesField, value) != true)) {
+                    this.RelativesField = value;
+                    this.RaisePropertyChanged("Relatives");
                 }
             }
         }
@@ -636,10 +880,26 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     public partial class CheckOperation : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool CustomerHasSIMField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int OpreationField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string OpreationDescriptionField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool CustomerHasSIM {
+            get {
+                return this.CustomerHasSIMField;
+            }
+            set {
+                if ((this.CustomerHasSIMField.Equals(value) != true)) {
+                    this.CustomerHasSIMField = value;
+                    this.RaisePropertyChanged("CustomerHasSIM");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public int Opreation {
@@ -698,7 +958,23 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     public partial class RegisterResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CustomerIdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountNo {
+            get {
+                return this.AccountNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountNoField, value) != true)) {
+                    this.AccountNoField = value;
+                    this.RaisePropertyChanged("AccountNo");
+                }
+            }
+        }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
         public string CustomerId {
@@ -989,6 +1265,52 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TerminationAccounts", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class TerminationAccounts : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationResult[] TerminationResultField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationResult[] TerminationResult {
+            get {
+                return this.TerminationResultField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TerminationResultField, value) != true)) {
+                    this.TerminationResultField = value;
+                    this.RaisePropertyChanged("TerminationResult");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="TerminationResult", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class TerminationResult : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="GetOngoingDeliveryResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
     [System.SerializableAttribute()]
     public partial class GetOngoingDeliveryResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
@@ -1051,6 +1373,348 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((this.AgeField.Equals(value) != true)) {
                     this.AgeField = value;
                     this.RaisePropertyChanged("Age");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCreditCardIDsByEmailsResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class GetCreditCardIDsByEmailsResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CreditCardIDAndEmail[] CreditCardIDsField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CreditCardIDAndEmail[] CreditCardIDs {
+            get {
+                return this.CreditCardIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CreditCardIDsField, value) != true)) {
+                    this.CreditCardIDsField = value;
+                    this.RaisePropertyChanged("CreditCardIDs");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerPromoCodesResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class CustomerPromoCodesResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodes[] CustomerPromoCodesField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodes[] CustomerPromoCodes {
+            get {
+                return this.CustomerPromoCodesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CustomerPromoCodesField, value) != true)) {
+                    this.CustomerPromoCodesField = value;
+                    this.RaisePropertyChanged("CustomerPromoCodes");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerScheduledActionResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class CustomerScheduledActionResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CurrentStatus CurrentStatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ScheduledActionHistory[] ScheduledActionHistoryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CurrentScheduledAction currentScheduledActionField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CurrentStatus CurrentStatus {
+            get {
+                return this.CurrentStatusField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrentStatusField, value) != true)) {
+                    this.CurrentStatusField = value;
+                    this.RaisePropertyChanged("CurrentStatus");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ScheduledActionHistory[] ScheduledActionHistory {
+            get {
+                return this.ScheduledActionHistoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ScheduledActionHistoryField, value) != true)) {
+                    this.ScheduledActionHistoryField = value;
+                    this.RaisePropertyChanged("ScheduledActionHistory");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CurrentScheduledAction currentScheduledAction {
+            get {
+                return this.currentScheduledActionField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.currentScheduledActionField, value) != true)) {
+                    this.currentScheduledActionField = value;
+                    this.RaisePropertyChanged("currentScheduledAction");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PaymentHistoryLogs", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class PaymentHistoryLogs : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistory[] PaymentHistoryField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistory[] PaymentHistory {
+            get {
+                return this.PaymentHistoryField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PaymentHistoryField, value) != true)) {
+                    this.PaymentHistoryField = value;
+                    this.RaisePropertyChanged("PaymentHistory");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetRegistrationInfoResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class GetRegistrationInfoResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CurrentReservedPhoneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsCurrentPhoneIsActivatedField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.DateTime RegisterDateField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CurrentReservedPhone {
+            get {
+                return this.CurrentReservedPhoneField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CurrentReservedPhoneField, value) != true)) {
+                    this.CurrentReservedPhoneField = value;
+                    this.RaisePropertyChanged("CurrentReservedPhone");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsCurrentPhoneIsActivated {
+            get {
+                return this.IsCurrentPhoneIsActivatedField;
+            }
+            set {
+                if ((this.IsCurrentPhoneIsActivatedField.Equals(value) != true)) {
+                    this.IsCurrentPhoneIsActivatedField = value;
+                    this.RaisePropertyChanged("IsCurrentPhoneIsActivated");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.DateTime RegisterDate {
+            get {
+                return this.RegisterDateField;
+            }
+            set {
+                if ((this.RegisterDateField.Equals(value) != true)) {
+                    this.RegisterDateField = value;
+                    this.RaisePropertyChanged("RegisterDate");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetNumberInfoResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class GetNumberInfoResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsAvailableForReservationField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PhoneField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int VanityLevelField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsAvailableForReservation {
+            get {
+                return this.IsAvailableForReservationField;
+            }
+            set {
+                if ((this.IsAvailableForReservationField.Equals(value) != true)) {
+                    this.IsAvailableForReservationField = value;
+                    this.RaisePropertyChanged("IsAvailableForReservation");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Phone {
+            get {
+                return this.PhoneField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PhoneField, value) != true)) {
+                    this.PhoneField = value;
+                    this.RaisePropertyChanged("Phone");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int VanityLevel {
+            get {
+                return this.VanityLevelField;
+            }
+            set {
+                if ((this.VanityLevelField.Equals(value) != true)) {
+                    this.VanityLevelField = value;
+                    this.RaisePropertyChanged("VanityLevel");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ReserveNumberResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class ReserveNumberResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="GetCustomerChannelResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class GetCustomerChannelResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ChannelIdField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ChannelId {
+            get {
+                return this.ChannelIdField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ChannelIdField, value) != true)) {
+                    this.ChannelIdField = value;
+                    this.RaisePropertyChanged("ChannelId");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="SendVerificationCodeForVVIPCustomerResponse", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class SendVerificationCodeForVVIPCustomerResponse : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string URLGeneratedForVerificationField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string URLGeneratedForVerification {
+            get {
+                return this.URLGeneratedForVerificationField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.URLGeneratedForVerificationField, value) != true)) {
+                    this.URLGeneratedForVerificationField = value;
+                    this.RaisePropertyChanged("URLGeneratedForVerification");
+                }
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="FatherAccountId", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class FatherAccountId : LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReturnResponse {
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RelativesNumbers[] RelativeNumbersField;
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RelativesNumbers[] RelativeNumbers {
+            get {
+                return this.RelativeNumbersField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RelativeNumbersField, value) != true)) {
+                    this.RelativeNumbersField = value;
+                    this.RaisePropertyChanged("RelativeNumbers");
                 }
             }
         }
@@ -1187,12 +1851,76 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RefererCustomer", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class RefererCustomer : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="Promotion", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
     [System.SerializableAttribute()]
     public partial class Promotion : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.Dictionary<string, string> PromotionDetailsField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string TypeField;
@@ -1207,6 +1935,19 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.Dictionary<string, string> PromotionDetails {
+            get {
+                return this.PromotionDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionDetailsField, value) != true)) {
+                    this.PromotionDetailsField = value;
+                    this.RaisePropertyChanged("PromotionDetails");
+                }
             }
         }
         
@@ -1248,6 +1989,83 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Extra", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Extras")]
+    [System.SerializableAttribute()]
+    public partial class Extra : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal PriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Price {
+            get {
+                return this.PriceField;
+            }
+            set {
+                if ((this.PriceField.Equals(value) != true)) {
+                    this.PriceField = value;
+                    this.RaisePropertyChanged("Price");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
     [System.Runtime.Serialization.DataContractAttribute(Name="BookedNumber", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
     [System.SerializableAttribute()]
     public partial class BookedNumber : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
@@ -1259,19 +2077,70 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         private string BookingCodeField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CRMAccountNoField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal DevicePriceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ExpiryDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsDealerRegField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsPrimaryField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PaymentTransactionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ProductCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PromoCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PromotionalPlan[] PromotionalPlansField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ReservationDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal SimPriceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string StatusDescField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReservationType StatusIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TagNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<decimal> TopupAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string VanityCommitmentPeriodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string VanityDescField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> VanityIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string VanityNobillCSField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal VanityPriceField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -1297,6 +2166,45 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CRMAccountNo {
+            get {
+                return this.CRMAccountNoField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CRMAccountNoField, value) != true)) {
+                    this.CRMAccountNoField = value;
+                    this.RaisePropertyChanged("CRMAccountNo");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal DevicePrice {
+            get {
+                return this.DevicePriceField;
+            }
+            set {
+                if ((this.DevicePriceField.Equals(value) != true)) {
+                    this.DevicePriceField = value;
+                    this.RaisePropertyChanged("DevicePrice");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string ExpiryDate {
             get {
                 return this.ExpiryDateField;
@@ -1305,6 +2213,32 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((object.ReferenceEquals(this.ExpiryDateField, value) != true)) {
                     this.ExpiryDateField = value;
                     this.RaisePropertyChanged("ExpiryDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsDealerReg {
+            get {
+                return this.IsDealerRegField;
+            }
+            set {
+                if ((this.IsDealerRegField.Equals(value) != true)) {
+                    this.IsDealerRegField = value;
+                    this.RaisePropertyChanged("IsDealerReg");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsPrimary {
+            get {
+                return this.IsPrimaryField;
+            }
+            set {
+                if ((this.IsPrimaryField.Equals(value) != true)) {
+                    this.IsPrimaryField = value;
+                    this.RaisePropertyChanged("IsPrimary");
                 }
             }
         }
@@ -1323,6 +2257,58 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PaymentTransactionID {
+            get {
+                return this.PaymentTransactionIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PaymentTransactionIDField, value) != true)) {
+                    this.PaymentTransactionIDField = value;
+                    this.RaisePropertyChanged("PaymentTransactionID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ProductCode {
+            get {
+                return this.ProductCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ProductCodeField, value) != true)) {
+                    this.ProductCodeField = value;
+                    this.RaisePropertyChanged("ProductCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PromoCode {
+            get {
+                return this.PromoCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromoCodeField, value) != true)) {
+                    this.PromoCodeField = value;
+                    this.RaisePropertyChanged("PromoCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PromotionalPlan[] PromotionalPlans {
+            get {
+                return this.PromotionalPlansField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromotionalPlansField, value) != true)) {
+                    this.PromotionalPlansField = value;
+                    this.RaisePropertyChanged("PromotionalPlans");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string ReservationDate {
             get {
                 return this.ReservationDateField;
@@ -1331,6 +2317,19 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((object.ReferenceEquals(this.ReservationDateField, value) != true)) {
                     this.ReservationDateField = value;
                     this.RaisePropertyChanged("ReservationDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal SimPrice {
+            get {
+                return this.SimPriceField;
+            }
+            set {
+                if ((this.SimPriceField.Equals(value) != true)) {
+                    this.SimPriceField = value;
+                    this.RaisePropertyChanged("SimPrice");
                 }
             }
         }
@@ -1357,6 +2356,190 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((this.StatusIDField.Equals(value) != true)) {
                     this.StatusIDField = value;
                     this.RaisePropertyChanged("StatusID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TagName {
+            get {
+                return this.TagNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TagNameField, value) != true)) {
+                    this.TagNameField = value;
+                    this.RaisePropertyChanged("TagName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<decimal> TopupAmount {
+            get {
+                return this.TopupAmountField;
+            }
+            set {
+                if ((this.TopupAmountField.Equals(value) != true)) {
+                    this.TopupAmountField = value;
+                    this.RaisePropertyChanged("TopupAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string VanityCommitmentPeriod {
+            get {
+                return this.VanityCommitmentPeriodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VanityCommitmentPeriodField, value) != true)) {
+                    this.VanityCommitmentPeriodField = value;
+                    this.RaisePropertyChanged("VanityCommitmentPeriod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string VanityDesc {
+            get {
+                return this.VanityDescField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VanityDescField, value) != true)) {
+                    this.VanityDescField = value;
+                    this.RaisePropertyChanged("VanityDesc");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> VanityID {
+            get {
+                return this.VanityIDField;
+            }
+            set {
+                if ((this.VanityIDField.Equals(value) != true)) {
+                    this.VanityIDField = value;
+                    this.RaisePropertyChanged("VanityID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string VanityNobillCS {
+            get {
+                return this.VanityNobillCSField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.VanityNobillCSField, value) != true)) {
+                    this.VanityNobillCSField = value;
+                    this.RaisePropertyChanged("VanityNobillCS");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal VanityPrice {
+            get {
+                return this.VanityPriceField;
+            }
+            set {
+                if ((this.VanityPriceField.Equals(value) != true)) {
+                    this.VanityPriceField = value;
+                    this.RaisePropertyChanged("VanityPrice");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PromotionalPlan", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class PromotionalPlan : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ValueField, value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
                 }
             }
         }
@@ -1410,6 +2593,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         MNPRejected = 12,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Recovery = 13,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -1441,6 +2627,111 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Approved = 5,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Relative", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class Relative : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RelativeStatus StatusField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RelativeType TypeField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RelativeStatus Status {
+            get {
+                return this.StatusField;
+            }
+            set {
+                if ((this.StatusField.Equals(value) != true)) {
+                    this.StatusField = value;
+                    this.RaisePropertyChanged("Status");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RelativeType Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((this.TypeField.Equals(value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RelativeStatus", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    public enum RelativeStatus : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Active = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Pending = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Canceled = 3,
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RelativeType", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    public enum RelativeType : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Parent = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        SubAccount = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Regular = 3,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -2484,6 +3775,577 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string UnitField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double ValueField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                if ((this.AmountField.Equals(value) != true)) {
+                    this.AmountField = value;
+                    this.RaisePropertyChanged("Amount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Type {
+            get {
+                return this.TypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TypeField, value) != true)) {
+                    this.TypeField = value;
+                    this.RaisePropertyChanged("Type");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Unit {
+            get {
+                return this.UnitField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.UnitField, value) != true)) {
+                    this.UnitField = value;
+                    this.RaisePropertyChanged("Unit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Value {
+            get {
+                return this.ValueField;
+            }
+            set {
+                if ((this.ValueField.Equals(value) != true)) {
+                    this.ValueField = value;
+                    this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CreditCardIDAndEmail", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class CreditCardIDAndEmail : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int CreditCardIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EmailField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int CreditCardID {
+            get {
+                return this.CreditCardIDField;
+            }
+            set {
+                if ((this.CreditCardIDField.Equals(value) != true)) {
+                    this.CreditCardIDField = value;
+                    this.RaisePropertyChanged("CreditCardID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Email {
+            get {
+                return this.EmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CustomerPromoCodes", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class CustomerPromoCodes : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PromoCodesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PromotionIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PromoCodes {
+            get {
+                return this.PromoCodesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PromoCodesField, value) != true)) {
+                    this.PromoCodesField = value;
+                    this.RaisePropertyChanged("PromoCodes");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PromotionID {
+            get {
+                return this.PromotionIDField;
+            }
+            set {
+                if ((this.PromotionIDField.Equals(value) != true)) {
+                    this.PromotionIDField = value;
+                    this.RaisePropertyChanged("PromotionID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CurrentStatus", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class CurrentStatus : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EffectiveDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string EffectiveDate {
+            get {
+                return this.EffectiveDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EffectiveDateField, value) != true)) {
+                    this.EffectiveDateField = value;
+                    this.RaisePropertyChanged("EffectiveDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CurrentScheduledAction", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class CurrentScheduledAction : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string EffectiveDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string EffectiveDate {
+            get {
+                return this.EffectiveDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.EffectiveDateField, value) != true)) {
+                    this.EffectiveDateField = value;
+                    this.RaisePropertyChanged("EffectiveDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ScheduledActionHistory", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class ScheduledActionHistory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CancelDateField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string RequestDateField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CancelDate {
+            get {
+                return this.CancelDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CancelDateField, value) != true)) {
+                    this.CancelDateField = value;
+                    this.RaisePropertyChanged("CancelDate");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string RequestDate {
+            get {
+                return this.RequestDateField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.RequestDateField, value) != true)) {
+                    this.RequestDateField = value;
+                    this.RaisePropertyChanged("RequestDate");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="PaymentHistory", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class PaymentHistory : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private double AmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DatetimeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string PaymentMethodField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string ServiceTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ServiceTypeDetails[] ServiceTypeDetailsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TransactionGroupingKeyField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public double Amount {
+            get {
+                return this.AmountField;
+            }
+            set {
+                if ((this.AmountField.Equals(value) != true)) {
+                    this.AmountField = value;
+                    this.RaisePropertyChanged("Amount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Datetime {
+            get {
+                return this.DatetimeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DatetimeField, value) != true)) {
+                    this.DatetimeField = value;
+                    this.RaisePropertyChanged("Datetime");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string PaymentMethod {
+            get {
+                return this.PaymentMethodField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PaymentMethodField, value) != true)) {
+                    this.PaymentMethodField = value;
+                    this.RaisePropertyChanged("PaymentMethod");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string ServiceType {
+            get {
+                return this.ServiceTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceTypeField, value) != true)) {
+                    this.ServiceTypeField = value;
+                    this.RaisePropertyChanged("ServiceType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ServiceTypeDetails[] ServiceTypeDetails {
+            get {
+                return this.ServiceTypeDetailsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceTypeDetailsField, value) != true)) {
+                    this.ServiceTypeDetailsField = value;
+                    this.RaisePropertyChanged("ServiceTypeDetails");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TransactionGroupingKey {
+            get {
+                return this.TransactionGroupingKeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TransactionGroupingKeyField, value) != true)) {
+                    this.TransactionGroupingKeyField = value;
+                    this.RaisePropertyChanged("TransactionGroupingKey");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ServiceTypeDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class ServiceTypeDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2553,6 +4415,67 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
                 if ((this.ValueField.Equals(value) != true)) {
                     this.ValueField = value;
                     this.RaisePropertyChanged("Value");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="RelativesNumbers", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class RelativesNumbers : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string numberField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountID {
+            get {
+                return this.AccountIDField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountIDField, value) != true)) {
+                    this.AccountIDField = value;
+                    this.RaisePropertyChanged("AccountID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string number {
+            get {
+                return this.numberField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.numberField, value) != true)) {
+                    this.numberField = value;
+                    this.RaisePropertyChanged("number");
                 }
             }
         }
@@ -2734,34 +4657,20 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         }
     }
     
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eScheduledAction", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites")]
-    public enum eScheduledAction : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Termination = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Hibernation = 2,
-    }
-    
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="UpdateIDRequest", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="AccountDetails", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
     [System.SerializableAttribute()]
-    public partial class UpdateIDRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+    public partial class AccountDetails : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
         [System.NonSerializedAttribute()]
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eReviewType ActionField;
+        private string EmailField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private System.DateTime ActionDateField;
-        
-        [System.Runtime.Serialization.OptionalFieldAttribute()]
-        private string refernceCodeField;
+        private string TerminationReasonField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -2774,40 +4683,27 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eReviewType Action {
+        public string Email {
             get {
-                return this.ActionField;
+                return this.EmailField;
             }
             set {
-                if ((this.ActionField.Equals(value) != true)) {
-                    this.ActionField = value;
-                    this.RaisePropertyChanged("Action");
+                if ((object.ReferenceEquals(this.EmailField, value) != true)) {
+                    this.EmailField = value;
+                    this.RaisePropertyChanged("Email");
                 }
             }
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
-        public System.DateTime ActionDate {
+        public string TerminationReason {
             get {
-                return this.ActionDateField;
+                return this.TerminationReasonField;
             }
             set {
-                if ((this.ActionDateField.Equals(value) != true)) {
-                    this.ActionDateField = value;
-                    this.RaisePropertyChanged("ActionDate");
-                }
-            }
-        }
-        
-        [System.Runtime.Serialization.DataMemberAttribute()]
-        public string refernceCode {
-            get {
-                return this.refernceCodeField;
-            }
-            set {
-                if ((object.ReferenceEquals(this.refernceCodeField, value) != true)) {
-                    this.refernceCodeField = value;
-                    this.RaisePropertyChanged("refernceCode");
+                if ((object.ReferenceEquals(this.TerminationReasonField, value) != true)) {
+                    this.TerminationReasonField = value;
+                    this.RaisePropertyChanged("TerminationReason");
                 }
             }
         }
@@ -2823,23 +4719,14 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eReviewType", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites")]
-    public enum eReviewType : int {
+    [System.Runtime.Serialization.DataContractAttribute(Name="eScheduledAction", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites")]
+    public enum eScheduledAction : int {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        Approved = 1,
+        Termination = 1,
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
-        PartialApproval = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Rejected = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Expired = 4,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Canceled = 5,
+        Hibernation = 2,
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -2917,6 +4804,142 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         FailedTemporary = 3,
     }
     
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eAction", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites")]
+    public enum eAction : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Cancel = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Schedule = 2,
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ValidateAndRegisterFMRequest", Namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis")]
+    [System.SerializableAttribute()]
+    public partial class ValidateAndRegisterFMRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string AccountTypeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private decimal AllowanceAmountField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsMonthlyAllowanceField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MainAccountEmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string SubAccountEmailField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string TagNameField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string AccountType {
+            get {
+                return this.AccountTypeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.AccountTypeField, value) != true)) {
+                    this.AccountTypeField = value;
+                    this.RaisePropertyChanged("AccountType");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public decimal AllowanceAmount {
+            get {
+                return this.AllowanceAmountField;
+            }
+            set {
+                if ((this.AllowanceAmountField.Equals(value) != true)) {
+                    this.AllowanceAmountField = value;
+                    this.RaisePropertyChanged("AllowanceAmount");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsMonthlyAllowance {
+            get {
+                return this.IsMonthlyAllowanceField;
+            }
+            set {
+                if ((this.IsMonthlyAllowanceField.Equals(value) != true)) {
+                    this.IsMonthlyAllowanceField = value;
+                    this.RaisePropertyChanged("IsMonthlyAllowance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MainAccountEmail {
+            get {
+                return this.MainAccountEmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MainAccountEmailField, value) != true)) {
+                    this.MainAccountEmailField = value;
+                    this.RaisePropertyChanged("MainAccountEmail");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string SubAccountEmail {
+            get {
+                return this.SubAccountEmailField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.SubAccountEmailField, value) != true)) {
+                    this.SubAccountEmailField = value;
+                    this.RaisePropertyChanged("SubAccountEmail");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string TagName {
+            get {
+                return this.TagNameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.TagNameField, value) != true)) {
+                    this.TagNameField = value;
+                    this.RaisePropertyChanged("TagName");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="ExternalApis.ISCExternalApis")]
     public interface ISCExternalApis {
@@ -2976,16 +4999,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RandomNumberResponse> GetRandomNumberAsync(string email);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/Redeemnumber", ReplyAction="http://tempuri.org/ISCExternalApis/RedeemnumberResponse")]
-        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult Redeemnumber(string MSISDN);
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult Redeemnumber(string MSISDN, string token, string deviceIdentifier);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/Redeemnumber", ReplyAction="http://tempuri.org/ISCExternalApis/RedeemnumberResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> RedeemnumberAsync(string MSISDN);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> RedeemnumberAsync(string MSISDN, string token, string deviceIdentifier);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/Register", ReplyAction="http://tempuri.org/ISCExternalApis/RegisterResponse")]
-        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse Register(string email);
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse Register(string email, string ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/Register", ReplyAction="http://tempuri.org/ISCExternalApis/RegisterResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterAsync(string email);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterAsync(string email, string ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/Terminatenumber", ReplyAction="http://tempuri.org/ISCExternalApis/TerminatenumberResponse")]
         LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult Terminatenumber(string MSISDN);
@@ -3066,10 +5089,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> ExtendInitialNumberToChangeAsync(string email);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/TerminationAccount", ReplyAction="http://tempuri.org/ISCExternalApis/TerminationAccountResponse")]
-        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult TerminationAccount(string email);
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult TerminationAccount(string email, string terminationReason);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/TerminationAccount", ReplyAction="http://tempuri.org/ISCExternalApis/TerminationAccountResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> TerminationAccountAsync(string email);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> TerminationAccountAsync(string email, string terminationReason);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/TerminationAccounts", ReplyAction="http://tempuri.org/ISCExternalApis/TerminationAccountsResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationAccounts TerminationAccounts(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.AccountDetails[] accounts);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/TerminationAccounts", ReplyAction="http://tempuri.org/ISCExternalApis/TerminationAccountsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationAccounts> TerminationAccountsAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.AccountDetails[] accounts);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetOngoingDeliveryData", ReplyAction="http://tempuri.org/ISCExternalApis/GetOngoingDeliveryDataResponse")]
         LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetOngoingDeliveryResponse GetOngoingDeliveryData();
@@ -3078,22 +5107,16 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetOngoingDeliveryResponse> GetOngoingDeliveryDataAsync();
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/RegisterWithContact", ReplyAction="http://tempuri.org/ISCExternalApis/RegisterWithContactResponse")]
-        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse RegisterWithContact(string email, string contactNumber);
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse RegisterWithContact(string email, string contactNumber, string ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/RegisterWithContact", ReplyAction="http://tempuri.org/ISCExternalApis/RegisterWithContactResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterWithContactAsync(string email, string contactNumber);
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterWithContactAsync(string email, string contactNumber, string ProductCode);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/CancelScheduledActions", ReplyAction="http://tempuri.org/ISCExternalApis/CancelScheduledActionsResponse")]
         LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult CancelScheduledActions(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction ScheduledAction);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/CancelScheduledActions", ReplyAction="http://tempuri.org/ISCExternalApis/CancelScheduledActionsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> CancelScheduledActionsAsync(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction ScheduledAction);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/UpdateCustomerIdStatus", ReplyAction="http://tempuri.org/ISCExternalApis/UpdateCustomerIdStatusResponse")]
-        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult UpdateCustomerIdStatus(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UpdateIDRequest updateIDRequest);
-        
-        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/UpdateCustomerIdStatus", ReplyAction="http://tempuri.org/ISCExternalApis/UpdateCustomerIdStatusResponse")]
-        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> UpdateCustomerIdStatusAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UpdateIDRequest updateIDRequest);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/AddHomeScreenNotification", ReplyAction="http://tempuri.org/ISCExternalApis/AddHomeScreenNotificationResponse")]
         LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult AddHomeScreenNotification(int notificationId, string email, System.DateTime startDate, System.Nullable<System.DateTime> endDate);
@@ -3125,11 +5148,145 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByMSISDNs", ReplyAction="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByMSISDNsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetActiveCreditCardIDsByMSISDNsResponse> GetCreditCardIDsByMSISDNsAsync(string[] MSISDNs);
         
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByEmails", ReplyAction="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByEmailsResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(string[] emails);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByEmails", ReplyAction="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByEmailsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCreditCardIDsByEmailsResponse> GetCreditCardIDsByEmailsAsync(string[] emails);
+        
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/UpdateServiceStatus", ReplyAction="http://tempuri.org/ISCExternalApis/UpdateServiceStatusResponse")]
         LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult UpdateServiceStatus(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ServiceStatusObj serviceStatusObj);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/UpdateServiceStatus", ReplyAction="http://tempuri.org/ISCExternalApis/UpdateServiceStatusResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> UpdateServiceStatusAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ServiceStatusObj serviceStatusObj);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCustomerPromoCodes", ReplyAction="http://tempuri.org/ISCExternalApis/GetCustomerPromoCodesResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodesResponse GetCustomerPromoCodes(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCustomerPromoCodes", ReplyAction="http://tempuri.org/ISCExternalApis/GetCustomerPromoCodesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodesResponse> GetCustomerPromoCodesAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCustomerScheduledActions", ReplyAction="http://tempuri.org/ISCExternalApis/GetCustomerScheduledActionsResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerScheduledActionResponse GetCustomerScheduledActions(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCustomerScheduledActions", ReplyAction="http://tempuri.org/ISCExternalApis/GetCustomerScheduledActionsResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerScheduledActionResponse> GetCustomerScheduledActionsAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/ModifyCustomerScheduledAction", ReplyAction="http://tempuri.org/ISCExternalApis/ModifyCustomerScheduledActionResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult ModifyCustomerScheduledAction(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eAction action, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction scheduledAction, string autoResumePlanDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/ModifyCustomerScheduledAction", ReplyAction="http://tempuri.org/ISCExternalApis/ModifyCustomerScheduledActionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> ModifyCustomerScheduledActionAsync(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eAction action, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction scheduledAction, string autoResumePlanDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetPaymentTransactionsHistory", ReplyAction="http://tempuri.org/ISCExternalApis/GetPaymentTransactionsHistoryResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistoryLogs GetPaymentTransactionsHistory(string email, System.DateTime fromDate, System.DateTime toDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetPaymentTransactionsHistory", ReplyAction="http://tempuri.org/ISCExternalApis/GetPaymentTransactionsHistoryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistoryLogs> GetPaymentTransactionsHistoryAsync(string email, System.DateTime fromDate, System.DateTime toDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetUsageHistorySummaryForPayAsYouGo", ReplyAction="http://tempuri.org/ISCExternalApis/GetUsageHistorySummaryForPayAsYouGoResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, System.DateTime fromDate, System.DateTime toDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetUsageHistorySummaryForPayAsYouGo", ReplyAction="http://tempuri.org/ISCExternalApis/GetUsageHistorySummaryForPayAsYouGoResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UsageHistoryResponse> GetUsageHistorySummaryForPayAsYouGoAsync(string msisdn, System.DateTime fromDate, System.DateTime toDate);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetRegistrationInfo", ReplyAction="http://tempuri.org/ISCExternalApis/GetRegistrationInfoResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetRegistrationInfoResponse GetRegistrationInfo(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetRegistrationInfo", ReplyAction="http://tempuri.org/ISCExternalApis/GetRegistrationInfoResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetRegistrationInfoResponse> GetRegistrationInfoAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetNumberInfo", ReplyAction="http://tempuri.org/ISCExternalApis/GetNumberInfoResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetNumberInfoResponse GetNumberInfo(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetNumberInfo", ReplyAction="http://tempuri.org/ISCExternalApis/GetNumberInfoResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetNumberInfoResponse> GetNumberInfoAsync(string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/ReserveNumber", ReplyAction="http://tempuri.org/ISCExternalApis/ReserveNumberResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/ReserveNumber", ReplyAction="http://tempuri.org/ISCExternalApis/ReserveNumberResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReserveNumberResponse> ReserveNumberAsync(string email, string msisdn, int vanityLevel);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/IsAccountRecovery", ReplyAction="http://tempuri.org/ISCExternalApis/IsAccountRecoveryResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult IsAccountRecovery(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/IsAccountRecovery", ReplyAction="http://tempuri.org/ISCExternalApis/IsAccountRecoveryResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> IsAccountRecoveryAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCustomerChannel", ReplyAction="http://tempuri.org/ISCExternalApis/GetCustomerChannelResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCustomerChannelResponse GetCustomerChannel(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetCustomerChannel", ReplyAction="http://tempuri.org/ISCExternalApis/GetCustomerChannelResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCustomerChannelResponse> GetCustomerChannelAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/SendVerificationCode", ReplyAction="http://tempuri.org/ISCExternalApis/SendVerificationCodeResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult SendVerificationCode(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/SendVerificationCode", ReplyAction="http://tempuri.org/ISCExternalApis/SendVerificationCodeResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> SendVerificationCodeAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/UpdateProduct", ReplyAction="http://tempuri.org/ISCExternalApis/UpdateProductResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult UpdateProduct(string productCode, string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/UpdateProduct", ReplyAction="http://tempuri.org/ISCExternalApis/UpdateProductResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> UpdateProductAsync(string productCode, string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/VVIPSignUp", ReplyAction="http://tempuri.org/ISCExternalApis/VVIPSignUpResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult VVIPSignUp(string msisdn, string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/VVIPSignUp", ReplyAction="http://tempuri.org/ISCExternalApis/VVIPSignUpResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> VVIPSignUpAsync(string msisdn, string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GenerateVerificationCodeForVVIPCustomer", ReplyAction="http://tempuri.org/ISCExternalApis/GenerateVerificationCodeForVVIPCustomerRespons" +
+            "e")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SendVerificationCodeForVVIPCustomerResponse GenerateVerificationCodeForVVIPCustomer(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GenerateVerificationCodeForVVIPCustomer", ReplyAction="http://tempuri.org/ISCExternalApis/GenerateVerificationCodeForVVIPCustomerRespons" +
+            "e")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SendVerificationCodeForVVIPCustomerResponse> GenerateVerificationCodeForVVIPCustomerAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/CancelReservation", ReplyAction="http://tempuri.org/ISCExternalApis/CancelReservationResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult CancelReservation(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/CancelReservation", ReplyAction="http://tempuri.org/ISCExternalApis/CancelReservationResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> CancelReservationAsync(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/NotifyNobillTrigger", ReplyAction="http://tempuri.org/ISCExternalApis/NotifyNobillTriggerResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult NotifyNobillTrigger(string MSISDN, string NotificationId, System.Collections.Generic.Dictionary<string, string> Parameters);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/NotifyNobillTrigger", ReplyAction="http://tempuri.org/ISCExternalApis/NotifyNobillTriggerResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> NotifyNobillTriggerAsync(string MSISDN, string NotificationId, System.Collections.Generic.Dictionary<string, string> Parameters);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/HandleSRETrigger", ReplyAction="http://tempuri.org/ISCExternalApis/HandleSRETriggerResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult HandleSRETrigger(string msisdn, string triggerType, System.Collections.Generic.Dictionary<string, string> Parameters, string triggerKey);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/HandleSRETrigger", ReplyAction="http://tempuri.org/ISCExternalApis/HandleSRETriggerResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> HandleSRETriggerAsync(string msisdn, string triggerType, System.Collections.Generic.Dictionary<string, string> Parameters, string triggerKey);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/OnbordingRefund", ReplyAction="http://tempuri.org/ISCExternalApis/OnbordingRefundResponse")]
+        void OnbordingRefund(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/OnbordingRefund", ReplyAction="http://tempuri.org/ISCExternalApis/OnbordingRefundResponse")]
+        System.Threading.Tasks.Task OnbordingRefundAsync(string email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetFatherAccountId", ReplyAction="http://tempuri.org/ISCExternalApis/GetFatherAccountIdResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.FatherAccountId GetFatherAccountId(string Email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/GetFatherAccountId", ReplyAction="http://tempuri.org/ISCExternalApis/GetFatherAccountIdResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.FatherAccountId> GetFatherAccountIdAsync(string Email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/ValidateAndRegisterFamily", ReplyAction="http://tempuri.org/ISCExternalApis/ValidateAndRegisterFamilyResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult ValidateAndRegisterFamily(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ValidateAndRegisterFMRequest Email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/ValidateAndRegisterFamily", ReplyAction="http://tempuri.org/ISCExternalApis/ValidateAndRegisterFamilyResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> ValidateAndRegisterFamilyAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ValidateAndRegisterFMRequest Email);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/CancelDelarRegistertion", ReplyAction="http://tempuri.org/ISCExternalApis/CancelDelarRegistertionResponse")]
+        LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult CancelDelarRegistertion(string MSISDN);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ISCExternalApis/CancelDelarRegistertion", ReplyAction="http://tempuri.org/ISCExternalApis/CancelDelarRegistertionResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> CancelDelarRegistertionAsync(string MSISDN);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -3231,20 +5388,20 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
             return base.Channel.GetRandomNumberAsync(email);
         }
         
-        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult Redeemnumber(string MSISDN) {
-            return base.Channel.Redeemnumber(MSISDN);
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult Redeemnumber(string MSISDN, string token, string deviceIdentifier) {
+            return base.Channel.Redeemnumber(MSISDN, token, deviceIdentifier);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> RedeemnumberAsync(string MSISDN) {
-            return base.Channel.RedeemnumberAsync(MSISDN);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> RedeemnumberAsync(string MSISDN, string token, string deviceIdentifier) {
+            return base.Channel.RedeemnumberAsync(MSISDN, token, deviceIdentifier);
         }
         
-        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse Register(string email) {
-            return base.Channel.Register(email);
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse Register(string email, string ProductCode) {
+            return base.Channel.Register(email, ProductCode);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterAsync(string email) {
-            return base.Channel.RegisterAsync(email);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterAsync(string email, string ProductCode) {
+            return base.Channel.RegisterAsync(email, ProductCode);
         }
         
         public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult Terminatenumber(string MSISDN) {
@@ -3351,12 +5508,20 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
             return base.Channel.ExtendInitialNumberToChangeAsync(email);
         }
         
-        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult TerminationAccount(string email) {
-            return base.Channel.TerminationAccount(email);
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult TerminationAccount(string email, string terminationReason) {
+            return base.Channel.TerminationAccount(email, terminationReason);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> TerminationAccountAsync(string email) {
-            return base.Channel.TerminationAccountAsync(email);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> TerminationAccountAsync(string email, string terminationReason) {
+            return base.Channel.TerminationAccountAsync(email, terminationReason);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationAccounts TerminationAccounts(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.AccountDetails[] accounts) {
+            return base.Channel.TerminationAccounts(accounts);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationAccounts> TerminationAccountsAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.AccountDetails[] accounts) {
+            return base.Channel.TerminationAccountsAsync(accounts);
         }
         
         public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetOngoingDeliveryResponse GetOngoingDeliveryData() {
@@ -3367,12 +5532,12 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
             return base.Channel.GetOngoingDeliveryDataAsync();
         }
         
-        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse RegisterWithContact(string email, string contactNumber) {
-            return base.Channel.RegisterWithContact(email, contactNumber);
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse RegisterWithContact(string email, string contactNumber, string ProductCode) {
+            return base.Channel.RegisterWithContact(email, contactNumber, ProductCode);
         }
         
-        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterWithContactAsync(string email, string contactNumber) {
-            return base.Channel.RegisterWithContactAsync(email, contactNumber);
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.RegisterResponse> RegisterWithContactAsync(string email, string contactNumber, string ProductCode) {
+            return base.Channel.RegisterWithContactAsync(email, contactNumber, ProductCode);
         }
         
         public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult CancelScheduledActions(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction ScheduledAction) {
@@ -3381,14 +5546,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> CancelScheduledActionsAsync(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction ScheduledAction) {
             return base.Channel.CancelScheduledActionsAsync(email, ScheduledAction);
-        }
-        
-        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult UpdateCustomerIdStatus(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UpdateIDRequest updateIDRequest) {
-            return base.Channel.UpdateCustomerIdStatus(updateIDRequest);
-        }
-        
-        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> UpdateCustomerIdStatusAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UpdateIDRequest updateIDRequest) {
-            return base.Channel.UpdateCustomerIdStatusAsync(updateIDRequest);
         }
         
         public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult AddHomeScreenNotification(int notificationId, string email, System.DateTime startDate, System.Nullable<System.DateTime> endDate) {
@@ -3431,12 +5588,188 @@ namespace LP.WSC.Micro.RechargeAccountBalance.ExternalApis {
             return base.Channel.GetCreditCardIDsByMSISDNsAsync(MSISDNs);
         }
         
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCreditCardIDsByEmailsResponse GetCreditCardIDsByEmails(string[] emails) {
+            return base.Channel.GetCreditCardIDsByEmails(emails);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCreditCardIDsByEmailsResponse> GetCreditCardIDsByEmailsAsync(string[] emails) {
+            return base.Channel.GetCreditCardIDsByEmailsAsync(emails);
+        }
+        
         public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult UpdateServiceStatus(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ServiceStatusObj serviceStatusObj) {
             return base.Channel.UpdateServiceStatus(serviceStatusObj);
         }
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> UpdateServiceStatusAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ServiceStatusObj serviceStatusObj) {
             return base.Channel.UpdateServiceStatusAsync(serviceStatusObj);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodesResponse GetCustomerPromoCodes(string email) {
+            return base.Channel.GetCustomerPromoCodes(email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodesResponse> GetCustomerPromoCodesAsync(string email) {
+            return base.Channel.GetCustomerPromoCodesAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerScheduledActionResponse GetCustomerScheduledActions(string email) {
+            return base.Channel.GetCustomerScheduledActions(email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerScheduledActionResponse> GetCustomerScheduledActionsAsync(string email) {
+            return base.Channel.GetCustomerScheduledActionsAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult ModifyCustomerScheduledAction(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eAction action, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction scheduledAction, string autoResumePlanDate) {
+            return base.Channel.ModifyCustomerScheduledAction(email, action, scheduledAction, autoResumePlanDate);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> ModifyCustomerScheduledActionAsync(string email, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eAction action, LP.WSC.Micro.RechargeAccountBalance.ExternalApis.eScheduledAction scheduledAction, string autoResumePlanDate) {
+            return base.Channel.ModifyCustomerScheduledActionAsync(email, action, scheduledAction, autoResumePlanDate);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistoryLogs GetPaymentTransactionsHistory(string email, System.DateTime fromDate, System.DateTime toDate) {
+            return base.Channel.GetPaymentTransactionsHistory(email, fromDate, toDate);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistoryLogs> GetPaymentTransactionsHistoryAsync(string email, System.DateTime fromDate, System.DateTime toDate) {
+            return base.Channel.GetPaymentTransactionsHistoryAsync(email, fromDate, toDate);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UsageHistoryResponse GetUsageHistorySummaryForPayAsYouGo(string msisdn, System.DateTime fromDate, System.DateTime toDate) {
+            return base.Channel.GetUsageHistorySummaryForPayAsYouGo(msisdn, fromDate, toDate);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UsageHistoryResponse> GetUsageHistorySummaryForPayAsYouGoAsync(string msisdn, System.DateTime fromDate, System.DateTime toDate) {
+            return base.Channel.GetUsageHistorySummaryForPayAsYouGoAsync(msisdn, fromDate, toDate);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetRegistrationInfoResponse GetRegistrationInfo(string email) {
+            return base.Channel.GetRegistrationInfo(email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetRegistrationInfoResponse> GetRegistrationInfoAsync(string email) {
+            return base.Channel.GetRegistrationInfoAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetNumberInfoResponse GetNumberInfo(string msisdn) {
+            return base.Channel.GetNumberInfo(msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetNumberInfoResponse> GetNumberInfoAsync(string msisdn) {
+            return base.Channel.GetNumberInfoAsync(msisdn);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReserveNumberResponse ReserveNumber(string email, string msisdn, int vanityLevel) {
+            return base.Channel.ReserveNumber(email, msisdn, vanityLevel);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReserveNumberResponse> ReserveNumberAsync(string email, string msisdn, int vanityLevel) {
+            return base.Channel.ReserveNumberAsync(email, msisdn, vanityLevel);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult IsAccountRecovery(string email) {
+            return base.Channel.IsAccountRecovery(email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> IsAccountRecoveryAsync(string email) {
+            return base.Channel.IsAccountRecoveryAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCustomerChannelResponse GetCustomerChannel(string email) {
+            return base.Channel.GetCustomerChannel(email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCustomerChannelResponse> GetCustomerChannelAsync(string email) {
+            return base.Channel.GetCustomerChannelAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult SendVerificationCode(string email) {
+            return base.Channel.SendVerificationCode(email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> SendVerificationCodeAsync(string email) {
+            return base.Channel.SendVerificationCodeAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult UpdateProduct(string productCode, string email) {
+            return base.Channel.UpdateProduct(productCode, email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> UpdateProductAsync(string productCode, string email) {
+            return base.Channel.UpdateProductAsync(productCode, email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult VVIPSignUp(string msisdn, string email) {
+            return base.Channel.VVIPSignUp(msisdn, email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> VVIPSignUpAsync(string msisdn, string email) {
+            return base.Channel.VVIPSignUpAsync(msisdn, email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SendVerificationCodeForVVIPCustomerResponse GenerateVerificationCodeForVVIPCustomer(string email) {
+            return base.Channel.GenerateVerificationCodeForVVIPCustomer(email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SendVerificationCodeForVVIPCustomerResponse> GenerateVerificationCodeForVVIPCustomerAsync(string email) {
+            return base.Channel.GenerateVerificationCodeForVVIPCustomerAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult CancelReservation(string MSISDN) {
+            return base.Channel.CancelReservation(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> CancelReservationAsync(string MSISDN) {
+            return base.Channel.CancelReservationAsync(MSISDN);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult NotifyNobillTrigger(string MSISDN, string NotificationId, System.Collections.Generic.Dictionary<string, string> Parameters) {
+            return base.Channel.NotifyNobillTrigger(MSISDN, NotificationId, Parameters);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> NotifyNobillTriggerAsync(string MSISDN, string NotificationId, System.Collections.Generic.Dictionary<string, string> Parameters) {
+            return base.Channel.NotifyNobillTriggerAsync(MSISDN, NotificationId, Parameters);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult HandleSRETrigger(string msisdn, string triggerType, System.Collections.Generic.Dictionary<string, string> Parameters, string triggerKey) {
+            return base.Channel.HandleSRETrigger(msisdn, triggerType, Parameters, triggerKey);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> HandleSRETriggerAsync(string msisdn, string triggerType, System.Collections.Generic.Dictionary<string, string> Parameters, string triggerKey) {
+            return base.Channel.HandleSRETriggerAsync(msisdn, triggerType, Parameters, triggerKey);
+        }
+        
+        public void OnbordingRefund(string email) {
+            base.Channel.OnbordingRefund(email);
+        }
+        
+        public System.Threading.Tasks.Task OnbordingRefundAsync(string email) {
+            return base.Channel.OnbordingRefundAsync(email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.FatherAccountId GetFatherAccountId(string Email) {
+            return base.Channel.GetFatherAccountId(Email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.FatherAccountId> GetFatherAccountIdAsync(string Email) {
+            return base.Channel.GetFatherAccountIdAsync(Email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult ValidateAndRegisterFamily(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ValidateAndRegisterFMRequest Email) {
+            return base.Channel.ValidateAndRegisterFamily(Email);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> ValidateAndRegisterFamilyAsync(LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ValidateAndRegisterFMRequest Email) {
+            return base.Channel.ValidateAndRegisterFamilyAsync(Email);
+        }
+        
+        public LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult CancelDelarRegistertion(string MSISDN) {
+            return base.Channel.CancelDelarRegistertion(MSISDN);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.RechargeAccountBalance.ExternalApis.booleanResult> CancelDelarRegistertionAsync(string MSISDN) {
+            return base.Channel.CancelDelarRegistertionAsync(MSISDN);
         }
     }
 }

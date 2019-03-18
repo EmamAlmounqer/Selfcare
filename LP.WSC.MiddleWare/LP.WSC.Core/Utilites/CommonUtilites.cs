@@ -41,7 +41,7 @@ namespace LP.WSC.Core.Utilites
         private static string SENDER_EMAIL = string.Empty;
         private static string WSC_SMTP_HOST = string.Empty;
         private static string WSC_SMTP_PORT = string.Empty;
-        private static string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.64/LP.Virgin.NE.ExSystemAPI/";
+        private static string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
         private static string Blacklisted = ConfigurationManager.AppSettings["Blacklisted"] ?? "osama@mailinator.com";
         private static string Suspicious = ConfigurationManager.AppSettings["Suspicious"] ?? "habash@mailinator.com";
         private static int ExpectedTimeOfDelivery = Convert.ToInt32(ConfigurationManager.AppSettings["ExpectedTimeOfDeliveryInMin"]);

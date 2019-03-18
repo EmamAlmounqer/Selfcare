@@ -43,7 +43,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
 
             if (!customerHasSIM)
             {
-                if (operation != (int)OperationType.ActivationSIM && operation != (int)OperationType.VerificationOnly && operation != (int)OperationType.LostSIM)
+                if (operation != (int)Core.Utilites.OperationType.ActivationSIM && operation != (int)Core.Utilites.OperationType.VerificationOnly && operation != (int)Core.Utilites.OperationType.LostSIM)
                 {
                     LP.WSC.Core.Logs.Logs.CourierErrorLogs("ConfirmDeliverSIMNow", "Invalid operation Type.", null);
                     Response_Code = "-3";
@@ -54,20 +54,20 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                     Registration user = db.Registration.FirstOrDefault(p => p.ID == regId);
                     if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecoveryWithNewSIMActivation)
                     {
-                        operation = (int)OperationType.ActivationSIM;
+                        operation = (int)Core.Utilites.OperationType.ActivationSIM;
                     }
                     else
                     {
                         if (user != null && user.AccountStatus == (int)AccountStatus.AccountRecovery)
                         {
-                            operation = (int)OperationType.LostSIM;
+                            operation = (int)Core.Utilites.OperationType.LostSIM;
                         }
                     }
                 }
             }
             else
             {
-                operation = (int)OperationType.CustomerHasSIM;
+                operation = (int)Core.Utilites.OperationType.CustomerHasSIM;
             }
 
                 using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                         }
                         else
                         {
-                            if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) > DateTime.Now && !IsTripEnded && (delivery.RequestStatus == (int)DeliveryRequestStatus.Confirmed || delivery.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery))
+                            if (delivery != null && delivery.RequestDateTime.AddMinutes(ExpectedTimeOfDelivery) > DateTime.Now && !IsTripEnded && (delivery.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed || delivery.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery))
                             {
                                 Response_Code = string.Empty;
                                 ConfirmDeliveryResponseobj.DeliveryBookingID = delivery.CareemBookingID;
@@ -107,7 +107,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                             }
                         }
                     }
-                    if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID) && (delivery.RequestStatus == (int)DeliveryRequestStatus.Confirmed || delivery.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery) && delivery.RequestDateTime.AddMinutes(Convert.ToInt32(NoDeliveryFoundWaitInMin)) > DateTime.Now)
+                    if (delivery != null && !string.IsNullOrEmpty(delivery.CareemBookingID) && (delivery.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed || delivery.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery) && delivery.RequestDateTime.AddMinutes(Convert.ToInt32(NoDeliveryFoundWaitInMin)) > DateTime.Now)
                     {
                         if (delivery != null && !IsTripEnded)
                         {
@@ -124,7 +124,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                     sw_GetAvaiableCars.Stop();
                     if (ProductsResponseobj == null)
                     {
-                        SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CouriersIsDisabled", DeliveryRequestStatus.Initial);
+                        SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CouriersIsDisabled", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial);
                         Response_Code = "-9"; //courier is disabled
                         LP.WSC.Core.Logs.Logs.CourierErrorLogs("GetAvaiableCars", "couriers is disabled" + ",Elapsed=" + sw_GetAvaiableCars.Elapsed.TotalMilliseconds, null);
                         return ConfirmDeliveryResponseobj;
@@ -137,14 +137,14 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                         {
                             if (TimeSpan.FromSeconds(TimeResponseobj.times[0].eta).TotalMinutes > Convert.ToInt32(DeliveryETA))
                             {
-                                SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CouriersWillTakesAlongTime", DeliveryRequestStatus.Initial);
+                                SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CouriersWillTakesAlongTime", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial);
                                 Response_Code = "-6";
                                 return ConfirmDeliveryResponseobj;
                             }
                         }
                         else
                         {
-                            SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CanNotGetETA", DeliveryRequestStatus.Initial);
+                            SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "CanNotGetETA", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial);
                             LP.WSC.Core.Logs.Logs.CourierErrorLogs("GetETAInformation", "Code=" + TimeResponseobj.code + ",Message=" + TimeResponseobj.message, TimeResponseobj);
                             Response_Code = TimeResponseobj.code;
                             return ConfirmDeliveryResponseobj;
@@ -189,13 +189,13 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                                     }
                                     switch (operation)
                                     {
-                                        case (int)OperationType.ActivationSIM:
+                                        case (int)Core.Utilites.OperationType.ActivationSIM:
                                             HttpClientContext.Add("ResponseCode", "1000");
                                             break;
-                                        case (int)OperationType.VerificationOnly:
+                                        case (int)Core.Utilites.OperationType.VerificationOnly:
                                             HttpClientContext.Add("ResponseCode", "2000");
                                             break;
-                                        case (int)OperationType.LostSIM:
+                                        case (int)Core.Utilites.OperationType.LostSIM:
                                             HttpClientContext.Add("ResponseCode", "3000");
                                             break;
                                     }
@@ -225,11 +225,11 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                     {
                         if (ProductsResponseobj.code == "-7")
                         {
-                            SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "NotOperatingInThisArea", DeliveryRequestStatus.Initial);
+                            SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "NotOperatingInThisArea", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial);
                         }
                         else
                         {
-                            SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "NoAvaiableCars", DeliveryRequestStatus.Initial);
+                            SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "NoAvaiableCars", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial);
                         }
                         LP.WSC.Core.Logs.Logs.CourierErrorLogs("GetAvaiableCars", "Code=" + ProductsResponseobj.code + ",Message=" + ProductsResponseobj.message + ",Elapsed=" + sw_GetAvaiableCars.Elapsed.TotalMilliseconds, ProductsResponseobj);
                         Response_Code = ProductsResponseobj.code;
@@ -240,7 +240,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                 {
                     LP.WSC.Core.Logs.Logs.Error(ex, "BookingId=" + BookingsResponseobj.booking_id);
                     int responsecode = 0;
-                    SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "exception occurred", DeliveryRequestStatus.Initial);
+                    SaveDeliveryRequest(booking.ID, BookingsResponseobj.booking_id ?? string.Empty, longitude, latitude, navigationInstruction, mobileNumber, customerName, regId, email, null, operation, BookingsResponseobj.Courier, out responsecode, SaveDeliveryRequestId, "exception occurred", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Initial);
                     using (WSCEntities db = new WSCEntities())
                     {
                         var SaveDeliveryRequest = db.DeliveryRequest.FirstOrDefault(p => p.ID == SaveDeliveryRequestId);
@@ -294,7 +294,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                 {
                     if (string.IsNullOrWhiteSpace(deliverybookingID))
                     {
-                        DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == (int)DeliveryRequestStatus.Confirmed || (p.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery && !string.IsNullOrEmpty(p.CareemBookingID))));
+                        DeliveryRequest deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed || (p.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery && !string.IsNullOrEmpty(p.CareemBookingID))));
                         if (deliveryRequest != null)
                         {
                             deliverybookingID = deliveryRequest.CareemBookingID;
@@ -400,7 +400,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
 
         
 
-        public int SaveDeliveryRequest(int bookedNumberId, string booking_id, double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int regId, string email, DeliveryCommunicator.TripInformationResponse TripInformationResponseobj, int operation, int courier, out int ResponseCode, int id = 0, string canceltionReason = "", DeliveryRequestStatus status = DeliveryRequestStatus.WaitingToAssignToDelivery)
+        public int SaveDeliveryRequest(int bookedNumberId, string booking_id, double longitude, double latitude, string navigationInstruction, string mobileNumber, string customerName, int regId, string email, DeliveryCommunicator.TripInformationResponse TripInformationResponseobj, int operation, int courier, out int ResponseCode, int id = 0, string canceltionReason = "", CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus status = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery)
         {
             using (WSCEntities db = new WSCEntities())
             {
@@ -410,7 +410,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                 }
                 var SaveDeliveryRequest = db.DeliveryRequest.FirstOrDefault(p => p.ID == id);
                 ResponseCode = 0;
-                DeliveryRequestStatus requestStatus = status;
+                CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus requestStatus = status;
                 if (string.IsNullOrEmpty(booking_id))
                 {
                     if (TripInformationResponseobj.driver_details == null || TripInformationResponseobj.vehicle_details == null)
@@ -425,11 +425,11 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
 
                     TripInformationResponseobj.driver_details = new DeliveryCommunicator.DriverDetails();
                     TripInformationResponseobj.vehicle_details = new DeliveryCommunicator.VehicleDetails();
-                    requestStatus = DeliveryRequestStatus.WaitingToAssignToDelivery;
+                    requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery;
                 }
                 else
                 {
-                    requestStatus = DeliveryRequestStatus.Confirmed;
+                    requestStatus = CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed;
                 }
                 if (SaveDeliveryRequest == null)
                 {
@@ -454,7 +454,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                         RequestDateTime = DateTime.Now,
                         CourierID = courier,
                         RequestStatus = (int)requestStatus,
-                        DeliveryStatusId = (int)HomeDeliveryStatus.Requested,
+                        DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Requested,
                     };
 
                     db.DeliveryRequest.Add(SaveDeliveryRequest);
@@ -486,7 +486,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                 {
                     SaveDeliveryRequest.CustomerCancelationReason = canceltionReason;
                     SaveDeliveryRequest.DeliveryClosingReason = (int)ClosingReason.TerminatedBySystem;
-                    SaveDeliveryRequest.DeliveryStatusId = (int)HomeDeliveryStatus.Closed;
+                    SaveDeliveryRequest.DeliveryStatusId = (int)CallDeliveryAPIs.CarryDataContracts.HomeDeliveryStatus.Closed;
                     SaveDeliveryRequest.ClosedDateTime = DateTime.Now;
                 }
                 db.SaveChanges();
@@ -542,7 +542,7 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery
                 DeliveryRequest deliveryRequest = null;
                 if (string.IsNullOrWhiteSpace(deliverybookingID))
                 {
-                    deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == (int)DeliveryRequestStatus.Confirmed || (p.RequestStatus == (int)DeliveryRequestStatus.WaitingToAssignToDelivery && !string.IsNullOrEmpty(p.CareemBookingID))));
+                    deliveryRequest = db.DeliveryRequest.OrderByDescending(p => p.RequestDateTime).FirstOrDefault(p => p.RegID == regId && (p.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.Confirmed || (p.RequestStatus == (int)CallDeliveryAPIs.CarryDataContracts.DeliveryRequestStatus.WaitingToAssignToDelivery && !string.IsNullOrEmpty(p.CareemBookingID))));
                     if (deliveryRequest != null)
                     {
                         deliverybookingID = deliveryRequest.CareemBookingID;

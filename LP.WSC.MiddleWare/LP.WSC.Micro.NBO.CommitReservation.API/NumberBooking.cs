@@ -46,6 +46,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             string Email = ClientContext.Instance["Email"].Trim();
             using (WSCEntities db = new WSCEntities())
             {
+               
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
@@ -53,10 +54,14 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-                int regid = (Int32)bookingNumber.RegId;
+               if(bookingNumber==null) {
+                    responseCode = 2;
+                    return commitResult;
+                }
                 var access = db.Access.FirstOrDefault(x => x.BookedNumberID == bookingNumber.ID);
                 if (access != null || bookingNumber.RegId == FatherRegidInt)
                 {
+                    int regid = (Int32)bookingNumber.RegId;
                     var Commitnumber = registrationTbl?.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && x.PromotionID != null);
                     if (Commitnumber != null && Commitnumber?.PromoCode?.PromoDiscount.DiscountTypeID == (int)DataContract.NBO.CommitReservation.PromoDiscountType.RefererCode)
                     {

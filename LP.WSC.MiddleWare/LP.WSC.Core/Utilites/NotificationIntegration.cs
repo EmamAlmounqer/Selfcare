@@ -12,7 +12,7 @@ namespace LP.WSC.Core.Utilites
 {
     public class NotificationEngine : IDisposable
     {
-        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.6.1.225/LP.Virgin.NE.ExSystemAPI/";
+        private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
         public async Task CallNotification(string operationName,string uniqueDeviceId, PostEventData postEventData = null,string responseStatusCode="8")
         {

@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" />
-  <xs:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" />
   <xs:element name="CheckExistingEmail">
     <xs:complexType>
       <xs:sequence>
@@ -135,6 +135,8 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="token" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="deviceIdentifier" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -149,6 +151,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -349,6 +352,7 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="terminationReason" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -356,6 +360,20 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element xmlns:q28="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="TerminationAccountResult" nillable="true" type="q28:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminationAccounts">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="accounts" nillable="true" type="q29:ArrayOfAccountDetails" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="TerminationAccountsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="TerminationAccountsResult" nillable="true" type="q30:TerminationAccounts" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -367,7 +385,7 @@
   <xs:element name="GetOngoingDeliveryDataResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q29="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetOngoingDeliveryDataResult" nillable="true" type="q29:GetOngoingDeliveryResponse" />
+        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetOngoingDeliveryDataResult" nillable="true" type="q31:GetOngoingDeliveryResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -376,13 +394,14 @@
       <xs:sequence>
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="contactNumber" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="ProductCode" nillable="true" type="xs:string" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="RegisterWithContactResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q30="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="RegisterWithContactResult" nillable="true" type="q30:RegisterResponse" />
+        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="RegisterWithContactResult" nillable="true" type="q32:RegisterResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -390,28 +409,14 @@
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
-        <xs:element xmlns:q31="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="ScheduledAction" type="q31:eScheduledAction" />
+        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="ScheduledAction" type="q33:eScheduledAction" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="CancelScheduledActionsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q32="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="CancelScheduledActionsResult" nillable="true" type="q32:booleanResult" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="UpdateCustomerIdStatus">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q33="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="updateIDRequest" nillable="true" type="q33:UpdateIDRequest" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="UpdateCustomerIdStatusResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="UpdateCustomerIdStatusResult" nillable="true" type="q34:booleanResult" />
+        <xs:element xmlns:q34="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="CancelScheduledActionsResult" nillable="true" type="q34:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -490,17 +495,339 @@
       </xs:sequence>
     </xs:complexType>
   </xs:element>
+  <xs:element name="GetCreditCardIDsByEmails">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q42="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="emails" nillable="true" type="q42:ArrayOfstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCreditCardIDsByEmailsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetCreditCardIDsByEmailsResult" nillable="true" type="q43:GetCreditCardIDsByEmailsResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
   <xs:element name="UpdateServiceStatus">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q42="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="serviceStatusObj" nillable="true" type="q42:ServiceStatusObj" />
+        <xs:element xmlns:q44="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="serviceStatusObj" nillable="true" type="q44:ServiceStatusObj" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="UpdateServiceStatusResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q43="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="UpdateServiceStatusResult" nillable="true" type="q43:booleanResult" />
+        <xs:element xmlns:q45="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="UpdateServiceStatusResult" nillable="true" type="q45:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerPromoCodes">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerPromoCodesResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q46="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetCustomerPromoCodesResult" nillable="true" type="q46:CustomerPromoCodesResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerScheduledActions">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerScheduledActionsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q47="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetCustomerScheduledActionsResult" nillable="true" type="q47:CustomerScheduledActionResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ModifyCustomerScheduledAction">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element xmlns:q48="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="action" type="q48:eAction" />
+        <xs:element xmlns:q49="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" minOccurs="0" name="scheduledAction" type="q49:eScheduledAction" />
+        <xs:element minOccurs="0" name="autoResumePlanDate" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ModifyCustomerScheduledActionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q50="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="ModifyCustomerScheduledActionResult" nillable="true" type="q50:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionsHistory">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="fromDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="toDate" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetPaymentTransactionsHistoryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q51="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetPaymentTransactionsHistoryResult" nillable="true" type="q51:PaymentHistoryLogs" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsageHistorySummaryForPayAsYouGo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="fromDate" type="xs:dateTime" />
+        <xs:element minOccurs="0" name="toDate" type="xs:dateTime" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetUsageHistorySummaryForPayAsYouGoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q52="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetUsageHistorySummaryForPayAsYouGoResult" nillable="true" type="q52:UsageHistoryResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRegistrationInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetRegistrationInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q53="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetRegistrationInfoResult" nillable="true" type="q53:GetRegistrationInfoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNumberInfo">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetNumberInfoResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q54="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetNumberInfoResult" nillable="true" type="q54:GetNumberInfoResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReserveNumber">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="vanityLevel" type="xs:int" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ReserveNumberResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q55="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="ReserveNumberResult" nillable="true" type="q55:ReserveNumberResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsAccountRecovery">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="IsAccountRecoveryResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q56="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="IsAccountRecoveryResult" nillable="true" type="q56:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerChannel">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetCustomerChannelResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q57="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetCustomerChannelResult" nillable="true" type="q57:GetCustomerChannelResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SendVerificationCode">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="SendVerificationCodeResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q58="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="SendVerificationCodeResult" nillable="true" type="q58:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateProduct">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="productCode" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="UpdateProductResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q59="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="UpdateProductResult" nillable="true" type="q59:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VVIPSignUp">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="VVIPSignUpResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q60="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="VVIPSignUpResult" nillable="true" type="q60:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GenerateVerificationCodeForVVIPCustomer">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GenerateVerificationCodeForVVIPCustomerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q61="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GenerateVerificationCodeForVVIPCustomerResult" nillable="true" type="q61:SendVerificationCodeForVVIPCustomerResponse" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelReservation">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelReservationResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q62="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="CancelReservationResult" nillable="true" type="q62:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyNobillTrigger">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="NotificationId" nillable="true" type="xs:string" />
+        <xs:element xmlns:q63="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Parameters" nillable="true" type="q63:ArrayOfKeyValueOfstringstring" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="NotifyNobillTriggerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q64="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="NotifyNobillTriggerResult" nillable="true" type="q64:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HandleSRETrigger">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="triggerType" nillable="true" type="xs:string" />
+        <xs:element xmlns:q65="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="Parameters" nillable="true" type="q65:ArrayOfKeyValueOfstringstring" />
+        <xs:element minOccurs="0" name="triggerKey" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="HandleSRETriggerResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q66="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="HandleSRETriggerResult" nillable="true" type="q66:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="OnbordingRefund">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="OnbordingRefundResponse">
+    <xs:complexType>
+      <xs:sequence />
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFatherAccountId">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="GetFatherAccountIdResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q67="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="GetFatherAccountIdResult" nillable="true" type="q67:FatherAccountId" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateAndRegisterFamily">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q68="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="Email" nillable="true" type="q68:ValidateAndRegisterFMRequest" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="ValidateAndRegisterFamilyResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q69="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="ValidateAndRegisterFamilyResult" nillable="true" type="q69:booleanResult" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelDelarRegistertion">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CancelDelarRegistertionResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element xmlns:q70="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" minOccurs="0" name="CancelDelarRegistertionResult" nillable="true" type="q70:booleanResult" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

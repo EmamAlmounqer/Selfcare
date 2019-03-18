@@ -531,14 +531,14 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
-                        List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
+                        //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
-                        if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
-                        {
-                            CurrentPlansResponseobj.Promotions = new List<PackagePromotion>();
-                            lstPromotionDTOs.ForEach(p => CurrentPlansResponseobj.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
+                        //if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
+                        //{
+                        //    CurrentPlansResponseobj.Promotions = new List<PackagePromotion>();
+                        //    lstPromotionDTOs.ForEach(p => CurrentPlansResponseobj.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
 
-                        }
+                        //}
                         //foreach (var current in currents.CustomerServices)
                         //{
                         //    if (current.IsSocial)
@@ -931,29 +931,32 @@ namespace LP.WSC.Micro.GetPlans.API
                         result.PackagesPricingTable = new List<PackagesPricingTable>();
                         foreach (PlanPrice item in packagePriceTables)
                         {
+
                             var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc };
 
                             //Ala'aldin : fill promotions from PO response.
                             #region Fill Promotions 
                             if (item.Promotions != null && item.Promotions.Count > 0)
                             {
-                                packPriceTable.Promotions != new List<PackagePromotion>();
+                                packPriceTable.Promotions = new List<PackagePromotion>();
                                 item.Promotions.ForEach(p =>
                                 {
-                                    if (p.PromotionDTO = null)
+                                    if (p.PromotionDTO != null)
                                     {
                                         packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value });
                                     }
                                 });
                                 #endregion
-                                result.PackagesPricingTable.Add(packPriceTable);
                             }
+                            result.PackagesPricingTable.Add(packPriceTable);
+
                         }
-                        result.ProductCode = productCode;
                     }
-                    return result;
+                    result.ProductCode = productCode;
                 }
+                return result;
             }
+            
 
         }
         public List<PurchasablePlan> GetRecommendedPlans(string MSISDN, int regId, out ResponseCode responseCode)
