@@ -524,7 +524,14 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 {
                     generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                     //Set docID to be sent in notification
-                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+                    //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+
+
+                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN +"-"+ "AccountStatement"+"-"+ fromDate+"-"+ toDate});
+
+                    HttpClientContext.Add("PDF", param);
 
                 }
             }
