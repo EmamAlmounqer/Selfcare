@@ -21,6 +21,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
         public GetSpendingTransactionResponse GetSpendingTransactions(string fromDate, string toDate, string MSISDN)
         {
             GetSpendingTransactionResponse Response = new GetSpendingTransactionResponse();
+            Response.SpendingTransactions = new List<DataContract.PaymentHistoryV2.GetSpendingTransactions>();
             string Email = string.Empty;
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -33,7 +34,15 @@ namespace LP.WSC.Micro.PaymentHistory.API
             }
 
             PaymentHistory PaymentHistoryObj = new PaymentHistory();
-            Response = PaymentHistoryObj.GetSpendingTransactions(fromDate, toDate, MSISDN);
+            PaymentTransactionsLogs transactions = _GetPaymentTransactionsHistory(fromDate, toDate, MSISDN);
+            //Response = PaymentHistoryObj.GetSpendingTransactions(fromDate, toDate, MSISDN);
+            foreach (DataContract.PaymentHistoryV2.PaymentTransactions trans in transactions.PaymentTransaction)
+            {
+                if (trans.Amount < 0)
+                {
+                    Response.SpendingTransactions.Add(new DataContract.PaymentHistoryV2.GetSpendingTransactions { Amount = trans.Amount * -1, SpendingEventDatetime = trans.Datetime, SpendingEventType = trans.ServiceType });
+                }
+            }
             Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return Response;
         }

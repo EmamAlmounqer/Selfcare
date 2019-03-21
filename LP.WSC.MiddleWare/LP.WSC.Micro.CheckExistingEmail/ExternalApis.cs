@@ -291,7 +291,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 {
                                     MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                                     AvailableService = client1.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = null, ProductCode = int.Parse(bookednumbers.ProductCode) }, out resultCode);
-                                   
+
                                     if (AvailableService.Count > 2) //many services allowed, will go with PAYG
                                     {
                                         AvailableService = AvailableService.Where(p => p.ChargingType == eServiceChargingType.PAYG).ToList();
@@ -527,7 +527,9 @@ namespace LP.WSC.Micro.ExternalApis
                         IsPrimary = number.IsPrimary,
                         PaymentTransactionID = number.ServicePayment?.PAYID,
                         TagName = number.TagName,
-                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0)
+                        DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
+                        IsDealerReg=number.IsDealerReg
+                        
 
                     };
                     response.Add(bookedNumber);
@@ -4029,6 +4031,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 IsActive = true,
                                 ChannelID = GetCustomerChannel(request.MainAccountEmail),
                                 ProductCode = productList.FirstOrDefault().ProductCode.ToString(),
+                                IsDealerReg = true,
 
                             };
 
@@ -4085,7 +4088,7 @@ namespace LP.WSC.Micro.ExternalApis
                             ReservedNumber.IsPrimary = true;
                             acces.Booked_Numbers = ReservedNumber;
                             db.Access.Add(acces);
-                                                    // if the Account family update the tage name in Access table 
+                            // if the Account family update the tage name in Access table 
 
                         }
                         else
@@ -4105,6 +4108,7 @@ namespace LP.WSC.Micro.ExternalApis
                         ReservedNumber.BookingStatus = 0;
                         ReservedNumber.ReservationStatus = (int)ReservationType.commit;
                         ReservedNumber.BookingExpiryDate = commitexpiryDate;
+                        ReservedNumber.IsDealerReg = true;
 
 
                         AddAccountsResponse AddAccounts = CRMWrapper.AddAccounts(new AddAccountsRequest() { EmailAddress = request.SubAccountEmail, ContactID = Convert.ToInt32(UserReg.CustomerID) });
@@ -4131,38 +4135,38 @@ namespace LP.WSC.Micro.ExternalApis
                         // call the ScheduleRecharge API for saving the Extra Amout for the sub Accounts in the Extra Table  
                         if (request.AllowanceAmount != 0)
                         {
-                         db.SaveChanges();
-                         var userAddOn = new UserSelectedAddOns() { RegID = ReservedNumber.RegId ?? UserReg.ID, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = ReservedNumber.ID };
-                        userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
-                        userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
-                        {
-                            AddOnID = 2,
-                            Value = request.AllowanceAmount.ToString()
-                        });
-                        
-                        db.UserSelectedAddOns.Add(userAddOn);
+                            db.SaveChanges();
+                            var userAddOn = new UserSelectedAddOns() { RegID = ReservedNumber.RegId ?? UserReg.ID, CreationDate = DateTime.Now, ProcessID = 2, StatusId = 1, BookedNumberId = ReservedNumber.ID };
+                            userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
+                            userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
+                            {
+                                AddOnID = 2,
+                                Value = request.AllowanceAmount.ToString()
+                            });
+
+                            db.UserSelectedAddOns.Add(userAddOn);
                         }
                         // db.SaveChanges();
 
                         // call the AutoRechargeDetails Api For saveing the AutoTopUP value if it Existing
                         if (request.IsMonthlyAllowance == true)
                         {
-                            var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
+                            // var userCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == UserReg.ID && x.IsActive && x.PaymentType == 1);
                             objThreshold = new Threshold()
                             {
-                                RegId = UserReg.ID,
+                                RegId = ReservedNumber.RegId ?? UserReg.ID,
                                 Amount = request.AllowanceAmount,
-                                MinimumRechargeBalance = Convert.ToDecimal(10),
+                                //MinimumRechargeBalance = Convert.ToDecimal(10),
                                 IsActive = 1,
                                 LastUpdate = DateTime.Now,
-                                CardId = userCreditCard.CreditID,
+                                //CardId = userCreditCard.CreditID,
                                 TypeID = 3,
                                 BookedNumberID = ReservedNumber.ID
 
                             };
                             db.Threshold.Add(objThreshold);
 
-                           // 
+                            // 
                             db.SaveChanges();
 
                             responseCode = 0;
@@ -4170,7 +4174,7 @@ namespace LP.WSC.Micro.ExternalApis
                         }
                         else
                         {
-                           // db.Booked_Numbers.Add(ReservedNumber);
+                            // db.Booked_Numbers.Add(ReservedNumber);
                             db.SaveChanges();
                             responseCode = 0;
                             return ValidatAndRegistFMobj;
@@ -4193,6 +4197,43 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = -5;
                     return ValidatAndRegistFMobj;
                 }
+            }
+        }
+
+        public booleanResult CancelDelarRegistertion(string MSISDN, out int responseCode)
+        {
+            booleanResult cancelDelarRegistertion = new booleanResult();
+            using (WSCEntities db = new WSCEntities())
+            {
+                var BookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 0 && x.IsDealerReg == true);
+
+                if (BookedNumber != null)
+                {
+                    responseCode = NumberBookingAPIs.UnReserveNumber(MSISDN);
+                    if (responseCode == 0)
+                    {
+                        BookedNumber.ReservationStatus = (int)ReservationType.cancel;
+                        BookedNumber.CancelReservationTime = DateTime.Now;
+                        db.SaveChanges();
+                        var registration = db.Registration.FirstOrDefault(x => x.ID == BookedNumber.RegId && x.IsDealerReg == true);
+
+                        if (registration != null)
+                        {
+                            registration.Email = "";
+                            db.SaveChanges();
+                        }
+                        
+                       
+                    }
+
+                }
+                else { 
+                responseCode = -3;
+                return cancelDelarRegistertion;
+                }
+                responseCode = 0;
+                return cancelDelarRegistertion;
+
             }
         }
 

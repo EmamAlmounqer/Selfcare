@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     if (user != null && !string.IsNullOrEmpty(user.DeviceId))
                         DeviceId = user.DeviceId;
                 }
-                HttpClientContext.Add("uniqueDeviceId", DeviceId);
+                HttpClientContext.Add("uniqueDeviceId", Email);
                 HttpClientContext.Add("ResponseCode", "Changed");
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }
@@ -693,8 +693,10 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     db.Verification.Add(verficationTbl);
                     db.SaveChanges();
                 }
+              
+
                 HttpClientContext.Add("ResponseCode", "OTP");
-                HttpClientContext.Add("uniqueDeviceId", MSISDNOrEmail);
+                HttpClientContext.Add("uniqueDeviceId", _MSISDNOrEmail);
                 HttpClientContext.Add("VerficationCode", verficationCode);
 
                 return (new ValidationMsg())[ResponseCode.Success].Result;

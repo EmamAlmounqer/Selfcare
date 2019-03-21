@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
             Region = new Region();
         }
 
-       
+
 
     }
 
@@ -122,6 +122,8 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int ProductCode { get; set; }
         [DataMember]
         public int RenewalStatus { get; set; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
 
     }
@@ -152,7 +154,7 @@ namespace LP.WSC.Micro.DataContract.GetPlans
     //    public int ProductCode { get; set; }
     //    [DataMember]
     //    public int RenewalStatus { get; set; }
-        
+
 
 
     //}
@@ -184,9 +186,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public int RenewalStatus { get; set; }
         [DataMember]
-        public  string planReset { get; set; }
+        public string planReset { get; set; }
         [DataMember]
         public string expieryDates { get; set; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
 
     }
@@ -221,9 +225,17 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal DiscountedPriceVATExc { set; get; }
         [DataMember]
         public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
 
     }
-
+    [Serializable]
+    [DataContract]
+    public class PackagePromotion
+    {
+        [DataMember] public string Type { get; set; }
+        [DataMember] public string Value { get; set; }
+    }
     [Serializable]
     [DataContract]
     public class Region
@@ -354,7 +366,11 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public decimal DiscountedPriceVATExc { set; get; }
         [DataMember]
         public decimal OriginalPriceVATExc { set; get; }
+        [DataMember]
+        public List<PackagePromotion> Promotions { get; set; }
+
     }
+
     [Serializable]
     [DataContract]
     public class RetryRenewal : ReturnResponse

@@ -81,7 +81,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     if (user != null && !string.IsNullOrEmpty(user.DeviceId))
                         DeviceId = user.DeviceId;
                 }
-                HttpClientContext.Add("uniqueDeviceId", DeviceId);
+                HttpClientContext.Add("uniqueDeviceId", Email);
                 HttpClientContext.Add("ResponseCode", "Changed");
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }
@@ -446,7 +446,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                         return (new ValidationMsg())[ResponseCode.InvalidCode].Result;
                     }
                 }
-                else if( allowTestOTP && TestOTP == code)
+                else if (allowTestOTP && TestOTP == code)
                 {
                     Registration reg = db.Registration.FirstOrDefault(p => p.Email == email);
                     reg.IsEmailVerified = true;
@@ -454,7 +454,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
                     HttpClientContext.Add("ResponseCode", "8");
                     return (new ValidationMsg())[ResponseCode.Success].Result;
 
-                    
+
                 }
                 else
                 {
@@ -638,7 +638,7 @@ namespace LP.WSC.Micro.PasswordManagement.API
             result = (new ValidationMsg())[ResponseCode.Success].Result;
             return result;
         }
-        
+
         public ResponseResult ResetPasswordOTP(string MSISDN)
         {
             using (WSCEntities db = new WSCEntities())

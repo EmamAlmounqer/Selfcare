@@ -67,6 +67,7 @@ namespace LP.WSC.DataAccess
         public bool IsPrimary { get; set; }
         public string ProductCode { get; set; }
         public string DeviceIdentifier { get; set; }
+        public bool IsDealerReg { get; set; }
     
         public virtual Booked_Numbers Booked_Numbers1 { get; set; }
         public virtual Booked_Numbers Booked_Numbers2 { get; set; }

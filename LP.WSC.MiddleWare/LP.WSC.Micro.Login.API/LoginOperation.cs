@@ -604,7 +604,7 @@ namespace LP.WSC.Micro.Login.API
                 }
                 bool skipPassword = string.IsNullOrEmpty(registrationObj?.Password) ? true : false;
                 string Password = CommonSecurity.DecryptPassword(registrationObj?.Password);
-                logindata = Login(SocialLoginResult.email, registrationObj?.Password, lang, skipPassword, true);
+                logindata = Login(SocialLoginResult.email, Password, lang, skipPassword, true);
                 logindata.Profile.isSocialLogin = true;
                 if (ClientContext.Instance != null)
                     ClientContext.Instance.Add("IsSocialLogin", "True");

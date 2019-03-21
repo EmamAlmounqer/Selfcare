@@ -497,6 +497,9 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("OnlineTopUP")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("OnlineTopUP"));
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("Transfer")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("Transfer"));
+                    
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");
@@ -517,6 +520,7 @@ namespace LP.WSC.Core.SessionsManagement
                             uniqueDeviceId = HttpClientContext.Get("uniqueDeviceId");
                         }
                     }
+                    
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("iscreditcardskipped")) || operationName != "FlowStatusFlag")
                     {

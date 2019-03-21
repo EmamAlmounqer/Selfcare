@@ -69,6 +69,14 @@ namespace LP.WSC.Micro.GetPlans.API
                     result.OriginalPriceVATExc = planPrice.TotalCostVATExc;
                     result.VATPercentage = planPrice.VATPercentage;
                     result.DiscountedPriceVATExc = planPrice.NetCostVATExc;
+                    List<PromotionDTO> lstPromotionDTOs = planPrice.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
+
+                    if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
+                    {
+                        result.Promotions = new List<PackagePromotion>();
+                        lstPromotionDTOs.ForEach(p => result.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
+
+                    }
                     responseCode = 0;
                 }
             }
@@ -461,6 +469,7 @@ namespace LP.WSC.Micro.GetPlans.API
             bool IsChangeBase = false;
             bool IsPlanPaused = false;
             string Code = string.Empty;
+            List<PromotionBenefit> ListPromotion = new List<PromotionBenefit>();
             try
             {
                 using (POPlanServices client = new POPlanServices())
@@ -476,6 +485,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         () =>
                         {
                             currents = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
+                        }, 
+                        () =>
+                        {
+                            ListPromotion = client.GetScheduledCustomerPromotion(MSISDN, out resultCode);
                         });
                         responseCode = resultCode.ErrorCode;
                     }
@@ -518,7 +531,14 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
+                        List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
+                        if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
+                        {
+                            CurrentPlansResponseobj.Promotions = new List<PackagePromotion>();
+                            lstPromotionDTOs.ForEach(p => CurrentPlansResponseobj.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
+
+                        }
                         //foreach (var current in currents.CustomerServices)
                         //{
                         //    if (current.IsSocial)
@@ -911,16 +931,31 @@ namespace LP.WSC.Micro.GetPlans.API
                         result.PackagesPricingTable = new List<PackagesPricingTable>();
                         foreach (PlanPrice item in packagePriceTables)
                         {
-                            result.PackagesPricingTable.Add(new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc });
+                            var packPriceTable = new PackagesPricingTable() { Plans = item.ServiceIds, Price = item.NetCost, VATPercentage = item.VATPercentage, DiscountedPriceVATExc = item.NetCostVATExc, OriginalPriceVATExc = item.TotalCostVATExc };
+
+                            //Ala'aldin : fill promotions from PO response.
+                            #region Fill Promotions 
+                            if (item.Promotions != null && item.Promotions.Count > 0)
+                            {
+                                packPriceTable.Promotions != new List<PackagePromotion>();
+                                item.Promotions.ForEach(p =>
+                                {
+                                    if (p.PromotionDTO = null)
+                                    {
+                                        packPriceTable.Promotions.Add(new PackagePromotion() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value });
+                                    }
+                                });
+                                #endregion
+                                result.PackagesPricingTable.Add(packPriceTable);
+                            }
                         }
+                        result.ProductCode = productCode;
                     }
-                    result.ProductCode = productCode;
+                    return result;
                 }
-                return result;
             }
+
         }
-
-
         public List<PurchasablePlan> GetRecommendedPlans(string MSISDN, int regId, out ResponseCode responseCode)
         {
             MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);

@@ -193,6 +193,9 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         public string TagName { set; get; }
         [DataMember]
         public decimal DevicePrice { set; get; }
+        [DataMember]
+        public bool IsDealerReg { set; get; }
+
 
     }
 

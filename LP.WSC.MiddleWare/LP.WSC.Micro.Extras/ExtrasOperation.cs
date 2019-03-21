@@ -170,8 +170,10 @@ namespace LP.WSC.Micro.Extras
 
                 if (objSingupAddOns != null && objSingupAddOns.UserSelectedAddOnsDetails.Count > 0)
                 {
+
+                  
                     decimal rechargeValue = 0m;
-                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price) }));
+                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price),Ispaid = (p.ServesPaymentId==0)?false: checkPaymentStatus(p.ServesPaymentId??0) }));
 
 
                     var priceBaseAddOnsPrice = 0; //objSingupAddOns.UserSelec0edAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
@@ -210,6 +212,8 @@ namespace LP.WSC.Micro.Extras
             {
                 amount = summaryResponse.TotalCost;
             }
+
+            
 
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -263,6 +267,25 @@ namespace LP.WSC.Micro.Extras
             }
             return result;
 
+        }
+
+        internal static  bool checkPaymentStatus(int ServesPaymentId)
+        {
+           
+            using (WSCEntities db = new WSCEntities())
+            {
+                var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && x.PaymentStatus == 4);
+                if (_serverpayment != null)
+                {
+                    return true;
+                }
+                else
+                {
+                    return false;
+                }
+
+            }
+               
         }
 
     }
