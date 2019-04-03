@@ -34,7 +34,7 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -43,7 +43,7 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-<DocumentationFile>bin\Documentation.xml</DocumentationFile>
+    <DocumentationFile>bin\Documentation.xml</DocumentationFile>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
@@ -55,6 +55,9 @@
       <HintPath>bin\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Practices.EnterpriseLibrary.Configuration.Design">
+      <HintPath>..\..\..\Users\mohammads\AppData\Local\Packages\Microsoft.SkypeApp_kzf8qxf38zg5c\LocalState\Downloads\Microsoft.Practices.EnterpriseLibrary.Configuration.Design.dll</HintPath>
+    </Reference>
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="System.Runtime.Serialization" />
     <Reference Include="System.ServiceModel" />
@@ -136,6 +139,60 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.UsageHistoryResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <None Include="Service References\ExternalApis\ExternalApis6.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis61.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis62.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis63.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis64.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis65.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\ExternalApis\ExternalApis66.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerPromoCodesResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.CustomerScheduledActionResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.FatherAccountId.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCreditCardIDsByEmailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetCustomerChannelResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetNumberInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.GetRegistrationInfoResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.PaymentHistoryLogs.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.ReserveNumberResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.SendVerificationCodeForVVIPCustomerResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </Content>
+    <Content Include="Service References\ExternalApis\LP.WSC.Micro.RechargeAccountBalance.ExternalApis.TerminationAccounts.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
     <None Include="Service References\ExternalApis\Reference.svcmap">
@@ -226,25 +283,6 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.RechargeAccountBalance.PlanServices.GetPackagePriceResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
-    <None Include="Service References\ExternalApis\ExternalApis.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalApis\ExternalApis1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalApis\ExternalApis2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalApis\ExternalApis3.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalApis\ExternalApis4.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalApis\ExternalApis5.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\ExternalApis\SCExternalApis.wsdl" />
     <Content Include="Service References\PlanServices\LP.WSC.Micro.RechargeAccountBalance.PlanServices.CalculatePlanRecommendationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
@@ -326,6 +364,7 @@
     <Content Include="Service References\PlanServices\LP.WSC.Micro.RechargeAccountBalance.PlanServices.SubscribeVOIPResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </Content>
+    <None Include="Service References\ExternalApis\SCExternalApis1.wsdl" />
     <None Include="Service References\PlanServices\PlanServices.disco" />
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />

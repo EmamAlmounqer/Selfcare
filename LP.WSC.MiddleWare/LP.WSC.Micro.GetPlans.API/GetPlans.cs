@@ -960,8 +960,8 @@ namespace LP.WSC.Micro.GetPlans.API
                                     }
                                 });
                                 #endregion
-                                result.PackagesPricingTable.Add(packPriceTable);
                             }
+                            result.PackagesPricingTable.Add(packPriceTable);
 
                         }
                     }

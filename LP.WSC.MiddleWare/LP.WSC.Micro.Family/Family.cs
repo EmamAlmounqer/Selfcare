@@ -19,7 +19,7 @@ namespace LP.WSC.Micro.Family
         public  CommitResult commitReservation(List<string> bookingCode, out int responseCode)
         {
             CommitResult commitResult = new CommitResult();
-            responseCode = 1;
+            responseCode = 100;
             using (WSCEntities db = new WSCEntities())
             {
                 foreach (string _bookingCode in bookingCode)
@@ -37,10 +37,10 @@ namespace LP.WSC.Micro.Family
                     request.AddParameter("bookingCode", _bookingCode, ParameterType.QueryString);
 
                     response = client1.Execute(request);
-
+                    
                     var responseResult = new { ErrorCode = "", ErrorMessage = "" };
                     dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
-
+                    
                     Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                     if (response.IsSuccessful == true)
                     {
@@ -70,13 +70,20 @@ namespace LP.WSC.Micro.Family
                         LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = FatherRegistration.CustomerID, description = "Booked Number: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });
                        // MSISDN = booked_numbers.BookedNumber;
                         db.SaveChanges();
+                        
                         responseCode = 0;
 
                     }
 
                     else
                     {
-                        responseCode = 1;
+
+                        commitResult.Response.Code = int.Parse(checkResponse.ErrorCode);
+                        commitResult.Response.ErrorMessage = checkResponse.ErrorMessage;
+                        commitResult.Response.IsSuccess = false;
+                        return commitResult;
+                        
+                       
                     }
 
                    

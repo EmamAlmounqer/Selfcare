@@ -116,7 +116,7 @@ namespace LP.WSC.Micro.Family.V2
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true).ToList();
                 List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
                 List<Booked_Numbers> numbersWitheAcces1 = db.Booked_Numbers.Where(y => (CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg == true)).ToList();
-                if (numbersWitheAcces1 != null && CheckIfDelaerReg.Count > 0)
+                if (numbersWitheAcces1 != null && numbersWitheAcces1.Count > 0)
                 {
                     CheckIfDelaerReg.AddRange(numbersWitheAcces1);
                 }
@@ -124,23 +124,28 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     foreach (Booked_Numbers _checkIfDelaerReg in CheckIfDelaerReg)
                     {
-                        IRestResponse response = null;
-                        RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
-                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                        request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                        request.AddParameter("MSISDN", _checkIfDelaerReg.BookedNumber, ParameterType.QueryString);
+                        //IRestResponse response = null;
+                        //RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
+                        //RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
+                        //request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        //request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                        //request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                        //request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        //request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        //request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        //request.AddParameter("MSISDN", _checkIfDelaerReg.BookedNumber, ParameterType.QueryString);
 
 
-                        response = client1.Execute(request);
+                        //response = client1.Execute(request);
 
-                        var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                        dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                        //var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                        //dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+
+                        using (ExternalApis.SCExternalApisClient client = new ExternalApis.SCExternalApisClient())
+                        {
+                            var check = client.CancelDelarRegistertion(_checkIfDelaerReg.BookedNumber);
+                        }
                     }
                 }
 
@@ -768,7 +773,7 @@ namespace LP.WSC.Micro.Family.V2
                 List<Booked_Numbers> CheckIfDelaerReg = db.Booked_Numbers.Where(x => x.RegId == regId && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 0 && x.IsDealerReg == true ).ToList();
                 List<int> CheckIfDelaerRegHaveAccessPinding = db.Access.Where(z => z.RegID == regId).Select(b => b.BookedNumberID).ToList();
                 List<Booked_Numbers> numbersWitheAcces1 = db.Booked_Numbers.Where(y => (CheckIfDelaerRegHaveAccessPinding.Contains(y.ID) && y.ReservationStatus == (int)ReservationType.commit && y.BookingStatus == 0 && y.IsDealerReg==true)).ToList();
-                if(numbersWitheAcces1!=null && CheckIfDelaerReg.Count > 0)
+                if(numbersWitheAcces1!=null && numbersWitheAcces1.Count > 0)
                 {
                     CheckIfDelaerReg.AddRange(numbersWitheAcces1);
                 }
@@ -778,23 +783,27 @@ namespace LP.WSC.Micro.Family.V2
                 {
                     foreach (Booked_Numbers _checkIfDelaerReg in CheckIfDelaerReg)
                     {
-                        IRestResponse response = null;
-                        RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
-                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
-                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
-                        request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
-                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
-                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
-                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
-                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
-                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
-                        request.AddParameter("MSISDN", _checkIfDelaerReg.BookedNumber, ParameterType.QueryString);
+                        //IRestResponse response = null;
+                        //RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseRemoveBookingURL"]);
+                        //RestRequest request = new RestRequest(ConfigurationManager.AppSettings["RemoveBookingApiURL"], Method.POST);
+                        //request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        //request.AddHeader("Channelid", HttpClientContext.Get("ChannelID"));
+                        //request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                        //request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        //request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        //request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        //request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        //request.AddParameter("MSISDN", _checkIfDelaerReg.BookedNumber, ParameterType.QueryString);
 
 
-                        response = client1.Execute(request);
+                        //response = client1.Execute(request);
 
-                        var responseResult = new { ErrorCode = "", ErrorMessage = "" };
-                        dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                        //var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                        //dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                        using (ExternalApis.SCExternalApisClient client = new ExternalApis.SCExternalApisClient())
+                        {
+                            var check = client.CancelDelarRegistertion(_checkIfDelaerReg.BookedNumber);
+                        }
                     }
                 }
                 if (!string.IsNullOrEmpty(Email) || regId != -1)

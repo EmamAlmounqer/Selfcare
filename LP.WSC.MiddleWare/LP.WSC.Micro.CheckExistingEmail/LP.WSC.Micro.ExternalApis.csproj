@@ -478,14 +478,6 @@
       <Project>{088e8ed4-502b-43cb-90f5-1735258243d3}</Project>
       <Name>LP.WSC.Micro.DataContract.Extras</Name>
     </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.Family.DataContract\LP.WSC.Micro.Family.DataContract.csproj">
-      <Project>{e3fc806e-c05b-47e5-b244-d049c8e4c73e}</Project>
-      <Name>LP.WSC.Micro.Family.DataContract</Name>
-    </ProjectReference>
-    <ProjectReference Include="..\LP.WSC.Micro.Family\LP.WSC.Micro.Family.csproj">
-      <Project>{6a870cb7-d18b-4b5c-8736-e0f9d6e87681}</Project>
-      <Name>LP.WSC.Micro.Family</Name>
-    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.NBO.ReserveNumbers-v2\LP.WSC.Micro.NBO.ReserveNumbers.csproj">
       <Project>{a5f01782-cbb8-498d-a048-6312a2fa2c78}</Project>
       <Name>LP.WSC.Micro.NBO.ReserveNumbers</Name>

@@ -90,6 +90,9 @@ namespace LP.WSC.Micro.Family
                 commitResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (commitResult != null && responseCode == 15)
                 commitResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
+           
+            else if (commitResult != null && responseCode == 100)
+                return commitResult;
             else
                 commitResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return commitResult;

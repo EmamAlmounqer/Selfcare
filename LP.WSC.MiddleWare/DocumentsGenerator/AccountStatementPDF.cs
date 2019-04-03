@@ -809,7 +809,8 @@ namespace DocumentsGenerator
                 {
                     Base64 = Convert.ToBase64String(returnDataBytes),
                     Description = "AccountStatement-email=" + accountStatementData.Email + ", PhoneNumber=" + accountStatementData.MSISDN + "," + accountStatementData.StartDate.ToString("yyyyMMdd"),
-                    FileName = _filename + "_" + accountStatementData.MSISDN + "_" + accountStatementData.StartDate.ToString("yyyyMMdd")
+                    FileName = _filename + "_" + accountStatementData.MSISDN + "_" + accountStatementData.StartDate.ToString("yyyyMMdd"),
+                    Extention = "PDF"
                 };
                 DocumentDetails documentdetails = DMSWrapper.PostDocument(DMSContractobj);
                 if (documentdetails.Message.ToLower() == "Invalid Base-64 char array or string.".ToLower())
@@ -888,7 +889,10 @@ namespace DocumentsGenerator
         PdfTemplate templatestatement;
         private static string _regularFontPath = ConfigurationManager.AppSettings["RegularFontPath"];
 
+
+        //BaseFont fntregular = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_regularFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
         BaseFont fntregular = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_regularFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+
 
         public override void OnOpenDocument(PdfWriter writer, Document document)
         {
@@ -897,6 +901,8 @@ namespace DocumentsGenerator
             template = cb.CreateTemplate(50, 50);
             templatestatement = cb.CreateTemplate(50, 50);
         }
+
+
 
         public override void OnEndPage(PdfWriter writer, Document document)
         {

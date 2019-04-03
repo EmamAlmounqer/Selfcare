@@ -199,18 +199,18 @@ namespace LP.WSC.Core.SessionsManagement
                 HttpClientContext.Add("Lang", filterContext.Request.Headers.FirstOrDefault(z => z.Key == "Lang").Value.FirstOrDefault());
             }
 
-            if(filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
-            {
-                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                UpdateCustomerPreferences.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                {
-                    Lang= HttpClientContext.Get("Lang"),
-                    DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
-                    ,OperationType="UPDATELANG"
-                }
-                    );
+            //if(filterContext.Request.Headers.Contains("Virgin-Device-Id") && filterContext.Request.Headers.Contains("Lang"))
+            //{
+            //    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+            //    UpdateCustomerPreferences.UpdateCustomerPreferences(new NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+            //    {
+            //        Lang= HttpClientContext.Get("Lang"),
+            //        DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
+            //        ,OperationType="UPDATELANG"
+            //    }
+            //        );
 
-            }
+            //}
 
 
 
@@ -443,8 +443,8 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("MNPExternalNumber")))
                         postEventData.EventParam.Add(new EventParam() { Name = "MNPExternalNumber", Value = HttpClientContext.Get("MNPExternalNumber") });
 
-                    if (!string.IsNullOrEmpty(HttpClientContext.Get("DMSId")))
-                        postEventData.EventParam.Add(new EventParam() { Name = "DMSId", Value = HttpClientContext.Get("DMSId") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("PDF")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("PDF"));
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Attachment_Filename")))
                         postEventData.EventParam.Add(new EventParam() { Name = "Attachment_Filename", Value = HttpClientContext.Get("Attachment_Filename") });

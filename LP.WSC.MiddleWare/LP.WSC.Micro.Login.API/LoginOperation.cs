@@ -20,6 +20,7 @@ using LP.WSC.Core.POPlanServices;
 using System.Runtime.Remoting.Messaging;
 using RestSharp;
 using Newtonsoft.Json;
+using LP.WSC.Core.NotificationIntegration;
 
 namespace LP.WSC.Micro.Login.API
 {
@@ -1084,6 +1085,16 @@ namespace LP.WSC.Micro.Login.API
                 ClientContext.Instance.Add("IsConnected", "True");
                 ClientContext.Instance.Add("IsSocialLogin", "False");
                 logindata.Response = validationMsg[ResponseCode.Success].Result;
+
+                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                {
+                    Lang = HttpClientContext.Get("Lang"),
+                    DeviceId = new List<string>() { HttpClientContext.Get("Virgin-Device-Id") }
+                    ,
+                    OperationType = "UPDATELANG"
+                }
+                    );
 
                 return logindata;
             }

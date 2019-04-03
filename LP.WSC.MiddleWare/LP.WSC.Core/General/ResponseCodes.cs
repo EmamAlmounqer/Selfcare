@@ -2244,6 +2244,10 @@ namespace LP.WSC.Core.General
         [Description("No Free Number To Reserve")]
         [WSCEnumAttribute("-7108")]
         NoFreeNumberToReserve,
+
+        [Description("This Type Of Extras Already Paid")]
+        [WSCEnumAttribute("-7108")]
+        ThisTypeOfExtrasAlreadyPaid,
     }
 
     public class ValidationMsg

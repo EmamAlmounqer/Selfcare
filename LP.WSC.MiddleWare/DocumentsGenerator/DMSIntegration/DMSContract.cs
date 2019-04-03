@@ -3,13 +3,23 @@
 
 namespace DMSIntegration
 {
+    //public class DMSContract
+    //{
+    //    public string Base64 { get; set; }
+    //    public string FileName { get; set; }
+    //    public string Description { get; set; }
+
+    //}
+
+
     public class DMSContract
     {
         public string Base64 { get; set; }
         public string FileName { get; set; }
         public string Description { get; set; }
+        public string Extention { get; set; }
+        public string[] Tags { get; set; }
     }
-
 
     public class DocumentDetails : DMSBaseResponse
     {
@@ -23,6 +33,7 @@ namespace DMSIntegration
         public string FileName { get; set; }
         public string Description { get; set; }
         public string[] Tags { get; set; }
+        public string Extention { get; set; }
     }
 
     public class DMSBaseResponse

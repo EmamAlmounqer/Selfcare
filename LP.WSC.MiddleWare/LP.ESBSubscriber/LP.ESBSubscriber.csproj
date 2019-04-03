@@ -183,6 +183,10 @@
       <Project>{c8029295-5b24-4ee8-b6c8-462f703dac43}</Project>
       <Name>LP.WSC.Micro.NBO.ConfirmDelivery</Name>
     </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance.API\LP.WSC.Micro.RechargeAccountBalance.API.csproj">
+      <Project>{ccff1cd8-310f-4573-8909-1eb05ee15d11}</Project>
+      <Name>LP.WSC.Micro.RechargeAccountBalance.API</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.RechargeAccountBalance\LP.WSC.Micro.RechargeAccountBalance.csproj">
       <Project>{572cc5dd-2895-48c1-98ee-e3749bce14b7}</Project>
       <Name>LP.WSC.Micro.RechargeAccountBalance</Name>

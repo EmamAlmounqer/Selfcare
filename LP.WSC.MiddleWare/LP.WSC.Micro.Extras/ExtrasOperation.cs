@@ -62,6 +62,8 @@ namespace LP.WSC.Micro.Extras
             return List;
         }
 
+
+
         internal static SelectionResult SetSelection(SelectionRequest request)
         {
 
@@ -79,9 +81,9 @@ namespace LP.WSC.Micro.Extras
                 var bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && (x.ReservationStatus == 3 || x.ReservationStatus == 1) && x.BookingStatus == 0);
                 if (bookedNumber == null)
                 {
-                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3  && x.BookingStatus == 1);
+                    bookedNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == regId && x.ReservationStatus == 3 && x.BookingStatus == 1);
                 }
-               
+
                 // List the selected types
                 var lstSelectedTypes = request.Extras.Select(e => e.Type).ToList();
                 //validate the passed types
@@ -98,16 +100,25 @@ namespace LP.WSC.Micro.Extras
 
                 //Remove the un selected Add ons in case it is not paid
 
-                if (customerAddOns != null && customerAddOns.ServicePaymentId == null)
+                if (customerAddOns != null)
                 {
-                    db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
-                    db.UserSelectedAddOns.Remove(customerAddOns);
+                    if (customerAddOns.ServicePaymentId == null || !checkPaymentStatus(customerAddOns.ServicePaymentId ?? 0))
+                    {
+                        db.UserSelectedAddOnsDetails.RemoveRange(customerAddOns.UserSelectedAddOnsDetails);
+                        db.UserSelectedAddOns.Remove(customerAddOns);
+                    }
+                    else
+                    {
+                        Selection.Response = (new ValidationMsg())[ResponseCode.ThisTypeOfExtrasAlreadyPaid].Result;
+
+                        return Selection;
+                    }
                 }
 
                 // Add signup add on selection
 
                 // TODO: get the details ID when we have ones.
-                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1 ,BookedNumberId= bookedNumber.ID };
+                var userAddOn = new UserSelectedAddOns() { RegID = regId, CreationDate = DateTime.Now, ProcessID = 1, StatusId = 1, BookedNumberId = bookedNumber.ID };
                 userAddOn.UserSelectedAddOnsDetails = new List<UserSelectedAddOnsDetails>();
                 selectedAddOns.ForEach(p => userAddOn.UserSelectedAddOnsDetails.Add(new UserSelectedAddOnsDetails()
                 {
@@ -166,27 +177,35 @@ namespace LP.WSC.Micro.Extras
             summary.Extras = new List<Extra>();
             using (WSCEntities db = new WSCEntities())
             {
-                var objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).FirstOrDefault();
+                decimal valueBaseAddOnsPrice = 0;
+                List<UserSelectedAddOns> objSingupAddOns = db.UserSelectedAddOns.Where(p => p.RegID == regId && p.ProcessID == 1 && p.StatusId == 1).OrderByDescending(p => p.CreationDate).ToList();
 
-                if (objSingupAddOns != null && objSingupAddOns.UserSelectedAddOnsDetails.Count > 0)
+                if (objSingupAddOns != null && objSingupAddOns.Count > 0)
                 {
+                    foreach (UserSelectedAddOns _objSingupAddOns in objSingupAddOns)
+                    {
 
-                  
-                    decimal rechargeValue = 0m;
-                    objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price),Ispaid = (p.ServesPaymentId==0)?false: checkPaymentStatus(p.ServesPaymentId??0) }));
+                        decimal rechargeValue = 0m;
+                        _objSingupAddOns.UserSelectedAddOnsDetails.ToList().ForEach(p => summary.Extras.Add(new Extra() { Type = p.AddOn.AddOnType.Name, Value = p.Value, Price = (p.AddOn.Price == 0 && decimal.TryParse(p.Value, out rechargeValue) ? rechargeValue : p.AddOn.Price), Ispaid = (p.ServesPaymentId == 0) ? false : checkPaymentStatus(p.ServesPaymentId ?? 0) }));
 
 
-                    var priceBaseAddOnsPrice = 0; //objSingupAddOns.UserSelec0edAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
-                    var valueBaseAddOnsPrice = objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
-
-                    summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
-                    summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
-                    summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        var priceBaseAddOnsPrice = 0; //objSingupAddOns.UserSelec0edAddOnsDetails.Where(p => p.AddOnDetails != null).Sum(p => p.AddOnDetails.Price);
+                        int ServesPaymentID = _objSingupAddOns.UserSelectedAddOnsDetails.FirstOrDefault(p => p.UserSelectedAddOnID == _objSingupAddOns.ID).ServesPaymentId ?? 0;
+                        if (!checkPaymentStatus(ServesPaymentID))
+                        {
+                            valueBaseAddOnsPrice = +_objSingupAddOns.UserSelectedAddOnsDetails.Where(p => p.AddOn.IsRootItem).Sum(p => decimal.Parse(p.Value));
+                        }
+                        summary.CostVATex = priceBaseAddOnsPrice + valueBaseAddOnsPrice;
+                        summary.VATAmount = summary.CostVATex * decimal.Parse(ConfigurationManager.AppSettings["VATPercent"]);
+                        summary.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    }
                 }
+
                 else
                 {
                     summary.Response = (new ValidationMsg())[ResponseCode.NoSelectedExtras].Result;
                 }
+
             }
 
 
@@ -213,7 +232,7 @@ namespace LP.WSC.Micro.Extras
                 amount = summaryResponse.TotalCost;
             }
 
-            
+
 
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
@@ -269,15 +288,22 @@ namespace LP.WSC.Micro.Extras
 
         }
 
-        internal static  bool checkPaymentStatus(int ServesPaymentId)
+        internal static bool checkPaymentStatus(int ServesPaymentId)
         {
-           
+
             using (WSCEntities db = new WSCEntities())
             {
-                var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && x.PaymentStatus == 4);
-                if (_serverpayment != null)
+                if (ServesPaymentId != 0)
                 {
-                    return true;
+                    var _serverpayment = db.ServicePayment.FirstOrDefault(x => x.ID == ServesPaymentId && x.PaymentStatus == 4);
+                    if (_serverpayment != null)
+                    {
+                        return true;
+                    }
+                    else
+                    {
+                        return false;
+                    }
                 }
                 else
                 {
@@ -285,7 +311,7 @@ namespace LP.WSC.Micro.Extras
                 }
 
             }
-               
+
         }
 
     }

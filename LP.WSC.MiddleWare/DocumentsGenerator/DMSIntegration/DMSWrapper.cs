@@ -1,4 +1,5 @@
 ﻿using Newtonsoft.Json;
+using RestSharp;
 using System;
 using System.Collections.Generic;
 using System.Configuration;
@@ -22,28 +23,34 @@ namespace DMSIntegration
 
         public static DocumentDetails PostDocument(DMSContract oDMSDocument)
         {
+            var client = new RestClient($"{_baseAddress}api/PostDocument64");
+            var request = new RestRequest(Method.POST);
+            request.AddHeader("Content-Type", "application/json");
+            request.AddParameter("undefined", JsonConvert.SerializeObject(oDMSDocument.ToModel()), ParameterType.RequestBody);
+            IRestResponse response = client.Execute(request);
+
             DocumentDetails oDocumentDetails = new DocumentDetails();
-            HttpClient client = new HttpClient(new DMSHandler());
+            //HttpClient client = new HttpClient(new DMSHandler());
 
-            client.BaseAddress = new Uri(_baseAddress);
-            client.DefaultRequestHeaders.Accept.Clear();
-            client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
-            HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "api/PostDocument64");
+            //client.BaseAddress = new Uri(_baseAddress);
+            //client.DefaultRequestHeaders.Accept.Clear();
+            //client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+            //HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "api/PostDocument64");
 
-            var JsonObjDMSDocument = JsonConvert.SerializeObject(oDMSDocument.ToModel());
-            request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+            //var JsonObjDMSDocument = JsonConvert.SerializeObject(oDMSDocument.ToModel());
+            //request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
 
-            HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
-            if (response.IsSuccessStatusCode)
+            //HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+            if (response.IsSuccessful)
             {
-                var result = response.Content.ReadAsStringAsync().Result;
+                var result = response.Content;
                 oDocumentDetails = JsonConvert.DeserializeObject<DocumentDetails>(result);
                 oDocumentDetails.IsSuccess = true;
                 oDocumentDetails.Message = "Process Successfully Completed";
             }
             else
             {
-                var result = response.Content.ReadAsStringAsync().Result;
+                var result = response.Content;
                 Dictionary<string, string> badRequestDictionary = JsonConvert.DeserializeObject<Dictionary<string, string>>(result);
                 string message = badRequestDictionary["Message"];
                 oDocumentDetails.IsSuccess = false;
@@ -60,6 +67,7 @@ namespace DMSIntegration
             model.Description = item.Description;
             model.FileName = item.FileName;
             model.Tags = null;
+            model.Extention = item.Extention;
             return model;
         }
     }
@@ -75,5 +83,5 @@ namespace DMSIntegration
     }
 }
 
- 
+
 

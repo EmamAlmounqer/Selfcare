@@ -1,13 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SCExternalApis" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
+<wsdl:definitions xmlns:wsap="http://schemas.xmlsoap.org/ws/2004/08/addressing/policy" xmlns:wsa10="http://www.w3.org/2005/08/addressing" xmlns:tns="http://tempuri.org/" xmlns:msc="http://schemas.microsoft.com/ws/2005/12/wsdl/contract" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:wsx="http://schemas.xmlsoap.org/ws/2004/09/mex" xmlns:wsp="http://schemas.xmlsoap.org/ws/2004/09/policy" xmlns:wsam="http://www.w3.org/2007/05/addressing/metadata" xmlns:wsa="http://schemas.xmlsoap.org/ws/2004/08/addressing" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" xmlns:wsaw="http://www.w3.org/2006/05/addressing/wsdl" xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:wsu="http://docs.oasis-open.org/wss/2004/01/oasis-200401-wss-wssecurity-utility-1.0.xsd" xmlns:xsd="http://www.w3.org/2001/XMLSchema" name="SCExternalApis" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" />
-      <xsd:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
-      <xsd:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" />
-      <xsd:import schemaLocation="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContact.ExternalApis" />
+      <xsd:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.General" />
+      <xsd:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.Extras" />
+      <xsd:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd5" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.Core.Utilites" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="ISCExternalApis_CheckExistingEmail_InputMessage">
@@ -160,6 +161,12 @@
   <wsdl:message name="ISCExternalApis_TerminationAccount_OutputMessage">
     <wsdl:part name="parameters" element="tns:TerminationAccountResponse" />
   </wsdl:message>
+  <wsdl:message name="ISCExternalApis_TerminationAccounts_InputMessage">
+    <wsdl:part name="parameters" element="tns:TerminationAccounts" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_TerminationAccounts_OutputMessage">
+    <wsdl:part name="parameters" element="tns:TerminationAccountsResponse" />
+  </wsdl:message>
   <wsdl:message name="ISCExternalApis_GetOngoingDeliveryData_InputMessage">
     <wsdl:part name="parameters" element="tns:GetOngoingDeliveryData" />
   </wsdl:message>
@@ -177,12 +184,6 @@
   </wsdl:message>
   <wsdl:message name="ISCExternalApis_CancelScheduledActions_OutputMessage">
     <wsdl:part name="parameters" element="tns:CancelScheduledActionsResponse" />
-  </wsdl:message>
-  <wsdl:message name="ISCExternalApis_UpdateCustomerIdStatus_InputMessage">
-    <wsdl:part name="parameters" element="tns:UpdateCustomerIdStatus" />
-  </wsdl:message>
-  <wsdl:message name="ISCExternalApis_UpdateCustomerIdStatus_OutputMessage">
-    <wsdl:part name="parameters" element="tns:UpdateCustomerIdStatusResponse" />
   </wsdl:message>
   <wsdl:message name="ISCExternalApis_AddHomeScreenNotification_InputMessage">
     <wsdl:part name="parameters" element="tns:AddHomeScreenNotification" />
@@ -214,11 +215,143 @@
   <wsdl:message name="ISCExternalApis_GetCreditCardIDsByMSISDNs_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetCreditCardIDsByMSISDNsResponse" />
   </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCreditCardIDsByEmails_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditCardIDsByEmails" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCreditCardIDsByEmails_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCreditCardIDsByEmailsResponse" />
+  </wsdl:message>
   <wsdl:message name="ISCExternalApis_UpdateServiceStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateServiceStatus" />
   </wsdl:message>
   <wsdl:message name="ISCExternalApis_UpdateServiceStatus_OutputMessage">
     <wsdl:part name="parameters" element="tns:UpdateServiceStatusResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCustomerPromoCodes_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerPromoCodes" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCustomerPromoCodes_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerPromoCodesResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCustomerScheduledActions_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerScheduledActions" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCustomerScheduledActions_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerScheduledActionsResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_ModifyCustomerScheduledAction_InputMessage">
+    <wsdl:part name="parameters" element="tns:ModifyCustomerScheduledAction" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_ModifyCustomerScheduledAction_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ModifyCustomerScheduledActionResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetPaymentTransactionsHistory_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsHistory" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetPaymentTransactionsHistory_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPaymentTransactionsHistoryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetUsageHistorySummaryForPayAsYouGo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsageHistorySummaryForPayAsYouGo" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetUsageHistorySummaryForPayAsYouGo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetUsageHistorySummaryForPayAsYouGoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetRegistrationInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegistrationInfo" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetRegistrationInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetRegistrationInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetNumberInfo_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetNumberInfo" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetNumberInfo_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetNumberInfoResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_ReserveNumber_InputMessage">
+    <wsdl:part name="parameters" element="tns:ReserveNumber" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_ReserveNumber_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ReserveNumberResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_IsAccountRecovery_InputMessage">
+    <wsdl:part name="parameters" element="tns:IsAccountRecovery" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_IsAccountRecovery_OutputMessage">
+    <wsdl:part name="parameters" element="tns:IsAccountRecoveryResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCustomerChannel_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerChannel" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetCustomerChannel_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetCustomerChannelResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_SendVerificationCode_InputMessage">
+    <wsdl:part name="parameters" element="tns:SendVerificationCode" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_SendVerificationCode_OutputMessage">
+    <wsdl:part name="parameters" element="tns:SendVerificationCodeResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_UpdateProduct_InputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProduct" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_UpdateProduct_OutputMessage">
+    <wsdl:part name="parameters" element="tns:UpdateProductResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_VVIPSignUp_InputMessage">
+    <wsdl:part name="parameters" element="tns:VVIPSignUp" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_VVIPSignUp_OutputMessage">
+    <wsdl:part name="parameters" element="tns:VVIPSignUpResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GenerateVerificationCodeForVVIPCustomer_InputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateVerificationCodeForVVIPCustomer" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GenerateVerificationCodeForVVIPCustomer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GenerateVerificationCodeForVVIPCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_CancelReservation_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelReservation" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_CancelReservation_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelReservationResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_NotifyNobillTrigger_InputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyNobillTrigger" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_NotifyNobillTrigger_OutputMessage">
+    <wsdl:part name="parameters" element="tns:NotifyNobillTriggerResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_HandleSRETrigger_InputMessage">
+    <wsdl:part name="parameters" element="tns:HandleSRETrigger" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_HandleSRETrigger_OutputMessage">
+    <wsdl:part name="parameters" element="tns:HandleSRETriggerResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_OnbordingRefund_InputMessage">
+    <wsdl:part name="parameters" element="tns:OnbordingRefund" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_OnbordingRefund_OutputMessage">
+    <wsdl:part name="parameters" element="tns:OnbordingRefundResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetFatherAccountId_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetFatherAccountId" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_GetFatherAccountId_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetFatherAccountIdResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_ValidateAndRegisterFamily_InputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateAndRegisterFamily" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_ValidateAndRegisterFamily_OutputMessage">
+    <wsdl:part name="parameters" element="tns:ValidateAndRegisterFamilyResponse" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_CancelDelarRegistertion_InputMessage">
+    <wsdl:part name="parameters" element="tns:CancelDelarRegistertion" />
+  </wsdl:message>
+  <wsdl:message name="ISCExternalApis_CancelDelarRegistertion_OutputMessage">
+    <wsdl:part name="parameters" element="tns:CancelDelarRegistertionResponse" />
   </wsdl:message>
   <wsdl:portType name="ISCExternalApis">
     <wsdl:operation name="CheckExistingEmail">
@@ -321,6 +454,10 @@
       <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/TerminationAccount" message="tns:ISCExternalApis_TerminationAccount_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/TerminationAccountResponse" message="tns:ISCExternalApis_TerminationAccount_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="TerminationAccounts">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/TerminationAccounts" message="tns:ISCExternalApis_TerminationAccounts_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/TerminationAccountsResponse" message="tns:ISCExternalApis_TerminationAccounts_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="GetOngoingDeliveryData">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetOngoingDeliveryData" message="tns:ISCExternalApis_GetOngoingDeliveryData_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetOngoingDeliveryDataResponse" message="tns:ISCExternalApis_GetOngoingDeliveryData_OutputMessage" />
@@ -332,10 +469,6 @@
     <wsdl:operation name="CancelScheduledActions">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/CancelScheduledActions" message="tns:ISCExternalApis_CancelScheduledActions_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/CancelScheduledActionsResponse" message="tns:ISCExternalApis_CancelScheduledActions_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="UpdateCustomerIdStatus">
-      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/UpdateCustomerIdStatus" message="tns:ISCExternalApis_UpdateCustomerIdStatus_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/UpdateCustomerIdStatusResponse" message="tns:ISCExternalApis_UpdateCustomerIdStatus_OutputMessage" />
     </wsdl:operation>
     <wsdl:operation name="AddHomeScreenNotification">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/AddHomeScreenNotification" message="tns:ISCExternalApis_AddHomeScreenNotification_InputMessage" />
@@ -357,9 +490,97 @@
       <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByMSISDNs" message="tns:ISCExternalApis_GetCreditCardIDsByMSISDNs_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByMSISDNsResponse" message="tns:ISCExternalApis_GetCreditCardIDsByMSISDNs_OutputMessage" />
     </wsdl:operation>
+    <wsdl:operation name="GetCreditCardIDsByEmails">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByEmails" message="tns:ISCExternalApis_GetCreditCardIDsByEmails_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByEmailsResponse" message="tns:ISCExternalApis_GetCreditCardIDsByEmails_OutputMessage" />
+    </wsdl:operation>
     <wsdl:operation name="UpdateServiceStatus">
       <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/UpdateServiceStatus" message="tns:ISCExternalApis_UpdateServiceStatus_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/UpdateServiceStatusResponse" message="tns:ISCExternalApis_UpdateServiceStatus_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerPromoCodes">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetCustomerPromoCodes" message="tns:ISCExternalApis_GetCustomerPromoCodes_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetCustomerPromoCodesResponse" message="tns:ISCExternalApis_GetCustomerPromoCodes_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerScheduledActions">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetCustomerScheduledActions" message="tns:ISCExternalApis_GetCustomerScheduledActions_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetCustomerScheduledActionsResponse" message="tns:ISCExternalApis_GetCustomerScheduledActions_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerScheduledAction">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/ModifyCustomerScheduledAction" message="tns:ISCExternalApis_ModifyCustomerScheduledAction_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/ModifyCustomerScheduledActionResponse" message="tns:ISCExternalApis_ModifyCustomerScheduledAction_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsHistory">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetPaymentTransactionsHistory" message="tns:ISCExternalApis_GetPaymentTransactionsHistory_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetPaymentTransactionsHistoryResponse" message="tns:ISCExternalApis_GetPaymentTransactionsHistory_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageHistorySummaryForPayAsYouGo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetUsageHistorySummaryForPayAsYouGo" message="tns:ISCExternalApis_GetUsageHistorySummaryForPayAsYouGo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetUsageHistorySummaryForPayAsYouGoResponse" message="tns:ISCExternalApis_GetUsageHistorySummaryForPayAsYouGo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetRegistrationInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetRegistrationInfo" message="tns:ISCExternalApis_GetRegistrationInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetRegistrationInfoResponse" message="tns:ISCExternalApis_GetRegistrationInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberInfo">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetNumberInfo" message="tns:ISCExternalApis_GetNumberInfo_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetNumberInfoResponse" message="tns:ISCExternalApis_GetNumberInfo_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ReserveNumber">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/ReserveNumber" message="tns:ISCExternalApis_ReserveNumber_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/ReserveNumberResponse" message="tns:ISCExternalApis_ReserveNumber_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="IsAccountRecovery">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/IsAccountRecovery" message="tns:ISCExternalApis_IsAccountRecovery_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/IsAccountRecoveryResponse" message="tns:ISCExternalApis_IsAccountRecovery_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerChannel">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetCustomerChannel" message="tns:ISCExternalApis_GetCustomerChannel_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetCustomerChannelResponse" message="tns:ISCExternalApis_GetCustomerChannel_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="SendVerificationCode">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/SendVerificationCode" message="tns:ISCExternalApis_SendVerificationCode_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/SendVerificationCodeResponse" message="tns:ISCExternalApis_SendVerificationCode_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="UpdateProduct">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/UpdateProduct" message="tns:ISCExternalApis_UpdateProduct_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/UpdateProductResponse" message="tns:ISCExternalApis_UpdateProduct_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="VVIPSignUp">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/VVIPSignUp" message="tns:ISCExternalApis_VVIPSignUp_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/VVIPSignUpResponse" message="tns:ISCExternalApis_VVIPSignUp_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GenerateVerificationCodeForVVIPCustomer">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GenerateVerificationCodeForVVIPCustomer" message="tns:ISCExternalApis_GenerateVerificationCodeForVVIPCustomer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GenerateVerificationCodeForVVIPCustomerResponse" message="tns:ISCExternalApis_GenerateVerificationCodeForVVIPCustomer_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelReservation">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/CancelReservation" message="tns:ISCExternalApis_CancelReservation_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/CancelReservationResponse" message="tns:ISCExternalApis_CancelReservation_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="NotifyNobillTrigger">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/NotifyNobillTrigger" message="tns:ISCExternalApis_NotifyNobillTrigger_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/NotifyNobillTriggerResponse" message="tns:ISCExternalApis_NotifyNobillTrigger_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="HandleSRETrigger">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/HandleSRETrigger" message="tns:ISCExternalApis_HandleSRETrigger_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/HandleSRETriggerResponse" message="tns:ISCExternalApis_HandleSRETrigger_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="OnbordingRefund">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/OnbordingRefund" message="tns:ISCExternalApis_OnbordingRefund_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/OnbordingRefundResponse" message="tns:ISCExternalApis_OnbordingRefund_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetFatherAccountId">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/GetFatherAccountId" message="tns:ISCExternalApis_GetFatherAccountId_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/GetFatherAccountIdResponse" message="tns:ISCExternalApis_GetFatherAccountId_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="ValidateAndRegisterFamily">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/ValidateAndRegisterFamily" message="tns:ISCExternalApis_ValidateAndRegisterFamily_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/ValidateAndRegisterFamilyResponse" message="tns:ISCExternalApis_ValidateAndRegisterFamily_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="CancelDelarRegistertion">
+      <wsdl:input wsaw:Action="http://tempuri.org/ISCExternalApis/CancelDelarRegistertion" message="tns:ISCExternalApis_CancelDelarRegistertion_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/ISCExternalApis/CancelDelarRegistertionResponse" message="tns:ISCExternalApis_CancelDelarRegistertion_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_ISCExternalApis" type="tns:ISCExternalApis">
@@ -589,6 +810,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="TerminationAccounts">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/TerminationAccounts" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetOngoingDeliveryData">
       <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetOngoingDeliveryData" style="document" />
       <wsdl:input>
@@ -609,15 +839,6 @@
     </wsdl:operation>
     <wsdl:operation name="CancelScheduledActions">
       <soap:operation soapAction="http://tempuri.org/ISCExternalApis/CancelScheduledActions" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="UpdateCustomerIdStatus">
-      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/UpdateCustomerIdStatus" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -670,8 +891,206 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetCreditCardIDsByEmails">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetCreditCardIDsByEmails" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="UpdateServiceStatus">
       <soap:operation soapAction="http://tempuri.org/ISCExternalApis/UpdateServiceStatus" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerPromoCodes">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetCustomerPromoCodes" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerScheduledActions">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetCustomerScheduledActions" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ModifyCustomerScheduledAction">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/ModifyCustomerScheduledAction" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetPaymentTransactionsHistory">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetPaymentTransactionsHistory" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetUsageHistorySummaryForPayAsYouGo">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetUsageHistorySummaryForPayAsYouGo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetRegistrationInfo">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetRegistrationInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetNumberInfo">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetNumberInfo" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveNumber">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/ReserveNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="IsAccountRecovery">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/IsAccountRecovery" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetCustomerChannel">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetCustomerChannel" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="SendVerificationCode">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/SendVerificationCode" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="UpdateProduct">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/UpdateProduct" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="VVIPSignUp">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/VVIPSignUp" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GenerateVerificationCodeForVVIPCustomer">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GenerateVerificationCodeForVVIPCustomer" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelReservation">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/CancelReservation" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="NotifyNobillTrigger">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/NotifyNobillTrigger" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="HandleSRETrigger">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/HandleSRETrigger" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="OnbordingRefund">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/OnbordingRefund" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetFatherAccountId">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/GetFatherAccountId" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ValidateAndRegisterFamily">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/ValidateAndRegisterFamily" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="CancelDelarRegistertion">
+      <soap:operation soapAction="http://tempuri.org/ISCExternalApis/CancelDelarRegistertion" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -682,7 +1101,7 @@
   </wsdl:binding>
   <wsdl:service name="SCExternalApis">
     <wsdl:port name="BasicHttpBinding_ISCExternalApis" binding="tns:BasicHttpBinding_ISCExternalApis">
-      <soap:address location="http://10.6.1.88/SCAPI/ExternalApis/v1/ExternalApis.svc" />
+      <soap:address location="http://10.4.1.39/SCAPI/ExternalApis/v1/ExternalApis.svc" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>
