@@ -15,7 +15,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
     {
         [Route("CountryRates")]
         [HttpGet]
-        public GetCountryRatesResponse CountryRates([FromUri]string iso3)
+        public GetCountryRatesResponse CountryRates(string iso3)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "iso3", iso3 } };
@@ -88,7 +88,7 @@ namespace LP.WSC.Micro.GetCountryRates.API.Controllers
         }
         [Route("PlanCountries")]
         [HttpGet]
-        public GetInternationalPlanCountriesResponse PlanCountries([FromUri]string lang)
+        public GetInternationalPlanCountriesResponse PlanCountries(string lang)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "lang", lang } };

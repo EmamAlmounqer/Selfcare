@@ -7,6 +7,7 @@ using LP.WSC.Core.SessionsManagement;
 using LP.WSC.Micro.DataContract.GetPreDefinedBundle;
 using VMSA.Common.AuditLog;
 using System.Net;
+using System.Linq;
 
 namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
 {
@@ -84,7 +85,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
         }
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes)
+        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes , string zonesIds)
         {
             var param = new Dictionary<string, object>();
 
@@ -98,7 +99,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes);
+                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, zonesIds);
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCode");
                       //  return getPreDefinedBundlesResponse;

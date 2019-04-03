@@ -25,14 +25,24 @@ namespace LP.WSC.Micro.Register.API
     {
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private static List<string> _lstDigitalSubsriptionTypes = ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
+
         private ValidationMsg validationMsg = new ValidationMsg();
 
         public booleanResult Register(string Email, string password, string lang, string ChannelID, string DeviceID, bool isSocial)
         {
+            var UserAgent = HttpClientContext.Get("User-Agent");
+            var Appversion = HttpClientContext.Get("Appversion");
+            POPlanServices cleint = new POPlanServices();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
             Registration reg = new Registration();
             Registration regUsingDeviceID = null;
             int RegistarionId = 0;
             booleanResult result = new booleanResult();
+            Dictionary<string, string> customerDetails= new Dictionary<string, string>();
+            customerDetails["UserAgent"] = UserAgent;
+            customerDetails["Appversion"] = Appversion;
+            customerDetails["Email"] = Email;
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -45,6 +55,9 @@ namespace LP.WSC.Micro.Register.API
                         result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
                         return result;
                     }
+                    productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                    string prodactcode= productList.FirstOrDefault().ProductCode.ToString();
+                    
                     reg = db.Registration.FirstOrDefault(p => p.DeviceId == DeviceID && p.Email.Trim() == "");
                     if (reg == null)
                     {
@@ -57,7 +70,8 @@ namespace LP.WSC.Micro.Register.API
                             ChannelID = ChannelID,
                             Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password)),
                             DeviceId = DeviceID,
-                            ProductCode = "1"
+                            ProductCode = productList.FirstOrDefault().ProductCode.ToString()
+
                         };
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
@@ -81,7 +95,7 @@ namespace LP.WSC.Micro.Register.API
                         reg.ChannelID = ChannelID;
                         reg.Password = (string.IsNullOrWhiteSpace(password) ? null : CommonSecurity.EncryptPassword(password));
                         reg.DeviceId = DeviceID;
-                        reg.ProductCode = "1";
+                        reg.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
                         if (AddCusomer.Data != null && AddCusomer.Data.AccountNo != null && AddCusomer.Data.ContactId != null)
                         {
                             reg.AccountNumber = AddCusomer.Data.AccountNo = AddCusomer.Data.AccountNo;
@@ -95,7 +109,7 @@ namespace LP.WSC.Micro.Register.API
                         }
                     }
                     reg.IsEmailVerified = isSocial ? true : false;
-                    db.SaveChanges();
+                    //db.SaveChanges();
 
                     #region Update CRM Onboarding Status
 
@@ -106,6 +120,11 @@ namespace LP.WSC.Micro.Register.API
                     string CRMPlans = ConfigurationManager.AppSettings["CRMOnboardingStatus_SelectedPlans"];
 
                     Booked_Numbers number = db.Booked_Numbers.Where(n => n.RegId == reg.ID && n.ReservationStatus == 1 && n.BookingExpiryDate > DateTime.Now).FirstOrDefault();
+                    if (number != null)
+                    {
+                        number.ProductCode = prodactcode;
+                    }
+                    db.SaveChanges();
                     UserSelectedPlan plan = db.UserSelectedPlan.Where(p => p.RegId == reg.ID).FirstOrDefault();
 
                     CRMWrapper.CRMFlowStatus(new CRMFlowStatusRequest { contactid = reg.CustomerID.ToString(), customerjourneystatus = CRMOnboardingType, customerjourneystatusdate = reg.DateTime?.ToString("dd/MM/yyyy HH:mm:ss"), description = "Normal On-Boarding" });
@@ -120,6 +139,8 @@ namespace LP.WSC.Micro.Register.API
                     #endregion Update CRM Onboarding Status 
 
                     RegistarionId = reg.ID;
+                   
+                   
                 }
                 catch (Exception ex)
                 {
@@ -281,7 +302,7 @@ namespace LP.WSC.Micro.Register.API
             ResponseResult result = new ResponseResult();
             string ChannelID = HttpClientContext.Get("ChannelID");
             string DeviceID = HttpClientContext.Get("Virgin-Device-Id");
-
+            string subscriptionType = null;
             using (WSCEntities db = new WSCEntities())
             {
                 try
@@ -344,8 +365,14 @@ namespace LP.WSC.Micro.Register.API
                             Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
                             if (checkResponse.ErrorCode == "-3")
                             {
-                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN);
+                                string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN,out subscriptionType);
 
+                                //Validate the subscription type before proceed with registrtion
+                                if (!_lstDigitalSubsriptionTypes.Any(s => s == subscriptionType))
+                                {
+                                    result = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
+                                    return result;
+                                }
 
                                 if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                                 {

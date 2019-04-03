@@ -40,8 +40,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
 
 
 
-        public GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(string productCodes)
+        public GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(string productCodes, string zonesIds)
         {
+            //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
             GetPreDefinedBundle GetPreDefinedBundleObj = new GetPreDefinedBundle();
             GetPreDefinedBundlesByProductCodeResponse Response = new GetPreDefinedBundlesByProductCodeResponse();
             int RegId = -1;
@@ -50,7 +51,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, out responseCode);
+            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, zonesIds, out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;
@@ -58,7 +59,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
             if (Response != null && responseCode == "000")
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else
-                Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
             return Response;
         }
     }

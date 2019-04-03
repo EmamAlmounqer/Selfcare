@@ -6,7 +6,7 @@ using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.HomeNotifications;
 using LP.WSC.Core.General;
-
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.HomeNotifications.API
 {
@@ -21,6 +21,12 @@ namespace LP.WSC.Micro.HomeNotifications.API
         /// <returns></returns>
         public HomeNotificationsList GetHomeNotifications(int regId, out int responseCode)
         {
+
+            string Lang = (string)HttpClientContext.Get("Lang");
+            if (Lang == "")
+            {
+                Lang = "en";
+            }
             responseCode = 0;
             HomeNotificationsList HomeNotificationObj = new HomeNotificationsList();
             HomeNotificationObj.HomeNotifications = new List<HomeNotification>();
@@ -68,7 +74,14 @@ namespace LP.WSC.Micro.HomeNotifications.API
                             //}
                             //else
                             //{
-                            HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText, Title = userNotification.Title, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });
+                            if (Lang.ToLower() == "ar")
+                            {
+                                HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText_AR, Title = userNotification.Title_AR, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle_AR, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });
+                            }
+                            else
+                            {
+                                HomeNotificationObj.HomeNotifications.Add(new HomeNotification() { Buttons = Buttons, NotificationID = userNotification.ID, OtherText = userNotification.OtherText, Title = userNotification.Title, IconDownloadLink = userNotification.IconDowloadLink, StartDate = userNotification.ActiveOn.ToWSCFormat(), SubTitle = userNotification.SubTitle, Type = userNotification.Type, Priority = userNotification.Priority ?? 1, IsDismissible = userNotification.IsDissmissable ?? false });
+                            }
                             //}
                         }
                         //}
@@ -123,5 +136,7 @@ namespace LP.WSC.Micro.HomeNotifications.API
                 return false;
             }
         }
+
+
     }
 }

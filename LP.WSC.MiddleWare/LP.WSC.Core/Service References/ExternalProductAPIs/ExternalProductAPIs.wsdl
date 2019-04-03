@@ -94,6 +94,12 @@
   <wsdl:message name="IExternalProductAPIs_GetCountriesWithOperators_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetCountriesWithOperatorsResponse" />
   </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetZones_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetZones" />
+  </wsdl:message>
+  <wsdl:message name="IExternalProductAPIs_GetZones_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetZonesResponse" />
+  </wsdl:message>
   <wsdl:portType name="IExternalProductAPIs">
     <wsdl:operation name="GetActiveProducts">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetActiveProducts" message="tns:IExternalProductAPIs_GetActiveProducts_InputMessage" />
@@ -146,6 +152,10 @@
     <wsdl:operation name="GetCountriesWithOperators">
       <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperators" message="tns:IExternalProductAPIs_GetCountriesWithOperators_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperatorsResponse" message="tns:IExternalProductAPIs_GetCountriesWithOperators_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetZones">
+      <wsdl:input wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetZones" message="tns:IExternalProductAPIs_GetZones_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IExternalProductAPIs/GetZonesResponse" message="tns:IExternalProductAPIs_GetZones_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IExternalProductAPIs" type="tns:IExternalProductAPIs">
@@ -261,6 +271,15 @@
     </wsdl:operation>
     <wsdl:operation name="GetCountriesWithOperators">
       <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperators" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="GetZones">
+      <soap12:operation soapAction="http://tempuri.org/IExternalProductAPIs/GetZones" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

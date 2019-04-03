@@ -441,7 +441,15 @@ namespace LP.WSC.Micro.Register.API.Controllers
                 {
                     faildresponse = new WebAPIResponse();
                     faildresponse.ErrorCode = returnParam.Code;
-                    faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    if (returnParam.ErrorMessage == "" )
+                    {
+                        faildresponse.ErrorMessage = returnParam.SuccessMessage;
+                    }
+                    else
+                    {
+                        faildresponse.ErrorMessage = returnParam.ErrorMessage;
+                    }
+                    //faildresponse.ErrorMessage = returnParam.ErrorMessage;
                     SendResponse(faildresponse, HttpStatusCode.InternalServerError);
                     return returnParam;
                 }

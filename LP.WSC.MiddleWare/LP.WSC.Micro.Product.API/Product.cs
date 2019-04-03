@@ -103,16 +103,16 @@ namespace LP.WSC.Micro.Product.API
             /// <returns></returns>
             public List<DataContract.Product.Product> SelectProduct(Dictionary<string, string> customerDetails)
             {
-                List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
-                DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-                //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
-                //if (customerDetails != null)
-                //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
-                using (POPlanServices client = new POPlanServices())
+            List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
+            //if (customerDetails != null)
+            //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
+            using (POPlanServices client = new POPlanServices())
+            {
+                List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                if (productList != null && productList.Count > 0)
                 {
-                    List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                    if (productList != null && productList.Count > 0)
-                    {
                         foreach (var product in productList)
                         {
                             ProductResult = new DataContract.Product.Product()

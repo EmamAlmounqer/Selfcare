@@ -882,14 +882,14 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (threshold != null && threshold.IsActive == 1)
                         {
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}.AutoTopup");
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }
 
                         else
                         {
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}.WithoutAutoTopup");
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }

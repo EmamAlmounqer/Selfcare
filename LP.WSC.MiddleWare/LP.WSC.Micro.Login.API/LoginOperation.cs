@@ -68,6 +68,40 @@ namespace LP.WSC.Micro.Login.API
 
         internal booleanResult LogOutSession(string sessionId)
         {
+            string ChannelID = HttpClientContext.Get("ChannelID");
+            using (WSCEntities db = new WSCEntities())
+            {
+                string userRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == sessionId && x.APIKey == "RegId").APIValue;
+                int userRegidInt = int.Parse(userRegid);
+
+                List<Booked_Numbers> _bookedNumbers = db.Booked_Numbers.Where(x => x.RegId == userRegidInt && x.ReservationStatus == 1).ToList();
+                if (_bookedNumbers != null && _bookedNumbers.Count > 0)
+                {
+
+                    foreach (Booked_Numbers _bookedNumber in _bookedNumbers)
+                    {
+                        IRestResponse response = null;
+                        RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseCancelReservationURL"]);
+                        RestRequest request = new RestRequest(ConfigurationManager.AppSettings["CancelReservationApiURL"], Method.POST);
+                        request.AddHeader("Sessionid", HttpClientContext.Get("APISessionId"));
+                        request.AddHeader("Channelid", ChannelID);
+                        request.AddHeader("Virgin-Device-Id", HttpClientContext.Get("Virgin-Device-Id"));
+                        request.AddHeader("Sectokn", HttpClientContext.Get("SecTokn"));
+                        request.AddHeader("Loginid", HttpClientContext.Get("LoginId"));
+                        request.AddHeader("Userip", HttpClientContext.Get("UserIP"));
+                        request.AddParameter("application/json; charset=utf-8", ParameterType.RequestBody);
+                        request.AddParameter("MSISDN", _bookedNumber.BookedNumber, ParameterType.QueryString);
+
+                        response = client1.Execute(request);
+
+                        var responseResult = new { ErrorCode = "", ErrorMessage = "" };
+                        dynamic checkResponse = JsonConvert.DeserializeObject(response.Content, responseResult.GetType());
+                    }
+
+                }
+
+            }
+
             CommonSession.ClearSessionsDB(sessionId);
             ClientContext.ClearSession(sessionId);
             ValidationMsg validationMsg = new ValidationMsg();

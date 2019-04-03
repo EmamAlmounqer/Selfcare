@@ -100,6 +100,11 @@ namespace LP.WSC.Micro.HomeNotifications.API
                         SubTitle = request.SubTitle,
                         OtherText = request.OtherText,
                         Type = request.Type,
+
+                        Title_AR = request.Title_AR,
+                        SubTitle_AR = request.SubTitle_AR,
+                        OtherText_AR = request.OtherText_AR,
+
                         HomeScreenNotificationButton = new List<HomeScreenNotificationButton>()
 
                     };
@@ -155,6 +160,50 @@ namespace LP.WSC.Micro.HomeNotifications.API
             {
                 Result.Response = (new ValidationMsg())[ResponseCode.CallloginFirst].Result;
                 return Result;
+            }
+        }
+
+        public booleanResult ModifyHSN(string Email, string MSISDN, int HSNID, int Action)
+        {
+          
+            booleanResult Result = new booleanResult();
+            
+            using (WSCEntities db = new WSCEntities())
+            {
+                var Registration = db.Registration.FirstOrDefault(x => x.Email == Email && x.IsActive);
+                if (Registration != null)
+                {
+                    var RHSN = db.RegistrationHomeScreenNotification.FirstOrDefault(x => x.RegID == Registration.ID && x.HSNID == HSNID);
+                    if (RHSN != null)
+                    {
+                        if(Action == (int)eHSNModificationAction.Cancel)
+                        {
+                            db.RegistrationHomeScreenNotification.Where(x => x.RegID == Registration.ID && x.HSNID == HSNID).ToList().ForEach(a => a.IsDissmissed = true);
+                            db.SaveChanges();
+                        }
+                        else
+                        {
+                            Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                            return Result;
+                        }
+                    }
+                    else
+                    {
+                        Result.Response = (new ValidationMsg())[ResponseCode.EmailNotregistered].Result;
+                        return Result;
+                    }
+
+                }
+                else
+                {
+                    Result.Response  = (new ValidationMsg())[ResponseCode.NoNotificationForThisAccount].Result;
+                    return Result;
+                }
+
+
+                Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return Result;
+
             }
         }
     }

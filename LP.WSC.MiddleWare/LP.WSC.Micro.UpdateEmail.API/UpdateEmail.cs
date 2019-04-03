@@ -86,8 +86,9 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 #region --------- Save Update-Email-Request and Generate verficationCode ----------
 
                 string verficationCode = string.Empty;
-                Verification existVerification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
-                if (existVerification == null)
+               // Verification existVerification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
+                DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Email == currentEmail && p.NewEmail== newEmail && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
+                if (updateEmailRequest == null)
                 {
                     verficationCode = CommonUtilites.GeneratePin();
                     db.UpdateEmailRequest.Add(new UpdateEmailRequest
@@ -113,7 +114,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 }
                 else
                 {
-                    verficationCode = existVerification.Code;
+                    verficationCode = updateEmailRequest.Code;
                 }
 
                 #endregion --------- Save Update-Email-Request and Generate verficationCode ----------

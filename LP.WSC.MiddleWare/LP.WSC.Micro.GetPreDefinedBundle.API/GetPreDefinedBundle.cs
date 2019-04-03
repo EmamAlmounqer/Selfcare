@@ -56,6 +56,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                         PredefinedPlanService = PredefinedPlanService.Where(p => !excludedPredefinedPlansIds.Contains(p.Id)).ToList();
                     }
                 }
+              
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     foreach (PredefinedPlan service in PredefinedPlanService)
@@ -153,15 +154,16 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
 
 
 
-        public List<GetPreDefinedBundlesByProductCode> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCode> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string zonesIds, out string responseCode)
         {
+            string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCode> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCode>();
 
             foreach (var item in productCodes.Split(','))
             {
-                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item), regId, out responseCode));
+                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item),regId, zonesIds, out responseCode1));
             }
-            responseCode = "000";
+            responseCode = responseCode1;
             return PreDefinedBundlesByProductCode;
         }
 
@@ -172,9 +174,9 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCode GetPreDefinedBundlesByProductCode(int productCode, int regId, out string responseCode)
+        public GetPreDefinedBundlesByProductCode GetPreDefinedBundlesByProductCode(int productCode, int regId, string  zonesIds, out string responseCode1)
         {
-            responseCode = "000";
+            responseCode1 = "000";
             List<PredefinedPlan> PredefinedPlanService = null;
             GetPreDefinedBundlesByProductCode getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCode();
             getPreDefinedBundlesResponse.PreDefinedBundle = new List<PreDefinedBundle>();
@@ -190,12 +192,12 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                     if (free_balance_flag == "True")
                     {
                         PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode }, out resultCode);
-                        responseCode = resultCode.ErrorCode;
+                        responseCode1 = resultCode.ErrorCode;
                     }
                     else
                     {
                         PredefinedPlanService = client.GetPredefinedPlans(new ServiceRequest { ProductCode = productCode }, out resultCode);
-                        responseCode = resultCode.ErrorCode;
+                        responseCode1 = resultCode.ErrorCode;
                     }
                 }
 
@@ -205,6 +207,34 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                     if (excludedPredefinedPlansIds.Count > 0)
                     {
                         PredefinedPlanService = PredefinedPlanService.Where(p => !excludedPredefinedPlansIds.Contains(p.Id)).ToList();
+                    }
+                }
+                if (!string.IsNullOrEmpty(zonesIds))
+                {
+                  
+                    List<int> zonesIds_Int = zonesIds.Split(',').Select(p => int.Parse(p)).ToList();
+                   
+                   
+                    if (zonesIds_Int.Count > 0)
+                    {
+                        List<PredefinedPlan> PredefinedPlanService2 = null;
+
+                        foreach (int zonesId_int in zonesIds_Int)
+                        {
+                             List<Service> CurrentServices = PredefinedPlanService.SelectMany(x => x.ServiceList).ToList();
+                             List<Service> ServicesZonesIds = CurrentServices.Where(p => p.ZoneIds.Contains(zonesId_int)).ToList();
+                             if(ServicesZonesIds != null && ServicesZonesIds.Count > 0)
+                             PredefinedPlanService2.AddRange (PredefinedPlanService.Where(x => x.ServiceList == ServicesZonesIds).ToList());
+
+                        }
+
+                        if (PredefinedPlanService2 != null && PredefinedPlanService2.Count > 0)
+                        { PredefinedPlanService = PredefinedPlanService2; }
+                        //else
+                        //{
+                        //    responseCode1 = "100";
+                        //}
+
                     }
                 }
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
@@ -251,6 +281,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                             OriginalPriceVATExc = service.PlanPrice.TotalCostVATExc,
                             VATPercentage = service.PlanPrice.VATPercentage,
                             Plan = plans
+                            
                         });
                     }
                     getPreDefinedBundlesResponse.ProductCode = productCode;

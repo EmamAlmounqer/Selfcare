@@ -1326,6 +1326,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ChannelIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -1353,6 +1356,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ChannelID {
+            get {
+                return this.ChannelIDField;
+            }
+            set {
+                if ((this.ChannelIDField.Equals(value) != true)) {
+                    this.ChannelIDField = value;
+                    this.RaisePropertyChanged("ChannelID");
+                }
             }
         }
         
@@ -1996,6 +2012,9 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private bool AllowMultipleField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<bool> AllowRefundField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private bool ApplyVATField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2063,6 +2082,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((this.AllowMultipleField.Equals(value) != true)) {
                     this.AllowMultipleField = value;
                     this.RaisePropertyChanged("AllowMultiple");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<bool> AllowRefund {
+            get {
+                return this.AllowRefundField;
+            }
+            set {
+                if ((this.AllowRefundField.Equals(value) != true)) {
+                    this.AllowRefundField = value;
+                    this.RaisePropertyChanged("AllowRefund");
                 }
             }
         }
@@ -3105,6 +3137,12 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.Nullable<int> ZoneIdField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> ZoneIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> ZonesField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -3570,6 +3608,32 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             }
         }
         
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> ZoneIds {
+            get {
+                return this.ZoneIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZoneIdsField, value) != true)) {
+                    this.ZoneIdsField = value;
+                    this.RaisePropertyChanged("ZoneIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> Zones {
+            get {
+                return this.ZonesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZonesField, value) != true)) {
+                    this.ZonesField = value;
+                    this.RaisePropertyChanged("Zones");
+                }
+            }
+        }
+        
         public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
         
         protected void RaisePropertyChanged(string propertyName) {
@@ -3591,7 +3655,13 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.CountryItem> CountriesField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string KeyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string NameField;
@@ -3603,6 +3673,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
             }
             set {
                 this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.CountryItem> Countries {
+            get {
+                return this.CountriesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountriesField, value) != true)) {
+                    this.CountriesField = value;
+                    this.RaisePropertyChanged("Countries");
+                }
             }
         }
         
@@ -3620,6 +3703,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Key {
+            get {
+                return this.KeyField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.KeyField, value) != true)) {
+                    this.KeyField = value;
+                    this.RaisePropertyChanged("Key");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string Name {
             get {
                 return this.NameField;
@@ -3628,6 +3724,164 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.NameField, value) != true)) {
                     this.NameField = value;
                     this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="CountryItem", Namespace="http://schemas.datacontract.org/2004/07/Virgin.ProductOffering.DataTypes.DataMode" +
+        "ls")]
+    [System.SerializableAttribute()]
+    public partial class CountryItem : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeISO2Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeISO3Field;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string DialCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int IdField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IncludeInInternationalPackField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool IsEgateEntryField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string NameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int ZoneIdField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCodeISO2 {
+            get {
+                return this.CountryCodeISO2Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeISO2Field, value) != true)) {
+                    this.CountryCodeISO2Field = value;
+                    this.RaisePropertyChanged("CountryCodeISO2");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCodeISO3 {
+            get {
+                return this.CountryCodeISO3Field;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeISO3Field, value) != true)) {
+                    this.CountryCodeISO3Field = value;
+                    this.RaisePropertyChanged("CountryCodeISO3");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string DialCode {
+            get {
+                return this.DialCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.DialCodeField, value) != true)) {
+                    this.DialCodeField = value;
+                    this.RaisePropertyChanged("DialCode");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int Id {
+            get {
+                return this.IdField;
+            }
+            set {
+                if ((this.IdField.Equals(value) != true)) {
+                    this.IdField = value;
+                    this.RaisePropertyChanged("Id");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IncludeInInternationalPack {
+            get {
+                return this.IncludeInInternationalPackField;
+            }
+            set {
+                if ((this.IncludeInInternationalPackField.Equals(value) != true)) {
+                    this.IncludeInInternationalPackField = value;
+                    this.RaisePropertyChanged("IncludeInInternationalPack");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool IsEgateEntry {
+            get {
+                return this.IsEgateEntryField;
+            }
+            set {
+                if ((this.IsEgateEntryField.Equals(value) != true)) {
+                    this.IsEgateEntryField = value;
+                    this.RaisePropertyChanged("IsEgateEntry");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Name {
+            get {
+                return this.NameField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.NameField, value) != true)) {
+                    this.NameField = value;
+                    this.RaisePropertyChanged("Name");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int ZoneId {
+            get {
+                return this.ZoneIdField;
+            }
+            set {
+                if ((this.ZoneIdField.Equals(value) != true)) {
+                    this.ZoneIdField = value;
+                    this.RaisePropertyChanged("ZoneId");
                 }
             }
         }
@@ -4580,7 +4834,13 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         private int ZoneIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> ZoneIdsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string ZoneNameField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> ZonesField;
         
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
@@ -4710,6 +4970,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> ZoneIds {
+            get {
+                return this.ZoneIdsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZoneIdsField, value) != true)) {
+                    this.ZoneIdsField = value;
+                    this.RaisePropertyChanged("ZoneIds");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public string ZoneName {
             get {
                 return this.ZoneNameField;
@@ -4718,6 +4991,19 @@ namespace LP.WSC.Core.ExternalProductAPIs {
                 if ((object.ReferenceEquals(this.ZoneNameField, value) != true)) {
                     this.ZoneNameField = value;
                     this.RaisePropertyChanged("ZoneName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> Zones {
+            get {
+                return this.ZonesField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ZonesField, value) != true)) {
+                    this.ZonesField = value;
+                    this.RaisePropertyChanged("Zones");
                 }
             }
         }
@@ -5058,6 +5344,12 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperators", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetCountriesWithOperatorsResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetZones", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetZonesResponse")]
+        System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> GetZones(string language);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IExternalProductAPIs/GetZones", ReplyAction="http://tempuri.org/IExternalProductAPIs/GetZonesResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -5189,6 +5481,14 @@ namespace LP.WSC.Core.ExternalProductAPIs {
         
         public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Country>> GetCountriesWithOperatorsAsync(LP.WSC.Core.ExternalProductAPIs.eServiceType ServiceType, string language) {
             return base.Channel.GetCountriesWithOperatorsAsync(ServiceType, language);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone> GetZones(string language) {
+            return base.Channel.GetZones(language);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.ExternalProductAPIs.Zone>> GetZonesAsync(string language) {
+            return base.Channel.GetZonesAsync(language);
         }
     }
 }

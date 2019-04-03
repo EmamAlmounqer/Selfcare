@@ -26,7 +26,7 @@ namespace LP.WSC.Micro.CheckEmail.API
         private bool _SREWrapperFlag = Convert.ToBoolean(System.Configuration.ConfigurationManager.AppSettings["SREWrapperFlag"] ?? "false");
         private static string VerficationCodeExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeExpiryPeriod"].ToString();
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-
+        private static List<string> _lstDigitalSubsriptionTypes= ConfigurationManager.AppSettings["DigitalSubsriptionTypes"]?.Split(',').ToList();
 
 
         APIResponse APIResultResponse = null;
@@ -248,10 +248,19 @@ namespace LP.WSC.Micro.CheckEmail.API
                     Core.ActvationService.ActivationServiceClient client = new Core.ActvationService.ActivationServiceClient();
 
                     //Core.ActvationService.ActivationDetailsResponse response = client.GetActivationDetails(MSISDN);
-
-                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN);
+                    string subscriptionType = string.Empty;
+                    string NobillAccountNo = CommonUtilites.GetNobillAccountNumber(MSISDN,out subscriptionType);
                     if (!string.IsNullOrWhiteSpace(NobillAccountNo))
                     {
+                        //Validate the subscription type before proceed with registrtion
+                        if(!_lstDigitalSubsriptionTypes.Any(s=>s==subscriptionType))
+                        {
+                            checkmsisdnresp.Response = (new ValidationMsg())[ResponseCode.SubscriptionTypeIsNotDigital].Result;
+                            return checkmsisdnresp;
+                        }
+
+
+
                         Core.CRMIntegration.ActivationDetailsResponse CRMResp = Core.CRMIntegration.CRMWrapper.GetActivationDetails(NobillAccountNo);
                         if (CRMResp != null && !string.IsNullOrEmpty(CRMResp.ContactID))
                         {

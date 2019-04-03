@@ -778,7 +778,7 @@ namespace LP.WSC.Core.General
         [Description("your credit card already registered.")]
         [WSCEnumAttribute("-7104")]
         YourCreditCardAlreadyRegistered,
-        
+
 
         #endregion CreditManagement
 
@@ -2238,16 +2238,24 @@ namespace LP.WSC.Core.General
         NoActivation,
 
         [Description("FM Email Already Used")]
-        [WSCEnumAttribute("-7108")]
+        [WSCEnumAttribute("-7109")]
         FMEmailExist,
 
         [Description("No Free Number To Reserve")]
-        [WSCEnumAttribute("-7108")]
+        [WSCEnumAttribute("-7110")]
         NoFreeNumberToReserve,
 
         [Description("This Type Of Extras Already Paid")]
-        [WSCEnumAttribute("-7108")]
+        [WSCEnumAttribute("-7111")]
         ThisTypeOfExtrasAlreadyPaid,
+        [Description("This MSISDN can't singup as digital customer")]
+        [WSCEnumAttribute("-7112")]
+        SubscriptionTypeIsNotDigital,
+
+        [Description("There Is Plans For This Zons Id’s. ")]
+        [WSCEnumAttribute("-7113")]
+        ThereIsPlansForThisZonsIds,
+
     }
 
     public class ValidationMsg

@@ -22,10 +22,10 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
         /// <returns></returns>
         [Route("Country")]
         [HttpGet]
-        public GetCountryResponse Country(string lang)
+        public GetCountryResponse Country()
         {
             var param = new Dictionary<string, object>();
-            param.Add("lang", lang);
+            
             GetCountryResponse countryResponse = new GetCountryResponse();
             var outParam = new Dictionary<string, object>();
             GetCountryResponse boolResult = new GetCountryResponse();
@@ -39,7 +39,7 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                         outParam.Add("boolResult", boolResult);
                         audit.NotifyOutputParameters(outParam, "", "GetCountry");
 
-                        countryResponse = subscribePlansOperation.GetCountry(lang);
+                        countryResponse = subscribePlansOperation.GetCountry();
                     }
 
                 }
@@ -285,6 +285,84 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                         outParam.Add("getCurrentDateTimeResponse", getCurrentDateTimeResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetCurrentDateTime");
                       // return getCurrentDateTimeResponse;
+                    }
+                }
+                catch (FaultException ex)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+
+                    getCurrentDateTimeResponse.Response = (new ValidationMsg())[ResponseCode.DataValiationError].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getCurrentDateTimeResponse.Response.Code;
+                    faildresponse.ErrorMessage = ex.Message;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                }
+                catch (SessionTimeOutException stoe)
+                {
+                    LP.WSC.Core.Logs.Logs.Error(stoe, null);
+                    getCurrentDateTimeResponse.Response = (new ValidationMsg())[ResponseCode.SessionTimeOut].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getCurrentDateTimeResponse.Response.Code;
+                    faildresponse.ErrorMessage = getCurrentDateTimeResponse.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (UnAuthorizedException e)
+                {
+                    getCurrentDateTimeResponse.Response = (new ValidationMsg())[e._ResponseCode].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getCurrentDateTimeResponse.Response.Code;
+                    faildresponse.ErrorMessage = getCurrentDateTimeResponse.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (LoginIdExpireException)
+                {
+                    getCurrentDateTimeResponse.Response = (new ValidationMsg())[ResponseCode.LoginIdExpired].Result;
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getCurrentDateTimeResponse.Response.Code;
+                    faildresponse.ErrorMessage = getCurrentDateTimeResponse.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.Unauthorized);
+                }
+                catch (Exception ex)
+                {
+                    audit.NotifyError(ex.Message + Environment.NewLine + "APISession= " + ClientContext.APISessionId());
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                    getCurrentDateTimeResponse.Response = (new ValidationMsg())[ResponseCode.LpGeneralerror].Result;
+                    LP.WSC.Core.Logs.Logs.Error(ex, null);
+                }
+
+                if (getCurrentDateTimeResponse.Response.Code == 8)
+                    return SendResponse(getCurrentDateTimeResponse, HttpStatusCode.OK);
+                else
+                {
+                    faildresponse = new WebAPIResponse();
+                    faildresponse.ErrorCode = getCurrentDateTimeResponse.Response.Code;
+                    faildresponse.ErrorMessage = getCurrentDateTimeResponse.Response.ErrorMessage;
+                    SendResponse(faildresponse, HttpStatusCode.InternalServerError);
+                    return getCurrentDateTimeResponse;
+                }
+            }
+        }
+
+        [Route("Zones")]
+        [HttpGet]
+        public GetzonesResponse GetZones()
+        {
+
+            var param = new Dictionary<string, object>();
+            var outParam = new Dictionary<string, object>();
+            GetzonesResponse getCurrentDateTimeResponse = new GetzonesResponse();
+            WebAPIResponse faildresponse;
+            using (Audit audit = new Audit(param, () => getCurrentDateTimeResponse))
+            {
+                try
+                {
+                    using (GetLookUpsOperation getLookUpsOperation = new GetLookUpsOperation())
+                    {
+
+                        getCurrentDateTimeResponse = getLookUpsOperation.GetZones();
+                        outParam.Add("getCurrentDateTimeResponse", getCurrentDateTimeResponse);
+                        audit.NotifyOutputParameters(outParam, "", "GetZones");
+                        // return getCurrentDateTimeResponse;
                     }
                 }
                 catch (FaultException ex)

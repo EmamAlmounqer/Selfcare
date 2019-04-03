@@ -1844,14 +1844,16 @@ namespace LP.WSC.Core.Utilites
             return AccountStatus;
         }
 
-        public static string GetNobillAccountNumber(string msisdn)
+        public static string GetNobillAccountNumber(string msisdn, out string subscriptionType)
         {
             string AccountNumber = "";
+            subscriptionType = "";
             SubscribtionData subscribtionDataDetails = null;
             NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDataDetails);
             if (subscribtionDataDetails != null)
             {
                 AccountNumber = subscribtionDataDetails.account_number;
+                subscriptionType = subscribtionDataDetails.subscriptiontype;
             }
             return AccountNumber;
         }
