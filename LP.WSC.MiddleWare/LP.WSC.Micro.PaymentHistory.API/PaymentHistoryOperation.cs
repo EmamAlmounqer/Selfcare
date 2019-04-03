@@ -191,11 +191,11 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     {
                         if (number.IsPrimary)
                         {
-                            transaction.Amount = Convert.ToDouble(detail.Amount);
+                            transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                             transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                             transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                             transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
-                            TotalAmount += Convert.ToDouble(detail.Amount);
+                            TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                             transaction.ServiceTypeDetails = null;
 
                             if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
@@ -205,11 +205,11 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         {
                             if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
-                                transaction.Amount = Convert.ToDouble(detail.Amount);
+                                transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
                                 transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)detail.ServiceType);
-                                TotalAmount += Convert.ToDouble(detail.Amount);
+                                TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.ServiceTypeDetails = null;
 
                                 if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
@@ -241,11 +241,11 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                             if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
-                                transaction.Amount = Convert.ToDouble(detail.Amount);
+                                transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Received.ToString();
                                 transaction.ServiceType = GetEnumDescription((ePaymentGatewayMethodServiceType)ePaymentGatewayMethodServiceType.FAMILY_ALLOWANCE);
-                                TotalAmount += Convert.ToDouble(detail.Amount);
+                                TotalAmount += Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.ServiceTypeDetails = null;
 
                                 if (!string.IsNullOrEmpty(transaction.ServiceType) && !string.IsNullOrEmpty(transaction.PaymentMethod) /*&& transaction.ServiceTypeDetails?.Value != 0*/)
@@ -538,7 +538,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                     List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
                     param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN +"-"+ "AccountStatement"+"-"+ fromDate+"-"+ toDate});
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
 
                     HttpClientContext.Add("PDF", param);
 
