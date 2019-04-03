@@ -20,17 +20,19 @@ namespace LP.WSC.Micro.PaymentHistory.API
         /// <returns></returns>
         public GetSpendingTransactionResponse GetSpendingTransactions(string fromDate, string toDate, string MSISDN)
         {
+
+
             GetSpendingTransactionResponse obj = new GetSpendingTransactionResponse();
             obj.SpendingTransactions = new List<GetSpendingTransactions>();
-            obj.SpendingAvarage = 1.05f;
-            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 25.00, SpendingEventDatetime = "2016-05-17T21:00:00Z", SpendingEventType = "credit_card" });
-            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 15.00, SpendingEventDatetime = "2016-05-17T21:00:00Z", SpendingEventType = "credit_card" });
+            //obj.SpendingAvarage = 1.05f;
+            //obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 25.00, SpendingEventDatetime = "2016-05-17T21:00:00Z", SpendingEventType = "credit_card" });
+            //obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 15.00, SpendingEventDatetime = "2016-05-17T21:00:00Z", SpendingEventType = "credit_card" });
 
-            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-18T21:00:00Z", SpendingEventType = "voucher" });
-            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 35.00, SpendingEventDatetime = "2016-05-18T21:00:00Z", SpendingEventType = "voucher" });
+            //obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-18T21:00:00Z", SpendingEventType = "voucher" });
+            //obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 35.00, SpendingEventDatetime = "2016-05-18T21:00:00Z", SpendingEventType = "voucher" });
 
-            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-25T21:00:00Z", SpendingEventType = "voucher" });
-            obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 10.00, SpendingEventDatetime = "2016-05-25T21:00:00Z", SpendingEventType = "credit_card" });
+            //obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 20.00, SpendingEventDatetime = "2016-05-25T21:00:00Z", SpendingEventType = "voucher" });
+            //obj.SpendingTransactions.Add(new GetSpendingTransactions() { Amount = 10.00, SpendingEventDatetime = "2016-05-25T21:00:00Z", SpendingEventType = "credit_card" });
 
             //obj.SpendingTransaction.Add(new DataContract.PaymentHistory.GetOutMoney { adjustmentTypeField = "credit_card", amountField = 100.00, currencyField = "AED", eventDateTimeField = "2016-05-17 11:51:57" });
             return obj;

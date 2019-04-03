@@ -2977,7 +2977,7 @@ namespace LP.WSC.Core.Utilites
         FAMILY_NUMBER = 36,
         [Description("ChildSubscription")]
         ChildSubscription = 37,
-        [Description("DEVICE_PRICE")]
+        [Description("Device Price")]
         DEVICE_PRICE = 38
    
     }

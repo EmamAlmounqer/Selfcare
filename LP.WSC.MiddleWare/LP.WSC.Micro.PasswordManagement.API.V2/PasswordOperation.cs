@@ -82,7 +82,7 @@ namespace LP.WSC.Micro.PasswordManagement.API.V2
                     if (user != null && !string.IsNullOrEmpty(user.DeviceId))
                         DeviceId = user.DeviceId;
                 }
-                HttpClientContext.Add("uniqueDeviceId", DeviceId);
+                HttpClientContext.Add("uniqueDeviceId", Email);
                 HttpClientContext.Add("ResponseCode", "Changed");
                 return (new ValidationMsg())[ResponseCode.Success].Result;
             }

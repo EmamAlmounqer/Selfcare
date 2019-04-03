@@ -259,7 +259,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "FALSE" });
                         parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "TRUE" });
                         parameterList.Add(new EventParam() { Name = "NewEmail", Value = updateEmailRequest.NewEmail });
-                        notification.CallNotification("ConfirmUpdateEmail", currentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
+                        notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", currentEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.OldEmail").GetAwaiter().GetResult();
 
                         if (!CommonUtilites.UpdateNotification(user.ID, deviceId, "UpdateEmail", null, updateEmailRequest.NewEmail))
                         {
@@ -279,8 +279,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "TRUE" });
                         parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
                         parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
-                        notification.CallNotification("ConfirmUpdateEmail", updateEmailRequest.NewEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
-
+                        notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", updateEmailRequest.NewEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
                     }
 
                     #endregion ---------Send-Notification And Update Email----------
