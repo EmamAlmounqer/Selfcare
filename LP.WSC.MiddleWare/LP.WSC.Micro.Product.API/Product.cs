@@ -10,23 +10,92 @@ using LP.WSC.Core.SessionsManagement;
 using VMSA.Common.ErrorHandling;
 using LP.WSC.Core.General;
 using LP.WSC.Core.POPlanServices;
-using LP.WSC.Core.CRMIntegration;		
+using LP.WSC.Core.CRMIntegration;
 using LP.WSC.Core.Integration;
 
 namespace LP.WSC.Micro.Product.API
 {
     public class Product
     {
-        
-            private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
 
-            public DataContract.Product.Product GetProduct(int productId)
+        private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
+
+        public DataContract.Product.Product GetProduct(int productId)
+        {
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            using (POPlanServices client = new POPlanServices())
             {
-                DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-                using (POPlanServices client = new POPlanServices())
+                Core.ExternalProductAPIs.Product product = client.GetProductById(productId);
+                int regId = -1;
+                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
                 {
-                    Core.ExternalProductAPIs.Product product = client.GetProductById(productId);
-                    if (product != null)
+                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                    Registration registration = new Registration();
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        db.Registration.FirstOrDefault(x => x.ID == regId);
+                    }
+
+                    if (registration != null)
+                    {
+                        List<string> productResctrections = product?.ProcessRestriction;
+                        List<string> OverridedRestrections = new List<string>();
+                        List<string> ProcessRestrectionsWhiteListedEmails = ConfigurationManager.AppSettings["ProcessRestrectionsWhiteListedEmails"].Split(',').ToList();
+
+                        if (productResctrections != null)
+                        {
+                            foreach (string process in ProcessRestrectionsWhiteListedEmails)
+                            {
+                                string restrection = process.Split('|')[0];
+                                List<string> WhiteListedEmails = process.Split('|')[1].Split(':').ToList();
+
+                                if (productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email))
+                                    productResctrections.Remove(restrection);
+                            }
+                        }
+                    }
+                }
+
+                if (product != null)
+                {
+                    ProductResult = new DataContract.Product.Product()
+                    {
+                        CustomerProfile = product?.INProfile?.CustomerProfile,
+                        CurrencyDesc = "SAR",
+                        EndDateTime = product?.EndDate.ToWSCFormat(),
+                        Name = product.Name,
+                        ProductCode = product.ProductCode,
+                        ProductId = product.ProductId,
+                        StartDateTime = product?.StartDate.ToWSCFormat(),
+                        StatusDesc = product.StatusId.ToString(),
+                        StatusId = (int)product.StatusId,
+                        VanityLevel = product.INProfile.VanityLevel,
+                        WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
+                        ProcessRestriction = product?.ProcessRestriction,
+                        ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
+                        CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
+                        CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
+                    };
+                    foreach (var item in product.ProductPaymentMethods)
+                    {
+                        ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                    }
+                }
+            }
+            return ProductResult;
+
+        }
+
+        public List<DataContract.Product.Product> GetProductList()
+        {
+            List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            using (POPlanServices client = new POPlanServices())
+            {
+                List<Core.ExternalProductAPIs.Product> productList = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
+                if (productList != null && productList.Count > 0)
+                {
+                    foreach (var product in productList)
                     {
                         ProductResult = new DataContract.Product.Product()
                         {
@@ -39,7 +108,7 @@ namespace LP.WSC.Micro.Product.API
                             StartDateTime = product?.StartDate.ToWSCFormat(),
                             StatusDesc = product.StatusId.ToString(),
                             StatusId = (int)product.StatusId,
-                            VanityLevel = product.INProfile.VanityLevel,
+                            VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
                             WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
                             ProcessRestriction = product?.ProcessRestriction,
                             ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
@@ -50,221 +119,182 @@ namespace LP.WSC.Micro.Product.API
                         {
                             ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
+                        productListResult.Add(ProductResult);
                     }
                 }
-                return ProductResult;
-
             }
+            return productListResult;
+        }
 
-            public List<DataContract.Product.Product> GetProductList()
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3"</param>
+        /// <returns></returns>
+        public List<DataContract.Product.Product> SelectProduct(Dictionary<string, string> customerDetails)
+        {
+            List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
+            //if (customerDetails != null)
+            //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
+            using (POPlanServices client = new POPlanServices())
             {
-                List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
-                DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-                using (POPlanServices client = new POPlanServices())
+                List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
+                if (productList != null && productList.Count > 0)
                 {
-                    List<Core.ExternalProductAPIs.Product> productList = client.GetProducts(new Core.ExternalProductAPIs.CustomerParameters());
-                    if (productList != null && productList.Count > 0)
+                    foreach (var product in productList)
                     {
-                        foreach (var product in productList)
+                        ProductResult = new DataContract.Product.Product()
                         {
-                            ProductResult = new DataContract.Product.Product()
-                            {
-                                CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "SAR",
-                                EndDateTime = product?.EndDate.ToWSCFormat(),
-                                Name = product.Name,
-                                ProductCode = product.ProductCode,
-                                ProductId = product.ProductId,
-                                StartDateTime = product?.StartDate.ToWSCFormat(),
-                                StatusDesc = product.StatusId.ToString(),
-                                StatusId = (int)product.StatusId,
-                                VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
-                                WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
-                                ProcessRestriction = product?.ProcessRestriction,
-                                ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
-                                CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
-                                CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
-                            };
-                            foreach (var item in product.ProductPaymentMethods)
-                            {
-                                ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
-                            }
-                            productListResult.Add(ProductResult);
+                            CustomerProfile = product?.INProfile?.CustomerProfile,
+                            CurrencyDesc = "SAR",
+                            EndDateTime = product?.EndDate.ToWSCFormat(),
+                            Name = product.Name,
+                            ProductCode = product.ProductCode,
+                            ProductId = product.ProductId,
+                            StartDateTime = product?.StartDate.ToWSCFormat(),
+                            StatusDesc = product.StatusId.ToString(),
+                            StatusId = (int)product.StatusId,
+                            VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
+                            WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
+                            ProcessRestriction = product?.ProcessRestriction,
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
+                            CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
+                            CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
+                        };
+                        foreach (var item in product.ProductPaymentMethods)
+                        {
+                            ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
+                        productListResult.Add(ProductResult);
+
                     }
                 }
-                return productListResult;
             }
-
-            /// <summary>
-            /// 
-            /// </summary>
-            /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3"</param>
-            /// <returns></returns>
-            public List<DataContract.Product.Product> SelectProduct(Dictionary<string, string> customerDetails)
+            return productListResult;
+        }
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3"</param>
+        /// <returns></returns>
+        public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
+        {
+            DataContract.Product.Product productResult = new DataContract.Product.Product();
+            List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
+            //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
+            //if (customerDetails != null)
+            //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
+            using (POPlanServices client = new POPlanServices())
             {
-                List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
-                DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-                //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
-                //if (customerDetails != null)
-                //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
-                using (POPlanServices client = new POPlanServices())
+                using (WSCEntities db = new WSCEntities())
                 {
-                    List<Core.ExternalProductAPIs.Product> productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                    if (productList != null && productList.Count > 0)
+                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                    Core.POPlanServices.ResultCode resultCode;
+                    Booked_Numbers booked_Number = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
+                    Booked_Numbers number = registration.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
+                    if (registration != null)
                     {
-                        foreach (var product in productList)
+                        //if (!(!string.IsNullOrEmpty(number?.BookedNumber) && db.UserCreditCard.Any(x => x.RegID == regId && x.IsActive)))
+                        //{
+                        if (customerDetails != null && customerDetails.Count > 0)
                         {
-                            ProductResult = new DataContract.Product.Product()
-                            {
-                                CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "SAR",
-                                EndDateTime = product?.EndDate.ToWSCFormat(),
-                                Name = product.Name,
-                                ProductCode = product.ProductCode,
-                                ProductId = product.ProductId,
-                                StartDateTime = product?.StartDate.ToWSCFormat(),
-                                StatusDesc = product.StatusId.ToString(),
-                                StatusId = (int)product.StatusId,
-                                VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
-                                WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
-                                ProcessRestriction = product?.ProcessRestriction,
-                                ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
-                                CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
-                                CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
-                            };
-                            foreach (var item in product.ProductPaymentMethods)
-                            {
-                                ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
-                            }
-                            productListResult.Add(ProductResult);
-
-                        }
-                    }
-                }
-                return productListResult;
-            }
-            /// <summary>
-            /// 
-            /// </summary>
-            /// <param name="customerDetails">"key1=value1&key2=value2&key3=value3"</param>
-            /// <returns></returns>
-            public DataContract.Product.Product SelectAndSaveProduct(int regId, Dictionary<string, string> customerDetails, out ResponseCode responseCode)
-            {
-                DataContract.Product.Product productResult = new DataContract.Product.Product();
-                List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
-                //Dictionary<string, string> customerDetailsDic = new Dictionary<string, string>();
-                //if (customerDetails != null)
-                //    customerDetailsDic = customerDetails.Split('&').Select(part => part.Split('=')).Where(part => part.Length == 2).ToDictionary(sp => sp[0], sp => sp[1]);
-                using (POPlanServices client = new POPlanServices())
-                {
-                    using (WSCEntities db = new WSCEntities())
-                    {
-                        Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId);
-                        Core.POPlanServices.ResultCode resultCode;
-                        Booked_Numbers booked_Number = registration.Booked_Numbers.FirstOrDefault(x => (x.ReservationStatus == (int)ReservationType.initial || x.ReservationStatus == (int)ReservationType.commit));
-                        Booked_Numbers number = registration.Booked_Numbers.FirstOrDefault(p => p.ReservationStatus == (int)ReservationType.commit && p.BookingStatus == 1);
-                        if (registration != null)
-                        {
-                            //if (!(!string.IsNullOrEmpty(number?.BookedNumber) && db.UserCreditCard.Any(x => x.RegID == regId && x.IsActive)))
-                            //{
-                                if (customerDetails != null && customerDetails.Count > 0)
-                                {
-                                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
-                                }
-                                else
-                                {
-                                    productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
-                                }
-                                registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
-                            //}
-                            //else
-                            //{
-                            //    productList.Add(client.GetProductByCode(client.GetProductCode(registration), out resultCode));
-                            //}
-                            if (number != null && registration.ChannelID.ToUpper() == "DST")
-                            {
-                                CAS_ServicesIntegration clientCAS = new CAS_ServicesIntegration();
-                                //clientCAS.ChangeProduct(number.BookedNumber, productList.FirstOrDefault()?.ProductCode.ToString());
-                            }
-                          //  CRMWrapper.UpdateCustomerProduct(string.Empty, new UpdateCustomerRequest { contactid = registration.CustomerID, producttype = productList.FirstOrDefault()?.Name });
-                            db.SaveChanges();
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = customerDetails });
                         }
                         else
                         {
-                            responseCode = ResponseCode.Accountnotfound;
-                            return productResult;
+                            productList = client.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { MSISDN = booked_Number?.BookedNumber, VanityLevel = booked_Number?.VanityLevels.Id.ToString() ?? "0" });
                         }
-                        foreach (var product in productList)
+                        registration.ProductCode = productList.FirstOrDefault()?.ProductCode.ToString();
+                        //}
+                        //else
+                        //{
+                        //    productList.Add(client.GetProductByCode(client.GetProductCode(registration), out resultCode));
+                        //}
+                        if (number != null && registration.ChannelID.ToUpper() == "DST")
                         {
-                            productResult = new DataContract.Product.Product()
-                            {
-                                CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "SAR",
-                                EndDateTime = product?.EndDate.ToWSCFormat(),
-                                Name = product.Name,
-                                ProductCode = product.ProductCode,
-                                ProductId = product.ProductId,
-                                StartDateTime = product?.StartDate.ToWSCFormat(),
-                                StatusDesc = product.StatusId.ToString(),
-                                StatusId = (int)product.StatusId,
-                                VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
-                                WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
-                                ProcessRestriction = product?.ProcessRestriction,
-                                ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
-                                CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
-                                CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
-                            };
-                            foreach (var item in product.ProductPaymentMethods)
-                            {
-                                productResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
-                            }
+                            CAS_ServicesIntegration clientCAS = new CAS_ServicesIntegration();
+                            //clientCAS.ChangeProduct(number.BookedNumber, productList.FirstOrDefault()?.ProductCode.ToString());
                         }
-
-                        responseCode = ResponseCode.Success;
+                        //  CRMWrapper.UpdateCustomerProduct(string.Empty, new UpdateCustomerRequest { contactid = registration.CustomerID, producttype = productList.FirstOrDefault()?.Name });
+                        db.SaveChanges();
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.Accountnotfound;
                         return productResult;
                     }
-                }
-            }
-
-            public List<DataContract.Product.Product> GetProductsByCategory(string productAttribute)
-            {
-                List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
-                DataContract.Product.Product ProductResult = new DataContract.Product.Product();
-                using (POPlanServices client = new POPlanServices())
-                {
-                    List<Core.ExternalProductAPIs.Product> productList = client.GetProductsByCategory(productAttribute);
-                    if (productList != null && productList.Count > 0)
+                    foreach (var product in productList)
                     {
-                        foreach (var product in productList)
+                        productResult = new DataContract.Product.Product()
                         {
-                            ProductResult = new DataContract.Product.Product()
-                            {
-                                CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "SAR",
-                                EndDateTime = product?.EndDate.ToWSCFormat(),
-                                Name = product.Name,
-                                ProductCode = product.ProductCode,
-                                ProductId = product.ProductId,
-                                StartDateTime = product?.StartDate.ToWSCFormat(),
-                                StatusDesc = product.StatusId.ToString(),
-                                StatusId = (int)product.StatusId,
-                                VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
-                                WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
-                                ProcessRestriction = product?.ProcessRestriction,
-                                ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
-                                CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
-                                CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
-                            };
-                            foreach (var item in product.ProductPaymentMethods)
-                            {
-                                ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
-                            }
-                            productListResult.Add(ProductResult);
+                            CustomerProfile = product?.INProfile?.CustomerProfile,
+                            CurrencyDesc = "SAR",
+                            EndDateTime = product?.EndDate.ToWSCFormat(),
+                            Name = product.Name,
+                            ProductCode = product.ProductCode,
+                            ProductId = product.ProductId,
+                            StartDateTime = product?.StartDate.ToWSCFormat(),
+                            StatusDesc = product.StatusId.ToString(),
+                            StatusId = (int)product.StatusId,
+                            VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
+                            WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
+                            ProcessRestriction = product?.ProcessRestriction,
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
+                            CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
+                            CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
+                        };
+                        foreach (var item in product.ProductPaymentMethods)
+                        {
+                            productResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
                         }
                     }
+
+                    responseCode = ResponseCode.Success;
+                    return productResult;
                 }
-                return productListResult;
             }
         }
+
+        public List<DataContract.Product.Product> GetProductsByCategory(string productAttribute)
+        {
+            List<DataContract.Product.Product> productListResult = new List<DataContract.Product.Product>();
+            DataContract.Product.Product ProductResult = new DataContract.Product.Product();
+            using (POPlanServices client = new POPlanServices())
+            {
+                List<Core.ExternalProductAPIs.Product> productList = client.GetProductsByCategory(productAttribute);
+                if (productList != null && productList.Count > 0)
+                {
+                    foreach (var product in productList)
+                    {
+                        ProductResult = new DataContract.Product.Product()
+                        {
+                            CustomerProfile = product?.INProfile?.CustomerProfile,
+                            CurrencyDesc = "SAR",
+                            EndDateTime = product?.EndDate.ToWSCFormat(),
+                            Name = product.Name,
+                            ProductCode = product.ProductCode,
+                            ProductId = product.ProductId,
+                            StartDateTime = product?.StartDate.ToWSCFormat(),
+                            StatusDesc = product.StatusId.ToString(),
+                            StatusId = (int)product.StatusId,
+                            VanityLevel = product.INProfile?.VanityLevel ?? string.Empty,
+                            WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
+                            ProcessRestriction = product?.ProcessRestriction,
+                            ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
+                            CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
+                            CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
+                        };
+                        foreach (var item in product.ProductPaymentMethods)
+                        {
+                            ProductResult.ProductPaymentMethods.Add(new DataContract.Product.ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                        }
+                        productListResult.Add(ProductResult);
+                    }
+                }
+            }
+            return productListResult;
+        }
     }
+}
