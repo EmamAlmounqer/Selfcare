@@ -187,6 +187,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
             }
 
             verificationResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            
             return verificationResult;
         }
 
@@ -264,6 +265,11 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     {
                         transferResult.Response = (new ValidationMsg())[ResponseCode.VerificationCodeHasBeenExpired].Result;
                         return transferResult;
+                    }
+                    else
+                    {
+                        verficationTbl.Status = 0;
+                        db.SaveChanges();
                     }
                     var bookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.RegId == regId && p.ReservationStatus == 3 && p.BookingStatus == 1);
                     if (bookedNumber != null)

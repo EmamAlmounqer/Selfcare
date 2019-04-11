@@ -50,9 +50,9 @@ namespace LP.WSC.Micro.CheckEmail.API
 
             using (WSCEntities db = new WSCEntities())
             {
-                string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
-                string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
-                int FatherRegidInt = int.Parse(FatherRegid);
+                //string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
+                //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
+                //int FatherRegidInt = int.Parse(FatherRegid);
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
 
 
@@ -71,7 +71,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                         status = (new ValidationMsg())[ResponseCode.NotVerifiedEmaild].Result;
                     }
                     else if (!string.IsNullOrEmpty(user.Password) &&
-                        ((db.Booked_Numbers.Any(p => p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1))) || user.ProductCode == "1"))
+                        ((db.Booked_Numbers.Any(p => p.RegId == user.ID && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1))) ))
                     //|| db.Access.Any(p => p.RegID == user.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1)))
                     {
                         status = (new ValidationMsg())[ResponseCode.registeredEmail].Result;
@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.CheckEmail.API
                         }
                         else
                         {
-                            status = (new ValidationMsg())[ResponseCode.yourPasswordIsNotSet].Result;
+                            status = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
                         }
 
                     }

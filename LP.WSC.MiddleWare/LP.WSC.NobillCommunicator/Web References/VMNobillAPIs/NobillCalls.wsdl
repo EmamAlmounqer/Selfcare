@@ -9726,10 +9726,10 @@
   </wsdl:binding>
   <wsdl:service name="NobillCalls">
     <wsdl:port name="NobillCallsSoap" binding="tns:NobillCallsSoap">
-      <soap:address location="http://10.4.1.49/nobillproxy.digital/NobillCalls.asmx" />
+      <soap:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
     </wsdl:port>
     <wsdl:port name="NobillCallsSoap12" binding="tns:NobillCallsSoap12">
-      <soap12:address location="http://10.4.1.49/nobillproxy.digital/NobillCalls.asmx" />
+      <soap12:address location="http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

@@ -164,7 +164,7 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest Email);
         [OperationContract]
-        booleanResult CancelDelarRegistertion(string MSISDN);
+        booleanResult CancelDealerRegistertion(string MSISDN);
 
     }
 }

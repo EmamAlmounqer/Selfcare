@@ -46,7 +46,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             string Email = ClientContext.Instance["Email"].Trim();
             using (WSCEntities db = new WSCEntities())
             {
-               
+
                 string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                 string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 int FatherRegidInt = int.Parse(FatherRegid);
@@ -54,7 +54,8 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 var bookednumbersisactive = db.Booked_Numbers.FirstOrDefault(x => x.NumberBookingCode == bookingCode && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1);
                 Registration registrationTbl = db.Registration.OrderByDescending(p => p.ID).FirstOrDefault(x => x.ID == regId);
                 UserSelectedPlan userSelectedPlan = db.UserSelectedPlan.FirstOrDefault(x => x.RegId == regId);
-               if(bookingNumber==null) {
+                if (bookingNumber == null)
+                {
                     responseCode = 2;
                     return commitResult;
                 }
@@ -374,6 +375,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
 
         private void Commit(Booked_Numbers booked_numbers, WSCEntities db, out string MSISDN)
         {
+            List<Service> AvailableService = null;
             VanityLevels vanitylevels = new VanityLevels();
             vanitylevels = db.VanityLevels.FirstOrDefault(p => p.Id == booked_numbers.VanityLevelId);
             string commitPeriod = "";
@@ -383,8 +385,12 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             booked_numbers.BookingStatus = 0;
             booked_numbers.ReservationStatus = (int)ReservationType.commit;
             booked_numbers.BookingExpiryDate = commitexpiryDate;
-           // db.SaveChanges();
-
+            string data = null;
+            string voice_LCL = null;
+            string voice_INT = null;
+            string data_SOCIAL = null;
+            decimal totalamount = 0;
+           
             string notificationResponse = "8";
 
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
@@ -398,17 +404,58 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                         HttpClientContext.Add("ResponseCode", notificationResponse);
                 }
             }
-            HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-            //if (booked_numbers.ProductCode == "3")
-            //{
+            CustomerSubscriptionInfo customerSubscriptionInfo = new CustomerSubscriptionInfo();
+
+            using (PlanServiceClient client = new PlanServiceClient())
+            {
+
+                AvailableService = client.GetServices(new ServiceRequest { MSISDN = booked_numbers.BookedNumber,  ProductCode = int.Parse(booked_numbers.ProductCode), IncludeDisabledServices = true });
+                
+            }
+
+            var plantypes = db.PlanType.Where(x => x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT || x.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || x.ID == (int)LP.WSC.Core.Utilites.PlanType.DATA_SOCIAL).ToList();
            
-            //}
-            //if (!string.IsNullOrEmpty(WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]))
-            //    HttpClientContext.Add("uniqueDeviceId", WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]);
-            //else
-            //{
-            //    HttpClientContext.Add("uniqueDeviceId", booked_numbers.Registration.DeviceId);
-            //}
+
+                
+                foreach (var subscription in AvailableService)
+                {
+                    
+                    if (subscription.ServiceType.ToString() == "DATA")
+                    {
+                        data = subscription.Name;
+                    }
+                    else if (subscription.ServiceType.ToString() == "VOICE_INT")
+                    {
+                        voice_INT = subscription.Name;
+                    }
+                    else if (subscription.ServiceType.ToString() == "VOICE_LCL")
+                    {
+                        voice_LCL = subscription.Name;
+                    }
+                    else if (subscription.ServiceType.ToString() == "DATA_SOCIAL")
+                    {
+                        data_SOCIAL = subscription.Name;
+                    }
+
+                    totalamount = +subscription.CostVATExc;
+
+                }
+            
+
+           
+            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
+
+            HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+            HttpClientContext.Add("plans", param);
+
+
+
+
 
             LP.WSC.Core.CRMIntegration.CRMFlowStatusResponse CustomerData = new Core.CRMIntegration.CRMFlowStatusResponse();
             LP.WSC.Core.CRMIntegration.CRMWrapper.CRMFlowStatus(new LP.WSC.Core.CRMIntegration.CRMFlowStatusRequest() { contactid = booked_numbers.Registration.CustomerID, description = "Number Commited: " + booked_numbers.BookedNumber, customerjourneystatus = customerjourneystatus, customerjourneystatusdate = DateTime.Now.ToString("dd/MM/yyyy HH:mm:ss") });

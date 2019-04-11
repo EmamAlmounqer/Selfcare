@@ -13,7 +13,8 @@ using System.Net;
 
 using System.IO;
 using LP.WSC.Core.TaxInvoiceSystem;
-
+using static LP.WSC.Core.CRMIntegration.CRMEnums;
+using LP.WSC.Core.NotificationIntegration;
 
 namespace LP.WSC.Micro.UpdateEmail.API
 {
@@ -56,8 +57,38 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 }
                 else if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (p.IsActive || p.AccountStatus == (int)AccountStatus.Active)))
                 {
-                    responseCode = ResponseCode.ThisEmailIsAlreadyInUse;
-                    return false;
+                    var registration = db.Registration.FirstOrDefault(x => x.Email == newEmail);
+                    List<Booked_Numbers> bookednumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
+                    if (bookednumbers == null || bookednumbers.Count == 0)
+                    {
+                        CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = registration.CustomerID, AccountNo = registration.AccountNumber, Action_Level = (int)Action_Level.Account });
+                        if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                        {
+                            LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in UpdateEmail API , Email=" + registration.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                            responseCode = ResponseCode.thisEmailAlreadyExistInCRM;
+                            return false;
+                        }
+                        else
+                        {
+                            List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                            if (canceledNumbers != null || canceledNumbers.Count > 0)
+                            {
+                                foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                {
+                                    canceledNumber.Email = string.Empty;
+                                }
+                            }
+                            registration.Email = string.Empty;
+                            db.SaveChanges();
+
+                        }
+                    }
+                    else
+                    {
+                        responseCode = ResponseCode.ThisEmailIsAlreadyInUse;
+                        return false;
+                    }
+
                 }
                 else if (db.Registration.Any(p => p.Email.Equals(newEmail, StringComparison.CurrentCultureIgnoreCase) && (!p.IsActive)))
                 {
@@ -86,8 +117,8 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 #region --------- Save Update-Email-Request and Generate verficationCode ----------
 
                 string verficationCode = string.Empty;
-               // Verification existVerification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
-                DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Email == currentEmail && p.NewEmail== newEmail && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
+                // Verification existVerification = user.Verification.OrderByDescending(p => p.CodeDateTime).FirstOrDefault(p => p.ExpiryDate > DateTime.Now && p.Status == 1 && p.MonitoredProcessID == (int)MonitoredProcesses.UpdateEamil);
+                DataAccess.UpdateEmailRequest updateEmailRequest = user.UpdateEmailRequest.OrderByDescending(p => p.ID).FirstOrDefault(p => p.Email == currentEmail && p.NewEmail == newEmail && p.CodeExpiryDate > DateTime.Now && p.Registration.IsActive);
                 if (updateEmailRequest == null)
                 {
                     verficationCode = CommonUtilites.GeneratePin();
@@ -121,7 +152,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                 #region ---------Generate Deeplink & Notification Parameters----------
 
-               //DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
+                //DeepLinkingGeneration deepLinkingGeneration = new DeepLinkingGeneration();
                 //List<@params> param = new List<@params>();
                 //param.Add(new @params { key = "email", value = user.Email });
                 //param.Add(new @params { key = "code", value = verficationCode });
@@ -150,6 +181,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
             Core.Integration.CAS_ServicesIntegration CAS = new Core.Integration.CAS_ServicesIntegration();
+            string notificationResponse = null;
             using (WSCEntities db = new WSCEntities())
             {
                 Registration user = db.Registration.OrderByDescending(p => p.DateTime).FirstOrDefault(p => p.Email == currentEmail);
@@ -207,7 +239,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                 #endregion ---------Validations----------
 
-                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
+                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit && p.IsPrimary == true);
 
                 #region ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
@@ -279,6 +311,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         parameterList.Add(new EventParam() { Name = "IsNewEmail", Value = "TRUE" });
                         parameterList.Add(new EventParam() { Name = "IsOldEmail", Value = "FALSE" });
                         parameterList.Add(new EventParam() { Name = "ScheduleTime", Value = "0.00:00:01" });
+                        parameterList.Add(new EventParam() { Name = "NewEmail", Value = updateEmailRequest.NewEmail });
                         notification.CallNotification("UpdateEmail/ConfirmUpdateEmail", updateEmailRequest.NewEmail, new PostEventData() { EventParam = parameterList }, "ConfirmUpdateEmail.NewEmail").GetAwaiter().GetResult();
                     }
 
@@ -352,6 +385,19 @@ namespace LP.WSC.Micro.UpdateEmail.API
                 }
 
                 #endregion ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
+
+
+               
+                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                    UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                    {
+                        Email = updateEmailRequest.NewEmail,
+                        MSISDN = new List<string>() { ActiveNumber.BookedNumber }
+                        ,
+                        OperationType = "SponsorUpdateEmail"
+                    }
+                        );
+
 
                 responseCode = ResponseCode.Success;
                 return true;

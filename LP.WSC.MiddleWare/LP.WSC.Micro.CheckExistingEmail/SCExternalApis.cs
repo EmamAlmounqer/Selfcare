@@ -3103,7 +3103,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public booleanResult CancelDelarRegistertion(string MSISDN)
+        public booleanResult CancelDealerRegistertion(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -3115,9 +3115,9 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.CancelDelarRegistertion(MSISDN);
+                    returnParam = opration.CancelDealerRegistertion(MSISDN);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ValidateAndRegisterFamily");
+                    audit.NotifyOutputParameters(outParam, "", "CancelDealerRegistertion");
                     return returnParam;
                 }
                 catch (FaultException ex)

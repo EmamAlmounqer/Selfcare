@@ -181,6 +181,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
             GetPreDefinedBundlesByProductCode getPreDefinedBundlesResponse = new GetPreDefinedBundlesByProductCode();
             getPreDefinedBundlesResponse.PreDefinedBundle = new List<PreDefinedBundle>();
             List<PreDefinedPlan> plans = null;
+            List<PredefinedPlan> PredefinedPlanService2 = new List<PredefinedPlan>();
             using (WSCEntities db = new WSCEntities())
             {
                 List<LP.WSC.DataAccess.PlanType> plantypes = db.PlanType.ToList();
@@ -217,7 +218,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                    
                     if (zonesIds_Int.Count > 0)
                     {
-                        List<PredefinedPlan> PredefinedPlanService2 = null;
+                       
 
                         foreach (int zonesId_int in zonesIds_Int)
                         {
@@ -229,7 +230,8 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                         }
 
                         if (PredefinedPlanService2 != null && PredefinedPlanService2.Count > 0)
-                        { PredefinedPlanService = PredefinedPlanService2; }
+                           
+                        { PredefinedPlanService = PredefinedPlanService2.GroupBy(x => x.Id).Select(y => y.First()).ToList(); }
                         //else
                         //{
                         //    responseCode1 = "100";

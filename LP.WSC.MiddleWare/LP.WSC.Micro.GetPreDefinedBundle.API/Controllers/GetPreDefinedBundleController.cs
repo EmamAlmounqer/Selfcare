@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, zonesIds);
+                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, zonesIds??null);
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCode");
                       //  return getPreDefinedBundlesResponse;

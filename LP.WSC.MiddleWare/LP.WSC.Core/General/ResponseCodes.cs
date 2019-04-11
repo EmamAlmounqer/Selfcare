@@ -2252,9 +2252,9 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7112")]
         SubscriptionTypeIsNotDigital,
 
-        [Description("There Is Plans For This Zons Id’s. ")]
+        [Description("There Is No Plans For This Zones Id’s. ")]
         [WSCEnumAttribute("-7113")]
-        ThereIsPlansForThisZonsIds,
+        ThereIsNoPlansForThisZonesIds,
 
     }
 

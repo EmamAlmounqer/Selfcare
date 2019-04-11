@@ -22,6 +22,7 @@ using System.Web.Script.Serialization;
 using Newtonsoft.Json;
 using LP.WSC.Core;
 using LP.WSC.Core.POPlanServices;
+using static LP.WSC.Core.CRMIntegration.CRMEnums;
 
 namespace LP.WSC.Micro.Family
 {
@@ -90,7 +91,7 @@ namespace LP.WSC.Micro.Family
                 commitResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (commitResult != null && responseCode == 15)
                 commitResult.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-           
+
             else if (commitResult != null && responseCode == 100)
                 return commitResult;
             else
@@ -117,14 +118,14 @@ namespace LP.WSC.Micro.Family
                     string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                     int FatherRegidInt = int.Parse(FatherRegid);
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt); // to get the crmId
-                    var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
+                                                                                                          // var checkEmail = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1); //check if the email exist
                     var checkEmailRegistration = db.Registration.FirstOrDefault(x => x.Email == Email);
                     POPlanServices cleint = new POPlanServices();
                     var prodact = cleint.GetProductByCode(Int32.Parse(FatherRegistration.ProductCode), out resultCode);
                     var Category = prodact.ProductAttributes.FirstOrDefault(x => x.Key == "ProductCategory" && x.Value == "Family");
                     List<Core.ExternalProductAPIs.Product> productList = new List<Core.ExternalProductAPIs.Product>();
                     Dictionary<string, string> customerDetails = new Dictionary<string, string>();
-                    string process= "family_new_email_onboarding";
+                    string process = "family_new_email_onboarding";
                     Dictionary<string, string> dicSelectorConfig = new Dictionary<string, string>();
                     dicSelectorConfig["OnBoardingSubflowName"] = process;
                     productList = cleint.SelectProducts(new Core.ExternalProductAPIs.CustomerParameters { ExtraData = dicSelectorConfig });
@@ -136,38 +137,52 @@ namespace LP.WSC.Micro.Family
 
                     if (Category == null)
                     {
-                        if (checkEmail != null || checkEmailRegistration != null)
+                        if (checkEmailRegistration != null)
                         {
+                            List<Booked_Numbers> bookednumber = db.Booked_Numbers.Where(x => x.RegId == checkEmailRegistration.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) && (x.BookingExpiryDate > DateTime.Now || x.BookingStatus == 1)).ToList();
+                            if (bookednumber == null || bookednumber.Count <= 0)
+                            {
+                                CleanupOnboardingActivationResponse DeleteCusomer = CRMWrapper.CleanupOnboardingActivation(new CleanupOnboardingActivationRequest() { contactid = checkEmailRegistration.CustomerID, AccountNo = checkEmailRegistration.AccountNumber, Action_Level = (int)Action_Level.Account });
+                                if (DeleteCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || DeleteCusomer.Data == null || string.IsNullOrEmpty(DeleteCusomer.Data.ContactID))
+                                {
+                                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-CleanupOnboardingActivation, in RegisterByMSISDN API , Email=" + checkEmailRegistration.Email, "ErrorCode: " + DeleteCusomer.StatusCode + " message: " + DeleteCusomer.Status, DeleteCusomer.Data);
+                                    result.Response = validationMsg[ResponseCode.thisEmailAlreadyExistInCRM].Result;
+                                    return result;
+                                }
+                                else
+                                {
+
+                                    List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == checkEmailRegistration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial) ).ToList();
+                                    foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                                    {
+                                        canceledNumber.Email = string.Empty;
+                                       
+                                    }
+
+                                    checkEmailRegistration.Email = string.Empty;
+                                    db.SaveChanges();
+                                }
 
 
+                            }
+                            else
+                            {
 
-                            //if this email exist and the product code is two and he has no coomit numbr we can use 
-
-                            //if ((!db.Booked_Numbers.Any(p => p.RegId == checkEmail.ID && p.ReservationStatus == (int)ReservationType.commit && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1) && p.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
-                            //|| !db.Access.Any(p => p.RegID == checkEmail.ID && p.Booked_Numbers.ReservationStatus == (int)ReservationType.commit && (p.Booked_Numbers.BookingExpiryDate > DateTime.Now || p.Booked_Numbers.BookingStatus == 1) && p.Booked_Numbers.ProductCode == familyProduct && p.Registration.ProductCode == familyProduct))
-                            //{
-                            //    checkEmail.ProductCode = productList.FirstOrDefault().ProductCode.ToString();
-                            //    checkEmail.Email = Email;
-                            //    checkEmail.Registration.CustomerID = FatherRegistration.CustomerID;
-                            //    db.Registration.Add(reg);
-                            //}
-
-                            result.Response = validationMsg[ResponseCode.registeredEmail].Result;
-                            return result;
-
-
+                                result.Response = validationMsg[ResponseCode.registeredEmail].Result;
+                                return result;
+                            }
 
                         }
 
                         else
                         {
 
-                            if (!regUtil.IsValidEmail(Email))
-                            {
-                                result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                                //logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
-                                return result;
-                            }
+                            //if (!regUtil.IsValidEmail(Email))
+                            //{
+                            //    result.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                            //    logindata.Response = validationMsg[ResponseCode.InvalidEmail].Result;
+                            //    return result;
+                            //}
 
                             if (!regUtil.IsValidEmail(Email))
                             {
@@ -227,9 +242,6 @@ namespace LP.WSC.Micro.Family
                                 }
                                 else
                                 {
-
-
-
 
                                     reg.Email = Email;
                                     reg.AcountStatus = (int)StatusCode.RegisteredInWSC;
@@ -598,7 +610,7 @@ namespace LP.WSC.Micro.Family
 
                             else
                             {
-                                
+
                                 result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;
 
                             }
@@ -684,13 +696,13 @@ namespace LP.WSC.Micro.Family
                                 }
                             }
 
-                            var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == msisdn1 && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg==true))).ToList();
+                            var bookedNumber = db.Booked_Numbers.Where(z => z.BookedNumber == msisdn1 && z.RegId == regId && (z.ReservationStatus == (int)ReservationType.initial || z.ReservationStatus == (int)ReservationType.InitialToChangeNumber || (z.ReservationStatus == (int)ReservationType.commit && z.IsDealerReg == true))).ToList();
                             int responseCode = -1;
                             bool isNumberReserved = false;
                             foreach (var number in bookedNumber)
                             {
                                 Booked_Numbers MNPNumber = db.Booked_Numbers.FirstOrDefault(p => p.MNPReferenceId == number.ID);
-                                if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(userEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId ))
+                                if ((number.ReservationStatus == (int)ReservationType.initial || number.ReservationStatus == (int)ReservationType.InitialToChangeNumber) || (number.ReservationStatus == (int)ReservationType.commit && number.IsDealerReg == true) && (number.Registration.Email.Equals(userEmail.Email, StringComparison.CurrentCultureIgnoreCase) || number.RegId == regId))
                                 {
                                     responseCode = NumberBookingAPIs.UnReserveNumber(msisdn);
                                     if (responseCode == 0)

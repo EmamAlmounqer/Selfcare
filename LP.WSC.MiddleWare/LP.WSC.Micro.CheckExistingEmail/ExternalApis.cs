@@ -4200,7 +4200,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public booleanResult CancelDelarRegistertion(string MSISDN, out int responseCode)
+        public booleanResult CancelDealerRegistertion(string MSISDN, out int responseCode)
         {
             booleanResult cancelDelarRegistertion = new booleanResult();
             using (WSCEntities db = new WSCEntities())
@@ -4214,16 +4214,16 @@ namespace LP.WSC.Micro.ExternalApis
                     {
                         BookedNumber.ReservationStatus = (int)ReservationType.cancel;
                         BookedNumber.CancelReservationTime = DateTime.Now;
-                        db.SaveChanges();
                         var registration = db.Registration.FirstOrDefault(x => x.ID == BookedNumber.RegId && x.IsDealerReg == true);
 
                         if (registration != null)
                         {
                             registration.Email = "";
-                            db.SaveChanges();
+                           
                         }
-                        
-                       
+
+                        db.SaveChanges();
+
                     }
 
                 }

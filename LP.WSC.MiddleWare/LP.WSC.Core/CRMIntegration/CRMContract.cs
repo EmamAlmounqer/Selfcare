@@ -25,6 +25,12 @@ namespace LP.WSC.Core.CRMIntegration
             Success = 10001,
             Failed = 20001
         }
+
+        public enum Action_Level
+        {
+            Contact = 1,
+            Account = 2
+        }
     }
 
     public class AddCustomerResponse
@@ -432,6 +438,28 @@ namespace LP.WSC.Core.CRMIntegration
     public class AccountData
     {
         public string AccountNo { get; set; }
+    }
+
+    public class CleanupOnboardingActivationRequest
+    {
+        public string contactid { get; set; }
+        public string AccountNo { get; set; }
+        public int Action_Level { get; set; }
+        
+
+    }
+
+    public class CleanupOnboardingActivationResponse
+    {
+        public CleanupOnboardingAccountData Data { get; set; }
+        public int Status { get; set; }
+        public int StatusCode { get; set; }
+
+    }
+
+    public class CleanupOnboardingAccountData
+    {
+        public string ContactID { get; set; }
     }
 
 }

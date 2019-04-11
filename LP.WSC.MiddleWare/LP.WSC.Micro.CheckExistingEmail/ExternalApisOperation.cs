@@ -1034,12 +1034,12 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        public booleanResult CancelDelarRegistertion(string MSISDN)
+        public booleanResult CancelDealerRegistertion(string MSISDN)
         {
             booleanResult booleanResultobj = new booleanResult();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            booleanResultobj = ExternalApisObj.CancelDelarRegistertion(MSISDN, out responseCode);
+            booleanResultobj = ExternalApisObj.CancelDealerRegistertion(MSISDN, out responseCode);
             if (responseCode == 0)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;

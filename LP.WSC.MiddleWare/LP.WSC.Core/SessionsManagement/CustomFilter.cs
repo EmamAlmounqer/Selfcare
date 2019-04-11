@@ -481,6 +481,9 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VerficationCode")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VerficationCode", Value = HttpClientContext.Get("VerficationCode") });
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("App_Lang")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "App_Lang", Value = HttpClientContext.Get("App_Lang") });
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RequestTopUP")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("RequestTopUP"));
 
@@ -499,7 +502,10 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Transfer")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("Transfer"));
-                    
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("plans")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("plans"));
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");
