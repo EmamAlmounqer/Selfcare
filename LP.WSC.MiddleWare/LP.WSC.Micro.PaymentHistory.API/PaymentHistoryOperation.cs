@@ -523,8 +523,13 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             }
             //Get the customer email
+            DateTime FromDate1 = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(fromDate));
+            DateTime ToDate1 = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
             accountStatementData.Email = ClientContext.Instance["Email"];
             accountStatementData.MSISDN = MSISDN;
+            accountStatementData.StartDate = FromDate1; 
+            accountStatementData.EndDate = ToDate1;
+           
             //Call PDF generation service
             using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
             {

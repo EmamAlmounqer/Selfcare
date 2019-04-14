@@ -313,7 +313,7 @@ namespace DeliveryService
 
             BaseCourier deliveryAPIs = CourierFactory.GetInstance(bookingId);
             //TODO: Shahror to return the cancellation call when we have more drivers from careem side 
-            ResponseResult result = new ResponseResult { code = "8", message = "Success" };//deliveryAPIs.BookingCancellation(bookingId, regId);
+            ResponseResult result = deliveryAPIs.BookingCancellation(bookingId, regId);
             if (string.IsNullOrEmpty(result.code))
             {
                 UpdateDeliveryRequest(bookingId, cancellationReason);

@@ -386,15 +386,13 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                 #endregion ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
-
-               
                     NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                     UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
                     {
                         Email = updateEmailRequest.NewEmail,
                         MSISDN = new List<string>() { ActiveNumber.BookedNumber }
                         ,
-                        OperationType = "SponsorUpdateEmail"
+                        OperationType = "UPDATEEMAIL"
                     }
                         );
 

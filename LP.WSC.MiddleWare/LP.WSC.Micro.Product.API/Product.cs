@@ -26,36 +26,6 @@ namespace LP.WSC.Micro.Product.API
             using (POPlanServices client = new POPlanServices())
             {
                 Core.ExternalProductAPIs.Product product = client.GetProductById(productId);
-                int regId = -1;
-                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
-                {
-                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                    Registration registration = new Registration();
-                    using (WSCEntities db = new WSCEntities())
-                    {
-                        db.Registration.FirstOrDefault(x => x.ID == regId);
-                    }
-
-                    if (registration != null)
-                    {
-                        List<string> productResctrections = product?.ProcessRestriction;
-                        List<string> OverridedRestrections = new List<string>();
-                        List<string> ProcessRestrectionsWhiteListedEmails = ConfigurationManager.AppSettings["ProcessRestrectionsWhiteListedEmails"].Split(',').ToList();
-
-                        if (productResctrections != null)
-                        {
-                            foreach (string process in ProcessRestrectionsWhiteListedEmails)
-                            {
-                                string restrection = process.Split('|')[0];
-                                List<string> WhiteListedEmails = process.Split('|')[1].Split(':').ToList();
-
-                                if (productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email))
-                                    productResctrections.Remove(restrection);
-                            }
-                        }
-                    }
-                }
-
                 if (product != null)
                 {
                     ProductResult = new DataContract.Product.Product()
