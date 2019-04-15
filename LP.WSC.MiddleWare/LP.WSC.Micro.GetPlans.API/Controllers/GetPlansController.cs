@@ -93,11 +93,11 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
         }
         [Route("Plans")]
         [HttpGet]
-        public AvailablePlansResponse Plans(string MSISDN, string serviceTypes, bool includeVanityPlan)
+        public AvailablePlansResponse Plans(string MSISDN, string serviceTypes, bool includeVanityPlan, string zonesIds)
         {
 
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan } };
+            var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "serviceTypes", serviceTypes }, { "includeVanityPlan", includeVanityPlan }, { "zonesIds", zonesIds ?? null } };
 
 
             AvailablePlansResponse returnParam = new AvailablePlansResponse();
@@ -108,7 +108,7 @@ namespace LP.WSC.Micro.GetPlans.API.Controllers
                 {
                     using (GetPlansOperation opration = new GetPlansOperation())
                     {
-                        returnParam = opration.GetAvailablePlans(MSISDN, serviceTypes, includeVanityPlan);
+                        returnParam = opration.GetAvailablePlans(MSISDN, serviceTypes, includeVanityPlan, zonesIds ?? null);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "GetAvailablePlans");
                         //return returnParam;

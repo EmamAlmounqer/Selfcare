@@ -2758,10 +2758,10 @@ namespace LP.WSC.Micro.ExternalApis
                     if (NotificationId.ToLower() == "Wallet_Usage".ToLower())
                     {
                         // get the trigger balance
-                        decimal triggerBalance = 0.0M;
-                        if (Parameters.ContainsKey("RemainingBalance"))
+                        int triggerBalance = 0;
+                        if (Parameters.ContainsKey("BalanceBelow"))
                         {
-                            decimal.TryParse(Parameters["RemainingBalance"], out triggerBalance);
+                            int.TryParse(Parameters["BalanceBelow"], out triggerBalance);
                         }
 
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("OperationName", NotificationId);
@@ -2797,7 +2797,7 @@ namespace LP.WSC.Micro.ExternalApis
                                 //check if the customer set auto recharge setting
                                 itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == bookedNumber.RegId);
                             }
-                            switch ((int)triggerBalance)
+                            switch (triggerBalance)
                             {
                                 case 10:
 
@@ -2833,19 +2833,20 @@ namespace LP.WSC.Micro.ExternalApis
 
                                 case 20:
 
-                                    if (itemThreshold != null && userCreditCardDetails != null)
-                                    {
-                                        if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
-                                        {
-                                            // send doesn't support offline notification (DKN-69)
-                                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{((int)triggerBalance).ToString()}SAR");
-                                        }
-                                    }
+                                    //if (itemThreshold != null && userCreditCardDetails != null)
+                                    //{
+                                    //    if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
+                                    //    {
+                                    //        // send doesn't support offline notification (DKN-69)
+                                    //        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{(triggerBalance).ToString()}SAR");
+                                    //    }
+                                    //}
+                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "20SAR");
 
                                     break;
                                 default:
                                     // bs send  notification 
-                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{((int)triggerBalance).ToString()}SAR");
+                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{(triggerBalance).ToString()}SAR");
                                     break;
                             }
                         }
@@ -3103,7 +3104,7 @@ namespace LP.WSC.Micro.ExternalApis
             }
         }
 
-        public booleanResult CancelDelarRegistertion(string MSISDN)
+        public booleanResult CancelDealerRegistertion(string MSISDN)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> {
@@ -3115,9 +3116,9 @@ namespace LP.WSC.Micro.ExternalApis
                 try
                 {
                     ExternalApisOperation opration = new ExternalApisOperation();
-                    returnParam = opration.CancelDelarRegistertion(MSISDN);
+                    returnParam = opration.CancelDealerRegistertion(MSISDN);
                     outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "ValidateAndRegisterFamily");
+                    audit.NotifyOutputParameters(outParam, "", "CancelDealerRegistertion");
                     return returnParam;
                 }
                 catch (FaultException ex)

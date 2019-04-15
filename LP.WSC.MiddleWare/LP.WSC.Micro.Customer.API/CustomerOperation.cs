@@ -143,21 +143,21 @@ namespace LP.WSC.Micro.Customer.API
             {
                 MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
             }
-           
+
             int customerDetails = NobillCustomerDetails.GetCustomerData(MSISDN, out customerDataDetails);
-                        if (customerDetails != 0)
-                           {
-               
+            if (customerDetails != 0)
+            {
+
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
-                                return Response;
-                
-                            }
-           Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                       return Response;
-           
-           
-           
-           
-                   }
+                return Response;
+
+            }
+            Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Response;
+
+
+
+
+        }
     }
 }

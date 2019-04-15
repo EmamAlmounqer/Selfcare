@@ -610,6 +610,44 @@ namespace LP.WSC.Core.CRMIntegration
             }
             return oUpdateSubscriptionResponse;
         }
+
+        public static CleanupOnboardingActivationResponse CleanupOnboardingActivation(CleanupOnboardingActivationRequest oDeleteAccounts)
+        {
+            CleanupOnboardingActivationResponse oCleanupOnboardingActivationResponse = new CleanupOnboardingActivationResponse();
+            HttpClient client = new HttpClient(new CRMHandler());
+            try
+            {
+                client.BaseAddress = new Uri(_baseAddress);
+                client.DefaultRequestHeaders.Accept.Clear();
+                client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));//ACCEPT HEADER
+                HttpRequestMessage request = new HttpRequestMessage(HttpMethod.Post, "crmservice/CleanupOnboardingActivation");
+
+                var JsonObjDMSDocument = JsonConvert.SerializeObject(oDeleteAccounts);
+                request.Content = new StringContent(JsonObjDMSDocument, Encoding.UTF8, "application/json");//CONTENT-TYPE HEADER
+
+                HttpResponseMessage response = Task.Run(() => client.SendAsync(request)).Result;
+                if (response.IsSuccessStatusCode)
+                {
+                    var result = response.Content.ReadAsStringAsync().Result;
+                    oCleanupOnboardingActivationResponse = JsonConvert.DeserializeObject<CleanupOnboardingActivationResponse>(result);
+                }
+                else
+                {
+                    PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, string.Empty, response.StatusCode.ToString(), response.ReasonPhrase, Utilites.CommonUtilites.getRegId());
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "StatusCode: " + response.StatusCode);
+                }
+                if (oCleanupOnboardingActivationResponse.StatusCode != (int)LP.WSC.Core.CRMIntegration.CRMEnums.CRM_Response.Success)
+                {
+                    LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "ErrorCode: " + oCleanupOnboardingActivationResponse.StatusCode + " message: " + oCleanupOnboardingActivationResponse.Status);
+                }
+            }
+            catch (Exception ex)
+            {
+                PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel.CRM, SendEmailPRTGAndCriticalError.IntegrationAPIName.CRM_RoamingDataPlans, SendEmailPRTGAndCriticalError.Type.criticalError, ex.ToString(), string.Empty, string.Empty, Utilites.CommonUtilites.getRegId());
+                LP.WSC.Core.Logs.Logs.IntegrationError("CRM-DeactivateSIM", "ex: " + ex);
+            }
+            return oCleanupOnboardingActivationResponse;
+        }
     }
 
     public class CRMHandler : HttpClientHandler

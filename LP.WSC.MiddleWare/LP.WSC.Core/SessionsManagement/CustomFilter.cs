@@ -24,7 +24,7 @@ namespace LP.WSC.Core.SessionsManagement
 
         private string NotificationURL = System.Configuration.ConfigurationManager.AppSettings["NotificationURL"] ?? "http://10.4.1.41/LP.Virgin.NE.ExSystemAPI.UAT/";
 
-        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,RegisterByMSISDN,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment";
+        private string NotificationAPIs = System.Configuration.ConfigurationManager.AppSettings["NotificationAPIs"] ?? "ResetPasswordOTP,Reservation,Set,commitReservation,ResetPasswordEmail,Register,Change,SaveSelectedPreDefinedBundle,GetAvailableNumbers,SaveSelectedPreDefinedBundle,SaveSelectedPlans,RegisterCCWVerifyPayFort,UpdateSavedMNP,ScheduleAccountTermination,Request,MSISDN,ResetPasswordOTP,HandleSRETrigger,ValidateVerificationCode,RegisterByMSISDN,SendOTP,MSISDNWithOTP,Cancel,DeliverSIMNow,RequestTopUP,LostSim,DeactivateSIM,PDF,RechargeFromOtherCard,RechargeOnlinePayment,RandomConfirmation";
 
         public override void OnActionExecuting(System.Web.Http.Controllers.HttpActionContext filterContext)
         {
@@ -481,6 +481,9 @@ namespace LP.WSC.Core.SessionsManagement
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("VerficationCode")))
                         postEventData.EventParam.Add(new EventParam() { Name = "VerficationCode", Value = HttpClientContext.Get("VerficationCode") });
 
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("App_Lang")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "App_Lang", Value = HttpClientContext.Get("App_Lang") });
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("RequestTopUP")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("RequestTopUP"));
 
@@ -499,7 +502,10 @@ namespace LP.WSC.Core.SessionsManagement
 
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("Transfer")))
                         postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("Transfer"));
-                    
+
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("plans")))
+                        postEventData.EventParam.AddRange(HttpClientContext.GetObject<List<EventParam>>("plans"));
+
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                     {
                         ResponseCode = HttpClientContext.Get("ResponseCode");

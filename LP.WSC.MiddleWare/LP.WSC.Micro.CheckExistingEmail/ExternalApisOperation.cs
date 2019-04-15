@@ -882,14 +882,14 @@ namespace LP.WSC.Micro.ExternalApis
 
                         if (threshold != null && threshold.IsActive == 1)
                         {
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}.AutoTopup");
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }
 
                         else
                         {
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}.WithoutAutoTopup");
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
                             return Result;
                         }
@@ -1034,12 +1034,12 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
-        public booleanResult CancelDelarRegistertion(string MSISDN)
+        public booleanResult CancelDealerRegistertion(string MSISDN)
         {
             booleanResult booleanResultobj = new booleanResult();
             ExternalApis ExternalApisObj = new ExternalApis();
             int responseCode = -1;
-            booleanResultobj = ExternalApisObj.CancelDelarRegistertion(MSISDN, out responseCode);
+            booleanResultobj = ExternalApisObj.CancelDealerRegistertion(MSISDN, out responseCode);
             if (responseCode == 0)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;

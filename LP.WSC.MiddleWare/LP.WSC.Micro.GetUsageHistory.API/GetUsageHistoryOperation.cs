@@ -123,7 +123,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
 
-            request.MSISDN = "966570001122";
+            request.MSISDN = msisdn;
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 
@@ -789,7 +789,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-            request.MSISDN = "966570001122";
+            request.MSISDN = msisdn;
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 
@@ -982,7 +982,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-            request.MSISDN = "966570001122";
+            request.MSISDN = msisdn;
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
 

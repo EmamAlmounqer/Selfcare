@@ -72,6 +72,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public string ChargingType { get; set; }
         [DataMember]
         public string ResetDate { get; set; }
+        [DataMember]
+        public List<int> ZoneIDs { get; set; }
+
 
 
     }
@@ -124,6 +127,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int RenewalStatus { get; set; }
         [DataMember]
         public List<PackagePromotion> Promotions { get; set; }
+        //[DataMember]
+        //public string ChargingType { get; set; }
+        //[DataMember]
+        //public string Type { get; set; }
+        //[DataMember]
+        //public List<int> ZoneIDs { get; set; }
+	   
 
 
     }

@@ -30,6 +30,8 @@ namespace LP.WSC.Micro.DataContract.GetLookUps
         public string ISO_2Code { set; get; }
         [DataMember]
         public string ISO_3Code { set; get; }
+        [DataMember]
+        public List<int> ZoneIDs { set; get; }
 
     }
 
@@ -58,6 +60,29 @@ namespace LP.WSC.Micro.DataContract.GetLookUps
         public string LocalDateTime { set; get; }
         [DataMember]
         public string UTCDateTime { set; get; }
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetzonesResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<GetZones> Zones { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class GetZones
+    {
+        [DataMember]
+        public int ID { set; get; }
+        [DataMember]
+        public string Name { set; get; }
+        [DataMember]
+        public string Key { set; get; }
+        [DataMember]
+        public List<string> CountryCodes { set; get; }
 
     }
 

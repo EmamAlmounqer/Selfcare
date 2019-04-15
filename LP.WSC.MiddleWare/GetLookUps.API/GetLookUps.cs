@@ -16,43 +16,32 @@ namespace LP.WSC.Micro.GetLookUps.API
         private static int eventidnumberchangefee = Convert.ToInt32(ConfigurationManager.AppSettings["NobillEventId_NumberChangeFee"]);
         private static int NumberOfCancelDeliveryWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfCancelDeliveryWithoutFee"] ?? "5");
         private static int NumberOfChangeNumberWithoutFee = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["NumberOfChangeNumberWithoutFee"] ?? "10");
-        public List<GetCountry> GetCountry(string lang, out bool Result)
+        public List<GetCountry> GetCountry(out bool Result)
         {
-            using (WSCEntities db = new WSCEntities())
+            List<Core.ExternalProductAPIs.Country> Countries = new List<Core.ExternalProductAPIs.Country>();
+
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
-                var Country = db.Countries.ToList();
+                Countries = client.GetCountries(null);
+
                 GetCountry result = new GetCountry();
                 List<GetCountry> Countrydata = new List<GetCountry>();
-                if (lang == "ar")
-                {
-                    foreach (var item in Country)
-                    {
-                        result = new GetCountry()
-                        {
-                            CountryCode = "+" + item.CountryCode,
-                            CountryName = item.ArabicDescription,
-                            ISO_2Code = item.ISO_2,
-                            ISO_3Code = item.ISO_3
-                        };
-                        Countrydata.Add(result);
-                    }
-                }
-                else
-                {
-                    foreach (var item in Country)
-                    {
-                        result = new GetCountry()
-                        {
-                            CountryCode = "+" + item.CountryCode,
-                            CountryName = item.EnglishDescription,
-                            ISO_2Code = item.ISO_2,
-                            ISO_3Code = item.ISO_3
 
-                        };
-                        Countrydata.Add(result);
-                    }
 
+                foreach (var item in Countries)
+                {
+                    result = new GetCountry()
+                    {
+                        CountryCode = "+" + item.DialCode,
+                        CountryName = item.Name ,
+                        ISO_2Code = item.CountryCodeISO2,
+                        ISO_3Code = item.CountryCodeISO3,
+                        ZoneIDs = item.ZoneIds
+
+                    };
+                    Countrydata.Add(result);
                 }
+
                 Result = true;
                 return Countrydata;
             }
@@ -121,6 +110,35 @@ namespace LP.WSC.Micro.GetLookUps.API
                     LP.WSC.Core.Logs.Logs.CourierErrorLogs("GetLookUps-GetEventPaymentDetails", "Code=" + resultCode.ErrorCode + ",Message=" + resultCode.Message);
                     return "0";
                 }
+            }
+        }
+
+        public List<GetZones> GetZones(out bool Result)
+        {
+            List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
+            using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
+            {
+                zones = client.GetZones(null);
+
+                GetZones result = new GetZones();
+                List<GetZones> Zonesdata = new List<GetZones>();
+              
+                foreach (var item in zones)
+                {
+                    
+                    result = new GetZones()
+                    {
+                           ID = item.Id,
+                           Name = item.Name,
+                           Key= item.Key,
+                           CountryCodes = item.Countries.Select(x=>x.CountryCodeISO3).ToList()
+                      
+                    };
+                    Zonesdata.Add(result);
+                }
+
+                Result = true;
+                return Zonesdata;
             }
         }
     }

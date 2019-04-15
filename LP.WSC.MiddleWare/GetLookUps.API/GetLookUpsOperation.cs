@@ -10,12 +10,12 @@ namespace LP.WSC.Micro.GetLookUps.API
 {
     public class GetLookUpsOperation : OperationBase
     {
-        public GetCountryResponse GetCountry(string lang)
+        public GetCountryResponse GetCountry()
         {
             GetCountryResponse GetCountryResponseobj = new GetCountryResponse();
             bool Result;
             GetLookUps GetLookUpsobj = new GetLookUps();
-            GetCountryResponseobj.Country = GetLookUpsobj.GetCountry(lang, out Result);
+            GetCountryResponseobj.Country = GetLookUpsobj.GetCountry(out Result);
             if (Result)
             {
                 GetCountryResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -94,6 +94,26 @@ namespace LP.WSC.Micro.GetLookUps.API
             GetdeliveryCancellationFeesResponseobj = GetLookUpsobj.GetCurrentDateTime();
             GetdeliveryCancellationFeesResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return GetdeliveryCancellationFeesResponseobj;
+        }
+
+        public GetzonesResponse GetZones()
+        {
+            bool Result;
+            GetzonesResponse GetZonesResponseobj = new GetzonesResponse();
+            GetLookUps GetLookUpsobj = new GetLookUps();
+            GetZonesResponseobj.Zones = GetLookUpsobj.GetZones(out Result);
+
+            if (Result)
+            {
+                GetZonesResponseobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                return GetZonesResponseobj;
+            }
+            else
+            {
+                GetZonesResponseobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                return GetZonesResponseobj;
+            }
+
         }
     }
 }

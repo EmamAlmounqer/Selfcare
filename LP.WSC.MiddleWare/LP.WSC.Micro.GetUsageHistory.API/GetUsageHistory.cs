@@ -110,39 +110,39 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     if (item.eventTypeField == eEventType.call.ToString())
                     {
-                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
+                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.InternationalCall.ToString())
                     {
-                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
+                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.RoamingCall_In.ToString())
                     {
-                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
+                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.RoamingCall_Out.ToString())
                     {
-                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
+                        DataHistory.CallsHistory.Add(new GetCallHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, duration = Convert.ToInt32(item.durationField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.sms.ToString())
                     {
-                        DataHistory.SMSHistory.Add(new GetSMSHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
+                        DataHistory.SMSHistory.Add(new GetSMSHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.InternationalSMS.ToString())
                     {
-                        DataHistory.SMSHistory.Add(new GetSMSHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
+                        DataHistory.SMSHistory.Add(new GetSMSHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.RoamingSMS.ToString())
                     {
-                        DataHistory.SMSHistory.Add(new GetSMSHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
+                        DataHistory.SMSHistory.Add(new GetSMSHistory_Result() { amount = Convert.ToDecimal(item.amountField)/*, currency = item.currencyField,*/, localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.data.ToString())
                     {
-                        DataHistory.Data.Add(new GetDataUsage_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), usedquota = Convert.ToInt32(item.dataVolumeField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, serviceid = item.ServiceID, countertypename = item.CounterTypeName });
+                        DataHistory.Data.Add(new GetDataUsage_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), usedquota = Convert.ToInt32(item.dataVolumeField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, serviceid = item.ServiceID, countertypename = item.CounterTypeName });
                     }
                     else if (item.eventTypeField == eEventType.RoamingData.ToString())
                     {
-                        DataHistory.RoamData.Add(new GetRoamingDataUsage_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), usedquota = Convert.ToInt32(item.dataVolumeField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.SourceMSISDN, internalreferenceid = item.InternalReferenceId, serviceid = item.ServiceID, countertypename = item.CounterTypeName });
+                        DataHistory.RoamData.Add(new GetRoamingDataUsage_Result() { amount = Convert.ToDecimal(item.amountField), currency = item.currencyField, duration = Convert.ToInt32(item.durationField), usedquota = Convert.ToInt32(item.dataVolumeField), localtimestamp = Convert.ToDateTime(item.dateTimeOrdering), ano = item.phoneNumberField, internalreferenceid = item.InternalReferenceId, serviceid = item.ServiceID, countertypename = item.CounterTypeName });
                     }
                 }
                 return DataHistory;
@@ -159,7 +159,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         {
 
             //TODO: Aham to remove the following line on the time of provisioning integration
-            request.MSISDN = "966570001122";
+            //request.MSISDN = "966570001122";
             History DataHistory = new History();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
@@ -188,7 +188,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         public History_Details GetDWHData_Details(UserAccountHistoryRequest request, string type)
         {
             //TODO: Aham to remove the following line on the time of provisioning integration
-            request.MSISDN = "966570001122";
+             //request.MSISDN = "966570001122";
             History_Details DataHistory = new History_Details();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.RoamData = new List<GetRoamingDataUsage_Result>();

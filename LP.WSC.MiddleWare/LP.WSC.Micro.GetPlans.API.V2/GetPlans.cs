@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansResponse GetEnabledServices(string MSISDN, string serviceTypes, int regId, bool includeVanityPlan, out string responseCode)
+        public AvailablePlansResponse GetEnabledServices(string MSISDN, string serviceTypes, int regId, bool includeVanityPlan, string zonesIds, out string responseCode)
         {
             responseCode = "0";
             string phoneNumber = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -246,6 +246,8 @@ namespace LP.WSC.Micro.GetPlans.API
             ResultCode resultCode;
             ResultCode RecommendedPlansresultCode;
             List<Service> AvailableService = null;
+            List<Service> ServiceZonesIds = null;
+            List<Service> ServicesZonesIds = new List<Service>();
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -268,11 +270,67 @@ namespace LP.WSC.Micro.GetPlans.API
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                         AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         responseCode = resultCode.ErrorCode;
+                        if (!string.IsNullOrEmpty(zonesIds))
+                        {
+
+                            List<int> zonesIds_Int = zonesIds.Split(',').Select(p => int.Parse(p)).ToList();
+
+                            if (zonesIds_Int.Count > 0)
+                            {
+                                foreach (int zonesId_int in zonesIds_Int)
+                                {
+
+                                    ServiceZonesIds = AvailableService.Where(p => p.ZoneIds.Contains(zonesId_int)).ToList();
+                                    if (ServiceZonesIds != null && ServiceZonesIds.Count > 0)
+                                        ServicesZonesIds.AddRange(ServiceZonesIds);
+
+                                }
+
+                                if (ServiceZonesIds == null && ServiceZonesIds.Count < 0)
+                                {
+                                    responseCode = "100";
+                                    return result;
+                                }
+
+                                AvailableService = ServicesZonesIds.GroupBy(x => x.Id).Select(y => y.First()).ToList();
+
+                            }
+                        }
+
+
                     }
                     else
                     {
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         responseCode = resultCode.ErrorCode;
+
+                        if (!string.IsNullOrEmpty(zonesIds))
+                        {
+
+                            List<int> zonesIds_Int = zonesIds.Split(',').Select(p => int.Parse(p)).ToList();
+                            AvailableService = null;
+
+                            if (zonesIds_Int.Count > 0)
+                            {
+
+                                foreach (int zonesId_int in zonesIds_Int)
+                                {
+                                    ServiceZonesIds = AvailableService.Where(p => p.ZoneIds.Contains(zonesId_int)).ToList();
+                                    if (ServiceZonesIds != null && ServiceZonesIds.Count > 0)
+                                        ServicesZonesIds.AddRange(ServiceZonesIds);
+
+                                }
+
+                                if (AvailableService == null && AvailableService.Count < 0)
+                                {
+                                    responseCode = "100";
+                                    return result;
+                                }
+
+                                AvailableService = ServicesZonesIds.GroupBy(x => x.Id).Select(y => y.First()).ToList();
+
+                            }
+                        }
 
                     }
                     if (db.Booked_Numbers.Any(p => p.BookedNumber == phoneNumber && p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit))
@@ -329,6 +387,7 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
+                        purchasablePlan.ZoneIDs = service.ZoneIds;
                         plans.Add(purchasablePlan);
                     }
                     if (PlanRecommendationDate != DateTime.MinValue)
@@ -408,6 +467,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         purchasablePlan.VATPercentage = service.VATPercentage;
                         purchasablePlan.PriceVATExc = service.CostVATExc;
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
+                        purchasablePlan.ZoneIDs = service.ZoneIds;
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -469,6 +529,8 @@ namespace LP.WSC.Micro.GetPlans.API
             bool IsChangeBase = false;
             bool IsPlanPaused = false;
             string Code = string.Empty;
+            PurchasablePlan AvailablePlansZones = null;
+            PurchasablePlan AvailablePlans = null;
             List<PromotionBenefit> ListPromotion = new List<PromotionBenefit>();
             try
             {
@@ -554,6 +616,9 @@ namespace LP.WSC.Micro.GetPlans.API
                             }
                             foreach (var subscription in currentplan)
                             {
+                                if(availableAllPlans.AvailablePlans.Any(p => p.ID == subscription.CurrentServiceID)) { 
+                                 AvailablePlansZones = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.CurrentServiceID);
+                                }
                                 IsChangeBase = false;
                                 double Remaining = subscription.RemainingBalance;
                                 string RemainingUnit = string.Empty;
@@ -585,6 +650,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 }
                                 CurrentPlansObj.Add(new SubscribedPlan
                                 {
+
                                     ID = subscription.CurrentServiceID,
                                     SubscriptionID = subscription.Id,
                                     Name = subscription.ServiceNameEn,
@@ -601,7 +667,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                     PriceVATExc = subscription.ServiceCostVATExc,
                                     VATPercentage = subscription.VATPercentage,
                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType),
-                                    ResetDate = subscription.RenewalDate.ToWSCFormat()
+                                    ResetDate = subscription.RenewalDate.ToWSCFormat(),
+                                    ZoneIDs = AvailablePlansZones.ZoneIDs??null
+
 
 
                                 }
@@ -622,7 +690,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                         if (subscription.CurrentServiceID != subscription.FutureServiceID)
                                         {
                                             subscriptionPlan.NextRenew.ID = subscription.FutureServiceID;
-                                            var AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.FutureServiceID);
+                                            AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.FutureServiceID);
                                             subscriptionPlan.NextRenew.Name = AvailablePlans.Name;
                                             subscriptionPlan.NextRenew.Price = (float)AvailablePlans.Price;
                                             subscriptionPlan.NextRenew.Type = AvailablePlans.Type;
@@ -634,6 +702,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.PriceVATExc = AvailablePlans.PriceVATExc;
                                             subscriptionPlan.NextRenew.ChargingType = AvailablePlans.ChargingType;
                                             NextPlansList.Add(subscription.FutureServiceID);
+                                            subscriptionPlan.NextRenew.ZoneIDs = AvailablePlans.ZoneIDs;
 
                                         }
                                         else
@@ -653,6 +722,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 subscriptionPlan.NextRenew.Value = ConvertMillisecondsToMinutes(subscription.InitialBalance);
                                             }
+                                            if (availableAllPlans.AvailablePlans.Any(p => p.ID == subscription.CurrentServiceID))
+                                            {
+                                                AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.CurrentServiceID);
+                                            }
+                                            subscriptionPlan.NextRenew.ZoneIDs = AvailablePlans.ZoneIDs;
+
                                             NextPlansList.Add(subscription.CurrentServiceID);
                                         }
 

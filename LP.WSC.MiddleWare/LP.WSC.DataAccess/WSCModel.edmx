@@ -1423,6 +1423,9 @@ warning 6002: The table/view 'VMWSC.dbo.Province_BackUp' does not have a primary
           <Property Name="IconDowloadLink" Type="nvarchar" MaxLength="250" />
           <Property Name="Type" Type="nvarchar" MaxLength="50" />
           <Property Name="Priority" Type="int" />
+          <Property Name="Title_AR" Type="nvarchar" MaxLength="100" />
+          <Property Name="SubTitle_AR" Type="nvarchar" MaxLength="250" />
+          <Property Name="OtherText_AR" Type="nvarchar" MaxLength="250" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
           <Key>
@@ -2953,18 +2956,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
-        <Association Name="FK_ScUsersAccessInfo_SCModules">
-          <End Role="SCModules" Type="Self.SCModules" Multiplicity="0..1" />
-          <End Role="ScUsersAccessInfo" Type="Self.ScUsersAccessInfo" Multiplicity="*" />
-          <ReferentialConstraint>
-            <Principal Role="SCModules">
-              <PropertyRef Name="ID" />
-            </Principal>
-            <Dependent Role="ScUsersAccessInfo">
-              <PropertyRef Name="ModuleID" />
-            </Dependent>
-          </ReferentialConstraint>
-        </Association>
         <Association Name="FK_ServiceDeliveredLog_PaymentTransactions">
           <End Role="PaymentTransactions" Type="Self.PaymentTransactions" Multiplicity="0..1" />
           <End Role="ServiceDeliveredLog" Type="Self.ServiceDeliveredLog" Multiplicity="*" />
@@ -3918,10 +3909,6 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </AssociationSet>
           <AssociationSet Name="FK_ScUsersAccessInfo_SCChannels" Association="Self.FK_ScUsersAccessInfo_SCChannels">
             <End Role="SCChannels" EntitySet="SCChannels" />
-            <End Role="ScUsersAccessInfo" EntitySet="ScUsersAccessInfo" />
-          </AssociationSet>
-          <AssociationSet Name="FK_ScUsersAccessInfo_SCModules" Association="Self.FK_ScUsersAccessInfo_SCModules">
-            <End Role="SCModules" EntitySet="SCModules" />
             <End Role="ScUsersAccessInfo" EntitySet="ScUsersAccessInfo" />
           </AssociationSet>
           <AssociationSet Name="FK_ServiceDeliveredLog_PaymentTransactions" Association="Self.FK_ServiceDeliveredLog_PaymentTransactions">
@@ -5374,6 +5361,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Type" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
           <Property Name="Priority" Type="Int32" />
           <NavigationProperty Name="HomeScreenNotificationButton" Relationship="WSCModel.FK_HomeScreenNotificationButton_RegistrationHomeScreenNotification" FromRole="RegistrationHomeScreenNotification" ToRole="HomeScreenNotificationButton" />
+          <Property Name="Title_AR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+          <Property Name="SubTitle_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
+          <Property Name="OtherText_AR" Type="String" MaxLength="250" FixedLength="false" Unicode="true" />
         </EntityType>
         <EntityType Name="RegistrationLoginProvider">
           <Key>
@@ -9586,6 +9576,9 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySetMapping Name="RegistrationHomeScreenNotification">
             <EntityTypeMapping TypeName="WSCModel.RegistrationHomeScreenNotification">
               <MappingFragment StoreEntitySet="RegistrationHomeScreenNotification">
+                <ScalarProperty Name="OtherText_AR" ColumnName="OtherText_AR" />
+                <ScalarProperty Name="SubTitle_AR" ColumnName="SubTitle_AR" />
+                <ScalarProperty Name="Title_AR" ColumnName="Title_AR" />
                 <ScalarProperty Name="Priority" ColumnName="Priority" />
                 <ScalarProperty Name="Type" ColumnName="Type" />
                 <ScalarProperty Name="IconDowloadLink" ColumnName="IconDowloadLink" />

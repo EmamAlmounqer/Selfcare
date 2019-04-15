@@ -212,7 +212,7 @@ namespace LP.WSC.Micro.CreditTransfer.API.Controllers
                     {
                         boolResult = TransferOperation.Transfer(request);
                         outParam.Add("boolResult", boolResult);
-                        audit.NotifyOutputParameters(outParam, "", "Verification");
+                        audit.NotifyOutputParameters(outParam, "", "Transfer");
 
                     }
                 }

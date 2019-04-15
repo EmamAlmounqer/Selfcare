@@ -13,6 +13,8 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
 {
     public class ReserveNumbersOperation : OperationBase
     {
+        private string InitialReserveUsingdeviceIdPeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReserveUsingdeviceIdPeriod"];
+        private string InitialReservePeriod = System.Configuration.ConfigurationManager.AppSettings["InitialReservePeriod"];
         private string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
         public ReservationResponse Reservation(string MSISDN, string lang)
         {
@@ -274,5 +276,46 @@ namespace LP.WSC.Micro.NBO.ReserveNumbers.API
             Result.Response = (new ValidationMsg())[ResponseCode.UnkonwnError].Result;
             return Result;
         }
+
+
+        public booleanResult RandomConfirmation()
+        {
+            NumberBooking numberBookingObj = new NumberBooking();
+            string SessionId = (string)HttpClientContext.Get("APISessionId");
+            DateTime InitialexpiryDate = numberBookingObj.Intervalfun(InitialReservePeriod);
+            booleanResult Result = new booleanResult();
+            //try
+            //{
+            using (WSCEntities context = new WSCEntities())
+            {
+                string Regid = context.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == SessionId && x.APIKey == "RegId").APIValue;
+                int RegidInt = int.Parse(Regid);
+                var bookedNumber = context.Booked_Numbers.OrderByDescending(x => x.ReservationTime).FirstOrDefault(x => x.RegId == RegidInt && x.ReservationStatus == 1);
+                if (bookedNumber != null)
+                {
+                    bookedNumber.BookingExpiryDate = InitialexpiryDate;
+                    context.SaveChanges();
+                    HttpClientContext.Add("BookedNumber", bookedNumber.BookedNumber);
+                    HttpClientContext.Add("ResponseCode", "8");
+                }
+                else
+                {
+                    Result.Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result;
+                    return Result;
+                }
+            }
+
+            Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            return Result;
+            //}
+            //catch
+            //{
+
+            //    Result.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            //}
+            //return Result;
+
+        }
+
     }
 }

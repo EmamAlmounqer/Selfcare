@@ -34,6 +34,9 @@ namespace LP.WSC.DataAccess
         public string IconDowloadLink { get; set; }
         public string Type { get; set; }
         public Nullable<int> Priority { get; set; }
+        public string Title_AR { get; set; }
+        public string SubTitle_AR { get; set; }
+        public string OtherText_AR { get; set; }
     
         public virtual Registration Registration { get; set; }
         [System.Diagnostics.CodeAnalysis.SuppressMessage("Microsoft.Usage", "CA2227:CollectionPropertiesShouldBeReadOnly")]

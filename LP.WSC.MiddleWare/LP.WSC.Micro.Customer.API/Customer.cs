@@ -18,226 +18,226 @@ using System.Configuration;
 
 namespace LP.WSC.Micro.Customer.API
 {
-
-    public class Customer
-    {
-        private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
-        private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
-        public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
+    
+        public class Customer
         {
-
-            using (WSCEntities db = new WSCEntities())
+            private decimal MGMInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["MGMInitialValue"]);
+            private decimal RecurringInitialValue = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["RecurringInitialValue"]);
+            public void SaveVATDetails(string companyName, string companyAddress, string taxRegistrationNumber, int regId, out ResponseCode responseCode)
             {
-                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
-                if (registration != null)
+
+                using (WSCEntities db = new WSCEntities())
                 {
-                    string MSISDN = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
-                    if (!string.IsNullOrEmpty(MSISDN))
+                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regId && x.IsActive);
+                    if (registration != null)
                     {
-                        CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { VATDetails = new VATDetails { Address1 = companyAddress, CompanyName = companyName, TRN = taxRegistrationNumber }, contactid = registration.CustomerID });
-                        var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
-                        TaxInvoiceSystemWrapper.Customer(new Core.TaxInvoiceSystemIntegration.CustomerRequest { Address = companyAddress, CompanyName = companyName, CRMCustomerID = registration.CustomerID, Email = registration.Email, MSISDN = MSISDN, TRN = taxRegistrationNumber, Name = readCustomerObj?.Data?.firstname });
-                        responseCode = ResponseCode.Success;
+                        string MSISDN = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
+                        if (!string.IsNullOrEmpty(MSISDN))
+                        {
+                            CRMWrapper.UpdateCustomer(new UpdateCustomerRequest { VATDetails = new VATDetails { Address1 = companyAddress, CompanyName = companyName, TRN = taxRegistrationNumber }, contactid = registration.CustomerID });
+                            var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = registration.CustomerID });
+                            TaxInvoiceSystemWrapper.Customer(new Core.TaxInvoiceSystemIntegration.CustomerRequest { Address = companyAddress, CompanyName = companyName, CRMCustomerID = registration.CustomerID, Email = registration.Email, MSISDN = MSISDN, TRN = taxRegistrationNumber, Name = readCustomerObj?.Data?.firstname });
+                            responseCode = ResponseCode.Success;
+                        }
+                        else
+                        {
+                            responseCode = ResponseCode.PhoneNumberNotFound;
+                        }
                     }
                     else
                     {
-                        responseCode = ResponseCode.PhoneNumberNotFound;
+                        responseCode = ResponseCode.EmailIsNullOrEmpty;
                     }
                 }
-                else
-                {
-                    responseCode = ResponseCode.EmailIsNullOrEmpty;
-                }
+
             }
 
-        }
-
-        public List<string> GetCustomerNumbers(int regID, out ResponseCode responseCode)
-        {
-
-            List<string> numbers = new List<string>();
-            using (WSCEntities db = new WSCEntities())
+            public List<string> GetCustomerNumbers(int regID, out ResponseCode responseCode)
             {
-                CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+         
+            List<string> numbers = new List<string>();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
 
                 Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
                 string bookedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.commit && x.BookingStatus == 1)?.BookedNumber;
 
-                if (registration != null)
-                {
+                    if (registration != null)
+                    {
 
-
+                    
                     var numberList = cas_ServicesIntegration.GetRelatedMSISDNs(registration?.CustomerID);
-                    if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
-                    {
-                        numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
-                        foreach (var item in numberList.ActivatedSIMs)
+                        if (numberList != null && numberList.ActivatedSIMs?.Count > 0)
                         {
-                            if (item.MSISDN != bookedNumber)
-                                numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
-                        }
-                        responseCode = ResponseCode.Success;
-                        return numbers;
-                    }
-                    else
-                    {
-                        numbers.Add(bookedNumber);
-                        responseCode = ResponseCode.Success;
-                        return numbers;
-                    }
-                }
-                else
-                {
-                    responseCode = ResponseCode.EmailNotregistered;
-                    return numbers;
-                }
-
-            }
-
-
-        }
-
-        public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
-        {
-            TerminatedAccountMSISDNResponse response = new TerminatedAccountMSISDNResponse();
-            using (WSCEntities db = new WSCEntities())
-            {
-                CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
-                Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && !x.IsActive);
-                if (registration != null)
-                {
-                    string terminatedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.Termination)?.BookedNumber ?? string.Empty;
-                    if (!string.IsNullOrEmpty(terminatedNumber))
-                    {
-                        var customerNumberStatus = cas_ServicesIntegration.GetCustomerNumberStatus(terminatedNumber, registration.CustomerID);
-                        if (customerNumberStatus != null)
-                        {
-                            switch (customerNumberStatus.INNumberStatus)
+                            numbers.Add(bookedNumber.Remove(6, 3).Insert(6, "***"));
+                            foreach (var item in numberList.ActivatedSIMs)
                             {
-                                case INNumberStatus.ActiveWitSameAccount:
-                                case INNumberStatus.FrozenWitSameAccount:
-                                    response.MSISDN = terminatedNumber;
-                                    response.Status = DataContract.Customer.NumberStatus.Owned.ToString();
-                                    break;
-                                case INNumberStatus.Terminated:
-                                    var numberDetails = NumberBookingAPIs.GetNumberDetails(terminatedNumber);
-                                    if (numberDetails != null && numberDetails.Code == 0 && numberDetails?.Number?.BookingStatus == 1)
-                                    {
-                                        response.MSISDN = terminatedNumber;
-                                        response.Status = DataContract.Customer.NumberStatus.Available.ToString();
-                                    }
-                                    else
-                                    {
-                                        response.MSISDN = terminatedNumber;
-                                        response.Status = DataContract.Customer.NumberStatus.NotAvailable.ToString();
-                                    }
-
-                                    break;
-                                case INNumberStatus.ActivatedWithDifferentAccount:
-                                    response.MSISDN = terminatedNumber;
-                                    response.Status = DataContract.Customer.NumberStatus.NotAvailable.ToString();
-                                    break;
+                                if (item.MSISDN != bookedNumber)
+                                    numbers.Add(item.MSISDN.Remove(6, 3).Insert(6, "***"));
                             }
-                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return response;
+                            responseCode = ResponseCode.Success;
+                            return numbers;
                         }
                         else
                         {
-                            response.Response = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
-                            return response;
+                            numbers.Add(bookedNumber);
+                            responseCode = ResponseCode.Success;
+                            return numbers;
                         }
                     }
                     else
                     {
-                        response.MSISDN = string.Empty;
-                        response.Status = DataContract.Customer.NumberStatus.NotAvailable.ToString();
-                        response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        responseCode = ResponseCode.EmailNotregistered;
+                        return numbers;
+                    }
+
+                }
+
+
+            }
+
+            public TerminatedAccountMSISDNResponse GetTerminatedAccountMSISDN(string email)
+            {
+                TerminatedAccountMSISDNResponse response = new TerminatedAccountMSISDNResponse();
+                using (WSCEntities db = new WSCEntities())
+                {
+                    CAS_ServicesIntegration cas_ServicesIntegration = new CAS_ServicesIntegration();
+                    Registration registration = db.Registration.FirstOrDefault(x => x.Email == email && !x.IsActive);
+                    if (registration != null)
+                    {
+                        string terminatedNumber = registration.Booked_Numbers.FirstOrDefault(x => x.ReservationStatus == (int)ReservationType.Termination)?.BookedNumber ?? string.Empty;
+                        if (!string.IsNullOrEmpty(terminatedNumber))
+                        {
+                            var customerNumberStatus = cas_ServicesIntegration.GetCustomerNumberStatus(terminatedNumber, registration.CustomerID);
+                            if (customerNumberStatus != null)
+                            {
+                                switch (customerNumberStatus.INNumberStatus)
+                                {
+                                    case INNumberStatus.ActiveWitSameAccount:
+                                    case INNumberStatus.FrozenWitSameAccount:
+                                        response.MSISDN = terminatedNumber;
+                                        response.Status = DataContract.Customer.NumberStatus.Owned.ToString();
+                                        break;
+                                    case INNumberStatus.Terminated:
+                                        var numberDetails = NumberBookingAPIs.GetNumberDetails(terminatedNumber);
+                                        if (numberDetails != null && numberDetails.Code == 0 && numberDetails?.Number?.BookingStatus == 1)
+                                        {
+                                            response.MSISDN = terminatedNumber;
+                                            response.Status = DataContract.Customer.NumberStatus.Available.ToString();
+                                        }
+                                        else
+                                        {
+                                            response.MSISDN = terminatedNumber;
+                                            response.Status = DataContract.Customer.NumberStatus.NotAvailable.ToString();
+                                        }
+
+                                        break;
+                                    case INNumberStatus.ActivatedWithDifferentAccount:
+                                        response.MSISDN = terminatedNumber;
+                                        response.Status = DataContract.Customer.NumberStatus.NotAvailable.ToString();
+                                        break;
+                                }
+                                response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                                return response;
+                            }
+                            else
+                            {
+                                response.Response = (new ValidationMsg())[ResponseCode.GeneralErrorFromCAS].Result;
+                                return response;
+                            }
+                        }
+                        else
+                        {
+                            response.MSISDN = string.Empty;
+                            response.Status = DataContract.Customer.NumberStatus.NotAvailable.ToString();
+                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                            return response;
+                        }
+
+                    }
+                    else
+                    {
+                        response.Response = (new ValidationMsg())[ResponseCode.ThisAccountIsNotTerminated].Result;
                         return response;
                     }
 
                 }
-                else
-                {
-                    response.Response = (new ValidationMsg())[ResponseCode.ThisAccountIsNotTerminated].Result;
-                    return response;
-                }
-
             }
-        }
 
-        public List<DataContract.Customer.Promotion> GetCustomerPromotions(string MSISDN, int regID, out ResponseCode responseCode)
-        {
-            List<DataContract.Customer.Promotion> promotions = new List<DataContract.Customer.Promotion>();
-            using (WSCEntities db = new WSCEntities())
+            public List<DataContract.Customer.Promotion> GetCustomerPromotions(string MSISDN, int regID, out ResponseCode responseCode)
             {
-                ResultCode resultCode;
-                MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
-                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
-                if (registration != null)
+                List<DataContract.Customer.Promotion> promotions = new List<DataContract.Customer.Promotion>();
+                using (WSCEntities db = new WSCEntities())
                 {
-                    string Number = registration.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN)?.BookedNumber ?? MSISDN;
-                    if (!string.IsNullOrEmpty(Number))
+                    ResultCode resultCode;
+                    MSISDN = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
+                    Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID && x.IsActive);
+                    if (registration != null)
                     {
-                        List<PromotionBenefit> scheduledCustomerPromotion;
-                        using (POPlanServices client = new POPlanServices())
+                        string Number = registration.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN)?.BookedNumber ?? MSISDN;
+                        if (!string.IsNullOrEmpty(Number))
                         {
-                            scheduledCustomerPromotion = client.GetScheduledCustomerPromotion(Number, out resultCode);
-                            if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
+                            List<PromotionBenefit> scheduledCustomerPromotion;
+                            using (POPlanServices client = new POPlanServices())
                             {
-                                if (scheduledCustomerPromotion != null && scheduledCustomerPromotion?.Count > 0)
+                                scheduledCustomerPromotion = client.GetScheduledCustomerPromotion(Number, out resultCode);
+                                if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                                 {
-                                    foreach (var item in scheduledCustomerPromotion)
+                                    if (scheduledCustomerPromotion != null && scheduledCustomerPromotion?.Count > 0)
                                     {
-                                        if (item.IsAllowed)
+                                        foreach (var item in scheduledCustomerPromotion)
                                         {
-                                            if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.MGM)
-                                                promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
-                                            else if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.RecurringData)
-                                                promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
-                                            else
-                                                promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = item.Name, Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                            if (item.IsAllowed)
+                                            {
+                                                if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.MGM)
+                                                    promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.MGM.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                                else if (item.PromotionId == (int)DataContract.Customer.PromoDiscountType.RecurringData)
+                                                    promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = CustomerPromotionTypes.RecurringData.ToString(), Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                                else
+                                                    promotions.Add(new DataContract.Customer.Promotion { Category = item.SchedulingType.ToString(), Description = item.SchedulingType.ToString(), Priority = item.Priority, Type = item.Name, Value = GetPlanById(item.FreeServiceId)?.InitialValue.ToString() });
+                                            }
                                         }
                                     }
                                 }
-                            }
 
+                            }
                         }
                     }
-                }
-                responseCode = ResponseCode.Success;
-                return promotions;
+                    responseCode = ResponseCode.Success;
+                    return promotions;
 
-            }
-        }
-
-        public void SaveCustomerProduct(string productCode, int regID, out ResponseCode responseCode)
-        {
-            using (WSCEntities db = new WSCEntities())
-            {
-                Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
-                if (registration != null)
-                {
-                    registration.ProductCode = productCode;
-                    db.SaveChanges();
                 }
-                responseCode = ResponseCode.Success;
             }
-        }
-        public Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
-        {
-            Product ProductResult = new Product();
-            Core.POPlanServices.ResultCode resultCode;
-            using (POPlanServices client = new POPlanServices())
+
+            public void SaveCustomerProduct(string productCode, int regID, out ResponseCode responseCode)
             {
                 using (WSCEntities db = new WSCEntities())
                 {
                     Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
-                    if (registration != null && registration.ProductCode != null)
+                    if (registration != null)
                     {
-                        Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
-
-                        if (product != null)
+                        registration.ProductCode = productCode;
+                        db.SaveChanges();
+                    }
+                    responseCode = ResponseCode.Success;
+                }
+            }
+            public Product GetCustomerSavedProduct(int regID, out ResponseCode responseCode)
+            {
+                Product ProductResult = new Product();
+                Core.POPlanServices.ResultCode resultCode;
+                using (POPlanServices client = new POPlanServices())
+                {
+                    using (WSCEntities db = new WSCEntities())
+                    {
+                        Registration registration = db.Registration.FirstOrDefault(x => x.ID == regID);
+                        if (registration != null && registration.ProductCode != null)
                         {
+                            Core.ExternalProductAPIs.Product product = client.GetProductByCode(Convert.ToInt32(registration.ProductCode), out resultCode);
+
+                            if (product != null)
+                            {
                             List<string> productResctrections = product?.ProcessRestriction;
                             List<string> OverridedRestrections = new List<string>();
                             List<string> ProcessRestrectionsWhiteListedEmails = ConfigurationManager.AppSettings["ProcessRestrectionsWhiteListedEmails"].Split(',').ToList();
@@ -255,49 +255,50 @@ namespace LP.WSC.Micro.Customer.API
                                 }
                             }
 
-                            ProductResult = new Product()
-                            {
-                                CustomerProfile = product?.INProfile?.CustomerProfile,
-                                CurrencyDesc = "SAR",
-                                EndDateTime = product?.EndDate.ToWSCFormat(),
-                                Name = product.Name,
-                                ProductCode = product.ProductCode,
-                                ProductId = product.ProductId,
-                                StartDateTime = product?.StartDate.ToWSCFormat(),
-                                StatusDesc = product.StatusId.ToString(),
-                                StatusId = (int)product.StatusId,
-                                VanityLevel = product.INProfile.VanityLevel,
-                                WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
-                                ProcessRestriction = productResctrections
+                                ProductResult = new Product()
+                                {
+                                    CustomerProfile = product?.INProfile?.CustomerProfile,
+                                    CurrencyDesc = "SAR",
+                                    EndDateTime = product?.EndDate.ToWSCFormat(),
+                                    Name = product.Name,
+                                    ProductCode = product.ProductCode,
+                                    ProductId = product.ProductId,
+                                    StartDateTime = product?.StartDate.ToWSCFormat(),
+                                    StatusDesc = product.StatusId.ToString(),
+                                    StatusId = (int)product.StatusId,
+                                    VanityLevel = product.INProfile.VanityLevel,
+                                    WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
+                                ProcessRestriction = productResctrections,
+                                    ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value
 
-                            };
-                            foreach (var item in product.ProductPaymentMethods)
-                            {
-                                ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                                };
+                                foreach (var item in product.ProductPaymentMethods)
+                                {
+                                    ProductResult.ProductPaymentMethods.Add(new ProductPaymentMethod { Id = (int)item.PaymentMethodId, Name = item.PaymentMethodId.ToString(), Priority = item.Priority });
+                                }
                             }
                         }
                     }
                 }
+                responseCode = ResponseCode.Success;
+                return ProductResult;
+
             }
-            responseCode = ResponseCode.Success;
-            return ProductResult;
-
-        }
 
 
-        private Service GetPlanById(int id)
-        {
-            List<Service> lservice;
-            Service service = new Service();
-            ResultCode resultCode = new ResultCode();
-            using (POPlanServices client = new POPlanServices())
+            private Service GetPlanById(int id)
             {
-                lservice = client.GetServices(new ServiceRequest { ServiceIds = new List<int> { id } }, out resultCode);
+                List<Service> lservice;
+                Service service = new Service();
+                ResultCode resultCode = new ResultCode();
+                using (POPlanServices client = new POPlanServices())
+                {
+                    lservice = client.GetServices(new ServiceRequest { ServiceIds = new List<int> { id } }, out resultCode);
 
-                service = lservice.FirstOrDefault();
+                    service = lservice.FirstOrDefault();
 
+                }
+                return service;
             }
-            return service;
         }
     }
-}

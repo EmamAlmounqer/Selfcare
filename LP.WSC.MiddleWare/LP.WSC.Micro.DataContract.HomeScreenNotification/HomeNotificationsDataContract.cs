@@ -97,6 +97,21 @@ namespace LP.WSC.Micro.DataContract.HomeNotifications
         [DataMember]
         public bool IsDismissible { set; get; }
         [DataMember]
+        public string Title_AR { set; get; }
+        [DataMember]
+        public string SubTitle_AR { set; get; }
+        [DataMember]
+        public string OtherText_AR { set; get; }
+        [DataMember]
         public List<HomeNotificationButtons> Buttons { set; get; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public enum eHSNModificationAction
+    {
+        [EnumMember]
+        Cancel = 1,
+       
     }
 }
