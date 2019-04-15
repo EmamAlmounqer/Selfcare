@@ -99,7 +99,7 @@ namespace DeliveryService
                     {
                         if (courier.NumberOfRetries > 0)
                         {
-                            int productID = 1054;
+                            int productID = product_id;
                             int responsecode = 0;
                             if (!IsDummyDrive)
                                 SaveDeliveryRequestId = SaveDeliveryRequest(bookingId, string.Empty, longitude, latitude, NavigationInstruction, MobileNumber, customerName, RegId, email, TripInformation, operation, 0, out responsecode, SaveDeliveryRequestId, "", null, (int)HomeDeliveryStatus.Requested, CustomerID);
@@ -312,8 +312,9 @@ namespace DeliveryService
         {
 
             BaseCourier deliveryAPIs = CourierFactory.GetInstance(bookingId);
-            //TODO: Shahror to return the cancellation call when we have more drivers from careem side 
-            ResponseResult result = new ResponseResult { code = "8", message = "Success" };//deliveryAPIs.BookingCancellation(bookingId, regId);
+
+            //ResponseResult result = new ResponseResult { code = "8", message = "Success" };
+            ResponseResult result = deliveryAPIs.BookingCancellation(bookingId, regId);
             if (string.IsNullOrEmpty(result.code))
             {
                 UpdateDeliveryRequest(bookingId, cancellationReason);

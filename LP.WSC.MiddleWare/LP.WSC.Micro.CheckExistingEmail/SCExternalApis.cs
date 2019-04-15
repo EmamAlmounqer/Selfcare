@@ -2797,9 +2797,9 @@ namespace LP.WSC.Micro.ExternalApis
                                 //check if the customer set auto recharge setting
                                 itemThreshold = db.Threshold.FirstOrDefault(x => x.RegId == bookedNumber.RegId);
                             }
-                            switch (triggerBalance.ToString())
+                            switch ((int)triggerBalance)
                             {
-                                case "10":
+                                case 10:
 
                                     if (itemThreshold == null)
                                     {
@@ -2831,21 +2831,21 @@ namespace LP.WSC.Micro.ExternalApis
                                     }
                                     break;
 
-                                case "20":
+                                case 20:
 
                                     if (itemThreshold != null && userCreditCardDetails != null)
                                     {
                                         if (userCreditCardDetails.CreditCardBlockedMethodID == 2)
                                         {
                                             // send doesn't support offline notification (DKN-69)
-                                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{triggerBalance}SAR");
+                                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{((int)triggerBalance).ToString()}SAR");
                                         }
                                     }
 
                                     break;
                                 default:
                                     // bs send  notification 
-                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{triggerBalance}SAR");
+                                    LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"{((int)triggerBalance).ToString()}SAR");
                                     break;
                             }
                         }

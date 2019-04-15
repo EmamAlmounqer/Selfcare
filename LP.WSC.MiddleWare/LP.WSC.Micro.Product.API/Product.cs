@@ -26,38 +26,40 @@ namespace LP.WSC.Micro.Product.API
             using (POPlanServices client = new POPlanServices())
             {
                 Core.ExternalProductAPIs.Product product = client.GetProductById(productId);
-                int regId = -1;
-                if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
+                if (product != null)
                 {
-                    regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
-                    Registration registration = new Registration();
-                    using (WSCEntities db = new WSCEntities())
+                    List<string> productResctrections = product?.ProcessRestriction;
+                    int regId = -1;
+                    if (ClientContext.Instance != null && ClientContext.Instance["RegId"] != null)
                     {
-                        db.Registration.FirstOrDefault(x => x.ID == regId);
-                    }
-
-                    if (registration != null)
-                    {
-                        List<string> productResctrections = product?.ProcessRestriction;
-                        List<string> OverridedRestrections = new List<string>();
-                        List<string> ProcessRestrectionsWhiteListedEmails = ConfigurationManager.AppSettings["ProcessRestrectionsWhiteListedEmails"].Split(',').ToList();
-
-                        if (productResctrections != null)
+                        regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+                        Registration registration = new Registration();
+                        using (WSCEntities db = new WSCEntities())
                         {
-                            foreach (string process in ProcessRestrectionsWhiteListedEmails)
-                            {
-                                string restrection = process.Split('|')[0];
-                                List<string> WhiteListedEmails = process.Split('|')[1].Split(':').ToList();
+                            registration = db.Registration.FirstOrDefault(x => x.ID == regId);
+                        }
 
-                                if (productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email))
-                                    productResctrections.Remove(restrection);
+                        if (registration != null)
+                        {
+
+                            List<string> OverridedRestrections = new List<string>();
+                            List<string> ProcessRestrectionsWhiteListedEmails = ConfigurationManager.AppSettings["ProcessRestrectionsWhiteListedEmails"].Split(',').ToList();
+
+                            if (productResctrections != null)
+                            {
+                                foreach (string process in ProcessRestrectionsWhiteListedEmails)
+                                {
+                                    string productCode = process.Split('|')[0];
+                                    string restrection = process.Split('|')[1];
+                                    List<string> WhiteListedEmails = process.Split('|')[2].Split(':').ToList();
+
+                                    if (productCode == registration.ProductCode && productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email))
+                                        productResctrections.Remove(restrection);
+                                }
                             }
                         }
                     }
-                }
 
-                if (product != null)
-                {
                     ProductResult = new DataContract.Product.Product()
                     {
                         CustomerProfile = product?.INProfile?.CustomerProfile,
@@ -71,7 +73,7 @@ namespace LP.WSC.Micro.Product.API
                         StatusId = (int)product.StatusId,
                         VanityLevel = product.INProfile.VanityLevel,
                         WithdrawalDateTime = product?.WithdrawalDate.ToWSCFormat(),
-                        ProcessRestriction = product?.ProcessRestriction,
+                        ProcessRestriction = productResctrections,
                         ProductCategory = product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.UIProductCategory.ToString().ToLower())?.Value,
                         CommitmentDiscountPercent = Convert.ToDouble(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentAvgDiscountPercent.ToString().ToLower())?.Value),
                         CommitmentDuration = Convert.ToInt32(product?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == POPlanServicesDataContract.ProductKeys.CommitmentPeriodMonths.ToString().ToLower())?.Value)
