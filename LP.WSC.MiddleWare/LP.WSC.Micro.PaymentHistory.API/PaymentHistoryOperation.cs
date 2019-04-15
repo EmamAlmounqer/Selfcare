@@ -529,7 +529,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             accountStatementData.MSISDN = MSISDN;
             accountStatementData.StartDate = FromDate1; 
             accountStatementData.EndDate = ToDate1;
-           
+            //accountStatementData.Balance = 
             //Call PDF generation service
             using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
             {

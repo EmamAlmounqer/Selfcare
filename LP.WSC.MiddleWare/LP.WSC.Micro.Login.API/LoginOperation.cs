@@ -139,13 +139,23 @@ namespace LP.WSC.Micro.Login.API
             using (WSCEntities db = new WSCEntities())
             {
                 var user = db.Registration.Where(z => z.Email.Equals(Email, StringComparison.CurrentCultureIgnoreCase)).FirstOrDefault();
+                bool hadbookednumber = db.Booked_Numbers.Any(p => p.Email == Email && (p.ReservationStatus == (int)ReservationType.commit || p.ReservationStatus == (int)ReservationType.initial) && (p.BookingExpiryDate > DateTime.Now || p.BookingStatus == 1));
+                if(hadbookednumber==false)
+                {
+                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email);
+                    if(bookednumber==null)
+                    {
+                        hadbookednumber = true;
+                    }
+
+                }
                 if (user != null && (!user.IsActive || (user.AccountStatus != null && (user.AccountStatus == (int)AccountStatus.Terminated))))
                 {
                     Response.loginStatus = LoginStatus.Terminated;
                     Response.Email = null;
                     return Response;
                 }
-                if (user != null)
+                if (user != null && hadbookednumber)
                 {
                     int blockDurationInMin = 0;
                     if (CommonUtilites.CheckIsBlocked(user.ID, Core.Utilites.BusinessProcess.Login, out blockDurationInMin))
@@ -159,7 +169,7 @@ namespace LP.WSC.Micro.Login.API
                     }
                 }
 
-                if (user != null)
+                if (user != null && hadbookednumber)
                 {
                     if (((CommonSecurity.DecryptPassword(user.Password) == Password || SkipPassword) || ((string.IsNullOrWhiteSpace(user.Password) && string.IsNullOrEmpty(Password)) && (user.IsSubscribed == null || user.IsSubscribed == false))))
                     {

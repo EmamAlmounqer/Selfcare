@@ -174,8 +174,7 @@ namespace LP.WSC.Micro.Family
 
                         }
 
-                        else
-                        {
+                       
 
                             //if (!regUtil.IsValidEmail(Email))
                             //{
@@ -268,7 +267,7 @@ namespace LP.WSC.Micro.Family
                         }
 
 
-                    }
+                  
                     else
                     {
                         result.Response = validationMsg[ResponseCode.InvalidMSISDN].Result;

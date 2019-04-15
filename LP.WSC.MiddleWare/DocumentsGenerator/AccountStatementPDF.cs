@@ -164,7 +164,10 @@ namespace DocumentsGenerator
 
                 infoTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
                 infoTBL.WidthPercentage = 95;
+                Paragraph CustomerName = new Paragraph(accountStatementData.CustomerName, customerNameFont);
                 PdfPCell NameCell = new PdfPCell(new Phrase(accountStatementData.CustomerName, customerNameFont));
+                
+                NameCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
                 NameCell.Colspan = 3;
                 NameCell.PaddingLeft = 40f;
                 NameCell.VerticalAlignment = Element.ALIGN_TOP;
