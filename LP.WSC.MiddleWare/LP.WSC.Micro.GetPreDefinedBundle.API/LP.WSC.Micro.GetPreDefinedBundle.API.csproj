@@ -125,7 +125,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="App_Start\WebApiConfig.cs" />
-    <Compile Include="Controllers\GetPreDefinedBundleController.cs" />
+    <Compile Include="Models\GetPreDefinedBundleController.cs" />
     <Compile Include="GetPreDefinedBundle.cs" />
     <Compile Include="GetPreDefinedBundleOperation.cs" />
     <Compile Include="Global.asax.cs">
@@ -149,7 +149,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />
-    <Folder Include="Models\" />
+    <Folder Include="Controllers\" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\3.Common\VMSA.Common\VMSA.Common.csproj">

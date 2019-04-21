@@ -1844,14 +1844,16 @@ namespace LP.WSC.Core.Utilites
             return AccountStatus;
         }
 
-        public static string GetNobillAccountNumber(string msisdn)
+        public static string GetNobillAccountNumber(string msisdn, out string subscriptionType)
         {
             string AccountNumber = "";
+            subscriptionType = "";
             SubscribtionData subscribtionDataDetails = null;
             NobillCustomerDetails.GetSubscribtionData(msisdn, out subscribtionDataDetails);
             if (subscribtionDataDetails != null)
             {
                 AccountNumber = subscribtionDataDetails.account_number;
+                subscriptionType = subscribtionDataDetails.subscriptiontype;
             }
             return AccountNumber;
         }
@@ -2901,13 +2903,13 @@ namespace LP.WSC.Core.Utilites
 
     public enum ePaymentGatewayMethodServiceType
     {
-        [Description("Number Booking")]
+        [Description("NumberBooking")]
         NumberBooking = 1,
-        [Description("Wallet Recharge")]
+        [Description("WalletRecharge")]
         OneTimeRecharge = 2,
-        [Description("Wallet Recharge")]
+        [Description("WalletRecharge")]
         RecurrentRecharge = 3,
-        [Description("Wallet Recharge")]
+        [Description("WalletRecharge")]
         ThresholdRecharge = 4,
         [Description("subscribBilling")]
         subscribBilling = 5,
@@ -2919,9 +2921,9 @@ namespace LP.WSC.Core.Utilites
         VerifyCC = 8,
         [Description("INCREASE_CREDIT_LIMIT")]
         INCREASE_CREDIT_LIMIT = 9,
-        [Description("Wallet Recharge")]
+        [Description("WalletRecharge")]
         TOPUP = 10,
-        [Description("Plan Subscription")]
+        [Description("PlanSubscription")]
         PLAN_SUBSCRIPTION = 11,
         [Description("Payment_Verification")]
         Payment_Verification = 12,
@@ -2931,13 +2933,13 @@ namespace LP.WSC.Core.Utilites
         SIMChangeFee = 14,
         [Description("CancellationDeliveryFees")]
         CancellationDeliveryFees = 15,
-        [Description("Subscribe Booster")]
+        [Description("SubscribeBooster")]
         SubscribeBooster = 16,
-        [Description("Subscribe Roaming")]
+        [Description("SubscribeRoaming")]
         SubscribeRoaming = 17,
-        [Description("Subscribe Resume Plan")]
+        [Description("SubscribeResumePlan")]
         SubscribeResumePlan = 18,
-        [Description("Retry Renewal")]
+        [Description("RetryRenewal")]
         RetryRenewal = 19,
         [Description("PLAN_RENEWAL")]
         PLAN_RENEWAL = 20,
@@ -2965,17 +2967,17 @@ namespace LP.WSC.Core.Utilites
         ACCOUNT_DEPOSIT = 31,
         [Description("Wallet Recharge")]
         EXTRAS_TOPUP = 32,
-        [Description("SIM Cost")]
+        [Description("SIMCost")]
         SIM_PRICE = 33,
-        [Description("Vanity Number")]
+        [Description("VanityNumber")]
         VANITY_NUMBER = 34,
-        [Description("Family Allowance")]
+        [Description("FamilyAllowance")]
         FAMILY_ALLOWANCE = 35,
-        [Description("Family Number")]
+        [Description("FamilyNumber")]
         FAMILY_NUMBER = 36,
         [Description("ChildSubscription")]
         ChildSubscription = 37,
-        [Description("Device Price")]
+        [Description("DevicePrice")]
         DEVICE_PRICE = 38
 
     }

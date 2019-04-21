@@ -40,7 +40,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
 
 
 
-        public GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(string productCodes, string zonesIds)
+        public GetPreDefinedBundlesByProductCodeResponse GetPreDefinedBundlesByProductCode(string productCodes/*, string zonesIds*/)
         {
             //List<int> zonesIds_int = zonesIds.ConvertAll(int.Parse);
             GetPreDefinedBundle GetPreDefinedBundleObj = new GetPreDefinedBundle();
@@ -51,7 +51,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
             {
                 RegId = Convert.ToInt32(ClientContext.Instance["RegId"]);
             }
-            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, zonesIds, out responseCode);
+            Response.PreDefinedBundles = GetPreDefinedBundleObj.GetPreDefinedBundlesByProductCodeAsync(productCodes, RegId, /*zonesIds,*/ out responseCode);
             if (responseCode == "-1")
             {
                 Response.Response = (new ValidationMsg())[ResponseCode.InvalidServiceTypesFormat].Result;

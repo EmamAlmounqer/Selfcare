@@ -16,5 +16,11 @@ namespace DocumentsGeneratorService
             TaxInvoice documentGenerator = new TaxInvoice();
             return documentGenerator.SalesTaxInvoice(taxInvoiceRequest);
         }
+
+        public AccountStatementResponse AccountStatementPDF_AR(AccountStatementData accountStatementData)
+        {
+            AccountStatementPDF documentGenerator = new AccountStatementPDF();
+            return documentGenerator.AccountStatement_AR(accountStatementData);
+        }
     }
 }

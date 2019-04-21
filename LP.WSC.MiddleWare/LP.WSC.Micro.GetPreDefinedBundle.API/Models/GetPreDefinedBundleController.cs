@@ -85,7 +85,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
         }
         [Route("PreDefined")]
         [HttpGet]
-        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes , string zonesIds)
+        public GetPreDefinedBundlesByProductCodeResponse PreDefined(string productCodes /*, string zonesIds*/)
         {
             var param = new Dictionary<string, object>();
 
@@ -99,7 +99,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API.Controllers
                 {
                     using (GetPreDefinedBundleOperation getPreDefinedBundleOperation = new GetPreDefinedBundleOperation())
                     {
-                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes, zonesIds??null);
+                        getPreDefinedBundlesResponse = getPreDefinedBundleOperation.GetPreDefinedBundlesByProductCode(productCodes/*, zonesIds??null*/);
                         outParam.Add("getPreDefinedBundlesResponse", getPreDefinedBundlesResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetPreDefinedBundlesByProductCode");
                       //  return getPreDefinedBundlesResponse;

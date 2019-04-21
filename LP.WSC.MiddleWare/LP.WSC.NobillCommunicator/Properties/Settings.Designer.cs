@@ -26,7 +26,7 @@ namespace LP.WSC.NobillCommunicator.Properties {
         [global::System.Configuration.ApplicationScopedSettingAttribute()]
         [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
         [global::System.Configuration.SpecialSettingAttribute(global::System.Configuration.SpecialSetting.WebServiceUrl)]
-        [global::System.Configuration.DefaultSettingValueAttribute("http://10.4.1.49/nobillproxy.digital/NobillCalls.asmx")]
+        [global::System.Configuration.DefaultSettingValueAttribute("http://10.4.1.48/nobillproxy.digital/NobillCalls.asmx")]
         public string LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls {
             get {
                 return ((string)(this["LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls"]));

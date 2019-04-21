@@ -152,6 +152,8 @@ private string NotificationAPIs = System.Configuration.ConfigurationManager.AppS
                         postEventData.EventParam.Add(new EventParam() { Name = "DP_Verification_VVIP_URL", Value = HttpClientContext.Get("DP_Verification_VVIP_URL") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("DocumentId")))
                         postEventData.EventParam.Add(new EventParam() { Name = "DocumentId", Value = HttpClientContext.Get("DocumentId") });
+                    if (!string.IsNullOrEmpty(HttpClientContext.Get("NobilNotificationWalletAmount")))
+                        postEventData.EventParam.Add(new EventParam() { Name = "NobilNotificationWalletAmount", Value = HttpClientContext.Get("NobilNotificationWalletAmount") });
                     if (!string.IsNullOrEmpty(HttpClientContext.Get("ResponseCode")))
                      {
                          ResponseCode = HttpClientContext.Get("ResponseCode");
