@@ -93,6 +93,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
                     if (result != 0)
                     {
+                        HttpClientContext.Add("ResponseCode", "Failed");
                         //predefined error codes
                         switch (result)
                         {
@@ -108,10 +109,12 @@ namespace LP.WSC.Micro.CreditTransfer.API
                             case 40:
                                 verificationResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
                                 return verificationResult;
+
+                               
                         }
 
 
-                        HttpClientContext.Add("ResponseCode", "Failed");
+                       
 
                         //dynamic messages
                         verificationResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };

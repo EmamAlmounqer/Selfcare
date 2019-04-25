@@ -44,6 +44,9 @@ namespace LP.WSC.Core.POPlanServices {
         private bool SkipSpendLimitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIDField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int TransactionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -149,6 +152,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.SkipSpendLimitField.Equals(value) != true)) {
                     this.SkipSpendLimitField = value;
                     this.RaisePropertyChanged("SkipSpendLimit");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionID {
+            get {
+                return this.SubscriptionIDField;
+            }
+            set {
+                if ((this.SubscriptionIDField.Equals(value) != true)) {
+                    this.SubscriptionIDField = value;
+                    this.RaisePropertyChanged("SubscriptionID");
                 }
             }
         }
@@ -2526,6 +2542,9 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.Runtime.Serialization.EnumMemberAttribute()]
         Other = 6,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        StandaloneRenewable = 7,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]

@@ -19,14 +19,15 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?wsdl" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="NumberManagementCalls.wsdl" MetadataType="Wsdl" ID="db509df7-554c-4261-b301-37e60a7e65c8" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?wsdl" />
-    <MetadataFile FileName="NumberManagementCalls3.xsd" MetadataType="Schema" ID="7daf5e8f-df58-4625-893c-03b139bce84b" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd3" />
-    <MetadataFile FileName="NumberManagementCalls2.xsd" MetadataType="Schema" ID="b7bbc833-3c6c-4443-acf6-2055a2b26898" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd0" />
-    <MetadataFile FileName="NumberManagementCalls.xsd" MetadataType="Schema" ID="f2bf4614-deb1-4179-8d15-e35bf62ec287" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd1" />
-    <MetadataFile FileName="NumberManagementCalls1.xsd" MetadataType="Schema" ID="96461ac3-cfd5-4ccb-b40d-56f85b779195" SourceId="1" SourceUrl="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd2" />
+    <MetadataFile FileName="NumberManagementCalls4.xsd" MetadataType="Schema" ID="9a64d7c8-5c3f-4d89-bfff-5760d7db7e0c" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd1" />
+    <MetadataFile FileName="NumberManagementCalls.disco" MetadataType="Disco" ID="0f218797-38aa-4594-a35a-8f41b07615f8" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc?disco" />
+    <MetadataFile FileName="NumberManagementCalls41.xsd" MetadataType="Schema" ID="b0814907-09a0-4e71-9591-d9e87a7e4275" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd0" />
+    <MetadataFile FileName="NumberManagementCalls42.xsd" MetadataType="Schema" ID="80ce7a7c-a12c-4f5b-9d7b-6557a355084a" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd3" />
+    <MetadataFile FileName="NumberManagementCalls43.xsd" MetadataType="Schema" ID="80e15de7-5a60-4603-b155-bbd78e44c6f7" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc?xsd=xsd2" />
+    <MetadataFile FileName="NumberManagementCalls1.wsdl" MetadataType="Wsdl" ID="9a1d874e-02a9-47ae-9137-c207cfaf84f1" SourceId="1" SourceUrl="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc?wsdl" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

@@ -43,6 +43,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal OriginalPriceVATExc { set; get; }
         [DataMember]
         public Promotion Promotion { set; get; }
+        [DataMember]
+        public List<Promotions> PlanPromotions { set; get; }
 
     }
 
@@ -164,6 +166,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal VATAmount { set; get; }
         [DataMember]
         public List<SubscriptionType> Promotions { set; get; }
+      
     }
 
 
@@ -212,6 +215,29 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string Type { set; get; }
         [DataMember]
         public decimal Value { set; get; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class Promotions
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Value { set; get; }
+      
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PromotionSummary
+    {
+        [DataMember]
+        public string Type { set; get; }
+        [DataMember]
+        public string Value { set; get; }
         [DataMember]
         public string Unit { get; set; }
     }

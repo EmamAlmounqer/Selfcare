@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="znfxkoAOSvwd1xVqapdHGQ1J4xc=">
+<SavedWcfConfigurationInformation xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" Version="9.1" CheckSum="hTiFwXU7zK7f2XQ1xcNls+7/8IU=">
   <bindingConfigurations>
     <bindingConfiguration bindingType="basicHttpBinding" name="BasicHttpBinding_INumberManagementCalls">
       <properties>
@@ -112,10 +112,10 @@
     </bindingConfiguration>
   </bindingConfigurations>
   <endpoints>
-    <endpoint name="BasicHttpBinding_INumberManagementCalls" contract="NumberManagementCalls.INumberManagementCalls" bindingType="basicHttpBinding" address="http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc" bindingConfiguration="BasicHttpBinding_INumberManagementCalls">
+    <endpoint name="BasicHttpBinding_INumberManagementCalls" contract="NumberManagementCalls.INumberManagementCalls" bindingType="basicHttpBinding" address="http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc" bindingConfiguration="BasicHttpBinding_INumberManagementCalls">
       <properties>
         <property path="/address" isComplexType="false" isExplicitlyDefined="true" clrType="System.Uri, System, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
-          <serializedValue>http://10.6.1.55/Virgin.NumberManagement/NumberManagementCalls.svc</serializedValue>
+          <serializedValue>http://10.4.1.38/Virgin.NumberManagement/NumberManagementCalls.svc</serializedValue>
         </property>
         <property path="/behaviorConfiguration" isComplexType="false" isExplicitlyDefined="false" clrType="System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089">
           <serializedValue />
