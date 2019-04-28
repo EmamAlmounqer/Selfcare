@@ -2749,6 +2749,7 @@ namespace LP.WSC.Micro.ExternalApis
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "MSISDN", MSISDN }, { "NotificationId", NotificationId }, { "Parameters", Parameters } };
             booleanResult returnParam = new booleanResult() { Response = new ResponseResult() { IsSuccess = true } };
+            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("AlternativeEmail", MSISDN);
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
@@ -2776,7 +2777,7 @@ namespace LP.WSC.Micro.ExternalApis
                             //Get the registration
                             var registration = bookedNumber.Registration;
                             //Set the receiver details
-                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", registration.Email);
+                            LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", MSISDN);
 
 
 
@@ -3051,8 +3052,6 @@ namespace LP.WSC.Micro.ExternalApis
                 }
             }
         }
-
-
 
         public booleanResult ValidateAndRegisterFamily(ValidateAndRegisterFMRequest request)
         {
