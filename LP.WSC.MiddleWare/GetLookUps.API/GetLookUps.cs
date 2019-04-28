@@ -33,10 +33,14 @@ namespace LP.WSC.Micro.GetLookUps.API
                     result = new GetCountry()
                     {
                         CountryCode = "+" + item.DialCode,
-                        CountryName = item.Name ,
+                        CountryName = item.Name,
                         ISO_2Code = item.CountryCodeISO2,
                         ISO_3Code = item.CountryCodeISO3,
-                        ZoneIDs = item.ZoneIds
+                        ZoneIDs = item.ZoneIds,
+                        PAYGRatesCalls = 15,
+                        PAYGRatesSMS = 10,
+                        RoamingRatesCalls = 25,
+                        RoamingRatesSMS = 20
 
                     };
                     Countrydata.Add(result);
@@ -113,28 +117,35 @@ namespace LP.WSC.Micro.GetLookUps.API
             }
         }
 
-        public List<GetZones> GetZones(out bool Result)
+        public List<GetZones> GetZones(string zoneIds, out bool Result)
         {
             List<Core.ExternalProductAPIs.Zone> zones = new List<Core.ExternalProductAPIs.Zone>();
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
                 zones = client.GetZones(null);
-
+                if (!string.IsNullOrEmpty(zoneIds))
+                {
+                    List<int> zoneIds_Int = zoneIds.Split(',').Select(p => int.Parse(p)).ToList();
+                    List<Core.ExternalProductAPIs.Zone> FilterZonesIds = zones.Where(p => zoneIds_Int.Contains(p.Id)).ToList();
+                    zones = FilterZonesIds;
+                }
                 GetZones result = new GetZones();
                 List<GetZones> Zonesdata = new List<GetZones>();
-              
-                foreach (var item in zones)
+                if (zones != null || zones.Count <= 0)
                 {
-                    
-                    result = new GetZones()
+                    foreach (var item in zones)
                     {
-                           ID = item.Id,
-                           Name = item.Name,
-                           Key= item.Key,
-                           CountryCodes = item.Countries.Select(x=>x.CountryCodeISO3).ToList()
-                      
-                    };
-                    Zonesdata.Add(result);
+
+                        result = new GetZones()
+                        {
+                            ID = item.Id,
+                            Name = item.Name,
+                            Key = item.Key,
+                            CountryCodes = item.Countries.Select(x => x.CountryCodeISO3).ToList()
+
+                        };
+                        Zonesdata.Add(result);
+                    }
                 }
 
                 Result = true;

@@ -273,8 +273,11 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
 
                     using (POPlanServices Client = new POPlanServices())
                     {
+                        DataContract.SaveSelectedPlansV3.Promotion promotion = new DataContract.SaveSelectedPlansV3.Promotion();
                         ResultCode priceResultCode;
                         planprice = Client.GetPackagePrice(new SubscribeRequest { ServiceIds = planID, CustomerInfo = new SRECustomerInfo { ProductCode = Client.GetProductCode(RegID) } }, out priceResultCode);
+                        var lstPromotionDTOs = planprice.Promotions.FirstOrDefault(p => p.PromotionDTO != null);
+                        
                         if (priceResultCode.ErrorCode == "000")
                         {
                             result.DiscountedPrice = (float)planprice.NetCost;
@@ -284,6 +287,19 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
                             result.OriginalPriceVATExc = planprice.NetCostVATExc;
                             result.VATPercentage = planprice.VATPercentage;
                             result.DiscountedPriceVATExc = planprice.NetCostVATExc;
+                            
+
+                            if (planprice.Promotions != null && planprice.Promotions.Count > 0)
+                            {
+                                result.PlanPromotions = new List<Promotions>();
+                                planprice.Promotions.ForEach(p =>
+                                {
+                                    if (p.PromotionDTO != null)
+                                    {
+                                        result.PlanPromotions.Add(new Promotions() { Type = p.PromotionDTO.Type, Value = p.PromotionDTO.Value });
+                                    }
+                                });
+                            }
 
                         }
 

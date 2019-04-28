@@ -390,9 +390,11 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             string voice_INT = null;
             string data_SOCIAL = null;
             decimal totalamount = 0;
-           
-            string notificationResponse = "8";
+            decimal DevicePrice;
 
+
+            string notificationResponse = "8";
+            //we call the  ExternalProductAPIs to get the prodact category and the device price for the iot Account
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
             {
                 Core.ExternalProductAPIs.Product product = new Core.ExternalProductAPIs.Product();
@@ -403,9 +405,10 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                         notificationResponse = product.ProductAttributes.FirstOrDefault(pt => pt.Key == "NotificationProductCategory").Value;
                         HttpClientContext.Add("ResponseCode", notificationResponse);
                 }
+                 DevicePrice = product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0;
             }
             CustomerSubscriptionInfo customerSubscriptionInfo = new CustomerSubscriptionInfo();
-
+            //we call the PlanServiceClient Api to get the plan by the MSISDN and the product code
             using (PlanServiceClient client = new PlanServiceClient())
             {
 
@@ -437,17 +440,24 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                         data_SOCIAL = subscription.Name;
                     }
 
+              
                     totalamount = +subscription.CostVATExc;
 
                 }
-            
+
+            if (DevicePrice!=0)
+            {
+                totalamount = DevicePrice;
+            }
 
            
             List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
             param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
 
             HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);

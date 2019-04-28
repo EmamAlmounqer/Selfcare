@@ -60,7 +60,7 @@ namespace LP.WSC.Micro.Family.Cart.V2
                     List<int> numbersforAccess = context.Access.Where(z => z.RegID == RegId).Select(b => b.BookedNumberID).ToList();
                     if (numbersforAccess.Count > 0)
                     {
-                        numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && (y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
+                        numbersWitheAcces = context.Booked_Numbers.Include("Registration").Where(y => numbersforAccess.Contains(y.ID) && ((y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.initial || y.ReservationStatus == (int)LP.WSC.Core.Utilites.ReservationType.InitialToChangeNumber) && productcodes.Contains(y.ProductCode)) && y.BookingExpiryDate > DateTime.Now).ToList<Booked_Numbers>();
                         if (numbersWitheAcces.Count > 0)
                         {
                             numbers.AddRange(numbersWitheAcces);

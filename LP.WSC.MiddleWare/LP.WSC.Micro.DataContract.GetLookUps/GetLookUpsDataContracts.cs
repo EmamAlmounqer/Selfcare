@@ -32,6 +32,16 @@ namespace LP.WSC.Micro.DataContract.GetLookUps
         public string ISO_3Code { set; get; }
         [DataMember]
         public List<int> ZoneIDs { set; get; }
+        [DataMember]
+        public decimal PAYGRatesSMS { set; get; }
+        [DataMember]
+        public decimal PAYGRatesCalls { set; get; }
+        [DataMember]
+        public decimal RoamingRatesSMS { set; get; }
+        [DataMember]
+        public decimal RoamingRatesCalls { set; get; }
+
+
 
     }
 

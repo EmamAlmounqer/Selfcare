@@ -28,7 +28,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         {
 
             request.MSISDN = request.MSISDN.StartsWith(COUNTRY_CODE) ? request.MSISDN : COUNTRY_CODE + request.MSISDN;
-            List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionData(request).ToList();
+            List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
             finalData = finalData.OrderByDescending(x => x.dateTimeOrdering).ToList();
             History DataHistory = new History();
             DataHistory.Data = new List<GetDataUsage_Result>();
@@ -94,7 +94,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         {
 
             request.MSISDN = request.MSISDN.StartsWith(COUNTRY_CODE) ? request.MSISDN : COUNTRY_CODE + request.MSISDN;
-            List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionData(request).ToList();
+            List<LP.WSC.NobillCommunicator.NobilAccountHistory.UserAccountHistory> finalData = NobilAccountHistory.GetTransactionsDataWithStaticCounterRecordIndexs(request).ToList();
             finalData = finalData.OrderByDescending(x => x.dateTimeOrdering).ToList();
             History_Details DataHistory = new History_Details();
             DataHistory.Data = new List<GetDataUsage_Result>();
@@ -159,7 +159,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         {
 
             //TODO: Aham to remove the following line on the time of provisioning integration
-            //request.MSISDN = "966570001122";
+           // request.MSISDN = "966570001122";
             History DataHistory = new History();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.InitCalls = new List<GetInternationalCalls_Result>();
@@ -188,7 +188,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
         public History_Details GetDWHData_Details(UserAccountHistoryRequest request, string type)
         {
             //TODO: Aham to remove the following line on the time of provisioning integration
-             //request.MSISDN = "966570001122";
+            //request.MSISDN = "966570001122";
             History_Details DataHistory = new History_Details();
             DataHistory.Data = new List<GetDataUsage_Result>();
             DataHistory.RoamData = new List<GetRoamingDataUsage_Result>();

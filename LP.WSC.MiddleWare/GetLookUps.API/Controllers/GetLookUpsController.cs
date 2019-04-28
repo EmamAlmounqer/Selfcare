@@ -345,7 +345,7 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
 
         [Route("Zones")]
         [HttpGet]
-        public GetzonesResponse GetZones()
+        public GetzonesResponse GetZones(string zoneIds)
         {
 
             var param = new Dictionary<string, object>();
@@ -359,7 +359,7 @@ namespace LP.WSC.Micro.GetLookUps.API.Controllers
                     using (GetLookUpsOperation getLookUpsOperation = new GetLookUpsOperation())
                     {
 
-                        getCurrentDateTimeResponse = getLookUpsOperation.GetZones();
+                        getCurrentDateTimeResponse = getLookUpsOperation.GetZones(zoneIds??null);
                         outParam.Add("getCurrentDateTimeResponse", getCurrentDateTimeResponse);
                         audit.NotifyOutputParameters(outParam, "", "GetZones");
                         // return getCurrentDateTimeResponse;

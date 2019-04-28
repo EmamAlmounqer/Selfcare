@@ -13,5 +13,8 @@ namespace DocumentsGeneratorService
 
         [OperationContract]
         TaxInvoiceResponse SalesTaxInvoicePDF(TaxInvoiceRequest taxInvoiceRequest);
+
+        [OperationContract]
+        AccountStatementResponse AccountStatementPDF_AR(AccountStatementData accountStatementData);
     }
 }

@@ -26,6 +26,24 @@ namespace LP.WSC.NobillCommunicator
             }
             return finalData;
         }
+        public static UserAccountHistory[] GetTransactionsDataWithStaticCounterRecordIndexs(UserAccountHistoryRequest request)
+        {
+            List<collectionData> response = new List<collectionData>();
+            UserAccountHistory[] finalData = null;
+            int returnValue;
+            using (VMNobillAPIs.NobillCalls serviceInstance = new NobillCalls())
+            {
+                serviceInstance.Credentials = new System.Net.NetworkCredential(userName, password);
+                response = serviceInstance.GetTransactionsDataWithStaticCounterRecordIndexs(request.MSISDN, request.fromDate.ToString("yyyy-MM-dd HH:mm:ss"), request.toDate.ToString("yyyy-MM-dd HH:mm:ss"),
+                   ((int)eEventType.all).ToString(), out returnValue).ToList();
+                finalData = GetHistoryData(response, request);
+            }
+            return finalData;
+        }
+
+
+
+
 
         public static UserAccountHistory[] GetHistoryData(List<collectionData> Data, UserAccountHistoryRequest request)
         {
@@ -88,6 +106,8 @@ namespace LP.WSC.NobillCommunicator
                                         UserAccountHistoryObj.eventTypeField = eEventType.call.ToString();
                                     UserAccountHistoryObj.eventDateTimeField = arr[NobillParams.TX_RECORD_CALL_TIMESTAMP_INDEX];
                                     UserAccountHistoryObj.dateTimeOrdering = arr[NobillParams.TX_RECORD_CALL_TIMESTAMP_INDEX];
+                                    UserAccountHistoryObj.CounterTypeName = arr[NobillParams.TX_RECORD_CALL_CONTERTYPENAME];
+
 
                                     //if (arr[0] != "1")
                                     //{
@@ -127,6 +147,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.phoneNumberField = arr[NobillParams.TX_RECORD_SMS_BNO_INDEX];
                                 UserAccountHistoryObj.amountField = arr[NobillParams.TX_RECORD_SMS_AMOUNT_INDEX];
                                 UserAccountHistoryObj.currencyField = arr[NobillParams.TX_RECORD_SMS_CURRENCY_INDEX];
+                                UserAccountHistoryObj.CounterTypeName = arr[NobillParams.TX_RECORD_SMS_CONTERTYPENAME];
                                 isValideRecorde = true;
                             }//end of SMS
                             else if ((m == "pads_details" && arr[0] == "16") && (request.eventType == eEventType.data || request.eventType == eEventType.all))
@@ -155,6 +176,7 @@ namespace LP.WSC.NobillCommunicator
                                 UserAccountHistoryObj.dataVolumeField = arr[NobillParams.TX_RECORD_PADS_USEDQUOTA_INDEX];
                                 UserAccountHistoryObj.phoneNumberField = arr[NobillParams.TX_RECORD_CALL_ICOMING_INDEX];
                                 UserAccountHistoryObj.ServiceID = Convert.ToInt32(arr[NobillParams.TX_RECORD_PADS_SERVICEID_INDEX]);
+                                UserAccountHistoryObj.CounterTypeName = arr[NobillParams.TX_RECORD_PADS_CONTERTYPENAME];
                                 isValideRecorde = true;
 
                             }//end of details
@@ -326,6 +348,8 @@ namespace LP.WSC.NobillCommunicator
             public static int TX_RECORD_CALL_TYPE = 12;
             public static int TX_RECORD_ROAMCALL_TYPE = 11;
             public static int TX_RECORD_ROAMCALLIN_TYPE = 12;
+            public static int TX_RECORD_CALL_CONTERTYPENAME = 27;
+               
 
             public static int TX_RECORD_SMS_DETAILS_INDEX = 0;
             public static int TX_RECORD_SMS_TIMESTAMP_INDEX = 1;
@@ -334,6 +358,7 @@ namespace LP.WSC.NobillCommunicator
             public static int TX_RECORD_SMS_CURRENCY_INDEX = 8;
             public static int TX_RECORD_SMS_TYPE = 9;
             public static int TX_RECORD_SMSROAM_TYPE = 10;
+            public static int TX_RECORD_SMS_CONTERTYPENAME = 20;
 
             public static int TX_RECORD_GPRS_DETAILS_INDEX = 0;
             public static int TX_RECORD_GPRS_TIMESTAMP_INDEX = 1;
@@ -342,6 +367,7 @@ namespace LP.WSC.NobillCommunicator
             public static int TX_RECORD_GPRS_CURRENCY_INDEX = 11;
 
             public static int TX_RECORD_GPRS_LOCAL_INDEX = 13;
+            public static int TX_RECORD_GPRS_CONTERTYPENAME = 18;
 
             public static int TX_RECORD_PADS_DETAILS_INDEX = 0;
             public static int TX_RECORD_PADS_TIMESTAMP_INDEX = 1;
@@ -351,6 +377,7 @@ namespace LP.WSC.NobillCommunicator
             public static int TX_RECORD_PADS_CURRENCY_INDEX = 11;
             public static int TX_RECORD_PADS_SERVICEID_INDEX = 6;
             public static int TX_RECORD_PADS_Org_Zone = 12;
+            public static int TX_RECORD_PADS_CONTERTYPENAME = 26;
 
             public static int TX_RECORD_ADJUSTMENT_DETAILS_INDEX = 0;
             public static int TX_RECORD_ADJUSTMENT_TIMESTAMP_INDEX = 1;

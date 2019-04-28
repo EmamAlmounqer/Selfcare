@@ -96,12 +96,12 @@ namespace LP.WSC.Micro.GetLookUps.API
             return GetdeliveryCancellationFeesResponseobj;
         }
 
-        public GetzonesResponse GetZones()
+        public GetzonesResponse GetZones( string zoneIds)
         {
             bool Result;
             GetzonesResponse GetZonesResponseobj = new GetzonesResponse();
             GetLookUps GetLookUpsobj = new GetLookUps();
-            GetZonesResponseobj.Zones = GetLookUpsobj.GetZones(out Result);
+            GetZonesResponseobj.Zones = GetLookUpsobj.GetZones(zoneIds, out Result);
 
             if (Result)
             {

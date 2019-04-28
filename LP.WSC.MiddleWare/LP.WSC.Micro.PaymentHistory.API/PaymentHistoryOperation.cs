@@ -490,6 +490,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             Registration registration = null;
             int regID = 0;
             int.TryParse(ClientContext.Instance["RegId"], out regID);
+            string Lang = ClientContext.Instance["Lang"];
             var accountStatementData = new DocumentsGeneratorService.AccountStatementData();
             //Get reg
             if (regID > 0)
@@ -527,27 +528,49 @@ namespace LP.WSC.Micro.PaymentHistory.API
             DateTime ToDate1 = new DateTime(1970, 1, 1, 0, 0, 0).AddSeconds(Convert.ToDouble(toDate));
             accountStatementData.Email = ClientContext.Instance["Email"];
             accountStatementData.MSISDN = MSISDN;
-            accountStatementData.StartDate = FromDate1; 
+            accountStatementData.StartDate = FromDate1;
             accountStatementData.EndDate = ToDate1;
-           
+            //accountStatementData.Balance = 
             //Call PDF generation service
             using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
             {
-                var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
-                if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
-                {
-                    generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    //Set docID to be sent in notification
-                    //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+                //if (Lang.ToLower() == "ar")
+                //{
+                //    var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
+                //    if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
+                //    {
+                //        generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                //        //Set docID to be sent in notification
+                //        //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
 
 
-                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
+                //        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                //        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
+                //        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
 
-                    HttpClientContext.Add("PDF", param);
+                //        HttpClientContext.Add("PDF", param);
 
-                }
+                //    }
+
+                //}
+                //else
+                //{
+                    var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
+                    if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
+                    {
+                        generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        //Set docID to be sent in notification
+                        //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+
+
+                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
+
+                        HttpClientContext.Add("PDF", param);
+
+                    }
+                //}
             }
             return generatedSuccessfully;
         }

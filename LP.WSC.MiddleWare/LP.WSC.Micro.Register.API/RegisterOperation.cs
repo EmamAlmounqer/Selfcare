@@ -52,6 +52,7 @@ namespace LP.WSC.Micro.Register.API
                     AddCustomerResponse AddCusomer = CRMWrapper.AddCusomer(new AddCustomerRequest() { emailaddress = Email });
                     if (AddCusomer.StatusCode != (int)CRMEnums.CRM_Response.Success || AddCusomer.Data == null || string.IsNullOrEmpty(AddCusomer.Data.ContactId) || string.IsNullOrEmpty(AddCusomer.Data.AccountNo))
                     {
+                        // if the user regist with email have  no number commited or initial the api will delet the email fro the crm and registed Again for the new user and delete the email for the old user
                         var registration = db.Registration.FirstOrDefault(x => x.Email == Email);
                         if (registration != null)
                         {

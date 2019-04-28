@@ -78,6 +78,8 @@ namespace LP.WSC.Micro.GetPlans.API
                 Response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             else if (responseCode == "-999")
                 Response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            else if (responseCode == "100")
+                Response.Response = (new ValidationMsg())[ResponseCode.ThereIsNoPlansForThisZonesIds].Result;
             return Response;
         }
         public PackagePriceResponse GetPackagePrice(string subscriptionTypeIDs, string MSISDN)

@@ -93,6 +93,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
                     if (result != 0)
                     {
+                        HttpClientContext.Add("ResponseCode", "Failed");
                         //predefined error codes
                         switch (result)
                         {
@@ -108,10 +109,12 @@ namespace LP.WSC.Micro.CreditTransfer.API
                             case 40:
                                 verificationResult.Response = (new ValidationMsg())[ResponseCode.HalfOfBalanceExceeded].Result;
                                 return verificationResult;
+
+                               
                         }
 
 
-                        HttpClientContext.Add("ResponseCode", "Failed");
+                       
 
                         //dynamic messages
                         verificationResult.Response = new ResponseResult() { Code = int.Parse($"2727{result}"), ErrorMessage = statusMessage };
@@ -256,6 +259,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
             string statusMessage;
             string currentCustomerMSISDN = ClientContext.Instance["MSISDN"];
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+            Email = ClientContext.Instance["Email"];
             if (string.IsNullOrWhiteSpace(currentCustomerMSISDN))
             {
                 using (WSCEntities db = new WSCEntities())
@@ -331,14 +335,22 @@ namespace LP.WSC.Micro.CreditTransfer.API
             int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
             transferResult.NewWalletBalance = Convert.ToDecimal(accountData.Balance);
             transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            NotificationEngine notification = new NotificationEngine();
+            List<EventParam> parameterList = new List<EventParam>();
 
-            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TransferAmount", Value = request.Amount.ToString() });
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "MSISDN", Value = request.TransferTo });
-        
-            HttpClientContext.Add("ResponseCode", transferResult.Response.Code);
-            HttpClientContext.Add("Transfer", param);
-         
+            parameterList = new List<EventParam>();
+            parameterList.Add(new EventParam() { Name = "TransferAmount", Value = request.Amount.ToString() });
+            parameterList.Add(new EventParam() { Name = "MSISDN", Value = request.TransferTo });
+
+            notification.CallNotification("CreditTransfer/Transfer", Email, new PostEventData() { EventParam = parameterList }, "Receiver").GetAwaiter().GetResult();
+
+
+            parameterList = new List<EventParam>();
+            parameterList.Add(new EventParam() { Name = "Amount", Value = request.Amount.ToString() });
+            parameterList.Add(new EventParam() { Name = "MSISDN", Value = currentCustomerMSISDN });
+
+            notification.CallNotification("CreditTransfer/Transfer", Email, new PostEventData() { EventParam = parameterList }, "Sender").GetAwaiter().GetResult();
+
             return transferResult;
         }
     }

@@ -114,17 +114,17 @@
     <None Include="Service References\NumberManagementCalls\LP.WSC.NobillCommunicator.NumberManagementCalls.Response.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
-    <None Include="Service References\NumberManagementCalls\NumberManagementCalls.wsdl" />
-    <None Include="Service References\NumberManagementCalls\NumberManagementCalls.xsd">
+    <None Include="Service References\NumberManagementCalls\NumberManagementCalls1.wsdl" />
+    <None Include="Service References\NumberManagementCalls\NumberManagementCalls4.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\NumberManagementCalls\NumberManagementCalls1.xsd">
+    <None Include="Service References\NumberManagementCalls\NumberManagementCalls41.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\NumberManagementCalls\NumberManagementCalls2.xsd">
+    <None Include="Service References\NumberManagementCalls\NumberManagementCalls42.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\NumberManagementCalls\NumberManagementCalls3.xsd">
+    <None Include="Service References\NumberManagementCalls\NumberManagementCalls43.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Web References\VMNobillAPIs\AccountData.datasource">
@@ -167,6 +167,7 @@
     <None Include="Web References\VMNobillAPIs\Reference.map">
       <Generator>MSDiscoCodeGenerator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
+      <SubType>Designer</SubType>
     </None>
     <None Include="Web References\VMNobillAPIs\RefillCounterDetails.datasource">
       <DependentUpon>Reference.map</DependentUpon>
@@ -178,6 +179,9 @@
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\SubscriptionDetails.datasource">
+      <DependentUpon>Reference.map</DependentUpon>
+    </None>
+    <None Include="Web References\VMNobillAPIs\UserAccountHistory.datasource">
       <DependentUpon>Reference.map</DependentUpon>
     </None>
     <None Include="Web References\VMNobillAPIs\Voucher.datasource">
@@ -206,10 +210,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://10.4.1.49/nobillproxy.digital/NobillCalls.asmx">
+    <WebReferenceUrl Include="http://10.4.1.38/NobillAPIs/NobillCalls.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\VMNobillAPIs\</RelPath>
-      <UpdateFromURL>http://10.4.1.49/nobillproxy.digital/NobillCalls.asmx</UpdateFromURL>
+      <UpdateFromURL>http://10.4.1.38/NobillAPIs/NobillCalls.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>
@@ -217,6 +221,9 @@
       <CachedAppSettingsObjectName>Settings</CachedAppSettingsObjectName>
       <CachedSettingsPropName>LP_WSC_NobillCommunicator_VMNobillAPIs_NobillCalls</CachedSettingsPropName>
     </WebReferenceUrl>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Service References\NumberManagementCalls\NumberManagementCalls.disco" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Web References\VMNobillAPIs\NobillCalls.disco" />

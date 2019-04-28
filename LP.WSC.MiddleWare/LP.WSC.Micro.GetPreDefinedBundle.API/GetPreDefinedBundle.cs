@@ -154,14 +154,14 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
 
 
 
-        public List<GetPreDefinedBundlesByProductCode> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, string zonesIds, out string responseCode)
+        public List<GetPreDefinedBundlesByProductCode> GetPreDefinedBundlesByProductCodeAsync(string productCodes, int regId, /*string zonesIds,*/ out string responseCode)
         {
             string responseCode1 = "000";
             List<GetPreDefinedBundlesByProductCode> PreDefinedBundlesByProductCode = new List<GetPreDefinedBundlesByProductCode>();
 
             foreach (var item in productCodes.Split(','))
             {
-                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item),regId, zonesIds, out responseCode1));
+                PreDefinedBundlesByProductCode.Add(GetPreDefinedBundlesByProductCode(int.Parse(item),regId, /*zonesIds,*/ out responseCode1));
             }
             responseCode = responseCode1;
             return PreDefinedBundlesByProductCode;
@@ -174,7 +174,7 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
         /// <param name="MSISDN">optional</param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public GetPreDefinedBundlesByProductCode GetPreDefinedBundlesByProductCode(int productCode, int regId, string  zonesIds, out string responseCode1)
+        public GetPreDefinedBundlesByProductCode GetPreDefinedBundlesByProductCode(int productCode, int regId, /*string  zonesIds,*/ out string responseCode1)
         {
             responseCode1 = "000";
             List<PredefinedPlan> PredefinedPlanService = null;
@@ -210,35 +210,35 @@ namespace LP.WSC.Micro.GetPreDefinedBundle.API
                         PredefinedPlanService = PredefinedPlanService.Where(p => !excludedPredefinedPlansIds.Contains(p.Id)).ToList();
                     }
                 }
-                if (!string.IsNullOrEmpty(zonesIds))
-                {
+                //if (!string.IsNullOrEmpty(zonesIds))
+                //{
                   
-                    List<int> zonesIds_Int = zonesIds.Split(',').Select(p => int.Parse(p)).ToList();
+                //    List<int> zonesIds_Int = zonesIds.Split(',').Select(p => int.Parse(p)).ToList();
                    
                    
-                    if (zonesIds_Int.Count > 0)
-                    {
+                //    if (zonesIds_Int.Count > 0)
+                //    {
                        
 
-                        foreach (int zonesId_int in zonesIds_Int)
-                        {
-                             List<Service> CurrentServices = PredefinedPlanService.SelectMany(x => x.ServiceList).ToList();
-                             List<Service> ServicesZonesIds = CurrentServices.Where(p => p.ZoneIds.Contains(zonesId_int)).ToList();
-                             if(ServicesZonesIds != null && ServicesZonesIds.Count > 0)
-                             PredefinedPlanService2.AddRange (PredefinedPlanService.Where(x => x.ServiceList == ServicesZonesIds).ToList());
+                //        foreach (int zonesId_int in zonesIds_Int)
+                //        {
+                //             List<Service> CurrentServices = PredefinedPlanService.SelectMany(x => x.ServiceList).ToList();
+                //             List<Service> ServicesZonesIds = CurrentServices.Where(p => p.ZoneIds.Contains(zonesId_int)).ToList();
+                //             if(ServicesZonesIds != null && ServicesZonesIds.Count > 0)
+                //             PredefinedPlanService2.AddRange (PredefinedPlanService.Where(x => x.ServiceList == ServicesZonesIds).ToList());
 
-                        }
+                //        }
 
-                        if (PredefinedPlanService2 != null && PredefinedPlanService2.Count > 0)
+                //        if (PredefinedPlanService2 != null && PredefinedPlanService2.Count > 0)
                            
-                        { PredefinedPlanService = PredefinedPlanService2.GroupBy(x => x.Id).Select(y => y.First()).ToList(); }
-                        //else
-                        //{
-                        //    responseCode1 = "100";
-                        //}
+                //        { PredefinedPlanService = PredefinedPlanService2.GroupBy(x => x.Id).Select(y => y.First()).ToList(); }
+                //        //else
+                //        //{
+                //        //    responseCode1 = "100";
+                //        //}
 
-                    }
-                }
+                //    }
+                //}
                 if (resultCode.MessageDetails == POPlanServicesDataContract.ResultCodeStatus.Success.ToString())
                 {
                     foreach (PredefinedPlan service in PredefinedPlanService)

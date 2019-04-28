@@ -2764,7 +2764,7 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             int.TryParse(Parameters["BalanceBelow"], out triggerBalance);
                         }
-
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("NobilNotificationWalletAmount", triggerBalance);
                         LP.WSC.Core.SessionsManagement.HttpClientContext.Add("OperationName", NotificationId);
 
                         using (LP.WSC.DataAccess.WSCEntities db = new LP.WSC.DataAccess.WSCEntities())
