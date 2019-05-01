@@ -100,6 +100,8 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Font\tajawal\arab.cha" />
+    <None Include="Font\tajawal\ARIALUNI.TTF" />
     <None Include="Font\tajawal\Tajawal-Black.ttf" />
     <None Include="Font\tajawal\Tajawal-Bold.ttf" />
     <None Include="Font\tajawal\Tajawal-ExtraBold.ttf" />
@@ -228,11 +230,13 @@
     <Content Include="Font\tajawal\OFL.txt" />
     <Content Include="InvoiceImg\EmailIcon.jpg" />
     <Content Include="InvoiceImg\FooterImg.jpg" />
+    <Content Include="InvoiceImg\Group%402x.jpg" />
     <Content Include="InvoiceImg\HomeIcon.jpg" />
     <Content Include="InvoiceImg\PhoneNumberIcon.jpg" />
     <Content Include="InvoiceImg\Tax-Invoice-Footer.jpg" />
     <Content Include="InvoiceImg\virgin-logo.jpg" />
     <Content Include="InvoiceImg\virginheader.jpg" />
+    <Content Include="InvoiceImg\virginheaderAR.jpg" />
     <Content Include="PaymentHistoryImages\header.jpg" />
   </ItemGroup>
   <ItemGroup>

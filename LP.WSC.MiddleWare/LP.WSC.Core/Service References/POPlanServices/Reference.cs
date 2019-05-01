@@ -2037,6 +2037,9 @@ namespace LP.WSC.Core.POPlanServices {
         private int CounterIDField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private System.DateTime CreationDateField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2079,6 +2082,9 @@ namespace LP.WSC.Core.POPlanServices {
         private LP.WSC.Core.POPlanServices.eMeasurementUnit MeasurementUnitField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private bool PausedRenewalField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private int PromotionIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2117,6 +2123,9 @@ namespace LP.WSC.Core.POPlanServices {
         [System.Runtime.Serialization.OptionalFieldAttribute()]
         private decimal VATPercentageField;
         
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Nullable<int> ZoneIDField;
+        
         [global::System.ComponentModel.BrowsableAttribute(false)]
         public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
             get {
@@ -2136,6 +2145,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.CounterIDField.Equals(value) != true)) {
                     this.CounterIDField = value;
                     this.RaisePropertyChanged("CounterID");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
                 }
             }
         }
@@ -2323,6 +2345,19 @@ namespace LP.WSC.Core.POPlanServices {
         }
         
         [System.Runtime.Serialization.DataMemberAttribute()]
+        public bool PausedRenewal {
+            get {
+                return this.PausedRenewalField;
+            }
+            set {
+                if ((this.PausedRenewalField.Equals(value) != true)) {
+                    this.PausedRenewalField = value;
+                    this.RaisePropertyChanged("PausedRenewal");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
         public int PromotionId {
             get {
                 return this.PromotionIdField;
@@ -2487,6 +2522,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((this.VATPercentageField.Equals(value) != true)) {
                     this.VATPercentageField = value;
                     this.RaisePropertyChanged("VATPercentage");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Nullable<int> ZoneID {
+            get {
+                return this.ZoneIDField;
+            }
+            set {
+                if ((this.ZoneIDField.Equals(value) != true)) {
+                    this.ZoneIDField = value;
+                    this.RaisePropertyChanged("ZoneID");
                 }
             }
         }
@@ -2821,6 +2869,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string CounterTypeNameField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string CountryCodeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string CurrencyField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -2980,6 +3031,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.CounterTypeNameField, value) != true)) {
                     this.CounterTypeNameField = value;
                     this.RaisePropertyChanged("CounterTypeName");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string CountryCode {
+            get {
+                return this.CountryCodeField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.CountryCodeField, value) != true)) {
+                    this.CountryCodeField = value;
+                    this.RaisePropertyChanged("CountryCode");
                 }
             }
         }
@@ -4032,6 +4096,116 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="ManageSubscriptionRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    [System.SerializableAttribute()]
+    public partial class ManageSubscriptionRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string MSISDNField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<int> ServiceIDsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionActionField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int SubscriptionIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string MSISDN {
+            get {
+                return this.MSISDNField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.MSISDNField, value) != true)) {
+                    this.MSISDNField = value;
+                    this.RaisePropertyChanged("MSISDN");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<int> ServiceIDs {
+            get {
+                return this.ServiceIDsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.ServiceIDsField, value) != true)) {
+                    this.ServiceIDsField = value;
+                    this.RaisePropertyChanged("ServiceIDs");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public LP.WSC.Core.POPlanServices.eSubscriptionAction SubscriptionAction {
+            get {
+                return this.SubscriptionActionField;
+            }
+            set {
+                if ((this.SubscriptionActionField.Equals(value) != true)) {
+                    this.SubscriptionActionField = value;
+                    this.RaisePropertyChanged("SubscriptionAction");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int SubscriptionID {
+            get {
+                return this.SubscriptionIDField;
+            }
+            set {
+                if ((this.SubscriptionIDField.Equals(value) != true)) {
+                    this.SubscriptionIDField = value;
+                    this.RaisePropertyChanged("SubscriptionID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eSubscriptionAction", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum eSubscriptionAction : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CancelScheduled = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Pause = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeNextRenewal = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Terminate = 4,
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -4270,6 +4444,20 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetNextBoosterValidty", ReplyAction="http://tempuri.org/IPlanService/GetNextBoosterValidtyResponse")]
         System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoost", ReplyAction="http://tempuri.org/IPlanService/CanBoostResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/CanBoostResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        bool CanBoost(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/CanBoost", ReplyAction="http://tempuri.org/IPlanService/CanBoostResponse")]
+        System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageSubscription", ReplyAction="http://tempuri.org/IPlanService/ManageSubscriptionResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/ManageSubscriptionResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        void ManageSubscription(LP.WSC.Core.POPlanServices.ManageSubscriptionRequest manageSubscriptionRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/ManageSubscription", ReplyAction="http://tempuri.org/IPlanService/ManageSubscriptionResponse")]
+        System.Threading.Tasks.Task ManageSubscriptionAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionRequest manageSubscriptionRequest);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -4561,6 +4749,22 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<System.Nullable<System.DateTime>> GetNextBoosterValidtyAsync(string MSISDN, int boosterID) {
             return base.Channel.GetNextBoosterValidtyAsync(MSISDN, boosterID);
+        }
+        
+        public bool CanBoost(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs) {
+            return base.Channel.CanBoost(msisdn, serviceTypeIDs);
+        }
+        
+        public System.Threading.Tasks.Task<bool> CanBoostAsync(string msisdn, System.Collections.Generic.List<int> serviceTypeIDs) {
+            return base.Channel.CanBoostAsync(msisdn, serviceTypeIDs);
+        }
+        
+        public void ManageSubscription(LP.WSC.Core.POPlanServices.ManageSubscriptionRequest manageSubscriptionRequest) {
+            base.Channel.ManageSubscription(manageSubscriptionRequest);
+        }
+        
+        public System.Threading.Tasks.Task ManageSubscriptionAsync(LP.WSC.Core.POPlanServices.ManageSubscriptionRequest manageSubscriptionRequest) {
+            return base.Channel.ManageSubscriptionAsync(manageSubscriptionRequest);
         }
     }
 }

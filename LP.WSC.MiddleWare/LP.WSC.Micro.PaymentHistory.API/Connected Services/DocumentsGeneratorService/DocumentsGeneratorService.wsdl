@@ -20,6 +20,12 @@
   <wsdl:message name="IDocumentsGeneratorService_SalesTaxInvoicePDF_OutputMessage">
     <wsdl:part name="parameters" element="tns:SalesTaxInvoicePDFResponse" />
   </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_AR_InputMessage">
+    <wsdl:part name="parameters" element="tns:AccountStatementPDF_AR" />
+  </wsdl:message>
+  <wsdl:message name="IDocumentsGeneratorService_AccountStatementPDF_AR_OutputMessage">
+    <wsdl:part name="parameters" element="tns:AccountStatementPDF_ARResponse" />
+  </wsdl:message>
   <wsdl:portType name="IDocumentsGeneratorService">
     <wsdl:operation name="AccountStatementPDF">
       <wsdl:input wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF" message="tns:IDocumentsGeneratorService_AccountStatementPDF_InputMessage" />
@@ -28,6 +34,10 @@
     <wsdl:operation name="SalesTaxInvoicePDF">
       <wsdl:input wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDF" message="tns:IDocumentsGeneratorService_SalesTaxInvoicePDF_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDFResponse" message="tns:IDocumentsGeneratorService_SalesTaxInvoicePDF_OutputMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="AccountStatementPDF_AR">
+      <wsdl:input wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_AR" message="tns:IDocumentsGeneratorService_AccountStatementPDF_AR_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_ARResponse" message="tns:IDocumentsGeneratorService_AccountStatementPDF_AR_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="BasicHttpBinding_IDocumentsGeneratorService" type="tns:IDocumentsGeneratorService">
@@ -43,6 +53,15 @@
     </wsdl:operation>
     <wsdl:operation name="SalesTaxInvoicePDF">
       <soap:operation soapAction="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDF" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="AccountStatementPDF_AR">
+      <soap:operation soapAction="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_AR" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>

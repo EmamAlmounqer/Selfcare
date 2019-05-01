@@ -69,6 +69,8 @@ namespace DocumentsGenerator
         [DataMember]
         public decimal EndingBalance { get; set; }
         [DataMember]
+        public string Lang { get; set; }
+        [DataMember]
         public List<PaymentTransactions> PaymentTransactions { get; set; }
     }
     [Serializable]

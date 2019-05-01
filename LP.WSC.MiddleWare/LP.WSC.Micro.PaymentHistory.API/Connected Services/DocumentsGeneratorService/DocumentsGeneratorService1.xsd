@@ -9,6 +9,7 @@
       <xs:element minOccurs="0" name="Email" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="EndDate" type="xs:dateTime" />
       <xs:element minOccurs="0" name="EndingBalance" type="xs:decimal" />
+      <xs:element minOccurs="0" name="Lang" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
       <xs:element xmlns:q1="http://schemas.datacontract.org/2004/07/LP.WSC.Micro.DataContract.PaymentHistoryV2" minOccurs="0" name="PaymentTransactions" nillable="true" type="q1:ArrayOfPaymentTransactions" />
       <xs:element minOccurs="0" name="StartDate" type="xs:dateTime" />

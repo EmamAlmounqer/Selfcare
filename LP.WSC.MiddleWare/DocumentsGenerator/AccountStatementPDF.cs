@@ -22,11 +22,14 @@ namespace DocumentsGenerator
         private static string _phoneNumberIcon = ConfigurationManager.AppSettings["phoneNumberIcon"];
         private static string _homeIcon = ConfigurationManager.AppSettings["homeIcon"];
         private static string _headerImg = ConfigurationManager.AppSettings["headerImg"];
+        private static string _headerImgAR = ConfigurationManager.AppSettings["headerImg_AR"];
+        private static string _Arabic = ConfigurationManager.AppSettings["Arabic"];
+
 
         private static string _extraBoldFontPath = ConfigurationManager.AppSettings["ExtraBoldFontPath"];
         private static string _lightFontPath = ConfigurationManager.AppSettings["LightFontPath"];
         private static string _mediumFontPath = ConfigurationManager.AppSettings["MediumFontPath"];
-        private static string _boldFontPath = ConfigurationManager.AppSettings["BoldFontPath"];
+        private static string _boldFontPath = ConfigurationManager.AppSettings["Arabic"];
         private static string _regularFontPath = ConfigurationManager.AppSettings["RegularFontPath"];
 
         private static float _regularFontSize = float.Parse(ConfigurationManager.AppSettings["RegularFontSize"] ?? "12");
@@ -161,12 +164,14 @@ namespace DocumentsGenerator
 
 
                 PdfPTable infoTBL = new PdfPTable(5);
-
-                infoTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
+                infoTBL.HorizontalAlignment = PdfWriter.RUN_DIRECTION_RTL;
+                //infoTBL.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
+                //infoTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
+                infoTBL.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
                 infoTBL.WidthPercentage = 95;
                 Paragraph CustomerName = new Paragraph(accountStatementData.CustomerName, customerNameFont);
                 PdfPCell NameCell = new PdfPCell(new Phrase(accountStatementData.CustomerName, customerNameFont));
-                
+
                 NameCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
                 NameCell.Colspan = 3;
                 NameCell.PaddingLeft = 40f;
@@ -212,14 +217,6 @@ namespace DocumentsGenerator
                 infoTBL.AddCell(EmptyLabel);
 
 
-                PdfPCell EmialLabel = new PdfPCell(new Phrase("Email", labelFont));
-                EmialLabel.Colspan = 1;
-                EmialLabel.PaddingLeft = 5f;
-                EmialLabel.VerticalAlignment = Element.ALIGN_TOP;
-                EmialLabel.HorizontalAlignment = Element.ALIGN_LEFT;
-                EmialLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                EmialLabel.MinimumHeight = 20f;
-                infoTBL.AddCell(EmialLabel);
 
                 PdfPCell EmailCell = new PdfPCell(new Phrase(accountStatementData.Email, infoFont));
                 EmailCell.Colspan = 1;
@@ -229,6 +226,16 @@ namespace DocumentsGenerator
                 EmailCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 EmailCell.MinimumHeight = 20f;
                 infoTBL.AddCell(EmailCell);
+
+
+                PdfPCell EmialLabel = new PdfPCell(new Phrase("Email", labelFont));
+                EmialLabel.Colspan = 1;
+                EmialLabel.PaddingLeft = 5f;
+                EmialLabel.VerticalAlignment = Element.ALIGN_TOP;
+                EmialLabel.HorizontalAlignment = Element.ALIGN_LEFT;
+                EmialLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                EmialLabel.MinimumHeight = 20f;
+                infoTBL.AddCell(EmialLabel);
 
                 #endregion ---------Emial----------
 
@@ -241,14 +248,7 @@ namespace DocumentsGenerator
                 DateTime dtEndDate = Convert.ToDateTime(accountStatementData.EndDate);
                 string periodText = $"{dtStartDate.Day} {dtStartDate.ToString(dtStartDate.Year == dtEndDate.Year ? "MMM" : "MMM yyyy")} - {dtEndDate.Day} {dtEndDate.ToString("MMM yyyy")}";
 
-                PdfPCell periodLabel = new PdfPCell(new Phrase("Period", labelFont));
-                periodLabel.Colspan = 1;
-                periodLabel.PaddingLeft = 5f;
-                periodLabel.VerticalAlignment = Element.ALIGN_TOP;
-                periodLabel.HorizontalAlignment = Element.ALIGN_LEFT;
-                periodLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                periodLabel.MinimumHeight = 20f;
-                infoTBL.AddCell(periodLabel);
+
 
 
 
@@ -260,6 +260,15 @@ namespace DocumentsGenerator
                 periodCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 periodCell.MinimumHeight = 20f;
                 infoTBL.AddCell(periodCell);
+
+                PdfPCell periodLabel = new PdfPCell(new Phrase("Period", labelFont));
+                periodLabel.Colspan = 1;
+                periodLabel.PaddingLeft = 5f;
+                periodLabel.VerticalAlignment = Element.ALIGN_TOP;
+                periodLabel.HorizontalAlignment = Element.ALIGN_LEFT;
+                periodLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                periodLabel.MinimumHeight = 20f;
+                infoTBL.AddCell(periodLabel);
 
                 #endregion ---------Date----------
 
@@ -855,9 +864,14 @@ namespace DocumentsGenerator
 
                 BaseFont fntExtraBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_extraBoldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
                 BaseFont fntLight = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_lightFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-                BaseFont fntMedium = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _mediumFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-                BaseFont fntBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                BaseFont fntMedium = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_mediumFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                BaseFont fntBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_boldFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+                
 
+                //var el = new Chunk();
+                //iTextSharp.text.Font f2 = new iTextSharp.text.Font(fntBold, el.Font.Size,
+                //                                el.Font.Style, el.Font.Color);
+                //el.Font = f2;
                 iTextSharp.text.Font dateFont = new iTextSharp.text.Font(fntLight, _regularFontSize);
 
                 SetFontColor(dateFont);
@@ -866,6 +880,7 @@ namespace DocumentsGenerator
                 SetFontColor(labelFont);
 
                 iTextSharp.text.Font customerNameFont = new iTextSharp.text.Font(fntBold, _customerNameFontSize);
+                customerNameFont.SetStyle("Arabic");
                 SetFontColor(customerNameFont);
 
                 iTextSharp.text.Font lastNameFont = new iTextSharp.text.Font(fntExtraBold, 50);
@@ -916,14 +931,14 @@ namespace DocumentsGenerator
 
                 #region ---------Header----------
 
-                iTextSharp.text.Image headerImg = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_headerImg));
-                headerImg.ScalePercent(50f);
-                headerImg.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                headerImg.BorderWidth = 0f;
-                headerImg.SetAbsolutePosition(0, 700);
+                iTextSharp.text.Image headerImgAR = iTextSharp.text.Image.GetInstance(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_headerImgAR));
+                headerImgAR.ScalePercent(50f);
+                headerImgAR.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                headerImgAR.BorderWidth = 0f;
+                headerImgAR.SetAbsolutePosition(0, 700);
                 //headerImg.SpacingAfter = 150f;
                 //headerImg.SpacingBefore= 20f;
-                document.Add(headerImg);
+                document.Add(headerImgAR);
 
                 #endregion ---------Header----------
 
@@ -931,15 +946,24 @@ namespace DocumentsGenerator
 
 
                 PdfPTable infoTBL = new PdfPTable(5);
-
+                //infoTBL.HorizontalAlignment = PdfWriter.RUN_DIRECTION_RTL;
+                //infoTBL.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
                 infoTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
-                infoTBL.WidthPercentage = 95;
-               // Paragraph CustomerName = new Paragraph(accountStatementData.CustomerName, customerNameFont);
-                PdfPCell NameCell = new PdfPCell(new Phrase(accountStatementData.CustomerName, customerNameFont));
+                infoTBL.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
 
+
+                infoTBL.WidthPercentage = 95;
+
+
+                //Paragraph CustomerName = new Paragraph(accountStatementData.CustomerName, customerNameFont);
+                PdfPCell NameCell = new PdfPCell(new Phrase(accountStatementData.CustomerName, customerNameFont));
+                NameCell.HorizontalAlignment = Element.ALIGN_RIGHT;
                 NameCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
                 NameCell.Colspan = 3;
-                NameCell.PaddingLeft = 40f;
+                //NameCell.ExtraParagraphSpace = -13;
+                //NameCell.ArabicOptions = -10;
+
+                NameCell.PaddingRight = 40f;
                 NameCell.VerticalAlignment = Element.ALIGN_TOP;
                 NameCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
 
@@ -948,25 +972,29 @@ namespace DocumentsGenerator
                 #endregion ---------Customer Name----------
 
                 #region ------------Account No------------
-               
+
+                PdfPCell AccountLabel = new PdfPCell(new Phrase("الحساب", customerNameFont));
+
+                AccountLabel.Colspan = 1;
+                AccountLabel.PaddingLeft = 5f;
+                AccountLabel.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
+                AccountLabel.VerticalAlignment = Element.ALIGN_TOP;
+                AccountLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
+                AccountLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                AccountLabel.MinimumHeight = 20f;
+
+
+                infoTBL.AddCell(AccountLabel);
+
                 PdfPCell AccountNO = new PdfPCell(new Phrase(accountStatementData.AccountNo, infoFont));
                 AccountNO.Colspan = 1;
                 AccountNO.PaddingRight = 5f;
                 AccountNO.VerticalAlignment = Element.ALIGN_TOP;
                 AccountNO.HorizontalAlignment = Element.ALIGN_LEFT;
+
                 AccountNO.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 AccountNO.MinimumHeight = 20f;
                 infoTBL.AddCell(AccountNO);
-
-                PdfPCell AccountLabel = new PdfPCell(new Phrase(" حساب", labelFont));
-                AccountLabel.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
-                AccountLabel.Colspan = 1;
-                AccountLabel.PaddingLeft = 5f;
-                AccountLabel.VerticalAlignment = Element.ALIGN_TOP;
-                AccountLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
-                AccountLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                AccountLabel.MinimumHeight = 20f;
-                infoTBL.AddCell(AccountLabel);
 
                 #endregion
 
@@ -974,18 +1002,27 @@ namespace DocumentsGenerator
 
                 PdfPCell EmptyLabel = new PdfPCell(new Phrase(""));
                 EmptyLabel.Colspan = 3;
-                EmptyLabel.PaddingRight = 8f;
+                EmptyLabel.PaddingRight = 5f;
                 EmptyLabel.VerticalAlignment = Element.ALIGN_TOP;
-                EmptyLabel.HorizontalAlignment = Element.ALIGN_LEFT;
+                EmptyLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
                 EmptyLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 EmptyLabel.PaddingLeft = 40f;
                 EmptyLabel.MinimumHeight = 20f;
                 infoTBL.AddCell(EmptyLabel);
 
 
-               
+                PdfPCell EmialLabel = new PdfPCell(new Phrase("رقم الجوال", labelFont));
+                EmialLabel.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
+                EmialLabel.Colspan = 1;
+                EmialLabel.PaddingLeft = 5f;
+                EmialLabel.VerticalAlignment = Element.ALIGN_TOP;
+                EmialLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
+                EmialLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
 
-                PdfPCell EmailCell = new PdfPCell(new Phrase(accountStatementData.Email, infoFont));
+                EmialLabel.MinimumHeight = 20f;
+                infoTBL.AddCell(EmialLabel);
+
+                PdfPCell EmailCell = new PdfPCell(new Phrase(accountStatementData.MSISDN, infoFont));
                 EmailCell.Colspan = 1;
                 EmailCell.PaddingRight = 5f;
                 EmailCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -993,16 +1030,6 @@ namespace DocumentsGenerator
                 EmailCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 EmailCell.MinimumHeight = 20f;
                 infoTBL.AddCell(EmailCell);
-
-                PdfPCell EmialLabel = new PdfPCell(new Phrase("البريد الألكتروني", labelFont));
-                EmialLabel.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
-                EmialLabel.Colspan = 1;
-                EmialLabel.PaddingLeft = 8f;
-                EmialLabel.VerticalAlignment = Element.ALIGN_TOP;
-                EmialLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
-                EmialLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                EmialLabel.MinimumHeight = 20f;
-                infoTBL.AddCell(EmialLabel);
 
                 #endregion ---------Emial----------
 
@@ -1015,6 +1042,14 @@ namespace DocumentsGenerator
                 DateTime dtEndDate = Convert.ToDateTime(accountStatementData.EndDate);
                 string periodText = $"{dtStartDate.Day} {dtStartDate.ToString(dtStartDate.Year == dtEndDate.Year ? "MMM" : "MMM yyyy")} - {dtEndDate.Day} {dtEndDate.ToString("MMM yyyy")}";
 
+                PdfPCell periodLabel = new PdfPCell(new Phrase("الفترة", labelFont));
+                periodLabel.Colspan = 1;
+                periodLabel.PaddingLeft = 5f;
+                periodLabel.VerticalAlignment = Element.ALIGN_TOP;
+                periodLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
+                periodLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                periodLabel.MinimumHeight = 20f;
+                infoTBL.AddCell(periodLabel);
 
                 PdfPCell periodCell = new PdfPCell(new Phrase(periodText, infoFont));
                 periodCell.Colspan = 1;
@@ -1025,15 +1060,7 @@ namespace DocumentsGenerator
                 periodCell.MinimumHeight = 20f;
                 infoTBL.AddCell(periodCell);
 
-                PdfPCell periodLabel = new PdfPCell(new Phrase("فترة", labelFont));
-                periodLabel.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
-                periodLabel.Colspan = 1;
-                periodLabel.PaddingLeft = 5f;
-                periodLabel.VerticalAlignment = Element.ALIGN_TOP;
-                periodLabel.HorizontalAlignment = Element.ALIGN_RIGHT;
-                periodLabel.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                periodLabel.MinimumHeight = 20f;
-                infoTBL.AddCell(periodLabel);
+
 
                 #endregion ---------Date----------
 
@@ -1049,20 +1076,20 @@ namespace DocumentsGenerator
                 emptyspace.MinimumHeight = 40f;
                 infoTBL.AddCell(emptyspace);
 
-                PdfPCell Header = new PdfPCell(new Phrase("ملخص التغيرات" + accountStatementData.MSISDN, Head));
-                Header.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                PdfPCell Header = new PdfPCell(new Paragraph("ملخص الرسوم", Head));
                 Header.Colspan = 3;
-                Header.PaddingLeft = 40f;
+                Header.PaddingRight = 40f;
                 Header.VerticalAlignment = Element.ALIGN_TOP;
                 Header.HorizontalAlignment = Element.ALIGN_LEFT;
                 Header.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                NameCell.SpaceCharRatio = Element.LANGUAGE;
+                NameCell.ExtraParagraphSpace = 0;
                 infoTBL.AddCell(Header);
 
 
-                PdfPCell GreyHeader = new PdfPCell(new Phrase("ريال", Head));
-                GreyHeader.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                PdfPCell GreyHeader = new PdfPCell(new Phrase("س.ر", Head));
                 GreyHeader.Colspan = 2;
-                GreyHeader.PaddingRight = 5f;
+                GreyHeader.PaddingLeft = 5f;
                 GreyHeader.VerticalAlignment = Element.ALIGN_TOP;
                 GreyHeader.HorizontalAlignment = Element.ALIGN_RIGHT;
                 GreyHeader.Border = iTextSharp.text.Rectangle.NO_BORDER;
@@ -1090,12 +1117,12 @@ namespace DocumentsGenerator
 
                 DataTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
                 DataTBL.WidthPercentage = 95;
+                DataTBL.HorizontalAlignment = Element.ALIGN_MIDDLE;
+                DataTBL.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
 
-
-                PdfPCell AccountStartingDateCell = new PdfPCell(new Phrase("رصيد الحساب " + $"{ dtStartDate.Day } { dtStartDate.ToString("MMM yyyy") }", Head));
-                AccountStartingDateCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                PdfPCell AccountStartingDateCell = new PdfPCell(new Phrase("رصيد الحساب" + $" { dtStartDate.ToString("yyyy/MM/dd") } ", Head));
                 AccountStartingDateCell.Colspan = 3;
-                AccountStartingDateCell.PaddingLeft = 40f;
+                AccountStartingDateCell.PaddingRight = 40f;
                 AccountStartingDateCell.VerticalAlignment = Element.ALIGN_TOP;
                 AccountStartingDateCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 DataTBL.AddCell(AccountStartingDateCell);
@@ -1103,7 +1130,7 @@ namespace DocumentsGenerator
 
                 PdfPCell AccountStartingBalanceCell = new PdfPCell(new Phrase(accountStatementData.StartingBalance.ToString(), Head));
                 AccountStartingBalanceCell.Colspan = 2;
-                AccountStartingBalanceCell.PaddingRight = 5f;
+                AccountStartingBalanceCell.PaddingLeft = 5f;
                 AccountStartingBalanceCell.VerticalAlignment = Element.ALIGN_TOP;
                 AccountStartingBalanceCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 AccountStartingBalanceCell.HorizontalAlignment = Element.ALIGN_RIGHT;
@@ -1111,7 +1138,7 @@ namespace DocumentsGenerator
 
                 PdfPCell emptyspace20 = new PdfPCell(new Phrase("", Head));
                 emptyspace20.Colspan = 5;
-                emptyspace20.PaddingLeft = 40f;
+                emptyspace20.PaddingRight = 40f;
                 emptyspace20.VerticalAlignment = Element.ALIGN_TOP;
                 emptyspace20.HorizontalAlignment = Element.ALIGN_LEFT;
                 emptyspace20.Border = iTextSharp.text.Rectangle.NO_BORDER;
@@ -1119,10 +1146,9 @@ namespace DocumentsGenerator
                 DataTBL.AddCell(emptyspace20);
 
 
-                PdfPCell PaymentsVatCell = new PdfPCell(new Phrase("المدفوعات (بما في ذلك ضريبة القيمة المضافة) ", Head));
-                PaymentsVatCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                PdfPCell PaymentsVatCell = new PdfPCell(new Phrase(" المدفوعات", Head));
                 PaymentsVatCell.Colspan = 5;
-                PaymentsVatCell.PaddingLeft = 40f;
+                PaymentsVatCell.PaddingRight = 40f;
                 PaymentsVatCell.VerticalAlignment = Element.ALIGN_TOP;
                 PaymentsVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 PaymentsVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
@@ -1131,17 +1157,18 @@ namespace DocumentsGenerator
 
 
                 #region ---------Payments Data---------- 
+               
                 double TotalVatInc = 0;
                 double TotalVatExc = 0;
                 double vatAmount = 0;
                 foreach (PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount > 0))
                 {
-                    PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                    PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
                     PaymentDate.Colspan = 1;
-                    PaymentDate.PaddingLeft = 60f;
+                    PaymentDate.PaddingRight = 60f;
                     PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
                     PaymentDate.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    PaymentDate.HorizontalAlignment = Element.ALIGN_LEFT;
+                    PaymentDate.HorizontalAlignment = Element.ALIGN_RIGHT;
                     DataTBL.AddCell(PaymentDate);
 
                     PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
@@ -1165,14 +1192,12 @@ namespace DocumentsGenerator
                     vatAmount += record.VAT;
                     TotalVatExc += record.Amount - record.VAT;
                 }
-
                 #endregion ---------Payments Data---------- 
 
 
-                PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase("إجمالي المدفوعات (بما في ذلك ضريبة القيمة المضافة) ", Head));
-                totalPaymentsVatCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase(" إجمالي المدفوعات", Head));
                 totalPaymentsVatCell.Colspan = 3;
-                totalPaymentsVatCell.PaddingLeft = 40f;
+                totalPaymentsVatCell.PaddingRight = 40f;
                 totalPaymentsVatCell.PaddingTop = 10f;
                 totalPaymentsVatCell.VerticalAlignment = Element.ALIGN_TOP;
                 totalPaymentsVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
@@ -1190,10 +1215,9 @@ namespace DocumentsGenerator
                 DataTBL.AddCell(totalPaymentsVatAmountCell);
 
 
-                PdfPCell VatCell = new PdfPCell(new Phrase("الضريبة", Head));
-                VatCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                PdfPCell VatCell = new PdfPCell(new Phrase(" الرسوم", Head));
                 VatCell.Colspan = 3;
-                VatCell.PaddingLeft = 40f;
+                VatCell.PaddingRight = 40f;
                 VatCell.VerticalAlignment = Element.ALIGN_TOP;
                 VatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 VatCell.HorizontalAlignment = Element.ALIGN_LEFT;
@@ -1202,7 +1226,7 @@ namespace DocumentsGenerator
 
                 PdfPCell VATAmountCell = new PdfPCell(new Phrase(vatAmount.ToString("#,##0.00"), Head));
                 VATAmountCell.Colspan = 2;
-                VATAmountCell.PaddingRight = 5f;
+                VATAmountCell.PaddingLeft = 5f;
                 VATAmountCell.VerticalAlignment = Element.ALIGN_TOP;
                 VATAmountCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 VATAmountCell.HorizontalAlignment = Element.ALIGN_RIGHT;
@@ -1210,10 +1234,9 @@ namespace DocumentsGenerator
 
 
 
-                PdfPCell totalPaymentsCell = new PdfPCell(new Phrase("إجمالي المدفوعات (باستثناء ضريبة القيمة المضافة", Head));
-                totalPaymentsCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                PdfPCell totalPaymentsCell = new PdfPCell(new Phrase(" إجمالي الرسوم", Head));
                 totalPaymentsCell.Colspan = 3;
-                totalPaymentsCell.PaddingLeft = 40f;
+                totalPaymentsCell.PaddingRight = 40f;
                 totalPaymentsCell.VerticalAlignment = Element.ALIGN_TOP;
                 totalPaymentsCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 totalPaymentsCell.HorizontalAlignment = Element.ALIGN_LEFT;
@@ -1222,7 +1245,7 @@ namespace DocumentsGenerator
 
                 PdfPCell totalPaymentsAmountCell = new PdfPCell(new Phrase(TotalVatExc.ToString("#,##0.00"), Head));
                 totalPaymentsAmountCell.Colspan = 2;
-                totalPaymentsAmountCell.PaddingRight = 5f;
+                totalPaymentsAmountCell.PaddingLeft = 5f;
                 totalPaymentsAmountCell.VerticalAlignment = Element.ALIGN_TOP;
                 totalPaymentsAmountCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 totalPaymentsAmountCell.HorizontalAlignment = Element.ALIGN_RIGHT;
@@ -1232,14 +1255,22 @@ namespace DocumentsGenerator
 
 
 
-                PdfPCell ChargesVatCell = new PdfPCell(new Phrase("شحنة ", Head));
-                ChargesVatCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+                //PdfPCell ChargesVatCell = new PdfPCell(new Phrase(" الرسوم", Head));
+                //ChargesVatCell.Colspan = 5;
+                //ChargesVatCell.PaddingLeft = 40f;
+                //ChargesVatCell.VerticalAlignment = Element.ALIGN_TOP;
+                //ChargesVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
+                //ChargesVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                //ChargesVatCell.PaddingBottom = 10f;
+                //DataTBL.AddCell(ChargesVatCell);
+                PdfPCell ChargesVatCell = new PdfPCell(new Phrase(" الرسوم", Head));
                 ChargesVatCell.Colspan = 5;
-                ChargesVatCell.PaddingLeft = 40f;
+                ChargesVatCell.PaddingRight = 40f;
+                ChargesVatCell.PaddingBottom = 10f;
                 ChargesVatCell.VerticalAlignment = Element.ALIGN_TOP;
                 ChargesVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 ChargesVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
-                ChargesVatCell.PaddingBottom = 10f;
+
                 DataTBL.AddCell(ChargesVatCell);
 
 
@@ -1249,12 +1280,12 @@ namespace DocumentsGenerator
                 //double vatChargesAmount = 0;
                 foreach (PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount < 0))
                 {
-                    PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM") }", infoFont));
+                    PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
                     PaymentDate.Colspan = 1;
-                    PaymentDate.PaddingLeft = 60f;
+                    PaymentDate.PaddingRight = 60f;
                     PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
                     PaymentDate.Border = iTextSharp.text.Rectangle.NO_BORDER;
-                    PaymentDate.HorizontalAlignment = Element.ALIGN_LEFT;
+                    PaymentDate.HorizontalAlignment = Element.ALIGN_RIGHT;
                     DataTBL.AddCell(PaymentDate);
 
                     PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
@@ -1280,14 +1311,17 @@ namespace DocumentsGenerator
                 }
 
 
-                PdfPCell totalChargesCell = new PdfPCell(new Phrase("Total Charges", Head));
+
+
+                PdfPCell totalChargesCell = new PdfPCell(new Phrase(" إجمالي الرسوم", Head));
                 totalChargesCell.Colspan = 3;
-                totalChargesCell.PaddingLeft = 40f;
+                totalChargesCell.PaddingRight = 40f;
                 totalChargesCell.PaddingTop = 10f;
                 totalChargesCell.VerticalAlignment = Element.ALIGN_TOP;
                 totalChargesCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 totalChargesCell.HorizontalAlignment = Element.ALIGN_LEFT;
                 DataTBL.AddCell(totalChargesCell);
+
 
 
                 PdfPCell totalCahrgesAmountCell = new PdfPCell(new Phrase(TotalChargesVatInc.ToString("#,##0.00"), Head));
@@ -1301,11 +1335,10 @@ namespace DocumentsGenerator
                 #endregion ---------Charges Data---------- 
 
                 DataTBL.AddCell(emptyspace20);
-
-                PdfPCell AccountEndDateCell = new PdfPCell(new Phrase("رصيدالحساب" + $"{ dtEndDate.Day } { dtEndDate.ToString("MMM yyyy") }", Head));
-                AccountEndDateCell.RunDirection = PdfWriter.RUN_DIRECTION_DEFAULT;
+              
+                PdfPCell AccountEndDateCell = new PdfPCell(new Phrase("رصيد الحساب" + $" { dtEndDate.ToString("yyyy/MM/dd") } ", Head));
                 AccountEndDateCell.Colspan = 3;
-                AccountEndDateCell.PaddingLeft = 40f;
+                AccountEndDateCell.PaddingRight = 40f;
                 AccountEndDateCell.VerticalAlignment = Element.ALIGN_TOP;
                 AccountEndDateCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                 DataTBL.AddCell(AccountEndDateCell);
@@ -1589,7 +1622,7 @@ namespace DocumentsGenerator
                 byte[] returnDataBytes = memory.ToArray();
                 returnData = new MemoryStream(returnDataBytes);
 
-                SaveData("test", returnDataBytes);
+                SaveData("test2", returnDataBytes);
 
                 DMSContract DMSContractobj = new DMSContract()
                 {
@@ -1608,7 +1641,6 @@ namespace DocumentsGenerator
             }
             accountStatementResponse.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             return accountStatementResponse;
-
         }
         private void SetFontColor(iTextSharp.text.Font font)
         {

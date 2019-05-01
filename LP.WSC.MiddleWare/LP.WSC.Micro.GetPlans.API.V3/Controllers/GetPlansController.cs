@@ -11,7 +11,7 @@ using LP.WSC.Core.General;
 using LP.WSC.Micro.DataContract.GetPlans;
 using VMSA.Common.AuditLog;
 
-namespace LP.WSC.Micro.GetPlans.API.V2.Controllers
+namespace LP.WSC.Micro.GetPlans.API.V3.Controllers
 {
    
         [RoutePrefix("")]
@@ -470,7 +470,7 @@ namespace LP.WSC.Micro.GetPlans.API.V2.Controllers
             }
             [Route("AvailablePlansByProductCode")]
             [HttpGet]
-            public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan)
+            public AvailablePlansByProductCodeResponse AvailablePlansByProductCode(string productCodes, string serviceTypes, bool includeVanityPlan, string zoneIds)
             {
 
                 var outParam = new Dictionary<string, object>();
@@ -483,7 +483,7 @@ namespace LP.WSC.Micro.GetPlans.API.V2.Controllers
                     {
                         using (GetPlansOperation opration = new GetPlansOperation())
                         {
-                            returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan);
+                            returnParam = opration.GetAvailablePlansByProductCode(productCodes, serviceTypes, includeVanityPlan, zoneIds ?? null);
                             outParam.Add("returnParam", returnParam);
                             audit.NotifyOutputParameters(outParam, "", "GetAvailablePlansByProductCode");
                             // return returnParam;

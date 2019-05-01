@@ -315,6 +315,29 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         }
                         else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew))
                         {
+                            Service plan = item.Services.FirstOrDefault();
+                            if (plan.ChargingType == eServiceChargingType.Booster)
+                            {
+                                transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
+                            }
+                            else if (plan.ChargingType == eServiceChargingType.NonRenewableBundle && plan.ServiceCategory == eServiceCategory.Roaming)
+                            {
+                                transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
+                            }
+                            else
+                            {
+                                transaction.ServiceType = ePaymentMethodServiceType.Plans.ToString();
+                            }
+                            transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
+                            transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                            {
+
+                                Name = plan.CustomerServiceName,
+                                Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
+                                Unit = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Type : plan.Unit.ToString()
+
+                            });
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet && p.PaidAmount > 0))
                             {
                                 transaction.PaymentMethod = Core.Utilites.ePaymentMethod.Balance.ToString();
@@ -326,6 +349,29 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         }
                         else if (item.Action.ToLower() == SREPaymentActions.HibernateCharge || item.Action.ToLower() == SREPaymentActions.PauseCharging)
                         {
+                            Service plan = item.Services.FirstOrDefault();
+                            if (plan.ChargingType == eServiceChargingType.Booster)
+                            {
+                                transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
+                            }
+                            else if (plan.ChargingType == eServiceChargingType.NonRenewableBundle && plan.ServiceCategory == eServiceCategory.Roaming)
+                            {
+                                transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
+                            }
+                            else
+                            {
+                                transaction.ServiceType = ePaymentMethodServiceType.Plans.ToString();
+                            }
+                            transaction.ServiceTypeDetails = new List<ServiceTypeDetails>();
+                            transaction.ServiceTypeDetails.Add(new ServiceTypeDetails()
+                            {
+
+                                Name = plan.CustomerServiceName,
+                                Type = (int)plan.ServiceType == plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).ID ? plantypes.FirstOrDefault(p => p.ID == (int)plan.ServiceType).Name.ToString() : plan.ServiceType.ToString(),
+                                Value = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Size : plan.InitialValue,
+                                Unit = plan.Unit.ToString().ToUpper() == "BYTES" ? GetSizeType(plan.InitialValue).Type : plan.Unit.ToString()
+
+                            });
                             transaction.ServiceType = ePaymentMethodServiceType.HibernateCharge.ToString();
                             if (item.PaymentHistory.Any(p => p.PaymentMethod == Core.POPlanServices.ePaymentMethod.Wallet && p.PaidAmount > 0))
                             {
@@ -446,7 +492,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
                     transaction.Amount = Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                    transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6;
+                    transaction.ServiceType = DWH_events.FirstOrDefault(e => e.dev_event_id == item.eventid)?.dev_category_6.Replace(" ", "");
                     transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                     transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                     transaction.ServiceTypeDetails = null;
@@ -490,7 +536,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             Registration registration = null;
             int regID = 0;
             int.TryParse(ClientContext.Instance["RegId"], out regID);
-            string Lang = ClientContext.Instance["Lang"];
+            string Lang = HttpClientContext.Get("Lang");
             var accountStatementData = new DocumentsGeneratorService.AccountStatementData();
             //Get reg
             if (regID > 0)
@@ -530,32 +576,14 @@ namespace LP.WSC.Micro.PaymentHistory.API
             accountStatementData.MSISDN = MSISDN;
             accountStatementData.StartDate = FromDate1;
             accountStatementData.EndDate = ToDate1;
+            //accountStatementData.Lang = Lang;
             //accountStatementData.Balance = 
             //Call PDF generation service
             using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
             {
-                //if (Lang.ToLower() == "ar")
-                //{
-                //    var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
-                //    if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
-                //    {
-                //        generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                //        //Set docID to be sent in notification
-                //        //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
-
-
-                //        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                //        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
-                //        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
-
-                //        HttpClientContext.Add("PDF", param);
-
-                //    }
-
-                //}
-                //else
-                //{
-                    var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
+                if (Lang.ToLower() == "ar")
+                {
+                    var docGenerationResponse = client.AccountStatementPDF_AR(accountStatementData);
                     if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
                     {
                         generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -570,7 +598,26 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         HttpClientContext.Add("PDF", param);
 
                     }
-                //}
+
+                }
+                else
+                {
+                    var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
+                if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
+                {
+                    generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                    //Set docID to be sent in notification
+                    //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+
+
+                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
+                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
+
+                    HttpClientContext.Add("PDF", param);
+
+                }
+                }
             }
             return generatedSuccessfully;
         }

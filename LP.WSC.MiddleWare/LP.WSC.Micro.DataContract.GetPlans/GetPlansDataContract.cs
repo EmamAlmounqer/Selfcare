@@ -76,8 +76,13 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public int ZoneID { get; set; }
         [DataMember]
         public List<int> ZoneIDs { get; set; }
+        [DataMember]
+        public string CountryCode { get; set; }
+        [DataMember]
+        public bool PausedRenewal { get; set; }
 
-        
+
+
 
 
 

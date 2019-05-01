@@ -229,7 +229,7 @@ namespace LP.WSC.Core.POPlanServices
             return customerSubscriptionInfo;
         }
 
-        public System.Nullable<System.DateTime> GetNextBoosterValidty(string msisdn,int boosterId, out ResultCode resultCode)
+        public System.Nullable<System.DateTime> GetNextBoosterValidty(string msisdn, int boosterId, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             System.Nullable<System.DateTime> customerSubscriptionInfo = new System.Nullable<System.DateTime>();
@@ -237,7 +237,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    customerSubscriptionInfo = client.GetNextBoosterValidty(msisdn , boosterId);
+                    customerSubscriptionInfo = client.GetNextBoosterValidty(msisdn, boosterId);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -382,7 +382,7 @@ namespace LP.WSC.Core.POPlanServices
 
         }
 
-        public  PlanRefund GetPlanRefund(string MSISDN, out ResultCode resultCode)
+        public PlanRefund GetPlanRefund(string MSISDN, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             PlanRefund _PlanRefund = new PlanRefund();
@@ -833,7 +833,7 @@ namespace LP.WSC.Core.POPlanServices
         public bool IsPlanUpgrade(string MSISDN, List<int> serviceIds, out ResultCode resultCode)
         {
             resultCode = _resultCode;
-          
+
             try
             {
                 using (PlanServiceClient client = new PlanServiceClient())
@@ -854,7 +854,7 @@ namespace LP.WSC.Core.POPlanServices
             }
             return false;
         }
-        public void ChangePlanNowWithRefund(string MSISDN, List<int> serviceIds, int productCode , out ResultCode resultCode)
+        public void ChangePlanNowWithRefund(string MSISDN, List<int> serviceIds, int productCode, out ResultCode resultCode)
         {
             resultCode = _resultCode;
             ExternalProductAPIs.Product product = new ExternalProductAPIs.Product();
@@ -862,8 +862,8 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    
-                    client.ChangePlanNowWithRefund(MSISDN,  serviceIds,  productCode);
+
+                    client.ChangePlanNowWithRefund(MSISDN, serviceIds, productCode);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1049,6 +1049,31 @@ namespace LP.WSC.Core.POPlanServices
         public void Dispose()
         {
             GC.SuppressFinalize(this);
+        }
+
+        public bool CanBoost (string MSISDN,  out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    return client.CanBoost(MSISDN,null);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            return false;
         }
 
 

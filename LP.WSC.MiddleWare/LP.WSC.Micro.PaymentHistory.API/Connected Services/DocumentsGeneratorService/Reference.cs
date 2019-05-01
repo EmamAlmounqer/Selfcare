@@ -41,6 +41,9 @@ namespace LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService {
         private decimal EndingBalanceField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private string LangField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private string MSISDNField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -136,6 +139,19 @@ namespace LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService {
                 if ((this.EndingBalanceField.Equals(value) != true)) {
                     this.EndingBalanceField = value;
                     this.RaisePropertyChanged("EndingBalance");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public string Lang {
+            get {
+                return this.LangField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.LangField, value) != true)) {
+                    this.LangField = value;
+                    this.RaisePropertyChanged("Lang");
                 }
             }
         }
@@ -765,6 +781,12 @@ namespace LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDF", ReplyAction="http://tempuri.org/IDocumentsGeneratorService/SalesTaxInvoicePDFResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.TaxInvoiceResponse> SalesTaxInvoicePDFAsync(LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.TaxInvoiceRequest taxInvoiceRequest);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_AR", ReplyAction="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_ARResponse")]
+        LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementResponse AccountStatementPDF_AR(LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementData accountStatementData);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_AR", ReplyAction="http://tempuri.org/IDocumentsGeneratorService/AccountStatementPDF_ARResponse")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementResponse> AccountStatementPDF_ARAsync(LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementData accountStatementData);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -808,6 +830,14 @@ namespace LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.TaxInvoiceResponse> SalesTaxInvoicePDFAsync(LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.TaxInvoiceRequest taxInvoiceRequest) {
             return base.Channel.SalesTaxInvoicePDFAsync(taxInvoiceRequest);
+        }
+        
+        public LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementResponse AccountStatementPDF_AR(LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementData accountStatementData) {
+            return base.Channel.AccountStatementPDF_AR(accountStatementData);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementResponse> AccountStatementPDF_ARAsync(LP.WSC.Micro.PaymentHistory.API.DocumentsGeneratorService.AccountStatementData accountStatementData) {
+            return base.Channel.AccountStatementPDF_ARAsync(accountStatementData);
         }
     }
 }
