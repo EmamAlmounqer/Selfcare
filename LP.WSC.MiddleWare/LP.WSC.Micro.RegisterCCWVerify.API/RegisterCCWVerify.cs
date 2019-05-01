@@ -983,7 +983,7 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                     var servicePayment = new ServicePayment
                     {
                         PaymentTransactionId = paymentresponse.PaymentTransactionsId,
-                        ServiceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithPayment,
+                        ServiceId = (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge,
                         MSISDN = number.BookedNumber,
                         CreationDate = DateTime.Now,
                         RegId = regId,
@@ -993,19 +993,23 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         OrderID = paymentresponse.OrderId
                     };
                     db.ServicePayment.Add(servicePayment);
+
+                    var oneTimeRechargeByCardLog = new OneTimeRechargeByCardLog()
+                    {
+                        ServicePayment = servicePayment,
+                        CreationDate = DateTime.Now,
+                        Amount = Convert.ToInt16(paymentAmount),
+                        MSISDN = number.BookedNumber,
+                        Status = 1,
+                        CheckPaymentDate = DateTime.Now,
+                    };
+                    db.OneTimeRechargeByCardLog.Add(oneTimeRechargeByCardLog);
+
                     db.SaveChanges();
 
-
-                    CreditCard.Status = paymentresponse.Status;
-                    if (string.IsNullOrWhiteSpace(paymentresponse.Status))
+                    if (Convert.ToInt32(paymentresponse.Status) == 0 && !string.IsNullOrEmpty(paymentresponse.HtmlAnswer))
                     {
-                        CreditCard.Response.ErrorMessage = paymentresponse.Ncerrorplus;
-                        responseCode = ResponseCode.PaymentError;
-                        HttpClientContext.Add("ResponseCode", "PaymentError");
-                        return new RegisterCreditCardWithVerificationResults();
-                    }
-                    if (Convert.ToInt32(paymentresponse.Status) == 0)
-                    {
+                        responseCode = 0;
                         //var CardInfo = paymentgateway.GetCreditCardInfo(paymentresponse.CARD_ID);
                         //if (CardInfo != null)
                         //{
@@ -1077,32 +1081,29 @@ namespace LP.WSC.Micro.RegisterCCWVerify.API
                         db.SaveChanges();
                         return CreditCard;
                     }
-                    else if (Convert.ToInt32(paymentresponse.Status) == 2)
+                    else if (Convert.ToInt32(paymentresponse.Status) == 20)
                     {
-                        if (db.UserCreditCard.Where(x => x.RegID == regId).Count() >= 1)
-                        {
-                            HttpClientContext.Add("ResponseCode", "10");//ReplaceCreditCard
-                        }
-                        responseCode = ResponseCode.WaitingPaymentIdentification;
                         CreditCard.HTML_ANSWER = paymentresponse.HtmlAnswer;
                         CreditCard.OrderID = paymentresponse.OrderId;
+                        CreditCard.Status = "2";
                         db.SaveChanges();
+                        responseCode = ResponseCode.WaitingPaymentIdentification;
                         return CreditCard;
                     }
                     else if (Convert.ToInt32(paymentresponse.Status) == 5)
                     {
                         CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
-                        responseCode = ResponseCode.Thecardisalreadyinuse;
                         db.SaveChanges();
-                        return new RegisterCreditCardWithVerificationResults();
+                        responseCode = ResponseCode.Thecardisalreadyinuse;
+                        return CreditCard;
                     }
                     else
                     {
-                        CreditCard.Response.ErrorMessage = paymentresponse.Ncerrorplus;
+                        CreditCard.Response.ErrorMessage = paymentresponse.NCERROR;
+                        db.SaveChanges();
                         responseCode = ResponseCode.PaymentError;
                         HttpClientContext.Add("ResponseCode", "PaymentError");
-                        db.SaveChanges();
-                        return new RegisterCreditCardWithVerificationResults();
+                        return CreditCard;
                     }
                     CreditCard.Status = paymentresponse.Status;
 

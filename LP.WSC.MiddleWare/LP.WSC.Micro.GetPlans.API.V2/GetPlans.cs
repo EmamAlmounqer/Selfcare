@@ -467,7 +467,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         purchasablePlan.VATPercentage = service.VATPercentage;
                         purchasablePlan.PriceVATExc = service.CostVATExc;
                         purchasablePlan.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), service.ChargingType);
-                        purchasablePlan.ZoneID = service.ZoneId??0;
+                        purchasablePlan.ZoneID = service.ZoneId ?? 0;
                         if ((int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || (int)service.ServiceType == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                         {
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
@@ -547,7 +547,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         () =>
                         {
                             currents = client.GetCustomerSubscriptionInfo(MSISDN, out resultCode);
-                        }, 
+                        },
                         () =>
                         {
                             ListPromotion = client.GetScheduledCustomerPromotion(MSISDN, out resultCode);
@@ -673,7 +673,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                     isBooster = subscription.IsBooster,
                                     PriceVATExc = subscription.ServiceCostVATExc,
                                     VATPercentage = subscription.VATPercentage,
-                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType),
+                                    ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)), //Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType),
                                     ResetDate = subscription.RenewalDate.ToWSCFormat(),
                                     ZoneID = 0
 
@@ -722,7 +722,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             subscriptionPlan.NextRenew.IsChangeBase = IsChangeBase;
                                             subscriptionPlan.NextRenew.VATPercentage = subscription.VATPercentage;
                                             subscriptionPlan.NextRenew.PriceVATExc = subscription.ServiceCostVATExc;
-                                            subscriptionPlan.NextRenew.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType);
+                                            subscriptionPlan.NextRenew.ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)); //Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType);
                                             if (planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_LCL || planType.ID == (int)LP.WSC.Core.Utilites.PlanType.VOICE_INT)
                                             {
                                                 subscriptionPlan.NextRenew.Value = ConvertMillisecondsToMinutes(subscription.InitialBalance);
@@ -731,7 +731,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.CurrentServiceID);
                                             }
-                                             subscriptionPlan.NextRenew.ZoneID = AvailablePlans.ZoneID;
+                                            subscriptionPlan.NextRenew.ZoneID = AvailablePlans.ZoneID;
 
                                             NextPlansList.Add(subscription.CurrentServiceID);
                                         }
@@ -1036,7 +1036,7 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
                 return result;
             }
-            
+
 
         }
         public List<PurchasablePlan> GetRecommendedPlans(string MSISDN, int regId, out ResponseCode responseCode)
