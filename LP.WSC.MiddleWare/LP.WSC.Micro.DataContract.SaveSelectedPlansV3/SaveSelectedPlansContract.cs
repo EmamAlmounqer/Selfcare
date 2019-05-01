@@ -155,7 +155,8 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         }
         [DataMember]
         public List<SavedPlan> SavedPlans { set; get; }
-        [DataMember] public List<Extra> Extras { get; set; }
+        [DataMember]
+        public List<Extra> Extras { get; set; }
         [DataMember]
         public BookedNumber NumberDetails { set; get; }
         [DataMember]
@@ -166,7 +167,26 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public decimal VATAmount { set; get; }
         [DataMember]
         public List<SubscriptionType> Promotions { set; get; }
-      
+
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PlanSubscriptionResponse : ReturnResponse
+    {
+        [DataMember]
+        public List<PaymemtMethod> Payments { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class PaymemtMethod : ReturnResponse
+    {
+        [DataMember]
+        public string PaymentMethod { get; set; }
+        [DataMember]
+        public decimal Amount { set; get; }
+
     }
 
 
@@ -227,7 +247,7 @@ namespace LP.WSC.Micro.DataContract.SaveSelectedPlansV3
         public string Type { set; get; }
         [DataMember]
         public string Value { set; get; }
-      
+
     }
 
     [Serializable]

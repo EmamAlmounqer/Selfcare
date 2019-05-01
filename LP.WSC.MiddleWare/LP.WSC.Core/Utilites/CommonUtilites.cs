@@ -2531,7 +2531,8 @@ namespace LP.WSC.Core.Utilites
         RetryRenewal = 19,
         VerifyCCWithPayment = 20,
         ExtrasPayment = 21,
-        FamilyPayment = 22
+        FamilyPayment = 22,
+        VerifyCCWithRecharge = 23
 
     }
 

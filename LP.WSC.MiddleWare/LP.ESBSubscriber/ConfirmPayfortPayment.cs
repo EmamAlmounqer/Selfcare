@@ -15,7 +15,7 @@ namespace LP.ESBSubscriber
     public class ConfirmPayfortPayment
     {
 
-        public bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status,string callBackData, out int responseCode)
+        public bool _ConfirmPayfortPayment(int paymentTransactionID, string cardid, string orderId, ePaymentStatus status, string callBackData, out int responseCode)
         {
             bool result = false;
             responseCode = 1;
@@ -39,19 +39,25 @@ namespace LP.ESBSubscriber
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge:
                 case (int)LP.WSC.Core.Utilites.Services.TopUp:
-                    result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID,orderId, status, out responseCode);
+                    result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.CancellationDeliveryFees:
-                    result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID,orderId, status,callBackData, out responseCode);
+                    result = confirmdelivery.ConfirmCancelDeliveryOnlinePaymentCallBack(paymentTransactionID, orderId, status, callBackData, out responseCode);
                     break;
                 case (int)LP.WSC.Core.Utilites.Services.NumbeChangeFee:
                     result = changenumber.ConfirmChangeNumberOnlinePaymentCallBack(paymentTransactionID, orderId, status, out responseCode);
                     break;
-                    
+                case (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge:
+                    result = registerCCWVerify.ConfirmRegisterCCWVerifyPaymentCallBackPayFort(paymentTransactionID, orderId, status, out responseCode);
+                    result = rechargeaccountbalance.ConfirmOneTimeRecharge(paymentTransactionID, orderId, status, out responseCode);
+                    break;
+
+
+
             }
             return result;
         }
-     
+
 
         public ServicePayment GetPaymentById(int PaymentTransactionId)
         {
