@@ -342,7 +342,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
             parameterList.Add(new EventParam() { Name = "TransferAmount", Value = request.Amount.ToString() });
             parameterList.Add(new EventParam() { Name = "MSISDN", Value = request.TransferTo });
 
-            notification.CallNotification("CreditTransfer/Transfer", Email, new PostEventData() { EventParam = parameterList }, "Receiver").GetAwaiter().GetResult();
+            notification.CallNotification("CreditTransfer/Transfer", request.TransferTo, new PostEventData() { EventParam = parameterList }, "Receiver").GetAwaiter().GetResult();
 
 
             parameterList = new List<EventParam>();

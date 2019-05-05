@@ -1,12 +1,13 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" elementFormDefault="qualified" targetNamespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
   <xs:complexType name="SubscribeRequest">
     <xs:sequence>
       <xs:element minOccurs="0" name="CountryCode" nillable="true" type="xs:string" />
       <xs:element minOccurs="0" name="CustomerInfo" nillable="true" type="tns:SRECustomerInfo" />
       <xs:element minOccurs="0" name="PayId" nillable="true" type="xs:string" />
+      <xs:element minOccurs="0" name="PostSubscriptionActions" nillable="true" type="tns:ArrayOfeSubscriptionAction" />
       <xs:element minOccurs="0" name="ProcessAction" type="tns:eProcessAction" />
       <xs:element minOccurs="0" name="Promotion" nillable="true" type="tns:PromotionRequest" />
       <xs:element xmlns:q1="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="ServiceIds" nillable="true" type="q1:ArrayOfint" />
@@ -42,6 +43,45 @@
     </xs:restriction>
   </xs:simpleType>
   <xs:element name="eLanguage" nillable="true" type="tns:eLanguage" />
+  <xs:complexType name="ArrayOfeSubscriptionAction">
+    <xs:sequence>
+      <xs:element minOccurs="0" maxOccurs="unbounded" name="eSubscriptionAction" type="tns:eSubscriptionAction" />
+    </xs:sequence>
+  </xs:complexType>
+  <xs:element name="ArrayOfeSubscriptionAction" nillable="true" type="tns:ArrayOfeSubscriptionAction" />
+  <xs:simpleType name="eSubscriptionAction">
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="CancelScheduled">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Pause">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="ChangeNextRenewal">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+      <xs:enumeration value="Terminate">
+        <xs:annotation>
+          <xs:appinfo>
+            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
+          </xs:appinfo>
+        </xs:annotation>
+      </xs:enumeration>
+    </xs:restriction>
+  </xs:simpleType>
+  <xs:element name="eSubscriptionAction" nillable="true" type="tns:eSubscriptionAction" />
   <xs:simpleType name="eProcessAction">
     <xs:restriction base="xs:string">
       <xs:enumeration value="Unknown" />
@@ -766,37 +806,4 @@
     </xs:sequence>
   </xs:complexType>
   <xs:element name="ManageSubscriptionRequest" nillable="true" type="tns:ManageSubscriptionRequest" />
-  <xs:simpleType name="eSubscriptionAction">
-    <xs:restriction base="xs:string">
-      <xs:enumeration value="CancelScheduled">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">1</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="Pause">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">2</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="ChangeNextRenewal">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">3</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-      <xs:enumeration value="Terminate">
-        <xs:annotation>
-          <xs:appinfo>
-            <EnumerationValue xmlns="http://schemas.microsoft.com/2003/10/Serialization/">4</EnumerationValue>
-          </xs:appinfo>
-        </xs:annotation>
-      </xs:enumeration>
-    </xs:restriction>
-  </xs:simpleType>
-  <xs:element name="eSubscriptionAction" nillable="true" type="tns:eSubscriptionAction" />
 </xs:schema>

@@ -87,6 +87,9 @@
     <Compile Include="AccountStatementHistory.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>
+    <Compile Include="AccountStatementPDFValue.cs">
+      <DependentUpon>WSCModel.tt</DependentUpon>
+    </Compile>
     <Compile Include="ActivationNumbers_BK.cs">
       <DependentUpon>WSCModel.tt</DependentUpon>
     </Compile>

@@ -191,6 +191,8 @@ namespace LP.WSC.Micro.PaymentHistory.API
                     {
                         if (number.IsPrimary)
                         {
+                            transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                            transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
                             transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                             transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                             transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
@@ -205,6 +207,8 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         {
                             if (detail.ExtraDetails == number.BookedNumber && (detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.EXTRAS_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.OneTimeRecharge || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.RECURRENT_TOP_UP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.THRESHOLD_TOPUP || detail.ServiceType == Core.wsPaymentGateWay.eServiceTypes.FAMILY_ALLOWANCE))
                             {
+                                transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                                transaction.Datetime = Convert.ToDateTime(item.TransactionDateTime).ToWSCFormat();
                                 transaction.Amount = Convert.ToDouble(detail.Amount / (decimal)10.5 * 10);
                                 transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.CreditCard.ToString();
                                 transaction.TransactionGroupingKey = UIGroupingKey.Paid.ToString();
@@ -576,7 +580,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             accountStatementData.MSISDN = MSISDN;
             accountStatementData.StartDate = FromDate1;
             accountStatementData.EndDate = ToDate1;
-            //accountStatementData.Lang = Lang;
+            accountStatementData.Lang = Lang;
             //accountStatementData.Balance = 
             //Call PDF generation service
             using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())
@@ -603,20 +607,20 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 else
                 {
                     var docGenerationResponse = client.AccountStatementPDF(accountStatementData);
-                if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
-                {
-                    generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                    //Set docID to be sent in notification
-                    //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
+                    if (docGenerationResponse.Response != null && docGenerationResponse.Response.IsSuccess)
+                    {
+                        generatedSuccessfully.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        //Set docID to be sent in notification
+                        //LP.WSC.Core.SessionsManagement.HttpClientContext.Add("DocumentId", docGenerationResponse.DocumentId);
 
 
-                    List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
-                    param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
+                        List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DMSId", Value = docGenerationResponse.DocumentId });
+                        param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Attachment_Filename", Value = MSISDN + "-" + "AccountStatement" + "-" + fromDate + "-" + toDate });
 
-                    HttpClientContext.Add("PDF", param);
+                        HttpClientContext.Add("PDF", param);
 
-                }
+                    }
                 }
             }
             return generatedSuccessfully;

@@ -9,12 +9,12 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import namespace="http://tempuri.org/" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
-      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
-      <xsd:import namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
+      <xsd:import schemaLocation="" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" />
+      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes" />
+      <xsd:import schemaLocation="" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="" namespace="http://schemas.datacontract.org/2004/07/System.Collections.Generic" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IPlanService_Subscribe_InputMessage">
@@ -170,6 +170,15 @@
   <wsdl:message name="IPlanService_GetPackagePriceList_ResultCodeFault_FaultMessage">
     <wsdl:part xmlns:q17="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q17:ResultCode" />
   </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByCustomer_InputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceListByCustomer" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByCustomer_OutputMessage">
+    <wsdl:part name="parameters" element="tns:GetPackagePriceListByCustomerResponse" />
+  </wsdl:message>
+  <wsdl:message name="IPlanService_GetPackagePriceListByCustomer_ResultCodeFault_FaultMessage">
+    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q18:ResultCode" />
+  </wsdl:message>
   <wsdl:message name="IPlanService_GetRecommendedBooster_InputMessage">
     <wsdl:part name="parameters" element="tns:GetRecommendedBooster" />
   </wsdl:message>
@@ -177,7 +186,7 @@
     <wsdl:part name="parameters" element="tns:GetRecommendedBoosterResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetRecommendedBooster_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q18="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q18:ResultCode" />
+    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q19:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_UpdateCustomerInfo_InputMessage">
     <wsdl:part name="parameters" element="tns:UpdateCustomerInfo" />
@@ -186,7 +195,7 @@
     <wsdl:part name="parameters" element="tns:UpdateCustomerInfoResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_UpdateCustomerInfo_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q19="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q19:ResultCode" />
+    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q20:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetSubscriptionActionHistory_InputMessage">
     <wsdl:part name="parameters" element="tns:GetSubscriptionActionHistory" />
@@ -195,7 +204,7 @@
     <wsdl:part name="parameters" element="tns:GetSubscriptionActionHistoryResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetSubscriptionActionHistory_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q20="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q20:ResultCode" />
+    <wsdl:part xmlns:q21="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q21:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_NotifyOnlinePaymentSREProcessStart_InputMessage">
     <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentSREProcessStart" />
@@ -210,7 +219,7 @@
     <wsdl:part name="parameters" element="tns:CheckAbilityToPurchaseServiceResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityToPurchaseService_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q21="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q21:ResultCode" />
+    <wsdl:part xmlns:q22="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q22:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityForPromotion_InputMessage">
     <wsdl:part name="parameters" element="tns:CheckAbilityForPromotion" />
@@ -219,7 +228,7 @@
     <wsdl:part name="parameters" element="tns:CheckAbilityForPromotionResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CheckAbilityForPromotion_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q22="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q22:ResultCode" />
+    <wsdl:part xmlns:q23="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q23:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_TerminateSubscription_InputMessage">
     <wsdl:part name="parameters" element="tns:TerminateSubscription" />
@@ -228,7 +237,7 @@
     <wsdl:part name="parameters" element="tns:TerminateSubscriptionResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_TerminateSubscription_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q23="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q23:ResultCode" />
+    <wsdl:part xmlns:q24="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q24:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetEventChargingDetails_InputMessage">
     <wsdl:part name="parameters" element="tns:GetEventChargingDetails" />
@@ -237,7 +246,7 @@
     <wsdl:part name="parameters" element="tns:GetEventChargingDetailsResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetEventChargingDetails_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q24="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q24:ResultCode" />
+    <wsdl:part xmlns:q25="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q25:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_InputMessage">
     <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlan" />
@@ -246,7 +255,7 @@
     <wsdl:part name="parameters" element="tns:IsCustomerSubscribedToPlanResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_IsCustomerSubscribedToPlan_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q25="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q25:ResultCode" />
+    <wsdl:part xmlns:q26="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q26:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetScheduledCustomerPromotion_InputMessage">
     <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotion" />
@@ -255,7 +264,7 @@
     <wsdl:part name="parameters" element="tns:GetScheduledCustomerPromotionResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetScheduledCustomerPromotion_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q26="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q26:ResultCode" />
+    <wsdl:part xmlns:q27="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q27:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_NotifyOnlinePaymentTransactionServiceStatus_InputMessage">
     <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentTransactionServiceStatus" />
@@ -264,7 +273,7 @@
     <wsdl:part name="parameters" element="tns:NotifyOnlinePaymentTransactionServiceStatusResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_NotifyOnlinePaymentTransactionServiceStatus_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q27="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q27:ResultCode" />
+    <wsdl:part xmlns:q28="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q28:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanRefund_InputMessage">
     <wsdl:part name="parameters" element="tns:GetPlanRefund" />
@@ -273,7 +282,7 @@
     <wsdl:part name="parameters" element="tns:GetPlanRefundResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetPlanRefund_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q28="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q28:ResultCode" />
+    <wsdl:part xmlns:q29="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q29:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_IsPlanUpgrade_InputMessage">
     <wsdl:part name="parameters" element="tns:IsPlanUpgrade" />
@@ -282,7 +291,7 @@
     <wsdl:part name="parameters" element="tns:IsPlanUpgradeResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_IsPlanUpgrade_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q29="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q29:ResultCode" />
+    <wsdl:part xmlns:q30="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q30:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_ChangePlanNowWithRefund_InputMessage">
     <wsdl:part name="parameters" element="tns:ChangePlanNowWithRefund" />
@@ -291,7 +300,7 @@
     <wsdl:part name="parameters" element="tns:ChangePlanNowWithRefundResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_ChangePlanNowWithRefund_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q30="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q30:ResultCode" />
+    <wsdl:part xmlns:q31="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q31:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetNextBoosterValidty_InputMessage">
     <wsdl:part name="parameters" element="tns:GetNextBoosterValidty" />
@@ -300,7 +309,7 @@
     <wsdl:part name="parameters" element="tns:GetNextBoosterValidtyResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_GetNextBoosterValidty_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q31="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q31:ResultCode" />
+    <wsdl:part xmlns:q32="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q32:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CanBoost_InputMessage">
     <wsdl:part name="parameters" element="tns:CanBoost" />
@@ -309,7 +318,7 @@
     <wsdl:part name="parameters" element="tns:CanBoostResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_CanBoost_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q32="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q32:ResultCode" />
+    <wsdl:part xmlns:q33="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q33:ResultCode" />
   </wsdl:message>
   <wsdl:message name="IPlanService_ManageSubscription_InputMessage">
     <wsdl:part name="parameters" element="tns:ManageSubscription" />
@@ -318,7 +327,7 @@
     <wsdl:part name="parameters" element="tns:ManageSubscriptionResponse" />
   </wsdl:message>
   <wsdl:message name="IPlanService_ManageSubscription_ResultCodeFault_FaultMessage">
-    <wsdl:part xmlns:q33="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q33:ResultCode" />
+    <wsdl:part xmlns:q34="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common" name="detail" element="q34:ResultCode" />
   </wsdl:message>
   <wsdl:portType name="IPlanService">
     <wsdl:operation name="Subscribe">
@@ -405,6 +414,11 @@
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceList" message="tns:IPlanService_GetPackagePriceList_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListResponse" message="tns:IPlanService_GetPackagePriceList_OutputMessage" />
       <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPackagePriceList_ResultCodeFault_FaultMessage" />
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceListByCustomer">
+      <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer" message="tns:IPlanService_GetPackagePriceListByCustomer_InputMessage" />
+      <wsdl:output wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse" message="tns:IPlanService_GetPackagePriceListByCustomer_OutputMessage" />
+      <wsdl:fault wsaw:Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResultCodeFault" name="ResultCodeFault" message="tns:IPlanService_GetPackagePriceListByCustomer_ResultCodeFault_FaultMessage" />
     </wsdl:operation>
     <wsdl:operation name="GetRecommendedBooster">
       <wsdl:input wsaw:Action="http://tempuri.org/IPlanService/GetRecommendedBooster" message="tns:IPlanService_GetRecommendedBooster_InputMessage" />
@@ -690,6 +704,18 @@
     </wsdl:operation>
     <wsdl:operation name="GetPackagePriceList">
       <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceList" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+      <wsdl:fault name="ResultCodeFault">
+        <soap12:fault use="literal" name="ResultCodeFault" namespace="" />
+      </wsdl:fault>
+    </wsdl:operation>
+    <wsdl:operation name="GetPackagePriceListByCustomer">
+      <soap12:operation soapAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>

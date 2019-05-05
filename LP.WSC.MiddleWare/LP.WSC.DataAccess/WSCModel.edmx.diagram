@@ -294,6 +294,7 @@
         <EntityTypeShape EntityType="WSCModel.UserSelectedAddOnsDetails" Width="1.5" PointX="12" PointY="137" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
+        <EntityTypeShape EntityType="WSCModel.AccountStatementPDFValue" Width="1.5" PointX="27.375" PointY="18.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

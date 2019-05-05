@@ -201,5 +201,6 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<DWH_Events> DWH_Events { get; set; }
         public virtual DbSet<HomeScreenNotification> HomeScreenNotification { get; set; }
         public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
+        public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
     }
 }

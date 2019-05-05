@@ -234,7 +234,7 @@ namespace LP.WSC.Micro.GetPlans.API
         /// <param name="serviceTypes"></param>
         /// <param name="responseCode"></param>
         /// <returns></returns>
-        public AvailablePlansResponse GetEnabledServices(string MSISDN, string serviceTypes, int regId, bool includeVanityPlan, string zonesIds, out string responseCode)
+        public AvailablePlansResponse GetEnabledServices(string MSISDN, string serviceTypes, int regId, bool includeVanityPlan, out string responseCode)
         {
             responseCode = "0";
             string phoneNumber = CommonUtilites.AddCountryCodeToMSISDN(MSISDN);
@@ -246,8 +246,6 @@ namespace LP.WSC.Micro.GetPlans.API
             ResultCode resultCode;
             ResultCode RecommendedPlansresultCode;
             List<Service> AvailableService = null;
-            List<Service> ServiceZonesIds = null;
-            List<Service> ServicesZonesIds = new List<Service>();
             if (string.IsNullOrEmpty(serviceTypes) || serviceTypes.StartsWith(",") || !(Regex.Match(serviceTypes.Trim(), @"([0-9],[0-9])$").Success || Regex.Match(serviceTypes.Trim(), @"([0-9]){1}$").Success))
             {
                 responseCode = "-1";
@@ -270,67 +268,11 @@ namespace LP.WSC.Micro.GetPlans.API
                         MSISDN = MSISDN.StartsWith(COUNTRY_CODE) ? MSISDN : COUNTRY_CODE + MSISDN;
                         AvailableService = client.GetServices(new ServiceRequest { MSISDN = MSISDN, ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         responseCode = resultCode.ErrorCode;
-                        if (!string.IsNullOrEmpty(zonesIds))
-                        {
-
-                            List<int> zonesIds_Int = zonesIds.Split(',').Select(p => int.Parse(p)).ToList();
-
-                            if (zonesIds_Int.Count > 0)
-                            {
-                                foreach (int zonesId_int in zonesIds_Int)
-                                {
-
-                                    ServiceZonesIds = AvailableService.Where(p => p.ZoneIds.Contains(zonesId_int)).ToList();
-                                    if (ServiceZonesIds != null && ServiceZonesIds.Count > 0)
-                                        ServicesZonesIds.AddRange(ServiceZonesIds);
-
-                                }
-
-                                if (ServiceZonesIds == null || ServiceZonesIds.Count <= 0)
-                                {
-                                    responseCode = "100";
-                                    return result;
-                                }
-
-                                AvailableService = ServicesZonesIds.GroupBy(x => x.Id).Select(y => y.First()).ToList();
-
-                            }
-                        }
-
-
                     }
                     else
                     {
                         AvailableService = client.GetServices(new ServiceRequest { ServiceTypes = ListIDs, ProductCode = client.GetProductCode(regId), ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.RenewableBundle } }, out resultCode);
                         responseCode = resultCode.ErrorCode;
-
-                        if (!string.IsNullOrEmpty(zonesIds))
-                        {
-
-                            List<int> zonesIds_Int = zonesIds.Split(',').Select(p => int.Parse(p)).ToList();
-                            AvailableService = null;
-
-                            if (zonesIds_Int.Count > 0)
-                            {
-
-                                foreach (int zonesId_int in zonesIds_Int)
-                                {
-                                    ServiceZonesIds = AvailableService.Where(p => p.ZoneIds.Contains(zonesId_int)).ToList();
-                                    if (ServiceZonesIds != null && ServiceZonesIds.Count > 0)
-                                        ServicesZonesIds.AddRange(ServiceZonesIds);
-
-                                }
-
-                                if (AvailableService == null || AvailableService.Count <= 0)
-                                {
-                                    responseCode = "100";
-                                    return result;
-                                }
-
-                                AvailableService = ServicesZonesIds.GroupBy(x => x.Id).Select(y => y.First()).ToList();
-
-                            }
-                        }
 
                     }
                     if (db.Booked_Numbers.Any(p => p.BookedNumber == phoneNumber && p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit))
@@ -387,7 +329,6 @@ namespace LP.WSC.Micro.GetPlans.API
                             purchasablePlan.Value = string.IsNullOrEmpty(orignalUnit) ? ConvertMillisecondsToMinutes(service.InitialValue) : orignalSize;
                             purchasablePlan.Unit = "milliseconds";
                         }
-                        purchasablePlan.ZoneIDs = service.ZoneIds;
                         plans.Add(purchasablePlan);
                     }
                     if (PlanRecommendationDate != DateTime.MinValue)
@@ -593,7 +534,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
-                        CurrentPlansResponseobj.canBoost = true;
+                        //CurrentPlansResponseobj.canBoost = true;
                         //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
                         //if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)

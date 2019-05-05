@@ -32,7 +32,8 @@ namespace LP.WSC.Micro.CheckEmail.API
         APIResponse APIResultResponse = null;
         public CheckEmailResponse CheckEmail(string email)
         {
-            List<Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
+            List<Booked_Numbers> IfHadBookedNumber = null;
+            List <Booked_Numbers> numbersWitheAcces = new List<Booked_Numbers>();
             string DeviceId = (string)HttpClientContext.Get("Virgin-Device-Id") /*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["Virgin-Device-Id"]*/;
             CheckEmailResponse checkemailresp = new CheckEmailResponse()
             {
@@ -54,7 +55,10 @@ namespace LP.WSC.Micro.CheckEmail.API
                 //string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                 //int FatherRegidInt = int.Parse(FatherRegid);
                 var user = db.Registration.Where(z => z.Email.Equals(email, StringComparison.CurrentCultureIgnoreCase) && z.IsActive == true).FirstOrDefault();
-                var IfHadBookedNumber = db.Booked_Numbers.Where(x=>x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.BookingStatus == 1)).ToList();
+                if (user != null) {
+                    IfHadBookedNumber = db.Booked_Numbers.Where(x => x.RegId == user.ID && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial || x.BookingStatus == 1)).ToList();
+                }
+               
 
                 if (user != null)
                 {

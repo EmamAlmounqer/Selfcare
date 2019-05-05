@@ -733,7 +733,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.PackagePrice = planPrice.NetCost;
                     }
 
-                    if (IsChangeBase)
+                    if (IsChangeBaseList.Count > 0)
                     {
                         ResultCode renewPriceResultCode;
                         planPrice = client.GetPackagePrice(new SubscribeRequest { ServiceIds = NextPlansList, CustomerInfo = new SRECustomerInfo { ProductCode = client.GetProductCode(regId) } }, out renewPriceResultCode);

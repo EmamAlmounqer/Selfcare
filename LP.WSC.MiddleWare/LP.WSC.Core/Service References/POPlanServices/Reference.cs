@@ -32,6 +32,9 @@ namespace LP.WSC.Core.POPlanServices {
         private string PayIdField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eSubscriptionAction> PostSubscriptionActionsField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
         private LP.WSC.Core.POPlanServices.eProcessAction ProcessActionField;
         
         [System.Runtime.Serialization.OptionalFieldAttribute()]
@@ -100,6 +103,19 @@ namespace LP.WSC.Core.POPlanServices {
                 if ((object.ReferenceEquals(this.PayIdField, value) != true)) {
                     this.PayIdField = value;
                     this.RaisePropertyChanged("PayId");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.eSubscriptionAction> PostSubscriptionActions {
+            get {
+                return this.PostSubscriptionActionsField;
+            }
+            set {
+                if ((object.ReferenceEquals(this.PostSubscriptionActionsField, value) != true)) {
+                    this.PostSubscriptionActionsField = value;
+                    this.RaisePropertyChanged("PostSubscriptionActions");
                 }
             }
         }
@@ -482,6 +498,23 @@ namespace LP.WSC.Core.POPlanServices {
                 propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
             }
         }
+    }
+    
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="eSubscriptionAction", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
+    public enum eSubscriptionAction : int {
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        CancelScheduled = 1,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Pause = 2,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        ChangeNextRenewal = 3,
+        
+        [System.Runtime.Serialization.EnumMemberAttribute()]
+        Terminate = 4,
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
@@ -4189,23 +4222,6 @@ namespace LP.WSC.Core.POPlanServices {
         }
     }
     
-    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="eSubscriptionAction", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.DataTypes")]
-    public enum eSubscriptionAction : int {
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        CancelScheduled = 1,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Pause = 2,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        ChangeNextRenewal = 3,
-        
-        [System.Runtime.Serialization.EnumMemberAttribute()]
-        Terminate = 4,
-    }
-    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="POPlanServices.IPlanService")]
     public interface IPlanService {
@@ -4331,6 +4347,13 @@ namespace LP.WSC.Core.POPlanServices {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceList", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListResponse")]
         System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListAsync(int ProductCode);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse")]
+        [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
+        System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceListByCustomer(int ProductCode, string msisdn);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetPackagePriceListByCustomer", ReplyAction="http://tempuri.org/IPlanService/GetPackagePriceListByCustomerResponse")]
+        System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn);
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/IPlanService/GetRecommendedBooster", ReplyAction="http://tempuri.org/IPlanService/GetRecommendedBoosterResponse")]
         [System.ServiceModel.FaultContractAttribute(typeof(LP.WSC.Core.POPlanServices.ResultCode), Action="http://tempuri.org/IPlanService/GetRecommendedBoosterResultCodeFault", Name="ResultCode", Namespace="http://schemas.datacontract.org/2004/07/Virgin.SRE.Common")]
@@ -4621,6 +4644,14 @@ namespace LP.WSC.Core.POPlanServices {
         
         public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListAsync(int ProductCode) {
             return base.Channel.GetPackagePriceListAsync(ProductCode);
+        }
+        
+        public System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice> GetPackagePriceListByCustomer(int ProductCode, string msisdn) {
+            return base.Channel.GetPackagePriceListByCustomer(ProductCode, msisdn);
+        }
+        
+        public System.Threading.Tasks.Task<System.Collections.Generic.List<LP.WSC.Core.POPlanServices.PlanPrice>> GetPackagePriceListByCustomerAsync(int ProductCode, string msisdn) {
+            return base.Channel.GetPackagePriceListByCustomerAsync(ProductCode, msisdn);
         }
         
         public LP.WSC.Core.POPlanServices.Service GetRecommendedBooster(string MSISDN, LP.WSC.Core.POPlanServices.eServiceType ServiceType) {

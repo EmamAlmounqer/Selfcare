@@ -56,6 +56,9 @@
     <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
       <HintPath>..\packages\EntityFramework.6.2.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
     </Reference>
+    <Reference Include="Insya.Localization, Version=1.0.8.0, Culture=neutral, processorArchitecture=MSIL">
+      <HintPath>..\packages\Localization.1.0.8\lib\net40\Insya.Localization.dll</HintPath>
+    </Reference>
     <Reference Include="itextsharp, Version=5.5.12.0, Culture=neutral, PublicKeyToken=8354ae6d2174ddca, processorArchitecture=MSIL">
       <HintPath>..\packages\iTextSharp.5.5.12\lib\itextsharp.dll</HintPath>
       <Private>True</Private>
@@ -237,13 +240,26 @@
     <Content Include="InvoiceImg\virgin-logo.jpg" />
     <Content Include="InvoiceImg\virginheader.jpg" />
     <Content Include="InvoiceImg\virginheaderAR.jpg" />
+    <Content Include="Localization\en_US.xml" />
+    <Content Include="Localization\tr_TR.xml" />
     <Content Include="PaymentHistoryImages\header.jpg" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\LP.WSC.Core\LP.WSC.Core.csproj">
+      <Project>{31E06681-30A3-422C-8760-B9EF7EF49947}</Project>
+      <Name>LP.WSC.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.DataAccess\LP.WSC.DataAccess.csproj">
+      <Project>{96215213-995D-4B4E-A81D-F3D983A5CAB0}</Project>
+      <Name>LP.WSC.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentHistoryV2\LP.WSC.Micro.DataContract.PaymentHistoryV2.csproj">
       <Project>{8E5F12A3-5083-443B-AD40-76425F12D417}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentHistoryV2</Name>
     </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="Controllers\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

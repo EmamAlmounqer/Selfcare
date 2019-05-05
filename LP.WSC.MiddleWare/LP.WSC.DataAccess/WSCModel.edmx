@@ -49,6 +49,15 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="CreationDate" Type="datetime" Nullable="false" />
           <Property Name="AccountStatementDate" Type="date" Nullable="false" />
         </EntityType>
+        <EntityType Name="AccountStatementPDFValue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="WordKey" Type="varchar" MaxLength="100" />
+          <Property Name="ValueEN" Type="varchar" MaxLength="100" />
+          <Property Name="ValueAR" Type="varchar" MaxLength="100" />
+        </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
         <EntityType Name="ActivationNumbers_BK">
@@ -3345,6 +3354,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="AccessOption" EntityType="Self.AccessOption" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccessType" EntityType="Self.AccessType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AccountStatementPDFValue" EntityType="Self.AccountStatementPDFValue" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnDetails" EntityType="Self.AddOnDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnType" EntityType="Self.AddOnType" Schema="dbo" store:Type="Tables" />
@@ -7839,6 +7849,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedAddOns" EntitySet="UserSelectedAddOns" />
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
+          <EntitySet Name="AccountStatementPDFValue" EntityType="WSCModel.AccountStatementPDFValue" />
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8301,6 +8312,15 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             </Dependent>
           </ReferentialConstraint>
         </Association>
+        <EntityType Name="AccountStatementPDFValue">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="WordKey" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ValueEN" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ValueAR" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+        </EntityType>
         </Schema>
     </edmx:ConceptualModels>
     <!-- C-S mapping content -->
@@ -10530,6 +10550,16 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="AddOnID" ColumnName="AddOnID" />
                 <ScalarProperty Name="UserSelectedAddOnID" ColumnName="UserSelectedAddOnID" />
                 <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AccountStatementPDFValue">
+            <EntityTypeMapping TypeName="WSCModel.AccountStatementPDFValue">
+              <MappingFragment StoreEntitySet="AccountStatementPDFValue">
+                <ScalarProperty Name="ValueAR" ColumnName="ValueAR" />
+                <ScalarProperty Name="ValueEN" ColumnName="ValueEN" />
+                <ScalarProperty Name="WordKey" ColumnName="WordKey" />
+                <ScalarProperty Name="Id" ColumnName="Id" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>
