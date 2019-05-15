@@ -392,7 +392,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             decimal totalamount = 0;
             decimal DevicePrice;
 
-
+            var Premium_MSISDN = db.Booked_Numbers.First(x => x.RegId == booked_numbers.RegId && x.IsPrimary == true).BookedNumber;
             string notificationResponse = "8";
             //we call the  ExternalProductAPIs to get the prodact category and the device price for the iot Account
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
@@ -450,20 +450,36 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 totalamount = DevicePrice;
             }
 
-           
-            List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
-            param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
+           if(notificationResponse == "Digital" ) {
+                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = null });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = null });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = null });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = null });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = null });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
 
-            HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
-            HttpClientContext.Add("plans", param);
+                HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+                HttpClientContext.Add("plans", param);
+            }
+            else
+            {
 
+                List<LP.WSC.Core.NotificationContract.EventParam> param = new List<LP.WSC.Core.NotificationContract.EventParam>();
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Data", Value = data });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_International_Min", Value = voice_INT });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "RT7_Local_Min", Value = voice_LCL });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DevicePrice", Value = DevicePrice.ToString() });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "DATA_SOCIAL", Value = data_SOCIAL });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
 
+                HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
+                HttpClientContext.Add("plans", param);
+            }
 
 
 

@@ -881,19 +881,24 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #region ---------Calls History----------
 
             foreach (GetCallHistory_Result call in GetDWHData.CallsHistory)
-                Calls_UsagePlan.Add(new Calls_Details()
+            {
+                if (call.duration > 0)
                 {
-                    //Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                    //Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                    Unit = "milliseconds",
-                    Duration = TimeSpan.FromMilliseconds(call.duration).TotalMilliseconds,
-                    Timestamp = call.localtimestamp.ToWSCFormat(),
-                    TrafficRecordType = call.calltype == 0 ? "OutBound" : "InBound",
-                    Destination = call.ano,
-                    Cost = call.amount,
-                    Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other)),
+                    Calls_UsagePlan.Add(new Calls_Details()
+                    {
+                        //Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                        //Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                        Unit = "milliseconds",
+                        Duration = TimeSpan.FromMilliseconds(call.duration).TotalMilliseconds,
+                        Timestamp = call.localtimestamp.ToWSCFormat(),
+                        TrafficRecordType = call.calltype == 0 ? "OutBound" : "InBound",
+                        Destination = call.ano,
+                        Cost = call.amount,
+                        Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : ((AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other)),
 
-                });
+                    });
+                }
+            }
 
             #endregion ---------Calls History----------
 
@@ -907,7 +912,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Destination = call.ano,
                     Cost = call.amount,
                     Unit = "SMS",
-                    Source = Enum.GetName(typeof(eServiceChargingType),  call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
+                    Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
 
                 });
 
@@ -949,8 +954,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Unit = SocialData.Type,
                     Value = SocialData.Size,
                     Cost = record.amount,
-                    Source = Enum.GetName(typeof(eServiceChargingType),( AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault() )!=null?(AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) :  eServiceChargingType.Other),
-                    Timestamp=record.localtimestamp.ToWSCFormat()
+                    Source = Enum.GetName(typeof(eServiceChargingType), (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == record.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
+                    Timestamp = record.localtimestamp.ToWSCFormat()
                 });
             }
 
@@ -1095,7 +1100,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
                 if (index == -1)
                 {
-                    Calls_UsagePlan.Add(new UsageDailyDetails()
+                    //if (call.duration > 0)
+                        Calls_UsagePlan.Add(new UsageDailyDetails()
                     {
                         Source = call.ChargingType,
                         Data = new List<DailyDetails_Data>

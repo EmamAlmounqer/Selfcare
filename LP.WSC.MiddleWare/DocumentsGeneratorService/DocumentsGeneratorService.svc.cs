@@ -19,6 +19,7 @@ namespace DocumentsGeneratorService
 
         public AccountStatementResponse AccountStatementPDF_AR(AccountStatementData accountStatementData)
         {
+          
             AccountStatementPDF documentGenerator = new AccountStatementPDF();
             return documentGenerator.AccountStatement_AR(accountStatementData);
         }

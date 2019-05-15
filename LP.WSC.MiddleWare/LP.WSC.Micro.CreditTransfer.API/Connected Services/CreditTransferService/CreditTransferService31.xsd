@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.4.1.38/Virgin.CreditTransfer.WebServiceHost/CreditTransferService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.49/CreditTransfer.Digital/CreditTransferService.svc?xsd=xsd2" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
   <xs:element name="TransferCredit">
     <xs:complexType>
       <xs:sequence>
@@ -107,6 +107,24 @@
     </xs:complexType>
   </xs:element>
   <xs:element name="ValidateTransferInputsResponse">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="statusCode" type="xs:int" />
+        <xs:element minOccurs="0" name="statusMessage" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreditTransferForSpecialPurpose">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element minOccurs="0" name="sourceMsisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="destinationMsisdn" nillable="true" type="xs:string" />
+        <xs:element minOccurs="0" name="amountRiyal" type="xs:decimal" />
+        <xs:element minOccurs="0" name="reason" nillable="true" type="xs:string" />
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+  <xs:element name="CreditTransferForSpecialPurposeResponse">
     <xs:complexType>
       <xs:sequence>
         <xs:element minOccurs="0" name="statusCode" type="xs:int" />

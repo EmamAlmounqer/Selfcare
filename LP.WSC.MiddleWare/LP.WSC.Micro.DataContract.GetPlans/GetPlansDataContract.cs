@@ -212,6 +212,9 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         public List<PackagePromotion> Promotions { get; set; }
         [DataMember]
         public bool canBoost { get; set; }
+        [DataMember]
+        public string FetchTime { get; set; }
+
 
 
     }

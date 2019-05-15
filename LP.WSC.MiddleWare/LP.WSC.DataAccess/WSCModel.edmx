@@ -56,7 +56,7 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
           <Property Name="WordKey" Type="varchar" MaxLength="100" />
           <Property Name="ValueEN" Type="varchar" MaxLength="100" />
-          <Property Name="ValueAR" Type="varchar" MaxLength="100" />
+          <Property Name="ValueAR" Type="nvarchar" MaxLength="100" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -8319,7 +8319,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
           <Property Name="WordKey" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="ValueEN" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
-          <Property Name="ValueAR" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
+          <Property Name="ValueAR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>

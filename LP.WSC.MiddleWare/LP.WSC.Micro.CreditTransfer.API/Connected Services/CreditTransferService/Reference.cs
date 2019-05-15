@@ -60,6 +60,15 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         // CODEGEN: Generating message contract since the operation has multiple return values.
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/ValidateTransferInputs", ReplyAction="http://tempuri.org/ICreditTransferService/ValidateTransferInputsResponse")]
         System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ValidateTransferInputsResponse> ValidateTransferInputsAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ValidateTransferInputsRequest request);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurpose", ReplyAction="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurposeResponse" +
+            "")]
+        LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeResponse CreditTransferForSpecialPurpose(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest request);
+        
+        // CODEGEN: Generating message contract since the operation has multiple return values.
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurpose", ReplyAction="http://tempuri.org/ICreditTransferService/CreditTransferForSpecialPurposeResponse" +
+            "")]
+        System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeResponse> CreditTransferForSpecialPurposeAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest request);
     }
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
@@ -254,6 +263,54 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="CreditTransferForSpecialPurpose", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class CreditTransferForSpecialPurposeRequest {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public string sourceMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string destinationMsisdn;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=2)]
+        public decimal amountRiyal;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=3)]
+        public string reason;
+        
+        public CreditTransferForSpecialPurposeRequest() {
+        }
+        
+        public CreditTransferForSpecialPurposeRequest(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, string reason) {
+            this.sourceMsisdn = sourceMsisdn;
+            this.destinationMsisdn = destinationMsisdn;
+            this.amountRiyal = amountRiyal;
+            this.reason = reason;
+        }
+    }
+    
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
+    [System.ServiceModel.MessageContractAttribute(WrapperName="CreditTransferForSpecialPurposeResponse", WrapperNamespace="http://tempuri.org/", IsWrapped=true)]
+    public partial class CreditTransferForSpecialPurposeResponse {
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=0)]
+        public int statusCode;
+        
+        [System.ServiceModel.MessageBodyMemberAttribute(Namespace="http://tempuri.org/", Order=1)]
+        public string statusMessage;
+        
+        public CreditTransferForSpecialPurposeResponse() {
+        }
+        
+        public CreditTransferForSpecialPurposeResponse(int statusCode, string statusMessage) {
+            this.statusCode = statusCode;
+            this.statusMessage = statusMessage;
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     public interface ICreditTransferServiceChannel : LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ICreditTransferService, System.ServiceModel.IClientChannel {
     }
@@ -383,6 +440,26 @@ namespace LP.WSC.Micro.CreditTransfer.API.CreditTransferService {
         
         public System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ValidateTransferInputsResponse> ValidateTransferInputsAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ValidateTransferInputsRequest request) {
             return base.Channel.ValidateTransferInputsAsync(request);
+        }
+        
+        [System.ComponentModel.EditorBrowsableAttribute(System.ComponentModel.EditorBrowsableState.Advanced)]
+        LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeResponse LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ICreditTransferService.CreditTransferForSpecialPurpose(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest request) {
+            return base.Channel.CreditTransferForSpecialPurpose(request);
+        }
+        
+        public int CreditTransferForSpecialPurpose(string sourceMsisdn, string destinationMsisdn, decimal amountRiyal, string reason, out string statusMessage) {
+            LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest inValue = new LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest();
+            inValue.sourceMsisdn = sourceMsisdn;
+            inValue.destinationMsisdn = destinationMsisdn;
+            inValue.amountRiyal = amountRiyal;
+            inValue.reason = reason;
+            LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeResponse retVal = ((LP.WSC.Micro.CreditTransfer.API.CreditTransferService.ICreditTransferService)(this)).CreditTransferForSpecialPurpose(inValue);
+            statusMessage = retVal.statusMessage;
+            return retVal.statusCode;
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeResponse> CreditTransferForSpecialPurposeAsync(LP.WSC.Micro.CreditTransfer.API.CreditTransferService.CreditTransferForSpecialPurposeRequest request) {
+            return base.Channel.CreditTransferForSpecialPurposeAsync(request);
         }
     }
 }

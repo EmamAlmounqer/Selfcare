@@ -602,7 +602,7 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
-
+                        CurrentPlansResponseobj.FetchTime = DateTime.Now.ToWSCFormat();
                         CurrentPlansResponseobj.canBoost = IfCanBoost;
                         //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
@@ -756,7 +756,7 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                     }
 
-
+                                    subscriptionPlan.NextRenew = new PurchasablePlan();
                                 }
                                 else
                                 {

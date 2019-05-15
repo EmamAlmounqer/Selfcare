@@ -166,5 +166,10 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult CancelDealerRegistertion(string MSISDN);
 
+        [OperationContract]
+        booleanResult ChangeEmail(string OldEmail, string NewEmail);
+
+        
+
     }
 }

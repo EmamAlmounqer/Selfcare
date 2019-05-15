@@ -33,7 +33,7 @@ namespace LP.WSC.Micro.GetPlans.API
         private int BoostreDoubleID = Convert.ToInt32(ConfigurationManager.AppSettings.Get("BoostreDoubleID"));
         private List<int> ServiceIdToExcludedPlanVanityIDs = ConfigurationManager.AppSettings.Get("ServiceIdToExcludedPlanVanityIDs").ToIntegerList();
         private bool IsApplicableForDoubleData = Convert.ToBoolean(ConfigurationManager.AppSettings.Get("IsApplicableForDoubleData"));
-
+        private static List<string> ServiceChargingTypeList = ConfigurationManager.AppSettings["ServiceChargingTypeList"]?.Split(',').ToList();
         /// <summary>
         /// Get Package Price
         /// </summary>
@@ -472,6 +472,8 @@ namespace LP.WSC.Micro.GetPlans.API
             string Code = string.Empty;
             PurchasablePlan AvailablePlansZones = null;
             PurchasablePlan AvailablePlans = null;
+            bool IfCanBoost = false;
+            bool ifhadSubscriptionId;
             List<PromotionBenefit> ListPromotion = new List<PromotionBenefit>();
             try
             {
@@ -492,6 +494,10 @@ namespace LP.WSC.Micro.GetPlans.API
                         () =>
                         {
                             ListPromotion = client.GetScheduledCustomerPromotion(MSISDN, out resultCode);
+                        },
+                        () =>
+                        {
+                            IfCanBoost = client.CanBoost(MSISDN, out resultCode);
                         });
                         responseCode = resultCode.ErrorCode;
                     }
@@ -534,6 +540,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.AutoResumePlanDate = currents.AutomaticResumePlanDate?.ToWSCFormat();
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
+                        CurrentPlansResponseobj.canBoost = IfCanBoost;
+                        CurrentPlansResponseobj.FetchTime = DateTime.Now.ToWSCFormat();
                         //CurrentPlansResponseobj.canBoost = true;
                         //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
@@ -596,11 +604,13 @@ namespace LP.WSC.Micro.GetPlans.API
                                     IsChangeBase = true;
                                     IsChangeBaseList.Add(subscription.CurrentServiceID);
                                 }
+                                ifhadSubscriptionId = ServiceChargingTypeList.Any(s => s == subscription.ServiceChargingType.ToString().ToLower());
                                 CurrentPlansObj.Add(new SubscribedPlan
                                 {
 
                                     ID = subscription.CurrentServiceID,
-                                    SubscriptionID = subscription.Id,
+                                     SubscriptionID = ifhadSubscriptionId ? subscription.SubscriptionId : 0,
+
                                     Name = subscription.ServiceNameEn,
                                     Remaining = Remaining,
                                     Type = planType.Name,
@@ -616,7 +626,9 @@ namespace LP.WSC.Micro.GetPlans.API
                                     VATPercentage = subscription.VATPercentage,
                                     ChargingType = Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), (subscription.ServiceChargingType == LP.WSC.Core.POPlanServices.eServiceChargingType.StandaloneRenewable ? LP.WSC.Core.POPlanServices.eServiceChargingType.Promotion : subscription.ServiceChargingType)), //Enum.GetName(typeof(LP.WSC.Core.POPlanServices.eServiceChargingType), subscription.ServiceChargingType),
                                     ResetDate = subscription.RenewalDate.ToWSCFormat(),
-                                    ZoneID = 0
+                                    ZoneID = subscription.ZoneID ?? 0,
+                                    CountryCode = subscription.CountryCode,
+                                    PausedRenewal = subscription.PausedRenewal
 
                                 }
                                 );
@@ -672,13 +684,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.CurrentServiceID);
                                             }
-                                            subscriptionPlan.NextRenew.ZoneID = AvailablePlans.ZoneID;
+                                           // subscriptionPlan.NextRenew.ZoneID = AvailablePlans.ZoneID;
 
                                             NextPlansList.Add(subscription.CurrentServiceID);
                                         }
 
                                     }
 
+                                    subscriptionPlan.NextRenew = new PurchasablePlan();
 
                                 }
                                 else

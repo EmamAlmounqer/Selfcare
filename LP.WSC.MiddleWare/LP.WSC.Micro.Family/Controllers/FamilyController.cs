@@ -593,7 +593,7 @@ namespace LP.WSC.Micro.Family.Controllers
                     {
                         returnParam = opration.commitReservation(bookingCode.Split(',').ToList());
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "commitReservation");
+                        audit.NotifyOutputParameters(outParam, "", "familyCommitReservation");
                         //return returnParam;
                     }
                 }

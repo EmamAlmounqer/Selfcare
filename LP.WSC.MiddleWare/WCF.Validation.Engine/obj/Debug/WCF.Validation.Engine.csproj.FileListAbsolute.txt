@@ -37,4 +37,3 @@ C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Valida
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csproj.CoreCompileInputs.cache
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.dll
 C:\Git\KSA\selfcare\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.pdb
-C:\MVP\LP.WSC.MiddleWare\WCF.Validation.Engine\obj\Debug\WCF.Validation.Engine.csprojResolveAssemblyReference.cache

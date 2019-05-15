@@ -482,7 +482,7 @@ namespace LP.WSC.Micro.Boosters.API.Controllers
                     {
                         returnParam = opration.ExpieryDate(boosterId, MSISDN);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "GetUpSellingBooster");
+                        audit.NotifyOutputParameters(outParam, "", "ExpieryDate");
                         //  return returnParam;
                     }
                 }
