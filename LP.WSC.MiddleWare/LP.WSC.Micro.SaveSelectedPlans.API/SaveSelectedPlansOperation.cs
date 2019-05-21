@@ -8,6 +8,8 @@ using LP.WSC.Micro.DataContract.SaveSelectedPlansV3;
 using System.Configuration;
 using RestSharp;
 using LP.WSC.Micro.DataContract.Extras;
+using LP.WSC.Core.POPlanServices;
+using LP.WSC.DataAccess;
 
 namespace LP.WSC.Micro.SaveSelectedPlans.API
 {
@@ -223,5 +225,134 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API
             }
             return summaryResult;
         }
+
+        public SaveSelectedPlanResponse SetRenewal(string subscriptionID)
+        {
+            ResultCode result = new ResultCode();
+            try
+            {
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1);
+                    if (bookednumber == null)
+                    {
+                        return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result };
+                    }
+                    using (POPlanServices Client = new POPlanServices())
+                    {
+                        Client.ManageSubscription(new ManageSubscriptionRequest { MSISDN = bookednumber.BookedNumber, SubscriptionID = int.Parse(subscriptionID), SubscriptionAction = eSubscriptionAction.CancelScheduled }, out result);
+                    }
+
+                    if (result.ErrorCode == "000")
+                    {
+                        return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                    }
+                    else
+                    {
+                        return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                    }
+                }
+            }
+            catch
+            {
+                return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+            }
+
+
+        }
+
+        public SaveSelectedPlanResponse DeleteRenewal(string subscriptionID)
+        {
+            ResultCode result = new ResultCode();
+            try
+            {
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1);
+                    if (bookednumber == null)
+                    {
+                        return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result };
+                    }
+                    using (POPlanServices Client = new POPlanServices())
+                    {
+                        Client.ManageSubscription(new ManageSubscriptionRequest { MSISDN = bookednumber.BookedNumber, SubscriptionID = int.Parse(subscriptionID), SubscriptionAction = eSubscriptionAction.Pause }, out result);
+                    }
+
+                    if (result.ErrorCode == "000")
+                    {
+                        return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.Success].Result };
+                    }
+                    else
+                    {
+                        return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                    }
+                }
+            }
+            catch
+            {
+                return new SaveSelectedPlanResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+            }
+
+
+        }
+
+        public PlanSubscriptionResponse Subscription(string MSISDN, int PlanID, string CountryCode, int ZoneID, bool IsRenewable)
+        {
+            ResultCode result = new ResultCode();
+            try
+            {
+                PlanSubscriptionResponse response = new PlanSubscriptionResponse();
+                response.Payments = new List<PaymemtMethod>();
+                List<PaymentHistory> payments = new List<PaymentHistory>();
+                int RegID = Convert.ToInt32(ClientContext.Instance["RegId"].Trim());
+                using (WSCEntities db = new WSCEntities())
+                {
+                    var registration = db.Registration.FirstOrDefault(x => x.ID == RegID && x.IsActive);
+                    var bookednumber = registration.Booked_Numbers.FirstOrDefault(x => x.RegId == registration.ID && x.BookingStatus == 1);
+                    if (bookednumber == null)
+                    {
+                        return new PlanSubscriptionResponse { Response = (new ValidationMsg())[ResponseCode.PhoneNumberNotFound].Result };
+                    }
+                    using (POPlanServices Client = new POPlanServices())
+                    {
+                        payments = Client.Subscribe(new SubscribeRequest { ProcessAction = eProcessAction.DirectSubscribe, CustomerInfo = new SRECustomerInfo { Email = registration.Email, CardId = 0, MSISDN = MSISDN, ProductCode = Client.GetProductCode(RegID) }, ServiceIds = new List<int> { PlanID }, CountryCode = CountryCode, ZoneID = ZoneID, PostSubscriptionActions = (IsRenewable ? null : new List<eSubscriptionAction> { eSubscriptionAction.Pause }) }, out result);
+                    }
+
+                    if (result.ErrorCode == "000")
+                    {
+                        if (payments != null && payments.Count > 0)
+                        {
+                            foreach (PaymentHistory payment in payments)
+                            {
+                                response.Payments.Add(new PaymemtMethod { Amount = payment.PaidAmount, PaymentMethod = payment.PaymentMethod.ToString() });
+                            }
+
+                            response.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+                        }
+                        else
+                        {
+                            response.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+                        }
+
+                        return response;
+                    }
+                    else
+                    {
+                        return new PlanSubscriptionResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+                    }
+                }
+            }
+            catch
+            {
+                return new PlanSubscriptionResponse { Response = (new ValidationMsg())[ResponseCode.FAILED].Result };
+            }
+
+
+        }
+
     }
 }
