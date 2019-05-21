@@ -121,6 +121,17 @@ namespace LP.WSC.NobillCommunicator
 
             return responseCode;
         }
+
+        public static NumberManagementCalls.Response SearchNumbersWithVanityPages(string searchPattern , LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] lstVanityIds)
+        {
+            NumberManagementCalls.Response response =null;
+            using (NumberManagementCalls.NumberManagementCallsClient serviceInstance = new NumberManagementCalls.NumberManagementCallsClient())
+            {
+                response = serviceInstance.SearchNumbersWithVanityPages(searchPattern, lstVanityIds);
+            }
+
+            return response;
+        }
     }
 
 

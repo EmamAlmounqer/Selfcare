@@ -210,10 +210,10 @@
     </None>
   </ItemGroup>
   <ItemGroup>
-    <WebReferenceUrl Include="http://10.4.1.27/nobillproxy.digital/NobillCalls.asmx">
+    <WebReferenceUrl Include="http://10.4.1.38/NobillAPIs/NobillCalls.asmx">
       <UrlBehavior>Dynamic</UrlBehavior>
       <RelPath>Web References\VMNobillAPIs\</RelPath>
-      <UpdateFromURL>http://10.4.1.27/nobillproxy.digital/NobillCalls.asmx</UpdateFromURL>
+      <UpdateFromURL>http://10.4.1.38/NobillAPIs/NobillCalls.asmx</UpdateFromURL>
       <ServiceLocationURL>
       </ServiceLocationURL>
       <CachedDynamicPropName>

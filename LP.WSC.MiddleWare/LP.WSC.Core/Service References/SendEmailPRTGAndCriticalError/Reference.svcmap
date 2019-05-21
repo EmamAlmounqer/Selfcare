@@ -19,14 +19,14 @@
     <ServiceContractMappings />
   </ClientOptions>
   <MetadataSources>
-    <MetadataSource Address="http://localhost/LP.WSC.Micro.SendEmailPRTGAndCriticalError/SendEmailPRTGAndCriticalError.svc" Protocol="http" SourceId="1" />
+    <MetadataSource Address="http://10.4.1.29/SCAPI.Digital/SendEmailPRTGAndCriticalError/v1/SendEmailPRTGAndCriticalError.svc" Protocol="http" SourceId="1" />
   </MetadataSources>
   <Metadata>
-    <MetadataFile FileName="SendEmailPRTGAndCriticalError.wsdl" MetadataType="Wsdl" ID="1406198e-a8c2-4479-aa1f-9a049554fb58" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.SendEmailPRTGAndCriticalError/SendEmailPRTGAndCriticalError.svc?wsdl" />
-    <MetadataFile FileName="SendEmailPRTGAndCriticalError.xsd" MetadataType="Schema" ID="18c7d1ee-369a-4d0d-8f8b-00ae7d3581fe" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.SendEmailPRTGAndCriticalError/SendEmailPRTGAndCriticalError.svc?xsd=xsd2" />
-    <MetadataFile FileName="SendEmailPRTGAndCriticalError1.xsd" MetadataType="Schema" ID="60e578a1-9683-4d0d-8c56-e0816b1a3efa" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.SendEmailPRTGAndCriticalError/SendEmailPRTGAndCriticalError.svc?xsd=xsd0" />
-    <MetadataFile FileName="SendEmailPRTGAndCriticalError2.xsd" MetadataType="Schema" ID="b7c51c43-496a-4f01-8954-a5142e0cd08e" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.SendEmailPRTGAndCriticalError/SendEmailPRTGAndCriticalError.svc?xsd=xsd1" />
-    <MetadataFile FileName="SendEmailPRTGAndCriticalError.disco" MetadataType="Disco" ID="796fb6ce-beb3-4104-abb7-3d9bd8132be5" SourceId="1" SourceUrl="http://localhost/LP.WSC.Micro.SendEmailPRTGAndCriticalError/SendEmailPRTGAndCriticalError.svc?disco" />
+    <MetadataFile FileName="SendEmailPRTGAndCriticalError3.xsd" MetadataType="Schema" ID="7941e7a2-88fb-4c4b-9bb7-d5885339352b" SourceId="1" SourceUrl="http://10.4.1.29/SCAPI.Digital/SendEmailPRTGAndCriticalError/v1/SendEmailPRTGAndCriticalError.svc?xsd=xsd0" />
+    <MetadataFile FileName="SendEmailPRTGAndCriticalError1.disco" MetadataType="Disco" ID="7e975dd5-2a44-4762-9408-395dff4b85e2" SourceId="1" SourceUrl="http://10.4.1.29/SCAPI.Digital/SendEmailPRTGAndCriticalError/v1/SendEmailPRTGAndCriticalError.svc?disco" />
+    <MetadataFile FileName="SendEmailPRTGAndCriticalError1.wsdl" MetadataType="Wsdl" ID="7c30c767-4af4-4e59-9962-b6148784acb4" SourceId="1" SourceUrl="http://10.4.1.29/SCAPI.Digital/SendEmailPRTGAndCriticalError/v1/SendEmailPRTGAndCriticalError.svc?wsdl" />
+    <MetadataFile FileName="SendEmailPRTGAndCriticalError31.xsd" MetadataType="Schema" ID="69ceb76a-b2c7-4ef9-9a96-e550f3c6bf25" SourceId="1" SourceUrl="http://10.4.1.29/SCAPI.Digital/SendEmailPRTGAndCriticalError/v1/SendEmailPRTGAndCriticalError.svc?xsd=xsd1" />
+    <MetadataFile FileName="SendEmailPRTGAndCriticalError32.xsd" MetadataType="Schema" ID="79b70e8e-765e-4832-89f0-743e88c6c48f" SourceId="1" SourceUrl="http://10.4.1.29/SCAPI.Digital/SendEmailPRTGAndCriticalError/v1/SendEmailPRTGAndCriticalError.svc?xsd=xsd2" />
   </Metadata>
   <Extensions>
     <ExtensionFile FileName="configuration91.svcinfo" Name="configuration91.svcinfo" />

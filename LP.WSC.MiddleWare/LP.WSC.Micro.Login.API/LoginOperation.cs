@@ -457,19 +457,21 @@ namespace LP.WSC.Micro.Login.API
             }
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Loggedin)
             {
-                using (WSCEntities db = new WSCEntities())
-                {
-                  parentNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.IsPrimary == true).BookedNumber;
+                //using (WSCEntities db = new WSCEntities())
+                //{
+                //    parentNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.IsPrimary == true).BookedNumber;
+                //    if (parentNumber != null)
+                //    {
+                //        NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                //        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                //        {
 
-                    NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                    UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                    {
+                //            ParentMSISDN = parentNumber,
+                //            OperationType = "ParentMSISDN"
 
-                        MSISDN = new List<string>() { parentNumber }
-                        ,
-                        OperationType = "ParentMSISDN"
-                    });
-                }
+                //        });
+                //    }
+                //}
 
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = CommonSession.CheckConcurrentSessions();

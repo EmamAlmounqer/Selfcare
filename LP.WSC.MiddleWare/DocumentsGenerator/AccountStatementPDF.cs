@@ -834,7 +834,7 @@ namespace DocumentsGenerator
                 byte[] returnDataBytes = memory.ToArray();
                 returnData = new MemoryStream(returnDataBytes);
 
-                 SaveData("test6", returnDataBytes);
+                 SaveData("test16", returnDataBytes);
 
                 DMSContract DMSContractobj = new DMSContract()
                 {
@@ -1206,7 +1206,8 @@ namespace DocumentsGenerator
                         PaymentDetails.Border = iTextSharp.text.Rectangle.NO_BORDER;
                         PaymentDetails.HorizontalAlignment = Element.ALIGN_LEFT;
                         DataTBL.AddCell(PaymentDetails);
-
+                        double vat = record.VAT;
+                        record.Amount = record.Amount + vat;
 
                         PdfPCell PaymentAmount = new PdfPCell(new Phrase(record.Amount.ToString("#,##0.00"), infoFont));
                         PaymentAmount.Colspan = 1;
@@ -1216,20 +1217,22 @@ namespace DocumentsGenerator
                         PaymentAmount.HorizontalAlignment = Element.ALIGN_RIGHT;
                         DataTBL.AddCell(PaymentAmount);
 
+                    
                         TotalVatInc += record.Amount;
-                        vatAmount += record.VAT;
-                        TotalVatExc += record.Amount - record.VAT;
+                        vatAmount = vat;
+                        TotalVatExc += record.Amount - vat;
                     }
                     #endregion ---------Payments Data---------- 
 
 
-                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase(" إجمالي المدفوعات", Head));
+                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase(" ( إجمالي المدفوعات ( بما في ذلك ضريبة القيمة المضافة", Head));
                     totalPaymentsVatCell.Colspan = 3;
                     totalPaymentsVatCell.PaddingRight = 40f;
                     totalPaymentsVatCell.PaddingTop = 10f;
                     totalPaymentsVatCell.VerticalAlignment = Element.ALIGN_TOP;
                     totalPaymentsVatCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                     totalPaymentsVatCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                    totalPaymentsVatCell.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
                     DataTBL.AddCell(totalPaymentsVatCell);
 
 
@@ -1243,7 +1246,7 @@ namespace DocumentsGenerator
                     DataTBL.AddCell(totalPaymentsVatAmountCell);
 
 
-                    PdfPCell VatCell = new PdfPCell(new Phrase(" الرسوم", Head));
+                    PdfPCell VatCell = new PdfPCell(new Phrase(" الضريبه", Head));
                     VatCell.Colspan = 3;
                     VatCell.PaddingRight = 40f;
                     VatCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -1263,12 +1266,13 @@ namespace DocumentsGenerator
 
 
 
-                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase(" إجمالي الرسوم", Head));
+                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase(" ( إجمالي المدفوعات ( باستثناء الضريبة على القيمة المضافة", Head));
                     totalPaymentsCell.Colspan = 3;
                     totalPaymentsCell.PaddingRight = 40f;
                     totalPaymentsCell.VerticalAlignment = Element.ALIGN_TOP;
                     totalPaymentsCell.Border = iTextSharp.text.Rectangle.NO_BORDER;
                     totalPaymentsCell.HorizontalAlignment = Element.ALIGN_LEFT;
+                    totalPaymentsVatCell.RunDirection = PdfWriter.RUN_DIRECTION_RTL;
                     DataTBL.AddCell(totalPaymentsCell);
 
 
@@ -1648,7 +1652,7 @@ namespace DocumentsGenerator
                 byte[] returnDataBytes = memory.ToArray();
                 returnData = new MemoryStream(returnDataBytes);
 
-                SaveData("test13", returnDataBytes);
+                SaveData("test15", returnDataBytes);
 
                 DMSContract DMSContractobj = new DMSContract()
                 {

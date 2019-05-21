@@ -6,6 +6,7 @@ using LP.WSC.Micro.DataContract.RechargeByVoucher;
 using LP.WSC.NobillCommunicator;
 using LP.WSC.NobillCommunicator.VMNobillAPIs;
 using LP.WSC.DataAccess;
+using LP.WSC.Core.SessionsManagement;
 
 namespace LP.WSC.Micro.RechargeByVoucher.API
 {
@@ -60,7 +61,12 @@ namespace LP.WSC.Micro.RechargeByVoucher.API
                             rechargeResponse.RefillAmount = (float)Convert.ToDouble(voucherRefillDetails.refilled_amount);
                             rechargeResponse.BalanceCurrency = voucherRefillDetails.balance_currency;
                             rechargeResponse.Balance = (float)Convert.ToDouble(voucherRefillDetails.balance);
-                        }
+
+                        HttpClientContext.Add("Amount", voucherRefillDetails.refilled_amount);
+                        HttpClientContext.Add("ResponseCode", "Voucher");
+
+
+                    }
                     }
                 }
                 return rechargeResponse;

@@ -23,7 +23,7 @@ namespace LP.WSC.Core.Logs
 
     public static class Logs
     {
-        public static void Error(Exception exception, object data=null)
+        public static void Error(Exception exception, object data = null)
         {
             using (LogsEntities db = new LogsEntities())
             {
@@ -56,7 +56,7 @@ namespace LP.WSC.Core.Logs
                     LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
                 LogObj.Source = InvokedMethodName;
-                LogObj.Message = !string.IsNullOrEmpty(message)? message:"";
+                LogObj.Message = !string.IsNullOrEmpty(message) ? message : "";
                 LogObj.Details = details.ToString();
                 LogObj.Type = LogsType.Exception.ToString();
                 LogObj.Data = ToXML(data);
@@ -67,30 +67,33 @@ namespace LP.WSC.Core.Logs
 
         public static void IntegrationError(string methodName, string details, object data = null)
         {
-           
-                Log LogObj = null;
-                using (LogsEntities db = new LogsEntities())
+
+            Log LogObj = null;
+            using (LogsEntities db = new LogsEntities())
+            {
+                LogObj = new Log();
+                string InvokedMethodName = ClientContext.InvokedMethodName();
+                if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
+                    InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
+                LogObj.Channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
+                LogObj.DateTime = DateTime.Now;
+                LogObj.Server = GetCurrentHostIP();
+                LogObj.SessionID = (string)HttpClientContext.Get("SessionId")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"]*/;
+                if (LogObj.SessionID != "")
                 {
-                    LogObj = new Log();
-                    string InvokedMethodName = ClientContext.InvokedMethodName();
-                    if (string.IsNullOrEmpty(InvokedMethodName) && HttpContext.Current.Items["MethodName"] != null)
-                        InvokedMethodName = HttpContext.Current.Items["MethodName"].ToString();
-                    LogObj.Channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
-                    LogObj.DateTime = DateTime.Now;
-                    LogObj.Server = GetCurrentHostIP();
-                    LogObj.SessionID = (string)HttpClientContext.Get("SessionId")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"]*/;
                     if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                     {
                         LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                     }
-                    LogObj.Source = InvokedMethodName ;
-                    LogObj.Message = "Error while Call: "+ methodName;
-                    LogObj.Details = details;
-                    LogObj.Type = LogsType.IntegrationError.ToString();
-                    LogObj.Data = ToXML(data);
-                    db.Log.Add(LogObj);
-                    db.SaveChanges();
                 }
+                LogObj.Source = InvokedMethodName;
+                LogObj.Message = "Error while Call: " + methodName;
+                LogObj.Details = details;
+                LogObj.Type = LogsType.IntegrationError.ToString();
+                LogObj.Data = ToXML(data);
+                db.Log.Add(LogObj);
+                db.SaveChanges();
+            }
         }
 
         public static string ToXML(object data)
@@ -128,7 +131,7 @@ namespace LP.WSC.Core.Logs
             }
         }
 
-        public static void CourierErrorLogs(string methodName, string message, object data=null)
+        public static void CourierErrorLogs(string methodName, string message, object data = null)
         {
             CustomerDelivaryErrors LogObj = new CustomerDelivaryErrors();
             using (LogsEntities db = new LogsEntities())
@@ -149,7 +152,7 @@ namespace LP.WSC.Core.Logs
 
         public static void ESBErrorLogs(string methodName, string message, object data = null)
         {
-             Log LogObj = new Log();
+            Log LogObj = new Log();
             using (LogsEntities db = new LogsEntities())
             {
                 LogObj.DateTime = DateTime.Now;
@@ -163,7 +166,7 @@ namespace LP.WSC.Core.Logs
             }
         }
     }
-    
+
     public enum Type
     {
         input,

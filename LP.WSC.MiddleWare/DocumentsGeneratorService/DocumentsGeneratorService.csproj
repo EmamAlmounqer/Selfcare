@@ -132,6 +132,7 @@
     </Content>
     <None Include="Properties\PublishProfiles\DocumentsGeneratorService.pubxml" />
     <None Include="Properties\PublishProfiles\Document_generator.pubxml" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

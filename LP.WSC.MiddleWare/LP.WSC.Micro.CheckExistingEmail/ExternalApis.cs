@@ -4359,7 +4359,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 #endregion ---------Validations----------
 
-                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit && p.IsPrimary == true);
+                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit );
 
                 #region ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 

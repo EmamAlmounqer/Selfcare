@@ -1,4 +1,6 @@
 ﻿using CallDeliveryAPIs.CarryDataContracts;
+using LP.WSC.Core.SessionsManagement;
+using LP.WSC.Core.Utilites;
 using LP.WSC.DataAccess;
 using LP.WSC.Micro.DataContract.NBO.DeliveryInformation;
 using System;
@@ -94,7 +96,9 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                     deliveryBookingID = string.Empty;
             }
             catch { }
-
+            string Email = null;
+            Email = ClientContext.Instance["Email"];
+            NotificationEngine notification = new NotificationEngine();
             DeliveryCommunicator.TrackInformationResponse TrackInformationResponseobj = new DeliveryCommunicator.TrackInformationResponse();
             DeliveryCommunicator.TripInformationResponse TripInformationResponseobj = new DeliveryCommunicator.TripInformationResponse();
             DeliveryTrackingStatus DeliveryTracking = null;
@@ -296,6 +300,7 @@ namespace LP.WSC.Micro.NBO.DeliveryInformation.API
                             if ((deliveryRequest.CourierID == (int)CourierType.Careem && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == TRIP_STARTED)) || (deliveryRequest.CourierID == (int)CourierType.Carry && (TrackInformationResponseobj.status.ToLower() == TRIP_ENDED || TrackInformationResponseobj.status.ToLower() == DRIVER_HERE)))
                             {
                                 GetDeliverSIMTripTrackingobj.Status = UIRequestStatus.DriverArrived.ToString();
+                                notification.CallNotification("SIMTripTracking/UpdateDeliveryRequest", Email, new PostEventData() , "DeliveryDriverArrived").GetAwaiter().GetResult();
                             }
                             if (TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.DRIVER_HERE.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_ENDED.ToString().ToLower() || TrackInformationResponseobj.status.ToLower() == CallDeliveryAPIs.DeliverBookingStatus.TRIP_STARTED.ToString().ToLower())
                             {

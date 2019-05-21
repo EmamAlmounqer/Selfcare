@@ -22,6 +22,7 @@ using System.Web.Script.Serialization;
 using Newtonsoft.Json;
 using LP.WSC.Core;
 using LP.WSC.Core.POPlanServices;
+using LP.WSC.Core.NotificationIntegration;
 
 namespace LP.WSC.Micro.Family.V2
 {
@@ -486,6 +487,7 @@ namespace LP.WSC.Micro.Family.V2
                     string FatherSessionid = (string)HttpClientContext.Get("APISessionId");
                     string FatherRegid = db.WSCAPISession.FirstOrDefault(x => x.WSCAPISessionID == FatherSessionid && x.APIKey == "RegId").APIValue;
                     int FatherRegidInt = int.Parse(FatherRegid);
+                    string OldMSISDN = db.Booked_Numbers.FirstOrDefault(x => x.RegId == FatherRegidInt && x.IsPrimary == true).BookedNumber;
                     var FatherRegistration = db.Registration.FirstOrDefault(x => x.ID == FatherRegidInt);
                     var bookedNumberId = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == MSISDN && (x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial));
                     if (bookedNumberId == null)
@@ -519,7 +521,15 @@ namespace LP.WSC.Micro.Family.V2
 
                         }
                         result.Response = validationMsg[ResponseCode.Success].Result;
-                        //return result;
+                       //NotificationWrapper ChangNumber = new NotificationWrapper();
+                       // ChangNumber.ChangeNumber(new Core.NotificationIntegration.NotificationContract.ChangeNumberRequest()
+                       // {
+
+                       //   oldmsisdn= OldMSISDN,
+                       //   newmsisdn= MSISDN,
+                       //   WaitResponse=false
+
+                       // });
 
                     }
 

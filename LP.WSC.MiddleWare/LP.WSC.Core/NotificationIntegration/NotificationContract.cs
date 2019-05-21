@@ -24,6 +24,11 @@ namespace LP.WSC.Core.NotificationIntegration
             //public bool EmailIsEnable { get; set; }
             public string OperationType { get; set; }
             public string ExternalMSISDN { get; set; }
+            public string ParentMSISDN { get; set; }
+            public string CRMID { get; set; }
+            public string ParentEmail { get; set; }
+            public string IMEI { get; set; }
+
             public UserChannelPermission userChannelPermission { get; set; }
             
         }
@@ -132,6 +137,39 @@ namespace LP.WSC.Core.NotificationIntegration
 
         }
 
+        public class ChangEmailRequest
+        {
+
+           
+            public string oldEmail { get; set; }
+            public string NewEmail { get; set; }
+            public bool WaitResponse { get; set; }
+
+
+        }
+
+        public class ChangEmailResponse
+        {
+            public string Code { get; set; }
+            public string Message { get; set; }
+        }
+
+        public class ChangeNumberRequest
+        {
+
+
+            public string oldmsisdn { get; set; }
+            public string newmsisdn { get; set; }
+            public bool WaitResponse { get; set; }
+
+
+        }
+
+        public class ChangeNumberResponse
+        {
+            public string Code { get; set; }
+            public string Message { get; set; }
+        }
 
     }
 }
