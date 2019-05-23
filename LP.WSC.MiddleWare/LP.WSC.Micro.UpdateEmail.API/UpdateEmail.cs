@@ -375,7 +375,7 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         #endregion ---------Update email in SRE----------
                         #region ---------Update email in CRM----------
 
-                        CRMWrapper.UpdateNewEmailAsync(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, oldemail = currentEmail, accountid = user.AccountNumber });
+                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, oldemail = currentEmail, accountid = user.AccountNumber });
 
                         #endregion ---------Update email in CRM----------
 

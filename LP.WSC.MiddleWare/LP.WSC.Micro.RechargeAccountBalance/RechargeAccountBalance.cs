@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         /// <returns></returns>
         public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId, out int responseCode)
         {
-           
+
 
             bool result = false;
             string ChannelID = "Web";
@@ -444,85 +444,89 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
                     PostEventData postEventData = new PostEventData();
 
-                    if (status == ePaymentStatus.COMPLETED)
+                    if (!servicepayment.IsServiceDelivered)
                     {
-                        if (servicepayment != null)
+                        if (status == ePaymentStatus.COMPLETED)
                         {
-                            NotificationEngine notification = new NotificationEngine();
-                            List<EventParam> parameterList = new List<EventParam>();
-                            var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
-                            Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
-                            paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
-                            var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                            DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                            comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
-                            responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                            if (responseCode == 0)
+                            if (servicepayment != null)
                             {
-                                if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
-                                { 
-                                    onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
-                                    decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
-                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
-                                    if (bookednumber == null)
+                                NotificationEngine notification = new NotificationEngine();
+                                List<EventParam> parameterList = new List<EventParam>();
+                                var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
+                                Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
+                                paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
+                                var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                if (responseCode == 0)
+                                {
+                                    if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
                                     {
-                                        var FatherNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
-                                        var childNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                                        var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == childNumber.ID && x.RegID == FatherNumber.RegId);
-                                       
-                                       
+                                        onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                        decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
+                                        var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
+                                        if (bookednumber == null)
+                                        {
+                                            var FatherNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                                            var childNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                                            var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == childNumber.ID && x.RegID == FatherNumber.RegId);
 
-                                        parameterList = new List<EventParam>();
-                                        parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
-                                        parameterList.Add(new EventParam() { Name = "ChildMSISDN", Value = servicepayment.MSISDN });
-                                        parameterList.Add(new EventParam() { Name = "FatherMSISDN", Value = FatherNumber.BookedNumber });
-                                        parameterList.Add(new EventParam() { Name = "TagName", Value = Access.TagName });
-                                        parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
-                                        notification.CallNotification("AccountBalance/RechargeOnlinePayment", userReg.Email, new PostEventData() { EventParam = parameterList }, "FAMILY_ALLOWANCE").GetAwaiter().GetResult();
+
+
+                                            parameterList = new List<EventParam>();
+                                            parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+                                            parameterList.Add(new EventParam() { Name = "ChildMSISDN", Value = servicepayment.MSISDN });
+                                            parameterList.Add(new EventParam() { Name = "FatherMSISDN", Value = FatherNumber.BookedNumber });
+                                            parameterList.Add(new EventParam() { Name = "TagName", Value = Access.TagName });
+                                            parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
+                                            notification.CallNotification("AccountBalance/RechargeOnlinePayment", userReg.Email, new PostEventData() { EventParam = parameterList }, "FAMILY_ALLOWANCE").GetAwaiter().GetResult();
+                                        }
+                                        else
+                                        {
+
+                                            parameterList = new List<EventParam>();
+                                            parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+                                            parameterList.Add(new EventParam() { Name = "MSISDN", Value = bookednumber.BookedNumber });
+                                            parameterList.Add(new EventParam() { Name = "TagName", Value = bookednumber.TagName });
+                                            parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
+                                            notification.CallNotification("AccountBalance/RechargeOnlinePayment", userReg.Email, new PostEventData() { EventParam = parameterList }, "Recharge").GetAwaiter().GetResult();
+
+
+                                        }
+                                        db.SaveChanges();
+                                        return true;
                                     }
-                                    else
-                                    {
-
-                                        parameterList = new List<EventParam>();
-                                        parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
-                                        parameterList.Add(new EventParam() { Name = "MSISDN", Value = bookednumber.BookedNumber });
-                                        parameterList.Add(new EventParam() { Name = "TagName", Value = bookednumber.TagName });
-                                        parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
-                                        notification.CallNotification("AccountBalance/RechargeOnlinePayment", userReg.Email, new PostEventData() { EventParam = parameterList }, "Recharge").GetAwaiter().GetResult();
-
-                                        
-                                    }
-                                    db.SaveChanges();
-                                    return true;
+                                }
+                                else
+                                {
+                                    responseCode = -1;
+                                    UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
+                                    return false;
                                 }
                             }
                             else
                             {
-                                responseCode = -1;
-                                UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
+                                responseCode = -2;
                                 return false;
                             }
                         }
+                        else if (status == ePaymentStatus.DECLINED)
+                        {
+
+                            var oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
+                            if (oneTimeRechargeByCardLog != null)
+                                oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
+                            db.SaveChanges();
+                            responseCode = 5;
+                            return true;
+                        }
                         else
                         {
-                            responseCode = -2;
-                            return false;
+                            responseCode = 5;
                         }
                     }
-                    else if (status == ePaymentStatus.DECLINED)
-                    {
-
-                        var oneTimeRechargeByCardLog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
-                        if (oneTimeRechargeByCardLog != null)
-                            oneTimeRechargeByCardLog.Status = (int)RechargServiceStatus.Failed;
-                        db.SaveChanges();
-                        responseCode = 5;
-                        return true;
-                    }
-                    else
-                    {
-                        responseCode = 5;
-                    }
+                    
                 }
                 catch (Exception ex)
                 {

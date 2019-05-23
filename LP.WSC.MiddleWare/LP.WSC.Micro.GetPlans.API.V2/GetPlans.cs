@@ -691,13 +691,18 @@ namespace LP.WSC.Micro.GetPlans.API
 
                                     }
 
-                                    subscriptionPlan.NextRenew = new PurchasablePlan();
+                                    if (subscriptionPlan.NextRenew == null)
+                                    {
+                                        subscriptionPlan.NextRenew = new PurchasablePlan();
+                                    }
+                                   
 
                                 }
                                 else
                                 {
                                     if (currents.IsHibernateRequested || subscriptionPlan?.NextRenew == null)
                                         subscriptionPlan.NextRenew = new PurchasablePlan();
+                                       // subscriptionPlan.NextRenew = new PurchasablePlan();
                                 }
 
 

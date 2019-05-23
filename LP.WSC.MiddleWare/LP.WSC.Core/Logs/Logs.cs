@@ -86,6 +86,10 @@ namespace LP.WSC.Core.Logs
                         LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                     }
                 }
+                else
+                {
+                    LogObj.RegID = int.Parse(HttpClientContext.Get("RegId"));
+                }
                 LogObj.Source = InvokedMethodName;
                 LogObj.Message = "Error while Call: " + methodName;
                 LogObj.Details = details;

@@ -1669,7 +1669,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 if (deliveryrequest != null)
                 {
-                    using (DeliveryCommunicator.DeliveryCommunicatorClient Client = new DeliveryCommunicator.DeliveryCommunicatorClient())
+                    using (Core.DeliveryCommunicator.DeliveryCommunicatorClient Client = new Core.DeliveryCommunicator.DeliveryCommunicatorClient())
                     {
                         var trackinformation = Client.GetTrackInformation(deliveryrequest.CareemBookingID, deliveryrequest.RegID);
 
@@ -4311,7 +4311,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public booleanResult ChangeEmail(string OldEmail, string NewEmail, out int responseCode)
         {
-
+           
             booleanResult ChangeEmail = new booleanResult();
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
@@ -4323,7 +4323,7 @@ namespace LP.WSC.Micro.ExternalApis
                 List<Booked_Numbers> bookednumber = user.Booked_Numbers.Where(x => x.RegId == user.ID).ToList();
                 bool iSEmailUpdatedInCAS = false;
                 bool iSEmailUpdatedInNotificationEngine = true;
-
+                HttpClientContext.Add("RegId", user.ID);
                 var readCustomerObj = CRMWrapper.ReadCustomer(new ReadCustomerRequest { contactid = user.CustomerID });
 
                 #region ---------Validations----------
@@ -4464,8 +4464,6 @@ namespace LP.WSC.Micro.ExternalApis
                     responseCode = -6;
                     return ChangeEmail;
                 }
-
-
 
                 NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
                 UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
