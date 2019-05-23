@@ -1051,7 +1051,7 @@ namespace LP.WSC.Core.POPlanServices
             GC.SuppressFinalize(this);
         }
 
-        public bool CanBoost (string MSISDN,  out ResultCode resultCode)
+        public bool CanBoost(string MSISDN, out ResultCode resultCode)
         {
             resultCode = _resultCode;
 
@@ -1059,7 +1059,7 @@ namespace LP.WSC.Core.POPlanServices
             {
                 using (PlanServiceClient client = new PlanServiceClient())
                 {
-                    return client.CanBoost(MSISDN,null);
+                    return client.CanBoost(MSISDN, null);
                 }
             }
             catch (FaultException<ResultCode> ex)
@@ -1072,6 +1072,30 @@ namespace LP.WSC.Core.POPlanServices
                 resultCode.ErrorCode = "-999";
                 resultCode.MessageDetails = "Renewal-GeneralError";
                 LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-CanBoost", "", ex);
+            }
+            return false;
+        }
+
+        public bool ManageSubscription(ManageSubscriptionRequest request, out ResultCode resultCode)
+        {
+            resultCode = _resultCode;
+            try
+            {
+                using (PlanServiceClient client = new PlanServiceClient())
+                {
+                    client.ManageSubscription(request);
+                }
+            }
+            catch (FaultException<ResultCode> ex)
+            {
+                resultCode = ex.Detail;
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
+            }
+            catch (Exception ex)
+            {
+                resultCode.ErrorCode = "-999";
+                resultCode.MessageDetails = "Renewal-GeneralError";
+                LP.WSC.Core.Logs.Logs.IntegrationError("Renewal-ManageSubscription", "", ex);
             }
             return false;
         }

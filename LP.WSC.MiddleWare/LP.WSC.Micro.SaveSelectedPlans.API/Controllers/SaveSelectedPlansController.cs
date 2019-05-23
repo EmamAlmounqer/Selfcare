@@ -260,7 +260,7 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = new PlanSubscriptionResponse(); // opration.Confirmation();
+                        returnParam = opration.Subscription(MSISDN, PlanID, CountryCode, ZoneID, IsRenewable);
                         outParam.Add("returnParam", returnParam);
                         audit.NotifyOutputParameters(outParam, "", "PlanSubscription");
                         //return returnParam;
@@ -335,9 +335,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = new SaveSelectedPlanResponse(); // opration.Confirmation();
+                        returnParam = opration.SetRenewal(SubscriptionID);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "PlanSubscription");
+                        audit.NotifyOutputParameters(outParam, "", "SetRenewal");
                         //return returnParam;
                     }
                 }
@@ -410,9 +410,9 @@ namespace LP.WSC.Micro.SaveSelectedPlans.API.Controllers
                 {
                     using (SaveSelectedPlansOperation opration = new SaveSelectedPlansOperation())
                     {
-                        returnParam = new SaveSelectedPlanResponse(); // opration.Confirmation();
+                        returnParam = opration.DeleteRenewal(SubscriptionID);
                         outParam.Add("returnParam", returnParam);
-                        audit.NotifyOutputParameters(outParam, "", "PlanSubscription");
+                        audit.NotifyOutputParameters(outParam, "", "DeleteRenewal");
                         //return returnParam;
                     }
                 }
