@@ -52,6 +52,7 @@ namespace LP.WSC.Micro.ExternalApis
         private string VVIPReservePeriod = System.Configuration.ConfigurationManager.AppSettings["VVIPReservePeriod"];
         private string _URLForVerificationVVIP = System.Configuration.ConfigurationManager.AppSettings["URLForVerificationVVIP"];
         private static string _verficationCodeForVVIPExpiryPeriod = ConfigurationManager.AppSettings["VerficationCodeForVVIPExpiryPeriod"].ToString();
+        private static decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATPercent"]);
 
         APIResponse APIResultResponse = null;
         private ValidationMsg validationMsg = new ValidationMsg();
@@ -528,8 +529,8 @@ namespace LP.WSC.Micro.ExternalApis
                         PaymentTransactionID = number.ServicePayment?.PAYID,
                         TagName = number.TagName,
                         DevicePrice = (product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice") != null ? decimal.Parse(product.ProductAttributes.FirstOrDefault(p => p.Key == "OnBoardingKitPrice").Value) : 0),
-                        IsDealerReg=number.IsDealerReg
-                        
+                        IsDealerReg = number.IsDealerReg
+
 
                     };
                     response.Add(bookedNumber);
@@ -3238,6 +3239,43 @@ namespace LP.WSC.Micro.ExternalApis
                         servicepayment.Status = (int)status;
                         servicepayment.IsConfirmed = true;
                         servicepayment.IsServiceDelivered = true;
+
+                        if (servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.OneTimeRecharge || servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.TopUp)
+                        {
+                            NotificationEngine notification = new NotificationEngine();
+                            List<EventParam> parameterList = new List<EventParam>();
+
+                            decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
+                            var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
+                            if (bookednumber == null)
+                            {
+                                var FatherNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
+                                var childNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
+                                var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == childNumber.ID && x.RegID == FatherNumber.RegId);
+
+
+
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+                                parameterList.Add(new EventParam() { Name = "ChildMSISDN", Value = servicepayment.MSISDN });
+                                parameterList.Add(new EventParam() { Name = "FatherMSISDN", Value = FatherNumber.BookedNumber });
+                                parameterList.Add(new EventParam() { Name = "TagName", Value = Access.TagName });
+                                parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
+                                notification.CallNotification("AccountBalance/RechargeOnlinePayment", bookednumber.Registration.Email, new PostEventData() { EventParam = parameterList }, "FAMILY_ALLOWANCE").GetAwaiter().GetResult();
+                            }
+                            else
+                            {
+
+                                parameterList = new List<EventParam>();
+                                parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
+                                parameterList.Add(new EventParam() { Name = "MSISDN", Value = bookednumber.BookedNumber });
+                                parameterList.Add(new EventParam() { Name = "TagName", Value = bookednumber.TagName });
+                                parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
+                                notification.CallNotification("AccountBalance/RechargeOnlinePayment", bookednumber.Registration.Email, new PostEventData() { EventParam = parameterList }, "Recharge").GetAwaiter().GetResult();
+
+
+                            }
+                        }
                     }
                     else
                     {
@@ -4219,7 +4257,7 @@ namespace LP.WSC.Micro.ExternalApis
                         if (registration != null)
                         {
                             registration.Email = "";
-                           
+
                         }
 
                         db.SaveChanges();
@@ -4227,9 +4265,10 @@ namespace LP.WSC.Micro.ExternalApis
                     }
 
                 }
-                else { 
-                responseCode = -3;
-                return cancelDelarRegistertion;
+                else
+                {
+                    responseCode = -3;
+                    return cancelDelarRegistertion;
                 }
                 responseCode = 0;
                 return cancelDelarRegistertion;

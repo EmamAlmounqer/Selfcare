@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private int MaximumAllowedWalletAmount = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
         private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
-        private decimal VATAmount = Convert.ToDecimal(System.Configuration.ConfigurationManager.AppSettings["VATAmount"]);
+        
 
         /// <summary>
         /// One Time Recharge By Card In the wallet
@@ -32,7 +32,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         /// <returns></returns>
         public bool OneTimeRechargeByCard(string MSISDN, decimal amount, int regId, out int responseCode)
         {
-           
+
 
             bool result = false;
             string ChannelID = "Web";
@@ -448,8 +448,6 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     {
                         if (servicepayment != null)
                         {
-                            NotificationEngine notification = new NotificationEngine();
-                            List<EventParam> parameterList = new List<EventParam>();
                             var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
                             Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
                             paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
@@ -460,38 +458,9 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                             if (responseCode == 0)
                             {
                                 if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
-                                { 
+                                {
                                     onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
-                                    decimal AmountWithoutVAT = servicepayment.Amount / (1 + VATAmount) ?? 0;
-                                    var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.BookedNumber == servicepayment.MSISDN);
-                                    if (bookednumber == null)
-                                    {
-                                        var FatherNumber = db.Booked_Numbers.FirstOrDefault(x => x.RegId == servicepayment.RegId && x.ReservationStatus == 3 && x.BookingStatus == 1 && x.IsPrimary == true);
-                                        var childNumber = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == servicepayment.MSISDN && x.ReservationStatus == 3 && x.BookingStatus == 1);
-                                        var Access = db.Access.FirstOrDefault(x => x.BookedNumberID == childNumber.ID && x.RegID == FatherNumber.RegId);
-                                       
-                                       
 
-                                        parameterList = new List<EventParam>();
-                                        parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
-                                        parameterList.Add(new EventParam() { Name = "ChildMSISDN", Value = servicepayment.MSISDN });
-                                        parameterList.Add(new EventParam() { Name = "FatherMSISDN", Value = FatherNumber.BookedNumber });
-                                        parameterList.Add(new EventParam() { Name = "TagName", Value = Access.TagName });
-                                        parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
-                                        notification.CallNotification("AccountBalance/RechargeOnlinePayment", userReg.Email, new PostEventData() { EventParam = parameterList }, "FAMILY_ALLOWANCE").GetAwaiter().GetResult();
-                                    }
-                                    else
-                                    {
-
-                                        parameterList = new List<EventParam>();
-                                        parameterList.Add(new EventParam() { Name = "Amount", Value = AmountWithoutVAT.ToString() });
-                                        parameterList.Add(new EventParam() { Name = "MSISDN", Value = bookednumber.BookedNumber });
-                                        parameterList.Add(new EventParam() { Name = "TagName", Value = bookednumber.TagName });
-                                        parameterList.Add(new EventParam() { Name = "TopUpType", Value = "ONE-OFF" });
-                                        notification.CallNotification("AccountBalance/RechargeOnlinePayment", userReg.Email, new PostEventData() { EventParam = parameterList }, "Recharge").GetAwaiter().GetResult();
-
-                                        
-                                    }
                                     db.SaveChanges();
                                     return true;
                                 }
