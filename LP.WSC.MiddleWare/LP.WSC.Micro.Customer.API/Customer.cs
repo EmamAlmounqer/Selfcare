@@ -238,24 +238,24 @@ namespace LP.WSC.Micro.Customer.API
 
                             if (product != null)
                             {
-                            //List<string> productResctrections = product?.ProcessRestriction;
-                            //List<string> OverridedRestrections = new List<string>();
-                            //List<string> ProcessRestrectionsWhiteListedEmails = ConfigurationManager.AppSettings["ProcessRestrectionsWhiteListedEmails"].Split(',').ToList();
+                            List<string> productResctrections = product?.ProcessRestriction;
+                            List<string> OverridedRestrections = new List<string>();
+                            List<string> ProcessRestrectionsWhiteListedEmails = ConfigurationManager.AppSettings["ProcessRestrectionsWhiteListedEmails"].Split(',').ToList();
 
-                            //if (productResctrections != null)
-                            //{
-                            //    foreach (string process in ProcessRestrectionsWhiteListedEmails)
-                            //    {
-                            //        string productCode = process.Split('|')[0];
-                            //        string restrection = process.Split('|')[1];
-                            //        List<string> WhiteListedEmails = process.Split('|')[2].Split(':').ToList();
+                            if (productResctrections != null)
+                            {
+                                foreach (string process in ProcessRestrectionsWhiteListedEmails)
+                                {
+                                    string productCode = process.Split('|')[0];
+                                    string restrection = process.Split('|')[1];
+                                    List<string> WhiteListedEmails = process.Split('|')[2].Split(':').ToList();
 
-                            //        if (productCode == registration.ProductCode && productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email))
-                            //            productResctrections.Remove(restrection);
-                            //    }
-                            //}
+                                    if (productCode == registration.ProductCode && productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email))
+                                        productResctrections.Remove(restrection);
+                                }
+                            }
 
-                                ProductResult = new Product()
+                            ProductResult = new Product()
                                 {
                                     CustomerProfile = product?.INProfile?.CustomerProfile,
                                     CurrencyDesc = "SAR",

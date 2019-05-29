@@ -15,6 +15,7 @@ using System.IO;
 using LP.WSC.Core.TaxInvoiceSystem;
 using static LP.WSC.Core.CRMIntegration.CRMEnums;
 using LP.WSC.Core.NotificationIntegration;
+using LP.WSC.Core.POPlanServices;
 
 namespace LP.WSC.Micro.UpdateEmail.API
 {
@@ -364,11 +365,25 @@ namespace LP.WSC.Micro.UpdateEmail.API
 
                         #endregion ---------Update email in TaxInvoiceSystem----------
 
+                        #region ---------Update email in SRE----------
+
+                        using (POPlanServices client = new POPlanServices())
+                        {
+                            Core.POPlanServices.ResultCode resultCode = new Core.POPlanServices.ResultCode();
+                            client.UpdateCustomerInfo(new SRECustomerInfo { MSISDN= ActiveNumber.BookedNumber, Email = updateEmailRequest.NewEmail } ,out resultCode);
+                        }
+                        #endregion ---------Update email in SRE----------
                         #region ---------Update email in CRM----------
 
                         CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = updateEmailRequest.NewEmail, oldemail = currentEmail, accountid = user.AccountNumber });
 
                         #endregion ---------Update email in CRM----------
+
+
+                        NotificationWrapper ChangEmail = new NotificationWrapper();
+                        ChangEmail.ChangeEmail(currentEmail, updateEmailRequest.NewEmail, false);
+                        
+
                     }
                     else
                     {

@@ -303,7 +303,7 @@ namespace LP.WSC.Micro.UpdateEmailV2
 
                         #region ---------Update email in CRM----------
 
-                        CRMWrapper.UpdateNewEmail(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, oldemail = currentEmail, accountid = user.AccountNumber });
+                        CRMWrapper.UpdateNewEmailAsync(new UpdateNewEmailRequest { contactid = user.CustomerID, newemail = newEmail, oldemail = currentEmail, accountid = user.AccountNumber });
 
                         #endregion ---------Update email in CRM----------
                     }

@@ -101,6 +101,7 @@
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.TripInformationResponse.datasource" />
     <Content Include="Properties\DataSources\LP.WSC.Core.DeliveryCommunicator.activateOrderResult.datasource" />
     <Content Include="packages.config" />
+    <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <None Include="Service References\AddToQueue\esbAddToQueue.xsd">
       <SubType>Designer</SubType>
     </None>
@@ -108,8 +109,6 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\AddToQueue\SCesbAddToQueue.wsdl" />
-    <None Include="Service References\DeliveryCommunicator\DeliveryCalls.wsdl" />
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator.disco" />
     <None Include="Service References\DeliveryCommunicator\configuration91.svcinfo" />
     <None Include="Service References\DeliveryCommunicator\configuration.svcinfo" />
     <None Include="Service References\AddToQueue\esbAddToQueue.disco" />
@@ -119,30 +118,26 @@
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
-    <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.ExternalApis.DeliveryCommunicator.BookingsResponse.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
-    <Content Include="Service References\DeliveryCommunicator\LP.WSC.Micro.ExternalApis.DeliveryCommunicator.activateOrderResult1.datasource">
-      <DependentUpon>Reference.svcmap</DependentUpon>
-    </Content>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCalls1.wsdl" />
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.disco" />
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator4.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator41.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator42.xsd">
+      <SubType>Designer</SubType>
+    </None>
+    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator43.xsd">
+      <SubType>Designer</SubType>
+    </None>
     <None Include="Service References\DeliveryCommunicator\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
     </None>
     <Content Include="Properties\DataSources\LP.WSC.Core.wsPaymentGateWay.CardLimit.datasource" />
     <None Include="Properties\PublishProfiles\ExternalApis.pubxml" />
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator2.xsd">
-      <SubType>Designer</SubType>
-    </None>
-    <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator3.xsd">
-      <SubType>Designer</SubType>
-    </None>
     <None Include="Service References\PlanServices\configuration91.svcinfo" />
     <None Include="Service References\PlanServices\configuration.svcinfo" />
     <Content Include="Service References\PlanServices\LP.WSC.Micro.ExternalApis.PlanServices.CalculatePlanRecommendationResponse.datasource">

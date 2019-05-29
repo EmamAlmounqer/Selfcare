@@ -343,12 +343,14 @@ namespace LP.WSC.Micro.NBO.ConfirmDelivery.API
                                         {
                                             Response_Code = responseresultobj.code;
                                             return ConfirmDeliverSIMNowCancellationobj;
+                                            HttpClientContext.Add("ResponseCode", "8");
                                         }
                                         else
                                         {
                                             LP.WSC.Core.Logs.Logs.CourierErrorLogs("BookingCancellation", "RegId=" + regId.ToString() + "Code=" + responseresultobj.code + ",Message=" + responseresultobj.message + ",Elapsed=" + sw_BookingCancellation.Elapsed.TotalMilliseconds, responseresultobj);
                                             Response_Code = responseresultobj.code;
                                             return ConfirmDeliverSIMNowCancellationobj;
+
                                         }
                                     }
                                     else

@@ -1441,6 +1441,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #region ---------Calls History----------
 
             foreach (GetCallHistory_Result call in GetDWHData.CallsHistory)
+            {
                 if (call.duration > 0)
                 {
                     Calls_UsagePlan.Add(new Calls_Details()
@@ -1457,6 +1458,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
                     });
                 }
+            }
 
             #endregion ---------Calls History----------
 
@@ -1470,7 +1472,6 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Destination = call.ano,
                     Cost = call.amount,
                     Unit = "SMS",
-                    Value = 1,
                     Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
 
                 });
@@ -1659,6 +1660,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
                 if (index == -1)
                 {
+                    //if (call.duration > 0)
                     Calls_UsagePlan.Add(new UsageDailyDetails()
                     {
                         Source = call.ChargingType,
@@ -1666,7 +1668,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     {
                         new DailyDetails_Data()
                             {
-                                Timestamp = call.timestamp.ToWSCFormat(),
+                                Timestamp = call.timestamp.ToWSCFormat(localTime:true),
                                 Value = call.value,
                                 Unit = call.unit
                             }
@@ -1677,7 +1679,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
                     {
-                        Timestamp = call.timestamp.ToWSCFormat(),
+                        Timestamp = call.timestamp.ToWSCFormat(localTime: true),
                         Value = call.value,
                         Unit = call.unit
                     });
@@ -1715,7 +1717,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     {
                         new DailyDetails_Data()
                             {
-                                Timestamp = call.timestamp.ToWSCFormat(),
+                                Timestamp = call.timestamp.ToWSCFormat(localTime: true),
                                 Value = call.value,
                                 Unit = call.unit
                             }
@@ -1726,7 +1728,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
                     {
-                        Timestamp = call.timestamp.ToWSCFormat(),
+                        Timestamp = call.timestamp.ToWSCFormat(localTime: true),
                         Value = call.value,
                         Unit = call.unit
                     });
@@ -1780,7 +1782,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         {
                             new DailyDetails_Data()
                             {
-                                Timestamp = record.timestamp.ToWSCFormat(),
+                                Timestamp = record.timestamp.ToWSCFormat(localTime:true),
                                 Unit = data.Type,
                                 Value = data.Size
                             }
@@ -1791,7 +1793,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
                     {
-                        Timestamp = record.timestamp.ToWSCFormat(),
+                        Timestamp = record.timestamp.ToWSCFormat(localTime: true),
                         Unit = data.Type,
                         Value = data.Size
                     });
@@ -1823,7 +1825,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         {
                             new DailyDetails_Data()
                             {
-                                Timestamp = record.timestamp.ToWSCFormat(),
+                                Timestamp = record.timestamp.ToWSCFormat(localTime:true),
                                 Unit = data.Type,
                                 Value = data.Size
                             }
@@ -1834,7 +1836,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
                     {
-                        Timestamp = record.timestamp.ToWSCFormat(),
+                        Timestamp = record.timestamp.ToWSCFormat(localTime: true),
                         Unit = data.Type,
                         Value = data.Size
                     });

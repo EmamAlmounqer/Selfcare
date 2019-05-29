@@ -19,8 +19,8 @@ namespace LP.WSC.Core.General
         #region ................................Members ..............................
         private static string Credit_Card_Currency = ConfigurationManager.AppSettings.Get("Currency");
         private static string COUNTRY_CODE = ConfigurationManager.AppSettings.Get("COUNTRY_CODE");
-        private static int PendingPaymentWatingCheck =Convert.ToInt32(ConfigurationManager.AppSettings.Get("PendingPaymentWatingCheck"));
-        
+        private static int PendingPaymentWatingCheck = Convert.ToInt32(ConfigurationManager.AppSettings.Get("PendingPaymentWatingCheck"));
+
         #endregion ................................Members ..............................
 
 
@@ -75,8 +75,16 @@ namespace LP.WSC.Core.General
             var paymentTransaction = db.ServicePayment.FirstOrDefault(pt => pt.PaymentTransactionId == PaymentTransactionId);
             if (paymentTransaction != null)
             {
-                paymentTransaction.IsServiceDelivered = true;
-                result = true;
+                if (paymentTransaction.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge)
+                {
+                    paymentTransaction.IsConfirmed = true;
+                    result = true;
+                }
+                else
+                {
+                    paymentTransaction.IsServiceDelivered = true;
+                    result = true;
+                }
             }
             else
             {
@@ -161,7 +169,7 @@ namespace LP.WSC.Core.General
         public void SaveCreditCard_Payfort(WSCEntities db, string Alias, string CardNo, int RegId, string brand, string name, string uid)
         {
             var paymentgateway = new PaymentGateWayAPIs();
-            var card = paymentgateway.RegisterCreditCard(Alias, CardNo, brand, name, "",uid);
+            var card = paymentgateway.RegisterCreditCard(Alias, CardNo, brand, name, "", uid);
             if (card.Status == "1" || card.Status == "3")
             {
 
@@ -180,7 +188,7 @@ namespace LP.WSC.Core.General
                         RegID = RegId,
                         CreditID = card.CardId,
                         IsActive = true,
-                        CreationDate=DateTime.Now
+                        CreationDate = DateTime.Now
                     };
                     db.UserCreditCard.Add(newcreitcard);
                 }
@@ -211,7 +219,7 @@ namespace LP.WSC.Core.General
                     CreditID = CardID,
                     IsActive = true,
                     PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayPal,
-                    CreationDate=DateTime.Now
+                    CreationDate = DateTime.Now
                 };
                 db.UserCreditCard.Add(newcreitcard);
             }
@@ -238,7 +246,7 @@ namespace LP.WSC.Core.General
         public void SaveCreditCard_Payfort_(WSCEntities db, int cardid, int RegId, string brand, string name)
         {
             var paymentgateway = new PaymentGateWayAPIs();
-            var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive && x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort );
+            var oldCreditCard = db.UserCreditCard.FirstOrDefault(x => x.RegID == RegId && x.IsActive && x.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
             if (oldCreditCard != null)
             {
                 oldCreditCard.IsActive = false;
@@ -253,8 +261,8 @@ namespace LP.WSC.Core.General
                     RegID = RegId,
                     CreditID = cardid,
                     IsActive = true,
-                    PaymentType=(int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
-                    CreationDate=DateTime.Now
+                    PaymentType = (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort,
+                    CreationDate = DateTime.Now
                 };
                 db.UserCreditCard.Add(newcreitcard);
             }
@@ -263,14 +271,14 @@ namespace LP.WSC.Core.General
 
         }
 
-        public bool CheckPendingPayments(int paymentServiceType, int regId,bool skipPendingPaymentCheck)
+        public bool CheckPendingPayments(int paymentServiceType, int regId, bool skipPendingPaymentCheck)
         {
             bool result = false;
             try
             {
                 using (WSCEntities db = new WSCEntities())
                 {
-                    ServicePayment servicepayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.ServiceId == paymentServiceType && x.RegId == regId && x.Status != (int)ServiceStatus.Success && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed );
+                    ServicePayment servicepayment = db.ServicePayment.OrderByDescending(x => x.CreationDate).FirstOrDefault(x => x.ServiceId == paymentServiceType && x.RegId == regId && x.Status != (int)ServiceStatus.Success && x.PaymentStatus == (int)Core.Utilites.PaymentStatus.PaymentConfirmed);
                     if (servicepayment != null && skipPendingPaymentCheck && servicepayment.CreationDate.AddMinutes(PendingPaymentWatingCheck) >= DateTime.Now)
                     {
                         if (skipPendingPaymentCheck == servicepayment.Services.ApplicableToSkipPendingPaymentCheck)
@@ -287,7 +295,7 @@ namespace LP.WSC.Core.General
             }
             catch (Exception ex)
             {
-                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CheckPendingPayments", "paymentServiceType=" + paymentServiceType + ",regId=" + regId,"ex:" +ex);
+                LP.WSC.Core.Logs.Logs.IntegrationError("Payment-CheckPendingPayments", "paymentServiceType=" + paymentServiceType + ",regId=" + regId, "ex:" + ex);
                 return false;
             }
         }

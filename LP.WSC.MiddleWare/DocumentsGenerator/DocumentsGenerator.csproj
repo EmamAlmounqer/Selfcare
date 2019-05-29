@@ -86,6 +86,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="AccountStatementPDFAR.cs" />
     <Compile Include="TaxInvoice.cs" />
     <Compile Include="DataContract.cs" />
     <Compile Include="DMSIntegration\DMSContract.cs" />
@@ -103,6 +104,12 @@
     <None Include="app.config">
       <SubType>Designer</SubType>
     </None>
+    <None Include="Font\arial.ttf" />
+    <None Include="Font\arialbd.ttf" />
+    <None Include="Font\ERASBD.TTF" />
+    <None Include="Font\ERASDEMI.TTF" />
+    <None Include="Font\ERASLGHT.TTF" />
+    <None Include="Font\ERASMD.TTF" />
     <None Include="Font\tajawal\arab.cha" />
     <None Include="Font\tajawal\ARIALUNI.TTF" />
     <None Include="Font\tajawal\Tajawal-Black.ttf" />

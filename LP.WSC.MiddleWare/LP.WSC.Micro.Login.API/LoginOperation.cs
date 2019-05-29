@@ -145,7 +145,7 @@ namespace LP.WSC.Micro.Login.API
                 {
                     // this code for if user using an email with number expired the rigister Api will the email fro the rigistration table and the bookeing table so when he will log again the the booked number will be null for that i need to switch the  hadbookednumber value to true 
                     var bookednumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email);
-                    if(bookednumber==null)
+                    if(bookednumber == null)
                     {
                         hadbookednumber = true;
                     }
@@ -400,6 +400,7 @@ namespace LP.WSC.Micro.Login.API
 
         internal LoginData Login(string Email, string Password, string Lang, bool SkipPassword = false, bool isSocial = false)
         {
+            string parentNumber = null;
             UserProfileData userdata = new UserProfileData();
             LoginData logindata = new LoginData();
             RegexUtilities regUtil = new RegexUtilities();
@@ -456,6 +457,21 @@ namespace LP.WSC.Micro.Login.API
             }
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Loggedin)
             {
+                //using (WSCEntities db = new WSCEntities())
+                //{
+                //    parentNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.IsPrimary == true).BookedNumber;
+                //    if (parentNumber != null)
+                //    {
+                //        NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                //        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                //        {
+
+                //            ParentMSISDN = parentNumber,
+                //            OperationType = "ParentMSISDN"
+
+                //        });
+                //    }
+                //}
 
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = CommonSession.CheckConcurrentSessions();

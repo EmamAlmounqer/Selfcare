@@ -15,7 +15,7 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Response", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.NumberManagement")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Response", Namespace="http://schemas.datacontract.org/2004/07/Virgin.NumberManagement")]
     [System.SerializableAttribute()]
     public partial class Response : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -92,7 +92,7 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="Number", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.NumberManagement")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="Number", Namespace="http://schemas.datacontract.org/2004/07/Virgin.NumberManagement")]
     [System.SerializableAttribute()]
     public partial class Number : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -185,7 +185,7 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
     
     [System.Diagnostics.DebuggerStepThroughAttribute()]
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
-    [System.Runtime.Serialization.DataContractAttribute(Name="NumberResponse", Namespace="http://schemas.datacontract.org/2004/07/Virgin.UAE.NumberManagement")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="NumberResponse", Namespace="http://schemas.datacontract.org/2004/07/Virgin.NumberManagement")]
     [System.SerializableAttribute()]
     public partial class NumberResponse : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
         
@@ -260,6 +260,83 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         }
     }
     
+    [System.Diagnostics.DebuggerStepThroughAttribute()]
+    [System.CodeDom.Compiler.GeneratedCodeAttribute("System.Runtime.Serialization", "4.0.0.0")]
+    [System.Runtime.Serialization.DataContractAttribute(Name="VanityLevelRequest", Namespace="http://schemas.datacontract.org/2004/07/Virgin.NumberManagement")]
+    [System.SerializableAttribute()]
+    public partial class VanityLevelRequest : object, System.Runtime.Serialization.IExtensibleDataObject, System.ComponentModel.INotifyPropertyChanged {
+        
+        [System.NonSerializedAttribute()]
+        private System.Runtime.Serialization.ExtensionDataObject extensionDataField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PageIndexField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int PageSizeField;
+        
+        [System.Runtime.Serialization.OptionalFieldAttribute()]
+        private int VanityLevelIDField;
+        
+        [global::System.ComponentModel.BrowsableAttribute(false)]
+        public System.Runtime.Serialization.ExtensionDataObject ExtensionData {
+            get {
+                return this.extensionDataField;
+            }
+            set {
+                this.extensionDataField = value;
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PageIndex {
+            get {
+                return this.PageIndexField;
+            }
+            set {
+                if ((this.PageIndexField.Equals(value) != true)) {
+                    this.PageIndexField = value;
+                    this.RaisePropertyChanged("PageIndex");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int PageSize {
+            get {
+                return this.PageSizeField;
+            }
+            set {
+                if ((this.PageSizeField.Equals(value) != true)) {
+                    this.PageSizeField = value;
+                    this.RaisePropertyChanged("PageSize");
+                }
+            }
+        }
+        
+        [System.Runtime.Serialization.DataMemberAttribute()]
+        public int VanityLevelID {
+            get {
+                return this.VanityLevelIDField;
+            }
+            set {
+                if ((this.VanityLevelIDField.Equals(value) != true)) {
+                    this.VanityLevelIDField = value;
+                    this.RaisePropertyChanged("VanityLevelID");
+                }
+            }
+        }
+        
+        public event System.ComponentModel.PropertyChangedEventHandler PropertyChanged;
+        
+        protected void RaisePropertyChanged(string propertyName) {
+            System.ComponentModel.PropertyChangedEventHandler propertyChanged = this.PropertyChanged;
+            if ((propertyChanged != null)) {
+                propertyChanged(this, new System.ComponentModel.PropertyChangedEventArgs(propertyName));
+            }
+        }
+    }
+    
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
     [System.ServiceModel.ServiceContractAttribute(ConfigurationName="NumberManagementCalls.INumberManagementCalls")]
     public interface INumberManagementCalls {
@@ -317,6 +394,12 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/GetNumberDetails", ReplyAction="http://tempuri.org/INumberManagementCalls/GetNumberDetailsResponse")]
         System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.NumberResponse> GetNumberDetailsAsync(string number);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPages", ReplyAction="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPagesResponse")]
+        LP.WSC.NobillCommunicator.NumberManagementCalls.Response SearchNumbersWithVanityPages(string pattern, LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] lstVanityLevels);
+        
+        [System.ServiceModel.OperationContractAttribute(Action="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPages", ReplyAction="http://tempuri.org/INumberManagementCalls/SearchNumbersWithVanityPagesResponse")]
+        System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> SearchNumbersWithVanityPagesAsync(string pattern, LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] lstVanityLevels);
     }
     
     [System.CodeDom.Compiler.GeneratedCodeAttribute("System.ServiceModel", "4.0.0.0")]
@@ -416,6 +499,14 @@ namespace LP.WSC.NobillCommunicator.NumberManagementCalls {
         
         public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.NumberResponse> GetNumberDetailsAsync(string number) {
             return base.Channel.GetNumberDetailsAsync(number);
+        }
+        
+        public LP.WSC.NobillCommunicator.NumberManagementCalls.Response SearchNumbersWithVanityPages(string pattern, LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] lstVanityLevels) {
+            return base.Channel.SearchNumbersWithVanityPages(pattern, lstVanityLevels);
+        }
+        
+        public System.Threading.Tasks.Task<LP.WSC.NobillCommunicator.NumberManagementCalls.Response> SearchNumbersWithVanityPagesAsync(string pattern, LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] lstVanityLevels) {
+            return base.Channel.SearchNumbersWithVanityPagesAsync(pattern, lstVanityLevels);
         }
     }
 }

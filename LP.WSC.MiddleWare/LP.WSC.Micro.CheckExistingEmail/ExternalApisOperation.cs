@@ -1076,6 +1076,47 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
+
+        public booleanResult ChangeEmail(string OldEmail , string NewEmail)
+        {
+            booleanResult booleanResultobj = new booleanResult();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj = ExternalApisObj.ChangeEmail(OldEmail, NewEmail, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+            else if (responseCode == -2)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.ThisEmailIsAlreadyInUse].Result;
+            }
+            else if (responseCode == -3)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
+            }
+           
+            else if (responseCode == -4)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
+            }
+            else if (responseCode == -5)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+            }
+
+            else if (responseCode == -6)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
     }
 }
 

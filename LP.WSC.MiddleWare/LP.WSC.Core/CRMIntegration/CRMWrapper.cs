@@ -527,11 +527,13 @@ namespace LP.WSC.Core.CRMIntegration
         }
 
 
-        private static void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
+        private static  void PRTGAndCriticalError(SendEmailPRTGAndCriticalError.IntegrationChannel channel, SendEmailPRTGAndCriticalError.IntegrationAPIName APIName, SendEmailPRTGAndCriticalError.Type Type, string exception, string code, string message, int regId)
         {
             using (SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient Client = new SendEmailPRTGAndCriticalError.SCSendEmailPRTGAndCriticalErrorClient())
             {
-                Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
+
+                 Client.RaiseAlarmAsync(channel, APIName, Type, exception, code, message, regId);
+              
             }
         }
 

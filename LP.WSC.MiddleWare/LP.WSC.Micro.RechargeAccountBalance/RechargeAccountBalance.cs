@@ -20,7 +20,7 @@ namespace LP.WSC.Micro.RechargeAccountBalance
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
         private int MaximumAllowedWalletAmount = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAllowedWalletAmount"]);
         private int _maximumAmountAllowedForOfflinePayment = Convert.ToInt32(System.Configuration.ConfigurationManager.AppSettings["MaximumAmountAllowedForOfflinePayment"] ?? "200");
-        
+
 
         /// <summary>
         /// One Time Recharge By Card In the wallet
@@ -444,32 +444,42 @@ namespace LP.WSC.Micro.RechargeAccountBalance
                     OneTimeRechargeByCardLog onetimerechargebycardlog = db.OneTimeRechargeByCardLog.FirstOrDefault(x => x.ServicePaymentId == servicepayment.ID);
                     PostEventData postEventData = new PostEventData();
 
+
                     if (status == ePaymentStatus.COMPLETED)
                     {
                         if (servicepayment != null)
                         {
-                            var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
-                            Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
-                            paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
-                            var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
-                            DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
-                            comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
-                            responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
-                            if (responseCode == 0)
+                            if (!servicepayment.IsServiceDelivered /*|| servicepayment.ServiceId == (int)LP.WSC.Core.Utilites.Services.VerifyCCWithRecharge*/)
                             {
-                                if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
+                                var payment = paymentgateway.GetPaymentTransactionById(paymentTransactionId);
+                                Registration userReg = db.Registration.FirstOrDefault(x => x.ID == servicepayment.RegId && x.IsActive);
+                                paymentgateway.ConfirmPaymentByOrderId(payment.OrderID);
+                                var cardInfo = paymentgateway.GetSavedCard(payment.CardALIAS, eCardBy.Alias);
+                                DateTime ExpiryDate = DateTime.Parse(cardInfo.ExpiryDate);
+                                comment = cardInfo.CARDNO.Substring(Math.Max(0, cardInfo.CARDNO.Length - 4)) + ";" + ExpiryDate.ToString("yy-MM") + ";" + servicepayment.PAYID;
+                                responseCode = CreditManagementAPIs.AccountAdjustment(servicepayment.MSISDN, Convert.ToDecimal(servicepayment.Amount), Guid.NewGuid().ToString(), nobillRechargeConfiguration.Adjustment_Reason, nobillRechargeConfiguration.Adjustment_Type, comment);
+                                if (responseCode == 0)
                                 {
-                                    onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
+                                    if (UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.Success))
+                                    {
+                                        onetimerechargebycardlog.Status = (int)RechargServiceStatus.Confirmcharged;
 
-                                    db.SaveChanges();
-                                    return true;
+                                        db.SaveChanges();
+                                        return true;
+                                    }
                                 }
+                                else
+                                {
+                                    responseCode = -1;
+                                    UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
+                                    return false;
+                                }
+
                             }
                             else
                             {
-                                responseCode = -1;
-                                UpdateServiceAndConfirmDeliveryOnlinePayment(paymentTransactionId, ExternalApis.ServiceStatus.FailedPermanently);
-                                return false;
+                                responseCode = 0;
+                                return true;
                             }
                         }
                         else

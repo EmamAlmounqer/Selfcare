@@ -22,7 +22,7 @@
     <DebugType>full</DebugType>
     <Optimize>false</Optimize>
     <OutputPath>bin\Debug\</OutputPath>
-    <DefineConstants>TRACE;DEBUG</DefineConstants>
+    <DefineConstants>TRACE;DEBUG;BuiltForWCF</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>0</WarningLevel>
     <Prefer32Bit>false</Prefer32Bit>
@@ -325,47 +325,47 @@
     </None>
     <None Include="Properties\DataSources\LP.WSC.DataContracts.ReservationInfo.datasource" />
     <None Include="Properties\DataSources\VMSA.Common.ErrorHandling.ResultCode.datasource" />
-    <None Include="Service References\ActvationService\ActivationService.wsdl" />
-    <None Include="Service References\ActvationService\ActivationService.xsd">
+    <None Include="Service References\ActvationService\ActivationService1.wsdl" />
+    <None Include="Service References\ActvationService\ActivationService14.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService1.xsd">
+    <None Include="Service References\ActvationService\ActivationService141.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService10.xsd">
+    <None Include="Service References\ActvationService\ActivationService1410.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService11.xsd">
+    <None Include="Service References\ActvationService\ActivationService1411.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService12.xsd">
+    <None Include="Service References\ActvationService\ActivationService1412.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService13.xsd">
+    <None Include="Service References\ActvationService\ActivationService1413.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService2.xsd">
+    <None Include="Service References\ActvationService\ActivationService142.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService3.xsd">
+    <None Include="Service References\ActvationService\ActivationService143.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService4.xsd">
+    <None Include="Service References\ActvationService\ActivationService144.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService5.xsd">
+    <None Include="Service References\ActvationService\ActivationService145.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService6.xsd">
+    <None Include="Service References\ActvationService\ActivationService146.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService7.xsd">
+    <None Include="Service References\ActvationService\ActivationService147.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService8.xsd">
+    <None Include="Service References\ActvationService\ActivationService148.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\ActvationService\ActivationService9.xsd">
+    <None Include="Service References\ActvationService\ActivationService149.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivateVASCOCustomerResponse.datasource">
@@ -380,13 +380,28 @@
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationContract.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationDetailsReport.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationDetailsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationGradeReportSummary.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationPlanDetails.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ActivationSummaryReportFPE.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.BatchActivationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.BrandsEnum.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.CancelPortInResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.ChangeOfOwnerResponse.datasource">
@@ -396,6 +411,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.CheckCustomerSubscriptionsResponse.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.City.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.CommissionReport.datasource">
@@ -408,6 +426,9 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.DealerActivation.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.DealerActivationByCreationDate.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.DeliveryContract.datasource">
@@ -456,6 +477,12 @@
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.Subscription.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.TelecomProvider.datasource">
+      <DependentUpon>Reference.svcmap</DependentUpon>
+    </None>
+    <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.TerminateMSISDNInActivationResponse.datasource">
       <DependentUpon>Reference.svcmap</DependentUpon>
     </None>
     <None Include="Service References\ActvationService\LP.WSC.Core.ActvationService.UmrahBatchActivationResponse.datasource">
@@ -922,14 +949,14 @@
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\SaveSelectedPlans\SCSaveSelectedPlans.wsdl" />
-    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError.wsdl" />
-    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError.xsd">
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.wsdl" />
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError3.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.xsd">
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError31.xsd">
       <SubType>Designer</SubType>
     </None>
-    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError2.xsd">
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError32.xsd">
       <SubType>Designer</SubType>
     </None>
     <None Include="Service References\TraccarProxy\LP.WSC.Core.TraccarProxy.ActivateLocatorDeviceResponse.datasource">
@@ -1036,6 +1063,7 @@
       <DependentUpon>LogsModel.edmx</DependentUpon>
       <LastGenOutput>LogsModel.cs</LastGenOutput>
     </Content>
+    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError1.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.disco" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs1.wsdl" />
     <None Include="Service References\wsPaymentGateWay\PaymentAPIs4.xsd">
@@ -1070,7 +1098,6 @@
     </None>
     <None Include="Service References\ActvationService\configuration.svcinfo" />
     <None Include="Service References\ActvationService\configuration91.svcinfo" />
-    <None Include="Service References\ActvationService\ActivationService.disco" />
     <None Include="Service References\ExternalProductAPIs\Reference.svcmap">
       <Generator>WCF Proxy Generator</Generator>
       <LastGenOutput>Reference.cs</LastGenOutput>
@@ -1122,7 +1149,6 @@
     </None>
     <None Include="Service References\SendEmailPRTGAndCriticalError\configuration.svcinfo" />
     <None Include="Service References\SendEmailPRTGAndCriticalError\configuration91.svcinfo" />
-    <None Include="Service References\SendEmailPRTGAndCriticalError\SendEmailPRTGAndCriticalError.disco" />
     <None Include="Service References\DeliveryCommunicator\DeliveryCommunicator1.disco" />
   </ItemGroup>
   <ItemGroup>

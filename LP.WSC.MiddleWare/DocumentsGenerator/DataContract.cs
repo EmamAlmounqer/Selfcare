@@ -83,6 +83,14 @@ namespace DocumentsGenerator
 
     [Serializable]
     [DataContract]
+    public class AccountStatementARResponse : ReturnResponse
+    {
+        [DataMember]
+        public string DocumentId { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
     public class TaxInvoiceRequest
     {
         [DataMember]
