@@ -457,22 +457,17 @@ namespace LP.WSC.Micro.Login.API
             }
             if (logindata.ValidationResponse.loginStatus == LoginStatus.Loggedin)
             {
-                //using (WSCEntities db = new WSCEntities())
-                //{
-                //    parentNumber = db.Booked_Numbers.FirstOrDefault(x => x.Email == Email && x.IsPrimary == true).BookedNumber;
-                //    if (parentNumber != null)
-                //    {
-                //        NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
-                //        UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
-                //        {
+                
 
-                //            ParentMSISDN = parentNumber,
-                //            OperationType = "ParentMSISDN"
-
-                //        });
-                //    }
-                //}
-
+                NotificationWrapper UpdateCustomerPreferences = new NotificationWrapper();
+                UpdateCustomerPreferences.UpdateCustomerPreferences(new Core.NotificationIntegration.NotificationContract.UpdateCustomerPreferencesRequest()
+                {
+                    Lang = HttpClientContext.Get("Lang"),
+                    Email = Email
+                    ,
+                    OperationType = "UPDATELANG"
+                }
+                    );
                 userdata.Response = validationMsg[ResponseCode.Success].Result;
                 var ConcurrentSessions = CommonSession.CheckConcurrentSessions();
                 DeviceWithSessionBinding.CheckDeviceWithSessionBinding();

@@ -85,6 +85,7 @@ namespace LP.WSC.Micro.PaymentManagement.API.V2
                         responseCode = (int)ResponseCode.InvalidMSISDN;
                         return new SubmitFamilyTransactionOnlinePaymentResult();
                     }
+                    
 
                     var cartResponse = JsonConvert.DeserializeObject<CartSummary>(response.Content);
 

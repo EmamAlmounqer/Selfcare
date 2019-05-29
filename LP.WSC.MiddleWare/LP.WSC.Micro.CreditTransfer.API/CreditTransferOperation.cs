@@ -255,7 +255,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
             AccountData accountData = null;
             ResponseCode responseCode;
             string Email = null;
-
+            string ReceiverEmail = null;
             string statusMessage;
             string currentCustomerMSISDN = ClientContext.Instance["MSISDN"];
             int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
@@ -280,6 +280,8 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     {
                         currentCustomerMSISDN = bookedNumber.BookedNumber;
                     }
+
+                     ReceiverEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == request.TransferTo).Email;
                 }
             }
             int AmountRiyal = Convert.ToInt32(request.Amount);
@@ -332,6 +334,8 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     return transferResult;
                 }
             }
+
+           
             int Bulance = NobillCustomerDetails.GetAccountData(currentCustomerMSISDN, out accountData);
             transferResult.NewWalletBalance = Convert.ToDecimal(accountData.Balance);
             transferResult.Response = (new ValidationMsg())[ResponseCode.Success].Result;
@@ -342,7 +346,9 @@ namespace LP.WSC.Micro.CreditTransfer.API
             parameterList.Add(new EventParam() { Name = "TransferAmount", Value = request.Amount.ToString() });
             parameterList.Add(new EventParam() { Name = "MSISDN", Value = request.TransferTo });
 
-            notification.CallNotification("CreditTransfer/Transfer", request.TransferTo, new PostEventData() { EventParam = parameterList }, "Receiver").GetAwaiter().GetResult();
+
+
+            notification.CallNotification("CreditTransfer/Transfer", ReceiverEmail, new PostEventData() { EventParam = parameterList }, "Receiver").GetAwaiter().GetResult();
 
 
             parameterList = new List<EventParam>();

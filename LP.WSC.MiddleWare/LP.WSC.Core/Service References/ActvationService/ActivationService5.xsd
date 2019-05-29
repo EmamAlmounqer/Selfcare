@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <xs:schema xmlns:tns="http://tempuri.org/" elementFormDefault="qualified" targetNamespace="http://tempuri.org/" xmlns:xs="http://www.w3.org/2001/XMLSchema">
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
-  <xs:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/System" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+  <xs:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
   <xs:element name="Activate">
     <xs:complexType>
       <xs:sequence>
@@ -977,29 +977,27 @@
         <xs:element minOccurs="0" name="IMSI" nillable="true" type="xs:string" />
         <xs:element xmlns:q72="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q72:EngineLanguage" />
         <xs:element xmlns:q73="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q73:BrandsEnum" />
-        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="propositionType" type="q74:PropositionType" />
-        <xs:element minOccurs="0" name="hasActivateOnlyDigitalRight" type="xs:boolean" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetAllowedIDTypesByIMSIResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAllowedIDTypesByIMSIResult" nillable="true" type="q75:ArrayOfIdTypeContract" />
+        <xs:element xmlns:q74="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAllowedIDTypesByIMSIResult" nillable="true" type="q74:ArrayOfIdTypeContract" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetAvailableProductsBySubscriptionType">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="request" nillable="true" type="q76:ProductSellingBySubscriptionTypeRequest" />
+        <xs:element xmlns:q75="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" minOccurs="0" name="request" nillable="true" type="q75:ProductSellingBySubscriptionTypeRequest" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetAvailableProductsBySubscriptionTypeResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAvailableProductsBySubscriptionTypeResult" nillable="true" type="q77:ArrayOfProductCategoryDC" />
+        <xs:element xmlns:q76="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetAvailableProductsBySubscriptionTypeResult" nillable="true" type="q76:ArrayOfProductCategoryDC" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1009,19 +1007,15 @@
         <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
         <xs:element minOccurs="0" name="customerIdType" nillable="true" type="xs:string" />
-        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q78:EngineLanguage" />
-        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q79:BrandsEnum" />
-        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="onboardingType" type="q80:OnboardingType" />
-        <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="activationTypePrivilege" type="q81:ActivationTypePrivilege" />
-        <xs:element minOccurs="0" name="hasActivateOnlyDigitalRight" type="xs:boolean" />
-        <xs:element minOccurs="0" name="productCode" nillable="true" type="xs:string" />
+        <xs:element xmlns:q77="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="language" type="q77:EngineLanguage" />
+        <xs:element xmlns:q78="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q78:BrandsEnum" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
   <xs:element name="GetSubscriptionTypesResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetSubscriptionTypesResult" nillable="true" type="q82:ArrayOfSubscription" />
+        <xs:element xmlns:q79="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetSubscriptionTypesResult" nillable="true" type="q79:ArrayOfSubscription" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1035,7 +1029,7 @@
   <xs:element name="GetVanityActivationRatePlanResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q83="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetVanityActivationRatePlanResult" nillable="true" type="q83:ArrayOfVanityRatePlan" />
+        <xs:element xmlns:q80="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetVanityActivationRatePlanResult" nillable="true" type="q80:ArrayOfVanityRatePlan" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1049,7 +1043,7 @@
   <xs:element name="IsIdVerifiedResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q84="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="IsIdVerifiedResult" nillable="true" type="q84:IdVerificationResponse" />
+        <xs:element xmlns:q81="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="IsIdVerifiedResult" nillable="true" type="q81:IdVerificationResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>
@@ -1076,212 +1070,7 @@
   <xs:element name="GetActivationDetailsResponse">
     <xs:complexType>
       <xs:sequence>
-        <xs:element xmlns:q85="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationDetailsResult" nillable="true" type="q85:ActivationDetailsResponse" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationsByDealerList">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q86="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="DealerCodes" nillable="true" type="q86:ArrayOfstring" />
-        <xs:element minOccurs="0" name="dtFrom" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="dtTo" type="xs:dateTime" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationsByDealerListResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q87="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" minOccurs="0" name="GetActivationsByDealerListResult" nillable="true" type="q87:ArrayOfDealerActivationByCreationDate" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetServiceProviders">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetServiceProvidersResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q88="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetServiceProvidersResult" nillable="true" type="q88:ArrayOfTelecomProvider" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CancelPortInRequest">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q89="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q89:CancelPortInRequest" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CancelPortInRequestResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q90="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="CancelPortInRequestResult" nillable="true" type="q90:CancelPortInResponse" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="ValidateCancelPortInRequest">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q91="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="request" nillable="true" type="q91:CancelPortInRequest" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="ValidateCancelPortInRequestResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q92="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="ValidateCancelPortInRequestResult" nillable="true" type="q92:CancelPortInResponse" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="TerminateMSISDNInActivation">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="msisdn" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
-        <xs:element minOccurs="0" name="imsi" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="TerminateMSISDNInActivationResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="TerminateMSISDNInActivationResult" type="xs:boolean" />
-        <xs:element minOccurs="0" name="message" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationGradeSummaryReport">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
-        <xs:element xmlns:q93="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q93:DisplayBasedOnBrand" />
-        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationGradeSummaryReportResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q94="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationGradeSummaryReportResult" nillable="true" type="q94:ActivationGradeReportSummary" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationFPESummaryReport">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
-        <xs:element xmlns:q95="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q95:DisplayBasedOnBrand" />
-        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationFPESummaryReportResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q96="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationFPESummaryReportResult" nillable="true" type="q96:ActivationSummaryReportFPE" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationDetailsReport">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="dealerCode" nillable="true" type="xs:string" />
-        <xs:element xmlns:q97="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="searchCriteria" type="q97:SearchCriteria" />
-        <xs:element xmlns:q98="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" minOccurs="0" name="brand" type="q98:DisplayBasedOnBrand" />
-        <xs:element minOccurs="0" name="from" type="xs:dateTime" />
-        <xs:element minOccurs="0" name="to" type="xs:dateTime" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetActivationDetailsReportResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q99="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationDetailsReportResult" nillable="true" type="q99:ArrayOfActivationDetailsReport" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetCityList">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetCityListResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q100="http://schemas.datacontract.org/2004/07/DataAccess.Models" minOccurs="0" name="GetCityListResult" nillable="true" type="q100:ArrayOfCity" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetCustomerActivationCount">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="MSISDN" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetCustomerActivationCountResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="GetCustomerActivationCountResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetCustomerActivationCountByIdNumber">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="idNumber" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetCustomerActivationCountByIdNumberResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="GetCustomerActivationCountByIdNumberResult" type="xs:int" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckActivationStatus">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CRMAccountNo" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="CheckActivationStatusResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="CheckActivationStatusResult" type="xs:boolean" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetTopupAmounts">
-    <xs:complexType>
-      <xs:sequence />
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="GetTopupAmountsResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element xmlns:q101="http://schemas.microsoft.com/2003/10/Serialization/Arrays" minOccurs="0" name="GetTopupAmountsResult" nillable="true" type="q101:ArrayOfdecimal" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="IsCustomerEligibleForDSTOnboarding">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="email" nillable="true" type="xs:string" />
-      </xs:sequence>
-    </xs:complexType>
-  </xs:element>
-  <xs:element name="IsCustomerEligibleForDSTOnboardingResponse">
-    <xs:complexType>
-      <xs:sequence>
-        <xs:element minOccurs="0" name="IsCustomerEligibleForDSTOnboardingResult" type="xs:boolean" />
+        <xs:element xmlns:q82="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" minOccurs="0" name="GetActivationDetailsResult" nillable="true" type="q82:ActivationDetailsResponse" />
       </xs:sequence>
     </xs:complexType>
   </xs:element>

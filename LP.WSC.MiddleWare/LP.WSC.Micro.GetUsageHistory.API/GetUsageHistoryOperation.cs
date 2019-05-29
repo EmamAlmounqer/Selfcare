@@ -211,7 +211,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn }, out resultCode);
+                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.Booster, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.PAYG, eServiceChargingType.Promotion, eServiceChargingType.RenewableBundle, eServiceChargingType.StandaloneRenewable } }, out resultCode);
             }
 
             #region ---------LocalCalls----------
@@ -682,7 +682,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-
+            
             request.MSISDN = msisdn;
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
@@ -770,7 +770,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn }, out resultCode);
+                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.Booster, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.PAYG, eServiceChargingType.Promotion, eServiceChargingType.RenewableBundle, eServiceChargingType.StandaloneRenewable } }, out resultCode);
             }
 
             #region ---------LocalCalls----------
@@ -794,8 +794,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                            Name = "PAYG_"+planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
+                            Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
                             Unit = "milliseconds",
                             Value = double.Parse(call_Sum_Duration.ToString()),
                             Source = item.Key
@@ -806,8 +806,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     UsagePlan.Add(new UsageHistorySummary()
                     {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_LCL).Name,
+                        Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
+                        Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
                         Unit = "milliseconds",
                         Value = 0,
                         Source = ""
@@ -837,8 +837,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+                            Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_INT).Name,
+                            Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_INT).Name,
                             Unit = "milliseconds",
                             Value = double.Parse(Internationalcall_Sum_Duration.ToString()),
                             Source = item.Key
@@ -849,8 +849,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     UsagePlan.Add(new UsageHistorySummary()
                     {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_INT).Name,
+                        Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_INT).Name,
+                        Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_INT).Name,
                         Unit = "milliseconds",
                         Value = 0,
                         Source = ""
@@ -887,8 +887,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+                            Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_IN_ROM).Name,
+                            Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_IN_ROM).Name,
                             Unit = "milliseconds",
                             Value = double.Parse(Internationalcall_RoamOut_Sum_Duration.ToString()),
                             Source = item.Key
@@ -899,8 +899,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     UsagePlan.Add(new UsageHistorySummary()
                     {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_OUT_ROM).Name,
+                        Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_OUT_ROM).Name,
+                        Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_OUT_ROM).Name,
                         Unit = "milliseconds",
                         Value = 0,
                         Source = ""
@@ -938,8 +938,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+                            Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_IN_ROM).Name,
+                            Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_IN_ROM).Name,
                             Unit = "milliseconds",
                             Value = Internationalcall_RoamIn_Sum_Duration.TotalMilliseconds,
                             Source = item.Key
@@ -950,8 +950,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     UsagePlan.Add(new UsageHistorySummary()
                     {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.VOICE_IN_ROM).Name,
+                        Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_IN_ROM).Name,
+                        Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_IN_ROM).Name,
                         Unit = "milliseconds",
                         Value = 0,
                         Source = ""
@@ -1038,8 +1038,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         //SizeType data = GetSizeType(Convert.ToDouble(Data_Sum_Duration));
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                            Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA).Name,
+                            Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA).Name,
                             // Unit = data.Type,
                             Value = double.Parse(Data_Sum_Amount.ToString()),
                             Source = item.Key
@@ -1058,8 +1058,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     UsagePlan.Add(new UsageHistorySummary()
                     {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA).Name,
+                        Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA).Name,
+                        Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA).Name,
                         Unit = "MB",
                         Value = 0,
                         Source = ""
@@ -1091,8 +1091,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         //SizeType RoamingData = GetSizeType(Convert.ToDouble(RoamingData_Sum_Amount));
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                            Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+                            Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA_ROM).Name,
+                            Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA_ROM).Name,
                             //Unit = RoamingData.Type,
                             Value = double.Parse(RoamingData_Sum_Amount.ToString()),
                             Source = item.Key
@@ -1104,8 +1104,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 {
                     UsagePlan.Add(new UsageHistorySummary()
                     {
-                        Name = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
-                        Type = planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PlanType.DATA_ROM).Name,
+                        Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA_ROM).Name,
+                        Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_DATA_ROM).Name,
                         Unit = "MB",
                         Value = 0,
                         Source = ""
@@ -1426,7 +1426,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn }, out resultCode);
+                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.Booster, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.PAYG, eServiceChargingType.Promotion, eServiceChargingType.RenewableBundle, eServiceChargingType.StandaloneRenewable } }, out resultCode);
             }
 
             List<Calls_Details> Calls_UsagePlan = new List<Calls_Details>();
@@ -1628,7 +1628,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             using (POPlanServices client = new POPlanServices())
             {
                 ResultCode resultCode;
-                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn }, out resultCode);
+                AvailableServices = client.GetServices(new ServiceRequest() { MSISDN = msisdn, ServiceChargingType = new List<eServiceChargingType> { eServiceChargingType.Booster, eServiceChargingType.NonRenewableBundle, eServiceChargingType.Other, eServiceChargingType.PAYG, eServiceChargingType.Promotion, eServiceChargingType.RenewableBundle, eServiceChargingType.StandaloneRenewable } }, out resultCode);
             }
 
             List<UsageDailyDetails> Calls_UsagePlan = new List<UsageDailyDetails>();
@@ -1661,7 +1661,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 if (index == -1)
                 {
                     //if (call.duration > 0)
-                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                    Calls_UsagePlan.Add(new UsageDailyDetails()
                     {
                         Source = call.ChargingType,
                         Data = new List<DailyDetails_Data>

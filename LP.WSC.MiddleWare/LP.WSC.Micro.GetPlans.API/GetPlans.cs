@@ -478,7 +478,7 @@ namespace LP.WSC.Micro.GetPlans.API
             PurchasablePlan AvailablePlansZones = null;
             PurchasablePlan AvailablePlans = null;
             List<PromotionBenefit> ListPromotion = new List<PromotionBenefit>();
-
+            List<PromotionBenefit> ListPromotion1 = new List<PromotionBenefit>();
 
             try
             {
@@ -544,21 +544,21 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.PlanPauseStartDate = currents.HibernateStartDate?.ToWSCFormat();
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
 
+                       
+                        List<PromotionDTO> lstPromotionDTOs = ListPromotion.Select(x => x.PromotionDTO).ToList();
+                        
+                        if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0 && ListPromotion.Any(x=>x.PromotionDTO!=null))
+                        {
+                            CurrentPlansResponseobj.Promotions = new List<PackagePromotion>();
+                            lstPromotionDTOs.ForEach(p => CurrentPlansResponseobj.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
 
-                        //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
-
-                        //if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
-                        //{
-                        //    CurrentPlansResponseobj.Promotions = new List<PackagePromotion>();
-                        //    lstPromotionDTOs.ForEach(p => CurrentPlansResponseobj.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
-
-                        //}
-                        //foreach (var current in currents.CustomerServices)
-                        //{
-                        //    if (current.IsSocial)
-                        //        current.ServiceType = eServiceType.DATA_SOCIAL;
-                        //    CustomerServices.Add(current);
-                        //}
+                        }
+                        foreach (var current in currents.CustomerServices)
+                        {
+                            if (current.IsSocial)
+                                current.ServiceType = eServiceType.DATA_SOCIAL;
+                            CustomerServices.Add(current);
+                        }
 
                         foreach (var planType in plantypes)
                         {

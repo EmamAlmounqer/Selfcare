@@ -19,6 +19,7 @@ namespace LP.WSC.Micro.GetPlans.API
     public class GetPlans
     {
         private string COUNTRY_CODE = System.Configuration.ConfigurationManager.AppSettings["COUNTRY_CODE"];
+        private bool AggregateFreePlanPromotionWithNextRenew = Convert.ToBoolean(ConfigurationManager.AppSettings["AggregateFreePlanPromotionWithNextRenew"]);
         private string DiscountIdfreebalance = ConfigurationManager.AppSettings.Get("DiscountIdfreebalance");
         private string Validity = ConfigurationManager.AppSettings.Get("Validity");
         private string ServiceType = ConfigurationManager.AppSettings.Get("ServiceType");
@@ -474,7 +475,7 @@ namespace LP.WSC.Micro.GetPlans.API
             PurchasablePlan AvailablePlans = null;
             bool IfCanBoost = false;
             bool ifhadSubscriptionId;
-            List<PromotionBenefit> ListPromotion = new List<PromotionBenefit>();
+            List<PromotionBenefit> scheduledPromotions = new List<PromotionBenefit>();
             try
             {
                 using (POPlanServices client = new POPlanServices())
@@ -493,7 +494,8 @@ namespace LP.WSC.Micro.GetPlans.API
                         },
                         () =>
                         {
-                            ListPromotion = client.GetScheduledCustomerPromotion(MSISDN, out resultCode);
+                            var nextRenewalPrice = client.GetNextRenewablePlansPrice(MSISDN, out resultCode);
+                            if (nextRenewalPrice != null) scheduledPromotions = nextRenewalPrice.Promotions;
                         },
                         () =>
                         {
@@ -542,21 +544,32 @@ namespace LP.WSC.Micro.GetPlans.API
                         CurrentPlansResponseobj.RenewalStatus = (int)currents.NextRenewalDetails.CurrentPlansStatus;
                         CurrentPlansResponseobj.canBoost = IfCanBoost;
                         CurrentPlansResponseobj.FetchTime = DateTime.Now.ToWSCFormat();
-                        //CurrentPlansResponseobj.canBoost = true;
-                        //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Promotions.Where(p => p.PromotionDTO != null).Select(x => x.PromotionDTO).ToList();
 
-                        //if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0)
+                        //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Select(x => x.PromotionDTO).ToList();
+
+
+                        //List<PromotionDTO> lstPromotionDTOs = ListPromotion.Select(x => x.PromotionDTO).ToList();
+
+                        //if (lstPromotionDTOs != null && lstPromotionDTOs.Count > 0 && ListPromotion.Any(x => x.PromotionDTO != null))
                         //{
                         //    CurrentPlansResponseobj.Promotions = new List<PackagePromotion>();
                         //    lstPromotionDTOs.ForEach(p => CurrentPlansResponseobj.Promotions.Add(new PackagePromotion() { Type = p.Type, Value = p.Value }));
 
                         //}
-                        //foreach (var current in currents.CustomerServices)
-                        //{
-                        //    if (current.IsSocial)
-                        //        current.ServiceType = eServiceType.DATA_SOCIAL;
-                        //    CustomerServices.Add(current);
+
+
+
+                        //    CurrentPlansResponseobj.Promotions = new List<PackagePromotion>();
+                        //    scheduledPromotions.ForEach(p => CurrentPlansResponseobj.Promotions.Add(new PackagePromotion() { Type = p.Name, Value = GetPlanById(p.FreeServiceId)?.InitialValue.ToString() }));
+
                         //}
+                        foreach (var current in currents.CustomerServices)
+                        {
+                            if (current.IsSocial)
+                                current.ServiceType = eServiceType.DATA_SOCIAL;
+                            CustomerServices.Add(current);
+                        }
+
                         foreach (var planType in plantypes)
                         {
                             var currentplan = currents.CustomerServices.Where(x => x.ServiceType == (eServiceType)planType.ID /*&& (x.ServiceStatus != eSubscriptionStatus.Failed)*/).ToList();
@@ -609,7 +622,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                 {
 
                                     ID = subscription.CurrentServiceID,
-                                     SubscriptionID = ifhadSubscriptionId ? subscription.SubscriptionId : 0,
+                                    SubscriptionID = ifhadSubscriptionId ? subscription.SubscriptionId : 0,
 
                                     Name = subscription.ServiceNameEn,
                                     Remaining = Remaining,
@@ -684,7 +697,7 @@ namespace LP.WSC.Micro.GetPlans.API
                                             {
                                                 AvailablePlans = availableAllPlans.AvailablePlans.First(p => p.ID == subscription.CurrentServiceID);
                                             }
-                                           // subscriptionPlan.NextRenew.ZoneID = AvailablePlans.ZoneID;
+                                            // subscriptionPlan.NextRenew.ZoneID = AvailablePlans.ZoneID;
 
                                             NextPlansList.Add(subscription.CurrentServiceID);
                                         }
@@ -695,14 +708,14 @@ namespace LP.WSC.Micro.GetPlans.API
                                     {
                                         subscriptionPlan.NextRenew = new PurchasablePlan();
                                     }
-                                   
+
 
                                 }
                                 else
                                 {
                                     if (currents.IsHibernateRequested || subscriptionPlan?.NextRenew == null)
                                         subscriptionPlan.NextRenew = new PurchasablePlan();
-                                       // subscriptionPlan.NextRenew = new PurchasablePlan();
+                                    // subscriptionPlan.NextRenew = new PurchasablePlan();
                                 }
 
 
@@ -718,6 +731,8 @@ namespace LP.WSC.Micro.GetPlans.API
 
 
                         }
+
+                      
 
                     }
                 }
@@ -759,6 +774,44 @@ namespace LP.WSC.Micro.GetPlans.API
                 }
 
                 CurrentPlansResponseobj.SubscriptionPlans = SubscriptionPlansList;
+
+                if (AggregateFreePlanPromotionWithNextRenew)
+                {
+                    if (scheduledPromotions != null && scheduledPromotions.Count > 0)
+                    {
+                        //Get list of services
+                        List<int> lstPlanIDs = scheduledPromotions.Select(p => p.FreeServiceId).Distinct().ToList();
+                        if (lstPlanIDs.Count > 0)
+                        {
+                            using (POPlanServices client = new POPlanServices())
+                            {
+                                ResultCode getServicesResult = null;
+                                var services = client.GetServices(new ServiceRequest() { ServiceIds = lstPlanIDs }, out getServicesResult);
+                                if (services != null && services.Count > 0)
+                                {
+                                    CurrentPlansResponseobj.SubscriptionPlans.ForEach(ser =>
+                                    {
+                                        if (ser.NextRenew != null)
+                                        {
+                                            ser.NextRenew.Value += services.Where(s => ser.ServiceType == s.ServiceType.ToString()).Sum(p => p.InitialValue);
+
+                                        }
+                                    });
+                                    //var groupedServices = services.GroupBy(p => p.ServiceType).ToList();
+                                    //groupedServices.ForEach(s =>
+                                    //{
+                                    //    var currentServiceType = CurrentPlansResponseobj.SubscriptionPlans.Where(p => p.ServiceType == s.Key.ToString()).FirstOrDefault();
+                                    //    if (currentServiceType != null)
+                                    //    {
+                                    //        currentServiceType.NextRenew.Value +=groupedServices.Sum()
+                                    //    }
+                                    //}
+
+                                }
+                            }
+                        }
+                    }
+                }
                 responseCode = resultCode.ErrorCode;
                 CurrentPlansResponseobj.IsPlanPaused = IsPlanPaused;
                 return CurrentPlansResponseobj;
@@ -1064,6 +1117,21 @@ namespace LP.WSC.Micro.GetPlans.API
             }
             responseCode = ResponseCode.Success;
             return plans;
+        }
+
+        private Service GetPlanById(int id)
+        {
+            List<Service> lservice;
+            Service service = new Service();
+            ResultCode resultCode = new ResultCode();
+            using (POPlanServices client = new POPlanServices())
+            {
+                lservice = client.GetServices(new ServiceRequest { ServiceIds = new List<int> { id } }, out resultCode);
+
+                service = lservice.FirstOrDefault();
+
+            }
+            return service;
         }
 
 
