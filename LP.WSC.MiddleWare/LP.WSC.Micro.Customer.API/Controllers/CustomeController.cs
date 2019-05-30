@@ -546,9 +546,6 @@ namespace LP.WSC.Micro.Customer.API.Controllers
 
 
         }
-       
-
-
 
     }
 

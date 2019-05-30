@@ -1472,6 +1472,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                     Destination = call.ano,
                     Cost = call.amount,
                     Unit = "SMS",
+                    Value = 1,
                     Source = Enum.GetName(typeof(eServiceChargingType), call.countertypename == "PAYG" ? eServiceChargingType.PAYG : (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault()) != null ? (AvailableServices.Where(s => s.CounterTypeName == call.countertypename).FirstOrDefault().ChargingType) : eServiceChargingType.Other),
 
                 });
@@ -1658,13 +1659,15 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
 
                 var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
-                if (index == -1)
+                if (call.value > 0)
                 {
-                    //if (call.duration > 0)
-                    Calls_UsagePlan.Add(new UsageDailyDetails()
+                    if (index == -1)
                     {
-                        Source = call.ChargingType,
-                        Data = new List<DailyDetails_Data>
+
+                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        {
+                            Source = call.ChargingType,
+                            Data = new List<DailyDetails_Data>
                     {
                         new DailyDetails_Data()
                             {
@@ -1673,16 +1676,17 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                                 Unit = call.unit
                             }
                     }
-                    });
-                }
-                else
-                {
-                    Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        });
+                    }
+                    else
                     {
-                        Timestamp = call.timestamp.ToWSCFormat(localTime: true),
-                        Value = call.value,
-                        Unit = call.unit
-                    });
+                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        {
+                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Value = call.value,
+                            Unit = call.unit
+                        });
+                    }
                 }
 
 
@@ -1708,12 +1712,14 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
 
                 var index = Calls_UsagePlan.FindIndex(p => p.Source == call.ChargingType);
-                if (index == -1)
+                if (call.value > 0)
                 {
-                    Calls_UsagePlan.Add(new UsageDailyDetails()
+                    if (index == -1)
                     {
-                        Source = call.ChargingType,
-                        Data = new List<DailyDetails_Data>
+                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        {
+                            Source = call.ChargingType,
+                            Data = new List<DailyDetails_Data>
                     {
                         new DailyDetails_Data()
                             {
@@ -1722,18 +1728,18 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                                 Unit = call.unit
                             }
                     }
-                    });
-                }
-                else
-                {
-                    Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        });
+                    }
+                    else
                     {
-                        Timestamp = call.timestamp.ToWSCFormat(localTime: true),
-                        Value = call.value,
-                        Unit = call.unit
-                    });
+                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        {
+                            Timestamp = call.timestamp.ToWSCFormat(localTime: true),
+                            Value = call.value,
+                            Unit = call.unit
+                        });
+                    }
                 }
-
                 //SMS_UsagePlan.Add(new SMS_Details()
                 //{
                 //    Timestamp = call.localtimestamp,
@@ -1772,13 +1778,16 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
                 SizeType data = GetSizeType(Convert.ToDouble(record.value));
 
-                var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
-                if (index == -1)
+                if (data.Size > 0)
                 {
-                    Calls_UsagePlan.Add(new UsageDailyDetails()
+                    var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
+
+                    if (index == -1)
                     {
-                        Source = record.ChargingType,
-                        Data = new List<DailyDetails_Data>
+                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        {
+                            Source = record.ChargingType,
+                            Data = new List<DailyDetails_Data>
                         {
                             new DailyDetails_Data()
                             {
@@ -1787,16 +1796,17 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                                 Value = data.Size
                             }
                         }
-                    });
-                }
-                else
-                {
-                    Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        });
+                    }
+                    else
                     {
-                        Timestamp = record.timestamp.ToWSCFormat(localTime: true),
-                        Unit = data.Type,
-                        Value = data.Size
-                    });
+                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        {
+                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Unit = data.Type,
+                            Value = data.Size
+                        });
+                    }
                 }
             }
             foreach (var record in GetDWHData.Data.Where(p => DataSocialServiceIDs.Contains(p.serviceid ?? 0)).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
@@ -1815,13 +1825,15 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             {
                 SizeType data = GetSizeType(Convert.ToDouble(record.value));
 
-                var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
-                if (index == -1)
+                if (data.Size > 0)
                 {
-                    Calls_UsagePlan.Add(new UsageDailyDetails()
+                    var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
+                    if (index == -1)
                     {
-                        Source = record.ChargingType,
-                        Data = new List<DailyDetails_Data>
+                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        {
+                            Source = record.ChargingType,
+                            Data = new List<DailyDetails_Data>
                         {
                             new DailyDetails_Data()
                             {
@@ -1830,16 +1842,17 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                                 Value = data.Size
                             }
                         }
-                    });
-                }
-                else
-                {
-                    Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        });
+                    }
+                    else
                     {
-                        Timestamp = record.timestamp.ToWSCFormat(localTime: true),
-                        Unit = data.Type,
-                        Value = data.Size
-                    });
+                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        {
+                            Timestamp = record.timestamp.ToWSCFormat(localTime: true),
+                            Unit = data.Type,
+                            Value = data.Size
+                        });
+                    }
                 }
                 //SizeType SocialData = GetSizeType(Convert.ToDouble(record.usedquota));
                 //Data_UsagePlan.Add(new Data_Details()
@@ -1876,16 +1889,18 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
                                                             }).ToList())
             {
-                SizeType RoamingData = GetSizeType(Convert.ToDouble(record.value));
+                //SizeType RoamingData = GetSizeType(Convert.ToDouble(record.value));
                 SizeType data = GetSizeType(Convert.ToDouble(record.value));
-
-                var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
-                if (index == -1)
+                if (data.Size > 0)
                 {
-                    Calls_UsagePlan.Add(new UsageDailyDetails()
+                    var index = Calls_UsagePlan.FindIndex(p => p.Source == record.ChargingType);
+
+                    if (index == -1)
                     {
-                        Source = record.ChargingType,
-                        Data = new List<DailyDetails_Data>
+                        Calls_UsagePlan.Add(new UsageDailyDetails()
+                        {
+                            Source = record.ChargingType,
+                            Data = new List<DailyDetails_Data>
                         {
                             new DailyDetails_Data()
                             {
@@ -1894,16 +1909,17 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                                 Value = data.Size
                             }
                         }
-                    });
-                }
-                else
-                {
-                    Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        });
+                    }
+                    else
                     {
-                        Timestamp = record.timestamp.ToWSCFormat(),
-                        Unit = data.Type,
-                        Value = data.Size
-                    });
+                        Calls_UsagePlan[index].Data.Add(new DailyDetails_Data()
+                        {
+                            Timestamp = record.timestamp.ToWSCFormat(),
+                            Unit = data.Type,
+                            Value = data.Size
+                        });
+                    }
                 }
                 //Data_UsagePlan.Add(new Data_Details()
                 //{
