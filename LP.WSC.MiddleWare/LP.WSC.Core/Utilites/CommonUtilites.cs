@@ -2681,6 +2681,21 @@ namespace LP.WSC.Core.Utilites
     }
 
     [Serializable]
+    public enum PAYGPlanType
+    {
+        PAYG_VOICE_LCL = 1,
+        PAYG_SMS_LCL = 2,
+        PAYG_DATA = 3,
+        PAYG_VOICE_INT = 4,
+        PAYG_SMS_INT = 5,
+        PAYG_DATA_ROM = 6,
+        PAYG_SMS_ROM = 7,
+        PAYG_VOICE_IN_ROM = 8,
+        PAYG_VOICE_OUT_ROM = 9,
+        PAYG_DATA_SOCIAL = 10
+    }
+
+    [Serializable]
     public enum RewnewalPlanType
     {
         [EnumMember]

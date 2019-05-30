@@ -9,20 +9,20 @@
   </wsp:Policy>
   <wsdl:types>
     <xsd:schema targetNamespace="http://tempuri.org/Imports">
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/System" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
-      <xsd:import schemaLocation="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd0" namespace="http://tempuri.org/" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd1" namespace="http://schemas.microsoft.com/2003/10/Serialization/" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd2" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd3" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.Enums" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd4" namespace="http://schemas.microsoft.com/2003/10/Serialization/Arrays" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd5" namespace="http://schemas.datacontract.org/2004/07/LP.WSC.DataContracts" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd6" namespace="http://schemas.datacontract.org/2004/07/FRiENDi.ActivationEngine.WcfServices" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd7" namespace="http://schemas.datacontract.org/2004/07/System" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd8" namespace="http://schemas.datacontract.org/2004/07/DataAccess.Models" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd9" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core.Objects.DataClasses" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd10" namespace="http://schemas.datacontract.org/2004/07/System.Data.Entity.Core" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd11" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts.ProductSelling" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd12" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.ActivationEngineDataContracts" />
+      <xsd:import schemaLocation="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc?xsd=xsd13" namespace="http://schemas.datacontract.org/2004/07/Integration.Objects.DataContracts.Abstracts" />
     </xsd:schema>
   </wsdl:types>
   <wsdl:message name="IActivationService_Activate_InputMessage">
@@ -445,90 +445,6 @@
   <wsdl:message name="IActivationService_GetActivationDetails_OutputMessage">
     <wsdl:part name="parameters" element="tns:GetActivationDetailsResponse" />
   </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationsByDealerList_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationsByDealerList" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationsByDealerList_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationsByDealerListResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetServiceProviders_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetServiceProviders" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetServiceProviders_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetServiceProvidersResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_CancelPortInRequest_InputMessage">
-    <wsdl:part name="parameters" element="tns:CancelPortInRequest" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_CancelPortInRequest_OutputMessage">
-    <wsdl:part name="parameters" element="tns:CancelPortInRequestResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_ValidateCancelPortInRequest_InputMessage">
-    <wsdl:part name="parameters" element="tns:ValidateCancelPortInRequest" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_ValidateCancelPortInRequest_OutputMessage">
-    <wsdl:part name="parameters" element="tns:ValidateCancelPortInRequestResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_TerminateMSISDNInActivation_InputMessage">
-    <wsdl:part name="parameters" element="tns:TerminateMSISDNInActivation" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_TerminateMSISDNInActivation_OutputMessage">
-    <wsdl:part name="parameters" element="tns:TerminateMSISDNInActivationResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationGradeSummaryReport_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationGradeSummaryReport" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationGradeSummaryReport_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationGradeSummaryReportResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationFPESummaryReport_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationFPESummaryReport" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationFPESummaryReport_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationFPESummaryReportResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationDetailsReport_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationDetailsReport" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetActivationDetailsReport_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetActivationDetailsReportResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetCityList_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetCityList" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetCityList_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetCityListResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetCustomerActivationCount_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetCustomerActivationCount" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetCustomerActivationCount_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetCustomerActivationCountResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetCustomerActivationCountByIdNumber_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetCustomerActivationCountByIdNumber" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetCustomerActivationCountByIdNumber_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetCustomerActivationCountByIdNumberResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_CheckActivationStatus_InputMessage">
-    <wsdl:part name="parameters" element="tns:CheckActivationStatus" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_CheckActivationStatus_OutputMessage">
-    <wsdl:part name="parameters" element="tns:CheckActivationStatusResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetTopupAmounts_InputMessage">
-    <wsdl:part name="parameters" element="tns:GetTopupAmounts" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_GetTopupAmounts_OutputMessage">
-    <wsdl:part name="parameters" element="tns:GetTopupAmountsResponse" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_IsCustomerEligibleForDSTOnboarding_InputMessage">
-    <wsdl:part name="parameters" element="tns:IsCustomerEligibleForDSTOnboarding" />
-  </wsdl:message>
-  <wsdl:message name="IActivationService_IsCustomerEligibleForDSTOnboarding_OutputMessage">
-    <wsdl:part name="parameters" element="tns:IsCustomerEligibleForDSTOnboardingResponse" />
-  </wsdl:message>
   <wsdl:portType name="IActivationService">
     <wsdl:operation name="Activate">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/Activate" message="tns:IActivationService_Activate_InputMessage" />
@@ -809,62 +725,6 @@
     <wsdl:operation name="GetActivationDetails">
       <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationDetails" message="tns:IActivationService_GetActivationDetails_InputMessage" />
       <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationDetailsResponse" message="tns:IActivationService_GetActivationDetails_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetActivationsByDealerList">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationsByDealerList" message="tns:IActivationService_GetActivationsByDealerList_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationsByDealerListResponse" message="tns:IActivationService_GetActivationsByDealerList_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetServiceProviders">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetServiceProviders" message="tns:IActivationService_GetServiceProviders_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetServiceProvidersResponse" message="tns:IActivationService_GetServiceProviders_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="CancelPortInRequest">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/CancelPortInRequest" message="tns:IActivationService_CancelPortInRequest_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/CancelPortInRequestResponse" message="tns:IActivationService_CancelPortInRequest_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="ValidateCancelPortInRequest">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/ValidateCancelPortInRequest" message="tns:IActivationService_ValidateCancelPortInRequest_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/ValidateCancelPortInRequestResponse" message="tns:IActivationService_ValidateCancelPortInRequest_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="TerminateMSISDNInActivation">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/TerminateMSISDNInActivation" message="tns:IActivationService_TerminateMSISDNInActivation_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/TerminateMSISDNInActivationResponse" message="tns:IActivationService_TerminateMSISDNInActivation_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetActivationGradeSummaryReport">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationGradeSummaryReport" message="tns:IActivationService_GetActivationGradeSummaryReport_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationGradeSummaryReportResponse" message="tns:IActivationService_GetActivationGradeSummaryReport_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetActivationFPESummaryReport">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationFPESummaryReport" message="tns:IActivationService_GetActivationFPESummaryReport_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationFPESummaryReportResponse" message="tns:IActivationService_GetActivationFPESummaryReport_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetActivationDetailsReport">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetActivationDetailsReport" message="tns:IActivationService_GetActivationDetailsReport_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetActivationDetailsReportResponse" message="tns:IActivationService_GetActivationDetailsReport_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetCityList">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetCityList" message="tns:IActivationService_GetCityList_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetCityListResponse" message="tns:IActivationService_GetCityList_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetCustomerActivationCount">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetCustomerActivationCount" message="tns:IActivationService_GetCustomerActivationCount_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetCustomerActivationCountResponse" message="tns:IActivationService_GetCustomerActivationCount_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetCustomerActivationCountByIdNumber">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumber" message="tns:IActivationService_GetCustomerActivationCountByIdNumber_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumberResponse" message="tns:IActivationService_GetCustomerActivationCountByIdNumber_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="CheckActivationStatus">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/CheckActivationStatus" message="tns:IActivationService_CheckActivationStatus_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/CheckActivationStatusResponse" message="tns:IActivationService_CheckActivationStatus_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="GetTopupAmounts">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/GetTopupAmounts" message="tns:IActivationService_GetTopupAmounts_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/GetTopupAmountsResponse" message="tns:IActivationService_GetTopupAmounts_OutputMessage" />
-    </wsdl:operation>
-    <wsdl:operation name="IsCustomerEligibleForDSTOnboarding">
-      <wsdl:input wsaw:Action="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboarding" message="tns:IActivationService_IsCustomerEligibleForDSTOnboarding_InputMessage" />
-      <wsdl:output wsaw:Action="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboardingResponse" message="tns:IActivationService_IsCustomerEligibleForDSTOnboarding_OutputMessage" />
     </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="WSHttpBinding_IActivationService" type="tns:IActivationService">
@@ -1500,138 +1360,12 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetActivationsByDealerList">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationsByDealerList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetServiceProviders">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetServiceProviders" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="CancelPortInRequest">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/CancelPortInRequest" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ValidateCancelPortInRequest">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/ValidateCancelPortInRequest" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="TerminateMSISDNInActivation">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/TerminateMSISDNInActivation" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetActivationGradeSummaryReport">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationGradeSummaryReport" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetActivationFPESummaryReport">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationFPESummaryReport" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetActivationDetailsReport">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetActivationDetailsReport" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetCityList">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCityList" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetCustomerActivationCount">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCustomerActivationCount" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetCustomerActivationCountByIdNumber">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetCustomerActivationCountByIdNumber" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="CheckActivationStatus">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/CheckActivationStatus" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="GetTopupAmounts">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/GetTopupAmounts" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="IsCustomerEligibleForDSTOnboarding">
-      <soap12:operation soapAction="http://tempuri.org/IActivationService/IsCustomerEligibleForDSTOnboarding" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="ActivationService">
     <wsdl:port name="WSHttpBinding_IActivationService" binding="tns:WSHttpBinding_IActivationService">
-      <soap12:address location="http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc" />
+      <soap12:address location="http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc" />
       <wsa10:EndpointReference>
-        <wsa10:Address>http://10.125.9.100/ActivationSystemSTC.Services/Services/ActivationService.svc</wsa10:Address>
+        <wsa10:Address>http://10.4.1.37/LP.CAS.WCFService/Services/ActivationService.svc</wsa10:Address>
       </wsa10:EndpointReference>
     </wsdl:port>
   </wsdl:service>

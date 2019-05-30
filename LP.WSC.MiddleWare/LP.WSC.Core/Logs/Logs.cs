@@ -78,17 +78,22 @@ namespace LP.WSC.Core.Logs
                 LogObj.Channel = (string)HttpClientContext.Get("ChannelID")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["ChannelID"]*/ ?? "";
                 LogObj.DateTime = DateTime.Now;
                 LogObj.Server = GetCurrentHostIP();
-                LogObj.SessionID = (string)HttpClientContext.Get("SessionId")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"]*/;
-                if (LogObj.SessionID != "")
+                //LogObj.SessionID = (string)HttpClientContext.Get("SessionId")/*System.ServiceModel.Web.WebOperationContext.Current.IncomingRequest.Headers["SessionId"]*/;
+                //if (LogObj.SessionID != "")
+                //{
+                //    if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
+                //    {
+                //        LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
+                //    }
+                //}
+                //else
+                //{
+                //    LogObj.RegID = int.Parse(HttpClientContext.Get("RegId"));
+                //}
+                LogObj.SessionID = (string)HttpClientContext.Get("SessionId");
+                if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
                 {
-                    if (LP.WSC.Core.SessionsManagement.ClientContext.Instance != null && LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"] != null)
-                    {
-                        LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
-                    }
-                }
-                else
-                {
-                    LogObj.RegID = int.Parse(HttpClientContext.Get("RegId"));
+                    LogObj.RegID = int.Parse(LP.WSC.Core.SessionsManagement.ClientContext.Instance["RegId"]);
                 }
                 LogObj.Source = InvokedMethodName;
                 LogObj.Message = "Error while Call: " + methodName;

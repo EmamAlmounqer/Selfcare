@@ -92,7 +92,8 @@ namespace LP.WSC.Micro.Login.API.Controllers
                     return returnParam;
                 }
                 else if (returnParam.Response.Code == 8)
-                    return SendResponse(returnParam, HttpStatusCode.OK);
+               
+                return SendResponse(returnParam, HttpStatusCode.OK);
                 else
                 {
                     faildresponse = new WebAPIResponse();

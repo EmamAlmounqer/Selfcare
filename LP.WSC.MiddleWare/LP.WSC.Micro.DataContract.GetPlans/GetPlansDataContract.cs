@@ -10,7 +10,7 @@ using LP.WSC.Core.General;
 namespace LP.WSC.Micro.DataContract.GetPlans
 {
 
-
+   
     [Serializable]
     [DataContract]
     public class SubscribedPlan : PurchasablePlan
@@ -209,8 +209,6 @@ namespace LP.WSC.Micro.DataContract.GetPlans
         [DataMember]
         public string expieryDates { get; set; }
         [DataMember]
-        public List<PackagePromotion> Promotions { get; set; }
-        [DataMember]
         public bool canBoost { get; set; }
         [DataMember]
         public string FetchTime { get; set; }
@@ -402,7 +400,23 @@ namespace LP.WSC.Micro.DataContract.GetPlans
 
     }
 
-
+    [Serializable]
+    [DataContract]
+    public enum PromoDiscountType
+    {
+        [EnumMember]
+        MGM = 1,
+        [EnumMember]
+        RecurringData = 2,
+        [EnumMember]
+        SignupDoubleData = 3,
+        [EnumMember]
+        BoosterDoubleData = 4,
+        [EnumMember]
+        Booster = 6,
+        [EnumMember]
+        DiscountAmount = 5,
+    }
 
 
 }

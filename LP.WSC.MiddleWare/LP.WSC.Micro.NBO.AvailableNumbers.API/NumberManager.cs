@@ -35,16 +35,27 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
 
                 /*if(!skipFreeNumber)*/
                 // numberCollection = NumberBookingAPIs.GetRandomNumbersWithVanity(DefaultSearchPattern, vanityLevelIDs.ToIntegerList().ToArray(), pageSize);
-             LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] vanitylist= new VanityLevelRequest[4] ;
-
-                
-                
-
-              
+                LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] vanitylist = new VanityLevelRequest[4];
 
 
-                numberCollection = NumberBookingAPIs.SearchNumbersWithVanityPages(DefaultSearchPattern, vanitylist);
+                if (int.Parse(vanityLevelIDs) > 1)
+                {
+                    List<VanityLevelRequest> VanityLevelRequest = new List<VanityLevelRequest>();
 
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 4 });
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 3 });
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 2 });
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 1 });
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = pageSize-4, PageSize = pageSize-4, VanityLevelID = 0 });
+
+                    numberCollection = NumberBookingAPIs.SearchNumbersWithVanityPages(null, VanityLevelRequest.ToArray());
+                }
+                else
+                {
+                    List<VanityLevelRequest> VanityLevelRequest = new List<VanityLevelRequest>();
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = int.Parse(vanityLevelIDs) });
+                    numberCollection = NumberBookingAPIs.SearchNumbersWithVanityPages(null, VanityLevelRequest.ToArray());
+                }
             }
             else
             {
