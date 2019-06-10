@@ -248,9 +248,9 @@ namespace LP.WSC.Micro.Customer.API
                                 {
                                     string productCode = process.Split('|')[0];
                                     string restrection = process.Split('|')[1];
-                                    List<string> WhiteListedEmails = process.Split('|')[2].Split(':').ToList();
+                                    List<string> WhiteListedEmails = process.Split('|')[2].ToLower().Split(':').ToList();
 
-                                    if (productCode == registration.ProductCode && productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email))
+                                    if (productCode == registration.ProductCode && productResctrections.Contains(restrection) && !string.IsNullOrEmpty(registration.Email) && WhiteListedEmails.Contains(registration.Email.ToLower()))
                                         productResctrections.Remove(restrection);
                                 }
                             }

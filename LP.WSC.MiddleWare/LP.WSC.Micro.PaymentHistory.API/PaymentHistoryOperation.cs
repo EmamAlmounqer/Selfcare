@@ -544,7 +544,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
                     VerticaCommand command = DWHConnection.CreateCommand();
 
-                    command.CommandText = "SELECT num AS ACCOUNT_NUMBER, snapshotdate AS SNAPSHOT_DATE, amount AS BALANCE_AMOUNTFROM FROM stg.nobill_snapshot_account WHERE  snapshotdate BETWEEN '2019-03-19' AND '2019-05-19' AND num = @AccountNumber";
+                    command.CommandText = "SELECT num AS ACCOUNT_NUMBER, snapshotdate AS SNAPSHOT_DATE, amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate BETWEEN '2019-03-19' AND '2019-05-19' AND num = @AccountNumber";
                     VerticaDataReader reader = command.ExecuteReader();
                     if (reader.HasRows)
                     {
@@ -553,7 +553,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                             DWH_Events.Add(
                                 new DataAccess.DWH_Events
                                 {
-                                    dev_event_id = int.Parse(reader[0].ToString()),
+                                    dev_event_id = int.Parse(reader[2].ToString()),
                                 //dev_price = decimal.Parse(reader[1].ToString()),
                                 //dev_event_name = reader[2].ToString(),
                                 ////dev_conversion = decimal.Parse(reader[3].ToString()),

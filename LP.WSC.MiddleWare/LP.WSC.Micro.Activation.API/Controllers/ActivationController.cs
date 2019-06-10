@@ -130,13 +130,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
         [Route("token")]
         [HttpPost]
-        public booleanResult token(string Token,DateTime ExpiryData)
+        public booleanResult token(string Token, DateTime ExpiryData)
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> { { "Token", Token },{ "ExpiryData", ExpiryData } };
+            var param = new Dictionary<string, object> { { "Token", Token }, { "ExpiryData", ExpiryData } };
 
             booleanResult returnParam = new booleanResult();
             WebAPIResponse faildresponse;
@@ -146,10 +145,10 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 {
 
 
-                    returnParam.Response.Code = 8  ;
+                    returnParam.Response.Code = 8;
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "token");
-                   // return returnParam;
+                    // return returnParam;
 
                 }
                 catch (FaultException ex)
@@ -205,14 +204,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
-
         [Route("token")]
         [HttpGet]
         public TokenResponse token()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {  };
+            var param = new Dictionary<string, object> { };
 
             TokenResponse returnParam = new TokenResponse();
             WebAPIResponse faildresponse;
@@ -229,7 +226,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                     };
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "token");
-                     return returnParam;
+                    return returnParam;
 
                 }
                 catch (FaultException ex)
@@ -285,10 +282,9 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
         [Route("SIM")]
         [HttpPost]
-        public booleanResult SIM(bool IsESIM, string  IMSI)
+        public booleanResult SIM(bool IsESIM, string IMSI)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "IsESIM", IsESIM }, { "IMSI", IMSI } };
@@ -359,13 +355,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
         [Route("SIM")]
         [HttpGet]
         public SIMResponse SIM()
         {
             var outParam = new Dictionary<string, object>();
-            var param = new Dictionary<string, object> {  };
+            var param = new Dictionary<string, object> { };
 
             SIMResponse returnParam = new SIMResponse();
             WebAPIResponse faildresponse;
@@ -374,13 +369,14 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 try
                 {
 
-                    returnParam=new SIMResponse {
-                        IsESIM=true,
-                        IsIMSI=true
+                    returnParam = new SIMResponse
+                    {
+                        IsESIM = true,
+                        IMSI = "899456123236541"
                     };
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "SIM");
-                   return returnParam;
+                    return returnParam;
 
                 }
                 catch (FaultException ex)
@@ -436,25 +432,24 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 }
             }
         }
-
-        [Route("Activation")]
+        [Route("")]
         [HttpPost]
-        public booleanResult Activation()
+        public SelfActivationResponse Activation()
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { };
 
-            booleanResult returnParam = new booleanResult();
+            SelfActivationResponse returnParam = new SelfActivationResponse();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {
                 try
                 {
-
+                    returnParam.SMDP_URL = "LPA:1$sm-v4-041-a-gtm.pr.go-esim.com$2A345E6074974A9424030221626847";
                     returnParam.Response.Code = 8;
+                    //returnParam.Response.Code = 8;
                     outParam.Add("returnParam", returnParam);
                     audit.NotifyOutputParameters(outParam, "", "Activation");
-                   
                     //return returnParam;
 
                 }

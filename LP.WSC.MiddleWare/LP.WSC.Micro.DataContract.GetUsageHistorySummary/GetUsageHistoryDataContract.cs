@@ -37,7 +37,7 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         LastMonth = 1,
         CurrentMonth = 2,
         AllTime = 3,
-       
+
 
     }
 
@@ -105,7 +105,9 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public decimal Cost { get; set; }
         [DataMember]
         public string Source { get; set; }
-       
+        [DataMember]
+        public string TrafficRecordType { get; set; }
+
     }
     [Serializable]
     [DataContract]
