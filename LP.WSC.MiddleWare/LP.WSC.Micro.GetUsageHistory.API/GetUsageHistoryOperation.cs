@@ -775,7 +775,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------LocalCalls----------
 
-            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_LCL).ToString() || string.IsNullOrWhiteSpace(planTypes))
+            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_LCL).ToString() || string.IsNullOrWhiteSpace(planTypes) || planTypes == ((int)Core.Utilites.PlanType.all).ToString())
             {
                 Dictionary<string, decimal> GroupedLocalCalls = (GetDWHData.LocalCalls.Where(c => c.countertypename == "PAYG").ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                             .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new { arg1.Calls, ServiceType = c ?? (arg1.Calls.countertypename == "PAYG" ? new Service() { ChargingType = eServiceChargingType.PAYG } : new Service() { ChargingType = eServiceChargingType.Other })  /*{ ChargingType = eServiceChargingType.NonRenewableBundle }*/ }).ToList()
@@ -798,7 +798,8 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                             Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
                             Unit = "milliseconds",
                             Value = double.Parse(call_Sum_Duration.ToString()),
-                            Source = item.Key
+                            Source = item.Key,
+                            
                         });
                     }
                 }
@@ -818,7 +819,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------InternationalCalls----------
 
-            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_INT).ToString() || string.IsNullOrWhiteSpace(planTypes))
+            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_INT).ToString() || string.IsNullOrWhiteSpace(planTypes) || planTypes == ((int)Core.Utilites.PlanType.all).ToString())
             {
 
                 Dictionary<string, decimal> GroupedInternationalCalls = (GetDWHData.InitCalls.Where(c => c.countertypename == "PAYG").ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
@@ -861,7 +862,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------RoamOutCalls----------
 
-            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_OUT_ROM).ToString() || string.IsNullOrWhiteSpace(planTypes))
+            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_OUT_ROM).ToString() || string.IsNullOrWhiteSpace(planTypes) || planTypes == ((int)Core.Utilites.PlanType.all).ToString() )
             {
                 Dictionary<string, decimal> GroupedRoamOutCalls = (GetDWHData.RoamOutCalls.Where(c => c.countertypename == "PAYG").ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                         .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
@@ -911,7 +912,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------RoamInCalls----------
 
-            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_IN_ROM).ToString() || string.IsNullOrWhiteSpace(planTypes))
+            if (planTypes == ((int)Core.Utilites.PlanType.VOICE_IN_ROM).ToString() || string.IsNullOrWhiteSpace(planTypes) || planTypes == ((int)Core.Utilites.PlanType.all).ToString() )
             {
                 Dictionary<string, decimal> GroupedRoamInCalls = (GetDWHData.RoamInCalls.Where(c => c.countertypename == "PAYG").ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                         .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
@@ -1012,7 +1013,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #endregion ---------RoamingSMS----------
 
             #region ---------DataUsage & SocialDataUsage----------
-            if (planTypes == ((int)Core.Utilites.PlanType.DATA).ToString() || string.IsNullOrWhiteSpace(planTypes))
+            if (planTypes == ((int)Core.Utilites.PlanType.DATA).ToString() || string.IsNullOrWhiteSpace(planTypes) || planTypes == ((int)Core.Utilites.PlanType.all).ToString() )
             {
                 Dictionary<string, decimal> GroupedData = (GetDWHData.Data.Where(c => c.countertypename == "PAYG").ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                         .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
@@ -1069,7 +1070,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             #endregion ---------DataUsage & SocialDataUsage----------
 
             #region ---------GetRoamingDataUsage----------
-            if (planTypes == Core.Utilites.PlanType.DATA_ROM.ToString() || string.IsNullOrWhiteSpace(planTypes))
+            if (planTypes == Core.Utilites.PlanType.DATA_ROM.ToString() || string.IsNullOrWhiteSpace(planTypes) || planTypes == ((int)Core.Utilites.PlanType.all).ToString() )
             {
                 Dictionary<string, decimal> GroupedRoamingData = (GetDWHData.RoamData.Where(c => c.countertypename == "PAYG").ToList().GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types }))
                                                         .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new

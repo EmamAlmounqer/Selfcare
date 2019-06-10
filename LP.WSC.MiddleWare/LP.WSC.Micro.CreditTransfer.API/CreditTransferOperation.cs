@@ -60,7 +60,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
                         }
                     }
                 }
-
+                request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
                 int AmountRiyal = Convert.ToInt32(request.Amount);
                 //format the number of the transfer to
                 if (!request.TransferTo.StartsWith(COUNTRY_CODE))
@@ -249,6 +249,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
         public TransferResult Transfer(CreditTransferRequest request)
         {
+            request.TransferTo = request.TransferTo.Replace(" ", string.Empty);
             TransferResult transferResult = new TransferResult() { Response = (new ValidationMsg())[ResponseCode.Success].Result };
             string verficationCode = string.Empty;
             CustomerData customerDataDetails;
@@ -280,10 +281,14 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     {
                         currentCustomerMSISDN = bookedNumber.BookedNumber;
                     }
-
-                     ReceiverEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == request.TransferTo).Email;
+                    if (!request.TransferTo.StartsWith(COUNTRY_CODE))
+                    {
+                        request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
+                    }
+                    ReceiverEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == request.TransferTo && x.ReservationStatus == 3).Email;
                 }
             }
+            
             int AmountRiyal = Convert.ToInt32(request.Amount);
 
             //format the number of the transfer to

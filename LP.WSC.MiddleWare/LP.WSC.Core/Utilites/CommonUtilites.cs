@@ -2677,7 +2677,8 @@ namespace LP.WSC.Core.Utilites
         SMS_ROM = 7,
         VOICE_IN_ROM = 8,
         VOICE_OUT_ROM = 9,
-        DATA_SOCIAL = 10
+        DATA_SOCIAL = 10,
+        all=0
     }
 
     [Serializable]

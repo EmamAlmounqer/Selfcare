@@ -437,7 +437,7 @@ namespace LP.WSC.Micro.Activation.API.Controllers
             }
         }
 
-        [Route("Activation")]
+        [Route("")]
         [HttpPost]
         public booleanResult Activation()
         {

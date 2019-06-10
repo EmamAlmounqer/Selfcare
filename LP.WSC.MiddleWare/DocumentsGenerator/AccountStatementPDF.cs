@@ -337,6 +337,7 @@ namespace DocumentsGenerator
                 DataTBL.AddCell(AccountStartingDateCell);
 
 
+
                 PdfPCell AccountStartingBalanceCell = new PdfPCell(new Phrase(accountStatementData.StartingBalance.ToString(), Head));
                 AccountStartingBalanceCell.Colspan = 2;
                 AccountStartingBalanceCell.PaddingRight = 5f;

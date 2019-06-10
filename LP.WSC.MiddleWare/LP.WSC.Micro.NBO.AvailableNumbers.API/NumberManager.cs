@@ -15,6 +15,7 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
 
         private string DefaultSearchPattern = ConfigurationManager.AppSettings["DEFAULT_SEARCH_PATTERN"];
         private string GetGoldAndSilverVanityLevelIDs = ConfigurationManager.AppSettings["GetGoldAndSilverVanityLevelIDs"];
+       
         internal List<LP.WSC.Micro.DataContract.NBO.AvailableNumbers.AvailableNumbers> GetAvailableNumbers(int pageSize, string vanityLevelIDs, int pageNumber = 0)
         {
             //Random rnd = new Random();
@@ -38,22 +39,22 @@ namespace LP.WSC.Micro.NBO.AvailableNumbers
                 LP.WSC.NobillCommunicator.NumberManagementCalls.VanityLevelRequest[] vanitylist = new VanityLevelRequest[4];
 
 
-                if (int.Parse(vanityLevelIDs) > 1)
+                if (vanityLevelIDs.ToIntegerList().ToArray().Count() > 1)
                 {
                     List<VanityLevelRequest> VanityLevelRequest = new List<VanityLevelRequest>();
-
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = pageSize - 3, VanityLevelID = 0 });
                     VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 4 });
                     VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 3 });
                     VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 2 });
                     VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = 1 });
-                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = pageSize-4, PageSize = pageSize-4, VanityLevelID = 0 });
+                   
 
                     numberCollection = NumberBookingAPIs.SearchNumbersWithVanityPages(null, VanityLevelRequest.ToArray());
                 }
                 else
                 {
                     List<VanityLevelRequest> VanityLevelRequest = new List<VanityLevelRequest>();
-                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = 1, PageSize = 1, VanityLevelID = int.Parse(vanityLevelIDs) });
+                    VanityLevelRequest.Add(new VanityLevelRequest { PageIndex = pageSize, PageSize = pageSize, VanityLevelID = int.Parse(vanityLevelIDs) });
                     numberCollection = NumberBookingAPIs.SearchNumbersWithVanityPages(null, VanityLevelRequest.ToArray());
                 }
             }
