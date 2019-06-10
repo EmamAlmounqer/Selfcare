@@ -682,7 +682,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
             UserAccountHistoryRequest request = new UserAccountHistoryRequest();
             UserAccountHistoryRequest NobillRequest = new UserAccountHistoryRequest();
             msisdn = CommonUtilites.AddCountryCodeToMSISDN(msisdn);
-            
+
             request.MSISDN = msisdn;
             request.fromDate = DateTime.ParseExact(fromDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
             request.toDate = DateTime.ParseExact(toDate, DATE_TIME_FORMAT, CultureInfo.InvariantCulture);
@@ -794,7 +794,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                         }
                         UsagePlan.Add(new UsageHistorySummary()
                         {
-                            Name = "PAYG_"+planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
+                            Name = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
                             Type = "PAYG_" + planType.FirstOrDefault(p => p.ID == (int)Core.Utilites.PAYGPlanType.PAYG_VOICE_LCL).Name,
                             Unit = "milliseconds",
                             Value = double.Parse(call_Sum_Duration.ToString()),
@@ -1469,7 +1469,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
                 SMS_UsagePlan.Add(new SMS_Details()
                 {
                     Timestamp = call.localtimestamp.ToWSCFormat(),
-                    //TrafficRecordType = call.calltype == 0 ? "InBound" : "OutBound",
+                    TrafficRecordType = call.calltype == 0 ? "InBound" : "OutBound",
                     Destination = call.ano,
                     Cost = call.amount,
                     Unit = "SMS",
