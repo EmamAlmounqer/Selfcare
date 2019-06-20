@@ -1695,7 +1695,7 @@ namespace LP.WSC.Micro.GetUsageHistory.API
 
             #region ---------SMS----------
 
-            foreach (var call in GetDWHData.SMSHistory.GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
+            foreach (var call in GetDWHData.SMSHistory.Where(p => p.calltype == 0).GroupJoin(AvailableServices, calls => calls.countertypename, types => types.CounterTypeName, (calls, types) => new { Calls = calls, ServiceTypes = types })
                                                             .SelectMany(arg => arg.ServiceTypes.DefaultIfEmpty(), (arg1, c) => new
                                                             {
                                                                 arg1.Calls,
