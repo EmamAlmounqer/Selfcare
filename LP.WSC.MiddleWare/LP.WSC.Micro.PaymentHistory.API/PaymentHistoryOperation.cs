@@ -16,6 +16,8 @@ using LP.WSC.Micro.DataContract.GetUsageHistory;
 using Newtonsoft.Json;
 using Vertica.Data.VerticaClient;
 using System.Data.SqlClient;
+using LP.WSC.NobillCommunicator;
+using LP.WSC.NobillCommunicator.VMNobillAPIs;
 
 namespace LP.WSC.Micro.PaymentHistory.API
 {
@@ -64,6 +66,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
             List<DWH_Events> DWH_events;
             List<int> DWH_Events_IDs;
             List<OneTimeRechargeByCardLog> Recharges;
+           
             if (ClientContext.Instance != null && ClientContext.Instance["Email"] != null)
             {
                 Email = ClientContext.Instance["Email"].Trim();
@@ -332,13 +335,14 @@ namespace LP.WSC.Micro.PaymentHistory.API
                                 transaction.PaymentMethod = Core.Utilites.ePaymentMethod.CreditCard.ToString();
                             }
                         }
-                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew))
+                        else if (item.Services.Count >= 1 && (item.Action.ToLower() == SREPaymentActions.Subscribe || item.Action.ToLower() == SREPaymentActions.Renew || item.Action.ToLower() == SREPaymentActions.Resume || item.Action.ToLower() == SREPaymentActions.AutoResume || item.Action.ToLower() == SREPaymentActions.autoRenew || item.Action.ToLower() == SREPaymentActions.ActivateChangedPlanWithRefund ))
                         {
                             Service plan = item.Services.FirstOrDefault();
                             if (plan.ChargingType == eServiceChargingType.Booster)
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Booster.ToString();
                             }
+                           
                             else if (plan.ChargingType == eServiceChargingType.NonRenewableBundle && plan.ServiceCategory == eServiceCategory.Roaming)
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
@@ -377,6 +381,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Roaming.ToString();
                             }
+                           
                             else
                             {
                                 transaction.ServiceType = ePaymentMethodServiceType.Plans.ToString();
@@ -525,8 +530,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
                         transaction.PaymentMethod = Core.POPlanServices.ePaymentMethod.Wallet.ToString();
                         transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
                         transaction.ServiceTypeDetails = null;
-
-
+                        
                         //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
                         Response.PaymentTransaction.Add(transaction);
                         }
@@ -537,6 +541,10 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
             }
 
+
+            #endregion
+
+            #region PAYG DATA
             IRestResponse response = null;
             RestClient client1 = new RestClient(ConfigurationManager.AppSettings["SCAPIBaseUsageHistory"]);
             RestRequest request = new RestRequest(ConfigurationManager.AppSettings["UsageHistoryAPIURL"], Method.GET);
@@ -560,32 +568,39 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 return new PaymentTransactionsLogs();
             }
 
-            UsageHistorySummaryResponse usageHistoryResponse = JsonConvert.DeserializeObject<UsageHistorySummaryResponse>(response.Content);
+            UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
 
-            foreach (var item in usageHistoryResponse.UsageHistorySummary)
+            foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
             {
-                if (item.Value != 0)
+                foreach (var item1 in item.Data)
                 {
-                    LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                    transaction.ServiceTypeDetails = null;
-                    // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+                    if (item.Data != null && item1.Cost != 0)
+                    {
+                        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                        transaction.ServiceTypeDetails = null;
+                        // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
-                    transaction.Amount = Math.Abs(Convert.ToDouble(item.Value)) * -1;
-                    transaction.ServiceType = item.Name;
-                    transaction.PaymentMethod = "PAYG";
-                    transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                    transaction.ServiceTypeDetails = null;
-                    transaction.Datetime = "2019-04-13T21:00:00Z";
+                        transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
+                        transaction.ServiceType = item1.Type;
+                        transaction.PaymentMethod = item.Source;
+                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                        transaction.ServiceTypeDetails = null;
+                        transaction.Datetime = item1.Timestamp.ToString();
 
 
-                    //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                    Response.PaymentTransaction.Add(transaction);
+                        //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                        Response.PaymentTransaction.Add(transaction);
+                    }
                 }
-             }
+            }
+            #endregion
 
-                #endregion
 
-                List<int> CountOfMonths = new List<int>();//count of months had Transaction
+
+
+
+
+            List<int> CountOfMonths = new List<int>();//count of months had Transaction
             Response.PaymentTransaction.ForEach(p =>
             {
                
@@ -610,6 +625,7 @@ namespace LP.WSC.Micro.PaymentHistory.API
 
         public PDFResponse GenerateAccountHistoryStatementPDF(string fromDate, string toDate, string MSISDN)
         {
+            AccountData accountDetails = null;
             PDFResponse generatedSuccessfully = new PDFResponse();
             Registration registration = null;
             int regID = 0;
@@ -658,8 +674,10 @@ namespace LP.WSC.Micro.PaymentHistory.API
           
             string FromDateDWH = FromDate1.ToString("yyy-MM-dd");
             string ToDateDWH = ToDate1.ToString("yyy-MM-dd");
+            
+            int  finalData = NobillCustomerDetails.GetAccountData(MSISDN, out accountDetails);
 
-            string AccountNumber =registration.AccountNumber;
+            string AccountNumber = accountDetails.AccountNum;
 
             try
             {
@@ -695,43 +713,48 @@ namespace LP.WSC.Micro.PaymentHistory.API
                 throw ex;
             };
 
-           
-            
-
-
-            try
+            if (ToDate1.Date >= DateTime.Now.Date)
             {
-                VerticaConnection DWHConnection = new VerticaConnection();
-                DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
-
-                DWHConnection.Open();
-
-                VerticaCommand command = DWHConnection.CreateCommand();
-
-                command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
-                command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
-                command.Parameters.Add(new VerticaParameter("toDateDWH", VerticaType.VarChar));
-                command.Parameters["accountNumber"].Value = AccountNumber;
-                command.Parameters["toDateDWH"].Value = ToDateDWH;
-                VerticaDataReader reader = command.ExecuteReader();
-                if (reader.HasRows)
-                {
-                    while (reader.Read())
-                    {
-                        accountStatementData.EndingBalance = decimal.Parse(reader[2].ToString());
-                    }
-                }
-
-                reader.Close();
-
-                DWHConnection.Close();
+                accountStatementData.EndingBalance = Convert.ToDecimal(accountDetails.Balance);
             }
 
-            catch (Exception ex)
+            else
             {
-                Console.WriteLine("Something Went Wrong while Get_DWH_Events -- " + ex.Message);
-                throw ex;
-            };
+
+                try
+                {
+                    VerticaConnection DWHConnection = new VerticaConnection();
+                    DWHConnection.ConnectionString = ConfigurationManager.AppSettings["DWH_ConnectionString"];
+
+                    DWHConnection.Open();
+
+                    VerticaCommand command = DWHConnection.CreateCommand();
+
+                    command.CommandText = "SELECT  num AS ACCOUNT_NUMBER,snapshotdate AS SNAPSHOT_DATE,amount AS BALANCE_AMOUNT FROM stg.nobill_snapshot_account WHERE  snapshotdate = @toDateDWH  AND num = @accountNumber";
+                    command.Parameters.Add(new VerticaParameter("accountNumber", VerticaType.VarChar));
+                    command.Parameters.Add(new VerticaParameter("toDateDWH", VerticaType.VarChar));
+                    command.Parameters["accountNumber"].Value = AccountNumber;
+                    command.Parameters["toDateDWH"].Value = ToDateDWH;
+                    VerticaDataReader reader = command.ExecuteReader();
+                    if (reader.HasRows)
+                    {
+                        while (reader.Read())
+                        {
+                            accountStatementData.EndingBalance = decimal.Parse(reader[2].ToString());
+                        }
+                    }
+
+                    reader.Close();
+
+                    DWHConnection.Close();
+                }
+
+                catch (Exception ex)
+                {
+                    Console.WriteLine("Something Went Wrong while Get_DWH_Events -- " + ex.Message);
+                    throw ex;
+                };
+            }
             //accountStatementData.Balance = 
             //Call PDF generation service
             using (DocumentsGeneratorService.DocumentsGeneratorServiceClient client = new DocumentsGeneratorService.DocumentsGeneratorServiceClient())

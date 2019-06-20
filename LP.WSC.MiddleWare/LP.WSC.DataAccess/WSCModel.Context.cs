@@ -202,5 +202,10 @@ namespace LP.WSC.DataAccess
         public virtual DbSet<HomeScreenNotification> HomeScreenNotification { get; set; }
         public virtual DbSet<UserSelectedAddOnsDetails> UserSelectedAddOnsDetails { get; set; }
         public virtual DbSet<AccountStatementPDFValue> AccountStatementPDFValue { get; set; }
+        public virtual DbSet<AbsherDetails> AbsherDetails { get; set; }
+        public virtual DbSet<ActivationModuleFulfuilments> ActivationModuleFulfuilments { get; set; }
+        public virtual DbSet<ActivationModules> ActivationModules { get; set; }
+        public virtual DbSet<ProcessFulfuilments> ProcessFulfuilments { get; set; }
+        public virtual DbSet<ESimDetails> ESimDetails { get; set; }
     }
 }

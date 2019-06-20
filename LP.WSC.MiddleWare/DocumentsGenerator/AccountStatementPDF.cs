@@ -18,10 +18,10 @@ using LP.WSC.DataAccess;
 
 namespace DocumentsGenerator
 {
-  
+
     public class AccountStatementPDF : PdfPageEventHelper
     {
-       
+        private static List<string> _PAYG = ConfigurationManager.AppSettings["PAYGValue"]?.Split(',').ToList();
 
         private static string _footerImg = ConfigurationManager.AppSettings["footerImg"];
         private static string _emailIcon = ConfigurationManager.AppSettings["emailIcon"];
@@ -384,8 +384,18 @@ namespace DocumentsGenerator
 
                         if (record.ServiceType != null)
                         {
-                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            {
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            }
+                            else
+                            {
+                                record.ServiceType = "PAYG";
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            }
+
                         }
+                        
 
 
 
@@ -406,9 +416,9 @@ namespace DocumentsGenerator
                         PaymentAmount.HorizontalAlignment = Element.ALIGN_RIGHT;
                         DataTBL.AddCell(PaymentAmount);
 
-                        TotalVatInc += record.Amount ;
+                        TotalVatInc += record.Amount;
                         vatAmount = vat;
-                        TotalVatExc += record.Amount- vat;
+                        TotalVatExc += record.Amount - vat;
                     }
 
                     #endregion ---------Payments Data---------- 
@@ -499,7 +509,18 @@ namespace DocumentsGenerator
                         DataTBL.AddCell(PaymentDate);
                         if (record.ServiceType != null)
                         {
-                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            {
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            }
+                            else
+                            {
+                                record.ServiceType = "PAYG";
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueEN;
+                            }
+
+                          
+                            
                         }
                         PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
                         PaymentDetails.Colspan = 3;
@@ -835,7 +856,7 @@ namespace DocumentsGenerator
                 byte[] returnDataBytes = memory.ToArray();
                 returnData = new MemoryStream(returnDataBytes);
 
-                 SaveData("test16", returnDataBytes);
+                SaveData("test16", returnDataBytes);
 
                 DMSContract DMSContractobj = new DMSContract()
                 {
@@ -886,7 +907,7 @@ namespace DocumentsGenerator
                 BaseFont fntLight = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _lightFontPathAR), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
                 BaseFont fntMedium = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _mediumFontPathAR), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
                 BaseFont fntBold = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, _boldFontPathAR), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-                
+
 
                 //var el = new Chunk();
                 //iTextSharp.text.Font f2 = new iTextSharp.text.Font(fntBold, el.Font.Size,
@@ -1166,7 +1187,7 @@ namespace DocumentsGenerator
                 emptyspace20.MinimumHeight = 20f;
                 DataTBL.AddCell(emptyspace20);
 
-             
+
 
                 PdfPCell PaymentsVatCell = new PdfPCell(new Phrase(" المدفوعات", Head));
                 PaymentsVatCell.Colspan = 5;
@@ -1179,7 +1200,7 @@ namespace DocumentsGenerator
 
 
                 #region ---------Payments Data---------- 
-               
+
                 double TotalVatInc = 0;
                 double TotalVatExc = 0;
                 double vatAmount = 0;
@@ -1188,18 +1209,30 @@ namespace DocumentsGenerator
                 {
                     foreach (LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions record in accountStatementData.PaymentTransactions.Where(r => r.Amount > 0))
                     {
-                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0"  + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
+                        PdfPCell PaymentDate = new PdfPCell(new Phrase($"{ (Convert.ToDateTime(record.Datetime).Day > 10 ? Convert.ToDateTime(record.Datetime).Day.ToString() : "0" + Convert.ToDateTime(record.Datetime).Day.ToString())} { Convert.ToDateTime(record.Datetime).ToString("MMM", new CultureInfo("ar-AE")) }", infoFont));
                         PaymentDate.Colspan = 1;
                         PaymentDate.PaddingRight = 60f;
                         PaymentDate.VerticalAlignment = Element.ALIGN_TOP;
                         PaymentDate.Border = iTextSharp.text.Rectangle.NO_BORDER;
                         PaymentDate.HorizontalAlignment = Element.ALIGN_LEFT;
                         DataTBL.AddCell(PaymentDate);
-                        
+
                         if (record.ServiceType != null)
                         {
-                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            {
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            }
+                            else
+                            {
+                                record.ServiceType = "PAYG";
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            }
+
+
+
                         }
+                       
                         PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
                         PaymentDetails.Colspan = 3;
                         PaymentDetails.PaddingLeft = 5f;
@@ -1218,7 +1251,7 @@ namespace DocumentsGenerator
                         PaymentAmount.HorizontalAlignment = Element.ALIGN_RIGHT;
                         DataTBL.AddCell(PaymentAmount);
 
-                    
+
                         TotalVatInc += record.Amount;
                         vatAmount = vat;
                         TotalVatExc += record.Amount - vat;
@@ -1226,7 +1259,7 @@ namespace DocumentsGenerator
                     #endregion ---------Payments Data---------- 
 
 
-                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase(" ( إجمالي المدفوعات ( بما في ذلك ضريبة القيمة المضافة", Head));
+                    PdfPCell totalPaymentsVatCell = new PdfPCell(new Phrase("("+"ضريبه"+"إجمالي المدفوعات (شاملة ال", Head));
                     totalPaymentsVatCell.Colspan = 3;
                     totalPaymentsVatCell.PaddingRight = 40f;
                     totalPaymentsVatCell.PaddingTop = 10f;
@@ -1247,7 +1280,7 @@ namespace DocumentsGenerator
                     DataTBL.AddCell(totalPaymentsVatAmountCell);
 
 
-                    PdfPCell VatCell = new PdfPCell(new Phrase(" الضريبه", Head));
+                    PdfPCell VatCell = new PdfPCell(new Phrase("VAT", Head));
                     VatCell.Colspan = 3;
                     VatCell.PaddingRight = 40f;
                     VatCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -1267,7 +1300,7 @@ namespace DocumentsGenerator
 
 
 
-                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase(" ( إجمالي المدفوعات ( باستثناء الضريبة على القيمة المضافة", Head));
+                    PdfPCell totalPaymentsCell = new PdfPCell(new Phrase("(" + "ضريبه" + "إجمالي المدفوعات ( غير شاملة ال)", Head));
                     totalPaymentsCell.Colspan = 3;
                     totalPaymentsCell.PaddingRight = 40f;
                     totalPaymentsCell.VerticalAlignment = Element.ALIGN_TOP;
@@ -1315,7 +1348,18 @@ namespace DocumentsGenerator
 
                         if (record.ServiceType != null)
                         {
-                            record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            if (!_PAYG.Any(s => s == (record.ServiceType)))
+                            {
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            }
+                            else
+                            {
+                                record.ServiceType = "PAYG";
+                                record.ServiceType = db.AccountStatementPDFValue.FirstOrDefault(x => x.WordKey == record.ServiceType).ValueAR;
+                            }
+
+
+
                         }
                         PdfPCell PaymentDetails = new PdfPCell(new Phrase(record.ServiceType, infoFont));
                         PaymentDetails.Colspan = 3;
@@ -1653,7 +1697,7 @@ namespace DocumentsGenerator
                 byte[] returnDataBytes = memory.ToArray();
                 returnData = new MemoryStream(returnDataBytes);
 
-                SaveData("test15", returnDataBytes);
+                SaveData("testAR", returnDataBytes);
 
                 DMSContract DMSContractobj = new DMSContract()
                 {
@@ -1737,7 +1781,7 @@ namespace DocumentsGenerator
         PdfTemplate template;
         PdfTemplate templatestatement;
         private static string _regularFontPath = ConfigurationManager.AppSettings["RegularFontPath"];
-       
+
 
         //BaseFont fntregular = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_regularFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
         BaseFont fntregular = BaseFont.CreateFont(Path.Combine(HostingEnvironment.ApplicationPhysicalPath, @_regularFontPath), BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
@@ -1745,11 +1789,11 @@ namespace DocumentsGenerator
 
         public override void OnOpenDocument(PdfWriter writer, Document document)
         {
-           
+
             //writer.RunDirection = PdfTemplate.RUN_DIRECTION_RTL;
             cb = writer.DirectContent;
             cb2 = writer.DirectContent;
-           
+
             template = cb.CreateTemplate(50, 50);
             templatestatement = cb.CreateTemplate(50, 50);
         }
@@ -1797,7 +1841,7 @@ namespace DocumentsGenerator
 
         public override void OnCloseDocument(PdfWriter writer, Document document)
         {
-            
+
             base.OnCloseDocument(writer, document);
 
             template.BeginText();
@@ -1815,7 +1859,7 @@ namespace DocumentsGenerator
         }
     }
 
-   
 
-    
+
+
 }

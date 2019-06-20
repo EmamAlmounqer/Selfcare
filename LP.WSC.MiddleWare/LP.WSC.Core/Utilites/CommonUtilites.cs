@@ -3046,6 +3046,7 @@ namespace LP.WSC.Core.Utilites
         public const string Resume = "resume";
         public const string AutoResume = "autoresume";
         public const string autoRenew = "autorenew";
+        public const string ActivateChangedPlanWithRefund = "activatechangedplanwithrefund";
 
 
     }

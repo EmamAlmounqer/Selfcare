@@ -27,6 +27,7 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
         private ValidationMsg validationMsg;
         public LoginDatav2 GetUserProfile()
         {
+            Access Acces = null;
             UserProfileDataV2 userdata = null;
             int scheduledaction = 0;
             LoginDatav2 logindata = new LoginDatav2();
@@ -66,20 +67,24 @@ namespace LP.WSC.Micro.GetUserProfile.API.V2
                         var LoginProvider = user.RegistrationLoginProvider.FirstOrDefault();
                         bool isPasswordSet = true;
                         userdata = new UserProfileDataV2();
-                        var bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID);
-                        Access Accse = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumber.ID);
-                        if (Accse == null)
+                        var bookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == user.ID && z.ReservationStatus == 3 && z.BookingStatus == 1);
+                        if (bookedNumber != null)
                         {
-                            OwnerN = bookedNumber.TagName;
-                            OWnerE = user.Email;
-                        }
-                        else
-                        {
-                            Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Accse.RegID);
-                            var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Accse.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
-                            OwnerN = OwnerBookedNumber.TagName;
-                            OWnerE = regidOwner.Email;
 
+                            Acces = db.Access.FirstOrDefault(z => /*z.RegID == user.ID && */z.BookedNumberID == bookedNumber.ID);
+                            if (Acces == null)
+                            {
+                                OwnerN = bookedNumber.TagName;
+                                OWnerE = user.Email;
+                            }
+                            else
+                            {
+                                Registration regidOwner = db.Registration.FirstOrDefault(z => z.ID == Acces.RegID);
+                                var OwnerBookedNumber = db.Booked_Numbers.FirstOrDefault(z => z.RegId == Acces.RegID && z.ReservationStatus == 3 && z.BookingStatus == 1 && z.ProductCode == "1");
+                                OwnerN = OwnerBookedNumber.TagName;
+                                OWnerE = regidOwner.Email;
+
+                            }
                         }
                         userdata.EmailAddress = email;
                         userdata.isSubscribed = user.IsSubscribed.HasValue ? user.IsSubscribed.Value : false;

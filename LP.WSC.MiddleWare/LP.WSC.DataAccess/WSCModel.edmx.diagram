@@ -295,6 +295,11 @@
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_AddOn" />
         <AssociationConnector Association="WSCModel.FK_UserSelectedAddOnsDetails_UserSelectedAddOns" />
         <EntityTypeShape EntityType="WSCModel.AccountStatementPDFValue" Width="1.5" PointX="27.375" PointY="18.75" />
+        <EntityTypeShape EntityType="WSCModel.AbsherDetails" Width="1.5" PointX="20.375" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModuleFulfuilments" Width="1.5" PointX="27.375" PointY="21.75" />
+        <EntityTypeShape EntityType="WSCModel.ActivationModules" Width="1.5" PointX="22.375" PointY="27.75" />
+        <EntityTypeShape EntityType="WSCModel.ProcessFulfuilments" Width="1.5" PointX="3.375" PointY="28.75" />
+        <EntityTypeShape EntityType="WSCModel.ESimDetails" Width="1.5" PointX="5.375" PointY="28.75" />
       </Diagram>
     </edmx:Diagrams>
   </edmx:Designer>

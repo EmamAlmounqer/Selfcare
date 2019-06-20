@@ -5,6 +5,15 @@
     <!-- SSDL content -->
     <edmx:StorageModels>
     <Schema Namespace="WSCModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="AbsherDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="Token" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ExpiryTime" Type="datetime" Nullable="false" />
+        </EntityType>
         <EntityType Name="Access">
           <Key>
             <PropertyRef Name="AccessId" />
@@ -57,6 +66,24 @@ warning 6002: The table/view 'VMWSC.dbo.AccessTypeOptions' does not have a prima
           <Property Name="WordKey" Type="varchar" MaxLength="100" />
           <Property Name="ValueEN" Type="varchar" MaxLength="100" />
           <Property Name="ValueAR" Type="nvarchar" MaxLength="100" />
+        </EntityType>
+        <EntityType Name="ActivationModuleFulfuilments">
+          <Key>
+            <PropertyRef Name="ActivationModuleID" />
+            <PropertyRef Name="ProcessFulfuilmentID" />
+          </Key>
+          <Property Name="ActivationModuleID" Type="int" Nullable="false" />
+          <Property Name="ProcessFulfuilmentID" Type="int" Nullable="false" />
+          <Property Name="IsMandotry" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ActivationModules">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Code" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="ProcessName" Type="nvarchar" MaxLength="50" Nullable="false" />
         </EntityType>
         <!--Errors Found During Generation:
 warning 6002: The table/view 'VMWSC.dbo.ActivationNumbers_BK' does not have a primary key defined. The key has been inferred and the definition was created as a read-only table/view.-->
@@ -676,6 +703,16 @@ warning 6002: The table/view 'VMWSC.dbo.connected' does not have a primary key d
           <Property Name="Count" Type="int" Nullable="false" />
           <Property Name="SyncDate" Type="datetime" Nullable="false" />
         </EntityType>
+        <EntityType Name="ESimDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="RegID" Type="int" Nullable="false" />
+          <Property Name="IMSI" Type="nvarchar" MaxLength="18" Nullable="false" />
+          <Property Name="IsValid" Type="bit" Nullable="false" />
+          <Property Name="IsESIM" Type="bit" />
+        </EntityType>
         <EntityType Name="ExchangePricePlan">
           <Key>
             <PropertyRef Name="Id" />
@@ -989,6 +1026,11 @@ warning 6002: The table/view 'VMWSC.dbo.NobillRechargeConfiguration' does not ha
           <Property Name="Adjustment Type" Type="nvarchar" MaxLength="250" />
           <Property Name="Process" Type="nvarchar" MaxLength="250" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.NobillReservationExport' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="NobillReservationExport">
+          <Property Name="MSISDN" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="NotificationChannels">
           <Key>
             <PropertyRef Name="ID" />
@@ -1105,6 +1147,12 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           <Property Name="Id" Type="int" Nullable="false" />
           <Property Name="operation" Type="varchar" MaxLength="50" />
         </EntityType>
+        <!--Errors Found During Generation:
+warning 6013: The table/view 'VMWSC.dbo.OperationTypeDelivery' does not have a primary key defined and no valid primary key could be inferred. This table/view has been excluded. To use the entity, you will need to review your schema, add the correct keys, and uncomment it.
+        <EntityType Name="OperationTypeDelivery">
+          <Property Name="id" Type="int" />
+          <Property Name="Operation" Type="varchar" MaxLength="50" />
+        </EntityType>-->
         <EntityType Name="PaymentBatchTransactions">
           <Key>
             <PropertyRef Name="Id" />
@@ -1237,6 +1285,13 @@ warning 6002: The table/view 'VMWSC.dbo.NumberSwap' does not have a primary key 
           </Key>
           <Property Name="phonenumber" Type="varchar" MaxLength="50" Nullable="false" />
           <Property Name="localeid" Type="varchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="ProcessFulfuilments">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Key" Type="nvarchar" MaxLength="20" Nullable="false" />
         </EntityType>
         <EntityType Name="PromoCode">
           <Key>
@@ -3350,11 +3405,14 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           </ReferentialConstraint>
         </Association>
         <EntityContainer Name="WSCModelStoreContainer">
+          <EntitySet Name="AbsherDetails" EntityType="Self.AbsherDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Access" EntityType="Self.Access" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccessOption" EntityType="Self.AccessOption" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccessType" EntityType="Self.AccessType" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementHistory" EntityType="Self.AccountStatementHistory" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AccountStatementPDFValue" EntityType="Self.AccountStatementPDFValue" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ActivationModuleFulfuilments" EntityType="Self.ActivationModuleFulfuilments" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ActivationModules" EntityType="Self.ActivationModules" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOn" EntityType="Self.AddOn" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnDetails" EntityType="Self.AddOnDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="AddOnType" EntityType="Self.AddOnType" Schema="dbo" store:Type="Tables" />
@@ -3401,6 +3459,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="DocumentationPage" EntityType="Self.DocumentationPage" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DWH_Events" EntityType="Self.DWH_Events" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="DWHJobMoniter" EntityType="Self.DWHJobMoniter" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ESimDetails" EntityType="Self.ESimDetails" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="ExchangePricePlan" EntityType="Self.ExchangePricePlan" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="FlowStatusFlags" EntityType="Self.FlowStatusFlags" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="HDPAllowedPhoneNo" EntityType="Self.HDPAllowedPhoneNo" Schema="dbo" store:Type="Tables" />
@@ -3448,6 +3507,7 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <EntitySet Name="PostpaidPricePlans" EntityType="Self.PostpaidPricePlans" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Preference" EntityType="Self.Preference" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="Prepaid20150409" EntityType="Self.Prepaid20150409" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ProcessFulfuilments" EntityType="Self.ProcessFulfuilments" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoCode" EntityType="Self.PromoCode" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoDiscount" EntityType="Self.PromoDiscount" Schema="dbo" store:Type="Tables" />
           <EntitySet Name="PromoDiscountType" EntityType="Self.PromoDiscountType" Schema="dbo" store:Type="Tables" />
@@ -7850,6 +7910,11 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
             <End Role="UserSelectedAddOnsDetails" EntitySet="UserSelectedAddOnsDetails" />
           </AssociationSet>
           <EntitySet Name="AccountStatementPDFValue" EntityType="WSCModel.AccountStatementPDFValue" />
+          <EntitySet Name="AbsherDetails" EntityType="WSCModel.AbsherDetails" />
+          <EntitySet Name="ActivationModuleFulfuilments" EntityType="WSCModel.ActivationModuleFulfuilments" />
+          <EntitySet Name="ActivationModules" EntityType="WSCModel.ActivationModules" />
+          <EntitySet Name="ProcessFulfuilments" EntityType="WSCModel.ProcessFulfuilments" />
+          <EntitySet Name="ESimDetails" EntityType="WSCModel.ESimDetails" />
           </EntityContainer>
         <EntityType Name="Booked_Numbers">
           <Key>
@@ -8320,6 +8385,50 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
           <Property Name="WordKey" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="ValueEN" Type="String" MaxLength="100" FixedLength="false" Unicode="false" />
           <Property Name="ValueAR" Type="String" MaxLength="100" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="AbsherDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="Token" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ExpiryTime" Type="DateTime" Nullable="false" Precision="3" />
+        </EntityType>
+        <EntityType Name="ActivationModuleFulfuilments">
+          <Key>
+            <PropertyRef Name="ActivationModuleID" />
+            <PropertyRef Name="ProcessFulfuilmentID" />
+          </Key>
+          <Property Name="ActivationModuleID" Type="Int32" Nullable="false" />
+          <Property Name="ProcessFulfuilmentID" Type="Int32" Nullable="false" />
+          <Property Name="IsMandotry" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="ActivationModules">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Code" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+          <Property Name="Name" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="ProcessName" Type="String" Nullable="false" MaxLength="50" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ProcessFulfuilments">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Key" Type="String" Nullable="false" MaxLength="20" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="ESimDetails">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="RegID" Type="Int32" Nullable="false" />
+          <Property Name="IMSI" Type="String" Nullable="false" MaxLength="18" FixedLength="false" Unicode="true" />
+          <Property Name="IsValid" Type="Boolean" Nullable="false" />
+          <Property Name="IsESIM" Type="Boolean" />
         </EntityType>
         </Schema>
     </edmx:ConceptualModels>
@@ -10560,6 +10669,54 @@ warning 6002: The table/view 'VMWSC.dbo.WSCAPISession_19April' does not have a p
                 <ScalarProperty Name="ValueEN" ColumnName="ValueEN" />
                 <ScalarProperty Name="WordKey" ColumnName="WordKey" />
                 <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AbsherDetails">
+            <EntityTypeMapping TypeName="WSCModel.AbsherDetails">
+              <MappingFragment StoreEntitySet="AbsherDetails">
+                <ScalarProperty Name="ExpiryTime" ColumnName="ExpiryTime" />
+                <ScalarProperty Name="Token" ColumnName="Token" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ActivationModuleFulfuilments">
+            <EntityTypeMapping TypeName="WSCModel.ActivationModuleFulfuilments">
+              <MappingFragment StoreEntitySet="ActivationModuleFulfuilments">
+                <ScalarProperty Name="IsMandotry" ColumnName="IsMandotry" />
+                <ScalarProperty Name="ProcessFulfuilmentID" ColumnName="ProcessFulfuilmentID" />
+                <ScalarProperty Name="ActivationModuleID" ColumnName="ActivationModuleID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ActivationModules">
+            <EntityTypeMapping TypeName="WSCModel.ActivationModules">
+              <MappingFragment StoreEntitySet="ActivationModules">
+                <ScalarProperty Name="ProcessName" ColumnName="ProcessName" />
+                <ScalarProperty Name="Name" ColumnName="Name" />
+                <ScalarProperty Name="Code" ColumnName="Code" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ProcessFulfuilments">
+            <EntityTypeMapping TypeName="WSCModel.ProcessFulfuilments">
+              <MappingFragment StoreEntitySet="ProcessFulfuilments">
+                <ScalarProperty Name="Key" ColumnName="Key" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ESimDetails">
+            <EntityTypeMapping TypeName="WSCModel.ESimDetails">
+              <MappingFragment StoreEntitySet="ESimDetails">
+                <ScalarProperty Name="IsESIM" ColumnName="IsESIM" />
+                <ScalarProperty Name="IsValid" ColumnName="IsValid" />
+                <ScalarProperty Name="IMSI" ColumnName="IMSI" />
+                <ScalarProperty Name="RegID" ColumnName="RegID" />
+                <ScalarProperty Name="ID" ColumnName="ID" />
               </MappingFragment>
             </EntityTypeMapping>
           </EntitySetMapping>

@@ -617,12 +617,12 @@ namespace LP.WSC.Micro.GetPlans.API
                                     IsChangeBase = true;
                                     IsChangeBaseList.Add(subscription.CurrentServiceID);
                                 }
-                                ifhadSubscriptionId = ServiceChargingTypeList.Any(s => s == subscription.ServiceChargingType.ToString().ToLower());
+                                //ifhadSubscriptionId = ServiceChargingTypeList.Any(s => s == subscription.ServiceChargingType.ToString().ToLower());
                                 CurrentPlansObj.Add(new SubscribedPlan
                                 {
 
                                     ID = subscription.CurrentServiceID,
-                                    SubscriptionID = ifhadSubscriptionId ? subscription.SubscriptionId : 0,
+                                   // SubscriptionID = ifhadSubscriptionId ? subscription.SubscriptionId : 0,
 
                                     Name = subscription.ServiceNameEn,
                                     Remaining = Remaining,

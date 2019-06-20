@@ -27,54 +27,57 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 try
                 {
 
-                    returnParam = new ModulesResponse
+                    //returnParam = new ModulesResponse
+                    //{
+                    //    Modules = new List<modules> {
+
+
+                    //                            new modules
+                    //                            {
+                    //                               ID= 1,
+                    //                               Name= "Full digital",
+                    //                               Code= "FullD",
+                    //                               ProcessName= "full_digital_activation",
+                    //                               Fulfuilments= new List<Fulfuilments>(){ new  Fulfuilments(){
+                    //                                   Key="Payment",
+                    //                                   Mandatory = true,
+                    //                                   Data = new List<data>(){ new data() {
+                    //                                       TotalCost=50.0,
+                    //                                       CardNumber="1234",
+                    //                                       CardExpiry="12-22",
+                    //                                       IsPaid=true
+                    //                                   } } } , new Fulfuilments()
+                    //                                   {
+                    //                                   Key="SIM",
+                    //                                   Mandatory = true,
+                    //                                   Data = new List<data>(){ new data() {
+                    //                                       IsESimSelected=false,
+                    //                                       IMSI="420051007392126"
+                    //                                   }
+                    //                                   } }, new Fulfuilments()
+                    //                                   {
+                    //                                       Key= "Absher",
+                    //                                       Mandatory= true,
+                    //                                       Data = new List<data>(){ new data() {
+                    //                                       Token= "",
+                    //                                       ExpiryDate= "2019-05-22T12:26:19Z",
+                    //                                       IsValid= true
+                    //                                   } }
+                    //                               },
+                    //                               } } }
+                    //};
+
+
+
+
+
+                    using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        Modules = new List<modules> {
-
-
-                                                new modules
-                                                {
-                                                   ID= 1,
-                                                   Name= "Full digital",
-                                                   Code= "FullD",
-                                                   ProcessName= "full_digital_activation",
-                                                   Fulfuilments= new List<Fulfuilments>(){ new  Fulfuilments(){
-                                                       Key="Payment",
-                                                       Mandatory = true,
-                                                       Data = new List<data>(){ new data() {
-                                                           TotalCost=50.0,
-                                                           CardNumber="1234",
-                                                           CardExpiry="12-22",
-                                                           IsPaid=true
-                                                       } } } , new Fulfuilments()
-                                                       {
-                                                       Key="SIM",
-                                                       Mandatory = true,
-                                                       Data = new List<data>(){ new data() {
-                                                           IsESimSelected=false,
-                                                           IMSI="420051007392126"
-                                                       }
-                                                       } }, new Fulfuilments()
-                                                       {
-                                                           Key= "Absher",
-                                                           Mandatory= true,
-                                                           Data = new List<data>(){ new data() {
-                                                           Token= "",
-                                                           ExpiryDate= "2019-05-22T12:26:19Z",
-                                                           IsValid= true
-                                                       } }
-                                                   },
-                                                   } } }
-                    };
-
-
-
-
-
-
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "modules");
-                    return returnParam;
+                        returnParam = activationOperation.Modules(IncludeCustomerData);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "modules");
+                       
+                    }
 
                 }
                 catch (FaultException ex)
@@ -144,11 +147,14 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 try
                 {
 
+                    using (ActivationOperation activationOperation = new ActivationOperation())
+                    {
+                        returnParam = activationOperation.token(Token, ExpiryData);
 
-                    returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "token");
-                    // return returnParam;
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "token");
+                    }
+
 
                 }
                 catch (FaultException ex)
@@ -219,14 +225,13 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 {
 
 
-                    returnParam = new TokenResponse
+                    using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        Token = "",
-                        ExpiryData = "2019-05-22T12:26:19Z"
-                    };
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "token");
-                    return returnParam;
+                        returnParam = activationOperation.GetToken();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "token");
+
+                    }
 
                 }
                 catch (FaultException ex)
@@ -296,10 +301,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 try
                 {
 
-                    returnParam.Response.Code = 8;
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SIM");
-                    // return returnParam;
+                    using (ActivationOperation activationOperation = new ActivationOperation())
+                    {
+                        returnParam = activationOperation.SIM(IsESIM, IMSI);
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SIM");
+                    }
 
                 }
                 catch (FaultException ex)
@@ -369,14 +376,12 @@ namespace LP.WSC.Micro.Activation.API.Controllers
                 try
                 {
 
-                    returnParam = new SIMResponse
+                    using (ActivationOperation activationOperation = new ActivationOperation())
                     {
-                        IsESIM = true,
-                        IMSI = "899456123236541"
-                    };
-                    outParam.Add("returnParam", returnParam);
-                    audit.NotifyOutputParameters(outParam, "", "SIM");
-                    return returnParam;
+                        returnParam = activationOperation.GetSIM();
+                        outParam.Add("returnParam", returnParam);
+                        audit.NotifyOutputParameters(outParam, "", "SIM");
+                    }
 
                 }
                 catch (FaultException ex)

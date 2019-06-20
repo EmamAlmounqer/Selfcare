@@ -285,7 +285,11 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     {
                         request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
                     }
-                    ReceiverEmail = db.Booked_Numbers.FirstOrDefault(x => x.BookedNumber == request.TransferTo && x.ReservationStatus == 3).Email;
+                    
+                    ReceiverEmail = db.Booked_Numbers.Include("Registration").FirstOrDefault(x => x.BookedNumber == request.TransferTo && x.ReservationStatus == 3).Registration.Email;
+                    if (ReceiverEmail == null) ReceiverEmail = "";
+
+
                 }
             }
             
@@ -349,7 +353,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
             parameterList = new List<EventParam>();
             parameterList.Add(new EventParam() { Name = "TransferAmount", Value = request.Amount.ToString() });
-            parameterList.Add(new EventParam() { Name = "MSISDN", Value = request.TransferTo });
+            parameterList.Add(new EventParam() { Name = "MSISDN", Value = currentCustomerMSISDN }); 
 
 
 
@@ -358,7 +362,7 @@ namespace LP.WSC.Micro.CreditTransfer.API
 
             parameterList = new List<EventParam>();
             parameterList.Add(new EventParam() { Name = "Amount", Value = request.Amount.ToString() });
-            parameterList.Add(new EventParam() { Name = "MSISDN", Value = currentCustomerMSISDN });
+            parameterList.Add(new EventParam() { Name = "MSISDN", Value = request.TransferTo });
 
             notification.CallNotification("CreditTransfer/Transfer", Email, new PostEventData() { EventParam = parameterList }, "Sender").GetAwaiter().GetResult();
 

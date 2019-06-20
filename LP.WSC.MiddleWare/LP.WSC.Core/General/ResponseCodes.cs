@@ -2256,6 +2256,14 @@ namespace LP.WSC.Core.General
         [WSCEnumAttribute("-7113")]
         ThereIsNoPlansForThisZonesIds,
 
+        [Description("There Is No Active Absher Token. ")]
+        [WSCEnumAttribute("-7113")]
+        ThereIsNoActiveAbsherToken,
+
+        [Description("There Is No Active IMSI. ")]
+        [WSCEnumAttribute("-7113")]
+        ThereIsNoActiveIMSI,
+
     }
 
     public class ValidationMsg
