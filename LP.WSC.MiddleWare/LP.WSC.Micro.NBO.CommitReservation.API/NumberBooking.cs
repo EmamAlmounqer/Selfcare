@@ -391,8 +391,17 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
             string data_SOCIAL = null;
             decimal totalamount = 0;
             decimal DevicePrice;
-
-            var Premium_MSISDN = db.Booked_Numbers.First(x => x.RegId == booked_numbers.RegId && x.IsPrimary == true).BookedNumber;
+            string price = "0";
+            string Premium_MSISDN = null;
+            if (booked_numbers.VanityLevelId != 0)
+            {
+                Premium_MSISDN = booked_numbers.BookedNumber;
+            }
+           
+            if (Premium_MSISDN != null)
+            {
+                 price = db.VanityLevels.FirstOrDefault(x => x.VanityID == booked_numbers.VanityLevelId).Price.ToString();
+            }
             string notificationResponse = "8";
             //we call the  ExternalProductAPIs to get the prodact category and the device price for the iot Account
             using (Core.ExternalProductAPIs.ExternalProductAPIsClient client = new Core.ExternalProductAPIs.ExternalProductAPIsClient())
@@ -460,6 +469,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Price", Value = price });
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);
@@ -476,6 +486,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Price", Value = price });
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);

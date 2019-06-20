@@ -279,13 +279,13 @@ namespace LP.WSC.Micro.RegisterDevice.API
             {
                 IOSTokenList = new List<string>();
                 IOSTokenList.Add(token);
-                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, IOSToken = IOSTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission() });
+                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, IOSToken = IOSTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse=false });
             }
             else
             {
                 AndroidTokenList = new List<string>();
                 AndroidTokenList.Add(token);
-                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, AndroidToken = AndroidTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission() });
+                return notification.UpdateCustomerPreferences(new NotificationContract.UpdateCustomerPreferencesRequest() { DeviceId = DeviceIdList, AndroidToken = AndroidTokenList, OperationType = "DeviceRegistration", /*SMSIsEnable = true, EmailIsEnable = true, InAppIsEnable = true, PushIsEnable = true,*/ userChannelPermission = new NotificationContract.UserChannelPermission(), WaitResponse = false });
             }
         }
     }

@@ -248,11 +248,11 @@ namespace LP.WSC.Micro.GetUsageHistory.API.Controllers
         }
         [Route("PAYGSummary")]
         [HttpGet]
-        public UsageHistorySummaryResponse PAYGSummary(string planTypes, string MSISDN, DateTime fromDate, DateTime toDate)
+        public UsageDailyDetailsPAYG_Response PAYGSummary(string planTypes, string MSISDN, DateTime fromDate, DateTime toDate)
         {
             var outParam = new Dictionary<string, object>();
             var param = new Dictionary<string, object> { { "planTypes", planTypes }, { "MSISDN", MSISDN }, { "fromDate", fromDate }, { "toDate", toDate } };
-            UsageHistorySummaryResponse returnParam = new UsageHistorySummaryResponse();
+            UsageDailyDetailsPAYG_Response returnParam = new UsageDailyDetailsPAYG_Response();
             WebAPIResponse faildresponse;
             using (Audit audit = new Audit(param, () => returnParam))
             {

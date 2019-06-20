@@ -71,14 +71,14 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         }
                         else
                         {
-                            List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
-                            if (canceledNumbers != null || canceledNumbers.Count > 0)
-                            {
-                                foreach (Booked_Numbers canceledNumber in canceledNumbers)
-                                {
-                                    canceledNumber.Email = string.Empty;
-                                }
-                            }
+                            //List<Booked_Numbers> canceledNumbers = db.Booked_Numbers.Where(x => x.RegId == registration.ID && !(x.ReservationStatus == (int)ReservationType.commit || x.ReservationStatus == (int)ReservationType.initial)).ToList();
+                            //if (canceledNumbers != null || canceledNumbers.Count > 0)
+                            //{
+                            //    foreach (Booked_Numbers canceledNumber in canceledNumbers)
+                            //    {
+                            //        canceledNumber.Email = string.Empty;
+                            //    }
+                            //}
                             registration.Email = string.Empty;
                             db.SaveChanges();
 
@@ -407,7 +407,8 @@ namespace LP.WSC.Micro.UpdateEmail.API
                         Email = updateEmailRequest.NewEmail,
                         MSISDN = new List<string>() { ActiveNumber.BookedNumber }
                         ,
-                        OperationType = "UPDATEEMAIL"
+                        OperationType = "UPDATEEMAIL",
+                        WaitResponse=false
                     }
                         );
 

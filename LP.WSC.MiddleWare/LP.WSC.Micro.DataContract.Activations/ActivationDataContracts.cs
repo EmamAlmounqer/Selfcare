@@ -54,23 +54,23 @@ namespace LP.WSC.Micro.DataContract.Activations
     [DataContract]
     public class data : ReturnResponse
     {
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public bool IsESimSelected { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public string IMSI { get; set; }
-        [DataMember]
-        public double TotalCost { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
+        public decimal TotalCost { get; set; }
+        [DataMember(EmitDefaultValue = false)]
         public string CardNumber { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public string CardExpiry { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public bool IsPaid { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public string Token { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public string ExpiryDate { get; set; }
-        [DataMember]
+        [DataMember(EmitDefaultValue = false)]
         public bool IsValid { get; set; }
 
 

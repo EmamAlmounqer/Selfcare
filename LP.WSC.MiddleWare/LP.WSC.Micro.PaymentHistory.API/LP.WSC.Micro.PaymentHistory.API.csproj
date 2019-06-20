@@ -213,12 +213,16 @@
       <Name>LP.WSC.DataAccess</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.GetUsageHistorySummary\LP.WSC.Micro.DataContract.GetUsageHistory.csproj">
-      <Project>{A5AB0D36-99DC-49DE-88F7-853D72E0F9DA}</Project>
+      <Project>{a5ab0d36-99dc-49de-88f7-853d72e0f9da}</Project>
       <Name>LP.WSC.Micro.DataContract.GetUsageHistory</Name>
     </ProjectReference>
     <ProjectReference Include="..\LP.WSC.Micro.DataContract.PaymentHistoryV2\LP.WSC.Micro.DataContract.PaymentHistoryV2.csproj">
       <Project>{8e5f12a3-5083-443b-ad40-76425f12d417}</Project>
       <Name>LP.WSC.Micro.DataContract.PaymentHistoryV2</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\LP.WSC.NobillCommunicator\LP.WSC.NobillCommunicator.csproj">
+      <Project>{33acde7e-0ec4-4ee0-b628-678a4311f011}</Project>
+      <Name>LP.WSC.NobillCommunicator</Name>
     </ProjectReference>
   </ItemGroup>
   <ItemGroup>

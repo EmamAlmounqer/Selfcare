@@ -133,6 +133,15 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public List<UsageDailyDetails> DailyHistory { get; set; }
 
     }
+
+    [Serializable]
+    [DataContract]
+    public class UsageDailyDetailsPAYG_Response : ReturnResponse
+    {
+        [DataMember]
+        public List<UsageDailyDetailsPAYG> UsageDailyDetailsPAYG { get; set; }
+
+    }
     [DataContract]
     public class UsageDailyDetails
     {
@@ -140,6 +149,16 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Source { get; set; }
         [DataMember]
         public List<DailyDetails_Data> Data { get; set; }
+
+    }
+
+    [DataContract]
+    public class UsageDailyDetailsPAYG
+    {
+        [DataMember]
+        public string Source { get; set; }
+        [DataMember]
+        public List<DailyDetailsPAYG_Data> Data { get; set; }
 
     }
     [Serializable]
@@ -152,6 +171,23 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public double Value { get; set; }
         [DataMember]
         public string Unit { get; set; }
+    }
+
+    [Serializable]
+    [DataContract]
+    public class DailyDetailsPAYG_Data
+    {
+        [DataMember]
+        public string Timestamp { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+        [DataMember]
+        public decimal Cost { get; set; }
+        [DataMember]
+        public string Type { get; set; }
+
     }
     [Serializable]
     [DataContract]
