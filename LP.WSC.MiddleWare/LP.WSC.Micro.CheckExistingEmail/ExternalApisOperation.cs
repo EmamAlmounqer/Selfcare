@@ -1117,6 +1117,38 @@ namespace LP.WSC.Micro.ExternalApis
             return booleanResultobj;
         }
 
+        public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber)
+        {
+            CreditCardDetailsResponse booleanResultobj = new CreditCardDetailsResponse();
+            ExternalApis ExternalApisObj = new ExternalApis();
+            int responseCode = -1;
+            booleanResultobj = ExternalApisObj.GetCreditCardDetails(CRMAccountNumber, out responseCode);
+            if (responseCode == 0)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
+            }
+
+            else if (responseCode == -3)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidCreditCard].Result;
+            }
+          
+            else if (responseCode == -5)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NotRegisteredInWSC].Result;
+            }
+            else if (responseCode == -6)
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.NoActivation].Result;
+            }
+           
+            else
+            {
+                booleanResultobj.Response = (new ValidationMsg())[ResponseCode.FAILED].Result;
+            }
+            return booleanResultobj;
+        }
+
     }
 }
 

@@ -2,6 +2,55 @@
 <wsdl:definitions xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/" xmlns:soapenc="http://schemas.xmlsoap.org/soap/encoding/" xmlns:tm="http://microsoft.com/wsdl/mime/textMatching/" xmlns:mime="http://schemas.xmlsoap.org/wsdl/mime/" xmlns:tns="http://tempuri.org/" xmlns:http="http://schemas.xmlsoap.org/wsdl/http/" xmlns:s="http://www.w3.org/2001/XMLSchema" xmlns:soap12="http://schemas.xmlsoap.org/wsdl/soap12/" targetNamespace="http://tempuri.org/" xmlns:wsdl="http://schemas.xmlsoap.org/wsdl/">
   <wsdl:types>
     <s:schema elementFormDefault="qualified" targetNamespace="http://tempuri.org/">
+      <s:element name="GetAvilableNumbers">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="SearchPattern" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="maxnumbers" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="vanityLevelId" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetAvilableNumbersResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetAvilableNumbersResult" type="tns:ArrayOfCollectionData" />
+            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:complexType name="ArrayOfCollectionData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="collectionData" nillable="true" type="tns:collectionData" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="collectionData">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="1" name="key" type="s:string" />
+          <s:element minOccurs="0" maxOccurs="1" name="values" type="tns:ArrayOfString" />
+        </s:sequence>
+      </s:complexType>
+      <s:complexType name="ArrayOfString">
+        <s:sequence>
+          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
+        </s:sequence>
+      </s:complexType>
+      <s:element name="ReserveSpecialNumber">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="customerNO" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="firstPhoneNo" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="lastPhoneNo" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="ReserveSpecialNumberResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="1" maxOccurs="1" name="ReserveSpecialNumberResult" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="UnReserveNumber">
         <s:complexType>
           <s:sequence>
@@ -246,11 +295,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:complexType name="ArrayOfString">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="string" nillable="true" type="s:string" />
-        </s:sequence>
-      </s:complexType>
       <s:element name="CreateSpecificCustomerPortIn">
         <s:complexType>
           <s:sequence>
@@ -744,27 +788,6 @@
         <s:complexType>
           <s:sequence>
             <s:element minOccurs="1" maxOccurs="1" name="TransferFromCounterToMainDifferentAccountResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="TransferFromCounterToCounterDifferentAccount">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="sourceMsisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="destMsisdn" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="sourceCounterTypeName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="destCounterTypeName" type="s:string" />
-            <s:element minOccurs="1" maxOccurs="1" name="amount" type="s:decimal" />
-            <s:element minOccurs="0" maxOccurs="1" name="reason" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="userName" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="comment" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="TransferFromCounterToCounterDifferentAccountResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="TransferFromCounterToCounterDifferentAccountResult" type="s:int" />
           </s:sequence>
         </s:complexType>
       </s:element>
@@ -1756,17 +1779,6 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:complexType name="ArrayOfCollectionData">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="unbounded" name="collectionData" nillable="true" type="tns:collectionData" />
-        </s:sequence>
-      </s:complexType>
-      <s:complexType name="collectionData">
-        <s:sequence>
-          <s:element minOccurs="0" maxOccurs="1" name="key" type="s:string" />
-          <s:element minOccurs="0" maxOccurs="1" name="values" type="tns:ArrayOfString" />
-        </s:sequence>
-      </s:complexType>
       <s:element name="GetSubscribtionDataNewIN">
         <s:complexType>
           <s:sequence>
@@ -3683,6 +3695,24 @@
           </s:sequence>
         </s:complexType>
       </s:element>
+      <s:element name="GetTransactionsDataWithStaticCounterRecordIndexs">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="msisdn" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="start" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="end" type="s:string" />
+            <s:element minOccurs="0" maxOccurs="1" name="type" type="s:string" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
+      <s:element name="GetTransactionsDataWithStaticCounterRecordIndexsResponse">
+        <s:complexType>
+          <s:sequence>
+            <s:element minOccurs="0" maxOccurs="1" name="GetTransactionsDataWithStaticCounterRecordIndexsResult" type="tns:ArrayOfCollectionData" />
+            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
+          </s:sequence>
+        </s:complexType>
+      </s:element>
       <s:element name="GetTransactionsDataWithCounterName">
         <s:complexType>
           <s:sequence>
@@ -4106,41 +4136,20 @@
           </s:sequence>
         </s:complexType>
       </s:element>
-      <s:element name="GetAvilableNumbers">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="SearchPattern" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="maxnumbers" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="vanityLevelId" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="GetAvilableNumbersResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="GetAvilableNumbersResult" type="tns:ArrayOfCollectionData" />
-            <s:element minOccurs="1" maxOccurs="1" name="returnValue" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ReserveSpecialNumber">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="0" maxOccurs="1" name="customerNO" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="firstPhoneNo" type="s:string" />
-            <s:element minOccurs="0" maxOccurs="1" name="lastPhoneNo" type="s:string" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
-      <s:element name="ReserveSpecialNumberResponse">
-        <s:complexType>
-          <s:sequence>
-            <s:element minOccurs="1" maxOccurs="1" name="ReserveSpecialNumberResult" type="s:int" />
-          </s:sequence>
-        </s:complexType>
-      </s:element>
     </s:schema>
   </wsdl:types>
+  <wsdl:message name="GetAvilableNumbersSoapIn">
+    <wsdl:part name="parameters" element="tns:GetAvilableNumbers" />
+  </wsdl:message>
+  <wsdl:message name="GetAvilableNumbersSoapOut">
+    <wsdl:part name="parameters" element="tns:GetAvilableNumbersResponse" />
+  </wsdl:message>
+  <wsdl:message name="ReserveSpecialNumberSoapIn">
+    <wsdl:part name="parameters" element="tns:ReserveSpecialNumber" />
+  </wsdl:message>
+  <wsdl:message name="ReserveSpecialNumberSoapOut">
+    <wsdl:part name="parameters" element="tns:ReserveSpecialNumberResponse" />
+  </wsdl:message>
   <wsdl:message name="UnReserveNumberSoapIn">
     <wsdl:part name="parameters" element="tns:UnReserveNumber" />
   </wsdl:message>
@@ -4338,12 +4347,6 @@
   </wsdl:message>
   <wsdl:message name="TransferFromCounterToMainDifferentAccountSoapOut">
     <wsdl:part name="parameters" element="tns:TransferFromCounterToMainDifferentAccountResponse" />
-  </wsdl:message>
-  <wsdl:message name="TransferFromCounterToCounterDifferentAccountSoapIn">
-    <wsdl:part name="parameters" element="tns:TransferFromCounterToCounterDifferentAccount" />
-  </wsdl:message>
-  <wsdl:message name="TransferFromCounterToCounterDifferentAccountSoapOut">
-    <wsdl:part name="parameters" element="tns:TransferFromCounterToCounterDifferentAccountResponse" />
   </wsdl:message>
   <wsdl:message name="AddFNFOnnetNumberSoapIn">
     <wsdl:part name="parameters" element="tns:AddFNFOnnetNumber" />
@@ -5287,6 +5290,12 @@
   <wsdl:message name="GetTransactionsDataSoapOut">
     <wsdl:part name="parameters" element="tns:GetTransactionsDataResponse" />
   </wsdl:message>
+  <wsdl:message name="GetTransactionsDataWithStaticCounterRecordIndexsSoapIn">
+    <wsdl:part name="parameters" element="tns:GetTransactionsDataWithStaticCounterRecordIndexs" />
+  </wsdl:message>
+  <wsdl:message name="GetTransactionsDataWithStaticCounterRecordIndexsSoapOut">
+    <wsdl:part name="parameters" element="tns:GetTransactionsDataWithStaticCounterRecordIndexsResponse" />
+  </wsdl:message>
   <wsdl:message name="GetTransactionsDataWithCounterNameSoapIn">
     <wsdl:part name="parameters" element="tns:GetTransactionsDataWithCounterName" />
   </wsdl:message>
@@ -5419,19 +5428,15 @@
   <wsdl:message name="ReplacePhoneNumberPortInSoapOut">
     <wsdl:part name="parameters" element="tns:ReplacePhoneNumberPortInResponse" />
   </wsdl:message>
-  <wsdl:message name="GetAvilableNumbersSoapIn">
-    <wsdl:part name="parameters" element="tns:GetAvilableNumbers" />
-  </wsdl:message>
-  <wsdl:message name="GetAvilableNumbersSoapOut">
-    <wsdl:part name="parameters" element="tns:GetAvilableNumbersResponse" />
-  </wsdl:message>
-  <wsdl:message name="ReserveSpecialNumberSoapIn">
-    <wsdl:part name="parameters" element="tns:ReserveSpecialNumber" />
-  </wsdl:message>
-  <wsdl:message name="ReserveSpecialNumberSoapOut">
-    <wsdl:part name="parameters" element="tns:ReserveSpecialNumberResponse" />
-  </wsdl:message>
   <wsdl:portType name="NobillCallsSoap">
+    <wsdl:operation name="GetAvilableNumbers">
+      <wsdl:input message="tns:GetAvilableNumbersSoapIn" />
+      <wsdl:output message="tns:GetAvilableNumbersSoapOut" />
+    </wsdl:operation>
+    <wsdl:operation name="ReserveSpecialNumber">
+      <wsdl:input message="tns:ReserveSpecialNumberSoapIn" />
+      <wsdl:output message="tns:ReserveSpecialNumberSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="UnReserveNumber">
       <wsdl:input message="tns:UnReserveNumberSoapIn" />
       <wsdl:output message="tns:UnReserveNumberSoapOut" />
@@ -5563,10 +5568,6 @@
     <wsdl:operation name="TransferFromCounterToMainDifferentAccount">
       <wsdl:input message="tns:TransferFromCounterToMainDifferentAccountSoapIn" />
       <wsdl:output message="tns:TransferFromCounterToMainDifferentAccountSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="TransferFromCounterToCounterDifferentAccount">
-      <wsdl:input message="tns:TransferFromCounterToCounterDifferentAccountSoapIn" />
-      <wsdl:output message="tns:TransferFromCounterToCounterDifferentAccountSoapOut" />
     </wsdl:operation>
     <wsdl:operation name="AddFNFOnnetNumber">
       <wsdl:input message="tns:AddFNFOnnetNumberSoapIn" />
@@ -6196,6 +6197,10 @@
       <wsdl:input message="tns:GetTransactionsDataSoapIn" />
       <wsdl:output message="tns:GetTransactionsDataSoapOut" />
     </wsdl:operation>
+    <wsdl:operation name="GetTransactionsDataWithStaticCounterRecordIndexs">
+      <wsdl:input message="tns:GetTransactionsDataWithStaticCounterRecordIndexsSoapIn" />
+      <wsdl:output message="tns:GetTransactionsDataWithStaticCounterRecordIndexsSoapOut" />
+    </wsdl:operation>
     <wsdl:operation name="GetTransactionsDataWithCounterName">
       <wsdl:input message="tns:GetTransactionsDataWithCounterNameSoapIn" />
       <wsdl:output message="tns:GetTransactionsDataWithCounterNameSoapOut" />
@@ -6284,17 +6289,27 @@
       <wsdl:input message="tns:ReplacePhoneNumberPortInSoapIn" />
       <wsdl:output message="tns:ReplacePhoneNumberPortInSoapOut" />
     </wsdl:operation>
-    <wsdl:operation name="GetAvilableNumbers">
-      <wsdl:input message="tns:GetAvilableNumbersSoapIn" />
-      <wsdl:output message="tns:GetAvilableNumbersSoapOut" />
-    </wsdl:operation>
-    <wsdl:operation name="ReserveSpecialNumber">
-      <wsdl:input message="tns:ReserveSpecialNumberSoapIn" />
-      <wsdl:output message="tns:ReserveSpecialNumberSoapOut" />
-    </wsdl:operation>
   </wsdl:portType>
   <wsdl:binding name="NobillCallsSoap" type="tns:NobillCallsSoap">
     <soap:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAvilableNumbers">
+      <soap:operation soapAction="http://tempuri.org/GetAvilableNumbers" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveSpecialNumber">
+      <soap:operation soapAction="http://tempuri.org/ReserveSpecialNumber" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="UnReserveNumber">
       <soap:operation soapAction="http://tempuri.org/UnReserveNumber" style="document" />
       <wsdl:input>
@@ -6585,15 +6600,6 @@
     </wsdl:operation>
     <wsdl:operation name="TransferFromCounterToMainDifferentAccount">
       <soap:operation soapAction="http://tempuri.org/TransferFromCounterToMainDifferentAccount" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="TransferFromCounterToCounterDifferentAccount">
-      <soap:operation soapAction="http://tempuri.org/TransferFromCounterToCounterDifferentAccount" style="document" />
       <wsdl:input>
         <soap:body use="literal" />
       </wsdl:input>
@@ -8014,6 +8020,15 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetTransactionsDataWithStaticCounterRecordIndexs">
+      <soap:operation soapAction="http://tempuri.org/GetTransactionsDataWithStaticCounterRecordIndexs" style="document" />
+      <wsdl:input>
+        <soap:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetTransactionsDataWithCounterName">
       <soap:operation soapAction="http://tempuri.org/GetTransactionsDataWithCounterName" style="document" />
       <wsdl:input>
@@ -8212,27 +8227,27 @@
         <soap:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetAvilableNumbers">
-      <soap:operation soapAction="http://tempuri.org/GetAvilableNumbers" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ReserveSpecialNumber">
-      <soap:operation soapAction="http://tempuri.org/ReserveSpecialNumber" style="document" />
-      <wsdl:input>
-        <soap:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:binding name="NobillCallsSoap12" type="tns:NobillCallsSoap">
     <soap12:binding transport="http://schemas.xmlsoap.org/soap/http" />
+    <wsdl:operation name="GetAvilableNumbers">
+      <soap12:operation soapAction="http://tempuri.org/GetAvilableNumbers" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
+    <wsdl:operation name="ReserveSpecialNumber">
+      <soap12:operation soapAction="http://tempuri.org/ReserveSpecialNumber" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="UnReserveNumber">
       <soap12:operation soapAction="http://tempuri.org/UnReserveNumber" style="document" />
       <wsdl:input>
@@ -8523,15 +8538,6 @@
     </wsdl:operation>
     <wsdl:operation name="TransferFromCounterToMainDifferentAccount">
       <soap12:operation soapAction="http://tempuri.org/TransferFromCounterToMainDifferentAccount" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="TransferFromCounterToCounterDifferentAccount">
-      <soap12:operation soapAction="http://tempuri.org/TransferFromCounterToCounterDifferentAccount" style="document" />
       <wsdl:input>
         <soap12:body use="literal" />
       </wsdl:input>
@@ -9952,6 +9958,15 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
+    <wsdl:operation name="GetTransactionsDataWithStaticCounterRecordIndexs">
+      <soap12:operation soapAction="http://tempuri.org/GetTransactionsDataWithStaticCounterRecordIndexs" style="document" />
+      <wsdl:input>
+        <soap12:body use="literal" />
+      </wsdl:input>
+      <wsdl:output>
+        <soap12:body use="literal" />
+      </wsdl:output>
+    </wsdl:operation>
     <wsdl:operation name="GetTransactionsDataWithCounterName">
       <soap12:operation soapAction="http://tempuri.org/GetTransactionsDataWithCounterName" style="document" />
       <wsdl:input>
@@ -10150,31 +10165,13 @@
         <soap12:body use="literal" />
       </wsdl:output>
     </wsdl:operation>
-    <wsdl:operation name="GetAvilableNumbers">
-      <soap12:operation soapAction="http://tempuri.org/GetAvilableNumbers" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
-    <wsdl:operation name="ReserveSpecialNumber">
-      <soap12:operation soapAction="http://tempuri.org/ReserveSpecialNumber" style="document" />
-      <wsdl:input>
-        <soap12:body use="literal" />
-      </wsdl:input>
-      <wsdl:output>
-        <soap12:body use="literal" />
-      </wsdl:output>
-    </wsdl:operation>
   </wsdl:binding>
   <wsdl:service name="NobillCalls">
     <wsdl:port name="NobillCallsSoap" binding="tns:NobillCallsSoap">
-      <soap:address location="http://10.4.1.27/nobillproxy.digital/NobillCalls.asmx" />
+      <soap:address location="http://10.4.1.38/NobillAPIs/NobillCalls.asmx" />
     </wsdl:port>
     <wsdl:port name="NobillCallsSoap12" binding="tns:NobillCallsSoap12">
-      <soap12:address location="http://10.4.1.27/nobillproxy.digital/NobillCalls.asmx" />
+      <soap12:address location="http://10.4.1.38/NobillAPIs/NobillCalls.asmx" />
     </wsdl:port>
   </wsdl:service>
 </wsdl:definitions>

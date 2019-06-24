@@ -333,5 +333,56 @@ namespace LP.WSC.Micro.Activation.API
                 return modules;
             }
         }
+
+        //public SelfActivationResponse Activation()
+        //{
+
+        //    SelfActivationResponse selfActivation = new SelfActivationResponse();
+        //    string userIMSI;
+        //    bool isESIM = false;
+        //    int regId = Convert.ToInt32(ClientContext.Instance["RegId"]);
+        //    ResultCode resultCode = new ResultCode();
+        //    POPlanServices POPlanServices = new POPlanServices();
+        //    string flowStatusFlagsIsPlanPaid = "IsPlanPaid";
+        //    using (WSCEntities db = new WSCEntities())
+        //    {
+        //        Registration user = db.Registration.FirstOrDefault(p => p.ID == regId && p.IsActive);
+        //        bool IfHadCommitNumber = db.Booked_Numbers.Any(x => x.RegId == regId && x.ReservationStatus == 3);
+        //        if(IfHadCommitNumber)
+        //        {
+        //            string absherToken = db.AbsherDetails.FirstOrDefault(x => x.RegID == regId && x.ExpiryTime >= DateTime.Now).Token??"";
+        //            if(absherToken!="")
+        //            {
+        //                ESimDetails _eSimDetails = db.ESimDetails.FirstOrDefault(x => x.RegID == regId && x.IsValid == true);
+        //                if(_eSimDetails!=null)
+        //                {
+        //                    userIMSI = _eSimDetails.IMSI;
+        //                    isESIM = _eSimDetails.IsESIM??false;
+        //                    if (db.UserCreditCard.Any(p => p.RegID == regId && p.IsActive) || Convert.ToBoolean(POPlanServices.GetProductByCode(Convert.ToInt32(user?.ProductCode), out resultCode)?.ProductAttributes?.FirstOrDefault(x => x.Key.ToLower() == flowStatusFlagsIsPlanPaid.ToLower())?.Value))
+        //                    {
+
+        //                    }
+
+        //                }
+        //                else
+        //                {
+        //                    selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveIMSI].Result;
+        //                    return selfActivation;
+        //                }
+        //            }
+        //            else
+        //            {
+        //                selfActivation.Response = (new ValidationMsg())[ResponseCode.ThereIsNoActiveAbsherToken].Result;
+        //                return selfActivation;
+        //            }
+        //        }
+        //        else
+        //        {
+        //            selfActivation.Response = (new ValidationMsg())[ResponseCode.NoAvailablePhoneNumbersFound].Result;
+        //            return selfActivation;
+        //        }
+        //    }
+
+        //    }
     }
 }

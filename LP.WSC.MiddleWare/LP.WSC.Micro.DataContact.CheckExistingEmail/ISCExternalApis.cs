@@ -169,7 +169,8 @@ namespace LP.WSC.Micro.DataContact.ExternalApis
         [OperationContract]
         booleanResult ChangeEmail(string OldEmail, string NewEmail);
 
-        
+        [OperationContract]
+        CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber);
 
     }
 }

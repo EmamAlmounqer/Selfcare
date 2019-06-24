@@ -562,34 +562,34 @@ namespace LP.WSC.Micro.PaymentHistory.API
             request.AddParameter("toDate", ToDate, ParameterType.QueryString);
 
             response = client1.Execute(request);
-            if (response.StatusCode != System.Net.HttpStatusCode.OK)
+            if (response.StatusCode == System.Net.HttpStatusCode.OK)
             {
-                Response.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
-                return new PaymentTransactionsLogs();
-            }
+                
 
-            UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
 
-            foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
-            {
-                foreach (var item1 in item.Data)
+                UsageDailyDetailsPAYG_Response usageHistoryResponse = JsonConvert.DeserializeObject<UsageDailyDetailsPAYG_Response>(response.Content);
+
+                foreach (var item in usageHistoryResponse.UsageDailyDetailsPAYG)
                 {
-                    if (item.Data != null && item1.Cost != 0)
+                    foreach (var item1 in item.Data)
                     {
-                        LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
-                        transaction.ServiceTypeDetails = null;
-                        // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
+                        if (item.Data != null && item1.Cost != 0)
+                        {
+                            LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions transaction = new LP.WSC.Micro.DataContract.PaymentHistoryV2.PaymentTransactions();
+                            transaction.ServiceTypeDetails = null;
+                            // transaction.Datetime = Convert.ToDateTime(item.timestamp).ToWSCFormat();
 
-                        transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
-                        transaction.ServiceType = item1.Type;
-                        transaction.PaymentMethod = item.Source;
-                        transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
-                        transaction.ServiceTypeDetails = null;
-                        transaction.Datetime = item1.Timestamp.ToString();
+                            transaction.Amount = Math.Abs(Convert.ToDouble(item1.Cost)) * -1;
+                            transaction.ServiceType = item1.Type;
+                            transaction.PaymentMethod = item.Source;
+                            transaction.TransactionGroupingKey = UIGroupingKey.Spent.ToString();
+                            transaction.ServiceTypeDetails = null;
+                            transaction.Datetime = item1.Timestamp.ToString();
 
 
-                        //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
-                        Response.PaymentTransaction.Add(transaction);
+                            //TotalAmount += Math.Abs(Convert.ToDouble(item.amount)) * -1;
+                            Response.PaymentTransaction.Add(transaction);
+                        }
                     }
                 }
             }

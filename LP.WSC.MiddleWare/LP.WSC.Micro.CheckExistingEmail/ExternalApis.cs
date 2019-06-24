@@ -4295,7 +4295,7 @@ namespace LP.WSC.Micro.ExternalApis
                 //{
 
                 var numberCollection = NumberBookingAPIs.GetAndReserveFreeNumber((int)VanityLevelId.Free);
-                if (numberCollection != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
+                if (numberCollection.Numbers != null && numberCollection.Message.ToLower() == Response_Code.ToLower())
                 {
                     if (numberCollection.Numbers[0].Value != null)
                     {
@@ -4349,7 +4349,7 @@ namespace LP.WSC.Micro.ExternalApis
 
         public booleanResult ChangeEmail(string OldEmail, string NewEmail, out int responseCode)
         {
-           
+
             booleanResult ChangeEmail = new booleanResult();
             RegexUtilities regUtil = new RegexUtilities();
             string verficationCode = string.Empty;
@@ -4397,7 +4397,7 @@ namespace LP.WSC.Micro.ExternalApis
 
                 #endregion ---------Validations----------
 
-                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit );
+                Booked_Numbers ActiveNumber = bookednumber.FirstOrDefault(p => p.BookingStatus == 1 && p.ReservationStatus == (int)ReservationType.commit);
 
                 #region ---------Update email in SC,SRE,CRM,CAS,Notification-Engine----------
 
@@ -4517,6 +4517,85 @@ namespace LP.WSC.Micro.ExternalApis
                 responseCode = 0;
                 return ChangeEmail;
             }
+        }
+
+        public CreditCardDetailsResponse GetCreditCardDetails(string CRMAccountNumber, out int responseCode)
+        {
+            int RegId ;
+            DateTime? CheckPaymentDate = null;
+            DateTime? CreationDate = null;
+            CreditCardDetailsResponse CreditCardDetailsobj = new CreditCardDetailsResponse();
+            using (WSCEntities db = new WSCEntities())
+            {
+                Registration registrationRegId = db.Registration.FirstOrDefault(x => x.AccountNumber == CRMAccountNumber);
+                if (registrationRegId == null)
+                {
+                    Booked_Numbers bookedNumberRegId = db.Booked_Numbers.FirstOrDefault(x => x.CRMAccountID == CRMAccountNumber && x.ReservationStatus == 3 && x.BookingStatus == 1);
+
+                    if (bookedNumberRegId == null)
+                    {
+                        responseCode = -5;
+                        return CreditCardDetailsobj;
+                    }
+                    RegId = bookedNumberRegId.RegId ?? 0;
+                }
+                else
+                {
+                    RegId = registrationRegId.ID;
+                }
+                bool IsActive = db.Booked_Numbers.Any(x => x.RegId == RegId && x.ReservationStatus == 3 && x.BookingStatus == 1);
+
+                if (IsActive)
+                {
+
+                    UserCreditCard credit = db.UserCreditCard.FirstOrDefault(p => p.RegID == RegId && p.IsActive && p.PaymentType == (int)LP.WSC.Core.Utilites.ePaymentTypes.CreditCardPayfort);
+
+                    var paymentgateway = new PaymentGateWayAPIs();
+                    if (credit != null)
+                    {
+                        LP.WSC.Core.wsPaymentGateWay.CreditCardRegistrationResponse creditCard = paymentgateway.GetCreditCardInfo(credit.CreditID);
+                        if (!string.IsNullOrWhiteSpace(creditCard.ExpiryDate))
+                        {
+                            DateTime ExpiryDate = DateTime.Parse(creditCard.ExpiryDate);
+                           if(!string.IsNullOrEmpty(creditCard.CheckPaymentDate.ToString())) CheckPaymentDate = (DateTime)creditCard.CheckPaymentDate;
+                           if(!string.IsNullOrEmpty(creditCard.CreationDate.ToString())) CreationDate = (DateTime)creditCard.CreationDate;
+                           
+
+                            CreditCardDetailsobj.HolderName = creditCard.HolderName;
+                            CreditCardDetailsobj.CARDNO = creditCard.CARDNO;
+                            CreditCardDetailsobj.CardType = creditCard.CardType;
+                            CreditCardDetailsobj.ExpiryDate = ExpiryDate;
+                            CreditCardDetailsobj.CheckPaymentDate = CheckPaymentDate;
+                            CreditCardDetailsobj.CreationDate = CreationDate;
+
+                            responseCode = 0;
+                            return CreditCardDetailsobj;
+
+
+                        }
+                        else
+                        {
+                            responseCode = -3;
+                            return CreditCardDetailsobj;
+                        }
+                    }
+                    else
+                    {
+                        responseCode = -3;
+                        return CreditCardDetailsobj;
+                    }
+                }
+                else
+                {
+                    responseCode = -6;
+                    return CreditCardDetailsobj;
+                }
+
+            }
+
+            responseCode = 0;
+            return CreditCardDetailsobj;
+
         }
     }
 }

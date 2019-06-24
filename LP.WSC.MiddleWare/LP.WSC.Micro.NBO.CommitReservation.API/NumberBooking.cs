@@ -452,6 +452,11 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
               
                     totalamount = +subscription.CostVATExc;
 
+               
+
+
+
+
                 }
 
             if (DevicePrice!=0)
@@ -469,7 +474,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = null });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Price", Value = price });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);
@@ -486,7 +491,7 @@ namespace LP.WSC.Micro.NBO.CommitReservation.API
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TagName", Value = booked_numbers.TagName });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "TotalAmount", Value = totalamount.ToString() });
                 param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN", Value = Premium_MSISDN });
-                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Price", Value = price });
+                param.Add(new LP.WSC.Core.NotificationContract.EventParam { Name = "Premium_MSISDN_Price", Value = price });
 
                 HttpClientContext.Add("BookedNumber", booked_numbers.BookedNumber);
                 HttpClientContext.Add("plans", param);
