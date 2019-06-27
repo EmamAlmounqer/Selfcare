@@ -189,4 +189,31 @@ namespace LP.WSC.Micro.DataContract.GetUsageHistory
         public string Type { get; set; }
 
     }
+    [Serializable]
+    [DataContract]
+    public class UsageDailyDetails_ResponseV2 : ReturnResponse
+    {
+        [DataMember]
+        public List<UsageDailyDetailsV2> DailyHistory { get; set; }
+
+    }
+    [DataContract]
+    public class UsageDailyDetailsV2
+    {
+        [DataMember]
+        public string Timestamp { get; set; }
+        [DataMember]
+        public List<DailyDetails_DataV2> Usage { get; set; }
+
+    }
+    [DataContract]
+    public class DailyDetails_DataV2
+    {
+        [DataMember]
+        public string Source { get; set; }
+        [DataMember]
+        public double Value { get; set; }
+        [DataMember]
+        public string Unit { get; set; }
+    }
 }

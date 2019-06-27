@@ -297,9 +297,10 @@ namespace LP.WSC.Micro.CreditTransfer.API
                     {
                         request.TransferTo = CommonUtilites.AddCountryCodeToMSISDN(request.TransferTo);
                     }
-                    
-                    ReceiverEmail = db.Booked_Numbers.Include("Registration").FirstOrDefault(x => x.BookedNumber == request.TransferTo && x.ReservationStatus == 3).Registration.Email;
-                    if (ReceiverEmail == null) ReceiverEmail = "";
+
+                    var ReciverbookedNumber = db.Booked_Numbers.FirstOrDefault(p => p.BookedNumber == request.TransferTo && p.ReservationStatus == 3 && p.BookingStatus == 1);
+                    if (ReciverbookedNumber != null)
+                        ReceiverEmail = ReciverbookedNumber.Registration.Email;
 
 
                 }

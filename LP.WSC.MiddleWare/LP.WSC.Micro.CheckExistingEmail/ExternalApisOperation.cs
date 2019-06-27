@@ -884,17 +884,22 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.AutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
+
+                            
+                            //return Result;
                         }
 
                         else
                         {
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", $"BeforeRenew.{triggerKey}day.WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
-                        }
-                    }
 
+                           
+                        }
+
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
+                        return Result;
+                    }
                 }
             }
             else if (trigertype == TriggerType.Renew.ToString())
@@ -915,17 +920,18 @@ namespace LP.WSC.Micro.ExternalApis
                         {
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "Renew-withAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
+                            //return Result;
                         }
 
                         else
                         {
                             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "Renew-WithoutAutoTopup");
                             Result.Response = (new ValidationMsg())[ResponseCode.Success].Result;
-                            return Result;
-                        }
-                    }
 
+                        }
+                        LP.WSC.Core.SessionsManagement.HttpClientContext.Add("uniqueDeviceId", bookedNumber.Email);
+                        return Result;
+                    }
                 }
             }
             LP.WSC.Core.SessionsManagement.HttpClientContext.Add("ResponseCode", "0");
@@ -1044,7 +1050,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.Success].Result;
             }
-           
+
             else if (responseCode == -3)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidMSISDN].Result;
@@ -1077,7 +1083,7 @@ namespace LP.WSC.Micro.ExternalApis
         }
 
 
-        public booleanResult ChangeEmail(string OldEmail , string NewEmail)
+        public booleanResult ChangeEmail(string OldEmail, string NewEmail)
         {
             booleanResult booleanResultobj = new booleanResult();
             ExternalApis ExternalApisObj = new ExternalApis();
@@ -1095,7 +1101,7 @@ namespace LP.WSC.Micro.ExternalApis
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.InvalidEmail].Result;
             }
-           
+
             else if (responseCode == -4)
             {
                 booleanResultobj.Response = (new ValidationMsg())[ResponseCode.YourEmailAlreadyTerminated].Result;
